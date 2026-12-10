@@ -1,0 +1,2732 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Future.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "PL 5 from its heading on PDF 64 and all PL 6 on PDF 67–72, including Table 3-1 through 3-10."
+  },
+  "records": [
+    {
+      "id": "future.table.gear-3-1",
+      "name": "Table 3-1: Progress Level 5 Ranged Weapons",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-1: Progress Level 5 Ranged Weapons",
+        "pdfPages": [
+          64
+        ],
+        "printedPages": [
+          63
+        ]
+      },
+      "columns": [
+        "name",
+        "damage",
+        "critical",
+        "damageType",
+        "rangeIncrementFeet",
+        "fireMode",
+        "magazine",
+        "size",
+        "weightPounds",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Falcon .45",
+          "damage": "2d6",
+          "critical": 20,
+          "damageType": "Ballistic",
+          "rangeIncrementFeet": 40,
+          "fireMode": "S, A",
+          "magazine": "20 box",
+          "size": "Medium",
+          "weightPounds": 2.5,
+          "purchaseDC": 18,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "OICW assault rifle",
+          "damage": "2d8",
+          "critical": 20,
+          "damageType": "Ballistic",
+          "rangeIncrementFeet": 70,
+          "fireMode": "S",
+          "magazine": "30 box",
+          "size": "Large",
+          "weightPounds": 18,
+          "purchaseDC": 26,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "name": "TacMil sniper rifle",
+          "damage": "2d10",
+          "critical": 20,
+          "damageType": "Ballistic",
+          "rangeIncrementFeet": 120,
+          "fireMode": "S",
+          "magazine": "15 box",
+          "size": "Large",
+          "weightPounds": 14,
+          "purchaseDC": 21,
+          "restriction": "Res (+2)"
+        },
+        {
+          "name": "Twin Thunder machine gun",
+          "damage": "2d10",
+          "critical": 20,
+          "damageType": "Ballistic",
+          "rangeIncrementFeet": 100,
+          "fireMode": "A",
+          "magazine": "Linked",
+          "size": "Huge",
+          "weightPounds": 42,
+          "purchaseDC": 22,
+          "restriction": "Mil (+3)"
+        }
+      ],
+      "notes": [
+        "¹ All weapons in this table require Personal Firearms Proficiency."
+      ]
+    },
+    {
+      "id": "future.table.gear-3-2",
+      "name": "Table 3-2: Progress Level 5 Explosives and Splash Weapons",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-2: Progress Level 5 Explosives and Splash Weapons",
+        "pdfPages": [
+          65
+        ],
+        "printedPages": [
+          64
+        ]
+      },
+      "columns": [
+        "name",
+        "damage",
+        "critical",
+        "damageType",
+        "entryUnderRangeIncrement",
+        "entryUnderRateOfFire",
+        "entryUnderMagazine",
+        "size",
+        "weightPounds",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Grenade, shrapnel",
+          "damage": "5d6",
+          "critical": null,
+          "damageType": "Slashing",
+          "entryUnderRangeIncrement": "20 ft.",
+          "entryUnderRateOfFire": 15,
+          "entryUnderMagazine": "10 ft.",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 18,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "name": "Grenade, sonic pulse",
+          "damage": "3d6 nonlethal plus special¹",
+          "critical": null,
+          "damageType": "Sonic",
+          "entryUnderRangeIncrement": "15 ft.",
+          "entryUnderRateOfFire": 12,
+          "entryUnderMagazine": "10 ft.",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 15,
+          "restriction": "Res (+2)"
+        }
+      ],
+      "notes": [
+        "¹ See the weapon description for details.",
+        "The source headers for the three middle columns appear to come from a ranged weapon table. The entries align with burst radius, Reflex DC and range increment in Table 3-8. The values are preserved under the printed headings pending adjudication."
+      ],
+      "manualResolution": [
+        {
+          "condition": "interpret explosive columns",
+          "reason": "Range Increment, Rate of Fire and Magazine contain values consistent with Burst Radius, Reflex DC and Range Increment."
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.falcon-45",
+      "name": "Falcon .45",
+      "kind": "equipment",
+      "source": {
+        "section": "Falcon .45",
+        "pdfPages": [
+          64
+        ],
+        "printedPages": [
+          63
+        ]
+      },
+      "notes": [
+        "An automatic-capable pistol with the statistics in Table 3-1."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.shrapnel-grenade",
+      "name": "Shrapnel grenade",
+      "kind": "equipment",
+      "source": {
+        "section": "Shrapnel grenade",
+        "pdfPages": [
+          64,
+          65
+        ],
+        "printedPages": [
+          63,
+          64
+        ]
+      },
+      "notes": [
+        "Its blast deals 5d6 slashing damage. Table 3-2 preserves the source’s mislabeled columns."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.sonic-pulse-grenade",
+      "name": "Sonic pulse grenade",
+      "kind": "equipment",
+      "source": {
+        "section": "Sonic pulse grenade",
+        "pdfPages": [
+          64,
+          65
+        ],
+        "printedPages": [
+          63,
+          64
+        ]
+      },
+      "notes": [
+        "Deals 3d6 nonlethal sonic damage to living creatures in the burst. A living creature damaged by it makes a DC 12 Fortitude save or is shaken for 1d4 rounds. Nonliving creatures are unaffected."
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "condition.shaken",
+          "value": "1d4 rounds",
+          "when": "living creature damaged and fails Fortitude DC 12"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.oicw-assault-rifle",
+      "name": "OICW assault rifle",
+      "kind": "equipment",
+      "source": {
+        "section": "OICW assault rifle",
+        "pdfPages": [
+          64,
+          65
+        ],
+        "printedPages": [
+          63,
+          64
+        ]
+      },
+      "notes": [
+        "Combination rifle with an alternate mini-grenade launcher, impact and air-burst options, and a night-vision and rangefinding scope. Its computer can send images and data to Land Warrior armor. With Burst Fire and the two-round setting, spend two rounds, apply −2 to attack and add one damage die. The setting can be used with two rounds remaining. Without Burst Fire the shot is a normal attack and the extra rounds are wasted as printed. The rifle has no autofire."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.ranged.roll",
+          "value": -2,
+          "when": "two-round setting with Burst Fire"
+        },
+        {
+          "op": "add",
+          "target": "weapon.damage.diceCount",
+          "value": 1,
+          "when": "two-round setting with Burst Fire"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.tacmil-sniper-rifle",
+      "name": "TacMil sniper rifle",
+      "kind": "equipment",
+      "source": {
+        "section": "TacMil sniper rifle",
+        "pdfPages": [
+          65
+        ],
+        "printedPages": [
+          64
+        ]
+      },
+      "notes": [
+        "A sniper rifle with a rangefinding scope that links to Land Warrior armor, a flash suppressor and a sound suppressor."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.twin-thunder-machine-gun",
+      "name": "Twin Thunder machine gun",
+      "kind": "equipment",
+      "source": {
+        "section": "Twin Thunder machine gun",
+        "pdfPages": [
+          65
+        ],
+        "printedPages": [
+          64
+        ]
+      },
+      "notes": [
+        "A reduced-recoil, belt-fed machine gun designed for a gunner and an ammunition aide. Its accuracy and long range are represented in the weapon table."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.rule.gear-grenades-missiles-mines",
+      "name": "Sidebar — Grenades, Missiles, and Mines",
+      "kind": "rule",
+      "source": {
+        "section": "Sidebar — Grenades, Missiles, and Mines",
+        "pdfPages": [
+          65
+        ],
+        "printedPages": [
+          64
+        ]
+      },
+      "notes": [
+        "Grenade stats can model launcher ammunition after adjusting the range increment to reflect missile travel. A mine must be placed and has no range increment. The primary payload effect is shared across the three delivery methods."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "weapon.rangeIncrementFeet",
+          "value": null,
+          "when": "mine"
+        }
+      ]
+    },
+    {
+      "id": "future.table.gear-3-3",
+      "name": "Table 3-3: Progress Level 5 Armor",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-3: Progress Level 5 Armor",
+        "pdfPages": [
+          65
+        ],
+        "printedPages": [
+          64
+        ]
+      },
+      "columns": [
+        "name",
+        "armorClass",
+        "type",
+        "equipmentBonus",
+        "nonproficientBonus",
+        "maxDexBonus",
+        "armorPenalty",
+        "speedAtBase30Feet",
+        "speedAtBase20Feet",
+        "weightPounds",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Flight suit and helmet",
+          "armorClass": "Light",
+          "type": "Tactical",
+          "equipmentBonus": 2,
+          "nonproficientBonus": 1,
+          "maxDexBonus": 6,
+          "armorPenalty": 0,
+          "speedAtBase30Feet": 30,
+          "speedAtBase20Feet": 20,
+          "weightPounds": 2,
+          "purchaseDC": 10,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "Land Warrior armor",
+          "armorClass": "Heavy",
+          "type": "Tactical",
+          "equipmentBonus": 6,
+          "nonproficientBonus": 3,
+          "maxDexBonus": 3,
+          "armorPenalty": -3,
+          "speedAtBase30Feet": 20,
+          "speedAtBase20Feet": 15,
+          "weightPounds": 10,
+          "purchaseDC": 20,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "Space suit",
+          "armorClass": "Heavy",
+          "type": "Tactical",
+          "equipmentBonus": 7,
+          "nonproficientBonus": 3,
+          "maxDexBonus": 0,
+          "armorPenalty": -10,
+          "speedAtBase30Feet": 15,
+          "speedAtBase20Feet": 10,
+          "weightPounds": 50,
+          "purchaseDC": 26,
+          "restriction": "Lic (+1)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.armor.flight-suit-and-helmet",
+      "name": "Flight suit and helmet",
+      "kind": "armor",
+      "source": {
+        "section": "Flight suit and helmet",
+        "pdfPages": [
+          65
+        ],
+        "printedPages": [
+          64
+        ]
+      },
+      "notes": [
+        "Integrated protective flight clothing and head protection. Later eras use versions with essentially the same function."
+      ],
+      "effects": [],
+      "category": "light",
+      "type": "tactical",
+      "progressLevel": 5,
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "ref": "item.equipped"
+      },
+      "relatedSources": [
+        {
+          "section": "Table 3-3: Progress Level 5 Armor",
+          "pdfPages": [
+            65
+          ],
+          "printedPages": [
+            64
+          ]
+        }
+      ],
+      "stats": {
+        "equipmentBonus": 2,
+        "nonproficientBonus": 1,
+        "maxDexBonus": 6,
+        "armorPenalty": 0,
+        "speedAtBase30Feet": 30,
+        "speedAtBase20Feet": 20,
+        "weightPounds": 2,
+        "purchaseDC": 10,
+        "restriction": {
+          "rating": "Licensed",
+          "blackMarketDCModifier": 1
+        }
+      }
+    },
+    {
+      "id": "future.armor.land-warrior-armor",
+      "name": "Land Warrior armor",
+      "kind": "armor",
+      "source": {
+        "section": "Land Warrior armor",
+        "pdfPages": [
+          65
+        ],
+        "printedPages": [
+          64
+        ]
+      },
+      "notes": [
+        "Combat armor includes communication and sensor equipment with a display for text, images, coordinates, and targeting data. The display can show the live scope view of a linked OICW or TacMil so the wearer can fire around corners."
+      ],
+      "effects": [],
+      "category": "heavy",
+      "type": "tactical",
+      "progressLevel": 5,
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "ref": "item.equipped"
+      },
+      "relatedSources": [
+        {
+          "section": "Table 3-3: Progress Level 5 Armor",
+          "pdfPages": [
+            65
+          ],
+          "printedPages": [
+            64
+          ]
+        }
+      ],
+      "stats": {
+        "equipmentBonus": 6,
+        "nonproficientBonus": 3,
+        "maxDexBonus": 3,
+        "armorPenalty": -3,
+        "speedAtBase30Feet": 20,
+        "speedAtBase20Feet": 15,
+        "weightPounds": 10,
+        "purchaseDC": 20,
+        "restriction": {
+          "rating": "Licensed",
+          "blackMarketDCModifier": 1
+        }
+      }
+    },
+    {
+      "id": "future.armor.space-suit",
+      "name": "Space suit",
+      "kind": "armor",
+      "source": {
+        "section": "Space suit",
+        "pdfPages": [
+          65
+        ],
+        "printedPages": [
+          64
+        ]
+      },
+      "notes": [
+        "A sealed suit intended for operation in space, with temperature and pressure maintenance, breathable air, projectile protection and radio communications that can relay biological monitoring. The armor stats reflect its bulk."
+      ],
+      "effects": [],
+      "category": "heavy",
+      "type": "tactical",
+      "progressLevel": 5,
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "ref": "item.equipped"
+      },
+      "relatedSources": [
+        {
+          "section": "Table 3-3: Progress Level 5 Armor",
+          "pdfPages": [
+            65
+          ],
+          "printedPages": [
+            64
+          ]
+        }
+      ],
+      "stats": {
+        "equipmentBonus": 7,
+        "nonproficientBonus": 3,
+        "maxDexBonus": 0,
+        "armorPenalty": -10,
+        "speedAtBase30Feet": 15,
+        "speedAtBase20Feet": 10,
+        "weightPounds": 50,
+        "purchaseDC": 26,
+        "restriction": {
+          "rating": "Licensed",
+          "blackMarketDCModifier": 1
+        }
+      }
+    },
+    {
+      "id": "future.table.gear-3-4",
+      "name": "Table 3-4: Progress Level 5 Equipment",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-4: Progress Level 5 Equipment",
+        "pdfPages": [
+          66
+        ],
+        "printedPages": [
+          65
+        ]
+      },
+      "columns": [
+        "name",
+        "category",
+        "size",
+        "weightPounds",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Display glasses",
+          "category": "Computer",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 12,
+          "restriction": null
+        },
+        {
+          "name": "Hackcard",
+          "category": "Computer",
+          "size": "Diminutive",
+          "weightPounds": null,
+          "purchaseDC": 14,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "Duracable",
+          "category": "Miscellaneous",
+          "size": "Medium",
+          "weightPounds": 3,
+          "purchaseDC": 4,
+          "restriction": null
+        },
+        {
+          "name": "Grappler tag",
+          "category": "Miscellaneous",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 5,
+          "restriction": null
+        },
+        {
+          "name": "Explorer outfit",
+          "category": "Miscellaneous",
+          "size": "Medium",
+          "weightPounds": 2,
+          "purchaseDC": 6,
+          "restriction": null
+        },
+        {
+          "name": "Heads-up display",
+          "category": "Miscellaneous",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 7,
+          "restriction": null
+        },
+        {
+          "name": "Laser tripwire",
+          "category": "Miscellaneous",
+          "size": "Diminutive",
+          "weightPounds": null,
+          "purchaseDC": 5,
+          "restriction": null
+        },
+        {
+          "name": "Nanobeacon",
+          "category": "Miscellaneous",
+          "size": "Fine",
+          "weightPounds": null,
+          "purchaseDC": 8,
+          "restriction": null
+        },
+        {
+          "name": "Shepherd chip",
+          "category": "Miscellaneous",
+          "size": "Fine",
+          "weightPounds": null,
+          "purchaseDC": 12,
+          "restriction": null
+        },
+        {
+          "name": "Spray LCD",
+          "category": "Miscellaneous",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 8,
+          "restriction": null
+        },
+        {
+          "name": "Portable environment generator",
+          "category": "Survival",
+          "size": "Medium",
+          "weightPounds": 5,
+          "purchaseDC": 13,
+          "restriction": null
+        },
+        {
+          "name": "Portable glow lamp",
+          "category": "Survival",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 4,
+          "restriction": null
+        },
+        {
+          "name": "Puritizer",
+          "category": "Survival",
+          "size": "Small",
+          "weightPounds": 2,
+          "purchaseDC": 9,
+          "restriction": null
+        },
+        {
+          "name": "Soother pulse",
+          "category": "Survival",
+          "size": "Diminutive",
+          "weightPounds": null,
+          "purchaseDC": 14,
+          "restriction": null
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.equipment.display-glasses",
+      "name": "Display glasses",
+      "kind": "equipment",
+      "source": {
+        "section": "Display glasses",
+        "pdfPages": [
+          65,
+          66
+        ],
+        "printedPages": [
+          64,
+          65
+        ]
+      },
+      "notes": [
+        "Connect these semitransparent glasses to compatible audiovisual equipment. The display remains visible alongside the wearer’s surroundings."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.duracable",
+      "name": "Duracable",
+      "kind": "equipment",
+      "source": {
+        "section": "Duracable",
+        "pdfPages": [
+          66
+        ],
+        "printedPages": [
+          65
+        ]
+      },
+      "notes": [
+        "Supports up to 10 metric tons when used for lifting, pulling or support."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "equipment.loadLimitMetricTons",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.grappler-tag",
+      "name": "Grappler tag",
+      "kind": "equipment",
+      "source": {
+        "section": "Grappler tag",
+        "pdfPages": [
+          66
+        ],
+        "printedPages": [
+          65
+        ]
+      },
+      "notes": [
+        "A reusable anchor for solid surfaces. It uses magnetism on ferrous surfaces and barbs on other surfaces. A button releases the hold."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.explorer-outfit",
+      "name": "Explorer outfit",
+      "kind": "equipment",
+      "source": {
+        "section": "Explorer outfit",
+        "pdfPages": [
+          66
+        ],
+        "printedPages": [
+          65
+        ]
+      },
+      "notes": [
+        "Cargo pants, utility vest, all-weather boots with knife sheath, neck shade, utility sunglasses and a pouch belt."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.hackcard",
+      "name": "Hackcard",
+      "kind": "equipment",
+      "source": {
+        "section": "Hackcard",
+        "pdfPages": [
+          66
+        ],
+        "printedPages": [
+          65
+        ]
+      },
+      "notes": [
+        "One-use card coded for one Computer Use task. Substitute its +15 bonus for the user’s Computer Use modifier. The card self-destructs after use."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "skill.computer-use.modifier",
+          "value": 15,
+          "when": "using a hackcard for its programmed purpose"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.heads-up-display",
+      "name": "Heads-up display",
+      "kind": "equipment",
+      "source": {
+        "section": "Heads-up display",
+        "pdfPages": [
+          66
+        ],
+        "printedPages": [
+          65
+        ]
+      },
+      "notes": [
+        "Data overlay with remote data and image links. A voice command highlights a person or object and provides +2 to Spot while pursuing the specified target."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.spot.check",
+          "value": 2,
+          "when": "pursuing the specified HUD target"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.laser-tripwire",
+      "name": "Laser tripwire",
+      "kind": "equipment",
+      "source": {
+        "section": "Laser tripwire",
+        "pdfPages": [
+          66
+        ],
+        "printedPages": [
+          65
+        ]
+      },
+      "notes": [
+        "A broken beam sends a signal that can control a compatible alarm or other linked device."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.nanobeacon",
+      "name": "Nanobeacon",
+      "kind": "equipment",
+      "source": {
+        "section": "Nanobeacon",
+        "pdfPages": [
+          66
+        ],
+        "printedPages": [
+          65
+        ]
+      },
+      "notes": [
+        "A successful touch attack puts the beacon on a creature or object. An appropriately tuned sensor can detect its unique pulse once per second within 500 miles."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "equipment.signalRadiusMiles",
+          "value": 500
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.portable-environment-generator",
+      "name": "Portable environment generator",
+      "kind": "equipment",
+      "source": {
+        "section": "Portable environment generator",
+        "pdfPages": [
+          67
+        ],
+        "printedPages": [
+          66
+        ]
+      },
+      "notes": [
+        "Creates a customizable 30-foot-radius environment. It can manage temperature, moisture and light within the boundary until switched off."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "equipment.environmentRadiusFeet",
+          "value": 30
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.portable-glow-lamp",
+      "name": "Portable glow lamp",
+      "kind": "equipment",
+      "source": {
+        "section": "Portable glow lamp",
+        "pdfPages": [
+          67
+        ],
+        "printedPages": [
+          66
+        ]
+      },
+      "notes": [
+        "Either a directional light or an area lantern adjustable up to a 50-foot radius."
+      ],
+      "effects": [
+        {
+          "op": "cap",
+          "target": "equipment.lightRadiusFeet",
+          "value": 50
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.puritizer",
+      "name": "Puritizer",
+      "kind": "equipment",
+      "source": {
+        "section": "Puritizer",
+        "pdfPages": [
+          67
+        ],
+        "printedPages": [
+          66
+        ]
+      },
+      "notes": [
+        "Removes contaminants from food and drink."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.shepherd-chip",
+      "name": "Shepherd chip",
+      "kind": "equipment",
+      "source": {
+        "section": "Shepherd chip",
+        "pdfPages": [
+          67
+        ],
+        "printedPages": [
+          66
+        ]
+      },
+      "notes": [
+        "An implanted identity and payment device. Compatible systems read stored data. A handshake can exchange identity unless this function is disabled. Later versions can link to neural equipment and exchange other data."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.soother-pulse",
+      "name": "Soother pulse",
+      "kind": "equipment",
+      "source": {
+        "section": "Soother pulse",
+        "pdfPages": [
+          67
+        ],
+        "printedPages": [
+          66
+        ]
+      },
+      "notes": [
+        "+6 equipment bonus on Handle Animal checks when dealing with species represented in its database."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.handle-animal.check",
+          "value": 6,
+          "when": "animal covered by the database",
+          "bonusType": "equipment"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.spray-lcd",
+      "name": "Spray LCD",
+      "kind": "equipment",
+      "source": {
+        "section": "Spray LCD",
+        "pdfPages": [
+          67
+        ],
+        "printedPages": [
+          66
+        ]
+      },
+      "notes": [
+        "One canister makes one functioning paint-on LCD for 1 hour on a coated object."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "equipment.displayDurationMinutes",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "id": "future.table.gear-3-5",
+      "name": "Table 3-5: Progress Level 6 Ranged Weapons",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-5: Progress Level 6 Ranged Weapons",
+        "pdfPages": [
+          68
+        ],
+        "printedPages": [
+          67
+        ]
+      },
+      "columns": [
+        "name",
+        "damage",
+        "critical",
+        "damageType",
+        "rangeIncrementFeet",
+        "fireMode",
+        "magazine",
+        "size",
+        "weightPounds",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Laser pistol",
+          "damage": "2d8",
+          "critical": 20,
+          "damageType": "Fire",
+          "rangeIncrementFeet": 40,
+          "fireMode": "S",
+          "magazine": "50 box",
+          "size": "Medium",
+          "weightPounds": 3,
+          "purchaseDC": 17,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "Laser rifle",
+          "damage": "3d8",
+          "critical": 20,
+          "damageType": "Fire",
+          "rangeIncrementFeet": 80,
+          "fireMode": "S, A",
+          "magazine": "50 box",
+          "size": "Large",
+          "weightPounds": 8,
+          "purchaseDC": 19,
+          "restriction": "Res (+2)"
+        },
+        {
+          "name": "Laser sniper rifle",
+          "damage": "3d8",
+          "critical": 20,
+          "damageType": "Fire",
+          "rangeIncrementFeet": 120,
+          "fireMode": "S",
+          "magazine": "50 box",
+          "size": "Large",
+          "weightPounds": 14,
+          "purchaseDC": 21,
+          "restriction": "Res (+2)"
+        },
+        {
+          "name": "Mini-grenade launcher",
+          "damage": "Varies²",
+          "critical": 20,
+          "damageType": "Varies²",
+          "rangeIncrementFeet": 70,
+          "fireMode": "Single",
+          "magazine": "1 int.",
+          "size": "Medium",
+          "weightPounds": 4,
+          "purchaseDC": 20,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "name": "Mini-rocket launcher",
+          "damage": "Varies²",
+          "critical": 20,
+          "damageType": "Varies²",
+          "rangeIncrementFeet": 150,
+          "fireMode": "Single",
+          "magazine": "1 int.",
+          "size": "Medium",
+          "weightPounds": 5,
+          "purchaseDC": 23,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "name": "Tangler gun",
+          "damage": "Special",
+          "critical": null,
+          "damageType": null,
+          "rangeIncrementFeet": 20,
+          "fireMode": "S, A",
+          "magazine": "20 box",
+          "size": "Large",
+          "weightPounds": 8,
+          "purchaseDC": 16,
+          "restriction": "Lic (+1)"
+        }
+      ],
+      "notes": [
+        "¹ All weapons require Personal Firearms Proficiency.",
+        "² Ammunition determines damage and damage type."
+      ]
+    },
+    {
+      "id": "future.table.gear-3-6",
+      "name": "Table 3-6: Progress Level 6 Melee Weapons",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-6: Progress Level 6 Melee Weapons",
+        "pdfPages": [
+          69
+        ],
+        "printedPages": [
+          68
+        ]
+      },
+      "columns": [
+        "name",
+        "damage",
+        "critical",
+        "damageType",
+        "rangeIncrementFeet",
+        "size",
+        "weightPounds",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "High frequency sword",
+          "damage": "2d6",
+          "critical": "19–20",
+          "damageType": "Slashing",
+          "rangeIncrementFeet": null,
+          "size": "Large",
+          "weightPounds": 2,
+          "purchaseDC": 15,
+          "restriction": null
+        },
+        {
+          "name": "Stun baton",
+          "damage": "1d6 + special",
+          "critical": 20,
+          "damageType": "Bludgeoning",
+          "rangeIncrementFeet": null,
+          "size": "Medium",
+          "weightPounds": 1,
+          "purchaseDC": 16,
+          "restriction": null
+        }
+      ],
+      "notes": [
+        "¹ Both weapons require Simple Weapons Proficiency."
+      ]
+    },
+    {
+      "id": "future.table.gear-3-7",
+      "name": "Table 3-7: Progress Level 6 Ammunition Types",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-7: Progress Level 6 Ammunition Types",
+        "pdfPages": [
+          69
+        ],
+        "printedPages": [
+          68
+        ]
+      },
+      "columns": [
+        "name",
+        "quantity",
+        "damageType",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Bio-agent",
+          "quantity": 20,
+          "damageType": "Ballistic",
+          "purchaseDC": 14,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "name": "Power pack",
+          "quantity": 50,
+          "damageType": "Special¹",
+          "purchaseDC": 8,
+          "restriction": null
+        }
+      ],
+      "notes": [
+        "¹ A power pack powers ranged energy weapons. Use the weapon’s normal damage type."
+      ]
+    },
+    {
+      "id": "future.table.gear-3-8",
+      "name": "Table 3-8: Progress Level 6 Explosives and Splash Weapons",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-8: Progress Level 6 Explosives and Splash Weapons",
+        "pdfPages": [
+          69
+        ],
+        "printedPages": [
+          68
+        ]
+      },
+      "columns": [
+        "name",
+        "damage",
+        "critical",
+        "damageType",
+        "burstRadiusFeet",
+        "reflexDC",
+        "rangeIncrementFeet",
+        "size",
+        "weightPounds",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Grenade, concussion",
+          "damage": "4d6 nonlethal",
+          "critical": null,
+          "damageType": "Concussion",
+          "burstRadiusFeet": 15,
+          "reflexDC": 15,
+          "rangeIncrementFeet": 10,
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 15,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "name": "Grenade, EMP",
+          "damage": "Special¹",
+          "critical": null,
+          "damageType": "Electricity",
+          "burstRadiusFeet": 20,
+          "reflexDC": 15,
+          "rangeIncrementFeet": 10,
+          "size": "Small",
+          "weightPounds": 2,
+          "purchaseDC": 16,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "name": "Grenade, fireflush",
+          "damage": "3d6",
+          "critical": null,
+          "damageType": "Fire",
+          "burstRadiusFeet": 10,
+          "reflexDC": 15,
+          "rangeIncrementFeet": 10,
+          "size": "Small",
+          "weightPounds": 2,
+          "purchaseDC": 18,
+          "restriction": "Res (+2)"
+        },
+        {
+          "name": "Grenade, tangler",
+          "damage": "Special¹",
+          "critical": null,
+          "damageType": null,
+          "burstRadiusFeet": 5,
+          "reflexDC": 12,
+          "rangeIncrementFeet": 10,
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 14,
+          "restriction": "Lic (+1)"
+        }
+      ],
+      "notes": [
+        "¹ See the weapon description for details."
+      ]
+    },
+    {
+      "id": "future.equipment.bio-agent-ammunition",
+      "name": "Bio-agent ammunition",
+      "kind": "equipment",
+      "source": {
+        "section": "Bio-agent ammunition",
+        "pdfPages": [
+          67,
+          69
+        ],
+        "printedPages": [
+          66,
+          68
+        ]
+      },
+      "notes": [
+        "A shot deals −1 damage and, if it damages a living target, applies the in-game cyanogen gas poison entry from Core Table 2-5."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "weapon.damage",
+          "value": -1
+        },
+        {
+          "op": "grant",
+          "target": "target.poison",
+          "value": "core cyanogen gas",
+          "when": "shot damages living target"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.concussion-grenade",
+      "name": "Concussion grenade",
+      "kind": "equipment",
+      "source": {
+        "section": "Concussion grenade",
+        "pdfPages": [
+          67,
+          69
+        ],
+        "printedPages": [
+          66,
+          68
+        ]
+      },
+      "notes": [
+        "Living creatures in the burst take 4d6 nonlethal concussion damage, halved on a DC 15 Reflex save. Robots and other nonliving creatures are unaffected. The prose says 10 feet while Table 3-8 gives 15 feet."
+      ],
+      "effects": [],
+      "manualResolution": [
+        {
+          "condition": "determine burst radius",
+          "reason": "The description gives 10 feet, while Table 3-8 gives 15."
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.emp-grenade",
+      "name": "EMP grenade",
+      "kind": "equipment",
+      "source": {
+        "section": "EMP grenade",
+        "pdfPages": [
+          67,
+          69
+        ],
+        "printedPages": [
+          66,
+          68
+        ]
+      },
+      "notes": [
+        "Electronic devices within 20 feet shut down until repaired. Living creatures are unharmed unless cybernetically enhanced. Such a creature takes 1d6 electricity damage per attachment, up to 5d6, and must pass a DC 15 Fortitude save or be stunned for 1d4 rounds. On a natural 1 each attachment also takes 1d6 electricity damage. Mecha and robots take 5d6 electricity damage. Table 3-8 additionally gives Reflex DC 15."
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "condition.stunned",
+          "value": "1d4 rounds",
+          "when": "cybernetically enhanced creature fails Fortitude DC 15"
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "determine scope of Reflex save",
+          "reason": "The table gives Reflex DC 15 without stating what it prevents."
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.fireflush-grenade",
+      "name": "Fireflush grenade",
+      "kind": "equipment",
+      "source": {
+        "section": "Fireflush grenade",
+        "pdfPages": [
+          67,
+          68,
+          69
+        ],
+        "printedPages": [
+          66,
+          67,
+          68
+        ]
+      },
+      "notes": [
+        "Deals 3d6 fire damage to creatures and objects within 10 feet and ignites flammable items. Use Core’s Catching on Fire rules for ignition. Table 3-8 lists Reflex DC 15."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.tangler-grenade",
+      "name": "Tangler grenade",
+      "kind": "equipment",
+      "source": {
+        "section": "Tangler grenade",
+        "pdfPages": [
+          68,
+          69
+        ],
+        "printedPages": [
+          67,
+          68
+        ]
+      },
+      "notes": [
+        "Each hit gives a cumulative −2 Dexterity. Gun and grenade hits stack. If the penalty equals or exceeds the target’s Dexterity, the target is immobilized and unable to take actions. The effect ends when the compound dissolves after 8 hours or is removed by an appropriate solvent. Table 3-8 lists a 5-foot burst and Reflex DC 12."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -2,
+          "when": "per active tangler hit"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.high-frequency-sword",
+      "name": "High frequency sword",
+      "kind": "equipment",
+      "source": {
+        "section": "High frequency sword",
+        "pdfPages": [
+          68,
+          69
+        ],
+        "printedPages": [
+          67,
+          68
+        ]
+      },
+      "notes": [
+        "A powered blade that adds cutting effectiveness through vibration. Its damage and critical range appear in Table 3-6."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.gear-laser-weapons",
+      "name": "Laser weapons",
+      "kind": "equipment",
+      "source": {
+        "section": "Laser weapons",
+        "pdfPages": [
+          68,
+          69
+        ],
+        "printedPages": [
+          67,
+          68
+        ]
+      },
+      "notes": [
+        "The pistol, rifle and sniper rifle use a 50-charge power pack. Their damage remains fire and their different profiles appear in Table 3-5."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.mini-grenade-launcher",
+      "name": "Mini-grenade launcher",
+      "kind": "equipment",
+      "source": {
+        "section": "Mini-grenade launcher",
+        "pdfPages": [
+          68
+        ],
+        "printedPages": [
+          67
+        ]
+      },
+      "notes": [
+        "A reduced-size launcher using smaller grenades whose payloads remain as effective as their hand-thrown equivalents."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.mini-rocket-launcher",
+      "name": "Mini-rocket launcher",
+      "kind": "equipment",
+      "source": {
+        "section": "Mini-rocket launcher",
+        "pdfPages": [
+          68,
+          69
+        ],
+        "printedPages": [
+          67,
+          68
+        ]
+      },
+      "notes": [
+        "A pistol-sized missile launcher with scaled ammunition. The selected ammunition determines its damage and damage type."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.stun-baton",
+      "name": "Stun baton",
+      "kind": "equipment",
+      "source": {
+        "section": "Stun baton",
+        "pdfPages": [
+          69
+        ],
+        "printedPages": [
+          68
+        ]
+      },
+      "notes": [
+        "On a hit, deal 1d6 bludgeoning damage. The creature must pass a Fortitude save at DC 10 + the damage dealt or be stunned for 1d4 rounds."
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "condition.stunned",
+          "value": "1d4 rounds",
+          "when": "target fails Fortitude DC 10 + damage dealt"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.tangler-gun",
+      "name": "Tangler gun",
+      "kind": "equipment",
+      "source": {
+        "section": "Tangler gun",
+        "pdfPages": [
+          69
+        ],
+        "printedPages": [
+          68
+        ]
+      },
+      "notes": [
+        "Each hit gives a cumulative −2 Dexterity. Gun and grenade hits stack. If the penalty equals or exceeds the target’s Dexterity, the target is immobilized and unable to take actions. The effect ends when the compound dissolves after 8 hours or is removed by an appropriate solvent."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -2,
+          "when": "per active tangler hit"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.scope-video",
+      "name": "Scope, video",
+      "kind": "equipment",
+      "source": {
+        "section": "Scope, video",
+        "pdfPages": [
+          69
+        ],
+        "printedPages": [
+          68
+        ]
+      },
+      "notes": [
+        "A screen on a ranged weapon’s scope can show a live or frozen image, take stills, zoom, enhance images and in some versions receive broadcasts or support video communications. Eligibility — ranged weapons only. Purchase DC modifier +3."
+      ],
+      "effects": [],
+      "purchaseEffects": [
+        {
+          "op": "add",
+          "target": "equipment.purchaseDC",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "future.table.gear-3-9",
+      "name": "Table 3-9: Progress Level 6 Armor",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-9: Progress Level 6 Armor",
+        "pdfPages": [
+          70
+        ],
+        "printedPages": [
+          69
+        ]
+      },
+      "columns": [
+        "name",
+        "armorClass",
+        "type",
+        "equipmentBonus",
+        "nonproficientBonus",
+        "maxDexBonus",
+        "armorPenalty",
+        "speedAtBase30Feet",
+        "speedAtBase20Feet",
+        "weightPounds",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Light combat armor",
+          "armorClass": "Light",
+          "type": "Tactical",
+          "equipmentBonus": 3,
+          "nonproficientBonus": 1,
+          "maxDexBonus": 5,
+          "armorPenalty": -2,
+          "speedAtBase30Feet": 30,
+          "speedAtBase20Feet": 20,
+          "weightPounds": 6,
+          "purchaseDC": 12,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "Scout armor",
+          "armorClass": "Light",
+          "type": "Tactical",
+          "equipmentBonus": 2,
+          "nonproficientBonus": 1,
+          "maxDexBonus": 6,
+          "armorPenalty": -1,
+          "speedAtBase30Feet": 30,
+          "speedAtBase20Feet": 20,
+          "weightPounds": 4,
+          "purchaseDC": 11,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "Survival suit",
+          "armorClass": "Light",
+          "type": "Concealable",
+          "equipmentBonus": 1,
+          "nonproficientBonus": 1,
+          "maxDexBonus": 7,
+          "armorPenalty": 0,
+          "speedAtBase30Feet": 30,
+          "speedAtBase20Feet": 20,
+          "weightPounds": 3,
+          "purchaseDC": 16,
+          "restriction": null
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.armor.light-combat-armor",
+      "name": "Light combat armor",
+      "kind": "armor",
+      "source": {
+        "section": "Light combat armor",
+        "pdfPages": [
+          69,
+          70
+        ],
+        "printedPages": [
+          68,
+          69
+        ]
+      },
+      "notes": [
+        "Light tactical armor providing mobility and protective plates. Helmets and visors vary by model."
+      ],
+      "effects": [],
+      "category": "light",
+      "type": "tactical",
+      "progressLevel": 6,
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "ref": "item.equipped"
+      },
+      "relatedSources": [
+        {
+          "section": "Table 3-9: Progress Level 6 Armor",
+          "pdfPages": [
+            70
+          ],
+          "printedPages": [
+            69
+          ]
+        }
+      ],
+      "stats": {
+        "equipmentBonus": 3,
+        "nonproficientBonus": 1,
+        "maxDexBonus": 5,
+        "armorPenalty": -2,
+        "speedAtBase30Feet": 30,
+        "speedAtBase20Feet": 20,
+        "weightPounds": 6,
+        "purchaseDC": 12,
+        "restriction": {
+          "rating": "Licensed",
+          "blackMarketDCModifier": 1
+        }
+      }
+    },
+    {
+      "id": "future.armor.scout-armor",
+      "name": "Scout armor",
+      "kind": "armor",
+      "source": {
+        "section": "Scout armor",
+        "pdfPages": [
+          69,
+          70
+        ],
+        "printedPages": [
+          68,
+          69
+        ]
+      },
+      "notes": [
+        "Lighter armor with selectable camouflage schemes. In matching terrain it grants +2 Hide."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.hide.check",
+          "value": 2,
+          "when": "terrain suits the armor’s camouflage"
+        }
+      ],
+      "category": "light",
+      "type": "tactical",
+      "progressLevel": 6,
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "ref": "item.equipped"
+      },
+      "relatedSources": [
+        {
+          "section": "Table 3-9: Progress Level 6 Armor",
+          "pdfPages": [
+            70
+          ],
+          "printedPages": [
+            69
+          ]
+        }
+      ],
+      "stats": {
+        "equipmentBonus": 2,
+        "nonproficientBonus": 1,
+        "maxDexBonus": 6,
+        "armorPenalty": -1,
+        "speedAtBase30Feet": 30,
+        "speedAtBase20Feet": 20,
+        "weightPounds": 4,
+        "purchaseDC": 11,
+        "restriction": {
+          "rating": "Licensed",
+          "blackMarketDCModifier": 1
+        }
+      }
+    },
+    {
+      "id": "future.armor.survival-suit",
+      "name": "Survival suit",
+      "kind": "armor",
+      "source": {
+        "section": "Survival suit",
+        "pdfPages": [
+          70
+        ],
+        "printedPages": [
+          69
+        ]
+      },
+      "notes": [
+        "Recycles water and helps maintain temperature. Charged cells can provide up to 8 hours of warmth. A secondary source provides another 8 hours once. Cooling is available in extreme heat. If food runs out, its nourishment lasts up to six days."
+      ],
+      "effects": [],
+      "category": "light",
+      "type": "concealable",
+      "progressLevel": 6,
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "ref": "item.equipped"
+      },
+      "relatedSources": [
+        {
+          "section": "Table 3-9: Progress Level 6 Armor",
+          "pdfPages": [
+            70
+          ],
+          "printedPages": [
+            69
+          ]
+        }
+      ],
+      "stats": {
+        "equipmentBonus": 1,
+        "nonproficientBonus": 1,
+        "maxDexBonus": 7,
+        "armorPenalty": 0,
+        "speedAtBase30Feet": 30,
+        "speedAtBase20Feet": 20,
+        "weightPounds": 3,
+        "purchaseDC": 16,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.prehensile-appendage",
+      "name": "Prehensile appendage",
+      "kind": "equipment",
+      "source": {
+        "section": "Prehensile appendage",
+        "pdfPages": [
+          70
+        ],
+        "printedPages": [
+          69
+        ]
+      },
+      "notes": [
+        "Controlled by the wearer’s gloves, it can hold objects and pick up, drop or manipulate one object per round as a free action. It can grapple with a +2 Strength bonus and the wearer’s base attack bonus. It cannot make normal melee attacks or fire ranged weapons. Eligibility — none. Purchase DC modifier +6."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "equipment.appendage.grappleStrengthBonus",
+          "value": 2
+        },
+        {
+          "op": "cap",
+          "target": "equipment.appendage.freeObjectActionsPerRound",
+          "value": 1
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "add",
+          "target": "equipment.purchaseDC",
+          "value": 6
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.self-repairing-armor",
+      "name": "Self-repairing armor",
+      "kind": "equipment",
+      "source": {
+        "section": "Self-repairing armor",
+        "pdfPages": [
+          70
+        ],
+        "printedPages": [
+          69
+        ]
+      },
+      "notes": [
+        "The armor repairs itself at 1 HP per minute when damaged. Eligibility — none. Purchase DC modifier +6."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "equipment.selfRepair.hpPerMinute",
+          "value": 1
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "add",
+          "target": "equipment.purchaseDC",
+          "value": 6
+        }
+      ]
+    },
+    {
+      "id": "future.table.gear-3-10",
+      "name": "Table 3-10: Progress Level 6 Equipment",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-10: Progress Level 6 Equipment",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          70
+        ]
+      },
+      "columns": [
+        "name",
+        "category",
+        "size",
+        "weightPounds",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Chemical, antitox",
+          "category": "Chemical and medical",
+          "size": "Diminutive",
+          "weightPounds": null,
+          "purchaseDC": 6,
+          "restriction": null
+        },
+        {
+          "name": "Chemical, boost",
+          "category": "Chemical and medical",
+          "size": "Diminutive",
+          "weightPounds": null,
+          "purchaseDC": 6,
+          "restriction": "Illegal (+4)"
+        },
+        {
+          "name": "Chemical, neutrad",
+          "category": "Chemical and medical",
+          "size": "Diminutive",
+          "weightPounds": null,
+          "purchaseDC": 6,
+          "restriction": null
+        },
+        {
+          "name": "Chemical, solvaway",
+          "category": "Chemical and medical",
+          "size": "Diminutive",
+          "weightPounds": null,
+          "purchaseDC": 5,
+          "restriction": null
+        },
+        {
+          "name": "Chemical, sporekill",
+          "category": "Chemical and medical",
+          "size": "Diminutive",
+          "weightPounds": null,
+          "purchaseDC": 6,
+          "restriction": null
+        },
+        {
+          "name": "Medkit, advanced",
+          "category": "Chemical and medical",
+          "size": "Small",
+          "weightPounds": 3,
+          "purchaseDC": 7,
+          "restriction": null
+        },
+        {
+          "name": "Medkit, fast use",
+          "category": "Chemical and medical",
+          "size": "Small",
+          "weightPounds": 3,
+          "purchaseDC": 7,
+          "restriction": null
+        },
+        {
+          "name": "Plastic surgery kit, personal",
+          "category": "Chemical and medical",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 11,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "Computer, card",
+          "category": "Computer",
+          "size": "Diminutive",
+          "weightPounds": null,
+          "purchaseDC": 22,
+          "restriction": null
+        },
+        {
+          "name": "Display contacts",
+          "category": "Computer",
+          "size": "Fine",
+          "weightPounds": null,
+          "purchaseDC": 16,
+          "restriction": null
+        },
+        {
+          "name": "Disguise kit, morphic",
+          "category": "Miscellaneous",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 12,
+          "restriction": null
+        },
+        {
+          "name": "Flash-seal",
+          "category": "Miscellaneous",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 8,
+          "restriction": null
+        },
+        {
+          "name": "Fusion torch",
+          "category": "Miscellaneous",
+          "size": "Medium",
+          "weightPounds": 3,
+          "purchaseDC": 10,
+          "restriction": null
+        },
+        {
+          "name": "Intellipicks",
+          "category": "Miscellaneous",
+          "size": "Small",
+          "weightPounds": 1,
+          "purchaseDC": 13,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "Jetpack",
+          "category": "Miscellaneous",
+          "size": "Large",
+          "weightPounds": 22,
+          "purchaseDC": 16,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "Neural scrambler",
+          "category": "Miscellaneous",
+          "size": "Small",
+          "weightPounds": 1,
+          "purchaseDC": 10,
+          "restriction": "Res (+2)"
+        },
+        {
+          "name": "Universal communicator",
+          "category": "Miscellaneous",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 6,
+          "restriction": null
+        },
+        {
+          "name": "Sensor, chemicomp",
+          "category": "Sensor",
+          "size": "Small",
+          "weightPounds": 1,
+          "purchaseDC": 18,
+          "restriction": null
+        },
+        {
+          "name": "Sensor, geocomp",
+          "category": "Sensor",
+          "size": "Small",
+          "weightPounds": 1,
+          "purchaseDC": 18,
+          "restriction": null
+        },
+        {
+          "name": "Sensor, motion",
+          "category": "Sensor",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 14,
+          "restriction": null
+        },
+        {
+          "name": "Aquaconverter",
+          "category": "Survival",
+          "size": "Medium",
+          "weightPounds": 4,
+          "purchaseDC": 13,
+          "restriction": null
+        },
+        {
+          "name": "Violet rations",
+          "category": "Survival",
+          "size": "Fine",
+          "weightPounds": null,
+          "purchaseDC": 5,
+          "restriction": null
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.equipment.aquaconverter",
+      "name": "Aquaconverter",
+      "kind": "equipment",
+      "source": {
+        "section": "Aquaconverter",
+        "pdfPages": [
+          70
+        ],
+        "printedPages": [
+          69
+        ]
+      },
+      "notes": [
+        "A self-powered underwater breathing backpack."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.antitox",
+      "name": "Antitox",
+      "kind": "equipment",
+      "source": {
+        "section": "Antitox",
+        "pdfPages": [
+          70
+        ],
+        "printedPages": [
+          69
+        ]
+      },
+      "notes": [
+        "One application cures a poison and its effects in 1d6 rounds."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.boost",
+      "name": "Boost",
+      "kind": "equipment",
+      "source": {
+        "section": "Boost",
+        "pdfPages": [
+          70
+        ],
+        "printedPages": [
+          69
+        ]
+      },
+      "notes": [
+        "For 10 rounds gain +4 Strength, +2 Reflex, +10 feet speed and +4 massive damage threshold. Each use carries a 10% chance of a −2 Dexterity and −1 Fortitude penalty for 24 hours. Reuse before recovery increases the penalties and adds 24 hours to recovery. The text describes addiction without a separate mechanic."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": 4,
+          "when": "for 10 rounds"
+        },
+        {
+          "op": "add",
+          "target": "save.reflex",
+          "value": 2,
+          "when": "for 10 rounds"
+        },
+        {
+          "op": "add",
+          "target": "movement.speedFeet",
+          "value": 10,
+          "when": "for 10 rounds"
+        },
+        {
+          "op": "add",
+          "target": "combat.massiveDamageThreshold",
+          "value": 4,
+          "when": "for 10 rounds"
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -2,
+          "when": "per adverse dose during recovery"
+        },
+        {
+          "op": "add",
+          "target": "save.fortitude",
+          "value": -1,
+          "when": "per adverse dose during recovery"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.neutrad",
+      "name": "Neutrad",
+      "kind": "equipment",
+      "source": {
+        "section": "Neutrad",
+        "pdfPages": [
+          70,
+          71
+        ],
+        "printedPages": [
+          69,
+          70
+        ]
+      },
+      "notes": [
+        "Cures radiation poisoning and its effects in 1d4 hours."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.solvaway",
+      "name": "Solvaway",
+      "kind": "equipment",
+      "source": {
+        "section": "Solvaway",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          70
+        ]
+      },
+      "notes": [
+        "One application dissolves hardened tangler compound completely and frees the target."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.sporekill",
+      "name": "Sporekill",
+      "kind": "equipment",
+      "source": {
+        "section": "Sporekill",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          70
+        ]
+      },
+      "notes": [
+        "Cures most diseases and their effects in 1d10 hours. Diseases immune to this item are unaffected."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.card-computer",
+      "name": "Card computer",
+      "kind": "equipment",
+      "source": {
+        "section": "Card computer",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          70
+        ]
+      },
+      "notes": [
+        "A card-sized personal computer that can connect to standard interfaces and displays, including paint-on LCDs."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.morphic-disguise-kit",
+      "name": "Morphic disguise kit",
+      "kind": "equipment",
+      "source": {
+        "section": "Morphic disguise kit",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          70
+        ]
+      },
+      "notes": [
+        "Wearable components can change eye and hair appearance, markings and voice on command. While used, gain +6 equipment bonus to Disguise."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.disguise.check",
+          "value": 6,
+          "when": "while in use",
+          "bonusType": "equipment"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.display-contacts",
+      "name": "Display contacts",
+      "kind": "equipment",
+      "source": {
+        "section": "Display contacts",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          70
+        ]
+      },
+      "notes": [
+        "An eye-mounted semitransparent display that can show any linked computer output. It can host a heads-up display via the multiple-use item gadget."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.advanced-medkit",
+      "name": "Advanced medkit",
+      "kind": "equipment",
+      "source": {
+        "section": "Advanced medkit",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          70
+        ]
+      },
+      "notes": [
+        "Counts as a first aid kit, medical kit and surgery kit. It gives +2 equipment bonus on all Treat Injury checks."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.treat-injury.check",
+          "value": 2,
+          "when": "using this kit",
+          "bonusType": "equipment"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.fast-use-medkit",
+      "name": "Fast-use medkit",
+      "kind": "equipment",
+      "source": {
+        "section": "Fast-use medkit",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          70
+        ]
+      },
+      "notes": [
+        "Functions as a first aid kit and medical kit. It permits Treat Injury as a move action to restore HP, treat disease, stabilize a dying character, or revive a dazed, stunned or unconscious character. It cannot substitute for a surgery kit."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "skill.treat-injury.action",
+          "value": "move",
+          "when": "supported treatment using this kit"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.flash-seal",
+      "name": "Flash-seal",
+      "kind": "equipment",
+      "source": {
+        "section": "Flash-seal",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          70
+        ]
+      },
+      "notes": [
+        "Seals a door to its frame. The sealed door must be destroyed or breached like a wall."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.fusion-torch",
+      "name": "Fusion torch",
+      "kind": "equipment",
+      "source": {
+        "section": "Fusion torch",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          70
+        ]
+      },
+      "notes": [
+        "Deals 3d10 damage per round to immobile objects or 1d10 when used as an improvised weapon."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "equipment.damage",
+          "value": "3d10",
+          "when": "per round against an immobile object"
+        },
+        {
+          "op": "set",
+          "target": "equipment.damage",
+          "value": "1d10",
+          "when": "as an improvised weapon"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.intellipicks",
+      "name": "Intellipicks",
+      "kind": "equipment",
+      "source": {
+        "section": "Intellipicks",
+        "pdfPages": [
+          72
+        ],
+        "printedPages": [
+          71
+        ]
+      },
+      "notes": [
+        "Use an effective +20 Disable Device modifier on supported locks. Ordinary, mechanical and magnetic locks are supported. Electronic and computerized locks are excluded."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "skill.disable-device.modifier",
+          "value": 20,
+          "when": "using intellipicks on a supported lock"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.jetpack",
+      "name": "Jetpack",
+      "kind": "equipment",
+      "source": {
+        "section": "Jetpack",
+        "pdfPages": [
+          72
+        ],
+        "printedPages": [
+          71
+        ]
+      },
+      "notes": [
+        "Grants flight speed 60 feet with good maneuverability for up to 2 hours. Replacement fuel cells cost purchase DC 10."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "movement.fly.speedFeet",
+          "value": 60,
+          "when": "while fueled and active"
+        },
+        {
+          "op": "set",
+          "target": "movement.fly.maneuverability",
+          "value": "good",
+          "when": "while fueled and active"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.neural-scrambler",
+      "name": "Neural scrambler",
+      "kind": "equipment",
+      "source": {
+        "section": "Neural scrambler",
+        "pdfPages": [
+          72
+        ],
+        "printedPages": [
+          71
+        ]
+      },
+      "notes": [
+        "A restrained wearer takes no actions independently. Another character can command the wearer to move at normal speed. On removal, the wearer lacks memory of the restraint interval."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.personal-plastic-surgery-kit",
+      "name": "Personal plastic surgery kit",
+      "kind": "equipment",
+      "source": {
+        "section": "Personal plastic surgery kit",
+        "pdfPages": [
+          72
+        ],
+        "printedPages": [
+          71
+        ]
+      },
+      "notes": [
+        "A single-use kit that changes facial appearance permanently and may alter eye and hair color. It takes 1 hour to use, during which the subject is unconscious."
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "condition.unconscious",
+          "value": "1 hour",
+          "when": "during use"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.chemicomp-sensor",
+      "name": "Chemicomp sensor",
+      "kind": "equipment",
+      "source": {
+        "section": "Chemicomp sensor",
+        "pdfPages": [
+          72
+        ],
+        "printedPages": [
+          71
+        ]
+      },
+      "notes": [
+        "Gain +10 equipment bonus on Search checks to locate a specific chemical compound."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.search.check",
+          "value": 10,
+          "when": "looking for a chemical compound with this sensor",
+          "bonusType": "equipment"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.geocomp-sensor",
+      "name": "Geocomp sensor",
+      "kind": "equipment",
+      "source": {
+        "section": "Geocomp sensor",
+        "pdfPages": [
+          72
+        ],
+        "printedPages": [
+          71
+        ]
+      },
+      "notes": [
+        "Gain +10 equipment bonus on Search checks to locate a mineral."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.search.check",
+          "value": 10,
+          "when": "looking for a mineral with this sensor",
+          "bonusType": "equipment"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.motion-sensor",
+      "name": "Motion sensor",
+      "kind": "equipment",
+      "source": {
+        "section": "Motion sensor",
+        "pdfPages": [
+          72
+        ],
+        "printedPages": [
+          71
+        ]
+      },
+      "notes": [
+        "Plots motion even through walls and solid surfaces within 100 feet."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "equipment.motionRangeFeet",
+          "value": 100
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.universal-communicator",
+      "name": "Universal communicator",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal communicator",
+        "pdfPages": [
+          72
+        ],
+        "printedPages": [
+          71
+        ]
+      },
+      "notes": [
+        "Supports direct and group audio or visual calls to other unicoms. A data port connects to a computer. Later models can integrate hologram gear."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.violet-rations",
+      "name": "Violet rations",
+      "kind": "equipment",
+      "source": {
+        "section": "Violet rations",
+        "pdfPages": [
+          72
+        ],
+        "printedPages": [
+          71
+        ]
+      },
+      "notes": [
+        "One pill counts as one meal and supplies its nutrients."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "equipment.mealsPerDose",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.hud-software-sensor-link",
+      "name": "HUD software, Sensor Link",
+      "kind": "equipment",
+      "source": {
+        "section": "HUD software, Sensor Link",
+        "pdfPages": [
+          72
+        ],
+        "printedPages": [
+          71
+        ]
+      },
+      "notes": [
+        "A sensor on the character’s person can be operated hands-free as a free action through the HUD. Eligibility — heads-up display only. Purchase DC modifier +1."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "equipment.sensor.useAction",
+          "value": "free",
+          "when": "linked sensor carried by character"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "add",
+          "target": "equipment.purchaseDC",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.hud-software-targeting",
+      "name": "HUD software, Targeting",
+      "kind": "equipment",
+      "source": {
+        "section": "HUD software, Targeting",
+        "pdfPages": [
+          72
+        ],
+        "printedPages": [
+          71
+        ]
+      },
+      "notes": [
+        "Use the linked weapon’s video scope remotely, fire around a corner without ordinary exposure and gain +1 equipment bonus on ranged attacks with that weapon. Eligibility — heads-up display and weapon equipped with a video scope. Purchase DC modifier +2."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.ranged.roll",
+          "value": 1,
+          "when": "using the linked weapon",
+          "bonusType": "equipment"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "add",
+          "target": "equipment.purchaseDC",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.hud-software-vehicle-link",
+      "name": "HUD software, Vehicle Link",
+      "kind": "equipment",
+      "source": {
+        "section": "HUD software, Vehicle Link",
+        "pdfPages": [
+          72
+        ],
+        "printedPages": [
+          71
+        ]
+      },
+      "notes": [
+        "Displays the vehicle computer on the HUD. Gain +1 equipment bonus on Drive and Pilot checks with the linked vehicle. Eligibility — heads-up display and vehicle with an onboard computer. Purchase DC modifier +2."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.drive.check",
+          "value": 1,
+          "when": "using the linked vehicle",
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "skill.pilot.check",
+          "value": 1,
+          "when": "using the linked vehicle",
+          "bonusType": "equipment"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "add",
+          "target": "equipment.purchaseDC",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.self-repairing-equipment",
+      "name": "Self-repairing equipment",
+      "kind": "equipment",
+      "source": {
+        "section": "Self-repairing equipment",
+        "pdfPages": [
+          72
+        ],
+        "printedPages": [
+          71
+        ]
+      },
+      "notes": [
+        "Damaged equipment repairs itself at 1 HP per minute. Eligibility — none. Purchase DC modifier +6."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "equipment.selfRepair.hpPerMinute",
+          "value": 1
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "add",
+          "target": "equipment.purchaseDC",
+          "value": 6
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,878 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - D20 Future Tech.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Fusion Age tabletop equipment on physical PDF 16–19, ending at Progress Level 7 Gear. Existing armor bundle covers Table 1-5 and Stun Shield."
+  },
+  "records": [
+    {
+      "id": "future-tech.table.pl6-splash-weapons",
+      "name": "Table 1-4: PL 6 Explosives and Splash Weapons",
+      "kind": "table",
+      "source": {
+        "section": "Table 1-4: PL 6 Explosives and Splash Weapons",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "columns": [
+        "name",
+        "damage",
+        "critical",
+        "damageType",
+        "burstRadiusFeet",
+        "reflexDC",
+        "rangeIncrementFeet",
+        "size",
+        "weightLb",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Midnighter",
+          "damage": "special",
+          "critical": null,
+          "damageType": null,
+          "burstRadiusFeet": 10,
+          "reflexDC": 15,
+          "rangeIncrementFeet": 10,
+          "size": "tiny",
+          "weightLb": 1,
+          "purchaseDC": 14,
+          "restriction": "Res (+2)"
+        },
+        {
+          "name": "Sleep",
+          "damage": "special",
+          "critical": null,
+          "damageType": null,
+          "burstRadiusFeet": 20,
+          "reflexDC": 15,
+          "rangeIncrementFeet": 10,
+          "size": "tiny",
+          "weightLb": 1,
+          "purchaseDC": 14,
+          "restriction": "Res (+2)"
+        },
+        {
+          "name": "Superadhesive",
+          "damage": "special",
+          "critical": null,
+          "damageType": null,
+          "burstRadiusFeet": null,
+          "reflexDC": 15,
+          "rangeIncrementFeet": 10,
+          "size": "small",
+          "weightLb": 2,
+          "purchaseDC": 15,
+          "restriction": "Res (+2)"
+        },
+        {
+          "name": "Superlube",
+          "damage": "special",
+          "critical": null,
+          "damageType": null,
+          "burstRadiusFeet": 5,
+          "reflexDC": 15,
+          "rangeIncrementFeet": 10,
+          "size": "small",
+          "weightLb": 2,
+          "purchaseDC": 17,
+          "restriction": "Res (+2)"
+        }
+      ],
+      "notes": [
+        "Footnote 1 applies to Special damage in all four rows. Consult the individual descriptions."
+      ]
+    },
+    {
+      "id": "future-tech.table.pl6-equipment",
+      "name": "Table 1-6: PL 6 Equipment",
+      "kind": "table",
+      "source": {
+        "section": "Table 1-6: PL 6 Equipment",
+        "pdfPages": [
+          17
+        ],
+        "printedPages": [
+          16
+        ]
+      },
+      "columns": [
+        "group",
+        "name",
+        "size",
+        "weightLb",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "group": "Chemical and medical",
+          "name": "Equalize",
+          "size": "diminutive",
+          "weightLb": null,
+          "purchaseDC": 6,
+          "restriction": null
+        },
+        {
+          "group": "Chemical and medical",
+          "name": "Prolong",
+          "size": "diminutive",
+          "weightLb": null,
+          "purchaseDC": 9,
+          "restriction": null
+        },
+        {
+          "group": "Chemical and medical",
+          "name": "Refresh",
+          "size": "diminutive",
+          "weightLb": null,
+          "purchaseDC": 6,
+          "restriction": null
+        },
+        {
+          "group": "Chemical and medical",
+          "name": "Rejuve",
+          "size": "diminutive",
+          "weightLb": null,
+          "purchaseDC": 7,
+          "restriction": null
+        },
+        {
+          "group": "Chemical and medical",
+          "name": "Revivall",
+          "size": "diminutive",
+          "weightLb": null,
+          "purchaseDC": 8,
+          "restriction": null
+        },
+        {
+          "group": "Chemical and medical",
+          "name": "Health-Alert",
+          "size": "diminutive",
+          "weightLb": null,
+          "purchaseDC": 7,
+          "restriction": null
+        },
+        {
+          "group": "Chemical and medical",
+          "name": "Hydrate",
+          "size": "diminutive",
+          "weightLb": null,
+          "purchaseDC": 5,
+          "restriction": null
+        },
+        {
+          "group": "Computer",
+          "name": "System smoker",
+          "size": "medium",
+          "weightLb": 5,
+          "purchaseDC": 14,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "group": "Computer",
+          "name": "Wrist-Comp",
+          "size": "tiny",
+          "weightLb": 2,
+          "purchaseDC": 20,
+          "restriction": null
+        },
+        {
+          "group": "Miscellaneous",
+          "name": "Blackout goggles",
+          "size": "tiny",
+          "weightLb": 2,
+          "purchaseDC": 18,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "group": "Miscellaneous",
+          "name": "Jumper pack",
+          "size": "small",
+          "weightLb": 35,
+          "purchaseDC": 15,
+          "restriction": null
+        },
+        {
+          "group": "Miscellaneous",
+          "name": "Microtorch",
+          "size": "tiny",
+          "weightLb": 1,
+          "purchaseDC": 12,
+          "restriction": null
+        },
+        {
+          "group": "Miscellaneous",
+          "name": "Nausea wand",
+          "size": "small",
+          "weightLb": 3,
+          "purchaseDC": 8,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "group": "Miscellaneous",
+          "name": "Piercing panel",
+          "size": "small",
+          "weightLb": 2,
+          "purchaseDC": 13,
+          "restriction": "Res (+2)"
+        },
+        {
+          "group": "Miscellaneous",
+          "name": "Superlube sprayer",
+          "size": "large",
+          "weightLb": 48,
+          "purchaseDC": 15,
+          "restriction": "Res (+2)"
+        },
+        {
+          "group": "Miscellaneous",
+          "name": "Wallcrawler gear",
+          "size": "small",
+          "weightLb": 2,
+          "purchaseDC": 11,
+          "restriction": null
+        },
+        {
+          "group": "Psitech",
+          "name": "Neural blanker",
+          "size": "medium",
+          "weightLb": 3,
+          "purchaseDC": 15,
+          "restriction": "Res (+2)"
+        },
+        {
+          "group": "Psitech",
+          "name": "Psiblocker",
+          "size": "tiny",
+          "weightLb": 1,
+          "purchaseDC": 10,
+          "restriction": "Lic (+1)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future-tech.equipment.jammer-round",
+      "name": "Jammer Round",
+      "kind": "equipment",
+      "source": {
+        "section": "Jammer Round",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "description": "A hit against effective Defense 10 disables devices in the targeted 5-ft. square for 3 rounds.",
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.electric-ketch-all-pole",
+      "name": "Electric Ketch-All Pole",
+      "kind": "equipment",
+      "source": {
+        "section": "Electric Ketch-All Pole",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "description": "A hit can initiate a grapple as a free action without provoking. Pull a held target down without a trip attack roll. Shock as an attack action for 4d6 electrical damage, Fortitude DC 16 half. Reach excludes adjacent targets and works within one size category.",
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.microphone-round",
+      "name": "Microphone Round",
+      "kind": "equipment",
+      "source": {
+        "section": "Microphone Round",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "description": "A game receiver within 100 ft. hears the impact location.",
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.sleep-pistol",
+      "name": "Sleep Pistol",
+      "kind": "equipment",
+      "source": {
+        "section": "Sleep Pistol",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "description": "Living targets in the 5-ft. square make Fortitude DC 15 or are unconscious for 2d4 rounds. Reset distance as a full-round action. Standard distance 40 ft., adjustable from 20 to 60 ft.",
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.surveillance-round",
+      "name": "Surveillance Round",
+      "kind": "equipment",
+      "source": {
+        "section": "Surveillance Round",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "description": "Requires the compatible receiver, with fixed 90-degree field of view and no audio.",
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.laser-bayonet",
+      "name": "Laser Bayonet",
+      "kind": "equipment",
+      "source": {
+        "section": "Laser Bayonet",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "description": "Longarms only. Improvised melee attack at −4 plus 2d6 energy damage. Purchase DC +3.",
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.armorflex",
+      "name": "Armorflex",
+      "kind": "equipment",
+      "source": {
+        "section": "Armorflex",
+        "pdfPages": [
+          16,
+          17
+        ],
+        "printedPages": [
+          15,
+          16
+        ]
+      },
+      "description": "As a move action, reduce equipment Defense by 1, raise maximum Dexterity by 1 and reduce armor penalty magnitude by 1 per step. Stop as soon as equipment Defense or armor penalty reaches zero. Purchase DC +5.",
+      "effects": [],
+      "adjustment": {
+        "action": "move",
+        "equipmentBonus": -1,
+        "maxDexBonus": 1,
+        "armorPenaltyTowardZero": 1,
+        "purchaseDCModifier": 5
+      }
+    },
+    {
+      "id": "future-tech.equipment.blackout-goggles",
+      "name": "Blackout Goggles",
+      "kind": "equipment",
+      "source": {
+        "section": "Blackout Goggles",
+        "pdfPages": [
+          17
+        ],
+        "printedPages": [
+          16
+        ]
+      },
+      "description": "See in black and white up to 60 ft. in total darkness, including midnighter smoke. The stated −4 penalty on Spot and Search does not apply.",
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.equalize",
+      "name": "Equalize",
+      "kind": "equipment",
+      "source": {
+        "section": "Equalize",
+        "pdfPages": [
+          17
+        ],
+        "printedPages": [
+          16
+        ]
+      },
+      "description": "+2 circumstance on Fortitude saves versus hot or cold weather for four hours.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "save.fortitude.roll",
+          "value": 2,
+          "bonusType": "circumstance",
+          "scope": {
+            "against": [
+              "hot weather",
+              "cold weather"
+            ]
+          }
+        }
+      ],
+      "durationHours": 4
+    },
+    {
+      "id": "future-tech.equipment.prolong",
+      "name": "Prolong",
+      "kind": "equipment",
+      "source": {
+        "section": "Prolong",
+        "pdfPages": [
+          17
+        ],
+        "printedPages": [
+          16
+        ]
+      },
+      "description": "Grants Remain Conscious for 30 minutes. Administer before reaching −1 HP.",
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.refresh",
+      "name": "Refresh",
+      "kind": "equipment",
+      "source": {
+        "section": "Refresh",
+        "pdfPages": [
+          17
+        ],
+        "printedPages": [
+          16
+        ]
+      },
+      "description": "Replaces exhausted with fatigued for an hour. Afterward exhausts for four hours during which another dose is ineffective.",
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.rejuve",
+      "name": "Rejuve",
+      "kind": "equipment",
+      "source": {
+        "section": "Rejuve",
+        "pdfPages": [
+          17
+        ],
+        "printedPages": [
+          16
+        ]
+      },
+      "description": "Doubles recovery speed as Stamina.",
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.revivall",
+      "name": "Revivall",
+      "kind": "equipment",
+      "source": {
+        "section": "Revivall",
+        "pdfPages": [
+          17
+        ],
+        "printedPages": [
+          16
+        ]
+      },
+      "description": "Restores an unconscious subject to 1 HP.",
+      "effects": [
+        {
+          "op": "set",
+          "target": "hit-points.current",
+          "value": 1,
+          "when": {
+            "ref": "target.unconscious"
+          }
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.health-alert",
+      "name": "Health-Alert",
+      "kind": "equipment",
+      "source": {
+        "section": "Health-Alert",
+        "pdfPages": [
+          17
+        ],
+        "printedPages": [
+          16
+        ]
+      },
+      "description": "Read HP loss, ability damage and conditions with Knowledge (earth and life sciences) DC 5. Diagnostic computer reads directly. Change frequency with Computer Use DC 25. Paramedic response is 1d4+2 minutes in dense areas, 2d4+10 in average areas, 2d20+20 in sparse areas, and unavailable in wilderness.",
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.hydrate",
+      "name": "Hydrate",
+      "kind": "equipment",
+      "source": {
+        "section": "Hydrate",
+        "pdfPages": [
+          17
+        ],
+        "printedPages": [
+          16
+        ]
+      },
+      "description": "Counts as eight hours of water. More than two capsules per day for more than three days causes 1d4 Constitution damage daily until stopped.",
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.jumper-pack",
+      "name": "Jumper Pack",
+      "kind": "equipment",
+      "source": {
+        "section": "Jumper Pack",
+        "pdfPages": [
+          17,
+          18
+        ],
+        "printedPages": [
+          16,
+          17
+        ]
+      },
+      "description": "Fly at 50 ft. with poor maneuverability, up to 250 ft. before landing. Ten jumps per fuel load. Replacement DC 8.",
+      "effects": [],
+      "flight": {
+        "speedFeet": 50,
+        "maneuverability": "poor",
+        "maximumDistanceFeet": 250,
+        "jumpsPerFuelLoad": 10
+      }
+    },
+    {
+      "id": "future-tech.equipment.microtorch",
+      "name": "Microtorch",
+      "kind": "equipment",
+      "source": {
+        "section": "Microtorch",
+        "pdfPages": [
+          18
+        ],
+        "printedPages": [
+          17
+        ]
+      },
+      "description": "Game damage 2d10 within one inch of surface. Against a creature use a melee touch attack.",
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.nausea-wand",
+      "name": "Nausea Wand",
+      "kind": "equipment",
+      "source": {
+        "section": "Nausea Wand",
+        "pdfPages": [
+          18
+        ],
+        "printedPages": [
+          17
+        ]
+      },
+      "description": "On melee touch, Fortitude DC 15 or nauseated 1d4+1 rounds.",
+      "effects": [],
+      "resolution": {
+        "save": {
+          "kind": "fortitude",
+          "dc": 15
+        },
+        "onFailure": {
+          "condition": "nauseated",
+          "durationRounds": "1d4+1"
+        }
+      }
+    },
+    {
+      "id": "future-tech.equipment.piercing-panel",
+      "name": "Piercing Panel",
+      "kind": "equipment",
+      "source": {
+        "section": "Piercing Panel",
+        "pdfPages": [
+          18
+        ],
+        "printedPages": [
+          17
+        ]
+      },
+      "description": "Place and activate as full-round action. See through 3 in. of nonlead metal or 1 ft. of other material.",
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.superlube-sprayer",
+      "name": "Superlube Sprayer",
+      "kind": "equipment",
+      "source": {
+        "section": "Superlube Sprayer",
+        "pdfPages": [
+          18
+        ],
+        "printedPages": [
+          17
+        ]
+      },
+      "description": "Coat 5-ft. square with an attack action or 10-ft. square with a full-round action. Leaving requires a Balance check or the target falls in place. Crawling grants +5 circumstance.",
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.wallcrawler-gear",
+      "name": "Wallcrawler Gear",
+      "kind": "equipment",
+      "source": {
+        "section": "Wallcrawler Gear",
+        "pdfPages": [
+          18
+        ],
+        "printedPages": [
+          17
+        ]
+      },
+      "description": "+4 equipment to Climb checks. Wearing at least gloves gives +4 equipment on grapple checks to hold.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.climb.check",
+          "value": 4,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "grapple.check",
+          "value": 4,
+          "bonusType": "equipment",
+          "scope": {
+            "purpose": "hold",
+            "requires": "gloves"
+          }
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.graphic-weave",
+      "name": "Graphic Weave",
+      "kind": "equipment",
+      "source": {
+        "section": "Graphic Weave",
+        "pdfPages": [
+          18
+        ],
+        "printedPages": [
+          17
+        ]
+      },
+      "description": "Change appearance as move action. Apparent cut change gives +1 circumstance to Disguise. Color can give +2 circumstance to Hide at GM discretion. Unusual patterns require Computer Use DC 15. Stores six. Purchase DC +1.",
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.system-smoker",
+      "name": "System Smoker",
+      "kind": "equipment",
+      "source": {
+        "section": "System Smoker",
+        "pdfPages": [
+          18
+        ],
+        "printedPages": [
+          17
+        ]
+      },
+      "description": "Fictional Computer Use DC 18 notices a surge. Reflex DC 15 allows disconnection. Failure to disconnect destroys the game computer.",
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.wrist-comp",
+      "name": "Wrist-Comp",
+      "kind": "equipment",
+      "source": {
+        "section": "Wrist-Comp",
+        "pdfPages": [
+          18
+        ],
+        "printedPages": [
+          17
+        ]
+      },
+      "description": "Small display imposes −1 on Computer Use.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.computer-use.check",
+          "value": -1
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.holographic-display",
+      "name": "Holographic Display",
+      "kind": "equipment",
+      "source": {
+        "section": "Holographic Display",
+        "pdfPages": [
+          18
+        ],
+        "printedPages": [
+          17
+        ]
+      },
+      "description": "+2 equipment on Computer Use. Purchase DC +3.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.computer-use.check",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.satellite-imagery-receiver",
+      "name": "Satellite Imagery Receiver",
+      "kind": "equipment",
+      "source": {
+        "section": "Satellite Imagery Receiver",
+        "pdfPages": [
+          19
+        ],
+        "printedPages": [
+          18
+        ]
+      },
+      "description": "Exterior imagery subject to line of sight and normally up to a 20-minute window. Access without required game credentials calls for Computer Use DC 15. Purchase DC +5.",
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.softscreen-monitor",
+      "name": "Softscreen Monitor",
+      "kind": "equipment",
+      "source": {
+        "section": "Softscreen Monitor",
+        "pdfPages": [
+          19
+        ],
+        "printedPages": [
+          18
+        ]
+      },
+      "description": "Collapsible display. Incompatible with holographic displays. Purchase DC +4.",
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.surveillance-round-receiver",
+      "name": "Surveillance Round Receiver",
+      "kind": "equipment",
+      "source": {
+        "section": "Surveillance Round Receiver",
+        "pdfPages": [
+          19
+        ],
+        "printedPages": [
+          18
+        ]
+      },
+      "description": "Displays compatible game-round images. Purchase DC +1.",
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.trajectory-detector",
+      "name": "Trajectory Detector",
+      "kind": "equipment",
+      "source": {
+        "section": "Trajectory Detector",
+        "pdfPages": [
+          19
+        ],
+        "printedPages": [
+          18
+        ]
+      },
+      "description": "+2 equipment to Spot per shot for locating the attack origin. Purchase DC +2.",
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.neural-blanker",
+      "name": "Neural Blanker",
+      "kind": "equipment",
+      "source": {
+        "section": "Neural Blanker",
+        "pdfPages": [
+          19
+        ],
+        "printedPages": [
+          18
+        ]
+      },
+      "description": "Will DC 15 or stunned 1d4+1 rounds.",
+      "effects": [],
+      "resolution": {
+        "save": {
+          "kind": "will",
+          "dc": 15
+        },
+        "onFailure": {
+          "condition": "stunned",
+          "durationRounds": "1d4+1"
+        }
+      }
+    },
+    {
+      "id": "future-tech.equipment.psiblocker",
+      "name": "Psiblocker",
+      "kind": "equipment",
+      "source": {
+        "section": "Psiblocker",
+        "pdfPages": [
+          19
+        ],
+        "printedPages": [
+          18
+        ]
+      },
+      "description": "Power resistance 10. The manifester rolls d20 + psionic class level.",
+      "effects": [],
+      "powerResistance": 10
+    },
+    {
+      "id": "future-tech.equipment.psychic-converter",
+      "name": "Psychic Converter",
+      "kind": "equipment",
+      "source": {
+        "section": "Psychic Converter",
+        "pdfPages": [
+          19
+        ],
+        "printedPages": [
+          18
+        ]
+      },
+      "description": "Electrically powered items only. Stores 10 power points. Transfer takes a full-round action. Each use consumes 1 point, or 1 point per two minutes sustained. Purchase DC +2.",
+      "effects": []
+    }
+  ]
+}

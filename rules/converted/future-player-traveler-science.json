@@ -1,0 +1,1063 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Future.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Traveler Science, physical PDF 99–108."
+  },
+  "records": [
+    {
+      "id": "future.rule.traveler-meteoroids",
+      "name": "Meteoroids",
+      "kind": "rule",
+      "source": {
+        "section": "Meteoroids",
+        "pdfPages": [
+          99,
+          100
+        ],
+        "printedPages": [
+          98,
+          99
+        ]
+      },
+      "notes": [
+        "Each encounter roll covers 24 hours. Detect an incoming meteoroid with a sensor system and a Computer Use check. Detection allows interception. A mobile ship or station can attempt the listed Pilot check to avoid it."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.table.traveler-table-6-1-meteoroid-encounters",
+      "name": "Table 6-1 — Meteoroid Encounters",
+      "kind": "table",
+      "source": {
+        "section": "Table 6-1 — Meteoroid Encounters",
+        "pdfPages": [
+          100
+        ],
+        "printedPages": [
+          99
+        ]
+      },
+      "columns": [
+        "roll",
+        "size",
+        "collisionDamage",
+        "computerUseDC",
+        "pilotDC",
+        "defense",
+        "hardness",
+        "hitPoints"
+      ],
+      "rows": [
+        {
+          "roll": "01–75",
+          "size": "No meteoroid",
+          "collisionDamage": null,
+          "computerUseDC": null,
+          "pilotDC": null,
+          "defense": null,
+          "hardness": null,
+          "hitPoints": null
+        },
+        {
+          "roll": "76–80",
+          "size": "Diminutive",
+          "collisionDamage": "1d6",
+          "computerUseDC": 35,
+          "pilotDC": 5,
+          "defense": 9,
+          "hardness": 8,
+          "hitPoints": 15
+        },
+        {
+          "roll": "81–85",
+          "size": "Tiny",
+          "collisionDamage": "2d6",
+          "computerUseDC": 30,
+          "pilotDC": 10,
+          "defense": 7,
+          "hardness": 8,
+          "hitPoints": 30
+        },
+        {
+          "roll": "86–88",
+          "size": "Small",
+          "collisionDamage": "3d6",
+          "computerUseDC": 25,
+          "pilotDC": 15,
+          "defense": 6,
+          "hardness": 8,
+          "hitPoints": 90
+        },
+        {
+          "roll": "89–91",
+          "size": "Medium",
+          "collisionDamage": "4d6",
+          "computerUseDC": 20,
+          "pilotDC": 20,
+          "defense": 5,
+          "hardness": 8,
+          "hitPoints": 225
+        },
+        {
+          "roll": "92–94",
+          "size": "Large",
+          "collisionDamage": "1d6×5",
+          "computerUseDC": 15,
+          "pilotDC": 25,
+          "defense": 4,
+          "hardness": 8,
+          "hitPoints": 1125
+        },
+        {
+          "roll": "95–97",
+          "size": "Huge",
+          "collisionDamage": "3d6×5",
+          "computerUseDC": 10,
+          "pilotDC": 30,
+          "defense": 3,
+          "hardness": 8,
+          "hitPoints": 4500
+        },
+        {
+          "roll": "98–99",
+          "size": "Gargantuan",
+          "collisionDamage": "6d6×5",
+          "computerUseDC": 5,
+          "pilotDC": 35,
+          "defense": 1,
+          "hardness": 8,
+          "hitPoints": 9000
+        },
+        {
+          "roll": "100",
+          "size": "Colossal",
+          "collisionDamage": "12d6×5",
+          "computerUseDC": 0,
+          "pilotDC": 40,
+          "defense": -3,
+          "hardness": 8,
+          "hitPoints": 36000
+        }
+      ],
+      "notes": [
+        "¹ Collision damage applies to both the meteoroid and what it strikes."
+      ]
+    },
+    {
+      "id": "future.rule.traveler-atmospheric-reentry",
+      "name": "Atmospheric reentry",
+      "kind": "rule",
+      "source": {
+        "section": "Atmospheric reentry",
+        "pdfPages": [
+          100
+        ],
+        "printedPages": [
+          99
+        ]
+      },
+      "notes": [
+        "Reentry takes 1d10+20 rounds with a DC 20 Pilot check each round. Success deals 3d6 fire damage that round. A normal failure gives too shallow an angle, deals 6d6 fire damage and adds no progress. Failure by 5 or more gives too steep an angle, deals 10d6 fire damage and counts as two rounds of progress. A bad angle’s damage persists until corrected by a successful check. During the hottest descent, plasma blocks radio."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.reentry.pilotDC",
+          "value": 20
+        }
+      ],
+      "parameters": {
+        "requiredRounds": "1d10+20",
+        "successfulDamage": "3d6",
+        "shallowDamage": "6d6",
+        "steepDamage": "10d6"
+      }
+    },
+    {
+      "id": "future.rule.traveler-realistic-travel",
+      "name": "Realistic travel",
+      "kind": "rule",
+      "source": {
+        "section": "Realistic travel",
+        "pdfPages": [
+          100,
+          101
+        ],
+        "printedPages": [
+          99,
+          100
+        ]
+      },
+      "notes": [
+        "Crewed travel at PL 5 is limited to orbital or lunar missions under the realistic option. PL 6 supports interplanetary journeys. The table uses average distances and travel times vary with orbital positions. Realistic interstellar travel is much slower than light."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.table.traveler-table-6-2-realistic-travel-times",
+      "name": "Table 6-2 — Realistic Travel Times",
+      "kind": "table",
+      "source": {
+        "section": "Table 6-2 — Realistic Travel Times",
+        "pdfPages": [
+          101
+        ],
+        "printedPages": [
+          100
+        ]
+      },
+      "columns": [
+        "distance",
+        "pl5",
+        "pl6",
+        "pl7",
+        "pl8",
+        "pl9",
+        "lightSpeed"
+      ],
+      "rows": [
+        {
+          "distance": "Earth–Moon (240,000 mi.)",
+          "pl5": "40 hr",
+          "pl6": "8 hr",
+          "pl7": "2 hr",
+          "pl8": "1.96 min",
+          "pl9": "9.2 s",
+          "lightSpeed": "1.29 s"
+        },
+        {
+          "distance": "Earth–Sun (1 AU, 93,000,000 mi.)",
+          "pl5": "645.8 d",
+          "pl6": "129.2 d",
+          "pl7": "32.3 d",
+          "pl8": "12.6 hr",
+          "pl9": "59.3 min",
+          "lightSpeed": "8.3 min"
+        },
+        {
+          "distance": "Earth–Mercury (56,950,000 mi.)",
+          "pl5": "395.5 d",
+          "pl6": "79.1 d",
+          "pl7": "19.8 d",
+          "pl8": "7.7 hr",
+          "pl9": "36.4 min",
+          "lightSpeed": "5.1 min"
+        },
+        {
+          "distance": "Earth–Venus (26,040,000 mi.)",
+          "pl5": "180.8 d",
+          "pl6": "36.2 d",
+          "pl7": "9.04 d",
+          "pl8": "3.5 hr",
+          "pl9": "16.6 min",
+          "lightSpeed": "2.33 min"
+        },
+        {
+          "distance": "Earth–Mars (48,360,000 mi.)",
+          "pl5": "335.8 d",
+          "pl6": "67.2 d",
+          "pl7": "16.8 d",
+          "pl8": "6.6 hr",
+          "pl9": "30.7 min",
+          "lightSpeed": "4.3 min"
+        },
+        {
+          "distance": "Earth–Jupiter (390,600,000 mi.)",
+          "pl5": "7.43 yr",
+          "pl6": "1.49 yr",
+          "pl7": "135.6 d",
+          "pl8": "2.2 d",
+          "pl9": "4.2 hr",
+          "lightSpeed": "35 min"
+        },
+        {
+          "distance": "Earth–Saturn (704,940,000 mi.)",
+          "pl5": "13.4 yr",
+          "pl6": "2.68 yr",
+          "pl7": "244.8 d",
+          "pl8": "4 d",
+          "pl9": "7.5 hr",
+          "lightSpeed": "63.2 min"
+        },
+        {
+          "distance": "Earth–Uranus (1,687,020,000 mi.)",
+          "pl5": "32.1 yr",
+          "pl6": "6.42 yr",
+          "pl7": "1.6 yr",
+          "pl8": "9.5 d",
+          "pl9": "18 hr",
+          "lightSpeed": "2.52 hr"
+        },
+        {
+          "distance": "Earth–Neptune (2,715,600,000 mi.)",
+          "pl5": "51.67 yr",
+          "pl6": "10.33 yr",
+          "pl7": "2.58 yr",
+          "pl8": "15.4 d",
+          "pl9": "1.2 d",
+          "lightSpeed": "4.1 hr"
+        },
+        {
+          "distance": "Earth–Pluto (3,574,920,000 mi.)",
+          "pl5": "68.02 yr",
+          "pl6": "13.6 yr",
+          "pl7": "3.4 yr",
+          "pl8": "20.2 d",
+          "pl9": "1.6 d",
+          "lightSpeed": "5.33 hr"
+        },
+        {
+          "distance": "1 light year (5,865,696,000,000 mi.)",
+          "pl5": "111,600 yr",
+          "pl6": "22,320 yr",
+          "pl7": "5,580 yr",
+          "pl8": "91 yr",
+          "pl9": "7.14 yr",
+          "lightSpeed": "1 yr"
+        },
+        {
+          "distance": "Sun–Alpha Centauri (4.4 light years)",
+          "pl5": "491,040 yr",
+          "pl6": "98,208 yr",
+          "pl7": "24,552 yr",
+          "pl8": "400 yr",
+          "pl9": "31.4 yr",
+          "lightSpeed": "4.4 yr"
+        }
+      ],
+      "notes": [
+        "¹ PL 8 speed 2,046 miles per second (1.1% light speed). ² PL 9 speed 26,040 miles per second (14% light speed)."
+      ]
+    },
+    {
+      "id": "future.rule.traveler-time-dilation",
+      "name": "Time dilation",
+      "kind": "rule",
+      "source": {
+        "section": "Time dilation",
+        "pdfPages": [
+          101,
+          102
+        ],
+        "printedPages": [
+          100,
+          101
+        ]
+      },
+      "notes": [
+        "Multiply time aboard by the dilation factor for elapsed time outside. Divide elapsed outside time by the same factor for time aboard. At 70% light speed, ten hours aboard is fourteen outside; ten hours outside is about 7.1 aboard."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.table.traveler-table-6-3-time-dilation",
+      "name": "Table 6-3 — Time Dilation",
+      "kind": "table",
+      "source": {
+        "section": "Table 6-3 — Time Dilation",
+        "pdfPages": [
+          101
+        ],
+        "printedPages": [
+          100
+        ]
+      },
+      "columns": [
+        "milesPerSecond",
+        "auPerHour",
+        "percentLightSpeed",
+        "dilation"
+      ],
+      "rows": [
+        {
+          "milesPerSecond": 2046,
+          "auPerHour": 0.18,
+          "percentLightSpeed": 1.1,
+          "dilation": 1.0003
+        },
+        {
+          "milesPerSecond": 26040,
+          "auPerHour": 1,
+          "percentLightSpeed": 14,
+          "dilation": 1.01
+        },
+        {
+          "milesPerSecond": 52080,
+          "auPerHour": 2,
+          "percentLightSpeed": 28,
+          "dilation": 1.04
+        },
+        {
+          "milesPerSecond": 78120,
+          "auPerHour": 3,
+          "percentLightSpeed": 42,
+          "dilation": 1.1
+        },
+        {
+          "milesPerSecond": 104160,
+          "auPerHour": 4,
+          "percentLightSpeed": 56,
+          "dilation": 1.2
+        },
+        {
+          "milesPerSecond": 130200,
+          "auPerHour": 5,
+          "percentLightSpeed": 70,
+          "dilation": 1.4
+        },
+        {
+          "milesPerSecond": 154380,
+          "auPerHour": 6,
+          "percentLightSpeed": 83,
+          "dilation": 1.8
+        },
+        {
+          "milesPerSecond": 167400,
+          "auPerHour": 6.5,
+          "percentLightSpeed": 90,
+          "dilation": 2.3
+        },
+        {
+          "milesPerSecond": 180420,
+          "auPerHour": 7,
+          "percentLightSpeed": 97,
+          "dilation": 3.9
+        },
+        {
+          "milesPerSecond": 182466,
+          "auPerHour": 7.1,
+          "percentLightSpeed": 98.1,
+          "dilation": 5.1
+        },
+        {
+          "milesPerSecond": 185981,
+          "auPerHour": 7.239,
+          "percentLightSpeed": 99.99,
+          "dilation": 60.2
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.rule.traveler-jump-gate-and-jump-holes",
+      "name": "Jump gate and jump holes",
+      "kind": "rule",
+      "source": {
+        "section": "Jump gate and jump holes",
+        "pdfPages": [
+          102,
+          103
+        ],
+        "printedPages": [
+          101,
+          102
+        ]
+      },
+      "notes": [
+        "A PL 7 jump gate reduces effective travel distance by 1,000 and avoids time dilation. Fixed gates are one-way to one destination. DC 35 Navigate to align a gate. Failure by 5 or more destroys it. Gate purchase DC 75, Licensed (+1). Typical passage purchase DC is the distance in miles divided by 1,000,000.",
+        "Sidebar — Jump Holes. Natural jump holes behave like gates. Roll d% each hour in transit. On 100 the hole collapses and ships enter normal space. Use the percentage of the journey remaining and real-space distance to locate each ship."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "travel.jumpGate.navigateDC",
+          "value": 35
+        }
+      ],
+      "parameters": {
+        "distanceDivisor": 1000,
+        "purchaseDC": 75,
+        "passageMilesPerPurchaseDC": 1000000
+      }
+    },
+    {
+      "id": "future.rule.traveler-jump-network-and-jump-drive",
+      "name": "Jump network and jump drive",
+      "kind": "rule",
+      "source": {
+        "section": "Jump network and jump drive",
+        "pdfPages": [
+          103
+        ],
+        "printedPages": [
+          102
+        ]
+      },
+      "notes": [
+        "PL 8 network gates can serve as entries or exits and allow round trips. Purchase DC 75 per gate, Licensed (+1). A PL 9 jump drive creates a temporary wormhole. A ship in jump space may continue or deactivate its drive. To change course, exit, set the new course and reengage. Purchase DC 25 plus half the starship’s base purchase DC."
+      ],
+      "effects": [],
+      "parameters": {
+        "gatePurchaseDC": 75,
+        "driveBasePurchaseDC": 25,
+        "driveShipBasePurchaseDCFraction": 0.5
+      }
+    },
+    {
+      "id": "future.table.traveler-table-6-5-jump-drive-recharge-time",
+      "name": "Table 6-5 — Jump Drive Recharge Time",
+      "kind": "table",
+      "source": {
+        "section": "Table 6-5 — Jump Drive Recharge Time",
+        "pdfPages": [
+          103
+        ],
+        "printedPages": [
+          102
+        ]
+      },
+      "columns": [
+        "shipSize",
+        "hours"
+      ],
+      "rows": [
+        {
+          "shipSize": "Huge",
+          "hours": 8
+        },
+        {
+          "shipSize": "Gargantuan",
+          "hours": 2
+        },
+        {
+          "shipSize": "Colossal",
+          "hours": 1
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.rule.traveler-fantastic-travel",
+      "name": "Fantastic travel",
+      "kind": "rule",
+      "source": {
+        "section": "Fantastic travel",
+        "pdfPages": [
+          102,
+          103
+        ],
+        "printedPages": [
+          101,
+          102
+        ]
+      },
+      "notes": [
+        "Divide the light-speed travel time by the drive’s light-speed factor. The Spatial Compressor travels instantly between star systems."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.table.traveler-table-6-4-fantastic-travel-times",
+      "name": "Table 6-4 — Fantastic Travel Times",
+      "kind": "table",
+      "source": {
+        "section": "Table 6-4 — Fantastic Travel Times",
+        "pdfPages": [
+          102
+        ],
+        "printedPages": [
+          101
+        ]
+      },
+      "columns": [
+        "distance",
+        "factor05",
+        "factor075",
+        "factor1",
+        "factor5",
+        "factor10",
+        "factor15",
+        "factor25"
+      ],
+      "rows": [
+        {
+          "distance": "Earth–Moon (240,000 mi.)",
+          "factor05": "2.58 s",
+          "factor075": "1.72 s",
+          "factor1": "1.29 s",
+          "factor5": "0.26 s",
+          "factor10": "0.13 s",
+          "factor15": "0.09 s",
+          "factor25": "0.05 s"
+        },
+        {
+          "distance": "Earth–Sun (1 AU, 93,000,000 mi.)",
+          "factor05": "16.6 min",
+          "factor075": "11.07 min",
+          "factor1": "8.3 min",
+          "factor5": "1.66 min",
+          "factor10": "49.8 s",
+          "factor15": "33.2 s",
+          "factor25": "19.9 s"
+        },
+        {
+          "distance": "Earth–Mercury (56,950,000 mi.)",
+          "factor05": "10.2 min",
+          "factor075": "6.8 min",
+          "factor1": "5.1 min",
+          "factor5": "1.02 min",
+          "factor10": "30.6 s",
+          "factor15": "20.4 s",
+          "factor25": "12.2 s"
+        },
+        {
+          "distance": "Earth–Venus (26,040,000 mi.)",
+          "factor05": "4.66 min",
+          "factor075": "3.11 min",
+          "factor1": "2.33 min",
+          "factor5": "28.2 s",
+          "factor10": "14.1 s",
+          "factor15": "9.4 s",
+          "factor25": "5.6 s"
+        },
+        {
+          "distance": "Earth–Mars (48,360,000 mi.)",
+          "factor05": "8.6 min",
+          "factor075": "5.7 min",
+          "factor1": "4.3 min",
+          "factor5": "51.6 s",
+          "factor10": "25.8 s",
+          "factor15": "17.2 s",
+          "factor25": "10.3 s"
+        },
+        {
+          "distance": "Earth–Jupiter (390,600,000 mi.)",
+          "factor05": "70 min",
+          "factor075": "46.7 min",
+          "factor1": "35 min",
+          "factor5": "7 min",
+          "factor10": "3.5 min",
+          "factor15": "2.3 min",
+          "factor25": "1.4 min"
+        },
+        {
+          "distance": "Earth–Saturn (704,940,000 mi.)",
+          "factor05": "126.4 min",
+          "factor075": "84.3 min",
+          "factor1": "63.2 min",
+          "factor5": "12.6 min",
+          "factor10": "6.3 min",
+          "factor15": "4.2 min",
+          "factor25": "2.5 min"
+        },
+        {
+          "distance": "Earth–Uranus (1,687,020,000 mi.)",
+          "factor05": "302.4 min",
+          "factor075": "201.6 min",
+          "factor1": "151.2 min",
+          "factor5": "30.2 min",
+          "factor10": "15.1 min",
+          "factor15": "10.1 min",
+          "factor25": "6.05 min"
+        },
+        {
+          "distance": "Earth–Neptune (2,715,600,000 mi.)",
+          "factor05": "486.6 min",
+          "factor075": "324.4 min",
+          "factor1": "243.3 min",
+          "factor5": "48.7 min",
+          "factor10": "24.4 min",
+          "factor15": "16.2 min",
+          "factor25": "9.7 min"
+        },
+        {
+          "distance": "Earth–Pluto (3,574,920,000 mi.)",
+          "factor05": "640 min",
+          "factor075": "426.67 min",
+          "factor1": "320 min",
+          "factor5": "64 min",
+          "factor10": "32 min",
+          "factor15": "21.3 min",
+          "factor25": "12.8 min"
+        },
+        {
+          "distance": "1 light year (5,865,696,000,000 mi.)",
+          "factor05": "2 yr",
+          "factor075": "1.33 yr",
+          "factor1": "1.0 yr",
+          "factor5": "2.4 mo",
+          "factor10": "1.2 mo",
+          "factor15": "0.8 mo",
+          "factor25": "0.48 mo"
+        },
+        {
+          "distance": "Sun–Alpha Centauri (4.4 light years)",
+          "factor05": "8.8 yr",
+          "factor075": "5.87 yr",
+          "factor1": "4.4 yr",
+          "factor5": "10.56 mo",
+          "factor10": "5.28 mo",
+          "factor15": "3.53 mo",
+          "factor25": "2.1 mo"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.table.traveler-table-6-6-faster-than-light-engines",
+      "name": "Table 6-6 — Faster-Than-Light Engines",
+      "kind": "table",
+      "source": {
+        "section": "Table 6-6 — Faster-Than-Light Engines",
+        "pdfPages": [
+          103
+        ],
+        "printedPages": [
+          102
+        ]
+      },
+      "columns": [
+        "progressLevel",
+        "engine",
+        "minimumShipSize",
+        "factor"
+      ],
+      "rows": [
+        {
+          "progressLevel": 6,
+          "engine": "Fusion torch",
+          "minimumShipSize": "Gargantuan",
+          "factor": 0.5
+        },
+        {
+          "progressLevel": 6,
+          "engine": "Ion engine",
+          "minimumShipSize": "Huge",
+          "factor": 0.75
+        },
+        {
+          "progressLevel": 6,
+          "engine": "Photon sails",
+          "minimumShipSize": "Gargantuan",
+          "factor": 1
+        },
+        {
+          "progressLevel": 7,
+          "engine": "Induction engine",
+          "minimumShipSize": "Huge",
+          "factor": 5
+        },
+        {
+          "progressLevel": 7,
+          "engine": "Particle impulse engine",
+          "minimumShipSize": "Gargantuan",
+          "factor": 10
+        },
+        {
+          "progressLevel": 8,
+          "engine": "Gravitic redirector",
+          "minimumShipSize": "Colossal",
+          "factor": 25
+        },
+        {
+          "progressLevel": 8,
+          "engine": "Inertial flux engine",
+          "minimumShipSize": "Gargantuan",
+          "factor": 15
+        },
+        {
+          "progressLevel": 9,
+          "engine": "Spatial compressor",
+          "minimumShipSize": "Colossal",
+          "factor": null
+        }
+      ],
+      "notes": [
+        "¹ The spatial compressor’s special speed is instantaneous between star systems."
+      ]
+    },
+    {
+      "id": "future.rule.traveler-transport-booth",
+      "name": "Transport booth",
+      "kind": "rule",
+      "source": {
+        "section": "Transport booth",
+        "pdfPages": [
+          103,
+          104
+        ],
+        "printedPages": [
+          102,
+          103
+        ]
+      },
+      "notes": [
+        "At PL 8 a booth carries one Medium creature or Huge object to another booth. Radio reaches 240,000 miles. Laser reaches any distance at 8 AU/hour. Mass and drive transceivers each reach 1,000 AU, nearly instantly. An ansible makes the trip effectively unlimited and instantaneous.",
+        "Without a clear signal, a creature must save at Fortitude DC 20. Failure drops it to −1 HP and dying. Success still deals 2d4 Constitution damage. Either way it arrives. Purchase DC 31 plus the communication modifier, Licensed (+1)."
+      ],
+      "effects": [],
+      "parameters": {
+        "unclearSignalFortitudeDC": 20,
+        "successConstitutionDamage": "2d4",
+        "failureHitPoints": -1,
+        "basePurchaseDC": 31
+      }
+    },
+    {
+      "id": "future.table.traveler-table-6-7-transport-booth-purchase-dc-modifiers",
+      "name": "Table 6-7 — Transport Booth Purchase DC Modifiers",
+      "kind": "table",
+      "source": {
+        "section": "Table 6-7 — Transport Booth Purchase DC Modifiers",
+        "pdfPages": [
+          104
+        ],
+        "printedPages": [
+          103
+        ]
+      },
+      "columns": [
+        "progressLevel",
+        "communication",
+        "purchaseDCModifier"
+      ],
+      "rows": [
+        {
+          "progressLevel": 5,
+          "communication": "Radio transceiver",
+          "purchaseDCModifier": 0
+        },
+        {
+          "progressLevel": 6,
+          "communication": "Laser transceiver",
+          "purchaseDCModifier": 3
+        },
+        {
+          "progressLevel": 7,
+          "communication": "Mass transceiver",
+          "purchaseDCModifier": 5
+        },
+        {
+          "progressLevel": 8,
+          "communication": "Drive transceiver",
+          "purchaseDCModifier": 8
+        },
+        {
+          "progressLevel": 9,
+          "communication": "Ansible",
+          "purchaseDCModifier": 13
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.rule.traveler-transportal-and-transport-disk",
+      "name": "Transportal and transport disk",
+      "kind": "rule",
+      "source": {
+        "section": "Transportal and transport disk",
+        "pdfPages": [
+          104
+        ],
+        "printedPages": [
+          103
+        ]
+      },
+      "notes": [
+        "PL 8 Transportals link to other portals. Activation lasts several minutes and recharge takes about 30 minutes. Fortitude DC 15 or shaken for 1d6 rounds on arrival. Purchase DC 58, Licensed (+1).",
+        "PL 9 transport disks need no receiving station. Use Navigate with sensors or take −20. Failure by 10 or less sends the traveler 1d100 miles off target. Failure by 11 or more puts the traveler in solid matter 1d100 miles off target, dealing 20d6 to living creatures (Fortitude DC 20 halves) and leaving them trapped. Inbound retrieval instead uses Computer Use and is limited by sensors. Purchase DC 52, Restricted (+2)."
+      ],
+      "effects": [],
+      "parameters": {
+        "portalFortitudeDC": 15,
+        "portalRechargeMinutes": 30,
+        "diskNoSensorsNavigateModifier": -20,
+        "diskSolidMatterDamage": "20d6",
+        "diskSolidMatterFortitudeDC": 20
+      }
+    },
+    {
+      "id": "future.table.traveler-table-6-8-check-dcs-for-transport-disks",
+      "name": "Table 6-8 — Check DCs for Transport Disks",
+      "kind": "table",
+      "source": {
+        "section": "Table 6-8 — Check DCs for Transport Disks",
+        "pdfPages": [
+          104
+        ],
+        "printedPages": [
+          103
+        ]
+      },
+      "columns": [
+        "distance",
+        "navigateDC",
+        "computerUseDC"
+      ],
+      "rows": [
+        {
+          "distance": "Planetary",
+          "navigateDC": 15,
+          "computerUseDC": 20
+        },
+        {
+          "distance": "Interplanetary",
+          "navigateDC": 20,
+          "computerUseDC": 25
+        },
+        {
+          "distance": "Interstellar",
+          "navigateDC": 25,
+          "computerUseDC": 30
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.rule.traveler-dimensional-travel-hazards",
+      "name": "Dimensional travel hazards",
+      "kind": "rule",
+      "source": {
+        "section": "Dimensional travel hazards",
+        "pdfPages": [
+          105,
+          106
+        ],
+        "printedPages": [
+          104,
+          105
+        ]
+      },
+      "notes": [
+        "Repair a damaged gate in 10 hours with Repair DC 25. Build a replacement power source in 60 hours with Craft (electronic) DC 25. To correct coordinates, download from a working gate with a full-round Computer Use DC 10 check, or reset to the last accurate coordinates in 12 hours with Computer Use DC 25. Ordinary communications may fail across dimensions.",
+        "Unstable gates require Fortitude DC 15. Success stuns for 1d4 rounds. Failure nauseates for 1d4 hours. Failure by 5 or more also deals 2d6 Constitution damage. The traveler arrives at the destination in each case.",
+        "Optional scale variance changes the effective size and its attack and Defense modifiers. Speed factors from Fine to Colossal are ×0.16, ×0.33, ×0.5, ×0.66, ×1, ×1.33, ×2, ×2.66, ×3.33. Move one step per size category along the damage progression 1, 1d2, 1d3, 1d4, 1d6, 1d8, 2d6, 3d6, 4d6, 6d6, 8d6, 12d6. Examples: 2d4 scales down to 1d6 or up to 2d6; 1d10 down to 1d8 or up to 2d6; 1d12 down to 1d8 or up to 3d6."
+      ],
+      "effects": [],
+      "parameters": {
+        "gateRepairDC": 25,
+        "gateRepairHours": 10,
+        "gatePowerCraftDC": 25,
+        "gatePowerCraftHours": 60,
+        "dimensionalStaticFortitudeDC": 15,
+        "speedFactors": [
+          0.16,
+          0.33,
+          0.5,
+          0.66,
+          1,
+          1.33,
+          2,
+          2.66,
+          3.33
+        ]
+      }
+    },
+    {
+      "id": "future.rule.traveler-dimension-gate-generators",
+      "name": "Dimension gate generators",
+      "kind": "rule",
+      "source": {
+        "section": "Dimension gate generators",
+        "pdfPages": [
+          106
+        ],
+        "printedPages": [
+          105
+        ]
+      },
+      "notes": [
+        "Calibrate for 30 minutes with Navigate DC 30 for a known destination or DC 40 for an unknown safe destination. Selecting a stored destination is a move action with no check.",
+        "PL 7: fixed Gargantuan gate, 10-foot aperture, one-way, open one round, 24-hour recharge, purchase DC 54. PL 8: Huge, 200 lb., two people to move, 20-foot aperture, one-way, up to 10 rounds open, 24-hour recharge, five presets, destination-reset Navigate DC 25, purchase DC 48. PL 9: ship-size gates exist, two-way, can remain open indefinitely, 20 presets, Navigate DC 20, purchase DC 46. All are Military (+3)."
+      ],
+      "effects": [],
+      "parameters": {
+        "calibrationMinutes": 30,
+        "knownNavigateDC": 30,
+        "unknownNavigateDC": 40,
+        "variants": [
+          {
+            "pl": 7,
+            "apertureFeet": 10,
+            "openRounds": 1,
+            "rechargeHours": 24,
+            "purchaseDC": 54
+          },
+          {
+            "pl": 8,
+            "apertureFeet": 20,
+            "openRounds": 10,
+            "rechargeHours": 24,
+            "presets": 5,
+            "navigateDC": 25,
+            "purchaseDC": 48
+          },
+          {
+            "pl": 9,
+            "presets": 20,
+            "navigateDC": 20,
+            "purchaseDC": 46
+          }
+        ]
+      }
+    },
+    {
+      "id": "future.rule.traveler-d-drive-dimension-wand-and-transceiver",
+      "name": "D-drive, dimension wand and transceiver",
+      "kind": "rule",
+      "source": {
+        "section": "D-drive, dimension wand and transceiver",
+        "pdfPages": [
+          106
+        ],
+        "printedPages": [
+          105
+        ]
+      },
+      "notes": [
+        "PL 8 D-drive: Colossal ships only, 12-hour recharge and weapons, defensive fields and engines shut down for two hours after a jump, purchase DC 48. PL 9: any size, six-hour recharge, ten-minute system shutdown, DC 44. Military (+3).",
+        "Dimension wand (PL 8–9): gate for one character at a time, stays open until the wand crosses. Recalibrate after use or enter new coordinates. PL 9 stores the last five coordinates. One pound, DC 42, Restricted (+2).",
+        "Dimensional transceiver (PL 8–9): two-way communications. Calibrate known coordinates with a full-round Computer Use DC 15 check. PL 8 Medium, 4 lb.; PL 9 Tiny, 1 lb., five stored coordinates. DC 24, Restricted (+2). Static can interfere."
+      ],
+      "effects": [],
+      "parameters": {
+        "drivePL8RechargeHours": 12,
+        "drivePL9RechargeHours": 6,
+        "drivePL8SystemsOfflineMinutes": 120,
+        "drivePL9SystemsOfflineMinutes": 10,
+        "wandPL9Presets": 5,
+        "transceiverCalibrationDC": 15
+      }
+    },
+    {
+      "id": "future.rule.traveler-time-travel-and-machines",
+      "name": "Time travel and machines",
+      "kind": "rule",
+      "source": {
+        "section": "Time travel and machines",
+        "pdfPages": [
+          107,
+          108
+        ],
+        "printedPages": [
+          106,
+          107
+        ]
+      },
+      "notes": [
+        "Campaign time-travel choices include paradoxes and divergent realities. A fixed-position arrival can place travelers inside an obstruction or in a hazardous location. Appropriate historical Speak Language or Read/Write Language may be necessary. Characters age according to their own elapsed time.",
+        "PL 8 time sphere: crew 2, passengers 0, cargo 120 lb., Defense 6, hardness 5, 24 HP, Huge, purchase DC 65, Illegal (+4). Components DC 36; chassis 12 hours and Craft (mechanical) DC 25; computer 120 hours and Craft (electronic) DC 35. The sphere has its own atmosphere and external sensors.",
+        "PL 9 temporal drive mounts on any ship, DC 60, Military (+3). PL 9 time bridge opens to another time and place, accommodates vehicles through Huge, DC 71, Illegal (+4). Use message drops to arrange retrieval if travelers miss the planned return."
+      ],
+      "effects": [],
+      "parameters": {
+        "spherePurchaseDC": 65,
+        "sphereHitPoints": 24,
+        "sphereCrew": 2,
+        "sphereDefense": 6,
+        "sphereHardness": 5,
+        "drivePurchaseDC": 60,
+        "bridgePurchaseDC": 71
+      }
+    }
+  ]
+}

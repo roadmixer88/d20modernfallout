@@ -1,0 +1,1864 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Future.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Future player cybernetics, physical PDF pages 193–200."
+  },
+  "records": [
+    {
+      "id": "future.rule.cybernetics-availability",
+      "name": "Cybernetics availability",
+      "kind": "rule",
+      "source": {
+        "section": "Cybernetics availability",
+        "pdfPages": [
+          193,
+          194
+        ],
+        "printedPages": [
+          192,
+          193
+        ]
+      },
+      "notes": [
+        "PL 5 chiefly provides replacements or medical regulators. Independently powered attachments and elective enhancements become available at PL 6. PL 7 broadens acceptance and replacement options. At PL 8 some societies favor cybernetic replacements."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.rule.cybernetic-attachments",
+      "name": "Cybernetic attachments",
+      "kind": "rule",
+      "source": {
+        "section": "Cybernetic attachments",
+        "pdfPages": [
+          194
+        ],
+        "printedPages": [
+          193
+        ]
+      },
+      "notes": [
+        "Replacements restore lost function. Enhancements grant or improve abilities. Only living creatures can receive attachments. The normal maximum is 1 + Constitution modifier, minimum 0. For every excess attachment, take one negative level until removed. Each gives −1 to skill checks, ability checks, attack rolls and saves, and loses an effective level or HD on level-based calculations. Also lose one highest-level spell and one highest-level psionic power, if applicable, per excess negative level."
+      ],
+      "effects": [
+        {
+          "target": "character.cybernetics.capacity",
+          "op": "set",
+          "value": {
+            "op": "max",
+            "args": [
+              0,
+              {
+                "op": "sum",
+                "args": [
+                  1,
+                  {
+                    "ref": "ability.con.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "target": "character.negativeLevels",
+          "op": "add",
+          "value": 1,
+          "when": "per counted attachment above capacity"
+        }
+      ]
+    },
+    {
+      "id": "future.rule.building-repairing-installing-and-removing-cybernetics",
+      "name": "Building, repairing, installing and removing cybernetics",
+      "kind": "rule",
+      "source": {
+        "section": "Building, repairing, installing and removing cybernetics",
+        "pdfPages": [
+          194
+        ],
+        "printedPages": [
+          193
+        ]
+      },
+      "notes": [
+        "Craft Cybernetics is required to build an attachment. Repair a disabled or damaged attachment in ten hours with Repair DC 25. Use electrical and mechanical tool kits; take −4 per missing kit. Installing or removing an attachment requires Treat Injury; Cybernetic Surgery avoids the normal check penalty. Improper removal deals 1d4 permanent Constitution drain."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.rule.cybernetic-vulnerabilities",
+      "name": "Cybernetic vulnerabilities",
+      "kind": "rule",
+      "source": {
+        "section": "Cybernetic vulnerabilities",
+        "pdfPages": [
+          194,
+          195
+        ],
+        "printedPages": [
+          193,
+          194
+        ]
+      },
+      "notes": [
+        "A creature with at least one cybernetic attachment takes 50% more damage from electricity attacks unless protected by an anti-shock implant. External attachments can be sundered as worn objects. Internal attachments usually have hit points but no hardness and are not sunder targets. When buying an attachment above its listed PL, reduce purchase DC by 2 per higher PL."
+      ],
+      "effects": [
+        {
+          "target": "character.electricDamageTakenMultiplier",
+          "op": "set",
+          "value": 1.5,
+          "when": "has a cybernetic attachment and no active anti-shock implant"
+        },
+        {
+          "target": "item.purchaseDC",
+          "op": "add",
+          "value": -2,
+          "when": "for each progress level higher than the attachment’s listed PL"
+        }
+      ]
+    },
+    {
+      "id": "future.table.cybernetic-massive-damage-effects",
+      "name": "Cybernetic Massive Damage Effects",
+      "kind": "table",
+      "source": {
+        "section": "Cybernetic Massive Damage Effects",
+        "pdfPages": [
+          195
+        ],
+        "printedPages": [
+          194
+        ]
+      },
+      "columns": [
+        "d100",
+        "effect"
+      ],
+      "rows": [
+        {
+          "d100": "01–30",
+          "effect": "Normal effect"
+        },
+        {
+          "d100": "31–60",
+          "effect": "Attachment disabled"
+        },
+        {
+          "d100": "61–80",
+          "effect": "Normal effect and attachment disabled"
+        },
+        {
+          "d100": "81–100",
+          "effect": "Attachment damaged and side effect"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.rule.cybernetic-massive-damage-procedure",
+      "name": "Cybernetic massive damage procedure",
+      "kind": "rule",
+      "source": {
+        "section": "Cybernetic massive damage procedure",
+        "pdfPages": [
+          195
+        ],
+        "printedPages": [
+          194
+        ]
+      },
+      "notes": [
+        "After failing a Fortitude save against massive damage, roll Table 11-1. Normal effect reduces the character to −1 HP and dying. The GM chooses or rolls a disabled or damaged attachment. A disabled device stops functioning until repaired; a damaged device still works but has a side effect until repaired. The GM selects or rolls the side effect. At character creation a GM may grant an extra action point to a first-level hero who starts with a basic prosthesis or organ without inherent benefits."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.table.cybernetic-side-effects",
+      "name": "Cybernetic Side Effects",
+      "kind": "table",
+      "source": {
+        "section": "Cybernetic Side Effects",
+        "pdfPages": [
+          195
+        ],
+        "printedPages": [
+          194
+        ]
+      },
+      "columns": [
+        "d100",
+        "sideEffect",
+        "mechanic"
+      ],
+      "rows": [
+        {
+          "d100": "01–08",
+          "sideEffect": "Blurred Vision",
+          "mechanic": "20% miss chance on all attacks"
+        },
+        {
+          "d100": "09–17",
+          "sideEffect": "Constant Trembling",
+          "mechanic": "−2 Dexterity-based skill checks"
+        },
+        {
+          "d100": "18–25",
+          "sideEffect": "Cybernetic Rejection",
+          "mechanic": "1d4 Constitution damage per day"
+        },
+        {
+          "d100": "26–34",
+          "sideEffect": "Dizziness",
+          "mechanic": "−1 attack rolls, saves, ability checks and skill checks"
+        },
+        {
+          "d100": "35–42",
+          "sideEffect": "Impaired Hearing",
+          "mechanic": "−2 Listen"
+        },
+        {
+          "d100": "43–50",
+          "sideEffect": "Impaired Vision",
+          "mechanic": "−2 Spot"
+        },
+        {
+          "d100": "51–59",
+          "sideEffect": "Insomnia",
+          "mechanic": "Insufficient rest to heal naturally"
+        },
+        {
+          "d100": "60–67",
+          "sideEffect": "Muscle Cramps",
+          "mechanic": "Half speed"
+        },
+        {
+          "d100": "68–76",
+          "sideEffect": "Muscle Fatigue",
+          "mechanic": "−2 Strength-based skill checks"
+        },
+        {
+          "d100": "77–84",
+          "sideEffect": "Power Surge",
+          "mechanic": "When wounded, Fortitude DC 12 negates shaken for 1 round"
+        },
+        {
+          "d100": "85–93",
+          "sideEffect": "Psychosis",
+          "mechanic": "1d4 Charisma damage per day; coma at 0"
+        },
+        {
+          "d100": "94–100",
+          "sideEffect": "Sensory Overload",
+          "mechanic": "When wounded, Fortitude DC 15 negates stunned for 1 round"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.condition.cybernetic-blurred-vision",
+      "name": "Cybernetic Blurred Vision",
+      "kind": "condition",
+      "source": {
+        "section": "Cybernetic Blurred Vision",
+        "pdfPages": [
+          195
+        ],
+        "printedPages": [
+          194
+        ]
+      },
+      "notes": [
+        "20% miss chance on all attacks"
+      ],
+      "effects": [
+        {
+          "target": "operator.attackMissChance",
+          "op": "set",
+          "value": 0.2
+        }
+      ]
+    },
+    {
+      "id": "future.condition.cybernetic-constant-trembling",
+      "name": "Cybernetic Constant Trembling",
+      "kind": "condition",
+      "source": {
+        "section": "Cybernetic Constant Trembling",
+        "pdfPages": [
+          195
+        ],
+        "printedPages": [
+          194
+        ]
+      },
+      "notes": [
+        "−2 Dexterity-based skill checks"
+      ],
+      "effects": [
+        {
+          "target": "operator.dexteritySkillCheck",
+          "op": "add",
+          "value": -2
+        }
+      ]
+    },
+    {
+      "id": "future.condition.cybernetic-cybernetic-rejection",
+      "name": "Cybernetic Cybernetic Rejection",
+      "kind": "condition",
+      "source": {
+        "section": "Cybernetic Cybernetic Rejection",
+        "pdfPages": [
+          195
+        ],
+        "printedPages": [
+          194
+        ]
+      },
+      "notes": [
+        "1d4 Constitution damage per day"
+      ],
+      "effects": [
+        {
+          "target": "operator.dailyConstitutionDamage",
+          "op": "set",
+          "value": "1d4"
+        }
+      ]
+    },
+    {
+      "id": "future.condition.cybernetic-dizziness",
+      "name": "Cybernetic Dizziness",
+      "kind": "condition",
+      "source": {
+        "section": "Cybernetic Dizziness",
+        "pdfPages": [
+          195
+        ],
+        "printedPages": [
+          194
+        ]
+      },
+      "notes": [
+        "−1 attack rolls, saves, ability checks and skill checks"
+      ],
+      "effects": [
+        {
+          "target": "operator.attackRoll",
+          "op": "add",
+          "value": -1
+        },
+        {
+          "target": "operator.saves",
+          "op": "add",
+          "value": -1
+        },
+        {
+          "target": "operator.abilityCheck",
+          "op": "add",
+          "value": -1
+        },
+        {
+          "target": "operator.skillCheck",
+          "op": "add",
+          "value": -1
+        }
+      ]
+    },
+    {
+      "id": "future.condition.cybernetic-impaired-hearing",
+      "name": "Cybernetic Impaired Hearing",
+      "kind": "condition",
+      "source": {
+        "section": "Cybernetic Impaired Hearing",
+        "pdfPages": [
+          195
+        ],
+        "printedPages": [
+          194
+        ]
+      },
+      "notes": [
+        "−2 Listen"
+      ],
+      "effects": [
+        {
+          "target": "operator.listen",
+          "op": "add",
+          "value": -2
+        }
+      ]
+    },
+    {
+      "id": "future.condition.cybernetic-impaired-vision",
+      "name": "Cybernetic Impaired Vision",
+      "kind": "condition",
+      "source": {
+        "section": "Cybernetic Impaired Vision",
+        "pdfPages": [
+          195
+        ],
+        "printedPages": [
+          194
+        ]
+      },
+      "notes": [
+        "−2 Spot"
+      ],
+      "effects": [
+        {
+          "target": "operator.spot",
+          "op": "add",
+          "value": -2
+        }
+      ]
+    },
+    {
+      "id": "future.condition.cybernetic-insomnia",
+      "name": "Cybernetic Insomnia",
+      "kind": "condition",
+      "source": {
+        "section": "Cybernetic Insomnia",
+        "pdfPages": [
+          195
+        ],
+        "printedPages": [
+          194
+        ]
+      },
+      "notes": [
+        "Insufficient rest to heal naturally"
+      ],
+      "effects": [
+        {
+          "target": "operator.naturalHealing",
+          "op": "set",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "future.condition.cybernetic-muscle-cramps",
+      "name": "Cybernetic Muscle Cramps",
+      "kind": "condition",
+      "source": {
+        "section": "Cybernetic Muscle Cramps",
+        "pdfPages": [
+          195
+        ],
+        "printedPages": [
+          194
+        ]
+      },
+      "notes": [
+        "Half speed"
+      ],
+      "effects": [
+        {
+          "target": "operator.speedMultiplier",
+          "op": "set",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "id": "future.condition.cybernetic-muscle-fatigue",
+      "name": "Cybernetic Muscle Fatigue",
+      "kind": "condition",
+      "source": {
+        "section": "Cybernetic Muscle Fatigue",
+        "pdfPages": [
+          195
+        ],
+        "printedPages": [
+          194
+        ]
+      },
+      "notes": [
+        "−2 Strength-based skill checks"
+      ],
+      "effects": [
+        {
+          "target": "operator.strengthSkillCheck",
+          "op": "add",
+          "value": -2
+        }
+      ]
+    },
+    {
+      "id": "future.condition.cybernetic-power-surge",
+      "name": "Cybernetic Power Surge",
+      "kind": "condition",
+      "source": {
+        "section": "Cybernetic Power Surge",
+        "pdfPages": [
+          195
+        ],
+        "printedPages": [
+          194
+        ]
+      },
+      "notes": [
+        "When wounded, Fortitude DC 12 negates shaken for 1 round"
+      ],
+      "effects": [
+        {
+          "target": "operator.shakenRounds",
+          "op": "set",
+          "value": 1,
+          "when": "wounded and Fortitude DC 12 fails"
+        }
+      ]
+    },
+    {
+      "id": "future.condition.cybernetic-psychosis",
+      "name": "Cybernetic Psychosis",
+      "kind": "condition",
+      "source": {
+        "section": "Cybernetic Psychosis",
+        "pdfPages": [
+          195
+        ],
+        "printedPages": [
+          194
+        ]
+      },
+      "notes": [
+        "1d4 Charisma damage per day; coma at 0"
+      ],
+      "effects": [
+        {
+          "target": "operator.dailyCharismaDamage",
+          "op": "set",
+          "value": "1d4"
+        },
+        {
+          "target": "operator.inComa",
+          "op": "set",
+          "value": true,
+          "when": "Charisma is 0"
+        }
+      ]
+    },
+    {
+      "id": "future.condition.cybernetic-sensory-overload",
+      "name": "Cybernetic Sensory Overload",
+      "kind": "condition",
+      "source": {
+        "section": "Cybernetic Sensory Overload",
+        "pdfPages": [
+          195
+        ],
+        "printedPages": [
+          194
+        ]
+      },
+      "notes": [
+        "When wounded, Fortitude DC 15 negates stunned for 1 round"
+      ],
+      "effects": [
+        {
+          "target": "operator.stunnedRounds",
+          "op": "set",
+          "value": 1,
+          "when": "wounded and Fortitude DC 15 fails"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.artificial-organ",
+      "name": "Artificial Organ",
+      "kind": "equipment",
+      "source": {
+        "section": "Artificial Organ",
+        "pdfPages": [
+          195
+        ],
+        "printedPages": [
+          194
+        ]
+      },
+      "notes": [
+        "PL 5. Internal. Hardness —, HP 2. Purchase DC 19. Restriction none. Duplicates the function of the replaced body part."
+      ],
+      "effects": [],
+      "cybernetic": {
+        "progressLevel": 5,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 2,
+        "purchaseDC": 19,
+        "restriction": null,
+        "countsTowardCapacity": true,
+        "immuneToMassiveDamageDisable": false
+      }
+    },
+    {
+      "id": "future.equipment.prosthetic-arm",
+      "name": "Prosthetic Arm",
+      "kind": "equipment",
+      "source": {
+        "section": "Prosthetic Arm",
+        "pdfPages": [
+          195
+        ],
+        "printedPages": [
+          194
+        ]
+      },
+      "notes": [
+        "PL 5. External. Hardness 3, HP 5. Purchase DC 17. Restriction none. Duplicates the function of the replaced body part."
+      ],
+      "effects": [],
+      "cybernetic": {
+        "progressLevel": 5,
+        "placement": "External",
+        "hardness": 3,
+        "hitPoints": 5,
+        "purchaseDC": 17,
+        "restriction": null,
+        "countsTowardCapacity": true,
+        "immuneToMassiveDamageDisable": false
+      }
+    },
+    {
+      "id": "future.equipment.prosthetic-leg",
+      "name": "Prosthetic Leg",
+      "kind": "equipment",
+      "source": {
+        "section": "Prosthetic Leg",
+        "pdfPages": [
+          196
+        ],
+        "printedPages": [
+          195
+        ]
+      },
+      "notes": [
+        "PL 5. External. Hardness 3, HP 7. Purchase DC 17. Restriction none. Duplicates the function of the replaced body part."
+      ],
+      "effects": [],
+      "cybernetic": {
+        "progressLevel": 5,
+        "placement": "External",
+        "hardness": 3,
+        "hitPoints": 7,
+        "purchaseDC": 17,
+        "restriction": null,
+        "countsTowardCapacity": true,
+        "immuneToMassiveDamageDisable": false
+      }
+    },
+    {
+      "id": "future.equipment.artificial-organ-upgrade",
+      "name": "Artificial Organ Upgrade",
+      "kind": "equipment",
+      "source": {
+        "section": "Artificial Organ Upgrade",
+        "pdfPages": [
+          196
+        ],
+        "printedPages": [
+          195
+        ]
+      },
+      "notes": [
+        "PL 6. Internal. Hardness —, HP 4. Purchase DC 21. Restriction none. Duplicates the function of the replaced body part. Massive damage cannot disable it."
+      ],
+      "effects": [],
+      "cybernetic": {
+        "progressLevel": 6,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 4,
+        "purchaseDC": 21,
+        "restriction": null,
+        "countsTowardCapacity": true,
+        "immuneToMassiveDamageDisable": true
+      }
+    },
+    {
+      "id": "future.equipment.prosthetic-arm-upgrade",
+      "name": "Prosthetic Arm Upgrade",
+      "kind": "equipment",
+      "source": {
+        "section": "Prosthetic Arm Upgrade",
+        "pdfPages": [
+          196
+        ],
+        "printedPages": [
+          195
+        ]
+      },
+      "notes": [
+        "PL 6. External. Hardness 5, HP 10. Purchase DC 19. Restriction none. Duplicates the function of the replaced body part."
+      ],
+      "effects": [],
+      "cybernetic": {
+        "progressLevel": 6,
+        "placement": "External",
+        "hardness": 5,
+        "hitPoints": 10,
+        "purchaseDC": 19,
+        "restriction": null,
+        "countsTowardCapacity": true,
+        "immuneToMassiveDamageDisable": false
+      }
+    },
+    {
+      "id": "future.equipment.prosthetic-leg-upgrade",
+      "name": "Prosthetic Leg Upgrade",
+      "kind": "equipment",
+      "source": {
+        "section": "Prosthetic Leg Upgrade",
+        "pdfPages": [
+          196
+        ],
+        "printedPages": [
+          195
+        ]
+      },
+      "notes": [
+        "PL 6. External. Hardness 5, HP 15. Purchase DC 19. Restriction none. Duplicates the function of the replaced body part."
+      ],
+      "effects": [],
+      "cybernetic": {
+        "progressLevel": 6,
+        "placement": "External",
+        "hardness": 5,
+        "hitPoints": 15,
+        "purchaseDC": 19,
+        "restriction": null,
+        "countsTowardCapacity": true,
+        "immuneToMassiveDamageDisable": false
+      }
+    },
+    {
+      "id": "future.equipment.advanced-artificial-organ",
+      "name": "Advanced Artificial Organ",
+      "kind": "equipment",
+      "source": {
+        "section": "Advanced Artificial Organ",
+        "pdfPages": [
+          196
+        ],
+        "printedPages": [
+          195
+        ]
+      },
+      "notes": [
+        "PL 7. Internal. Hardness —, HP 4. Purchase DC 24. Restriction none. Duplicates the function of the replaced body part. Massive damage cannot disable it. Does not count toward attachment capacity."
+      ],
+      "effects": [],
+      "cybernetic": {
+        "progressLevel": 7,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 4,
+        "purchaseDC": 24,
+        "restriction": null,
+        "countsTowardCapacity": false,
+        "immuneToMassiveDamageDisable": true
+      }
+    },
+    {
+      "id": "future.equipment.advanced-prosthetic-arm",
+      "name": "Advanced Prosthetic Arm",
+      "kind": "equipment",
+      "source": {
+        "section": "Advanced Prosthetic Arm",
+        "pdfPages": [
+          196
+        ],
+        "printedPages": [
+          195
+        ]
+      },
+      "notes": [
+        "PL 7. External. Hardness 5, HP 10. Purchase DC 22. Restriction none. Duplicates the function of the replaced body part. Does not count toward attachment capacity."
+      ],
+      "effects": [],
+      "cybernetic": {
+        "progressLevel": 7,
+        "placement": "External",
+        "hardness": 5,
+        "hitPoints": 10,
+        "purchaseDC": 22,
+        "restriction": null,
+        "countsTowardCapacity": false,
+        "immuneToMassiveDamageDisable": false
+      }
+    },
+    {
+      "id": "future.equipment.advanced-prosthetic-leg",
+      "name": "Advanced Prosthetic Leg",
+      "kind": "equipment",
+      "source": {
+        "section": "Advanced Prosthetic Leg",
+        "pdfPages": [
+          196
+        ],
+        "printedPages": [
+          195
+        ]
+      },
+      "notes": [
+        "PL 7. External. Hardness 5, HP 15. Purchase DC 22. Restriction none. Duplicates the function of the replaced body part. Does not count toward attachment capacity."
+      ],
+      "effects": [],
+      "cybernetic": {
+        "progressLevel": 7,
+        "placement": "External",
+        "hardness": 5,
+        "hitPoints": 15,
+        "purchaseDC": 22,
+        "restriction": null,
+        "countsTowardCapacity": false,
+        "immuneToMassiveDamageDisable": false
+      }
+    },
+    {
+      "id": "future.equipment.anti-shock-implant",
+      "name": "Anti-Shock Implant",
+      "kind": "equipment",
+      "source": {
+        "section": "Anti-Shock Implant",
+        "pdfPages": [
+          197
+        ],
+        "printedPages": [
+          196
+        ]
+      },
+      "notes": [
+        "PL 6. Internal. Hardness —, HP 1. Purchase DC 15. Restriction none. Negates the special electricity vulnerability of cybernetic recipients."
+      ],
+      "effects": [
+        {
+          "target": "character.cyberneticElectricityVulnerability",
+          "op": "set",
+          "value": false
+        }
+      ],
+      "cybernetic": {
+        "progressLevel": 6,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 1,
+        "purchaseDC": 15,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.external-weapon-mount",
+      "name": "External Weapon Mount",
+      "kind": "equipment",
+      "source": {
+        "section": "External Weapon Mount",
+        "pdfPages": [
+          197
+        ],
+        "printedPages": [
+          196
+        ]
+      },
+      "notes": [
+        "PL 6. External. Hardness 10, HP 5. Purchase DC 15 melee / 17 ranged. Restriction Military (+3). Mounts a separately purchased weapon in place of the prosthetic hand. Cannot be disarmed; the weapon can still be attacked directly."
+      ],
+      "effects": [],
+      "cybernetic": {
+        "progressLevel": 6,
+        "placement": "External",
+        "hardness": 10,
+        "hitPoints": 5,
+        "purchaseDC": "15 melee / 17 ranged",
+        "restriction": "Military (+3)",
+        "purchaseDCByWeapon": {
+          "melee": 15,
+          "ranged": 17
+        }
+      }
+    },
+    {
+      "id": "future.equipment.identity-chip",
+      "name": "Identity Chip",
+      "kind": "equipment",
+      "source": {
+        "section": "Identity Chip",
+        "pdfPages": [
+          197
+        ],
+        "printedPages": [
+          196
+        ]
+      },
+      "notes": [
+        "PL 6. Internal. Hardness —, HP 1. Purchase DC 5. Restriction none. Acts as legal ID and credit card, allowing Wealth checks even away from funds."
+      ],
+      "effects": [],
+      "cybernetic": {
+        "progressLevel": 6,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 1,
+        "purchaseDC": 5,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.injector-unit",
+      "name": "Injector Unit",
+      "kind": "equipment",
+      "source": {
+        "section": "Injector Unit",
+        "pdfPages": [
+          197
+        ],
+        "printedPages": [
+          196
+        ]
+      },
+      "notes": [
+        "PL 6. External. Hardness 2, HP 5. Purchase DC 15. Restriction Licensed (+1). Three separate one-dose hypos. Load separately purchased antitox, boost, neutrad, sporekill (PL 6) or biocort (PL 7). Use any loaded hypos as a free action; replacing a depleted hypo is a full-round action."
+      ],
+      "effects": [],
+      "cybernetic": {
+        "progressLevel": 6,
+        "placement": "External",
+        "hardness": 2,
+        "hitPoints": 5,
+        "purchaseDC": 15,
+        "restriction": "Licensed (+1)",
+        "hypoCapacity": 3
+      }
+    },
+    {
+      "id": "future.equipment.nightvision-optics",
+      "name": "Nightvision Optics",
+      "kind": "equipment",
+      "source": {
+        "section": "Nightvision Optics",
+        "pdfPages": [
+          197
+        ],
+        "printedPages": [
+          196
+        ]
+      },
+      "notes": [
+        "PL 6. Internal. Hardness —, HP 2. Purchase DC 19. Restriction none. Replace all eyes for darkvision 60 feet. HP per eye."
+      ],
+      "effects": [
+        {
+          "target": "character.darkvisionFeet",
+          "op": "set",
+          "value": 60
+        }
+      ],
+      "cybernetic": {
+        "progressLevel": 6,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 2,
+        "purchaseDC": 19,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.skill-implant",
+      "name": "Skill Implant",
+      "kind": "equipment",
+      "source": {
+        "section": "Skill Implant",
+        "pdfPages": [
+          197
+        ],
+        "printedPages": [
+          196
+        ]
+      },
+      "notes": [
+        "PL 6. Internal. Hardness —, HP 1. Purchase DC 20. Restriction none. Choose one class skill. Gain +2 competence with it. Different skills require separate implants; normally each counts as an attachment."
+      ],
+      "effects": [
+        {
+          "target": "character.chosenClassSkill",
+          "op": "add",
+          "value": 2,
+          "bonusType": "competence"
+        }
+      ],
+      "cybernetic": {
+        "progressLevel": 6,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 1,
+        "purchaseDC": 20,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.stabilizer",
+      "name": "Stabilizer",
+      "kind": "equipment",
+      "source": {
+        "section": "Stabilizer",
+        "pdfPages": [
+          197
+        ],
+        "printedPages": [
+          196
+        ]
+      },
+      "notes": [
+        "PL 6. Internal. Hardness —, HP 3. Purchase DC 22. Restriction none. Automatically stabilize when reduced to negative hit points."
+      ],
+      "effects": [
+        {
+          "target": "character.autoStabilize",
+          "op": "set",
+          "value": true,
+          "when": "reduced to negative HP"
+        }
+      ],
+      "cybernetic": {
+        "progressLevel": 6,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 3,
+        "purchaseDC": 22,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.subcutaneous-body-armor",
+      "name": "Subcutaneous Body Armor",
+      "kind": "equipment",
+      "source": {
+        "section": "Subcutaneous Body Armor",
+        "pdfPages": [
+          197
+        ],
+        "printedPages": [
+          196
+        ]
+      },
+      "notes": [
+        "PL 6. Internal. Hardness —, HP ¼ of recipient maximum HP. Purchase DC 15 light / 20 medium / 25 heavy. Restriction Military (+3). Natural armor Defense +2 light, +5 medium or +8 heavy."
+      ],
+      "effects": [
+        {
+          "target": "character.defense",
+          "op": "add",
+          "value": 2,
+          "when": "light",
+          "bonusType": "natural armor"
+        },
+        {
+          "target": "character.defense",
+          "op": "add",
+          "value": 5,
+          "when": "medium",
+          "bonusType": "natural armor"
+        },
+        {
+          "target": "character.defense",
+          "op": "add",
+          "value": 8,
+          "when": "heavy",
+          "bonusType": "natural armor"
+        }
+      ],
+      "cybernetic": {
+        "progressLevel": 6,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": "¼ of recipient maximum HP",
+        "purchaseDC": "15 light / 20 medium / 25 heavy",
+        "restriction": "Military (+3)",
+        "purchaseDCByDensity": {
+          "light": 15,
+          "medium": 20,
+          "heavy": 25
+        }
+      }
+    },
+    {
+      "id": "future.equipment.subcutaneous-cell-phone",
+      "name": "Subcutaneous Cell Phone",
+      "kind": "equipment",
+      "source": {
+        "section": "Subcutaneous Cell Phone",
+        "pdfPages": [
+          198
+        ],
+        "printedPages": [
+          197
+        ]
+      },
+      "notes": [
+        "PL 6. Internal. Hardness —, HP 2. Purchase DC 16. Restriction none. Speak no louder than a whisper. Listen checks to hear the recipient take −4; the other party’s voice is inaudible to others."
+      ],
+      "effects": [
+        {
+          "target": "opponent.listen",
+          "op": "add",
+          "value": -4,
+          "when": "hearing equipped recipient using phone"
+        }
+      ],
+      "cybernetic": {
+        "progressLevel": 6,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 2,
+        "purchaseDC": 16,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.telescopic-optics",
+      "name": "Telescopic Optics",
+      "kind": "equipment",
+      "source": {
+        "section": "Telescopic Optics",
+        "pdfPages": [
+          198
+        ],
+        "printedPages": [
+          197
+        ]
+      },
+      "notes": [
+        "PL 6. Internal. Hardness —, HP 2. Purchase DC 15. Restriction none. Replace all eyes. Spot range penalty is −1 per 30 feet instead of per 10 feet. HP per eye."
+      ],
+      "effects": [
+        {
+          "target": "character.spotPenaltyIncrementFeet",
+          "op": "set",
+          "value": 30
+        }
+      ],
+      "cybernetic": {
+        "progressLevel": 6,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 2,
+        "purchaseDC": 15,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.voice-stress-analyzer",
+      "name": "Voice Stress Analyzer",
+      "kind": "equipment",
+      "source": {
+        "section": "Voice Stress Analyzer",
+        "pdfPages": [
+          198
+        ],
+        "printedPages": [
+          197
+        ]
+      },
+      "notes": [
+        "PL 6. Internal. Hardness —, HP 4. Purchase DC 17. Restriction none. +4 equipment on Sense Motive."
+      ],
+      "effects": [
+        {
+          "target": "character.senseMotive",
+          "op": "add",
+          "value": 4,
+          "bonusType": "equipment"
+        }
+      ],
+      "cybernetic": {
+        "progressLevel": 6,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 4,
+        "purchaseDC": 17,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.anti-flare-implants",
+      "name": "Anti-Flare Implants",
+      "kind": "equipment",
+      "source": {
+        "section": "Anti-Flare Implants",
+        "pdfPages": [
+          198
+        ],
+        "printedPages": [
+          197
+        ]
+      },
+      "notes": [
+        "PL 7. Internal. Hardness —, HP 1. Purchase DC 14. Restriction none. Bright-light blinding effects do not harm the recipient. HP per eye."
+      ],
+      "effects": [
+        {
+          "target": "character.immuneToBrightLightBlinding",
+          "op": "set",
+          "value": true
+        }
+      ],
+      "cybernetic": {
+        "progressLevel": 7,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 1,
+        "purchaseDC": 14,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.anti-stun-implant",
+      "name": "Anti-Stun Implant",
+      "kind": "equipment",
+      "source": {
+        "section": "Anti-Stun Implant",
+        "pdfPages": [
+          198
+        ],
+        "printedPages": [
+          197
+        ]
+      },
+      "notes": [
+        "PL 7. Internal. Hardness —, HP 4. Purchase DC 24. Restriction Military (+3). Recipient cannot be stunned."
+      ],
+      "effects": [
+        {
+          "target": "character.immuneToStunned",
+          "op": "set",
+          "value": true
+        }
+      ],
+      "cybernetic": {
+        "progressLevel": 7,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 4,
+        "purchaseDC": 24,
+        "restriction": "Military (+3)"
+      }
+    },
+    {
+      "id": "future.equipment.body-repair-weave",
+      "name": "Body Repair Weave",
+      "kind": "equipment",
+      "source": {
+        "section": "Body Repair Weave",
+        "pdfPages": [
+          198
+        ],
+        "printedPages": [
+          197
+        ]
+      },
+      "notes": [
+        "PL 7. Internal. Hardness —, HP 4. Purchase DC 21. Restriction Licensed (+1). Natural healing at twice the normal rate."
+      ],
+      "effects": [
+        {
+          "target": "character.naturalHealingMultiplier",
+          "op": "set",
+          "value": 2
+        }
+      ],
+      "cybernetic": {
+        "progressLevel": 7,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 4,
+        "purchaseDC": 21,
+        "restriction": "Licensed (+1)"
+      }
+    },
+    {
+      "id": "future.equipment.data-archive",
+      "name": "Data Archive",
+      "kind": "equipment",
+      "source": {
+        "section": "Data Archive",
+        "pdfPages": [
+          198
+        ],
+        "printedPages": [
+          197
+        ]
+      },
+      "notes": [
+        "PL 7. Internal. Hardness —, HP 2. Purchase DC 27. Restriction none. Treat all skills as class skills and gain +4 equipment on Knowledge."
+      ],
+      "effects": [
+        {
+          "target": "character.allSkillsAreClassSkills",
+          "op": "set",
+          "value": true
+        },
+        {
+          "target": "character.knowledge",
+          "op": "add",
+          "value": 4,
+          "bonusType": "equipment"
+        }
+      ],
+      "cybernetic": {
+        "progressLevel": 7,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 2,
+        "purchaseDC": 27,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.feat-implant",
+      "name": "Feat Implant",
+      "kind": "equipment",
+      "source": {
+        "section": "Feat Implant",
+        "pdfPages": [
+          198
+        ],
+        "printedPages": [
+          197
+        ]
+      },
+      "notes": [
+        "PL 7. Internal. Hardness —, HP 5. Purchase DC 25. Restriction Military (+3). Grants a selected non-metamagic, non-psionic feat. Prerequisites still apply; lose the feat if the implant is destroyed."
+      ],
+      "effects": [],
+      "cybernetic": {
+        "progressLevel": 7,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 5,
+        "purchaseDC": 25,
+        "restriction": "Military (+3)"
+      }
+    },
+    {
+      "id": "future.equipment.fortified-skeleton",
+      "name": "Fortified Skeleton",
+      "kind": "equipment",
+      "source": {
+        "section": "Fortified Skeleton",
+        "pdfPages": [
+          198
+        ],
+        "printedPages": [
+          197
+        ]
+      },
+      "notes": [
+        "PL 7. Internal. Hardness —, HP ¼ of recipient maximum HP. Purchase DC 32. Restriction Military (+3). Damage reduction 4/—."
+      ],
+      "effects": [
+        {
+          "target": "character.damageReduction",
+          "op": "set",
+          "value": "4/—"
+        }
+      ],
+      "cybernetic": {
+        "progressLevel": 7,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": "¼ of recipient maximum HP",
+        "purchaseDC": 32,
+        "restriction": "Military (+3)"
+      }
+    },
+    {
+      "id": "future.equipment.initiative-implant",
+      "name": "Initiative Implant",
+      "kind": "equipment",
+      "source": {
+        "section": "Initiative Implant",
+        "pdfPages": [
+          198
+        ],
+        "printedPages": [
+          197
+        ]
+      },
+      "notes": [
+        "PL 7. Internal. Hardness —, HP 10. Purchase DC 20. Restriction Military (+3). +2 equipment on initiative."
+      ],
+      "effects": [
+        {
+          "target": "character.initiative",
+          "op": "add",
+          "value": 2,
+          "bonusType": "equipment"
+        }
+      ],
+      "cybernetic": {
+        "progressLevel": 7,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 10,
+        "purchaseDC": 20,
+        "restriction": "Military (+3)"
+      }
+    },
+    {
+      "id": "future.equipment.internal-weapon-mount",
+      "name": "Internal Weapon Mount",
+      "kind": "equipment",
+      "source": {
+        "section": "Internal Weapon Mount",
+        "pdfPages": [
+          198,
+          199
+        ],
+        "printedPages": [
+          197,
+          198
+        ]
+      },
+      "notes": [
+        "PL 7. Internal. Hardness 10, HP 5. Purchase DC 17 melee / 19 ranged. Restriction Military (+3). Conceals separately purchased weapon while retracted. Extend or retract as a free action. No disarm; only extended weapons can be attacked. Detect by Spot opposed to Sleight of Hand with weapon-size modifiers."
+      ],
+      "effects": [],
+      "cybernetic": {
+        "progressLevel": 7,
+        "placement": "Internal",
+        "hardness": 10,
+        "hitPoints": 5,
+        "purchaseDC": "17 melee / 19 ranged",
+        "restriction": "Military (+3)",
+        "purchaseDCByWeapon": {
+          "melee": 17,
+          "ranged": 19
+        }
+      }
+    },
+    {
+      "id": "future.equipment.laser-optics",
+      "name": "Laser Optics",
+      "kind": "equipment",
+      "source": {
+        "section": "Laser Optics",
+        "pdfPages": [
+          199
+        ],
+        "printedPages": [
+          198
+        ]
+      },
+      "notes": [
+        "PL 7. Internal. Hardness —, HP 2. Purchase DC 25 single / 28 pair. Restriction Military (+3). Attack action, no opportunity attack. Deal 2d6 fire, threat 20, range increment 20 feet. Additional eyes add +2 damage each. Fire all eyes together at one target. HP per eye."
+      ],
+      "effects": [
+        {
+          "target": "character.laserOpticDamage",
+          "op": "set",
+          "value": "2d6"
+        },
+        {
+          "target": "character.laserOpticDamage",
+          "op": "add",
+          "value": 2,
+          "when": "for each additional eye"
+        }
+      ],
+      "cybernetic": {
+        "progressLevel": 7,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 2,
+        "purchaseDC": "25 single / 28 pair",
+        "restriction": "Military (+3)",
+        "purchaseDCByEyes": {
+          "single": 25,
+          "pair": 28
+        }
+      }
+    },
+    {
+      "id": "future.equipment.luminous-skin",
+      "name": "Luminous Skin",
+      "kind": "equipment",
+      "source": {
+        "section": "Luminous Skin",
+        "pdfPages": [
+          199
+        ],
+        "printedPages": [
+          198
+        ]
+      },
+      "notes": [
+        "PL 7. Internal. Hardness —, HP —. Purchase DC 4 basic / 6 chronometer. Restriction none. Adjust or turn off illumination as a free action. Maximum illuminates the occupied and adjacent squares. Chronometer adds clock, calendar and alarm. Stops on recipient death."
+      ],
+      "effects": [],
+      "cybernetic": {
+        "progressLevel": 7,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": null,
+        "purchaseDC": "4 basic / 6 chronometer",
+        "restriction": null,
+        "purchaseDCByVersion": {
+          "basic": 4,
+          "chronometer": 6
+        }
+      }
+    },
+    {
+      "id": "future.equipment.microcomputer",
+      "name": "Microcomputer",
+      "kind": "equipment",
+      "source": {
+        "section": "Microcomputer",
+        "pdfPages": [
+          199
+        ],
+        "printedPages": [
+          198
+        ]
+      },
+      "notes": [
+        "PL 7. Internal. Hardness —, HP 4. Purchase DC 35 basic / 36 modem. Restriction Restricted (+2). Computer Use can be a move action rather than full-round. Halve time to operate remotes. Interface cable (DC 5) allows direct data transfer."
+      ],
+      "effects": [
+        {
+          "target": "character.operateRemoteTimeMultiplier",
+          "op": "set",
+          "value": 0.5
+        }
+      ],
+      "cybernetic": {
+        "progressLevel": 7,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 4,
+        "purchaseDC": "35 basic / 36 modem",
+        "restriction": "Restricted (+2)",
+        "purchaseDCByVersion": {
+          "basic": 35,
+          "modem": 36
+        }
+      }
+    },
+    {
+      "id": "future.equipment.mindscreen-implant",
+      "name": "Mindscreen Implant",
+      "kind": "equipment",
+      "source": {
+        "section": "Mindscreen Implant",
+        "pdfPages": [
+          199
+        ],
+        "printedPages": [
+          198
+        ]
+      },
+      "notes": [
+        "PL 7. Internal. Hardness —, HP 2. Purchase DC 28. Restriction Military (+3). +2 equipment on saves against mind-affecting attacks."
+      ],
+      "effects": [
+        {
+          "target": "character.saves",
+          "op": "add",
+          "value": 2,
+          "when": "against mind-affecting attacks",
+          "bonusType": "equipment"
+        }
+      ],
+      "cybernetic": {
+        "progressLevel": 7,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 2,
+        "purchaseDC": 28,
+        "restriction": "Military (+3)"
+      }
+    },
+    {
+      "id": "future.equipment.prosthetic-enhancer",
+      "name": "Prosthetic Enhancer",
+      "kind": "equipment",
+      "source": {
+        "section": "Prosthetic Enhancer",
+        "pdfPages": [
+          200
+        ],
+        "printedPages": [
+          199
+        ]
+      },
+      "notes": [
+        "PL 7. Internal. Hardness —, HP 2. Purchase DC 22. Restriction none. Enhanced leg gives +5 feet base speed. Enhanced arm gives +2 Strength- and Dexterity-based ability and skill checks. Either adds +1 unarmed damage with that limb. Does not count toward attachment capacity."
+      ],
+      "effects": [
+        {
+          "target": "character.baseSpeedFeet",
+          "op": "add",
+          "value": 5,
+          "when": "attached to prosthetic leg"
+        },
+        {
+          "target": "character.strengthAndDexterityChecks",
+          "op": "add",
+          "value": 2,
+          "when": "attached to prosthetic arm"
+        },
+        {
+          "target": "character.unarmedDamage",
+          "op": "add",
+          "value": 1,
+          "when": "attack with enhanced limb"
+        }
+      ],
+      "cybernetic": {
+        "progressLevel": 7,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 2,
+        "purchaseDC": 22,
+        "restriction": null,
+        "countsTowardCapacity": false
+      }
+    },
+    {
+      "id": "future.equipment.rage-implant",
+      "name": "Rage Implant",
+      "kind": "equipment",
+      "source": {
+        "section": "Rage Implant",
+        "pdfPages": [
+          200
+        ],
+        "printedPages": [
+          199
+        ]
+      },
+      "notes": [
+        "PL 7. Internal. Hardness —, HP 3. Purchase DC 24. Restriction Restricted (+2). Free action once per day. Gain +4 Strength, +4 Constitution, +2 morale Will, −2 Defense and +2 HP per level. Duration 3 + improved Con modifier rounds; may stop early. Lose temporary benefits and become fatigued for the remainder of the encounter. While raging, no Cha-, Dex- or Int-based skills except Balance, Drive, Escape Artist, Intimidate, Pilot or Ride; no Concentration, concentration-dependent abilities, spells, psionics or activated equipment. Does not raise the attachment limit."
+      ],
+      "effects": [
+        {
+          "target": "character.strength",
+          "op": "add",
+          "value": 4,
+          "when": "rage active"
+        },
+        {
+          "target": "character.constitution",
+          "op": "add",
+          "value": 4,
+          "when": "rage active"
+        },
+        {
+          "target": "character.will",
+          "op": "add",
+          "value": 2,
+          "when": "rage active",
+          "bonusType": "morale"
+        },
+        {
+          "target": "character.defense",
+          "op": "add",
+          "value": -2,
+          "when": "rage active"
+        },
+        {
+          "target": "character.hitPointsPerLevel",
+          "op": "add",
+          "value": 2,
+          "when": "rage active"
+        }
+      ],
+      "cybernetic": {
+        "progressLevel": 7,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 3,
+        "purchaseDC": 24,
+        "restriction": "Restricted (+2)"
+      }
+    },
+    {
+      "id": "future.equipment.skill-plexus",
+      "name": "Skill Plexus",
+      "kind": "equipment",
+      "source": {
+        "section": "Skill Plexus",
+        "pdfPages": [
+          200
+        ],
+        "printedPages": [
+          199
+        ]
+      },
+      "notes": [
+        "PL 7. Internal. Hardness —, HP 4. Purchase DC 25. Restriction none. Up to four skill implants and the plexus count together as one attachment. Destroying the plexus destroys its implants; implants separately purchased."
+      ],
+      "effects": [],
+      "cybernetic": {
+        "progressLevel": 7,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 4,
+        "purchaseDC": 25,
+        "restriction": null,
+        "maxInstalledImplants": 4
+      }
+    },
+    {
+      "id": "future.equipment.targeting-optics",
+      "name": "Targeting Optics",
+      "kind": "equipment",
+      "source": {
+        "section": "Targeting Optics",
+        "pdfPages": [
+          200
+        ],
+        "printedPages": [
+          199
+        ]
+      },
+      "notes": [
+        "PL 7. Internal. Hardness —, HP 2. Purchase DC 17. Restriction Military (+3). Replace all eyes. Gain +1 ranged attack. HP per eye."
+      ],
+      "effects": [
+        {
+          "target": "character.rangedAttack",
+          "op": "add",
+          "value": 1
+        }
+      ],
+      "cybernetic": {
+        "progressLevel": 7,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 2,
+        "purchaseDC": 17,
+        "restriction": "Military (+3)"
+      }
+    },
+    {
+      "id": "future.equipment.feat-plexus",
+      "name": "Feat Plexus",
+      "kind": "equipment",
+      "source": {
+        "section": "Feat Plexus",
+        "pdfPages": [
+          200
+        ],
+        "printedPages": [
+          199
+        ]
+      },
+      "notes": [
+        "PL 8. Internal. Hardness —, HP 4. Purchase DC 25. Restriction Military (+3). Up to four separately purchased feat implants and the plexus count as one attachment; destroying the plexus destroys its implants."
+      ],
+      "effects": [],
+      "cybernetic": {
+        "progressLevel": 8,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 4,
+        "purchaseDC": 25,
+        "restriction": "Military (+3)",
+        "maxInstalledImplants": 4
+      }
+    },
+    {
+      "id": "future.equipment.invisiware",
+      "name": "Invisiware",
+      "kind": "equipment",
+      "source": {
+        "section": "Invisiware",
+        "pdfPages": [
+          200
+        ],
+        "printedPages": [
+          199
+        ]
+      },
+      "notes": [
+        "PL 8. External. Hardness 4, HP 20. Purchase DC 35. Restriction Military (+3). Free action toggle. Invisible: Hide +40 stationary or +20 moving. If not hiding, opponents locate with Spot DC 40 stationary or 20 moving. Correctly targeted attacks still face 50% concealment. After ten rounds of use, recharge for one hour."
+      ],
+      "effects": [
+        {
+          "target": "character.hide",
+          "op": "add",
+          "value": 40,
+          "when": "invisible and stationary"
+        },
+        {
+          "target": "character.hide",
+          "op": "add",
+          "value": 20,
+          "when": "invisible and moving"
+        },
+        {
+          "target": "character.concealmentMissChance",
+          "op": "set",
+          "value": 0.5,
+          "when": "invisible"
+        }
+      ],
+      "cybernetic": {
+        "progressLevel": 8,
+        "placement": "External",
+        "hardness": 4,
+        "hitPoints": 20,
+        "purchaseDC": 35,
+        "restriction": "Military (+3)",
+        "roundsBeforeRecharge": 10,
+        "rechargeHours": 1
+      }
+    },
+    {
+      "id": "future.equipment.psi-implant",
+      "name": "Psi Implant",
+      "kind": "equipment",
+      "source": {
+        "section": "Psi Implant",
+        "pdfPages": [
+          200
+        ],
+        "printedPages": [
+          199
+        ]
+      },
+      "notes": [
+        "PL 8. Internal. Hardness —, HP 2. Purchase DC 31. Restriction Military (+3). Grants Wild Talent."
+      ],
+      "effects": [
+        {
+          "target": "character.feats",
+          "op": "grant",
+          "value": "wild-talent"
+        }
+      ],
+      "cybernetic": {
+        "progressLevel": 8,
+        "placement": "Internal",
+        "hardness": null,
+        "hitPoints": 2,
+        "purchaseDC": 31,
+        "restriction": "Military (+3)"
+      }
+    }
+  ]
+}

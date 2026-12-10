@@ -1,0 +1,1419 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - D20 Future Tech.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Robotics, from Playing Robot Heroes through the seven purchasable sample robots."
+  },
+  "records": [
+    {
+      "id": "future-tech.rule.robot-level-adjustments",
+      "name": "Robot level adjustments",
+      "kind": "rule",
+      "source": {
+        "section": "Robot level adjustments",
+        "pdfPages": [
+          83,
+          84,
+          85
+        ],
+        "printedPages": [
+          82,
+          83,
+          84
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "robot.biodroid.baseLevelAdjustment",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "robot.bioreplica.baseLevelAdjustment",
+          "value": 0
+        }
+      ],
+      "notes": [
+        "Basic biodroids and bioreplicas start at level adjustment +0. The GM estimates adjustment for added capabilities and other frames. Consider actual campaign utility. Use these guidelines to evaluate advantages against the unmodified base, without counting traits already built into that base twice. Standard constructs have no Constitution score, do not get Constitution bonus HP, are immune to most Fortitude-save effects, and need repair rather than natural healing. Construct benefits include immunity to mind-influencing effects, poison, sleep, paralysis, stunning, disease and necromancy effects."
+      ]
+    },
+    {
+      "id": "future-tech.table.robot-level-adjustment-guidelines",
+      "name": "Robot level adjustment guidelines",
+      "kind": "table",
+      "source": {
+        "section": "Robot level adjustment guidelines",
+        "pdfPages": [
+          84,
+          85
+        ],
+        "printedPages": [
+          83,
+          84
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "Editorial lookup of printed guidelines. The PDF presents these as prose, with judgment for their combined value and frequency of use."
+      ],
+      "columns": [
+        "capability",
+        "adjustment"
+      ],
+      "rows": [
+        {
+          "capability": "Construct type",
+          "adjustment": "+1"
+        },
+        {
+          "capability": "No Constitution score",
+          "adjustment": "+1"
+        },
+        {
+          "capability": "Particularly high ability score",
+          "adjustment": "At least +1"
+        },
+        {
+          "capability": "Size alone",
+          "adjustment": "None. Strength and reach may matter."
+        },
+        {
+          "capability": "Integrated armor",
+          "adjustment": "+1 for at least +1 equipment Defense, plus +1 for each additional 5 points beyond the first 5"
+        },
+        {
+          "capability": "Swim speed",
+          "adjustment": "Normally none, +1 for campaigns with extensive travel on or under water"
+        },
+        {
+          "capability": "Fly speed",
+          "adjustment": "+1 with maneuverability worse than good, +2 for good or better"
+        },
+        {
+          "capability": "Natural attacks beyond a Strong/Tough hero of equal Hit Dice",
+          "adjustment": "+1, or +2 for more than twice as many"
+        },
+        {
+          "capability": "Reach beyond 5 feet",
+          "adjustment": "+1 for each additional 5 feet"
+        },
+        {
+          "capability": "Tiny or smaller",
+          "adjustment": "−1"
+        },
+        {
+          "capability": "At least three equipment bonuses from sensors",
+          "adjustment": "+1"
+        },
+        {
+          "capability": "Damage reduction",
+          "adjustment": "+1 for up to 5, then an additional +2 per 5 above 5"
+        },
+        {
+          "capability": "A special ability ordinary characters cannot duplicate",
+          "adjustment": "Normally +1"
+        },
+        {
+          "capability": "Ability score damage or poison",
+          "adjustment": "+1, or +2 when affecting Constitution"
+        },
+        {
+          "capability": "Blindsight",
+          "adjustment": "+1"
+        },
+        {
+          "capability": "Darkvision",
+          "adjustment": "None"
+        },
+        {
+          "capability": "Energy resistance",
+          "adjustment": "½ per energy type, rounded up in total, plus +1 for each type above 10"
+        },
+        {
+          "capability": "Scent",
+          "adjustment": "+1"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.robot-wealth-check-ceiling",
+      "name": "Sidebar — The Wealth Check Ceiling",
+      "kind": "rule",
+      "source": {
+        "section": "Sidebar — The Wealth Check Ceiling",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          84
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "robot.design.wealthCheck.take10",
+          "value": true
+        },
+        {
+          "op": "set",
+          "target": "robot.design.wealthCheck.take20",
+          "value": false
+        },
+        {
+          "op": "set",
+          "target": "robot.design.wealthLoss",
+          "value": 0,
+          "when": "using the party average method"
+        }
+      ],
+      "notes": [
+        "The GM can have another party member pay for the robot. Alternatively, make a Wealth check using the party’s average Wealth. Taking 10 is permitted and taking 20 is prohibited. Success permits the proposed design. After failure, remove accessories, downgrade armor or manipulators, or otherwise reduce component cost until purchase DC matches the check result. With this latter method, nobody loses Wealth."
+      ]
+    },
+    {
+      "id": "future-tech.rule.robot-advantages-and-drawbacks",
+      "name": "Robot advantages and drawbacks",
+      "kind": "rule",
+      "source": {
+        "section": "Robot advantages and drawbacks",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          84
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "Integrated accessories may supply special capabilities. With a few hours and the Robotics chapter’s Computer Use rules, eligible robots can replace skill or feat software. Repair and transplanting the brain can restore a destroyed robot, retaining skills, feats, classes and memories. Physical destruction of the body with erased backups can permanently destroy the robot. EMP effects damage robots. Construct advantages and specific frame exceptions apply."
+      ]
+    },
+    {
+      "id": "future-tech.feat.command-codes",
+      "name": "Command Codes",
+      "kind": "feat",
+      "source": {
+        "section": "Command Codes",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          84
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "robot.commandCode.overrideComputerUseDC",
+          "value": 35
+        }
+      ],
+      "notes": [
+        "PL 5. Prerequisites: Robot with robolink. Require the operator’s preset code before accepting commands. Giving the code is a free action. The code is set at activation, may be reset by the operator, and can be configured for one named user or all users. In play it can be overridden with a DC 35 Computer Use check."
+      ],
+      "progressLevel": 5,
+      "prerequisites": "Robot with robolink",
+      "choices": []
+    },
+    {
+      "id": "future-tech.feat.decentralized-components",
+      "name": "Decentralized Components",
+      "kind": "feat",
+      "source": {
+        "section": "Decentralized Components",
+        "pdfPages": [
+          85,
+          86
+        ],
+        "printedPages": [
+          84,
+          85
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "robot.immunity.criticalHits",
+          "value": true
+        }
+      ],
+      "notes": [
+        "PL 7. Prerequisites: Robot with biodroid or bioreplica frame. Gain immunity to critical hits. These two frames are normally susceptible."
+      ],
+      "progressLevel": 7,
+      "prerequisites": "Robot with biodroid or bioreplica frame",
+      "choices": []
+    },
+    {
+      "id": "future-tech.feat.finely-tuned",
+      "name": "Finely Tuned",
+      "kind": "feat",
+      "source": {
+        "section": "Finely Tuned",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.selectedClassSkills",
+          "value": 1,
+          "when": "selected class skill and robot has no cross-class ranks",
+          "bonusType": "competence"
+        }
+      ],
+      "notes": [
+        "PL 6. Prerequisites: Robot. Select a number of class skills equal to Intelligence modifier and gain +1 competence on them. Repeat for new skills. The robot cannot have cross-class ranks, and purchasing any loses the feat’s benefits."
+      ],
+      "progressLevel": 6,
+      "prerequisites": "Robot",
+      "choices": [],
+      "repeatable": true
+    },
+    {
+      "id": "future-tech.feat.memory-implant",
+      "name": "Memory Implant",
+      "kind": "feat",
+      "source": {
+        "section": "Memory Implant",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "robot.startingOccupation.allowed",
+          "value": true
+        },
+        {
+          "op": "set",
+          "target": "robot.firstLevelFeat.available",
+          "value": true
+        }
+      ],
+      "notes": [
+        "PL 6. Prerequisites: Robot at character generation. Choose a starting occupation and gain a feat at 1st level. Select Memory Implant only at character generation."
+      ],
+      "progressLevel": 6,
+      "prerequisites": "Robot at character generation",
+      "choices": []
+    },
+    {
+      "id": "future-tech.feat.overclocked",
+      "name": "Overclocked",
+      "kind": "feat",
+      "source": {
+        "section": "Overclocked",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "initiative",
+          "value": 2,
+          "bonusType": "circumstance"
+        },
+        {
+          "op": "add",
+          "target": "save.reflex",
+          "value": 2,
+          "bonusType": "circumstance"
+        },
+        {
+          "op": "set",
+          "target": "robot.unrechargedDailypenalty",
+          "value": -2,
+          "when": "after 16 hours continuous use and until fully recharged"
+        }
+      ],
+      "notes": [
+        "PL 6. Prerequisites: Robot. Gain +2 circumstance on initiative and Reflex saves. If the robot keeps running after 16 continuous hours, it takes a cumulative −2 per day on attacks, ability checks, skills, and saves until fully recharged. The ordinary recharge penalty is −1 per day for failing to shut down eight hours out of every 24."
+      ],
+      "progressLevel": 6,
+      "prerequisites": "Robot",
+      "choices": []
+    },
+    {
+      "id": "future-tech.feat.persistent-personality",
+      "name": "Persistent Personality",
+      "kind": "feat",
+      "source": {
+        "section": "Persistent Personality",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "robot.destruction.charismaSaveDC",
+          "value": 15
+        },
+        {
+          "op": "set",
+          "target": "robot.destruction.charismaLoss",
+          "value": 0,
+          "when": "successful Charisma check"
+        }
+      ],
+      "notes": [
+        "PL 7. Prerequisites: Robot, one heroic class level, Iron Will. When the robot’s body reaches 0 HP or less and is destroyed, a successful DC 15 Charisma check prevents its normal loss of 1 Charisma."
+      ],
+      "progressLevel": 7,
+      "prerequisites": "Robot, one heroic class level, Iron Will",
+      "choices": []
+    },
+    {
+      "id": "future-tech.feat.plug-and-play-brain",
+      "name": "Plug-and-Play Brain",
+      "kind": "feat",
+      "source": {
+        "section": "Plug-and-Play Brain",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "robot.brainTransfer.minutes",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "robot.brainTransfer.repairCheckRequired",
+          "value": false
+        }
+      ],
+      "notes": [
+        "PL 6. Prerequisites: Robot. Move the brain to a different body in 10 minutes with a mechanical toolkit and no usual Repair check. The normal Repair DC ranges from 20 to 50 by frame."
+      ],
+      "progressLevel": 6,
+      "prerequisites": "Robot",
+      "choices": []
+    },
+    {
+      "id": "future-tech.feat.plug-and-play-components",
+      "name": "Plug-and-Play Components",
+      "kind": "feat",
+      "source": {
+        "section": "Plug-and-Play Components",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.repair",
+          "value": 5,
+          "when": "repairing this robot",
+          "bonusType": "circumstance"
+        }
+      ],
+      "notes": [
+        "PL 6. Prerequisites: Robot with armature or biomorph frame. Repair checks made on the robot gain +5 circumstance."
+      ],
+      "progressLevel": 6,
+      "prerequisites": "Robot with armature or biomorph frame",
+      "choices": []
+    },
+    {
+      "id": "future-tech.feat.rogue-robot",
+      "name": "Rogue Robot",
+      "kind": "feat",
+      "source": {
+        "section": "Rogue Robot",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "robot.canIgnoreExternalCommands",
+          "value": true
+        }
+      ],
+      "notes": [
+        "PL 6. Prerequisites: Robot, Intelligence 5 or higher. Choose whether to obey commands, including signals from a remote or robolink."
+      ],
+      "progressLevel": 6,
+      "prerequisites": "Robot, Intelligence 5 or higher",
+      "choices": []
+    },
+    {
+      "id": "future-tech.feat.voice-activated",
+      "name": "Voice-Activated",
+      "kind": "feat",
+      "source": {
+        "section": "Voice-Activated",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "robot.voiceCommand.action",
+          "value": "free action"
+        },
+        {
+          "op": "set",
+          "target": "robot.voiceCommand.commandsPerSequence",
+          "value": 1
+        }
+      ],
+      "notes": [
+        "PL 6. Prerequisites: Robot with robolink. An operator can issue one verbal command as a free action. The robot must hear and understand the operator, and a Listen check may be needed in noise. Carry out only the first command heard."
+      ],
+      "progressLevel": 6,
+      "prerequisites": "Robot with robolink",
+      "choices": []
+    },
+    {
+      "id": "future-tech.feat.wetware",
+      "name": "Wetware",
+      "kind": "feat",
+      "source": {
+        "section": "Wetware",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "robot.cybernetics.allowed",
+          "value": true
+        },
+        {
+          "op": "set",
+          "target": "robot.naturalHealing",
+          "value": true
+        },
+        {
+          "op": "set",
+          "target": "robot.detectableBySpot",
+          "value": false
+        }
+      ],
+      "notes": [
+        "PL 7. Prerequisites: Robot with bioreplica frame. Use cybernetics like a human. Spot cannot distinguish the robot from a natural person. It heals normally and remains repairable. An ordinary bioreplica is detectable with Spot DC 20 and cannot use cybernetics or heal naturally."
+      ],
+      "progressLevel": 7,
+      "prerequisites": "Robot with bioreplica frame",
+      "choices": []
+    },
+    {
+      "id": "future-tech.equipment.energy-resistant-coating",
+      "name": "Energy-Resistant Coating",
+      "kind": "equipment",
+      "source": {
+        "section": "Energy-Resistant Coating",
+        "pdfPages": [
+          87
+        ],
+        "printedPages": [
+          86
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "PL 6. Choose acid, cold, electricity, fire, or sonic/concussion. Install once per energy type. Resistance is 5 at PL 6, 10 at PL 7, 15 at PL 8, and 20 at PL 9. Purchase DC is 20 at PL 6–7, 23 at PL 8, and 25 at PL 9. Unrestricted."
+      ],
+      "progressLevel": 6,
+      "purchaseDC": null,
+      "resistanceAndPriceByPL": [
+        {
+          "progressLevel": 6,
+          "resistance": 5,
+          "purchaseDC": 20
+        },
+        {
+          "progressLevel": 7,
+          "resistance": 10,
+          "purchaseDC": 20
+        },
+        {
+          "progressLevel": 8,
+          "resistance": 15,
+          "purchaseDC": 23
+        },
+        {
+          "progressLevel": 9,
+          "resistance": 20,
+          "purchaseDC": 25
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.extendable-sensor",
+      "name": "Extendable Sensor",
+      "kind": "equipment",
+      "source": {
+        "section": "Extendable Sensor",
+        "pdfPages": [
+          87
+        ],
+        "printedPages": [
+          86
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense",
+          "value": 12,
+          "when": "peering around an obstacle",
+          "bonusType": "cover"
+        },
+        {
+          "op": "add",
+          "target": "save.reflex",
+          "value": 5,
+          "when": "peering around an obstacle"
+        }
+      ],
+      "notes": [
+        "PL 6. The one-foot arm has one-inch maximum diameter and uses the existing sensors. Peering around obstacles gives +12 cover Defense and +5 on Reflex saves. On that Reflex save, take no damage on success and half on failure. Unrestricted. Purchase DC 13."
+      ],
+      "progressLevel": 6,
+      "purchaseDC": 13
+    },
+    {
+      "id": "future-tech.equipment.gimbaled-joints",
+      "name": "Gimbaled Joints",
+      "kind": "equipment",
+      "source": {
+        "section": "Gimbaled Joints",
+        "pdfPages": [
+          87
+        ],
+        "printedPages": [
+          86
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.escapeArtist",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "skill.tumble",
+          "value": 2,
+          "bonusType": "equipment"
+        }
+      ],
+      "notes": [
+        "PL 6. Gain +2 equipment on Escape Artist and Tumble. Unrestricted. Purchase DC 14."
+      ],
+      "progressLevel": 6,
+      "purchaseDC": 14
+    },
+    {
+      "id": "future-tech.equipment.grappling-hand",
+      "name": "Grappling Hand",
+      "kind": "equipment",
+      "source": {
+        "section": "Grappling Hand",
+        "pdfPages": [
+          87
+        ],
+        "printedPages": [
+          86
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "robot.reachFeet",
+          "value": 20
+        },
+        {
+          "op": "add",
+          "target": "skill.climb",
+          "value": 10,
+          "bonusType": "equipment"
+        }
+      ],
+      "notes": [
+        "PL 6. For robots with manipulators. Reach becomes 20 feet and Climb gains +10 equipment. Purchase DC 20."
+      ],
+      "progressLevel": 6,
+      "purchaseDC": 20
+    },
+    {
+      "id": "future-tech.equipment.passenger-compartment",
+      "name": "Passenger Compartment",
+      "kind": "equipment",
+      "source": {
+        "section": "Passenger Compartment",
+        "pdfPages": [
+          88
+        ],
+        "printedPages": [
+          87
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "robot.passengerCapacity",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "robot.unpoweredCompartment.airMinutes",
+          "value": 5
+        }
+      ],
+      "notes": [
+        "PL 6. Carry one passenger up to two size categories smaller than the robot. The compartment provides life support while powered. If power stops, temperature equalizes and air stays breathable five more minutes. With a survivor array, passengers are protected from vacuum, high pressure and abnormal gravity and take no damage before the robot is destroyed. A passenger can operate the robot from inside only by using a robolink or similar remote system. Unrestricted."
+      ],
+      "progressLevel": 6,
+      "purchaseDC": null
+    },
+    {
+      "id": "future-tech.table.table-5-1-passenger-compartments",
+      "name": "Table 5-1 — Passenger Compartments",
+      "kind": "table",
+      "source": {
+        "section": "Table 5-1 — Passenger Compartments",
+        "pdfPages": [
+          88
+        ],
+        "printedPages": [
+          87
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "Printed lookup table."
+      ],
+      "columns": [
+        "frameSize",
+        "purchaseDC"
+      ],
+      "rows": [
+        {
+          "frameSize": "Diminutive or Tiny",
+          "purchaseDC": 8
+        },
+        {
+          "frameSize": "Small or Medium",
+          "purchaseDC": 10
+        },
+        {
+          "frameSize": "Large",
+          "purchaseDC": 13
+        },
+        {
+          "frameSize": "Huge",
+          "purchaseDC": 17
+        },
+        {
+          "frameSize": "Gargantuan",
+          "purchaseDC": 22
+        },
+        {
+          "frameSize": "Colossal",
+          "purchaseDC": 25
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.tentacles",
+      "name": "Tentacles",
+      "kind": "equipment",
+      "source": {
+        "section": "Tentacles",
+        "pdfPages": [
+          88
+        ],
+        "printedPages": [
+          87
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "robot.baseLandSpeedFeet",
+          "value": 20
+        },
+        {
+          "op": "add",
+          "target": "combat.grapple",
+          "value": 5,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "skill.climb",
+          "value": 5,
+          "bonusType": "equipment"
+        }
+      ],
+      "notes": [
+        "PL 6. Multiple tentacles give base land speed 20 feet and +5 equipment on grapple and Climb. They can mount manipulators. With tentacles as sole locomotion, use at least half for support and at most half the manipulators to fight. Damage is nonlethal bludgeoning. Purchase DC equals 10 plus one-quarter the frame’s base purchase DC."
+      ],
+      "progressLevel": 6,
+      "purchaseDC": null,
+      "basePurchaseDCFraction": 0.25,
+      "fixedPurchaseDC": 10
+    },
+    {
+      "id": "future-tech.table.tentacle-manipulator-damage",
+      "name": "Tentacle Manipulator Damage",
+      "kind": "table",
+      "source": {
+        "section": "Tentacle Manipulator Damage",
+        "pdfPages": [
+          88
+        ],
+        "printedPages": [
+          87
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "Printed lookup table."
+      ],
+      "columns": [
+        "size",
+        "damage"
+      ],
+      "rows": [
+        {
+          "size": "Fine",
+          "damage": null
+        },
+        {
+          "size": "Diminutive",
+          "damage": null
+        },
+        {
+          "size": "Tiny",
+          "damage": "1"
+        },
+        {
+          "size": "Small",
+          "damage": "1d2"
+        },
+        {
+          "size": "Medium",
+          "damage": "1d3"
+        },
+        {
+          "size": "Large",
+          "damage": "1d4"
+        },
+        {
+          "size": "Huge",
+          "damage": "1d6"
+        },
+        {
+          "size": "Gargantuan",
+          "damage": "1d8"
+        },
+        {
+          "size": "Colossal",
+          "damage": "2d6"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.fusion-engine",
+      "name": "Fusion Engine",
+      "kind": "equipment",
+      "source": {
+        "section": "Fusion Engine",
+        "pdfPages": [
+          88
+        ],
+        "printedPages": [
+          87
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "robot.rejuvenationCycleRequired",
+          "value": false
+        }
+      ],
+      "notes": [
+        "PL 7. Operate continuously without the normal 16-hour use and eight-hour shutdown cycle. Unrestricted. Purchase DC 30."
+      ],
+      "progressLevel": 7,
+      "purchaseDC": 30
+    },
+    {
+      "id": "future-tech.equipment.component-assimilator",
+      "name": "Component Assimilator",
+      "kind": "equipment",
+      "source": {
+        "section": "Component Assimilator",
+        "pdfPages": [
+          88
+        ],
+        "printedPages": [
+          87
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "PL 8. Pick up an inorganic object at least two size categories smaller or successfully disarm an opponent of it. Assimilation integrates it without a mount, internal storage or a manipulator needed for ordinary use. A robot can only be assimilated at 0 HP or less. The internal power source can supply power, but a component needing a delivery system still needs one. Purge any assimilated item as a full-round action. Unrestricted."
+      ],
+      "progressLevel": 8,
+      "purchaseDC": null
+    },
+    {
+      "id": "future-tech.table.component-assimilator-capacity-and-cost",
+      "name": "Component Assimilator Capacity and Cost",
+      "kind": "table",
+      "source": {
+        "section": "Component Assimilator Capacity and Cost",
+        "pdfPages": [
+          88
+        ],
+        "printedPages": [
+          87
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "Printed lookup table."
+      ],
+      "columns": [
+        "frameSize",
+        "maximumItems",
+        "purchaseDC"
+      ],
+      "rows": [
+        {
+          "frameSize": "Tiny",
+          "maximumItems": 1,
+          "purchaseDC": 5
+        },
+        {
+          "frameSize": "Small or Medium",
+          "maximumItems": 2,
+          "purchaseDC": 8
+        },
+        {
+          "frameSize": "Large",
+          "maximumItems": 3,
+          "purchaseDC": 10
+        },
+        {
+          "frameSize": "Huge",
+          "maximumItems": 4,
+          "purchaseDC": 12
+        },
+        {
+          "frameSize": "Gargantuan",
+          "maximumItems": 5,
+          "purchaseDC": 15
+        },
+        {
+          "frameSize": "Colossal",
+          "maximumItems": 6,
+          "purchaseDC": 18
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.nanite-self-repair-cluster",
+      "name": "Nanite Self-Repair Cluster",
+      "kind": "equipment",
+      "source": {
+        "section": "Nanite Self-Repair Cluster",
+        "pdfPages": [
+          88
+        ],
+        "printedPages": [
+          87
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "robot.repairHitPointsPerRound",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "robot.repairHitPointsPerCluster",
+          "value": 50
+        }
+      ],
+      "notes": [
+        "PL 8. Activate as a move action. Repair 10 HP per round, up to 50 HP per cluster. The cluster shuts down if all damage is repaired first and must be reactivated to spend its remaining capacity. Repairs only the equipped robot and needs no Repair check. Unrestricted. Purchase DC 30."
+      ],
+      "progressLevel": 8,
+      "purchaseDC": 30
+    },
+    {
+      "id": "future-tech.equipment.psychocoder",
+      "name": "Psychocoder",
+      "kind": "equipment",
+      "source": {
+        "section": "Psychocoder",
+        "pdfPages": [
+          88,
+          89
+        ],
+        "printedPages": [
+          87,
+          88
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "robot.psychocoder.recordingMinutes",
+          "value": 60
+        },
+        {
+          "op": "set",
+          "target": "robot.psychocoder.encodingMinutes",
+          "value": 240
+        },
+        {
+          "op": "set",
+          "target": "robot.psychocoder.hitDie",
+          "value": "d10"
+        },
+        {
+          "op": "set",
+          "target": "robot.psychocoder.creatureType",
+          "value": "construct"
+        }
+      ],
+      "notes": [
+        "PL 8. Record a living subject in one hour and install the recorded personality into a robot in four hours without skill checks. Encoding overwrites prior programming and preserves accessories. Use robot Strength and Dexterity and use the lower of the subject’s and robot’s Intelligence, Wisdom and Charisma for each ability. Use d10s for all Hit Dice and gain construct type and the robot’s immunities, limitations and restrictions. Keep the subject’s classes, levels, skills, ranks, feats and starting occupation. Memories stop at recording time. Unrestricted. Purchase DC 36."
+      ],
+      "progressLevel": 8,
+      "purchaseDC": 36
+    },
+    {
+      "id": "future-tech.equipment.gun-drone",
+      "name": "Gun Drone",
+      "kind": "equipment",
+      "source": {
+        "section": "Gun Drone",
+        "pdfPages": [
+          89
+        ],
+        "printedPages": [
+          88
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "PL 6. Purchase DC 23. Restriction none. Fires only at targets without the proper badge. An opposing character can switch off the drone with a successful melee touch attack."
+      ],
+      "progressLevel": 6,
+      "robotStatistics": {
+        "challengeRating": "1/2",
+        "size": "Small",
+        "hitDice": "1/2d10+5",
+        "hitPoints": 10,
+        "initiative": 2,
+        "speed": "30 feet",
+        "defense": 13,
+        "touchDefense": 13,
+        "flatFootedDefense": 11,
+        "baseAttack": 0,
+        "grapple": -4,
+        "attacks": "+1 melee (1d3 nonlethal, legs) or +3 ranged (3d8, laser rifle)",
+        "fightingSpace": "5 × 5 feet",
+        "reach": "5 feet",
+        "fortitude": 0,
+        "reflex": 2,
+        "will": 0,
+        "strength": 11,
+        "dexterity": 14,
+        "constitution": null,
+        "intelligence": null,
+        "wisdom": 10,
+        "charisma": 1,
+        "massiveDamageThreshold": null,
+        "qualities": "Construct traits",
+        "allegiance": "Owner",
+        "skills": "",
+        "feats": "Personal Firearms Proficiency",
+        "frame": "Armature",
+        "loadout": "Multiple legs, Class I sensors, Personal Firearms Proficiency software, Dexterity upgrade +2, mounted laser rifle with loading mechanism and three spare power packs.",
+        "purchaseDC": 23,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future-tech.equipment.microbot",
+      "name": "Microbot",
+      "kind": "equipment",
+      "source": {
+        "section": "Microbot",
+        "pdfPages": [
+          89
+        ],
+        "printedPages": [
+          88
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "PL 6. Purchase DC 25. Restriction Restricted (+2). The standard configuration records or transmits to its owner. Its transmitter can be replaced with another peripheral."
+      ],
+      "progressLevel": 6,
+      "robotStatistics": {
+        "challengeRating": "1/8",
+        "size": "Fine",
+        "hitDice": "1/16d10",
+        "hitPoints": 1,
+        "initiative": 4,
+        "speed": "30 feet",
+        "defense": 22,
+        "touchDefense": 22,
+        "flatFootedDefense": 18,
+        "baseAttack": 0,
+        "grapple": -21,
+        "attacks": "+3 melee or +12 ranged; source gives no damage",
+        "fightingSpace": "6 × 6 inches",
+        "reach": "0 feet",
+        "fortitude": 0,
+        "reflex": 4,
+        "will": 0,
+        "strength": 1,
+        "dexterity": 18,
+        "constitution": null,
+        "intelligence": null,
+        "wisdom": 10,
+        "charisma": 1,
+        "massiveDamageThreshold": null,
+        "qualities": "Construct traits",
+        "allegiance": "Owner",
+        "skills": "Escape Artist +8, Hide +20, Move Silently +8",
+        "feats": "None listed",
+        "frame": "Armature",
+        "loadout": "Six legs, two pincers, Class I sensors, Escape Artist and Move Silently software (4 ranks each), AV transmitter and magnetic feet.",
+        "purchaseDC": 25,
+        "restriction": "Restricted (+2)"
+      }
+    },
+    {
+      "id": "future-tech.equipment.intruder-mk-vi",
+      "name": "Intruder Mk. VI",
+      "kind": "equipment",
+      "source": {
+        "section": "Intruder Mk. VI",
+        "pdfPages": [
+          89,
+          90
+        ],
+        "printedPages": [
+          88,
+          89
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "PL 6. Purchase DC 33. Restriction Military (+3). The attack block and equipment loadout give the published configuration."
+      ],
+      "progressLevel": 6,
+      "robotStatistics": {
+        "challengeRating": "6",
+        "size": "Huge",
+        "hitDice": "8d10+40",
+        "hitPoints": 84,
+        "initiative": -2,
+        "speed": "20 feet",
+        "defense": 12,
+        "touchDefense": 6,
+        "flatFootedDefense": 6,
+        "baseAttack": 6,
+        "grapple": 24,
+        "attacks": "+14 melee (1d8+10, four claws), or +2 ranged (3d8, laser rifle) or −2 ranged (3d8, laser rifle autofire)",
+        "fightingSpace": "15 × 15 feet",
+        "reach": "20 feet",
+        "fortitude": 2,
+        "reflex": 0,
+        "will": 0,
+        "strength": 30,
+        "dexterity": 6,
+        "constitution": null,
+        "intelligence": null,
+        "wisdom": 10,
+        "charisma": 1,
+        "massiveDamageThreshold": null,
+        "qualities": "Construct traits",
+        "allegiance": "Owner",
+        "skills": "Climb +14",
+        "feats": "Multiattack",
+        "frame": "Biomorph",
+        "loadout": "Eight tentacles and eight claws, Duralloy armor, Class IV sensors, Climb software (4 ranks), Multiattack and Personal Firearms Proficiency software, grappling hand, mounted laser rifle, loading mechanism and three power packs.",
+        "purchaseDC": 33,
+        "restriction": "Military (+3)"
+      }
+    },
+    {
+      "id": "future-tech.equipment.omnitool-self-guided-repair-kit-sgrk",
+      "name": "OmniTool Self-Guided Repair Kit (SGRK)",
+      "kind": "equipment",
+      "source": {
+        "section": "OmniTool Self-Guided Repair Kit (SGRK)",
+        "pdfPages": [
+          90
+        ],
+        "printedPages": [
+          89
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "PL 6. Purchase DC 24. Restriction none. Weighs 75 lb. with accessories. The SGRK-E replaces the mechanical toolkit with an electrical toolkit."
+      ],
+      "progressLevel": 6,
+      "robotStatistics": {
+        "challengeRating": "1/4",
+        "size": "Small",
+        "hitDice": "1/2d10+5",
+        "hitPoints": 10,
+        "initiative": 1,
+        "speed": "30 feet; fly 30 feet (poor)",
+        "defense": 12,
+        "touchDefense": 12,
+        "flatFootedDefense": 11,
+        "baseAttack": 0,
+        "grapple": -4,
+        "attacks": "+1 melee (1d2, two hands)",
+        "fightingSpace": "5 × 5 feet",
+        "reach": "5 feet",
+        "fortitude": 0,
+        "reflex": 1,
+        "will": 0,
+        "strength": 11,
+        "dexterity": 12,
+        "constitution": null,
+        "intelligence": null,
+        "wisdom": 10,
+        "charisma": 1,
+        "massiveDamageThreshold": null,
+        "qualities": "Construct traits",
+        "allegiance": "Owner",
+        "skills": "Computer Use +6, Disable Device +4, Repair +10",
+        "feats": "Gearhead",
+        "frame": "Armature",
+        "loadout": "Multiple legs and rotor, two hands, Class IV sensors; Computer Use 4, Disable Device 4 and Repair 8 software ranks; Gearhead software; deluxe mechanical toolkit and 10-lb. internal storage.",
+        "purchaseDC": 24,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future-tech.equipment.reaper",
+      "name": "Reaper",
+      "kind": "equipment",
+      "source": {
+        "section": "Reaper",
+        "pdfPages": [
+          91
+        ],
+        "printedPages": [
+          90
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "PL 7. Purchase DC 44. Restriction Military (+3). The standard configuration can only attack at range."
+      ],
+      "progressLevel": 7,
+      "robotStatistics": {
+        "challengeRating": "18",
+        "size": "Colossal",
+        "hitDice": "32d10+120",
+        "hitPoints": 296,
+        "initiative": 4,
+        "speed": "20 feet",
+        "defense": 14,
+        "touchDefense": 6,
+        "flatFootedDefense": 14,
+        "baseAttack": 22,
+        "grapple": 56,
+        "attacks": "+12 ranged (3d10, plasma rifle), +12 ranged (3d12, rail gun), or +12 ranged (3d6, fireflush grenade)",
+        "fightingSpace": "30 × 30 feet",
+        "reach": "15 feet",
+        "fortitude": 10,
+        "reflex": 8,
+        "will": 0,
+        "strength": 47,
+        "dexterity": 6,
+        "constitution": null,
+        "intelligence": null,
+        "wisdom": 10,
+        "charisma": 1,
+        "massiveDamageThreshold": null,
+        "qualities": "Construct traits",
+        "allegiance": "Owner",
+        "skills": "Listen +8, Spot +8",
+        "feats": "Advanced Firearms Proficiency, Alertness, Improved Initiative, Personal Firearms Proficiency",
+        "frame": "Armature",
+        "loadout": "Treads, Neovulcanium armor, Class VII sensors, Listen and Spot software (4 ranks each), feat net with the listed feats, fusion engine, AV transmitter, mounted plasma rifle and rail gun with loaders and three reloads each, plus a mounted mini-grenade launcher with loader and three extra fireflush clips.",
+        "purchaseDC": 44,
+        "restriction": "Military (+3)"
+      }
+    },
+    {
+      "id": "future-tech.equipment.par-3",
+      "name": "PAR–3",
+      "kind": "equipment",
+      "source": {
+        "section": "PAR–3",
+        "pdfPages": [
+          91,
+          92
+        ],
+        "printedPages": [
+          90,
+          91
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "PL 7. Purchase DC 30. Restriction none. Domestic assistant with integrated communication and remote command capability."
+      ],
+      "progressLevel": 7,
+      "robotStatistics": {
+        "challengeRating": "1",
+        "size": "Medium",
+        "hitDice": "1d10+10",
+        "hitPoints": 20,
+        "initiative": 2,
+        "speed": "20 feet",
+        "defense": 10,
+        "touchDefense": 10,
+        "flatFootedDefense": 10,
+        "baseAttack": 0,
+        "grapple": 1,
+        "attacks": "+1 melee (1d3, hand)",
+        "fightingSpace": "5 × 5 feet",
+        "reach": "5 feet",
+        "fortitude": 0,
+        "reflex": 0,
+        "will": 0,
+        "strength": 12,
+        "dexterity": 11,
+        "constitution": null,
+        "intelligence": 10,
+        "wisdom": 10,
+        "charisma": 10,
+        "massiveDamageThreshold": null,
+        "qualities": "Construct traits",
+        "allegiance": "Owner",
+        "skills": "Computer Use +4, Drive +4, Knowledge (civics) +4, Knowledge (current events) +4, Listen +6, Profession +4, Repair +4, Research +4, Search +6, Sense Motive +4, Spot +6, Treat Injury +4",
+        "feats": "Command Codes, Voice-Activated, Wetware",
+        "frame": "Bioreplica",
+        "loadout": "Pair of legs, hands, Class VII sensors, one language chip, 4 ranks in each listed skill, listed feat net, AV recorder, integrated videophone, vocalizer and robolink.",
+        "purchaseDC": 30,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future-tech.equipment.cyberspawn",
+      "name": "Cyberspawn",
+      "kind": "equipment",
+      "source": {
+        "section": "Cyberspawn",
+        "pdfPages": [
+          92
+        ],
+        "printedPages": [
+          91
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "PL 8. Purchase DC 30. Restriction Illegal (+4). Tough 3/Dreadnought 1 with Military starting occupation. Demolitions and Knowledge (tactics) are class skills."
+      ],
+      "progressLevel": 8,
+      "robotStatistics": {
+        "challengeRating": "4",
+        "size": "Medium",
+        "hitDice": "1d10+10 plus 3d10 plus 1d12",
+        "hitPoints": 43,
+        "initiative": 4,
+        "speed": "20 feet",
+        "defense": 22,
+        "touchDefense": 14,
+        "flatFootedDefense": 20,
+        "baseAttack": 2,
+        "grapple": 4,
+        "attacks": "+4 melee (1d3 nonlethal, task hand) or +4 ranged (3d8, disintegrator)",
+        "fightingSpace": "5 × 5 feet",
+        "reach": "5 feet",
+        "fortitude": 4,
+        "reflex": 3,
+        "will": 2,
+        "strength": 15,
+        "dexterity": 14,
+        "constitution": null,
+        "intelligence": 12,
+        "wisdom": 10,
+        "charisma": 5,
+        "massiveDamageThreshold": null,
+        "qualities": "Construct traits, robust, electricity resistance (+0), fearless, stability, unhindered",
+        "allegiance": "None",
+        "skills": "Climb +4, Demolitions +4, Intimidate +3, Jump +3, Spot +4, Survival +3",
+        "feats": "Decentralized Components, Improved Damage Threshold, Personal Firearms Proficiency, Toughness",
+        "frame": "Biodroid",
+        "loadout": "Pair of legs, one task hand, crystal carbon armor, Class VIII sensors, Cyberspawn language chip, Strength upgrade +2, AV transmitter, mounted disintegrator and spare power backpack, basic mechanical toolkit, fragmentation grenade and vocalizer.",
+        "purchaseDC": 30,
+        "restriction": "Illegal (+4)"
+      }
+    }
+  ]
+}

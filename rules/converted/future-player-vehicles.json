@@ -1,0 +1,2239 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Future.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Future player vehicles, physical PDF pages 147–152."
+  },
+  "records": [
+    {
+      "id": "future.rule.sidebar-vehicles-and-progress-levels",
+      "name": "Sidebar — Vehicles and Progress Levels",
+      "kind": "rule",
+      "source": {
+        "section": "Sidebar — Vehicles and Progress Levels",
+        "pdfPages": [
+          148
+        ],
+        "printedPages": [
+          147
+        ]
+      },
+      "notes": [
+        "Adjust top speed, initiative, maneuver and purchase DC when adapting a vehicle to a different era. Earlier versions have lower ratings; later versions have higher ratings. See the item progress-level purchase rules."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.rule.civilian-hovervehicles-operating-rules",
+      "name": "Civilian Hovervehicles operating rules",
+      "kind": "rule",
+      "source": {
+        "section": "Civilian Hovervehicles operating rules",
+        "pdfPages": [
+          147
+        ],
+        "printedPages": [
+          146
+        ]
+      },
+      "notes": [
+        "Pilot. Civilian hovervehicles ordinarily give three-quarters cover. Normal hover traffic is restricted to 5,000 feet or less."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.table.civilian-hovervehicles",
+      "name": "Civilian Hovervehicles",
+      "kind": "table",
+      "source": {
+        "section": "Civilian Hovervehicles",
+        "pdfPages": [
+          148
+        ],
+        "printedPages": [
+          147
+        ]
+      },
+      "columns": [
+        "progressLevel",
+        "name",
+        "crew",
+        "passengers",
+        "cargo",
+        "initiative",
+        "maneuver",
+        "topSpeed",
+        "defense",
+        "hardness",
+        "hitPoints",
+        "size",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "progressLevel": 7,
+          "name": "AD-Bright police cruiser",
+          "crew": 1,
+          "passengers": 4,
+          "cargo": "L",
+          "initiative": -2,
+          "maneuver": 0,
+          "topSpeed": "245 (24)",
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 32,
+          "size": "H",
+          "purchaseDC": 38,
+          "restriction": "Res (+2)"
+        },
+        {
+          "progressLevel": 7,
+          "name": "AutoDyn hoverbike",
+          "crew": 1,
+          "passengers": 1,
+          "cargo": "D",
+          "initiative": 1,
+          "maneuver": 2,
+          "topSpeed": "410 (41)",
+          "defense": 10,
+          "hardness": 5,
+          "hitPoints": 15,
+          "size": "M",
+          "purchaseDC": 37,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 7,
+          "name": "AutoDyn hoverbus",
+          "crew": 1,
+          "passengers": 38,
+          "cargo": "H",
+          "initiative": -4,
+          "maneuver": -4,
+          "topSpeed": "160 (16)",
+          "defense": 6,
+          "hardness": 5,
+          "hitPoints": 45,
+          "size": "G",
+          "purchaseDC": 45,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 7,
+          "name": "AutoDyn hovercar",
+          "crew": 1,
+          "passengers": 4,
+          "cargo": "L",
+          "initiative": -1,
+          "maneuver": 0,
+          "topSpeed": "250 (25)",
+          "defense": 9,
+          "hardness": 5,
+          "hitPoints": 28,
+          "size": "L",
+          "purchaseDC": 36,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 7,
+          "name": "AutoDyn hovertruck",
+          "crew": 1,
+          "passengers": 1,
+          "cargo": "H",
+          "initiative": -3,
+          "maneuver": -4,
+          "topSpeed": "180 (18)",
+          "defense": 8,
+          "hardness": 8,
+          "hitPoints": 35,
+          "size": "G",
+          "purchaseDC": 42,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 7,
+          "name": "HydroDyn SeaHawk",
+          "crew": 1,
+          "passengers": 3,
+          "cargo": "S",
+          "initiative": -2,
+          "maneuver": 0,
+          "topSpeed": "160 (16)",
+          "defense": 9,
+          "hardness": 5,
+          "hitPoints": 30,
+          "size": "L",
+          "purchaseDC": 36,
+          "restriction": "Lic (+1)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.vehicle.ad-bright-police-cruiser",
+      "name": "AD-Bright police cruiser",
+      "kind": "vehicle",
+      "source": {
+        "section": "AD-Bright police cruiser",
+        "pdfPages": [
+          147,
+          148
+        ],
+        "printedPages": [
+          146,
+          147
+        ]
+      },
+      "notes": [
+        "Ground top speed 215 (21); 3 squares wide and 3 long. Cab has patrol box, professional CB radio, road atlas, GPS, 2 mounted searchlights (double usual battery flood flashlight range), flashlight and 12 chemical lightsticks. Trunk has first-aid and evidence kits, basic toolkit with duct tape, bolt cutters and multipurpose tool, handcuffs, 25 zip ties, blanket, 2 days’ rations, 8 road flares, 2 strobing traffic cones, crime-scene tape and extinguisher."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 7,
+        "name": "AD-Bright police cruiser",
+        "crew": 1,
+        "passengers": 4,
+        "cargo": "L",
+        "initiative": -2,
+        "maneuver": 0,
+        "topSpeed": "245 (24)",
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 32,
+        "size": "H",
+        "purchaseDC": 38,
+        "restriction": "Res (+2)"
+      }
+    },
+    {
+      "id": "future.vehicle.autodyn-hoverbike",
+      "name": "AutoDyn hoverbike",
+      "kind": "vehicle",
+      "source": {
+        "section": "AutoDyn hoverbike",
+        "pdfPages": [
+          148
+        ],
+        "printedPages": [
+          147
+        ]
+      },
+      "notes": [
+        "Ceiling 15,000 feet, limited by rider breathing without supplemental oxygen. Ground speed 380 (38). 1 square wide and 2 long. No cover."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 7,
+        "name": "AutoDyn hoverbike",
+        "crew": 1,
+        "passengers": 1,
+        "cargo": "D",
+        "initiative": 1,
+        "maneuver": 2,
+        "topSpeed": "410 (41)",
+        "defense": 10,
+        "hardness": 5,
+        "hitPoints": 15,
+        "size": "M",
+        "purchaseDC": 37,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.vehicle.autodyn-hoverbus",
+      "name": "AutoDyn hoverbus",
+      "kind": "vehicle",
+      "source": {
+        "section": "AutoDyn hoverbus",
+        "pdfPages": [
+          148
+        ],
+        "printedPages": [
+          147
+        ]
+      },
+      "notes": [
+        "3 squares wide and 8 long. Prose top speed 120 (12); the table gives 160 (16)."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 7,
+        "name": "AutoDyn hoverbus",
+        "crew": 1,
+        "passengers": 38,
+        "cargo": "H",
+        "initiative": -4,
+        "maneuver": -4,
+        "topSpeed": "160 (16)",
+        "defense": 6,
+        "hardness": 5,
+        "hitPoints": 45,
+        "size": "G",
+        "purchaseDC": 45,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.vehicle.autodyn-hovercar",
+      "name": "AutoDyn hovercar",
+      "kind": "vehicle",
+      "source": {
+        "section": "AutoDyn hovercar",
+        "pdfPages": [
+          148
+        ],
+        "printedPages": [
+          147
+        ]
+      },
+      "notes": [
+        "Sealed cabin ceiling 30,000 feet; ground top speed 215 (21). Typical model 2 squares wide and 3 long."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 7,
+        "name": "AutoDyn hovercar",
+        "crew": 1,
+        "passengers": 4,
+        "cargo": "L",
+        "initiative": -1,
+        "maneuver": 0,
+        "topSpeed": "250 (25)",
+        "defense": 9,
+        "hardness": 5,
+        "hitPoints": 28,
+        "size": "L",
+        "purchaseDC": 36,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.vehicle.autodyn-hovertruck",
+      "name": "AutoDyn hovertruck",
+      "kind": "vehicle",
+      "source": {
+        "section": "AutoDyn hovertruck",
+        "pdfPages": [
+          148
+        ],
+        "printedPages": [
+          147
+        ]
+      },
+      "notes": [
+        "Ground top speed 145 (14). 3 squares wide and 4 long."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 7,
+        "name": "AutoDyn hovertruck",
+        "crew": 1,
+        "passengers": 1,
+        "cargo": "H",
+        "initiative": -3,
+        "maneuver": -4,
+        "topSpeed": "180 (18)",
+        "defense": 8,
+        "hardness": 8,
+        "hitPoints": 35,
+        "size": "G",
+        "purchaseDC": 42,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.vehicle.hydrodyn-seahawk",
+      "name": "HydroDyn SeaHawk",
+      "kind": "vehicle",
+      "source": {
+        "section": "HydroDyn SeaHawk",
+        "pdfPages": [
+          148
+        ],
+        "printedPages": [
+          147
+        ]
+      },
+      "notes": [
+        "Lands only on water or on special brackets (DC 23). Water speed 140 (14). Legal ceiling 5,000 feet. 3 squares wide and 5 long."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 7,
+        "name": "HydroDyn SeaHawk",
+        "crew": 1,
+        "passengers": 3,
+        "cargo": "S",
+        "initiative": -2,
+        "maneuver": 0,
+        "topSpeed": "160 (16)",
+        "defense": 9,
+        "hardness": 5,
+        "hitPoints": 30,
+        "size": "L",
+        "purchaseDC": 36,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.rule.civilian-cars-operating-rules",
+      "name": "Civilian Cars operating rules",
+      "kind": "rule",
+      "source": {
+        "section": "Civilian Cars operating rules",
+        "pdfPages": [
+          148
+        ],
+        "printedPages": [
+          147
+        ]
+      },
+      "notes": [
+        "Drive. Cars ordinarily give three-quarters cover and carry remote shutdown. Heated mirrors, power seats or sunroof each add +1 purchase DC."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.table.civilian-cars",
+      "name": "Civilian Cars",
+      "kind": "table",
+      "source": {
+        "section": "Civilian Cars",
+        "pdfPages": [
+          148
+        ],
+        "printedPages": [
+          147
+        ]
+      },
+      "columns": [
+        "progressLevel",
+        "name",
+        "crew",
+        "passengers",
+        "cargo",
+        "initiative",
+        "maneuver",
+        "topSpeed",
+        "defense",
+        "hardness",
+        "hitPoints",
+        "size",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "progressLevel": 6,
+          "name": "AutoMac taxi",
+          "crew": 0,
+          "passengers": 6,
+          "cargo": "L",
+          "initiative": -3,
+          "maneuver": -2,
+          "topSpeed": "175 (17)",
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 34,
+          "size": "H",
+          "purchaseDC": 31,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 6,
+          "name": "Kirsch Sunflower",
+          "crew": 1,
+          "passengers": 2,
+          "cargo": "S",
+          "initiative": -4,
+          "maneuver": -2,
+          "topSpeed": "160 (16)",
+          "defense": 9,
+          "hardness": 5,
+          "hitPoints": 25,
+          "size": "L",
+          "purchaseDC": 27,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 6,
+          "name": "Nakazawa Delta-9",
+          "crew": 1,
+          "passengers": 4,
+          "cargo": "L",
+          "initiative": -2,
+          "maneuver": -1,
+          "topSpeed": "245 (24)",
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 34,
+          "size": "H",
+          "purchaseDC": 31,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 6,
+          "name": "SKG Lamplighter",
+          "crew": 1,
+          "passengers": 4,
+          "cargo": "M",
+          "initiative": -1,
+          "maneuver": -1,
+          "topSpeed": "210 (21)",
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 32,
+          "size": "H",
+          "purchaseDC": 28,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 7,
+          "name": "Bendel Motors Spirit",
+          "crew": 1,
+          "passengers": 4,
+          "cargo": "M",
+          "initiative": -2,
+          "maneuver": 0,
+          "topSpeed": "290 (29)",
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 36,
+          "size": "H",
+          "purchaseDC": 29,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 7,
+          "name": "Stradtler Hlidskjalf",
+          "crew": 1,
+          "passengers": 4,
+          "cargo": "L",
+          "initiative": -1,
+          "maneuver": 1,
+          "topSpeed": "255 (25)",
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 35,
+          "size": "H",
+          "purchaseDC": 36,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 7,
+          "name": "TM Willow",
+          "crew": 1,
+          "passengers": 4,
+          "cargo": "M",
+          "initiative": -2,
+          "maneuver": -2,
+          "topSpeed": "205 (20)",
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 35,
+          "size": "H",
+          "purchaseDC": 28,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 8,
+          "name": "SKG Metropolitan",
+          "crew": 1,
+          "passengers": 7,
+          "cargo": "L",
+          "initiative": -2,
+          "maneuver": -2,
+          "topSpeed": "215 (21)",
+          "defense": 6,
+          "hardness": 6,
+          "hitPoints": 41,
+          "size": "G",
+          "purchaseDC": 42,
+          "restriction": "Lic (+1)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.vehicle.automac-taxi",
+      "name": "AutoMac taxi",
+      "kind": "vehicle",
+      "source": {
+        "section": "AutoMac taxi",
+        "pdfPages": [
+          148,
+          149
+        ],
+        "printedPages": [
+          147,
+          148
+        ]
+      },
+      "notes": [
+        "Driver autocomp with +8 Drive. No manual controls, but an appropriate device and interface plus Computer Use DC 20 allow an occupant to override the computer and drive. Emergency stop button. 2 squares wide and 3 long."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 6,
+        "name": "AutoMac taxi",
+        "crew": 0,
+        "passengers": 6,
+        "cargo": "L",
+        "initiative": -3,
+        "maneuver": -2,
+        "topSpeed": "175 (17)",
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 34,
+        "size": "H",
+        "purchaseDC": 31,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.vehicle.kirsch-sunflower",
+      "name": "Kirsch Sunflower",
+      "kind": "vehicle",
+      "source": {
+        "section": "Kirsch Sunflower",
+        "pdfPages": [
+          148
+        ],
+        "printedPages": [
+          147
+        ]
+      },
+      "notes": [
+        "2 squares wide and 3 long."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 6,
+        "name": "Kirsch Sunflower",
+        "crew": 1,
+        "passengers": 2,
+        "cargo": "S",
+        "initiative": -4,
+        "maneuver": -2,
+        "topSpeed": "160 (16)",
+        "defense": 9,
+        "hardness": 5,
+        "hitPoints": 25,
+        "size": "L",
+        "purchaseDC": 27,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.vehicle.nakazawa-delta-9",
+      "name": "Nakazawa Delta-9",
+      "kind": "vehicle",
+      "source": {
+        "section": "Nakazawa Delta-9",
+        "pdfPages": [
+          148
+        ],
+        "printedPages": [
+          147
+        ]
+      },
+      "notes": [
+        "2 squares wide and 3 long."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 6,
+        "name": "Nakazawa Delta-9",
+        "crew": 1,
+        "passengers": 4,
+        "cargo": "L",
+        "initiative": -2,
+        "maneuver": -1,
+        "topSpeed": "245 (24)",
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 34,
+        "size": "H",
+        "purchaseDC": 31,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.vehicle.skg-lamplighter",
+      "name": "SKG Lamplighter",
+      "kind": "vehicle",
+      "source": {
+        "section": "SKG Lamplighter",
+        "pdfPages": [
+          148
+        ],
+        "printedPages": [
+          147
+        ]
+      },
+      "notes": [
+        "2 squares wide and 3 long."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 6,
+        "name": "SKG Lamplighter",
+        "crew": 1,
+        "passengers": 4,
+        "cargo": "M",
+        "initiative": -1,
+        "maneuver": -1,
+        "topSpeed": "210 (21)",
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 32,
+        "size": "H",
+        "purchaseDC": 28,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.vehicle.bendel-motors-spirit",
+      "name": "Bendel Motors Spirit",
+      "kind": "vehicle",
+      "source": {
+        "section": "Bendel Motors Spirit",
+        "pdfPages": [
+          148
+        ],
+        "printedPages": [
+          147
+        ]
+      },
+      "notes": [
+        "2 squares wide and 3 long."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 7,
+        "name": "Bendel Motors Spirit",
+        "crew": 1,
+        "passengers": 4,
+        "cargo": "M",
+        "initiative": -2,
+        "maneuver": 0,
+        "topSpeed": "290 (29)",
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 36,
+        "size": "H",
+        "purchaseDC": 29,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.vehicle.stradtler-hlidskjalf",
+      "name": "Stradtler Hlidskjalf",
+      "kind": "vehicle",
+      "source": {
+        "section": "Stradtler Hlidskjalf",
+        "pdfPages": [
+          148
+        ],
+        "printedPages": [
+          147
+        ]
+      },
+      "notes": [
+        "2 squares wide and 3 long."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 7,
+        "name": "Stradtler Hlidskjalf",
+        "crew": 1,
+        "passengers": 4,
+        "cargo": "L",
+        "initiative": -1,
+        "maneuver": 1,
+        "topSpeed": "255 (25)",
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 35,
+        "size": "H",
+        "purchaseDC": 36,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.vehicle.tm-willow",
+      "name": "TM Willow",
+      "kind": "vehicle",
+      "source": {
+        "section": "TM Willow",
+        "pdfPages": [
+          148
+        ],
+        "printedPages": [
+          147
+        ]
+      },
+      "notes": [
+        "2 squares wide and 3 long."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 7,
+        "name": "TM Willow",
+        "crew": 1,
+        "passengers": 4,
+        "cargo": "M",
+        "initiative": -2,
+        "maneuver": -2,
+        "topSpeed": "205 (20)",
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 35,
+        "size": "H",
+        "purchaseDC": 28,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.vehicle.skg-metropolitan",
+      "name": "SKG Metropolitan",
+      "kind": "vehicle",
+      "source": {
+        "section": "SKG Metropolitan",
+        "pdfPages": [
+          148
+        ],
+        "printedPages": [
+          147
+        ]
+      },
+      "notes": [
+        "2 squares wide and 5 long. Armored version has hardness 10 for +1 purchase DC."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 8,
+        "name": "SKG Metropolitan",
+        "crew": 1,
+        "passengers": 7,
+        "cargo": "L",
+        "initiative": -2,
+        "maneuver": -2,
+        "topSpeed": "215 (21)",
+        "defense": 6,
+        "hardness": 6,
+        "hitPoints": 41,
+        "size": "G",
+        "purchaseDC": 42,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.rule.civilian-motorcycles-operating-rules",
+      "name": "Civilian Motorcycles operating rules",
+      "kind": "rule",
+      "source": {
+        "section": "Civilian Motorcycles operating rules",
+        "pdfPages": [
+          149
+        ],
+        "printedPages": [
+          148
+        ]
+      },
+      "notes": [
+        "Drive. Mounting is a free action. Motorcycles ordinarily give no cover."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.table.civilian-motorcycles",
+      "name": "Civilian Motorcycles",
+      "kind": "table",
+      "source": {
+        "section": "Civilian Motorcycles",
+        "pdfPages": [
+          149
+        ],
+        "printedPages": [
+          148
+        ]
+      },
+      "columns": [
+        "progressLevel",
+        "name",
+        "crew",
+        "passengers",
+        "cargo",
+        "initiative",
+        "maneuver",
+        "topSpeed",
+        "defense",
+        "hardness",
+        "hitPoints",
+        "size",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "progressLevel": 6,
+          "name": "Harris-Musselman dirt bike",
+          "crew": 1,
+          "passengers": 0,
+          "cargo": "F",
+          "initiative": 0,
+          "maneuver": 1,
+          "topSpeed": "180 (18)",
+          "defense": 10,
+          "hardness": 5,
+          "hitPoints": 19,
+          "size": "M",
+          "purchaseDC": 24,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 7,
+          "name": "Stradtler Valkyrie",
+          "crew": 1,
+          "passengers": 1,
+          "cargo": "F",
+          "initiative": -2,
+          "maneuver": 1,
+          "topSpeed": "295 (29)",
+          "defense": 9,
+          "hardness": 5,
+          "hitPoints": 24,
+          "size": "L",
+          "purchaseDC": 28,
+          "restriction": "Lic (+1)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.vehicle.harris-musselman-dirt-bike",
+      "name": "Harris-Musselman dirt bike",
+      "kind": "vehicle",
+      "source": {
+        "section": "Harris-Musselman dirt bike",
+        "pdfPages": [
+          149
+        ],
+        "printedPages": [
+          148
+        ]
+      },
+      "notes": [
+        "1 square wide and 2 long."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 6,
+        "name": "Harris-Musselman dirt bike",
+        "crew": 1,
+        "passengers": 0,
+        "cargo": "F",
+        "initiative": 0,
+        "maneuver": 1,
+        "topSpeed": "180 (18)",
+        "defense": 10,
+        "hardness": 5,
+        "hitPoints": 19,
+        "size": "M",
+        "purchaseDC": 24,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.vehicle.stradtler-valkyrie",
+      "name": "Stradtler Valkyrie",
+      "kind": "vehicle",
+      "source": {
+        "section": "Stradtler Valkyrie",
+        "pdfPages": [
+          149
+        ],
+        "printedPages": [
+          148
+        ]
+      },
+      "notes": [
+        "1 square wide and 2 long."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 7,
+        "name": "Stradtler Valkyrie",
+        "crew": 1,
+        "passengers": 1,
+        "cargo": "F",
+        "initiative": -2,
+        "maneuver": 1,
+        "topSpeed": "295 (29)",
+        "defense": 9,
+        "hardness": 5,
+        "hitPoints": 24,
+        "size": "L",
+        "purchaseDC": 28,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.rule.civilian-trucks-operating-rules",
+      "name": "Civilian Trucks operating rules",
+      "kind": "rule",
+      "source": {
+        "section": "Civilian Trucks operating rules",
+        "pdfPages": [
+          149
+        ],
+        "printedPages": [
+          148
+        ]
+      },
+      "notes": [
+        "Drive. Trucks ordinarily give three-quarters cover and can take car options."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.table.civilian-trucks",
+      "name": "Civilian Trucks",
+      "kind": "table",
+      "source": {
+        "section": "Civilian Trucks",
+        "pdfPages": [
+          149
+        ],
+        "printedPages": [
+          148
+        ]
+      },
+      "columns": [
+        "progressLevel",
+        "name",
+        "crew",
+        "passengers",
+        "cargo",
+        "initiative",
+        "maneuver",
+        "topSpeed",
+        "defense",
+        "hardness",
+        "hitPoints",
+        "size",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "progressLevel": 6,
+          "name": "Cretan Motors Hecaton",
+          "crew": 1,
+          "passengers": 4,
+          "cargo": "H",
+          "initiative": -1,
+          "maneuver": -1,
+          "topSpeed": "190 (19)",
+          "defense": 6,
+          "hardness": 5,
+          "hitPoints": 39,
+          "size": "G",
+          "purchaseDC": 31,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 6,
+          "name": "Cretan Motors Kentaur",
+          "crew": 1,
+          "passengers": 3,
+          "cargo": "L",
+          "initiative": -1,
+          "maneuver": 0,
+          "topSpeed": "210 (21)",
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 36,
+          "size": "H",
+          "purchaseDC": 30,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 6,
+          "name": "Gaia Motor Company Virgo",
+          "crew": 1,
+          "passengers": 6,
+          "cargo": "M",
+          "initiative": -2,
+          "maneuver": -2,
+          "topSpeed": "215 (21)",
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 35,
+          "size": "H",
+          "purchaseDC": 29,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 7,
+          "name": "Zhang Motors XRL (SUV)",
+          "crew": 1,
+          "passengers": 3,
+          "cargo": "L",
+          "initiative": -2,
+          "maneuver": -1,
+          "topSpeed": "245 (24)",
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 40,
+          "size": "H",
+          "purchaseDC": 32,
+          "restriction": "Lic (+1)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.vehicle.cretan-motors-hecaton",
+      "name": "Cretan Motors Hecaton",
+      "kind": "vehicle",
+      "source": {
+        "section": "Cretan Motors Hecaton",
+        "pdfPages": [
+          149,
+          150
+        ],
+        "printedPages": [
+          148,
+          149
+        ]
+      },
+      "notes": [
+        "Six wheels with puncture-resistant tires. Cab can be sealed against harsh environments. 3 squares wide and 4 long."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 6,
+        "name": "Cretan Motors Hecaton",
+        "crew": 1,
+        "passengers": 4,
+        "cargo": "H",
+        "initiative": -1,
+        "maneuver": -1,
+        "topSpeed": "190 (19)",
+        "defense": 6,
+        "hardness": 5,
+        "hitPoints": 39,
+        "size": "G",
+        "purchaseDC": 31,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.vehicle.cretan-motors-kentaur",
+      "name": "Cretan Motors Kentaur",
+      "kind": "vehicle",
+      "source": {
+        "section": "Cretan Motors Kentaur",
+        "pdfPages": [
+          149
+        ],
+        "printedPages": [
+          148
+        ]
+      },
+      "notes": [
+        "2 squares wide and 3 long."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 6,
+        "name": "Cretan Motors Kentaur",
+        "crew": 1,
+        "passengers": 3,
+        "cargo": "L",
+        "initiative": -1,
+        "maneuver": 0,
+        "topSpeed": "210 (21)",
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 36,
+        "size": "H",
+        "purchaseDC": 30,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.vehicle.gaia-motor-company-virgo",
+      "name": "Gaia Motor Company Virgo",
+      "kind": "vehicle",
+      "source": {
+        "section": "Gaia Motor Company Virgo",
+        "pdfPages": [
+          149
+        ],
+        "printedPages": [
+          148
+        ]
+      },
+      "notes": [
+        "2 squares wide and 3 long."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 6,
+        "name": "Gaia Motor Company Virgo",
+        "crew": 1,
+        "passengers": 6,
+        "cargo": "M",
+        "initiative": -2,
+        "maneuver": -2,
+        "topSpeed": "215 (21)",
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 35,
+        "size": "H",
+        "purchaseDC": 29,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.vehicle.zhang-motors-xrl-suv",
+      "name": "Zhang Motors XRL (SUV)",
+      "kind": "vehicle",
+      "source": {
+        "section": "Zhang Motors XRL (SUV)",
+        "pdfPages": [
+          149
+        ],
+        "printedPages": [
+          148
+        ]
+      },
+      "notes": [
+        "2 squares wide and 3 long."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 7,
+        "name": "Zhang Motors XRL (SUV)",
+        "crew": 1,
+        "passengers": 3,
+        "cargo": "L",
+        "initiative": -2,
+        "maneuver": -1,
+        "topSpeed": "245 (24)",
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 40,
+        "size": "H",
+        "purchaseDC": 32,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.rule.other-civilian-vehicles-operating-rules",
+      "name": "Other Civilian Vehicles operating rules",
+      "kind": "rule",
+      "source": {
+        "section": "Other Civilian Vehicles operating rules",
+        "pdfPages": [
+          150
+        ],
+        "printedPages": [
+          149
+        ]
+      },
+      "notes": [
+        "Drive unless specified otherwise."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.table.other-civilian-vehicles",
+      "name": "Other Civilian Vehicles",
+      "kind": "table",
+      "source": {
+        "section": "Other Civilian Vehicles",
+        "pdfPages": [
+          150
+        ],
+        "printedPages": [
+          149
+        ]
+      },
+      "columns": [
+        "progressLevel",
+        "name",
+        "crew",
+        "passengers",
+        "cargo",
+        "initiative",
+        "maneuver",
+        "topSpeed",
+        "defense",
+        "hardness",
+        "hitPoints",
+        "size",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "progressLevel": 7,
+          "name": "AutoDyn hoverboard",
+          "crew": 1,
+          "passengers": 0,
+          "cargo": "F",
+          "initiative": 2,
+          "maneuver": 4,
+          "topSpeed": "50 (5)",
+          "defense": 14,
+          "hardness": 2,
+          "hitPoints": 8,
+          "size": "D",
+          "purchaseDC": 17,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 7,
+          "name": "WGM Wyoming",
+          "crew": 1,
+          "passengers": 0,
+          "cargo": "D",
+          "initiative": 1,
+          "maneuver": 2,
+          "topSpeed": "120 (12)",
+          "defense": 9,
+          "hardness": 5,
+          "hitPoints": 25,
+          "size": "L",
+          "purchaseDC": 26,
+          "restriction": "Lic (+1)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.vehicle.autodyn-hoverboard",
+      "name": "AutoDyn hoverboard",
+      "kind": "vehicle",
+      "source": {
+        "section": "AutoDyn hoverboard",
+        "pdfPages": [
+          150
+        ],
+        "printedPages": [
+          149
+        ]
+      },
+      "notes": [
+        "Use Tumble, not Drive. No cover. 1 square wide and 1 long."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 7,
+        "name": "AutoDyn hoverboard",
+        "crew": 1,
+        "passengers": 0,
+        "cargo": "F",
+        "initiative": 2,
+        "maneuver": 4,
+        "topSpeed": "50 (5)",
+        "defense": 14,
+        "hardness": 2,
+        "hitPoints": 8,
+        "size": "D",
+        "purchaseDC": 17,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.vehicle.wgm-wyoming",
+      "name": "WGM Wyoming",
+      "kind": "vehicle",
+      "source": {
+        "section": "WGM Wyoming",
+        "pdfPages": [
+          150
+        ],
+        "printedPages": [
+          149
+        ]
+      },
+      "notes": [
+        "No cover. 1 square wide and 2 long."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 7,
+        "name": "WGM Wyoming",
+        "crew": 1,
+        "passengers": 0,
+        "cargo": "D",
+        "initiative": 1,
+        "maneuver": 2,
+        "topSpeed": "120 (12)",
+        "defense": 9,
+        "hardness": 5,
+        "hitPoints": 25,
+        "size": "L",
+        "purchaseDC": 26,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.rule.military-vehicles-operating-rules",
+      "name": "Military Vehicles operating rules",
+      "kind": "rule",
+      "source": {
+        "section": "Military Vehicles operating rules",
+        "pdfPages": [
+          150
+        ],
+        "printedPages": [
+          149
+        ]
+      },
+      "notes": [
+        "Use Drive on ground or water and Pilot in flight or while hovering."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.table.military-vehicles",
+      "name": "Military Vehicles",
+      "kind": "table",
+      "source": {
+        "section": "Military Vehicles",
+        "pdfPages": [
+          150
+        ],
+        "printedPages": [
+          149
+        ]
+      },
+      "columns": [
+        "progressLevel",
+        "name",
+        "crew",
+        "passengers",
+        "cargo",
+        "initiative",
+        "maneuver",
+        "topSpeed",
+        "defense",
+        "hardness",
+        "hitPoints",
+        "size",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "progressLevel": 6,
+          "name": "Appel-Siems Gyrocopter",
+          "crew": 1,
+          "passengers": 0,
+          "cargo": "F",
+          "initiative": -3,
+          "maneuver": -2,
+          "topSpeed": "360 (36)",
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 23,
+          "size": "L",
+          "purchaseDC": 38,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "progressLevel": 6,
+          "name": "EU2A1 Mendez APC",
+          "crew": 3,
+          "passengers": 8,
+          "cargo": "M",
+          "initiative": -1,
+          "maneuver": -1,
+          "topSpeed": "95 (9)",
+          "defense": 6,
+          "hardness": 15,
+          "hitPoints": 56,
+          "size": "G",
+          "purchaseDC": "42¹",
+          "restriction": "Mil (+3)"
+        },
+        {
+          "progressLevel": 6,
+          "name": "UN-500 Turtledove",
+          "crew": 3,
+          "passengers": 12,
+          "cargo": "L",
+          "initiative": -3,
+          "maneuver": -2,
+          "topSpeed": "360 (36)",
+          "defense": 6,
+          "hardness": 10,
+          "hitPoints": 46,
+          "size": "G",
+          "purchaseDC": 48,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "progressLevel": 7,
+          "name": "IS-2000 Ifrit APC",
+          "crew": 4,
+          "passengers": 11,
+          "cargo": "L",
+          "initiative": -3,
+          "maneuver": -3,
+          "topSpeed": "100 (10)",
+          "defense": 6,
+          "hardness": 15,
+          "hitPoints": 58,
+          "size": "G",
+          "purchaseDC": "46¹",
+          "restriction": "Mil (+3)"
+        },
+        {
+          "progressLevel": 7,
+          "name": "M-300 Hovertank",
+          "crew": 4,
+          "passengers": 0,
+          "cargo": "M",
+          "initiative": -4,
+          "maneuver": -3,
+          "topSpeed": "120 (12)",
+          "defense": 6,
+          "hardness": 20,
+          "hitPoints": 62,
+          "size": "G",
+          "purchaseDC": "50¹",
+          "restriction": "Mil (+3)"
+        }
+      ],
+      "notes": [
+        "¹ The purchase DC excludes mounted weapons."
+      ]
+    },
+    {
+      "id": "future.vehicle.appel-siems-gyrocopter",
+      "name": "Appel-Siems Gyrocopter",
+      "kind": "vehicle",
+      "source": {
+        "section": "Appel-Siems Gyrocopter",
+        "pdfPages": [
+          150
+        ],
+        "printedPages": [
+          149
+        ]
+      },
+      "notes": [
+        "Enclosed single-seat cockpit gives three-quarters cover. 1 square wide and 3 long."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 6,
+        "name": "Appel-Siems Gyrocopter",
+        "crew": 1,
+        "passengers": 0,
+        "cargo": "F",
+        "initiative": -3,
+        "maneuver": -2,
+        "topSpeed": "360 (36)",
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 23,
+        "size": "L",
+        "purchaseDC": 38,
+        "restriction": "Mil (+3)"
+      }
+    },
+    {
+      "id": "future.vehicle.eu2a1-mendez-apc",
+      "name": "EU2A1 Mendez APC",
+      "kind": "vehicle",
+      "source": {
+        "section": "EU2A1 Mendez APC",
+        "pdfPages": [
+          150
+        ],
+        "printedPages": [
+          149
+        ]
+      },
+      "notes": [
+        "Three top hatches and a rear ramp. A top hatch requires a full-round action to enter or exit. Full cover. 3 squares wide and 4 long. Two separately purchased twin thunder machine guns."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 6,
+        "name": "EU2A1 Mendez APC",
+        "crew": 3,
+        "passengers": 8,
+        "cargo": "M",
+        "initiative": -1,
+        "maneuver": -1,
+        "topSpeed": "95 (9)",
+        "defense": 6,
+        "hardness": 15,
+        "hitPoints": 56,
+        "size": "G",
+        "purchaseDC": "42¹",
+        "restriction": "Mil (+3)"
+      }
+    },
+    {
+      "id": "future.vehicle.un-500-turtledove",
+      "name": "UN-500 Turtledove",
+      "kind": "vehicle",
+      "source": {
+        "section": "UN-500 Turtledove",
+        "pdfPages": [
+          150,
+          151
+        ],
+        "printedPages": [
+          149,
+          150
+        ]
+      },
+      "notes": [
+        "Helicopter. 4 squares wide and 10 long."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 6,
+        "name": "UN-500 Turtledove",
+        "crew": 3,
+        "passengers": 12,
+        "cargo": "L",
+        "initiative": -3,
+        "maneuver": -2,
+        "topSpeed": "360 (36)",
+        "defense": 6,
+        "hardness": 10,
+        "hitPoints": 46,
+        "size": "G",
+        "purchaseDC": 48,
+        "restriction": "Mil (+3)"
+      }
+    },
+    {
+      "id": "future.vehicle.is-2000-ifrit-apc",
+      "name": "IS-2000 Ifrit APC",
+      "kind": "vehicle",
+      "source": {
+        "section": "IS-2000 Ifrit APC",
+        "pdfPages": [
+          150,
+          151
+        ],
+        "printedPages": [
+          149,
+          150
+        ]
+      },
+      "notes": [
+        "Four top hatches take a full-round action for passage. The rear door takes a full round to open or close. Full cover. 3 squares wide and 4 long. Separately purchased twin thunder machine gun and rail gun."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 7,
+        "name": "IS-2000 Ifrit APC",
+        "crew": 4,
+        "passengers": 11,
+        "cargo": "L",
+        "initiative": -3,
+        "maneuver": -3,
+        "topSpeed": "100 (10)",
+        "defense": 6,
+        "hardness": 15,
+        "hitPoints": 58,
+        "size": "G",
+        "purchaseDC": "46¹",
+        "restriction": "Mil (+3)"
+      }
+    },
+    {
+      "id": "future.vehicle.m-300-hovertank",
+      "name": "M-300 Hovertank",
+      "kind": "vehicle",
+      "source": {
+        "section": "M-300 Hovertank",
+        "pdfPages": [
+          150,
+          151
+        ],
+        "printedPages": [
+          149,
+          150
+        ]
+      },
+      "notes": [
+        "Four top hatches take a full-round action for passage. Starting requires another full-round action. Full cover. 3 squares wide and 6 long. M-300 Rhino mass cannon and T-95 Cavalcade chaingun are separately priced. A premium version can have neovulcanium armor and a tactical assist system."
+      ],
+      "effects": [],
+      "vehicle": {
+        "progressLevel": 7,
+        "name": "M-300 Hovertank",
+        "crew": 4,
+        "passengers": 0,
+        "cargo": "M",
+        "initiative": -4,
+        "maneuver": -3,
+        "topSpeed": "120 (12)",
+        "defense": 6,
+        "hardness": 20,
+        "hitPoints": 62,
+        "size": "G",
+        "purchaseDC": "50¹",
+        "restriction": "Mil (+3)"
+      }
+    },
+    {
+      "id": "future.table.m-300-hovertank-weapons",
+      "name": "M-300 Hovertank Weapons",
+      "kind": "table",
+      "source": {
+        "section": "M-300 Hovertank Weapons",
+        "pdfPages": [
+          150
+        ],
+        "printedPages": [
+          149
+        ]
+      },
+      "columns": [
+        "progressLevel",
+        "weapon",
+        "damage",
+        "critical",
+        "damageType",
+        "rangeIncrement",
+        "rateOfFire",
+        "magazine",
+        "size",
+        "weight",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "progressLevel": 6,
+          "weapon": "T-95 Cavalcade chain gun",
+          "damage": "7d6",
+          "critical": 20,
+          "damageType": "Ballistic",
+          "rangeIncrement": "60 feet",
+          "rateOfFire": "S, A",
+          "magazine": "Linked",
+          "size": "Huge",
+          "weight": "185 lb.",
+          "purchaseDC": 21,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "progressLevel": 7,
+          "weapon": "M-300 Rhino mass cannon",
+          "damage": "8d12",
+          "critical": 20,
+          "damageType": "Ballistic",
+          "rangeIncrement": "100 feet",
+          "rateOfFire": "S",
+          "magazine": null,
+          "size": "Huge",
+          "weight": "450 lb.",
+          "purchaseDC": 29,
+          "restriction": "Mil (+3)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.rule.vehicle-gear-purchases",
+      "name": "Vehicle gear purchases",
+      "kind": "rule",
+      "source": {
+        "section": "Vehicle gear purchases",
+        "pdfPages": [
+          151
+        ],
+        "printedPages": [
+          150
+        ]
+      },
+      "notes": [
+        "Unless specified otherwise, vehicle gear is available for PL 6 or later and is generally purchased separately from the vehicle."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.anti-accident-system",
+      "name": "Anti-Accident System",
+      "kind": "equipment",
+      "source": {
+        "section": "Anti-Accident System",
+        "pdfPages": [
+          151
+        ],
+        "printedPages": [
+          150
+        ]
+      },
+      "notes": [
+        "Purchase DC 17. Halve collision damage to the equipped vehicle. Operator gains a +2 equipment bonus on Drive or Pilot checks for hard brake or hard turn."
+      ],
+      "effects": [
+        {
+          "target": "vehicle.collisionDamageMultiplier",
+          "op": "set",
+          "value": 0.5
+        },
+        {
+          "target": "operator.maneuverCheck",
+          "op": "add",
+          "value": 2,
+          "when": "hard brake or hard turn",
+          "bonusType": "equipment"
+        }
+      ]
+    },
+    {
+      "id": "future.rule.driver-autocomp",
+      "name": "Driver Autocomp",
+      "kind": "rule",
+      "source": {
+        "section": "Driver Autocomp",
+        "pdfPages": [
+          151
+        ],
+        "printedPages": [
+          150
+        ]
+      },
+      "notes": [
+        "Replaces the driver or pilot. Manual operation is normally still possible if the autocomp is switched off. Disable Device DC 15 disables the system. Use the model’s Drive/Pilot bonus and price."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.table.driver-autocomps",
+      "name": "Driver Autocomps",
+      "kind": "table",
+      "source": {
+        "section": "Driver Autocomps",
+        "pdfPages": [
+          151
+        ],
+        "printedPages": [
+          150
+        ]
+      },
+      "columns": [
+        "model",
+        "drivePilotModifier",
+        "purchaseDC"
+      ],
+      "rows": [
+        {
+          "model": "Roadlord AI-DA",
+          "drivePilotModifier": 0,
+          "purchaseDC": 12
+        },
+        {
+          "model": "Pegasus AI-200",
+          "drivePilotModifier": 2,
+          "purchaseDC": 15
+        },
+        {
+          "model": "Dervish AI-400",
+          "drivePilotModifier": 4,
+          "purchaseDC": 18
+        },
+        {
+          "model": "Twister AI-800",
+          "drivePilotModifier": 8,
+          "purchaseDC": 21
+        },
+        {
+          "model": "Zephyr AI-1200",
+          "drivePilotModifier": 12,
+          "purchaseDC": 24
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.rule.gunner-autocomp",
+      "name": "Gunner Autocomp",
+      "kind": "rule",
+      "source": {
+        "section": "Gunner Autocomp",
+        "pdfPages": [
+          151,
+          152
+        ],
+        "printedPages": [
+          150,
+          151
+        ]
+      },
+      "notes": [
+        "Operates mounted weapons in place of gunners. Manual operation is normally possible when deactivated. Disable Device DC 15 disables it. Licensed (+1). Use the selected model’s bonus and add +1 purchase DC for each additional weapon beyond the first."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.table.gunner-autocomps",
+      "name": "Gunner Autocomps",
+      "kind": "table",
+      "source": {
+        "section": "Gunner Autocomps",
+        "pdfPages": [
+          152
+        ],
+        "printedPages": [
+          151
+        ]
+      },
+      "columns": [
+        "model",
+        "attackBonus",
+        "purchaseDC"
+      ],
+      "rows": [
+        {
+          "model": "Marksman AI-GA",
+          "attackBonus": -2,
+          "purchaseDC": 15
+        },
+        {
+          "model": "Rattlesnake AI-GX",
+          "attackBonus": 0,
+          "purchaseDC": 18
+        },
+        {
+          "model": "Adder AI-G2",
+          "attackBonus": 2,
+          "purchaseDC": 21
+        },
+        {
+          "model": "Deadeye AI-G4",
+          "attackBonus": 4,
+          "purchaseDC": 24
+        },
+        {
+          "model": "Hotshot AI-G8",
+          "attackBonus": "+8/+3",
+          "purchaseDC": 27
+        }
+      ],
+      "notes": [
+        "¹ Add +1 purchase DC per controlled weapon beyond the first."
+      ]
+    },
+    {
+      "id": "future.equipment.remote-shutdown-system",
+      "name": "Remote Shutdown System",
+      "kind": "equipment",
+      "source": {
+        "section": "Remote Shutdown System",
+        "pdfPages": [
+          152
+        ],
+        "printedPages": [
+          151
+        ]
+      },
+      "notes": [
+        "Required on civilian PL 6 and later vehicles and included in the purchase DC. A code shuts off propulsion and brings the vehicle to a safe stop or descent. Finding the code is a full-round action and entering it is an attack action. In game, an absent or altered system is treated as an illegal purchase; removal is Disable Device DC 15 and changing the code is Computer Use DC 30."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.rule.vehicular-armor",
+      "name": "Vehicular armor",
+      "kind": "rule",
+      "source": {
+        "section": "Vehicular armor",
+        "pdfPages": [
+          152
+        ],
+        "printedPages": [
+          151
+        ]
+      },
+      "notes": [
+        "Vehicle armor adds equipment Defense with a penalty to both operating skills. Install in 12 hours with Craft (mechanical) DC 20, or remove in 6 hours with Repair DC 20. Armor itself does not require a special license. Purchase DC is the listed base plus vehicle hardness."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.vehicular-alumisteel-armor",
+      "name": "Vehicular Alumisteel Armor",
+      "kind": "equipment",
+      "source": {
+        "section": "Vehicular Alumisteel Armor",
+        "pdfPages": [
+          152
+        ],
+        "printedPages": [
+          151
+        ]
+      },
+      "notes": [
+        "PL 5. Defense equipment bonus +5. Drive or Pilot -3. Purchase DC 15 + hardness."
+      ],
+      "effects": [
+        {
+          "target": "vehicle.defense",
+          "op": "add",
+          "value": 5,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.driveOrPilot",
+          "op": "add",
+          "value": -3
+        }
+      ],
+      "progressLevel": 5,
+      "purchaseDCBase": 15
+    },
+    {
+      "id": "future.equipment.vehicular-duraplastic-armor",
+      "name": "Vehicular Duraplastic Armor",
+      "kind": "equipment",
+      "source": {
+        "section": "Vehicular Duraplastic Armor",
+        "pdfPages": [
+          152
+        ],
+        "printedPages": [
+          151
+        ]
+      },
+      "notes": [
+        "PL 5. Defense equipment bonus +3. Drive or Pilot -2. Purchase DC 10 + hardness."
+      ],
+      "effects": [
+        {
+          "target": "vehicle.defense",
+          "op": "add",
+          "value": 3,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.driveOrPilot",
+          "op": "add",
+          "value": -2
+        }
+      ],
+      "progressLevel": 5,
+      "purchaseDCBase": 10
+    },
+    {
+      "id": "future.equipment.vehicular-duralloy-armor",
+      "name": "Vehicular Duralloy Armor",
+      "kind": "equipment",
+      "source": {
+        "section": "Vehicular Duralloy Armor",
+        "pdfPages": [
+          152
+        ],
+        "printedPages": [
+          151
+        ]
+      },
+      "notes": [
+        "PL 6. Defense equipment bonus +8. Drive or Pilot -4. Purchase DC 15 + hardness."
+      ],
+      "effects": [
+        {
+          "target": "vehicle.defense",
+          "op": "add",
+          "value": 8,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.driveOrPilot",
+          "op": "add",
+          "value": -4
+        }
+      ],
+      "progressLevel": 6,
+      "purchaseDCBase": 15
+    },
+    {
+      "id": "future.equipment.vehicular-resilium-armor",
+      "name": "Vehicular Resilium Armor",
+      "kind": "equipment",
+      "source": {
+        "section": "Vehicular Resilium Armor",
+        "pdfPages": [
+          152
+        ],
+        "printedPages": [
+          151
+        ]
+      },
+      "notes": [
+        "PL 6. Defense equipment bonus +6. Drive or Pilot -2. Purchase DC 10 + hardness."
+      ],
+      "effects": [
+        {
+          "target": "vehicle.defense",
+          "op": "add",
+          "value": 6,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.driveOrPilot",
+          "op": "add",
+          "value": -2
+        }
+      ],
+      "progressLevel": 6,
+      "purchaseDCBase": 10
+    },
+    {
+      "id": "future.equipment.vehicular-crystal-carbon-armor",
+      "name": "Vehicular Crystal Carbon Armor",
+      "kind": "equipment",
+      "source": {
+        "section": "Vehicular Crystal Carbon Armor",
+        "pdfPages": [
+          152
+        ],
+        "printedPages": [
+          151
+        ]
+      },
+      "notes": [
+        "PL 7. Defense equipment bonus +10. Drive or Pilot -4. Purchase DC 20 + hardness."
+      ],
+      "effects": [
+        {
+          "target": "vehicle.defense",
+          "op": "add",
+          "value": 10,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.driveOrPilot",
+          "op": "add",
+          "value": -4
+        }
+      ],
+      "progressLevel": 7,
+      "purchaseDCBase": 20
+    },
+    {
+      "id": "future.equipment.vehicular-neovulcanium-armor",
+      "name": "Vehicular Neovulcanium Armor",
+      "kind": "equipment",
+      "source": {
+        "section": "Vehicular Neovulcanium Armor",
+        "pdfPages": [
+          152
+        ],
+        "printedPages": [
+          151
+        ]
+      },
+      "notes": [
+        "PL 7. Defense equipment bonus +10. Drive or Pilot -5. Purchase DC 15 + hardness."
+      ],
+      "effects": [
+        {
+          "target": "vehicle.defense",
+          "op": "add",
+          "value": 10,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.driveOrPilot",
+          "op": "add",
+          "value": -5
+        }
+      ],
+      "progressLevel": 7,
+      "purchaseDCBase": 15
+    },
+    {
+      "id": "future.equipment.vehicular-megatanium-armor",
+      "name": "Vehicular Megatanium Armor",
+      "kind": "equipment",
+      "source": {
+        "section": "Vehicular Megatanium Armor",
+        "pdfPages": [
+          152
+        ],
+        "printedPages": [
+          151
+        ]
+      },
+      "notes": [
+        "PL 8. Defense equipment bonus +12. Drive or Pilot -5. Purchase DC 20 + hardness."
+      ],
+      "effects": [
+        {
+          "target": "vehicle.defense",
+          "op": "add",
+          "value": 12,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.driveOrPilot",
+          "op": "add",
+          "value": -5
+        }
+      ],
+      "progressLevel": 8,
+      "purchaseDCBase": 20
+    },
+    {
+      "id": "future.equipment.vehicular-reactive-armor",
+      "name": "Vehicular Reactive Armor",
+      "kind": "equipment",
+      "source": {
+        "section": "Vehicular Reactive Armor",
+        "pdfPages": [
+          152
+        ],
+        "printedPages": [
+          151
+        ]
+      },
+      "notes": [
+        "PL 8. Defense equipment bonus +8. Drive or Pilot -2. Purchase DC 15 + hardness."
+      ],
+      "effects": [
+        {
+          "target": "vehicle.defense",
+          "op": "add",
+          "value": 8,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.driveOrPilot",
+          "op": "add",
+          "value": -2
+        }
+      ],
+      "progressLevel": 8,
+      "purchaseDCBase": 15
+    }
+  ]
+}

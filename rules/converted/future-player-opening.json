@@ -1,0 +1,1746 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Future.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Physical PDF pages 9–16. New records cover expanded skills, 25 feats, three printed tables and the nonhuman sidebar. The occupations and the earlier page 16 feats and Urban Tracking tables remain in their existing bundles."
+  },
+  "records": [
+    {
+      "id": "future.table.unfamiliar-technology",
+      "kind": "table",
+      "name": "Unfamiliar Item",
+      "source": {
+        "section": "Unfamiliar Item",
+        "pdfPages": [
+          11
+        ],
+        "printedPages": [
+          10
+        ]
+      },
+      "columns": [
+        "category",
+        "dc"
+      ],
+      "rows": [
+        {
+          "category": "Basic tool or instrument",
+          "dc": 10
+        },
+        {
+          "category": "Robotic or vehicular component",
+          "dc": 15
+        },
+        {
+          "category": "Cybernetic attachment",
+          "dc": 20
+        },
+        {
+          "category": "Alien weapon or nanotechnology",
+          "dc": 25
+        },
+        {
+          "category": "Alien artifact",
+          "dc": 30
+        },
+        {
+          "category": "Each progress level step in either direction",
+          "dc": 5
+        }
+      ],
+      "notes": [
+        "The gap adds to the base DC. Identifying a device does not activate it or grant proficiency."
+      ]
+    },
+    {
+      "id": "future.table.mastercrafter-dc",
+      "kind": "table",
+      "name": "Mastercraft Feature DC Modifier",
+      "source": {
+        "section": "Mastercraft Feature DC Modifier",
+        "pdfPages": [
+          13
+        ],
+        "printedPages": [
+          12
+        ]
+      },
+      "columns": [
+        "bonus",
+        "craftDCModifier"
+      ],
+      "rows": [
+        {
+          "bonus": 1,
+          "craftDCModifier": 3
+        },
+        {
+          "bonus": 2,
+          "craftDCModifier": 5
+        },
+        {
+          "bonus": 3,
+          "craftDCModifier": 10
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.table.salvage-dc",
+      "kind": "table",
+      "name": "Table 1-1: Salvage",
+      "source": {
+        "section": "Table 1-1: Salvage",
+        "pdfPages": [
+          14
+        ],
+        "printedPages": [
+          13
+        ]
+      },
+      "columns": [
+        "category",
+        "sizeOrType",
+        "minutes",
+        "searchDC",
+        "wealthIncrease"
+      ],
+      "rows": [
+        {
+          "category": "Vehicle",
+          "sizeOrType": "Huge or smaller",
+          "minutes": 30,
+          "searchDC": 15,
+          "wealthIncrease": 1
+        },
+        {
+          "category": "Vehicle",
+          "sizeOrType": "Gargantuan",
+          "minutes": 60,
+          "searchDC": 20,
+          "wealthIncrease": 2
+        },
+        {
+          "category": "Vehicle",
+          "sizeOrType": "Colossal",
+          "minutes": 180,
+          "searchDC": 25,
+          "wealthIncrease": 3
+        },
+        {
+          "category": "Mecha",
+          "sizeOrType": "Huge or smaller",
+          "minutes": 30,
+          "searchDC": 25,
+          "wealthIncrease": 2
+        },
+        {
+          "category": "Mecha",
+          "sizeOrType": "Gargantuan",
+          "minutes": 60,
+          "searchDC": 30,
+          "wealthIncrease": 4
+        },
+        {
+          "category": "Mecha",
+          "sizeOrType": "Colossal",
+          "minutes": 180,
+          "searchDC": 35,
+          "wealthIncrease": 6
+        },
+        {
+          "category": "Starship",
+          "sizeOrType": "Huge",
+          "minutes": 60,
+          "searchDC": 30,
+          "wealthIncrease": 3
+        },
+        {
+          "category": "Starship",
+          "sizeOrType": "Gargantuan",
+          "minutes": 180,
+          "searchDC": 35,
+          "wealthIncrease": 5
+        },
+        {
+          "category": "Starship",
+          "sizeOrType": "Colossal",
+          "minutes": 360,
+          "searchDC": 40,
+          "wealthIncrease": 8
+        },
+        {
+          "category": "Robot",
+          "sizeOrType": "Tiny or smaller",
+          "minutes": 10,
+          "searchDC": 20,
+          "wealthIncrease": 1
+        },
+        {
+          "category": "Robot",
+          "sizeOrType": "Small to Large",
+          "minutes": 30,
+          "searchDC": 25,
+          "wealthIncrease": 2
+        },
+        {
+          "category": "Robot",
+          "sizeOrType": "Huge or bigger",
+          "minutes": 60,
+          "searchDC": 30,
+          "wealthIncrease": 3
+        },
+        {
+          "category": "Cybernetic attachment",
+          "sizeOrType": "Replacement",
+          "minutes": 10,
+          "searchDC": 15,
+          "wealthIncrease": 1
+        },
+        {
+          "category": "Cybernetic attachment",
+          "sizeOrType": "Enhancement",
+          "minutes": 30,
+          "searchDC": 20,
+          "wealthIncrease": 2
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.rule.starship-bluff",
+      "kind": "rule",
+      "name": "Bluff: Starship Feint",
+      "source": {
+        "section": "Bluff: Starship Feint",
+        "pdfPages": [
+          11
+        ],
+        "printedPages": [
+          10
+        ]
+      },
+      "effects": [],
+      "action": "attack",
+      "opposed": [
+        "Bluff",
+        "target pilot Sense Motive"
+      ],
+      "notes": [
+        "With success, the next attack by the feinting ship ignores the target pilot’s positive Dexterity bonus to Defense. Unavailable against autopilot. Starship Feint changes action and adds +2."
+      ]
+    },
+    {
+      "id": "future.rule.expanded-computer-use",
+      "kind": "rule",
+      "name": "Computer Use: Space and Dimensional Operations",
+      "source": {
+        "section": "Computer Use: Space and Dimensional Operations",
+        "pdfPages": [
+          11
+        ],
+        "printedPages": [
+          10
+        ]
+      },
+      "effects": [],
+      "checks": [
+        {
+          "task": "active scan",
+          "dc": 15,
+          "action": "move",
+          "untrained": true,
+          "penaltyAtGreatDistanceOrInterference": -5
+        },
+        {
+          "task": "routine transmission",
+          "dc": 10,
+          "action": "move",
+          "untrained": true
+        },
+        {
+          "task": "correct long-range distortion",
+          "dc": 20,
+          "action": "move",
+          "untrained": true
+        },
+        {
+          "task": "jam staffed receiver",
+          "opposedBy": "receiver Computer Use",
+          "action": "move",
+          "untrained": false
+        },
+        {
+          "task": "jam unstaffed receiver",
+          "dc": 15,
+          "action": "move",
+          "untrained": false
+        },
+        {
+          "task": "scramble or unscramble transmission",
+          "opposedBy": "sender or interceptor Computer Use",
+          "action": "full-round",
+          "untrained": false
+        }
+      ],
+      "notes": [
+        "The GM can increase the base active scan penalty for long distances or interference."
+      ]
+    },
+    {
+      "id": "future.rule.expanded-disable-device",
+      "kind": "rule",
+      "name": "Disable Device: Robots and Cybernetics",
+      "source": {
+        "section": "Disable Device: Robots and Cybernetics",
+        "pdfPages": [
+          11
+        ],
+        "printedPages": [
+          10
+        ]
+      },
+      "effects": [],
+      "dc": 30,
+      "action": "full-round",
+      "notes": [
+        "Robot or wearer must be pinned. Only external cybernetic attachments are eligible. Repair can re-enable successful targets."
+      ]
+    },
+    {
+      "id": "future.rule.expanded-technology-knowledge",
+      "kind": "rule",
+      "name": "Knowledge (Technology): Identification",
+      "source": {
+        "section": "Knowledge (Technology): Identification",
+        "pdfPages": [
+          11
+        ],
+        "printedPages": [
+          10
+        ]
+      },
+      "effects": [],
+      "identificationDCs": {
+        "typeOrFrame": 10,
+        "functionOrPurpose": 15,
+        "factoryModelSpecifications": 20
+      },
+      "table": "future.table.unfamiliar-technology"
+    },
+    {
+      "id": "future.rule.expanded-navigate",
+      "kind": "rule",
+      "name": "Navigate: Plot a Space or Dimensional Course",
+      "source": {
+        "section": "Navigate: Plot a Space or Dimensional Course",
+        "pdfPages": [
+          11
+        ],
+        "printedPages": [
+          10
+        ]
+      },
+      "effects": [],
+      "action": "full-round",
+      "requiredStarshipSensorClassAtLeast": 2,
+      "notes": [
+        "Use Core Navigate for long-distance routes. Established space routes and gates calibrated to their destination need no check. Chapter Six covers gate calibration."
+      ]
+    },
+    {
+      "id": "future.rule.expanded-pilot",
+      "kind": "rule",
+      "name": "Pilot: Spacecraft",
+      "source": {
+        "section": "Pilot: Spacecraft",
+        "pdfPages": [
+          11,
+          12
+        ],
+        "printedPages": [
+          10,
+          11
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "Pilot can escape grapplers or a tractor beam. Aircraft Operation (spacecraft) removes the −4 penalty for PL 5 spacecraft only. Starship Operation removes it for its chosen type."
+      ]
+    },
+    {
+      "id": "future.rule.expanded-repair",
+      "kind": "rule",
+      "name": "Repair: Vehicles, Starships and Constructs",
+      "source": {
+        "section": "Repair: Vehicles, Starships and Constructs",
+        "pdfPages": [
+          12
+        ],
+        "printedPages": [
+          11
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.repair.check",
+          "value": -4,
+          "scope": {
+            "condition": "working without a mechanical tool kit"
+          }
+        }
+      ],
+      "attemptHours": 1,
+      "checks": [
+        {
+          "targets": [
+            "vehicle",
+            "starship",
+            "mecha"
+          ],
+          "dc": 20,
+          "hp": "2d6"
+        },
+        {
+          "targets": [
+            "robot",
+            "other construct",
+            "cybernetic attachment"
+          ],
+          "dc": 30,
+          "hp": "1d10"
+        }
+      ],
+      "notes": [
+        "Requires an appropriate facility. Repeat by the hour to restore remaining damage. An object reduced to 0 HP is salvageable but cannot be repaired. The robot brain transplant cross-reference is to the Robot Resurrection sidebar on printed page 177."
+      ]
+    },
+    {
+      "id": "future.rule.expanded-treat-injury",
+      "kind": "rule",
+      "name": "Treat Injury: Other Creature Types",
+      "source": {
+        "section": "Treat Injury: Other Creature Types",
+        "pdfPages": [
+          12
+        ],
+        "printedPages": [
+          11
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.treat-injury.check",
+          "value": -8,
+          "scope": {
+            "condition": "surgery on other creature type without Surgery or Xenomedic"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.treat-injury.check",
+          "value": -4,
+          "scope": {
+            "condition": "surgery on other creature type with Surgery but without Xenomedic"
+          }
+        }
+      ],
+      "notes": [
+        "Xenomedic removes the applicable penalty. Non-surgery uses Core DCs. No Treat Injury for nonliving or inorganic creatures, including constructs and undead."
+      ]
+    },
+    {
+      "id": "future.feat.action-boost",
+      "kind": "feat",
+      "name": "Action Boost",
+      "source": {
+        "section": "Action Boost",
+        "pdfPages": [
+          12
+        ],
+        "printedPages": [
+          11
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "action-points.boost.die-sides",
+          "value": 8
+        }
+      ]
+    },
+    {
+      "id": "future.feat.alien-weapons-proficiency",
+      "kind": "feat",
+      "name": "Alien Weapons Proficiency",
+      "source": {
+        "section": "Alien Weapons Proficiency",
+        "pdfPages": [
+          12
+        ],
+        "printedPages": [
+          11
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.nonproficiency.penalty",
+          "value": 0,
+          "scope": {
+            "weaponCategory": "alien"
+          }
+        }
+      ]
+    },
+    {
+      "id": "future.feat.armor-proficiency-powered",
+      "kind": "feat",
+      "name": "Armor Proficiency (Powered)",
+      "source": {
+        "section": "Armor Proficiency (Powered)",
+        "pdfPages": [
+          12
+        ],
+        "printedPages": [
+          11
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "armor-proficiency-light"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "armor-proficiency-medium"
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "character.proficiency.powered-armor",
+          "value": true
+        }
+      ],
+      "notes": [
+        "Use full equipment bonus to Defense. Can be selected as a Soldier bonus feat."
+      ]
+    },
+    {
+      "id": "future.feat.charismatic-plus",
+      "kind": "feat",
+      "name": "Charismatic Plus",
+      "source": {
+        "section": "Charismatic Plus",
+        "pdfPages": [
+          12
+        ],
+        "printedPages": [
+          11
+        ]
+      },
+      "prerequisites": true,
+      "choices": [
+        {
+          "id": "talent-pair",
+          "count": 2,
+          "options": [
+            "favor",
+            "captivate",
+            "dazzle",
+            "taunt",
+            "inspiration",
+            "greater-inspiration"
+          ]
+        }
+      ],
+      "effects": [],
+      "selection": {
+        "repeatable": true,
+        "uniqueBy": "unordered-talent-pair",
+        "maximumPerTalentTree": 1,
+        "requiresTalentPrerequisites": true,
+        "groups": {
+          "charm": [
+            "favor",
+            "captivate"
+          ],
+          "fastTalk": [
+            "dazzle",
+            "taunt"
+          ],
+          "leadership": [
+            "inspiration",
+            "greater-inspiration"
+          ]
+        }
+      }
+    },
+    {
+      "id": "future.feat.craft-cybernetics",
+      "kind": "feat",
+      "name": "Craft Cybernetics",
+      "source": {
+        "section": "Craft Cybernetics",
+        "pdfPages": [
+          13
+        ],
+        "printedPages": [
+          12
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.craft.electronic.ranks"
+              },
+              10
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.craft.mechanical.ranks"
+              },
+              10
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.knowledge.earth-and-life-sciences.ranks"
+              },
+              5
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [],
+      "construction": {
+        "componentPurchaseDC": "attachment purchase DC",
+        "hoursPerAttempt": 24,
+        "craftMechanicalDC": 30,
+        "craftElectricalDC": 30,
+        "requiresBothChecks": true
+      },
+      "notes": [
+        "A failed pair of checks requires another 24 hours and both checks again. Components use the attachment’s purchase DC. Cannot exceed the campaign’s Progress Level."
+      ],
+      "manualResolution": [
+        {
+          "condition": "Skill names",
+          "reason": "The printed prerequisites say Craft (electrical) and Knowledge (life sciences). Core uses Craft (electronic) and Knowledge (earth and life sciences), which are used as record keys provisionally."
+        }
+      ]
+    },
+    {
+      "id": "future.feat.cybernetic-surgery",
+      "kind": "feat",
+      "name": "Cybernetic Surgery",
+      "source": {
+        "section": "Cybernetic Surgery",
+        "pdfPages": [
+          13
+        ],
+        "printedPages": [
+          12
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.treat-injury.ranks"
+              },
+              8
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "surgery"
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [],
+      "procedure": {
+        "treatInjuryDC": 20,
+        "timeHours": "1d4",
+        "penaltyWithoutKitOrFacility": -4,
+        "constitutionDamageOnFailureByFive": "1d4",
+        "drainInsteadOnFailureByTen": true,
+        "fatigueHours": 24,
+        "fatigueReductionHoursPerPointAboveDC": 2,
+        "minimumFatigueHours": 6
+      },
+      "notes": [
+        "Applies to installing or removing a cybernetic attachment. The normal untrained-in-feat penalty is −8, or −4 with Surgery."
+      ]
+    },
+    {
+      "id": "future.feat.cybertaker",
+      "kind": "feat",
+      "name": "Cybertaker",
+      "source": {
+        "section": "Cybertaker",
+        "pdfPages": [
+          13
+        ],
+        "printedPages": [
+          12
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "cybernetic.safeCapacity",
+          "value": 1
+        }
+      ],
+      "selection": {
+        "repeatable": true,
+        "stacks": true
+      }
+    },
+    {
+      "id": "future.feat.dedicated-plus",
+      "kind": "feat",
+      "name": "Dedicated Plus",
+      "source": {
+        "section": "Dedicated Plus",
+        "pdfPages": [
+          13
+        ],
+        "printedPages": [
+          12
+        ]
+      },
+      "prerequisites": true,
+      "choices": [
+        {
+          "id": "talent-pair",
+          "count": 2,
+          "options": [
+            "improved-aid-another",
+            "intuition",
+            "healing-touch-1",
+            "healing-touch-2",
+            "aware",
+            "faith",
+            "cool-under-pressure"
+          ]
+        }
+      ],
+      "effects": [],
+      "selection": {
+        "repeatable": true,
+        "uniqueBy": "unordered-talent-pair",
+        "maximumPerTalentTree": 1,
+        "requiresTalentPrerequisites": true,
+        "groups": {
+          "empathic": [
+            "improved-aid-another",
+            "intuition"
+          ],
+          "healing": [
+            "healing-touch-1",
+            "healing-touch-2"
+          ],
+          "insightful": [
+            "aware",
+            "faith",
+            "cool-under-pressure"
+          ]
+        }
+      }
+    },
+    {
+      "id": "future.feat.fast-plus",
+      "kind": "feat",
+      "name": "Fast Plus",
+      "source": {
+        "section": "Fast Plus",
+        "pdfPages": [
+          13
+        ],
+        "printedPages": [
+          12
+        ]
+      },
+      "prerequisites": true,
+      "choices": [
+        {
+          "id": "talent-pair",
+          "count": 2,
+          "options": [
+            "uncanny-dodge-1",
+            "uncanny-dodge-2",
+            "defensive-roll",
+            "opportunist",
+            "improved-increased-speed",
+            "advanced-increased-speed"
+          ]
+        }
+      ],
+      "effects": [],
+      "selection": {
+        "repeatable": true,
+        "uniqueBy": "unordered-talent-pair",
+        "maximumPerTalentTree": 1,
+        "requiresTalentPrerequisites": true,
+        "groups": {
+          "defensive": [
+            "uncanny-dodge-1",
+            "uncanny-dodge-2",
+            "defensive-roll",
+            "opportunist"
+          ],
+          "increasedSpeed": [
+            "improved-increased-speed",
+            "advanced-increased-speed"
+          ]
+        }
+      }
+    },
+    {
+      "id": "future.feat.jack-of-all-trades",
+      "kind": "feat",
+      "name": "Jack of All Trades",
+      "source": {
+        "section": "Jack of All Trades",
+        "pdfPages": [
+          13
+        ],
+        "printedPages": [
+          12
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.level"
+          },
+          8
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "skills.allow-untrained-without-ranks",
+          "value": true
+        }
+      ],
+      "notes": [
+        "Applies to trained-only and otherwise exclusive skills. This does not grant permission to purchase ranks."
+      ]
+    },
+    {
+      "id": "future.feat.mastercrafter",
+      "kind": "feat",
+      "name": "Mastercrafter",
+      "source": {
+        "section": "Mastercrafter",
+        "pdfPages": [
+          13
+        ],
+        "printedPages": [
+          12
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.craft.electronic.ranks"
+              },
+              8
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.craft.mechanical.ranks"
+              },
+              8
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "mastercraft-bonus",
+          "count": 1,
+          "options": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "effects": [],
+      "crafting": {
+        "xpPerBonusPoint": 250,
+        "costDCIncrease": "selected bonus",
+        "timeMultiplier": 2,
+        "dcTable": "future.table.mastercrafter-dc"
+      },
+      "notes": [
+        "One mastercraft feature per object. Devices and vehicles give an equipment bonus on applicable skill checks. Select attack or damage for a weapon. Armor raises the Defense equipment bonus. Pay XP before the check and stay at or above the current level minimum. Existing items can be upgraded with their own Wealth and Craft checks as if constructed from scratch."
+      ],
+      "manualResolution": [
+        {
+          "condition": "Skill name",
+          "reason": "The printed prerequisite calls the electronic specialty Craft (electrical)."
+        }
+      ]
+    },
+    {
+      "id": "future.feat.nerve-pinch",
+      "kind": "feat",
+      "name": "Nerve Pinch",
+      "source": {
+        "section": "Nerve Pinch",
+        "pdfPages": [
+          14
+        ],
+        "printedPages": [
+          13
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "combat-martial-arts"
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              4
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [],
+      "activation": {
+        "attack": "unarmed",
+        "target": "living creature with suitable nervous system",
+        "damage": 0,
+        "save": "fortitude",
+        "saveDC": "10 + half character level + Strength modifier",
+        "failure": {
+          "state": "paralyzed",
+          "durationRounds": "1d4+1"
+        }
+      },
+      "notes": [
+        "If the target’s attack of opportunity hits and deals damage, the attempt fails."
+      ]
+    },
+    {
+      "id": "future.feat.oathbound",
+      "kind": "feat",
+      "name": "Oathbound",
+      "source": {
+        "section": "Oathbound",
+        "pdfPages": [
+          14
+        ],
+        "printedPages": [
+          13
+        ]
+      },
+      "prerequisites": {
+        "ref": "character.hasDeclaredAllegiance"
+      },
+      "choices": [
+        {
+          "id": "allegiance",
+          "count": 1,
+          "optionsFrom": "character.declaredAllegiances"
+        }
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "aid-another.success-bonus",
+          "value": 3,
+          "scope": {
+            "sharedChosenAllegiance": true
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": 1,
+          "scope": {
+            "targetLacksChosenAllegiance": true
+          }
+        }
+      ],
+      "notes": [
+        "The allegiance becomes primary. Only the character breaks it. Breaking it permanently ends this selection’s benefits. A new selection is possible for another allegiance."
+      ]
+    },
+    {
+      "id": "future.feat.planetary-adaptation",
+      "kind": "feat",
+      "name": "Planetary Adaptation",
+      "source": {
+        "section": "Planetary Adaptation",
+        "pdfPages": [
+          14
+        ],
+        "printedPages": [
+          13
+        ]
+      },
+      "prerequisites": {
+        "op": "eq",
+        "args": [
+          {
+            "ref": "character.level"
+          },
+          1
+        ]
+      },
+      "choices": [
+        {
+          "id": "world",
+          "count": 1,
+          "options": [
+            "barren",
+            "cold",
+            "dark",
+            "high-g",
+            "hot",
+            "low-g",
+            "water"
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.survival.check",
+          "value": 4,
+          "scope": {
+            "world": "barren"
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.constitution.check",
+          "value": 4,
+          "scope": {
+            "world": "barren",
+            "against": [
+              "starvation",
+              "thirst"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "save.fortitude.roll",
+          "value": 4,
+          "scope": {
+            "world": "cold",
+            "against": "extreme cold"
+          }
+        },
+        {
+          "op": "set",
+          "target": "resistance.cold",
+          "value": 5,
+          "scope": {
+            "world": "cold"
+          }
+        },
+        {
+          "op": "set",
+          "target": "senses.darkvision.feet",
+          "value": 60,
+          "scope": {
+            "world": "dark"
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": 2,
+          "scope": {
+            "world": "high-g"
+          }
+        },
+        {
+          "op": "add",
+          "target": "character.height.inches",
+          "value": -6,
+          "scope": {
+            "world": "high-g"
+          }
+        },
+        {
+          "op": "add",
+          "target": "save.fortitude.roll",
+          "value": 4,
+          "scope": {
+            "world": "hot",
+            "against": "extreme heat"
+          }
+        },
+        {
+          "op": "set",
+          "target": "resistance.fire",
+          "value": 5,
+          "scope": {
+            "world": "hot"
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": 2,
+          "scope": {
+            "world": "low-g"
+          }
+        },
+        {
+          "op": "add",
+          "target": "character.height.inches",
+          "value": 6,
+          "scope": {
+            "world": "low-g"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.swim.check",
+          "value": 4,
+          "scope": {
+            "world": "water"
+          }
+        },
+        {
+          "op": "set",
+          "target": "hold-breath.rounds",
+          "value": {
+            "op": "multiply",
+            "args": [
+              2,
+              {
+                "ref": "ability.constitution.score"
+              }
+            ]
+          },
+          "scope": {
+            "world": "water"
+          }
+        }
+      ],
+      "selection": {
+        "repeatable": true,
+        "uniqueBy": "world",
+        "onlyLevel": 1
+      },
+      "notes": [
+        "Select the benefit appropriate to the planet of origin. Darkvision is black-and-white."
+      ]
+    },
+    {
+      "id": "future.feat.salvage",
+      "kind": "feat",
+      "name": "Salvage",
+      "source": {
+        "section": "Salvage",
+        "pdfPages": [
+          14
+        ],
+        "printedPages": [
+          13
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": {
+            "ref": "row.wealthIncrease"
+          },
+          "scope": {
+            "condition": "successful Search check after listed time"
+          }
+        }
+      ],
+      "table": "future.table.salvage-dc",
+      "notes": [
+        "The parts count toward Wealth whether sold or used to offset construction costs. Each object can only be successfully salvaged once."
+      ]
+    },
+    {
+      "id": "future.feat.smart-plus",
+      "kind": "feat",
+      "name": "Smart Plus",
+      "source": {
+        "section": "Smart Plus",
+        "pdfPages": [
+          14
+        ],
+        "printedPages": [
+          13
+        ]
+      },
+      "prerequisites": true,
+      "choices": [
+        {
+          "id": "talent-pair",
+          "count": 2,
+          "options": [
+            "savant",
+            "linguist",
+            "exploit-weakness",
+            "plan",
+            "trick"
+          ]
+        }
+      ],
+      "effects": [],
+      "selection": {
+        "repeatable": true,
+        "uniqueBy": "unordered-talent-pair",
+        "maximumPerTalentTree": 1,
+        "requiresTalentPrerequisites": true,
+        "groups": {
+          "research": [
+            "savant",
+            "linguist"
+          ],
+          "strategy": [
+            "exploit-weakness",
+            "plan",
+            "trick"
+          ]
+        }
+      },
+      "notes": [
+        "Savant can be taken repeatedly for a different skill. The standard different-pair and distinct-tree limits apply."
+      ]
+    },
+    {
+      "id": "future.feat.spacer",
+      "kind": "feat",
+      "name": "Spacer",
+      "source": {
+        "section": "Spacer",
+        "pdfPages": [
+          14
+        ],
+        "printedPages": [
+          13
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.computer-use.check",
+          "value": 2,
+          "scope": {
+            "purpose": "operate onboard spacecraft computers"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.navigate.check",
+          "value": 2,
+          "scope": {
+            "purpose": "plot space course"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.pilot.check",
+          "value": 2,
+          "scope": {
+            "purpose": "fly a spacecraft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "future.feat.starship-battle-run",
+      "kind": "feat",
+      "name": "Starship Battle Run",
+      "source": {
+        "section": "Starship Battle Run",
+        "pdfPages": [
+          14,
+          15
+        ],
+        "printedPages": [
+          13,
+          14
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.dexterity.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "future.feat.starship-dodge"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "future.feat.starship-mobility"
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [],
+      "activation": {
+        "attack": "ranged starship attack as an attack action",
+        "movement": "before and after attack, total at most tactical speed"
+      },
+      "notes": [
+        "This movement does not provoke from the target. Other starships can still take opportunity attacks."
+      ]
+    },
+    {
+      "id": "future.feat.starship-dodge",
+      "kind": "feat",
+      "name": "Starship Dodge",
+      "source": {
+        "section": "Starship Dodge",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          14
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.dexterity.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.pilot.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "ref": "character.proficientWithPilotedStarshipType"
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "starship.defense",
+          "value": 1,
+          "scope": {
+            "bonusType": "dodge",
+            "against": "designated enemy starship",
+            "requires": "pilot is proficient"
+          }
+        }
+      ],
+      "notes": [
+        "Choose one enemy during the action. A new designation can be made on any action."
+      ]
+    },
+    {
+      "id": "future.feat.starship-feint",
+      "kind": "feat",
+      "name": "Starship Feint",
+      "source": {
+        "section": "Starship Feint",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          14
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.pilot.ranks"
+              },
+              9
+            ]
+          },
+          {
+            "ref": "character.proficientWithPilotedStarshipType"
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.bluff.check",
+          "value": 2,
+          "scope": {
+            "purpose": "starship feint"
+          }
+        }
+      ],
+      "activation": {
+        "action": "move",
+        "insteadOf": "attack"
+      }
+    },
+    {
+      "id": "future.feat.starship-gunnery",
+      "kind": "feat",
+      "name": "Starship Gunnery",
+      "source": {
+        "section": "Starship Gunnery",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          14
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.nonproficiency.penalty",
+          "value": 0,
+          "scope": {
+            "weaponCategory": "starship"
+          }
+        }
+      ]
+    },
+    {
+      "id": "future.feat.starship-mobility",
+      "kind": "feat",
+      "name": "Starship Mobility",
+      "source": {
+        "section": "Starship Mobility",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          14
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.dexterity.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "future.feat.starship-dodge"
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "starship.defense",
+          "value": 4,
+          "scope": {
+            "bonusType": "dodge",
+            "against": "movement-provoked opportunity attack",
+            "requires": "proficient pilot who retains Dexterity bonus"
+          }
+        }
+      ],
+      "notes": [
+        "Dodge bonuses stack."
+      ]
+    },
+    {
+      "id": "future.feat.starship-operation",
+      "kind": "feat",
+      "name": "Starship Operation",
+      "source": {
+        "section": "Starship Operation",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          14
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "skill.pilot.ranks"
+          },
+          2
+        ]
+      },
+      "choices": [
+        {
+          "id": "starship-type",
+          "count": 1,
+          "options": [
+            "ultralight",
+            "light",
+            "mediumweight",
+            "heavy",
+            "superheavy"
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "skill.pilot.nonproficiency.penalty",
+          "value": 0,
+          "scope": {
+            "starshipType": {
+              "ref": "choice.starship-type"
+            }
+          }
+        },
+        {
+          "op": "set",
+          "target": "starship.defense.pilot-class-contribution",
+          "value": {
+            "ref": "pilot.defense.class"
+          },
+          "scope": {
+            "starshipType": {
+              "ref": "choice.starship-type"
+            }
+          }
+        }
+      ],
+      "selection": {
+        "repeatable": true,
+        "uniqueBy": "starship-type"
+      },
+      "notes": [
+        "Without proficiency the Pilot penalty is −4 and the ship adds only half the pilot class Defense bonus, rounded down."
+      ]
+    },
+    {
+      "id": "future.feat.starship-strafe",
+      "kind": "feat",
+      "name": "Starship Strafe",
+      "source": {
+        "section": "Starship Strafe",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          14
+        ]
+      },
+      "prerequisites": {
+        "op": "has",
+        "args": [
+          {
+            "ref": "character.feats"
+          },
+          "future.feat.starship-gunnery"
+        ]
+      },
+      "choices": [],
+      "effects": [],
+      "activation": {
+        "mode": "starship autofire",
+        "shape": {
+          "feetLong": 2000,
+          "feetWide": 500
+        }
+      },
+      "notes": [
+        "Normal autofire affects a 1,000-foot square."
+      ]
+    },
+    {
+      "id": "future.feat.strong-plus",
+      "kind": "feat",
+      "name": "Strong Plus",
+      "source": {
+        "section": "Strong Plus",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          14
+        ]
+      },
+      "prerequisites": true,
+      "choices": [
+        {
+          "id": "talent-pair",
+          "count": 2,
+          "options": [
+            "improved-extreme-effort",
+            "advanced-extreme-effort",
+            "improved-ignore-hardness",
+            "advanced-ignore-hardness",
+            "improved-melee-smash",
+            "advanced-melee-smash"
+          ]
+        }
+      ],
+      "effects": [],
+      "selection": {
+        "repeatable": true,
+        "uniqueBy": "unordered-talent-pair",
+        "maximumPerTalentTree": 1,
+        "requiresTalentPrerequisites": true,
+        "groups": {
+          "extremeEffort": [
+            "improved-extreme-effort",
+            "advanced-extreme-effort"
+          ],
+          "ignoreHardness": [
+            "improved-ignore-hardness",
+            "advanced-ignore-hardness"
+          ],
+          "meleeSmash": [
+            "improved-melee-smash",
+            "advanced-melee-smash"
+          ]
+        }
+      }
+    },
+    {
+      "id": "future.rule.human-advanced-class-baseline",
+      "kind": "rule",
+      "name": "Everybody’s Human",
+      "source": {
+        "section": "Everybody’s Human",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "Human starting feat and extra skill points are included in Future class writeups. Use parenthetical skill points for Chapter Thirteen nonhuman species, which also lack the human extra starting feat."
+      ]
+    }
+  ]
+}

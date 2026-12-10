@@ -1,0 +1,354 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - D20 Future Tech.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Player starship engine modifications on physical PDF 41–42, through Warpdrive."
+  },
+  "records": [
+    {
+      "id": "future-tech.equipment.starship-disposable-boosters",
+      "name": "Disposable Boosters (PL 5)",
+      "kind": "equipment",
+      "source": {
+        "section": "Disposable Boosters (PL 5)",
+        "pdfPages": [
+          41
+        ],
+        "printedPages": [
+          40
+        ]
+      },
+      "notes": [
+        "Minimum ship size Large. Purchase DC 25. Restriction none listed.",
+        "Allows Afterburn. Discard or replace after 20 uses.",
+        "Afterburn tactical speed bonus +500 feet (+1 square)."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.engine.minimumShipSize",
+          "value": "Large"
+        },
+        {
+          "op": "add",
+          "target": "starship.tacticalSpeedFeet",
+          "value": 500,
+          "when": "using Afterburn"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.engine.purchaseDCBase",
+          "value": 25
+        },
+        {
+          "op": "set",
+          "target": "starship.engine.purchaseDCShipBaseFraction",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-hydrogen-injectors",
+      "name": "Hydrogen Injectors (PL 6)",
+      "kind": "equipment",
+      "source": {
+        "section": "Hydrogen Injectors (PL 6)",
+        "pdfPages": [
+          41
+        ],
+        "printedPages": [
+          40
+        ]
+      },
+      "notes": [
+        "Minimum ship size Huge. Purchase DC 30. Restriction none listed.",
+        "Allows Afterburn using hydrogen injection.",
+        "Afterburn tactical speed bonus +1,000 feet (+2 squares)."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.engine.minimumShipSize",
+          "value": "Huge"
+        },
+        {
+          "op": "add",
+          "target": "starship.tacticalSpeedFeet",
+          "value": 1000,
+          "when": "using Afterburn"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.engine.purchaseDCBase",
+          "value": 30
+        },
+        {
+          "op": "set",
+          "target": "starship.engine.purchaseDCShipBaseFraction",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-plasma-injectors",
+      "name": "Plasma Injectors (PL 7)",
+      "kind": "equipment",
+      "source": {
+        "section": "Plasma Injectors (PL 7)",
+        "pdfPages": [
+          41
+        ],
+        "printedPages": [
+          40
+        ]
+      },
+      "notes": [
+        "Minimum ship size Huge. Purchase DC 35. Restriction none listed.",
+        "Allows Afterburn using plasma injection.",
+        "Afterburn tactical speed bonus +1,500 feet (+3 squares)."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.engine.minimumShipSize",
+          "value": "Huge"
+        },
+        {
+          "op": "add",
+          "target": "starship.tacticalSpeedFeet",
+          "value": 1500,
+          "when": "using Afterburn"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.engine.purchaseDCBase",
+          "value": 35
+        },
+        {
+          "op": "set",
+          "target": "starship.engine.purchaseDCShipBaseFraction",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-stardrive",
+      "name": "Stardrive (PL 7)",
+      "kind": "equipment",
+      "source": {
+        "section": "Stardrive (PL 7)",
+        "pdfPages": [
+          41
+        ],
+        "printedPages": [
+          40
+        ]
+      },
+      "notes": [
+        "Minimum ship size Gargantuan. Purchase DC 25 + half the ship’s base purchase DC. Restriction none listed.",
+        "Requires a mass reactor. The ship travels through drivespace and cannot interact with normal space or exit drivespace before arrival.",
+        "Effective cruising speed ×350."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.engine.minimumShipSize",
+          "value": "Gargantuan"
+        },
+        {
+          "op": "set",
+          "target": "starship.engine.effectiveCruisingMultiplier",
+          "value": 350
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.engine.purchaseDCBase",
+          "value": 25
+        },
+        {
+          "op": "set",
+          "target": "starship.engine.purchaseDCShipBaseFraction",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-drivewave",
+      "name": "Drivewave (PL 8)",
+      "kind": "equipment",
+      "source": {
+        "section": "Drivewave (PL 8)",
+        "pdfPages": [
+          41,
+          42
+        ],
+        "printedPages": [
+          40,
+          41
+        ]
+      },
+      "notes": [
+        "Minimum ship size Gargantuan. Purchase DC 20 + half the ship’s base purchase DC. Restriction none listed.",
+        "Uses drivespace like a stardrive and does not require a mass reactor.",
+        "Effective cruising speed ×500."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.engine.minimumShipSize",
+          "value": "Gargantuan"
+        },
+        {
+          "op": "set",
+          "target": "starship.engine.effectiveCruisingMultiplier",
+          "value": 500
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.engine.purchaseDCBase",
+          "value": 20
+        },
+        {
+          "op": "set",
+          "target": "starship.engine.purchaseDCShipBaseFraction",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-linear-deviation-drive",
+      "name": "Linear Deviation Drive (PL 8)",
+      "kind": "equipment",
+      "source": {
+        "section": "Linear Deviation Drive (PL 8)",
+        "pdfPages": [
+          42
+        ],
+        "printedPages": [
+          41
+        ]
+      },
+      "notes": [
+        "Minimum ship size Gargantuan. Purchase DC 20 + half the ship’s base purchase DC. Restriction none listed.",
+        "The ship travels the same distance at its normal speed. Passengers and crew experience only minutes, even for a long trip. Normal time resumes on arrival."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.engine.minimumShipSize",
+          "value": "Gargantuan"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.engine.purchaseDCBase",
+          "value": 20
+        },
+        {
+          "op": "set",
+          "target": "starship.engine.purchaseDCShipBaseFraction",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-chronometric-shifter",
+      "name": "Chronometric Shifter (PL 9)",
+      "kind": "equipment",
+      "source": {
+        "section": "Chronometric Shifter (PL 9)",
+        "pdfPages": [
+          42
+        ],
+        "printedPages": [
+          41
+        ]
+      },
+      "notes": [
+        "Minimum ship size Gargantuan. Purchase DC 60. Restriction Mil (+3).",
+        "The ship travels at normal cruising speed and moves backward in time as it travels. Aboard, elapsed time is normal for the trip. To outside observers, departure and arrival appear simultaneous."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.engine.minimumShipSize",
+          "value": "Gargantuan"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.engine.purchaseDCBase",
+          "value": 60
+        },
+        {
+          "op": "set",
+          "target": "starship.engine.purchaseDCShipBaseFraction",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-warpdrive",
+      "name": "Warpdrive (PL 9)",
+      "kind": "equipment",
+      "source": {
+        "section": "Warpdrive (PL 9)",
+        "pdfPages": [
+          42
+        ],
+        "printedPages": [
+          41
+        ]
+      },
+      "notes": [
+        "Minimum ship size Gargantuan. Purchase DC 25 + half the ship’s base purchase DC. Restriction none listed.",
+        "The ship stays in normal space in a bubble of bent space. It can detect and interact with objects as it travels.",
+        "Effective cruising speed ×700."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.engine.minimumShipSize",
+          "value": "Gargantuan"
+        },
+        {
+          "op": "set",
+          "target": "starship.engine.effectiveCruisingMultiplier",
+          "value": 700
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.engine.purchaseDCBase",
+          "value": 25
+        },
+        {
+          "op": "set",
+          "target": "starship.engine.purchaseDCShipBaseFraction",
+          "value": 0.5
+        }
+      ]
+    }
+  ]
+}

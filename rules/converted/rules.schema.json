@@ -287,8 +287,13 @@
           "enum": [
             "light",
             "medium",
-            "heavy"
+            "heavy",
+            "powered"
           ]
+        },
+        "proficiencyFeatId": {
+          "type": "string",
+          "description": "Rule record ID for the feat that grants proficiency."
         },
         "type": {
           "type": "string",

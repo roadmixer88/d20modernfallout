@@ -1,0 +1,1833 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - D20 Future Tech.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Physical PDF pages 67–72, New Mecha Base Models through Photonic Antiplasma Armor."
+  },
+  "records": [
+    {
+      "id": "future-tech.rule.mecha-base-models",
+      "kind": "rule",
+      "name": "New Mecha Base Models",
+      "source": {
+        "section": "New Mecha Base Models",
+        "pdfPages": [
+          67,
+          68,
+          69
+        ],
+        "printedPages": [
+          66,
+          67,
+          68
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "These alternate bodies replace the standard mecha body of the same size.",
+        "The listed bonus HP depend on the material used. Damage is deducted from the mecha's bonus HP before the character's own HP."
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.large-scout-walker-mecha",
+      "kind": "vehicle",
+      "name": "Large Scout Walker Mecha",
+      "source": {
+        "section": "Large Scout Walker Mecha",
+        "pdfPages": [
+          67
+        ],
+        "printedPages": [
+          66
+        ]
+      },
+      "notes": [
+        "An armless, lightweight scouting hull designed for long trips across hazardous terrain. The first variants appear early in PL 6."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.size",
+          "value": "Large"
+        },
+        {
+          "op": "set",
+          "target": "mecha.bonusHitPoints",
+          "value": 80
+        },
+        {
+          "op": "set",
+          "target": "mecha.speed.baseFeet",
+          "value": 40
+        },
+        {
+          "op": "set",
+          "target": "mecha.reachFeet",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlotsTotal",
+          "value": 9
+        },
+        {
+          "op": "set",
+          "target": "mecha.basePurchaseDC",
+          "value": 44
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.helmet",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.back",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.shoulders",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.torso",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.left-leg",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.right-leg",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.boots",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.slam.count",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.slam.baseDamage",
+          "value": "1d8"
+        },
+        {
+          "op": "add",
+          "target": "mecha.slam.damage",
+          "value": "adjusted Strength modifier"
+        },
+        {
+          "op": "add",
+          "target": "ability.str",
+          "value": 8,
+          "bonusType": "equipment",
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -1,
+          "bonusType": "size",
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "defense",
+          "value": -1,
+          "bonusType": "size",
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "skill.hide",
+          "value": -4,
+          "when": "operating this mecha"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.large-heavy-assault-mecha",
+      "kind": "vehicle",
+      "name": "Large Heavy Assault Mecha",
+      "source": {
+        "section": "Large Heavy Assault Mecha",
+        "pdfPages": [
+          67,
+          68
+        ],
+        "printedPages": [
+          66,
+          67
+        ]
+      },
+      "notes": [
+        "A late-PL 6 combat hull with slots concentrated around weapon and defense-system mounts."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.size",
+          "value": "Large"
+        },
+        {
+          "op": "set",
+          "target": "mecha.bonusHitPoints",
+          "value": 100
+        },
+        {
+          "op": "set",
+          "target": "mecha.speed.baseFeet",
+          "value": 30
+        },
+        {
+          "op": "set",
+          "target": "mecha.reachFeet",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlotsTotal",
+          "value": 9
+        },
+        {
+          "op": "set",
+          "target": "mecha.basePurchaseDC",
+          "value": 44
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.helmet",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.back",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.left-arm",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.left-hand",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.right-arm",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.right-hand",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.shoulders",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.torso",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.boots",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.slam.count",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.slam.baseDamage",
+          "value": "1d8"
+        },
+        {
+          "op": "add",
+          "target": "mecha.slam.damage",
+          "value": "adjusted Strength modifier"
+        },
+        {
+          "op": "add",
+          "target": "ability.str",
+          "value": 8,
+          "bonusType": "equipment",
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -1,
+          "bonusType": "size",
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "defense",
+          "value": -1,
+          "bonusType": "size",
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "skill.hide",
+          "value": -4,
+          "when": "operating this mecha"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.huge-command-mecha",
+      "kind": "vehicle",
+      "name": "Huge Command Mecha",
+      "source": {
+        "section": "Huge Command Mecha",
+        "pdfPages": [
+          68
+        ],
+        "printedPages": [
+          67
+        ]
+      },
+      "notes": [
+        "A command hull often fitted with communications and targeting arrays and a station for an aide."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.size",
+          "value": "Huge"
+        },
+        {
+          "op": "set",
+          "target": "mecha.bonusHitPoints",
+          "value": 200
+        },
+        {
+          "op": "set",
+          "target": "mecha.speed.baseFeet",
+          "value": 40
+        },
+        {
+          "op": "set",
+          "target": "mecha.reachFeet",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlotsTotal",
+          "value": 13
+        },
+        {
+          "op": "set",
+          "target": "mecha.basePurchaseDC",
+          "value": 46
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.helmet",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.visor",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.back",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.left-arm",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.left-hand",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.right-arm",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.right-hand",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.shoulders",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.torso",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.belt",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.boots",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.slam.count",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.slam.baseDamage",
+          "value": "2d6"
+        },
+        {
+          "op": "add",
+          "target": "mecha.slam.damage",
+          "value": "adjusted Strength modifier"
+        },
+        {
+          "op": "add",
+          "target": "ability.str",
+          "value": 16,
+          "bonusType": "equipment",
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -2,
+          "bonusType": "size",
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "defense",
+          "value": -2,
+          "bonusType": "size",
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "skill.hide",
+          "value": -8,
+          "when": "operating this mecha"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.huge-infantry-mecha",
+      "kind": "vehicle",
+      "name": "Huge Infantry Mecha",
+      "source": {
+        "section": "Huge Infantry Mecha",
+        "pdfPages": [
+          68
+        ],
+        "printedPages": [
+          67
+        ]
+      },
+      "notes": [
+        "A PL 6 combat hull designed for mobility and front-line support."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.size",
+          "value": "Huge"
+        },
+        {
+          "op": "set",
+          "target": "mecha.bonusHitPoints",
+          "value": 250
+        },
+        {
+          "op": "set",
+          "target": "mecha.speed.baseFeet",
+          "value": 50
+        },
+        {
+          "op": "set",
+          "target": "mecha.reachFeet",
+          "value": 15
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlotsTotal",
+          "value": 15
+        },
+        {
+          "op": "set",
+          "target": "mecha.basePurchaseDC",
+          "value": 48
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.helmet",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.visor",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.back",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.left-arm",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.left-hand",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.right-arm",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.right-hand",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.shoulders",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.torso",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.belt",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.boots",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.slam.count",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.slam.baseDamage",
+          "value": "2d6"
+        },
+        {
+          "op": "add",
+          "target": "mecha.slam.damage",
+          "value": "adjusted Strength modifier"
+        },
+        {
+          "op": "add",
+          "target": "ability.str",
+          "value": 16,
+          "bonusType": "equipment",
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -2,
+          "bonusType": "size",
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "defense",
+          "value": -2,
+          "bonusType": "size",
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "skill.hide",
+          "value": -8,
+          "when": "operating this mecha"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.gargantuan-deep-space-mecha",
+      "kind": "vehicle",
+      "name": "Gargantuan Deep Space Mecha",
+      "source": {
+        "section": "Gargantuan Deep Space Mecha",
+        "pdfPages": [
+          68
+        ],
+        "printedPages": [
+          67
+        ]
+      },
+      "notes": [
+        "A scouting and combat hull for space and remote or hostile planetary environments."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.size",
+          "value": "Gargantuan"
+        },
+        {
+          "op": "set",
+          "target": "mecha.bonusHitPoints",
+          "value": 500
+        },
+        {
+          "op": "set",
+          "target": "mecha.speed.baseFeet",
+          "value": 50
+        },
+        {
+          "op": "set",
+          "target": "mecha.reachFeet",
+          "value": 15
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlotsTotal",
+          "value": 20
+        },
+        {
+          "op": "set",
+          "target": "mecha.basePurchaseDC",
+          "value": 54
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.helmet",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.visor",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.cranium",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.back",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.left-arm",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.left-hand",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.right-arm",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.right-hand",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.shoulders",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.torso",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.belt",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.left-leg",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.right-leg",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.boots",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.slam.count",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.slam.baseDamage",
+          "value": "2d8"
+        },
+        {
+          "op": "add",
+          "target": "mecha.slam.damage",
+          "value": "adjusted Strength modifier"
+        },
+        {
+          "op": "add",
+          "target": "ability.str",
+          "value": 24,
+          "bonusType": "equipment",
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -4,
+          "bonusType": "size",
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "defense",
+          "value": -4,
+          "bonusType": "size",
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "skill.hide",
+          "value": -12,
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "ability.dex",
+          "value": -2,
+          "when": "operating this mecha"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.gargantuan-siege-mecha",
+      "kind": "vehicle",
+      "name": "Gargantuan Siege Mecha",
+      "source": {
+        "section": "Gargantuan Siege Mecha",
+        "pdfPages": [
+          68,
+          69
+        ],
+        "printedPages": [
+          67,
+          68
+        ]
+      },
+      "notes": [
+        "An offensive hull for assaulting fortified targets and opposing mecha.",
+        "The slot-list lead-in on physical page 69 prints “Colossal.” The model heading and combat statistics identify this hull as Gargantuan."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.size",
+          "value": "Gargantuan"
+        },
+        {
+          "op": "set",
+          "target": "mecha.bonusHitPoints",
+          "value": 400
+        },
+        {
+          "op": "set",
+          "target": "mecha.speed.baseFeet",
+          "value": 50
+        },
+        {
+          "op": "set",
+          "target": "mecha.reachFeet",
+          "value": 15
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlotsTotal",
+          "value": 21
+        },
+        {
+          "op": "set",
+          "target": "mecha.basePurchaseDC",
+          "value": 54
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.helmet",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.visor",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.cranium",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.back",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.left-arm",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.left-hand",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.right-arm",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.right-hand",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.shoulders",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.torso",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.belt",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.left-leg",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.right-leg",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.boots",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.slam.count",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.slam.baseDamage",
+          "value": "2d8"
+        },
+        {
+          "op": "add",
+          "target": "mecha.slam.damage",
+          "value": "adjusted Strength modifier"
+        },
+        {
+          "op": "add",
+          "target": "ability.str",
+          "value": 24,
+          "bonusType": "equipment",
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -4,
+          "bonusType": "size",
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "defense",
+          "value": -4,
+          "bonusType": "size",
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "skill.hide",
+          "value": -12,
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "ability.dex",
+          "value": -2,
+          "when": "operating this mecha"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.colossal-sentinel-mecha",
+      "kind": "vehicle",
+      "name": "Colossal Sentinel Mecha",
+      "source": {
+        "section": "Colossal Sentinel Mecha",
+        "pdfPages": [
+          69
+        ],
+        "printedPages": [
+          68
+        ]
+      },
+      "notes": [
+        "A defensive hull that can hold its position and support conventional troops. The design becomes commonplace at PL 7 and PL 8."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.size",
+          "value": "Colossal"
+        },
+        {
+          "op": "set",
+          "target": "mecha.bonusHitPoints",
+          "value": 1000
+        },
+        {
+          "op": "set",
+          "target": "mecha.speed.baseFeet",
+          "value": 60
+        },
+        {
+          "op": "set",
+          "target": "mecha.reachFeet",
+          "value": 15
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlotsTotal",
+          "value": 23
+        },
+        {
+          "op": "set",
+          "target": "mecha.basePurchaseDC",
+          "value": 60
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.helmet",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.visor",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.cranium",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.back",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.left-arm",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.left-hand",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.right-arm",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.right-hand",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.shoulders",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.torso",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.belt",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.left-leg",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.right-leg",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.boots",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.slam.count",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.slam.baseDamage",
+          "value": "4d6"
+        },
+        {
+          "op": "add",
+          "target": "mecha.slam.damage",
+          "value": "adjusted Strength modifier"
+        },
+        {
+          "op": "add",
+          "target": "ability.str",
+          "value": 32,
+          "bonusType": "equipment",
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -8,
+          "bonusType": "size",
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "defense",
+          "value": -8,
+          "bonusType": "size",
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "skill.hide",
+          "value": -16,
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "ability.dex",
+          "value": -4,
+          "when": "operating this mecha"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.colossal-walking-fortress-mecha",
+      "kind": "vehicle",
+      "name": "Colossal Walking Fortress Mecha",
+      "source": {
+        "section": "Colossal Walking Fortress Mecha",
+        "pdfPages": [
+          69
+        ],
+        "printedPages": [
+          68
+        ]
+      },
+      "notes": [
+        "An offensive hull with extra mount capacity for a wide range of weapons."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.size",
+          "value": "Colossal"
+        },
+        {
+          "op": "set",
+          "target": "mecha.bonusHitPoints",
+          "value": 800
+        },
+        {
+          "op": "set",
+          "target": "mecha.speed.baseFeet",
+          "value": 60
+        },
+        {
+          "op": "set",
+          "target": "mecha.reachFeet",
+          "value": 15
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlotsTotal",
+          "value": 30
+        },
+        {
+          "op": "set",
+          "target": "mecha.basePurchaseDC",
+          "value": 64
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.helmet",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.visor",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.cranium",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.back",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.left-arm",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.left-hand",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.right-arm",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.right-hand",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.shoulders",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.torso",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.belt",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.left-leg",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.right-leg",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlots.boots",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.slam.count",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "mecha.slam.baseDamage",
+          "value": "4d6"
+        },
+        {
+          "op": "add",
+          "target": "mecha.slam.damage",
+          "value": "adjusted Strength modifier"
+        },
+        {
+          "op": "add",
+          "target": "ability.str",
+          "value": 32,
+          "bonusType": "equipment",
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -8,
+          "bonusType": "size",
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "defense",
+          "value": -8,
+          "bonusType": "size",
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "skill.hide",
+          "value": -16,
+          "when": "operating this mecha"
+        },
+        {
+          "op": "add",
+          "target": "ability.dex",
+          "value": -4,
+          "when": "operating this mecha"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.adding-mecha-equipment-slots",
+      "kind": "rule",
+      "name": "Adding New Equipment Slots",
+      "source": {
+        "section": "Adding New Equipment Slots",
+        "pdfPages": [
+          69,
+          70
+        ],
+        "printedPages": [
+          68,
+          69
+        ]
+      },
+      "notes": [
+        "Add at most one equipment slot per body part. When selecting this modification on an already-built mecha at purchase, add +1 to its purchase DC for each new slot.",
+        "When altering an existing mecha or building one from scratch, use the base model's normal purchase DC and purchase the raw materials separately. Make a Craft (mechanical) check for the affected part using its original slot count. The table supplies the check DC, time and raw-materials purchase DC."
+      ],
+      "effects": [
+        {
+          "op": "cap",
+          "target": "mecha.additionalSlotsPerBodyPart",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "target": "mecha.purchaseDC",
+          "value": 1,
+          "when": "per extra slot on a finished mecha purchased with the modification"
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "body part originally has zero slots",
+          "reason": "Table 4-4 begins at one original slot."
+        }
+      ]
+    },
+    {
+      "id": "future-tech.table.adding-mecha-equipment-slots",
+      "kind": "table",
+      "name": "Table 4-4: Adding Equipment Slots",
+      "source": {
+        "section": "Table 4-4: Adding Equipment Slots",
+        "pdfPages": [
+          69
+        ],
+        "printedPages": [
+          68
+        ]
+      },
+      "columns": [
+        "originalSlots",
+        "newSlots",
+        "craftMechanicalDC",
+        "timeHours",
+        "rawMaterialsPurchaseDC"
+      ],
+      "rows": [
+        {
+          "originalSlots": 1,
+          "newSlots": 2,
+          "craftMechanicalDC": 25,
+          "timeHours": 12,
+          "rawMaterialsPurchaseDC": 20
+        },
+        {
+          "originalSlots": 2,
+          "newSlots": 3,
+          "craftMechanicalDC": 30,
+          "timeHours": 24,
+          "rawMaterialsPurchaseDC": 22
+        },
+        {
+          "originalSlots": 3,
+          "newSlots": 4,
+          "craftMechanicalDC": 35,
+          "timeHours": 36,
+          "rawMaterialsPurchaseDC": 26
+        },
+        {
+          "originalSlots": 4,
+          "newSlots": 5,
+          "craftMechanicalDC": 40,
+          "timeHours": 48,
+          "rawMaterialsPurchaseDC": 30
+        },
+        {
+          "originalSlots": 5,
+          "newSlots": 6,
+          "craftMechanicalDC": 45,
+          "timeHours": 72,
+          "rawMaterialsPurchaseDC": 34
+        },
+        {
+          "originalSlots": 6,
+          "newSlots": 7,
+          "craftMechanicalDC": 50,
+          "timeHours": 96,
+          "rawMaterialsPurchaseDC": 40
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.transforming-mecha",
+      "kind": "rule",
+      "name": "Transforming Mecha",
+      "source": {
+        "section": "Transforming Mecha",
+        "pdfPages": [
+          70
+        ],
+        "printedPages": [
+          69
+        ]
+      },
+      "notes": [
+        "Select the transformation option when building or purchasing the mecha. An existing mecha cannot gain the option as a retrofit. The operator triggers the change as a full-round action.",
+        "Choose two same-size forms. An alternate form can be a mecha, vehicle or starship. Forms can have different equipment and weapons, while two mecha forms share the same superstructure material. The same operator and basic computer systems carry across the forms.",
+        "Use the higher of the two forms' purchase DCs and add +4 for the transformation option."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.transformation.action",
+          "value": "full-round"
+        },
+        {
+          "op": "set",
+          "target": "mecha.transformation.alternateFormSize",
+          "value": "same size category as primary form"
+        },
+        {
+          "op": "set",
+          "target": "mecha.transformation.basePurchaseDCBasis",
+          "value": "higher purchase DC of the two forms"
+        },
+        {
+          "op": "add",
+          "target": "mecha.purchaseDC",
+          "value": 4,
+          "when": "build or purchase with the transformation option"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.colossal-transforming-mecha",
+      "kind": "rule",
+      "name": "Sidebar — Colossal Transforming Mecha",
+      "source": {
+        "section": "Sidebar — Colossal Transforming Mecha",
+        "pdfPages": [
+          70
+        ],
+        "printedPages": [
+          69
+        ]
+      },
+      "notes": [
+        "Choose a Colossal alternate form with size and mass comparable to the mecha. Starships above the Light subtype are typically unsuitable for this option."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.rule.metabots",
+      "kind": "rule",
+      "name": "Metabots",
+      "source": {
+        "section": "Metabots",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          70
+        ]
+      },
+      "notes": [
+        "Choose the combined form when all component mecha are created or purchased together. Components must have the same size and each needs a Metabot Link. All must be present and able to combine.",
+        "Build the combined mecha with the normal rules. It receives one free copilot cockpit per component beyond the first. Install any other copilot and passenger cockpits in normal equipment slots and provide places for all occupants.",
+        "All component operators begin the full-round combination action in the same round. Choose one operator to direct the combined machine's movement and melee attacks. Other operators become copilots and can perform normal copilot actions. The combined operator may be designated at purchase, creation or combination. Other copilots and passengers retain their roles.",
+        "Subtract damage already sustained by components from the combined mecha's HP. Separate as a full-round action when any component operator chooses. On separation, divide the combined mecha's damage evenly among components and distribute damaged or destroyed equipment slots among them.",
+        "The combined mecha breaks apart when its bonus HP reaches zero. Any remaining damage after those bonus HP are depleted goes to its operator."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.metabot.componentSize",
+          "value": "same size among components"
+        },
+        {
+          "op": "grant",
+          "target": "mecha.metabot.freeCopilotCockpits",
+          "value": "one per component mecha beyond the first"
+        },
+        {
+          "op": "set",
+          "target": "mecha.metabot.combineAction",
+          "value": "full-round action by all component operators in the same round"
+        },
+        {
+          "op": "set",
+          "target": "mecha.metabot.separateAction",
+          "value": "full-round action"
+        },
+        {
+          "op": "set",
+          "target": "mecha.metabot.automaticSeparationAtBonusHP",
+          "value": 0
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "damage division among component mecha",
+          "reason": "The source calls for even division without a rule for remainders."
+        },
+        {
+          "condition": "allocate damaged or destroyed slots on separation",
+          "reason": "The source requires their distribution among components without defining how to choose the receiving units or slots."
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-cerametal-superstructure",
+      "kind": "equipment",
+      "name": "Cerametal",
+      "source": {
+        "section": "Cerametal",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          70
+        ]
+      },
+      "progressLevel": 7,
+      "notes": [
+        "Cerametal is a mecha superstructure material."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.hardness",
+          "value": 30,
+          "when": "using a Cerametal superstructure"
+        },
+        {
+          "op": "add",
+          "target": "mecha.basePurchaseDC",
+          "value": 8,
+          "when": "using a Cerametal superstructure"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-belenus-heat-diffusing-armor",
+      "kind": "equipment",
+      "name": "Belenus Heat-Diffusing Armor",
+      "source": {
+        "section": "Belenus Heat-Diffusing Armor",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          70
+        ]
+      },
+      "progressLevel": 6,
+      "notes": [
+        "Gain +8 on every save against fire or heat."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "mecha.defense",
+          "value": 6,
+          "bonusType": "equipment",
+          "when": "this armor is installed on the mecha"
+        },
+        {
+          "op": "set",
+          "target": "mecha.armorPenalty",
+          "value": -5,
+          "when": "this armor is installed on the mecha"
+        },
+        {
+          "op": "add",
+          "target": "mecha.saves",
+          "value": 8,
+          "when": "saving against fire or heat while Belenus armor is installed"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "mecha.armor.purchaseDCBase",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "mecha.armor.purchaseDCMechaBaseFraction",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-darkstar-stealth-armor",
+      "kind": "equipment",
+      "name": "Darkstar Stealth Armor",
+      "source": {
+        "section": "Darkstar Stealth Armor",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          70
+        ]
+      },
+      "progressLevel": 6,
+      "notes": [
+        "Apply −5 to Computer Use checks made to scan or detect this mecha with sensors."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "mecha.defense",
+          "value": 5,
+          "bonusType": "equipment",
+          "when": "this armor is installed on the mecha"
+        },
+        {
+          "op": "set",
+          "target": "mecha.armorPenalty",
+          "value": -4,
+          "when": "this armor is installed on the mecha"
+        },
+        {
+          "op": "add",
+          "target": "skill.computer-use",
+          "value": -5,
+          "when": "using sensors to scan or detect a mecha with Darkstar armor"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "mecha.armor.purchaseDCBase",
+          "value": 8
+        },
+        {
+          "op": "set",
+          "target": "mecha.armor.purchaseDCMechaBaseFraction",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-ion-diffusing-armor",
+      "kind": "equipment",
+      "name": "Ion-Diffusing Armor",
+      "source": {
+        "section": "Ion-Diffusing Armor",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          70
+        ]
+      },
+      "progressLevel": 6,
+      "notes": [
+        "Ion resistance 10 reduces each instance of ion damage the mecha sustains."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "mecha.defense",
+          "value": 8,
+          "bonusType": "equipment",
+          "when": "this armor is installed on the mecha"
+        },
+        {
+          "op": "set",
+          "target": "mecha.armorPenalty",
+          "value": -6,
+          "when": "this armor is installed on the mecha"
+        },
+        {
+          "op": "set",
+          "target": "mecha.resistance.ion",
+          "value": 10,
+          "when": "this armor is installed on the mecha"
+        },
+        {
+          "op": "add",
+          "target": "mecha.speed.baseFeet",
+          "value": -5,
+          "when": "this armor is installed on the mecha"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "mecha.armor.purchaseDCBase",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "mecha.armor.purchaseDCMechaBaseFraction",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-chromatic-antilaser-armor",
+      "kind": "equipment",
+      "name": "Chromatic Antilaser Armor",
+      "source": {
+        "section": "Chromatic Antilaser Armor",
+        "pdfPages": [
+          71,
+          72
+        ],
+        "printedPages": [
+          70,
+          71
+        ]
+      },
+      "progressLevel": 7,
+      "notes": [
+        "Laser resistance 10 reduces each instance of laser damage the mecha sustains."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "mecha.defense",
+          "value": 10,
+          "bonusType": "equipment",
+          "when": "this armor is installed on the mecha"
+        },
+        {
+          "op": "set",
+          "target": "mecha.armorPenalty",
+          "value": -8,
+          "when": "this armor is installed on the mecha"
+        },
+        {
+          "op": "set",
+          "target": "mecha.resistance.laser",
+          "value": 10,
+          "when": "this armor is installed on the mecha"
+        },
+        {
+          "op": "add",
+          "target": "mecha.speed.baseFeet",
+          "value": -10,
+          "when": "this armor is installed on the mecha"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "mecha.armor.purchaseDCBase",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "mecha.armor.purchaseDCMechaBaseFraction",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-nanofluidic-armor",
+      "kind": "equipment",
+      "name": "Nanofluidic Armor",
+      "source": {
+        "section": "Nanofluidic Armor",
+        "pdfPages": [
+          72
+        ],
+        "printedPages": [
+          71
+        ]
+      },
+      "progressLevel": 7,
+      "notes": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "mecha.defense",
+          "value": 10,
+          "bonusType": "equipment",
+          "when": "this armor is installed on the mecha"
+        },
+        {
+          "op": "set",
+          "target": "mecha.armorPenalty",
+          "value": -6,
+          "when": "this armor is installed on the mecha"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "mecha.armor.purchaseDCBase",
+          "value": 20
+        },
+        {
+          "op": "set",
+          "target": "mecha.armor.purchaseDCMechaBaseFraction",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-photonic-antiplasma-armor",
+      "kind": "equipment",
+      "name": "Photonic Antiplasma Armor",
+      "source": {
+        "section": "Photonic Antiplasma Armor",
+        "pdfPages": [
+          72
+        ],
+        "printedPages": [
+          71
+        ]
+      },
+      "progressLevel": 7,
+      "notes": [
+        "Plasma resistance 10 reduces each instance of plasma damage the mecha sustains."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "mecha.defense",
+          "value": 10,
+          "bonusType": "equipment",
+          "when": "this armor is installed on the mecha"
+        },
+        {
+          "op": "set",
+          "target": "mecha.armorPenalty",
+          "value": -8,
+          "when": "this armor is installed on the mecha"
+        },
+        {
+          "op": "set",
+          "target": "mecha.resistance.plasma",
+          "value": 10,
+          "when": "this armor is installed on the mecha"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "mecha.armor.purchaseDCBase",
+          "value": 15
+        },
+        {
+          "op": "set",
+          "target": "mecha.armor.purchaseDCMechaBaseFraction",
+          "value": 0.5
+        }
+      ]
+    }
+  ]
+}

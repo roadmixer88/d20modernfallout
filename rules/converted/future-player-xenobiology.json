@@ -1,0 +1,2151 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Future.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Xenobiology player-facing hazards, heroic alien species, and player gear, physical PDF 211–224. Back matter disposition for 225–226 is in the Markdown."
+  },
+  "records": [
+    {
+      "id": "future.rule.xenobiological-hazards",
+      "name": "Encountering xenobiological hazards",
+      "kind": "rule",
+      "effects": [],
+      "source": {
+        "section": "Encountering xenobiological hazards",
+        "pdfPages": [
+          211
+        ],
+        "printedPages": [
+          210
+        ]
+      },
+      "notes": [
+        "These fictional hazards are treated as traps for encounter purposes. They have Challenge Ratings and heroes earn experience for surviving or overcoming them. Species-specific alien weapons require the corresponding Alien Weapons Proficiency for heroes outside the originating species."
+      ]
+    },
+    {
+      "id": "future.rule.endothermic-mold",
+      "name": "Endothermic Mold",
+      "kind": "rule",
+      "effects": [
+        {
+          "op": "set",
+          "target": "hazard.endothermicMold.damage",
+          "value": "3d6 nonlethal cold",
+          "when": "living creature within 5 feet"
+        },
+        {
+          "op": "set",
+          "target": "hazard.endothermicMold.coldDamageToDestroy",
+          "value": 5
+        }
+      ],
+      "source": {
+        "section": "Endothermic Mold",
+        "pdfPages": [
+          211
+        ],
+        "printedPages": [
+          210
+        ]
+      },
+      "notes": [
+        "A typical patch is five feet across and leaves a cold zone with a 30-foot radius. Living creatures within five feet take 3d6 nonlethal cold damage. Fire within five feet instantly doubles the patch’s size. Five or more points of cold damage destroy a five-foot patch."
+      ],
+      "challengeRating": 2
+    },
+    {
+      "id": "future.rule.space-slime",
+      "name": "Space Slime",
+      "kind": "rule",
+      "effects": [
+        {
+          "op": "set",
+          "target": "hazard.spaceSlime.constitutionDamagePerRound",
+          "value": "1d6"
+        },
+        {
+          "op": "set",
+          "target": "hazard.spaceSlime.woodOrMetalDamagePerRound",
+          "value": "2d6"
+        },
+        {
+          "op": "set",
+          "target": "hazard.spaceSlime.coldOrFireDamageToDestroy",
+          "value": 10
+        }
+      ],
+      "source": {
+        "section": "Space Slime",
+        "pdfPages": [
+          212
+        ],
+        "printedPages": [
+          211
+        ]
+      },
+      "notes": [
+        "Contact with a five-foot square causes 1d6 Constitution damage each round. Scrape it off in the first round, usually sacrificing the scraper. Later it must be frozen, burned or cut away, which also harms the victim. Wood and metal take 2d6 per round; metal hardness is bypassed, while wood hardness applies. It does not damage stone. Sporekill or at least 10 cold or fire damage destroys a five-foot patch."
+      ],
+      "challengeRating": 4
+    },
+    {
+      "id": "future.rule.heroic-alien-species",
+      "name": "Using a heroic alien species",
+      "kind": "rule",
+      "effects": [],
+      "source": {
+        "section": "Using a heroic alien species",
+        "pdfPages": [
+          214,
+          215
+        ],
+        "printedPages": [
+          213,
+          214
+        ]
+      },
+      "notes": [
+        "The eight alien species below can be used for heroes with GM permission. Species progress levels describe their societies relative to the baseline human PL, while the campaign and local availability govern a particular hero’s equipment."
+      ]
+    },
+    {
+      "id": "future.table.species-progress-levels",
+      "name": "Table 13-1 — Species Progress Levels",
+      "kind": "table",
+      "effects": [],
+      "source": {
+        "section": "Table 13-1 — Species Progress Levels",
+        "pdfPages": [
+          215
+        ],
+        "printedPages": [
+          214
+        ]
+      },
+      "notes": [],
+      "columns": [
+        "species",
+        "offsetFromBaselineHumanPL"
+      ],
+      "rows": [
+        {
+          "species": "Aleerin",
+          "offsetFromBaselineHumanPL": 0
+        },
+        {
+          "species": "Dralasite",
+          "offsetFromBaselineHumanPL": 0
+        },
+        {
+          "species": "Fraal",
+          "offsetFromBaselineHumanPL": 2
+        },
+        {
+          "species": "Sesheyan",
+          "offsetFromBaselineHumanPL": -6
+        },
+        {
+          "species": "T’sa",
+          "offsetFromBaselineHumanPL": 1
+        },
+        {
+          "species": "Vrusk",
+          "offsetFromBaselineHumanPL": 0
+        },
+        {
+          "species": "Weren",
+          "offsetFromBaselineHumanPL": -3
+        },
+        {
+          "species": "Yazirian",
+          "offsetFromBaselineHumanPL": -1
+        }
+      ]
+    },
+    {
+      "id": "future.reference.alien-homeworlds",
+      "name": "Default alien homeworlds",
+      "kind": "reference",
+      "effects": [],
+      "source": {
+        "section": "Default alien homeworlds",
+        "pdfPages": [
+          215,
+          216
+        ],
+        "printedPages": [
+          214,
+          215
+        ]
+      },
+      "notes": [
+        "Aleerin — Aleer, Vax Aleer system. Dralasite — Terledrom, Fromeltar system. Fraal — lost homeworld and scattered colony ships. Sesheyan — Sheya, Vechlar. T’sa — Ki’inroh, T’saka system. Vrusk — K’zah-Kit, K’aken-Kar system. Weren — Kurg, Taragwa system. Yazirian — Hakasoor, Scree system. Campaigns may use other origins."
+      ]
+    },
+    {
+      "id": "future.table.chapter-13-alien-weapons",
+      "name": "Table 13-2 — Alien Weapons",
+      "kind": "table",
+      "effects": [],
+      "source": {
+        "section": "Table 13-2 — Alien Weapons",
+        "pdfPages": [
+          215
+        ],
+        "printedPages": [
+          214
+        ]
+      },
+      "notes": [
+        "¹ Archaic Weapons Proficiency. ² Personal Firearms Proficiency. ³ Alien Weapons Proficiency. ⁴ See the neural pistol’s description."
+      ],
+      "columns": [
+        "progressLevel",
+        "name",
+        "damage",
+        "critical",
+        "damageType",
+        "rangeIncrementFeet",
+        "rateOfFire",
+        "magazine",
+        "size",
+        "weightLb",
+        "purchaseDC",
+        "restriction",
+        "footnotes"
+      ],
+      "rows": [
+        {
+          "progressLevel": 2,
+          "name": "Weren dire axe",
+          "damage": "2d8",
+          "critical": "×3",
+          "damageType": "Slashing",
+          "rangeIncrementFeet": null,
+          "rateOfFire": null,
+          "magazine": null,
+          "size": "Huge",
+          "weightLb": 22,
+          "purchaseDC": 11,
+          "restriction": null,
+          "footnotes": "1"
+        },
+        {
+          "progressLevel": 3,
+          "name": "Flintlock musket",
+          "damage": "2d6",
+          "critical": "20",
+          "damageType": "Ballistic",
+          "rangeIncrementFeet": 20,
+          "rateOfFire": "S",
+          "magazine": "1 int.",
+          "size": "Large",
+          "weightLb": 14,
+          "purchaseDC": 15,
+          "restriction": null,
+          "footnotes": "2"
+        },
+        {
+          "progressLevel": 7,
+          "name": "Fraal mass pistol",
+          "damage": "2d6",
+          "critical": "19–20",
+          "damageType": "Energy",
+          "rangeIncrementFeet": 10,
+          "rateOfFire": "S",
+          "magazine": "4 box",
+          "size": "Tiny",
+          "weightLb": 2,
+          "purchaseDC": 32,
+          "restriction": "Res (+2)",
+          "footnotes": "3"
+        },
+        {
+          "progressLevel": 7,
+          "name": "Fraal neural pistol",
+          "damage": "Special",
+          "critical": null,
+          "damageType": "Energy",
+          "rangeIncrementFeet": 20,
+          "rateOfFire": "S",
+          "magazine": "5 box",
+          "size": "Tiny",
+          "weightLb": 0.5,
+          "purchaseDC": 29,
+          "restriction": "Res (+2)",
+          "footnotes": "3, 4"
+        }
+      ]
+    },
+    {
+      "id": "future.rule.alien-equipment-compatibility",
+      "name": "Alien equipment compatibility",
+      "kind": "rule",
+      "effects": [
+        {
+          "op": "add",
+          "target": "combat.attackRoll",
+          "value": -4,
+          "when": "using an alien weapon, outside its intended species, without Alien Weapons Proficiency"
+        }
+      ],
+      "source": {
+        "section": "Alien equipment compatibility",
+        "pdfPages": [
+          216
+        ],
+        "printedPages": [
+          215
+        ]
+      },
+      "notes": [
+        "Equivalent alien and human gear normally use the same mechanics and Purchase DC. An alien weapon used by someone outside the intended species without Alien Weapons Proficiency imposes −4 on attack rolls. Armor can be species-limited as indicated under species traits."
+      ]
+    },
+    {
+      "id": "future.table.species-aging",
+      "name": "Table 13-3 — Maximum Ages and Aging Effects",
+      "kind": "table",
+      "effects": [],
+      "source": {
+        "section": "Table 13-3 — Maximum Ages and Aging Effects",
+        "pdfPages": [
+          216
+        ],
+        "printedPages": [
+          215
+        ]
+      },
+      "notes": [
+        "Ages and increases are years. The heading labels the six ages as maxima. ¹ Child, −3 Strength and Constitution, −1 Dexterity, Intelligence, Wisdom and Charisma.",
+        "² Middle age, −1 Strength, Dexterity and Constitution, +1 Intelligence, Wisdom and Charisma. ³ Old, −2 physical and +2 mental. ⁴ Venerable, −3 physical and +3 mental.",
+        "⁵ Apply the listed PL increase to the middle age, old and venerable maxima. Use the printed −2/+2 at old and −3/+3 at venerable as totals across cumulative steps, consistent with [Core aging](core-vital-statistics.md). Source prose points to another table number."
+      ],
+      "columns": [
+        "species",
+        "child",
+        "youngAdult",
+        "adult",
+        "middleAge",
+        "old",
+        "venerable",
+        "pl6Increase",
+        "pl7Increase",
+        "pl8PlusIncrease"
+      ],
+      "rows": [
+        {
+          "species": "Aleerin",
+          "child": 9,
+          "youngAdult": 15,
+          "adult": 40,
+          "middleAge": 70,
+          "old": 110,
+          "venerable": 140,
+          "pl6Increase": 10,
+          "pl7Increase": 20,
+          "pl8PlusIncrease": 30
+        },
+        {
+          "species": "Dralasite",
+          "child": 8,
+          "youngAdult": 15,
+          "adult": 45,
+          "middleAge": 80,
+          "old": 95,
+          "venerable": 120,
+          "pl6Increase": 5,
+          "pl7Increase": 10,
+          "pl8PlusIncrease": 15
+        },
+        {
+          "species": "Fraal",
+          "child": 5,
+          "youngAdult": 10,
+          "adult": 30,
+          "middleAge": 50,
+          "old": 75,
+          "venerable": 100,
+          "pl6Increase": 10,
+          "pl7Increase": 20,
+          "pl8PlusIncrease": 30
+        },
+        {
+          "species": "Human",
+          "child": 11,
+          "youngAdult": 15,
+          "adult": 40,
+          "middleAge": 60,
+          "old": 80,
+          "venerable": 120,
+          "pl6Increase": 10,
+          "pl7Increase": 20,
+          "pl8PlusIncrease": 30
+        },
+        {
+          "species": "Sesheyan",
+          "child": 6,
+          "youngAdult": 12,
+          "adult": 36,
+          "middleAge": 50,
+          "old": 75,
+          "venerable": 90,
+          "pl6Increase": 5,
+          "pl7Increase": 10,
+          "pl8PlusIncrease": 15
+        },
+        {
+          "species": "T’sa",
+          "child": 5,
+          "youngAdult": 10,
+          "adult": 30,
+          "middleAge": 50,
+          "old": 75,
+          "venerable": 90,
+          "pl6Increase": 5,
+          "pl7Increase": 10,
+          "pl8PlusIncrease": 15
+        },
+        {
+          "species": "Vrusk",
+          "child": 10,
+          "youngAdult": 14,
+          "adult": 40,
+          "middleAge": 60,
+          "old": 90,
+          "venerable": 125,
+          "pl6Increase": 10,
+          "pl7Increase": 20,
+          "pl8PlusIncrease": 30
+        },
+        {
+          "species": "Weren",
+          "child": 10,
+          "youngAdult": 20,
+          "adult": 40,
+          "middleAge": 70,
+          "old": 110,
+          "venerable": 150,
+          "pl6Increase": 10,
+          "pl7Increase": 20,
+          "pl8PlusIncrease": 30
+        },
+        {
+          "species": "Yazirian",
+          "child": 11,
+          "youngAdult": 15,
+          "adult": 40,
+          "middleAge": 60,
+          "old": 80,
+          "venerable": 120,
+          "pl6Increase": 10,
+          "pl7Increase": 20,
+          "pl8PlusIncrease": 30
+        }
+      ]
+    },
+    {
+      "id": "future.rule.species-aging-modifiers",
+      "name": "Applying alien aging effects",
+      "kind": "rule",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.str",
+          "value": -3,
+          "when": "current age band is child"
+        },
+        {
+          "op": "add",
+          "target": "ability.dex",
+          "value": -1,
+          "when": "current age band is child"
+        },
+        {
+          "op": "add",
+          "target": "ability.con",
+          "value": -3,
+          "when": "current age band is child"
+        },
+        {
+          "op": "add",
+          "target": "ability.int",
+          "value": -1,
+          "when": "current age band is child"
+        },
+        {
+          "op": "add",
+          "target": "ability.wis",
+          "value": -1,
+          "when": "current age band is child"
+        },
+        {
+          "op": "add",
+          "target": "ability.cha",
+          "value": -1,
+          "when": "current age band is child"
+        },
+        {
+          "op": "add",
+          "target": "ability.str",
+          "value": -1,
+          "when": "current age band is middle age"
+        },
+        {
+          "op": "add",
+          "target": "ability.dex",
+          "value": -1,
+          "when": "current age band is middle age"
+        },
+        {
+          "op": "add",
+          "target": "ability.con",
+          "value": -1,
+          "when": "current age band is middle age"
+        },
+        {
+          "op": "add",
+          "target": "ability.int",
+          "value": 1,
+          "when": "current age band is middle age"
+        },
+        {
+          "op": "add",
+          "target": "ability.wis",
+          "value": 1,
+          "when": "current age band is middle age"
+        },
+        {
+          "op": "add",
+          "target": "ability.cha",
+          "value": 1,
+          "when": "current age band is middle age"
+        },
+        {
+          "op": "add",
+          "target": "ability.str",
+          "value": -2,
+          "when": "current age band is old"
+        },
+        {
+          "op": "add",
+          "target": "ability.dex",
+          "value": -2,
+          "when": "current age band is old"
+        },
+        {
+          "op": "add",
+          "target": "ability.con",
+          "value": -2,
+          "when": "current age band is old"
+        },
+        {
+          "op": "add",
+          "target": "ability.int",
+          "value": 2,
+          "when": "current age band is old"
+        },
+        {
+          "op": "add",
+          "target": "ability.wis",
+          "value": 2,
+          "when": "current age band is old"
+        },
+        {
+          "op": "add",
+          "target": "ability.cha",
+          "value": 2,
+          "when": "current age band is old"
+        },
+        {
+          "op": "add",
+          "target": "ability.str",
+          "value": -3,
+          "when": "current age band is venerable"
+        },
+        {
+          "op": "add",
+          "target": "ability.dex",
+          "value": -3,
+          "when": "current age band is venerable"
+        },
+        {
+          "op": "add",
+          "target": "ability.con",
+          "value": -3,
+          "when": "current age band is venerable"
+        },
+        {
+          "op": "add",
+          "target": "ability.int",
+          "value": 3,
+          "when": "current age band is venerable"
+        },
+        {
+          "op": "add",
+          "target": "ability.wis",
+          "value": 3,
+          "when": "current age band is venerable"
+        },
+        {
+          "op": "add",
+          "target": "ability.cha",
+          "value": 3,
+          "when": "current age band is venerable"
+        }
+      ],
+      "source": {
+        "section": "Applying alien aging effects",
+        "pdfPages": [
+          216
+        ],
+        "printedPages": [
+          215
+        ]
+      },
+      "notes": [
+        "Campaign and occupation minimum ages apply. Use the species thresholds and late-age PL extension. Age-band modifiers in this data are totals and applied once. Child adjustments cease upon reaching young adulthood."
+      ]
+    },
+    {
+      "id": "future.rule.species-height-weight",
+      "name": "Determining height and weight",
+      "kind": "rule",
+      "effects": [],
+      "source": {
+        "section": "Determining height and weight",
+        "pdfPages": [
+          216
+        ],
+        "printedPages": [
+          215
+        ]
+      },
+      "notes": [
+        "Add the height modifier roll to base height in inches. Multiply that same roll by a separate weight-modifier roll and add the product to base weight in pounds. For example, a female vrusk with rolls 8 and 6 is 54 + 8 = 62 inches and 130 + 8 × 6 = 178 pounds."
+      ]
+    },
+    {
+      "id": "future.table.species-height-and-weight",
+      "name": "Table 13-4 — Height and Weight",
+      "kind": "table",
+      "effects": [],
+      "source": {
+        "section": "Table 13-4 — Height and Weight",
+        "pdfPages": [
+          216
+        ],
+        "printedPages": [
+          215
+        ]
+      },
+      "notes": [],
+      "columns": [
+        "species",
+        "gender",
+        "baseHeightInches",
+        "heightModifier",
+        "baseWeightPounds",
+        "weightMultiplier"
+      ],
+      "rows": [
+        {
+          "species": "Aleerin",
+          "gender": "Male",
+          "baseHeightInches": 64,
+          "heightModifier": "2d8",
+          "baseWeightPounds": 125,
+          "weightMultiplier": "2d6"
+        },
+        {
+          "species": "Aleerin",
+          "gender": "Female",
+          "baseHeightInches": 60,
+          "heightModifier": "2d8",
+          "baseWeightPounds": 90,
+          "weightMultiplier": "2d6"
+        },
+        {
+          "species": "Dralasite",
+          "gender": null,
+          "baseHeightInches": 46,
+          "heightModifier": "2d4",
+          "baseWeightPounds": 70,
+          "weightMultiplier": "2d4"
+        },
+        {
+          "species": "Fraal",
+          "gender": "Male",
+          "baseHeightInches": 34,
+          "heightModifier": "2d4",
+          "baseWeightPounds": 25,
+          "weightMultiplier": "2d4"
+        },
+        {
+          "species": "Fraal",
+          "gender": "Female",
+          "baseHeightInches": 32,
+          "heightModifier": "2d4",
+          "baseWeightPounds": 20,
+          "weightMultiplier": "2d4"
+        },
+        {
+          "species": "Human",
+          "gender": "Male",
+          "baseHeightInches": 60,
+          "heightModifier": "2d10",
+          "baseWeightPounds": 120,
+          "weightMultiplier": "2d4"
+        },
+        {
+          "species": "Human",
+          "gender": "Female",
+          "baseHeightInches": 55,
+          "heightModifier": "2d10",
+          "baseWeightPounds": 85,
+          "weightMultiplier": "2d4"
+        },
+        {
+          "species": "Sesheyan",
+          "gender": "Male",
+          "baseHeightInches": 58,
+          "heightModifier": "2d6",
+          "baseWeightPounds": 60,
+          "weightMultiplier": "2d4"
+        },
+        {
+          "species": "Sesheyan",
+          "gender": "Female",
+          "baseHeightInches": 56,
+          "heightModifier": "2d6",
+          "baseWeightPounds": 45,
+          "weightMultiplier": "2d4"
+        },
+        {
+          "species": "T’sa",
+          "gender": "Male",
+          "baseHeightInches": 34,
+          "heightModifier": "2d4",
+          "baseWeightPounds": 30,
+          "weightMultiplier": "2d4"
+        },
+        {
+          "species": "T’sa",
+          "gender": "Female",
+          "baseHeightInches": 32,
+          "heightModifier": "2d4",
+          "baseWeightPounds": 25,
+          "weightMultiplier": "2d4"
+        },
+        {
+          "species": "Vrusk",
+          "gender": "Male",
+          "baseHeightInches": 56,
+          "heightModifier": "2d6",
+          "baseWeightPounds": 140,
+          "weightMultiplier": "2d6"
+        },
+        {
+          "species": "Vrusk",
+          "gender": "Female",
+          "baseHeightInches": 54,
+          "heightModifier": "2d6",
+          "baseWeightPounds": 130,
+          "weightMultiplier": "2d6"
+        },
+        {
+          "species": "Weren",
+          "gender": "Male",
+          "baseHeightInches": 87,
+          "heightModifier": "3d6",
+          "baseWeightPounds": 300,
+          "weightMultiplier": "3d6"
+        },
+        {
+          "species": "Weren",
+          "gender": "Female",
+          "baseHeightInches": 84,
+          "heightModifier": "3d6",
+          "baseWeightPounds": 275,
+          "weightMultiplier": "3d6"
+        },
+        {
+          "species": "Yazirian",
+          "gender": "Male",
+          "baseHeightInches": 63,
+          "heightModifier": "2d8",
+          "baseWeightPounds": 90,
+          "weightMultiplier": "2d4"
+        },
+        {
+          "species": "Yazirian",
+          "gender": "Female",
+          "baseHeightInches": 63,
+          "heightModifier": "2d8",
+          "baseWeightPounds": 95,
+          "weightMultiplier": "2d4"
+        }
+      ]
+    },
+    {
+      "id": "future.rule.nonhuman-skill-points",
+      "name": "Skill points for nonhumans",
+      "kind": "rule",
+      "effects": [
+        {
+          "op": "add",
+          "target": "class.skillPointsGranted",
+          "value": -4,
+          "when": "nonhuman at character level 1 and starting from the human allotment"
+        },
+        {
+          "op": "add",
+          "target": "class.skillPointsGranted",
+          "value": -1,
+          "when": "nonhuman at character level 2 or higher and starting from the human allotment"
+        }
+      ],
+      "source": {
+        "section": "Skill points for nonhumans",
+        "pdfPages": [
+          216
+        ],
+        "printedPages": [
+          215
+        ]
+      },
+      "notes": [
+        "Relative to human characters in the same class, nonhumans receive four fewer skill points at first level and one fewer at each later level."
+      ]
+    },
+    {
+      "id": "future.trait.aleerin",
+      "name": "Aleerin",
+      "kind": "trait",
+      "effects": [
+        {
+          "op": "set",
+          "target": "character.creatureType",
+          "value": "Humanoid (aleerin)"
+        },
+        {
+          "op": "set",
+          "target": "character.size",
+          "value": "medium"
+        },
+        {
+          "op": "set",
+          "target": "movement.landFeet",
+          "value": 30
+        },
+        {
+          "op": "set",
+          "target": "character.levelAdjustment",
+          "value": 0
+        },
+        {
+          "op": "add",
+          "target": "ability.con",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.wis",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.cha",
+          "value": -2
+        },
+        {
+          "op": "grant",
+          "target": "language.readWrite",
+          "value": "Aleerin"
+        },
+        {
+          "op": "grant",
+          "target": "language.speak",
+          "value": "Aleerin"
+        },
+        {
+          "op": "add",
+          "target": "skill.computerUse",
+          "value": 2,
+          "bonusType": "species"
+        },
+        {
+          "op": "add",
+          "target": "computer.taskSkillDC",
+          "value": 5,
+          "when": "using Computer Link"
+        },
+        {
+          "op": "add",
+          "target": "cybernetics.maximumAttachments",
+          "value": {
+            "ref": "character.level"
+          }
+        },
+        {
+          "op": "set",
+          "target": "cybernetics.improperRemovalDamage",
+          "value": "1d4 temporary Constitution"
+        }
+      ],
+      "source": {
+        "section": "Aleerin",
+        "pdfPages": [
+          217
+        ],
+        "printedPages": [
+          216
+        ]
+      },
+      "notes": [
+        "Medium Humanoid (aleerin). Land speed 30 feet. +2 Constitution, -2 Wisdom, -2 Charisma. Level adjustment +0. Computer Link. Use a move action to connect to a computer within reach. Tasks normally taking one or more minutes take a full-round action; tasks normally taking one or more hours take one minute. Add 5 to the check DC. Retain normal Dexterity Defense, disconnect as a free action, and break the connection if attacking or losing reach. Cybernetic Adaptability. Add character level to normal cybernetic attachments. Improper removal causes 1d4 temporary Constitution damage in place of permanent drain. Gain +2 species on Computer Use. Free Read/Write and Speak skills for Aleerin."
+      ],
+      "traitGroup": "species"
+    },
+    {
+      "id": "future.trait.dralasite",
+      "name": "Dralasite",
+      "kind": "trait",
+      "effects": [
+        {
+          "op": "set",
+          "target": "character.creatureType",
+          "value": "Aberration"
+        },
+        {
+          "op": "set",
+          "target": "character.size",
+          "value": "medium"
+        },
+        {
+          "op": "set",
+          "target": "movement.landFeet",
+          "value": 20
+        },
+        {
+          "op": "set",
+          "target": "character.levelAdjustment",
+          "value": 0
+        },
+        {
+          "op": "add",
+          "target": "ability.dex",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.con",
+          "value": 2
+        },
+        {
+          "op": "grant",
+          "target": "language.readWrite",
+          "value": "Dralasite"
+        },
+        {
+          "op": "grant",
+          "target": "language.speak",
+          "value": "Dralasite"
+        },
+        {
+          "op": "set",
+          "target": "armor.fitRestriction",
+          "value": "members of this species"
+        },
+        {
+          "op": "add",
+          "target": "armor.purchaseDC",
+          "value": 1,
+          "when": "armor made to fit this species"
+        },
+        {
+          "op": "set",
+          "target": "sense.darkvisionFeet",
+          "value": 60
+        },
+        {
+          "op": "set",
+          "target": "sense.scent",
+          "value": true
+        },
+        {
+          "op": "set",
+          "target": "species.elasticity.maximumLimbs",
+          "value": 8
+        },
+        {
+          "op": "add",
+          "target": "combat.grapple",
+          "value": 4,
+          "when": "three or more spare arms"
+        },
+        {
+          "op": "add",
+          "target": "combat.resistBullRushAndTrip",
+          "value": 4,
+          "when": "using no legs or more than two legs",
+          "bonusType": "stability"
+        },
+        {
+          "op": "add",
+          "target": "skill.bluff",
+          "value": 2,
+          "bonusType": "species"
+        },
+        {
+          "op": "add",
+          "target": "skill.senseMotive",
+          "value": 2,
+          "bonusType": "species"
+        },
+        {
+          "op": "add",
+          "target": "save.fortitude",
+          "value": -4,
+          "when": "against gas attacks"
+        }
+      ],
+      "source": {
+        "section": "Dralasite",
+        "pdfPages": [
+          217,
+          218
+        ],
+        "printedPages": [
+          216,
+          217
+        ]
+      },
+      "notes": [
+        "Medium Aberration. Land speed 20 feet. -2 Dexterity, +2 Constitution. Level adjustment +0. Only fitted armor can be worn and it costs +1 purchase DC. Darkvision 60 feet and scent. Elasticity allows growing or reabsorbing one limb with a move action, each arm or leg chosen when grown. Limb limit is 5 + Dexterity modifier, at most eight. The body is at least one foot thick and at most five feet wide. A limb is at most three feet long and at least three inches thick. Fingers are at most three inches long and at least half an inch thick. Extra arms do not add attacks, but can hold extra objects or weapons ready. Three or more spare arms grant +4 grapple. With no legs or more than two legs, gain +4 stability against bull rush and trip. Gain +2 species on Bluff and Sense Motive and take −4 to Fortitude against gas attacks. Free Read/Write and Speak skills for Dralasite."
+      ],
+      "traitGroup": "species"
+    },
+    {
+      "id": "future.trait.fraal",
+      "name": "Fraal",
+      "kind": "trait",
+      "effects": [
+        {
+          "op": "set",
+          "target": "character.creatureType",
+          "value": "Humanoid (fraal)"
+        },
+        {
+          "op": "set",
+          "target": "character.size",
+          "value": "small"
+        },
+        {
+          "op": "set",
+          "target": "movement.landFeet",
+          "value": 30
+        },
+        {
+          "op": "set",
+          "target": "character.levelAdjustment",
+          "value": 0
+        },
+        {
+          "op": "add",
+          "target": "ability.str",
+          "value": -4
+        },
+        {
+          "op": "add",
+          "target": "ability.con",
+          "value": -4
+        },
+        {
+          "op": "add",
+          "target": "ability.int",
+          "value": 4
+        },
+        {
+          "op": "add",
+          "target": "ability.wis",
+          "value": 4
+        },
+        {
+          "op": "add",
+          "target": "ability.cha",
+          "value": 4
+        },
+        {
+          "op": "grant",
+          "target": "language.readWrite",
+          "value": "Fraal"
+        },
+        {
+          "op": "grant",
+          "target": "language.speak",
+          "value": "Fraal"
+        },
+        {
+          "op": "add",
+          "target": "defense",
+          "value": 1,
+          "bonusType": "size"
+        },
+        {
+          "op": "add",
+          "target": "combat.attackRoll",
+          "value": 1,
+          "bonusType": "size"
+        },
+        {
+          "op": "add",
+          "target": "skill.hide",
+          "value": 4,
+          "bonusType": "size"
+        },
+        {
+          "op": "add",
+          "target": "combat.grapple",
+          "value": -4,
+          "bonusType": "size"
+        },
+        {
+          "op": "set",
+          "target": "carryingCapacity.multiplier",
+          "value": 0.75
+        },
+        {
+          "op": "set",
+          "target": "power.lesserMindlink.uses",
+          "value": "at will"
+        },
+        {
+          "op": "set",
+          "target": "power.suggestion.usesPerDay",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "target": "psionics.manifesterLevel",
+          "value": 10
+        }
+      ],
+      "source": {
+        "section": "Fraal",
+        "pdfPages": [
+          218,
+          219
+        ],
+        "printedPages": [
+          217,
+          218
+        ]
+      },
+      "notes": [
+        "Small Humanoid (fraal). Land speed 30 feet. -4 Strength, -4 Constitution, +4 Intelligence, +4 Wisdom, +4 Charisma. Level adjustment +0. Small size grants +1 size Defense and attack, +4 size Hide and −4 grapple. Carry ¾ of Medium limits. A Medium weapon requires two hands; light weapons are Tiny or smaller. Use lesser mindlink at will and suggestion three times per day. Manifester level is 10 and save DC is 10 + key ability modifier + power level. Free Read/Write and Speak skills for Fraal."
+      ],
+      "traitGroup": "species"
+    },
+    {
+      "id": "future.equipment.fraal-mass-pistol",
+      "name": "Fraal Mass Pistol",
+      "kind": "equipment",
+      "effects": [
+        {
+          "op": "set",
+          "target": "equipment.weapon.damage",
+          "value": "2d6"
+        },
+        {
+          "op": "set",
+          "target": "equipment.weapon.damageType",
+          "value": "energy"
+        }
+      ],
+      "source": {
+        "section": "Fraal Mass Pistol",
+        "pdfPages": [
+          215,
+          219
+        ],
+        "printedPages": [
+          214,
+          218
+        ]
+      },
+      "notes": [
+        "PL 7 alien weapon. Use the 2d6 energy damage and standard statistics in Table 13-2."
+      ],
+      "progressLevel": 7
+    },
+    {
+      "id": "future.equipment.fraal-neural-pistol",
+      "name": "Fraal Neural Pistol",
+      "kind": "equipment",
+      "effects": [
+        {
+          "op": "set",
+          "target": "equipment.neuralPistol.fortitudeDC",
+          "value": 20
+        },
+        {
+          "op": "set",
+          "target": "condition.paralyzed",
+          "value": "1d4 minutes",
+          "when": "living target fails save"
+        }
+      ],
+      "source": {
+        "section": "Fraal Neural Pistol",
+        "pdfPages": [
+          215,
+          219
+        ],
+        "printedPages": [
+          214,
+          218
+        ]
+      },
+      "notes": [
+        "PL 7 alien weapon. Make a ranged touch attack. A living target hit makes Fortitude DC 20 or is paralyzed for 1d4 minutes."
+      ],
+      "progressLevel": 7
+    },
+    {
+      "id": "future.trait.sesheyan",
+      "name": "Sesheyan",
+      "kind": "trait",
+      "effects": [
+        {
+          "op": "set",
+          "target": "character.creatureType",
+          "value": "Monstrous humanoid"
+        },
+        {
+          "op": "set",
+          "target": "character.size",
+          "value": "medium"
+        },
+        {
+          "op": "set",
+          "target": "movement.landFeet",
+          "value": 30
+        },
+        {
+          "op": "set",
+          "target": "character.levelAdjustment",
+          "value": 0
+        },
+        {
+          "op": "add",
+          "target": "ability.dex",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.cha",
+          "value": -2
+        },
+        {
+          "op": "set",
+          "target": "armor.fitRestriction",
+          "value": "members of this species"
+        },
+        {
+          "op": "set",
+          "target": "movement.flyFeet",
+          "value": 40,
+          "when": "unarmored and carrying a light load"
+        },
+        {
+          "op": "set",
+          "target": "movement.flyManeuverability",
+          "value": "good",
+          "when": "unarmored and carrying a light load"
+        },
+        {
+          "op": "set",
+          "target": "movement.flyFeet",
+          "value": 40,
+          "when": "wearing light armor and carrying a light load"
+        },
+        {
+          "op": "set",
+          "target": "movement.flyManeuverability",
+          "value": "average",
+          "when": "wearing light armor and carrying a light load"
+        },
+        {
+          "op": "set",
+          "target": "movement.flyFeet",
+          "value": 30,
+          "when": "wearing medium armor and carrying a light load"
+        },
+        {
+          "op": "set",
+          "target": "movement.flyManeuverability",
+          "value": "poor",
+          "when": "wearing medium armor and carrying a light load"
+        },
+        {
+          "op": "set",
+          "target": "movement.flightAllowed",
+          "value": false,
+          "when": "wearing heavy or powered armor or carrying a medium or heavy load"
+        },
+        {
+          "op": "set",
+          "target": "damage.falling",
+          "value": 0,
+          "when": "conscious and able to use wings"
+        },
+        {
+          "op": "set",
+          "target": "sense.darkvisionFeet",
+          "value": 120
+        },
+        {
+          "op": "add",
+          "target": "combat.attackRoll",
+          "value": -1,
+          "when": "in bright light after initial round and without effective protection"
+        },
+        {
+          "op": "add",
+          "target": "save.all",
+          "value": -1,
+          "when": "in bright light after initial round and without effective protection"
+        },
+        {
+          "op": "add",
+          "target": "checks.all",
+          "value": -1,
+          "when": "in bright light after initial round and without effective protection"
+        },
+        {
+          "op": "add",
+          "target": "skill.computerUse",
+          "value": -4,
+          "bonusType": "species"
+        },
+        {
+          "op": "add",
+          "target": "skill.craft.electronic",
+          "value": -4,
+          "bonusType": "species"
+        },
+        {
+          "op": "add",
+          "target": "skill.craft.mechanical",
+          "value": -4,
+          "bonusType": "species"
+        },
+        {
+          "op": "add",
+          "target": "skill.demolitions",
+          "value": -4,
+          "bonusType": "species"
+        },
+        {
+          "op": "add",
+          "target": "skill.disableDevice",
+          "value": -4,
+          "bonusType": "species"
+        },
+        {
+          "op": "add",
+          "target": "skill.drive",
+          "value": -4,
+          "bonusType": "species"
+        },
+        {
+          "op": "add",
+          "target": "skill.knowledge.technology",
+          "value": -4,
+          "bonusType": "species"
+        },
+        {
+          "op": "add",
+          "target": "skill.pilot",
+          "value": -4,
+          "bonusType": "species"
+        },
+        {
+          "op": "add",
+          "target": "skill.repair",
+          "value": -4,
+          "bonusType": "species"
+        },
+        {
+          "op": "grant",
+          "target": "feat",
+          "value": "Stealthy"
+        }
+      ],
+      "source": {
+        "section": "Sesheyan",
+        "pdfPages": [
+          219,
+          220
+        ],
+        "printedPages": [
+          218,
+          219
+        ]
+      },
+      "notes": [
+        "Medium Monstrous humanoid. Land speed 30 feet. +2 Dexterity, -2 Charisma. Level adjustment +0. Fly 40 feet (good), or 40 feet (average) in light armor and 30 feet (poor) in medium armor. No flight in heavy or powered armor or with a medium or heavy load. Only fitted armor can be worn. Control Descent prevents falling damage while conscious and able to use the wings. Darkvision 120 feet. Abrupt bright light blinds for one round, followed by −1 attacks, saves and checks in bright light. Dark-tinted goggles (purchase DC 6) negate light blindness effects. Technophobic skills take −4 species on Computer Use, Craft (electronic), Craft (mechanical), Demolitions, Disable Device, Drive, Knowledge (technology), Pilot and Repair. Gain Stealthy."
+      ],
+      "traitGroup": "species"
+    },
+    {
+      "id": "future.trait.tsa",
+      "name": "T’sa",
+      "kind": "trait",
+      "effects": [
+        {
+          "op": "set",
+          "target": "character.creatureType",
+          "value": "Humanoid (reptilian, t’sa)"
+        },
+        {
+          "op": "set",
+          "target": "character.size",
+          "value": "small"
+        },
+        {
+          "op": "set",
+          "target": "movement.landFeet",
+          "value": 30
+        },
+        {
+          "op": "set",
+          "target": "character.levelAdjustment",
+          "value": 0
+        },
+        {
+          "op": "add",
+          "target": "ability.str",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.dex",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.wis",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.cha",
+          "value": 2
+        },
+        {
+          "op": "grant",
+          "target": "language.readWrite",
+          "value": "T’sa"
+        },
+        {
+          "op": "grant",
+          "target": "language.speak",
+          "value": "T’sa"
+        },
+        {
+          "op": "add",
+          "target": "defense",
+          "value": 1,
+          "bonusType": "size"
+        },
+        {
+          "op": "add",
+          "target": "combat.attackRoll",
+          "value": 1,
+          "bonusType": "size"
+        },
+        {
+          "op": "add",
+          "target": "skill.hide",
+          "value": 4,
+          "bonusType": "size"
+        },
+        {
+          "op": "add",
+          "target": "combat.grapple",
+          "value": -4,
+          "bonusType": "size"
+        },
+        {
+          "op": "set",
+          "target": "carryingCapacity.multiplier",
+          "value": 0.75
+        },
+        {
+          "op": "add",
+          "target": "defense",
+          "value": 1,
+          "bonusType": "natural armor"
+        },
+        {
+          "op": "add",
+          "target": "skill.disableDevice",
+          "value": 2,
+          "bonusType": "species"
+        },
+        {
+          "op": "add",
+          "target": "skill.repair",
+          "value": 2,
+          "bonusType": "species"
+        }
+      ],
+      "source": {
+        "section": "T’sa",
+        "pdfPages": [
+          220,
+          221
+        ],
+        "printedPages": [
+          219,
+          220
+        ]
+      },
+      "notes": [
+        "Small Humanoid (reptilian, t’sa). Land speed 30 feet. -2 Strength, +2 Dexterity, -2 Wisdom, +2 Charisma. Level adjustment +0. Small size grants +1 size Defense and attack, +4 size Hide and −4 grapple. Carry ¾ of Medium limits. A Medium weapon requires two hands; light weapons are Tiny or smaller. Gain +1 natural armor Defense and +2 species on Disable Device and Repair. Free Read/Write and Speak skills for T’sa."
+      ],
+      "traitGroup": "species"
+    },
+    {
+      "id": "future.trait.vrusk",
+      "name": "Vrusk",
+      "kind": "trait",
+      "effects": [
+        {
+          "op": "set",
+          "target": "character.creatureType",
+          "value": "Monstrous humanoid"
+        },
+        {
+          "op": "set",
+          "target": "character.size",
+          "value": "medium"
+        },
+        {
+          "op": "set",
+          "target": "movement.landFeet",
+          "value": 30
+        },
+        {
+          "op": "set",
+          "target": "character.levelAdjustment",
+          "value": 0
+        },
+        {
+          "op": "add",
+          "target": "ability.str",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.int",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.wis",
+          "value": 2
+        },
+        {
+          "op": "grant",
+          "target": "language.readWrite",
+          "value": "Vrusk"
+        },
+        {
+          "op": "grant",
+          "target": "language.speak",
+          "value": "Vrusk"
+        },
+        {
+          "op": "set",
+          "target": "armor.fitRestriction",
+          "value": "members of this species"
+        },
+        {
+          "op": "add",
+          "target": "armor.purchaseDC",
+          "value": 1,
+          "when": "armor made to fit this species"
+        },
+        {
+          "op": "add",
+          "target": "defense",
+          "value": 3,
+          "bonusType": "natural armor"
+        },
+        {
+          "op": "add",
+          "target": "combat.attackRoll",
+          "value": -4,
+          "when": "using nonvrusk weapon without Alien Weapons Proficiency"
+        },
+        {
+          "op": "set",
+          "target": "sense.darkvisionFeet",
+          "value": 60
+        },
+        {
+          "op": "add",
+          "target": "combat.resistBullRushAndTrip",
+          "value": 4,
+          "bonusType": "stability"
+        },
+        {
+          "op": "add",
+          "target": "skill.swim",
+          "value": -4
+        },
+        {
+          "op": "grant",
+          "target": "feat",
+          "value": "Educated"
+        },
+        {
+          "op": "set",
+          "target": "feat.educated.requiredChoice",
+          "value": "Knowledge (business)"
+        }
+      ],
+      "source": {
+        "section": "Vrusk",
+        "pdfPages": [
+          221,
+          222
+        ],
+        "printedPages": [
+          220,
+          221
+        ]
+      },
+      "notes": [
+        "Medium Monstrous humanoid. Land speed 30 feet. -2 Strength, +2 Intelligence, +2 Wisdom. Level adjustment +0. Gain +3 natural armor Defense. Only fitted armor can be worn and it costs +1 purchase DC. Nonvrusk weapons impose −4 on attacks unless proficient with Alien Weapons Proficiency. Vrusk-made equivalents have the same statistics and cost. Darkvision 60 feet, +4 stability to resist bull rush and trip, −4 Swim. Gain Educated, with Knowledge (business) as one of its selections. Free Read/Write and Speak skills for Vrusk."
+      ],
+      "traitGroup": "species"
+    },
+    {
+      "id": "future.trait.weren",
+      "name": "Weren",
+      "kind": "trait",
+      "effects": [
+        {
+          "op": "set",
+          "target": "character.creatureType",
+          "value": "Giant"
+        },
+        {
+          "op": "set",
+          "target": "character.size",
+          "value": "large"
+        },
+        {
+          "op": "set",
+          "target": "movement.landFeet",
+          "value": 30
+        },
+        {
+          "op": "set",
+          "target": "character.levelAdjustment",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "target": "ability.str",
+          "value": 4
+        },
+        {
+          "op": "add",
+          "target": "ability.dex",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.con",
+          "value": 2
+        },
+        {
+          "op": "grant",
+          "target": "language.readWrite",
+          "value": "Weren"
+        },
+        {
+          "op": "grant",
+          "target": "language.speak",
+          "value": "Weren"
+        },
+        {
+          "op": "set",
+          "target": "armor.fitRestriction",
+          "value": "members of this species"
+        },
+        {
+          "op": "add",
+          "target": "armor.purchaseDC",
+          "value": 2,
+          "when": "armor made to fit this species"
+        },
+        {
+          "op": "add",
+          "target": "defense",
+          "value": -1,
+          "bonusType": "size"
+        },
+        {
+          "op": "add",
+          "target": "combat.attackRoll",
+          "value": -1,
+          "bonusType": "size"
+        },
+        {
+          "op": "add",
+          "target": "skill.hide",
+          "value": -4,
+          "bonusType": "size"
+        },
+        {
+          "op": "add",
+          "target": "combat.grapple",
+          "value": 4,
+          "bonusType": "size"
+        },
+        {
+          "op": "set",
+          "target": "carryingCapacity.multiplier",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "combat.fightingSpaceFeet",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "combat.naturalReachFeet",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "weapon.minimumEffectiveSize",
+          "value": "Medium"
+        },
+        {
+          "op": "grant",
+          "target": "weapon.naturalClaw",
+          "value": "1d6 lethal slashing + Strength modifier"
+        },
+        {
+          "op": "set",
+          "target": "sense.lowLightVisionMultiplier",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "skill.hide",
+          "value": 4,
+          "when": "moved no more than a five-foot step this turn"
+        }
+      ],
+      "source": {
+        "section": "Weren",
+        "pdfPages": [
+          222,
+          223
+        ],
+        "printedPages": [
+          221,
+          222
+        ]
+      },
+      "notes": [
+        "Large Giant. Land speed 30 feet. +4 Strength, -2 Dexterity, +2 Constitution. Level adjustment +1. Apply −1 size on Defense and attacks, −4 size on Hide, +4 size on grapple, and twice Medium lift/carry limits. A Huge weapon requires two hands and light weapons are Medium. Fighting space is 5 × 5 feet and natural reach is 10 feet. Only fitted armor can be worn and it costs +2 purchase DC. Small or smaller weapons cannot be effectively wielded. Extend or retract claws as a free action. Use one claw per attack for 1d6 lethal slashing plus Strength modifier. Claw attacks count as armed and do not provoke. Low-light vision lets the weren see twice as far as humans in dim light. Gain +4 Hide when moving no more than a five-foot step that turn. Free Read/Write and Speak skills for Weren."
+      ],
+      "traitGroup": "species"
+    },
+    {
+      "id": "future.reference.weren-and-sasquatch",
+      "name": "Sidebar — The Weren and the Sasquatch",
+      "kind": "reference",
+      "effects": [],
+      "source": {
+        "section": "Sidebar — The Weren and the Sasquatch",
+        "pdfPages": [
+          223
+        ],
+        "printedPages": [
+          222
+        ]
+      },
+      "notes": [
+        "Weren and sasquatch are presented as distant relatives. They share a root language, and the weren language has the larger vocabulary. Origins are given as in-world hypotheses."
+      ]
+    },
+    {
+      "id": "future.rule.weren-first-level",
+      "name": "Playing a Weren at 1st Level",
+      "kind": "rule",
+      "effects": [
+        {
+          "op": "add",
+          "target": "combat.attackRoll",
+          "value": -1,
+          "when": "using first-level weren option before 1,000 XP"
+        },
+        {
+          "op": "add",
+          "target": "check.level",
+          "value": -1,
+          "when": "using first-level weren option before 1,000 XP"
+        },
+        {
+          "op": "add",
+          "target": "check.ability",
+          "value": -1,
+          "when": "using first-level weren option before 1,000 XP"
+        },
+        {
+          "op": "add",
+          "target": "skill.all",
+          "value": -1,
+          "when": "using first-level weren option before 1,000 XP"
+        },
+        {
+          "op": "add",
+          "target": "save.all",
+          "value": -1,
+          "when": "using first-level weren option before 1,000 XP"
+        },
+        {
+          "op": "set",
+          "target": "character.xp",
+          "value": 0,
+          "when": "first reaching 1,000 XP under first-level weren option"
+        }
+      ],
+      "source": {
+        "section": "Playing a Weren at 1st Level",
+        "pdfPages": [
+          223
+        ],
+        "printedPages": [
+          222
+        ]
+      },
+      "notes": [
+        "The GM may let a weren begin alongside first-level heroes. Apply −1 on attack rolls, level and ability checks, skill checks and saves until reaching 1,000 XP. Then lift the penalty and reset XP to zero without granting a class level. Continue advancement normally at the weren’s +1 level adjustment."
+      ]
+    },
+    {
+      "id": "future.equipment.weren-dire-axe",
+      "name": "Weren Dire Axe",
+      "kind": "equipment",
+      "effects": [
+        {
+          "op": "set",
+          "target": "equipment.weapon.minimumEffectiveSize",
+          "value": "Large"
+        },
+        {
+          "op": "set",
+          "target": "equipment.weapon.strengthDamageMultiplier",
+          "value": 1.5
+        }
+      ],
+      "source": {
+        "section": "Weren Dire Axe",
+        "pdfPages": [
+          215,
+          223
+        ],
+        "printedPages": [
+          214,
+          222
+        ]
+      },
+      "notes": [
+        "PL 2. A Large wielder uses two hands and adds 1½ times Strength modifier to damage. Medium and smaller characters cannot wield it effectively."
+      ],
+      "progressLevel": 2
+    },
+    {
+      "id": "future.equipment.flintlock-musket",
+      "name": "Flintlock Musket",
+      "kind": "equipment",
+      "effects": [
+        {
+          "op": "set",
+          "target": "equipment.musket.breaksOnNaturalRoll",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "equipment.musket.repairDC",
+          "value": 15
+        },
+        {
+          "op": "set",
+          "target": "equipment.musket.repairMinutes",
+          "value": 10
+        }
+      ],
+      "source": {
+        "section": "Flintlock Musket",
+        "pdfPages": [
+          215,
+          223
+        ],
+        "printedPages": [
+          214,
+          222
+        ]
+      },
+      "notes": [
+        "PL 3. A natural 1 breaks the musket and it remains unusable until repaired with 10 minutes of work and Repair DC 15. A full-round action reloads it. It requires Personal Firearms Proficiency. A weren can fire it with one hand."
+      ],
+      "progressLevel": 3
+    },
+    {
+      "id": "future.trait.yazirian",
+      "name": "Yazirian",
+      "kind": "trait",
+      "effects": [
+        {
+          "op": "set",
+          "target": "character.creatureType",
+          "value": "Humanoid (yazirian)"
+        },
+        {
+          "op": "set",
+          "target": "character.size",
+          "value": "medium"
+        },
+        {
+          "op": "set",
+          "target": "movement.landFeet",
+          "value": 30
+        },
+        {
+          "op": "set",
+          "target": "character.levelAdjustment",
+          "value": 0
+        },
+        {
+          "op": "add",
+          "target": "ability.dex",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.int",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.cha",
+          "value": -2
+        },
+        {
+          "op": "grant",
+          "target": "language.readWrite",
+          "value": "Yazirian"
+        },
+        {
+          "op": "grant",
+          "target": "language.speak",
+          "value": "Yazirian"
+        },
+        {
+          "op": "set",
+          "target": "armor.fitRestriction",
+          "value": "members of this species"
+        },
+        {
+          "op": "add",
+          "target": "combat.disarm",
+          "value": 2,
+          "bonusType": "species"
+        },
+        {
+          "op": "add",
+          "target": "combat.resistDisarm",
+          "value": 2,
+          "bonusType": "species"
+        },
+        {
+          "op": "set",
+          "target": "damage.falling",
+          "value": 0,
+          "when": "gliding in a space at least 30 feet wide, without heavy or powered armor and with a light load"
+        },
+        {
+          "op": "add",
+          "target": "skill.jump",
+          "value": 20,
+          "when": "using wing flaps for a long jump"
+        },
+        {
+          "op": "add",
+          "target": "skill.bluff",
+          "value": 2,
+          "when": "using the skill against the chosen life-enemy"
+        },
+        {
+          "op": "add",
+          "target": "skill.intimidate",
+          "value": 2,
+          "when": "using the skill against the chosen life-enemy"
+        },
+        {
+          "op": "add",
+          "target": "skill.listen",
+          "value": 2,
+          "when": "using the skill against the chosen life-enemy"
+        },
+        {
+          "op": "add",
+          "target": "skill.senseMotive",
+          "value": 2,
+          "when": "using the skill against the chosen life-enemy"
+        },
+        {
+          "op": "add",
+          "target": "skill.spot",
+          "value": 2,
+          "when": "using the skill against the chosen life-enemy"
+        },
+        {
+          "op": "add",
+          "target": "skill.survival",
+          "value": 2,
+          "when": "using the skill against the chosen life-enemy"
+        },
+        {
+          "op": "add",
+          "target": "combat.weaponDamage",
+          "value": 2,
+          "when": "against the chosen life-enemy",
+          "bonusType": "morale"
+        },
+        {
+          "op": "set",
+          "target": "sense.lowLightVisionMultiplier",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "combat.attackRoll",
+          "value": -1,
+          "when": "in bright light after initial round and without effective protection"
+        },
+        {
+          "op": "add",
+          "target": "save.all",
+          "value": -1,
+          "when": "in bright light after initial round and without effective protection"
+        },
+        {
+          "op": "add",
+          "target": "checks.all",
+          "value": -1,
+          "when": "in bright light after initial round and without effective protection"
+        }
+      ],
+      "source": {
+        "section": "Yazirian",
+        "pdfPages": [
+          223,
+          224
+        ],
+        "printedPages": [
+          222,
+          223
+        ]
+      },
+      "notes": [
+        "Medium Humanoid (yazirian). Land speed 30 feet. +2 Dexterity, -2 Intelligence, -2 Charisma. Level adjustment +0. Only fitted armor can be worn. Gain +2 species on opposed disarm attacks and resistance. Glide safely when the surrounding space is at least 30 feet wide, without heavy or powered armor or a medium or heavy load. Otherwise take ordinary falling damage. Wing flaps grant +20 on long Jump checks. Choose a life-enemy once at adolescence. Choose a species other than yazirian, or a specific allegiance that can include yazirians. Gain +2 on Bluff, Intimidate, Listen, Sense Motive, Spot and Survival when using them against that enemy and +2 morale to weapon damage against it. Low-light vision lets the yazirian see twice as far as humans in dim light. Sudden bright light blinds for one round, then gives −1 to attacks, saves and checks in bright light. Dark-tinted goggles (purchase DC 6) negate the effects of light blindness. Free Read/Write and Speak skills for Yazirian."
+      ],
+      "traitGroup": "species"
+    },
+    {
+      "id": "future.trait.yazirian-rage",
+      "name": "Yazirian Rage",
+      "kind": "trait",
+      "effects": [
+        {
+          "op": "set",
+          "target": "trait.rage.usesPerDay",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "target": "ability.str",
+          "value": 4,
+          "when": "raging"
+        },
+        {
+          "op": "add",
+          "target": "ability.con",
+          "value": 4,
+          "when": "raging"
+        },
+        {
+          "op": "add",
+          "target": "save.will",
+          "value": 2,
+          "when": "raging",
+          "bonusType": "morale"
+        },
+        {
+          "op": "add",
+          "target": "defense",
+          "value": -2,
+          "when": "raging"
+        },
+        {
+          "op": "add",
+          "target": "character.hpPerLevel",
+          "value": 2,
+          "when": "raging"
+        },
+        {
+          "op": "set",
+          "target": "condition.fatigued",
+          "value": true,
+          "when": "after rage until end of encounter"
+        }
+      ],
+      "source": {
+        "section": "Yazirian Rage",
+        "pdfPages": [
+          224
+        ],
+        "printedPages": [
+          223
+        ]
+      },
+      "notes": [
+        "Once daily, temporarily gain +4 Strength and Constitution, +2 morale on Will saves and −2 Defense. Constitution gives +2 HP per level. These are not temporary HP lost first and go away when rage ends. Skills or abilities requiring patience or concentration are unavailable. Rage lasts 3 + the improved Constitution modifier rounds and can end early voluntarily. After rage, fatigued for the rest of the encounter: −2 Strength and Dexterity and cannot charge or run."
+      ],
+      "appliesWhen": "yazirian"
+    }
+  ]
+}

@@ -1,0 +1,2917 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Future.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Future player mutations, physical PDF pages 201–210."
+  },
+  "records": [
+    {
+      "id": "future.rule.campaign-use-of-mutations",
+      "name": "Campaign use of mutations",
+      "kind": "rule",
+      "source": {
+        "section": "Campaign use of mutations",
+        "pdfPages": [
+          201,
+          202,
+          203,
+          204
+        ],
+        "printedPages": [
+          200,
+          201,
+          202,
+          203
+        ]
+      },
+      "notes": [
+        "The GM decides whether the campaign permits mutations and the fictional origins the setting uses. A player may select them at creation or later as the campaign allows. Ordinary radiation sickness has no built-in mutation roll. The source’s random mutation and drawback tables also support GM-controlled characters; player characters normally choose using Mutation Points."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.rule.sidebar-real-world-mutations",
+      "name": "Sidebar — Real-World Mutations",
+      "kind": "rule",
+      "source": {
+        "section": "Sidebar — Real-World Mutations",
+        "pdfPages": [
+          202
+        ],
+        "printedPages": [
+          201
+        ]
+      },
+      "notes": [
+        "The transformations in this chapter are fictional tabletop effects. Real-life radiation exposure causes harm rather than granting superpowers."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.rule.mutation-points",
+      "name": "Mutation Points",
+      "kind": "rule",
+      "source": {
+        "section": "Mutation Points",
+        "pdfPages": [
+          203,
+          204
+        ],
+        "printedPages": [
+          202,
+          203
+        ]
+      },
+      "notes": [
+        "Begin with zero MP; drawbacks add MP, beneficial mutations spend MP. Spending cannot exceed the amount acquired from drawbacks. Unspent points may be carried over. Cosmetic changes cost zero, minor mutations 1–3, major mutations at least 4. Mutation special abilities are extraordinary and normally free actions unless the entry says otherwise. Use entries for individual costs and exclusions."
+      ],
+      "effects": [
+        {
+          "target": "character.mutationPoints",
+          "op": "set",
+          "value": 0,
+          "when": "starting character"
+        }
+      ]
+    },
+    {
+      "id": "future.rule.sidebar-mutation-bonuses",
+      "name": "Sidebar — Mutation Bonuses",
+      "kind": "rule",
+      "source": {
+        "section": "Sidebar — Mutation Bonuses",
+        "pdfPages": [
+          204
+        ],
+        "printedPages": [
+          203
+        ]
+      },
+      "notes": [
+        "Mutation bonuses stack with other bonus types, but two mutation bonuses do not stack with each other."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.table.mutations",
+      "name": "Mutations",
+      "kind": "table",
+      "source": {
+        "section": "Mutations",
+        "pdfPages": [
+          203
+        ],
+        "printedPages": [
+          202
+        ]
+      },
+      "columns": [
+        "d100",
+        "mutation",
+        "category",
+        "costMP"
+      ],
+      "rows": [
+        {
+          "d100": "01–02",
+          "mutation": "Extra Digits",
+          "category": "Cosmetic",
+          "costMP": 0
+        },
+        {
+          "d100": "03–04",
+          "mutation": "Fins",
+          "category": "Cosmetic",
+          "costMP": 0
+        },
+        {
+          "d100": "05–06",
+          "mutation": "Forked Tongue",
+          "category": "Cosmetic",
+          "costMP": 0
+        },
+        {
+          "d100": "07–08",
+          "mutation": "Horns",
+          "category": "Cosmetic",
+          "costMP": 0
+        },
+        {
+          "d100": "09–10",
+          "mutation": "Scaly Skin",
+          "category": "Cosmetic",
+          "costMP": 0
+        },
+        {
+          "d100": "11–12",
+          "mutation": "Thin Fur Coat",
+          "category": "Cosmetic",
+          "costMP": 0
+        },
+        {
+          "d100": "13–14",
+          "mutation": "Unnatural Eyes",
+          "category": "Cosmetic",
+          "costMP": 0
+        },
+        {
+          "d100": "15–16",
+          "mutation": "Unnatural Hair",
+          "category": "Cosmetic",
+          "costMP": 0
+        },
+        {
+          "d100": "17–18",
+          "mutation": "Unnatural Skin",
+          "category": "Cosmetic",
+          "costMP": 0
+        },
+        {
+          "d100": "19–20",
+          "mutation": "Unnatural Voice",
+          "category": "Cosmetic",
+          "costMP": 0
+        },
+        {
+          "d100": "21–22",
+          "mutation": "Acidic Saliva",
+          "category": "Minor",
+          "costMP": 1
+        },
+        {
+          "d100": "23–24",
+          "mutation": "Adrenaline Jolt",
+          "category": "Minor",
+          "costMP": 3
+        },
+        {
+          "d100": "25–26",
+          "mutation": "Claws",
+          "category": "Minor",
+          "costMP": 1
+        },
+        {
+          "d100": "27–28",
+          "mutation": "Darkvision",
+          "category": "Minor",
+          "costMP": 3
+        },
+        {
+          "d100": "29–30",
+          "mutation": "Energy Diffusion",
+          "category": "Minor",
+          "costMP": 2
+        },
+        {
+          "d100": "31–32",
+          "mutation": "Fangs",
+          "category": "Minor",
+          "costMP": 1
+        },
+        {
+          "d100": "33–34",
+          "mutation": "Force Barrier",
+          "category": "Minor",
+          "costMP": 3
+        },
+        {
+          "d100": "35–36",
+          "mutation": "Gills",
+          "category": "Minor",
+          "costMP": 2
+        },
+        {
+          "d100": "37–38",
+          "mutation": "Great Horns",
+          "category": "Minor",
+          "costMP": 1
+        },
+        {
+          "d100": "39–40",
+          "mutation": "Hypersensitivity",
+          "category": "Minor",
+          "costMP": 3
+        },
+        {
+          "d100": "41–42",
+          "mutation": "Leaper",
+          "category": "Minor",
+          "costMP": 1
+        },
+        {
+          "d100": "43–44",
+          "mutation": "Scaly Armor",
+          "category": "Minor",
+          "costMP": 3
+        },
+        {
+          "d100": "45–46",
+          "mutation": "Scent",
+          "category": "Minor",
+          "costMP": 2
+        },
+        {
+          "d100": "47–48",
+          "mutation": "Second Wind",
+          "category": "Minor",
+          "costMP": 2
+        },
+        {
+          "d100": "49–50",
+          "mutation": "Smokescreen",
+          "category": "Minor",
+          "costMP": 1
+        },
+        {
+          "d100": "51–52",
+          "mutation": "Tail",
+          "category": "Minor",
+          "costMP": 1
+        },
+        {
+          "d100": "53–54",
+          "mutation": "Thick Fur Coat",
+          "category": "Minor",
+          "costMP": 1
+        },
+        {
+          "d100": "55–56",
+          "mutation": "Ultra Immune System",
+          "category": "Minor",
+          "costMP": 2
+        },
+        {
+          "d100": "57–58",
+          "mutation": "Wall Crawler",
+          "category": "Minor",
+          "costMP": 2
+        },
+        {
+          "d100": "59–60",
+          "mutation": "Webbed Digits",
+          "category": "Minor",
+          "costMP": 1
+        },
+        {
+          "d100": "61–62",
+          "mutation": "Echolocator",
+          "category": "Major",
+          "costMP": 5
+        },
+        {
+          "d100": "63–64",
+          "mutation": "Elasticity",
+          "category": "Major",
+          "costMP": 5
+        },
+        {
+          "d100": "65–66",
+          "mutation": "Energy Absorption",
+          "category": "Major",
+          "costMP": 4
+        },
+        {
+          "d100": "67–68",
+          "mutation": "Enlarged Form",
+          "category": "Major",
+          "costMP": 6
+        },
+        {
+          "d100": "69–70",
+          "mutation": "Exoskeleton",
+          "category": "Major",
+          "costMP": 5
+        },
+        {
+          "d100": "71–72",
+          "mutation": "Extra Arms",
+          "category": "Major",
+          "costMP": 6
+        },
+        {
+          "d100": "73–74",
+          "mutation": "Gazing Eye",
+          "category": "Major",
+          "costMP": 4
+        },
+        {
+          "d100": "75–76",
+          "mutation": "Pheromone Attraction",
+          "category": "Major",
+          "costMP": 6
+        },
+        {
+          "d100": "77–78",
+          "mutation": "Prehensile Tail",
+          "category": "Major",
+          "costMP": 4
+        },
+        {
+          "d100": "79–80",
+          "mutation": "Prickly Pear",
+          "category": "Major",
+          "costMP": 4
+        },
+        {
+          "d100": "81–82",
+          "mutation": "Radioactive",
+          "category": "Major",
+          "costMP": 5
+        },
+        {
+          "d100": "83–84",
+          "mutation": "Skeletal Reinforcement",
+          "category": "Major",
+          "costMP": 5
+        },
+        {
+          "d100": "85–86",
+          "mutation": "Stinger",
+          "category": "Major",
+          "costMP": 4
+        },
+        {
+          "d100": "87–88",
+          "mutation": "Telekinetic Mind",
+          "category": "Major",
+          "costMP": 5
+        },
+        {
+          "d100": "89–90",
+          "mutation": "Telepathy",
+          "category": "Major",
+          "costMP": 5
+        },
+        {
+          "d100": "91–92",
+          "mutation": "Tentacle",
+          "category": "Major",
+          "costMP": 6
+        },
+        {
+          "d100": "93–94",
+          "mutation": "Venomous Bite",
+          "category": "Major",
+          "costMP": 4
+        },
+        {
+          "d100": "95–96",
+          "mutation": "Vexing Voice",
+          "category": "Major",
+          "costMP": 4
+        },
+        {
+          "d100": "97–98",
+          "mutation": "Wings",
+          "category": "Major",
+          "costMP": 6
+        },
+        {
+          "d100": "99–100",
+          "mutation": "X-Ray Vision",
+          "category": "Major",
+          "costMP": 6
+        }
+      ],
+      "notes": [
+        "Elasticity’s descriptive entry gives MP 4; the table prints 5."
+      ]
+    },
+    {
+      "id": "future.table.mutation-drawbacks",
+      "name": "Mutation Drawbacks",
+      "kind": "table",
+      "source": {
+        "section": "Mutation Drawbacks",
+        "pdfPages": [
+          204
+        ],
+        "printedPages": [
+          203
+        ]
+      },
+      "columns": [
+        "d100",
+        "drawback",
+        "valueMP"
+      ],
+      "rows": [
+        {
+          "d100": "01–05",
+          "drawback": "Ability Decay¹",
+          "valueMP": 4
+        },
+        {
+          "d100": "06–10",
+          "drawback": "Blood Hunger",
+          "valueMP": 1
+        },
+        {
+          "d100": "11–15",
+          "drawback": "Brittle Bones",
+          "valueMP": 4
+        },
+        {
+          "d100": "16–20",
+          "drawback": "Combat Fear",
+          "valueMP": 4
+        },
+        {
+          "d100": "21–25",
+          "drawback": "Cybernetic Dependency",
+          "valueMP": 6
+        },
+        {
+          "d100": "26–30",
+          "drawback": "Festering Sores",
+          "valueMP": 2
+        },
+        {
+          "d100": "31–35",
+          "drawback": "Frailty",
+          "valueMP": 3
+        },
+        {
+          "d100": "36–40",
+          "drawback": "Heat/Cold Susceptibility",
+          "valueMP": 1
+        },
+        {
+          "d100": "41–45",
+          "drawback": "Lethargy",
+          "valueMP": 2
+        },
+        {
+          "d100": "46–50",
+          "drawback": "Light Sensitivity",
+          "valueMP": 1
+        },
+        {
+          "d100": "51–55",
+          "drawback": "Lost Arm",
+          "valueMP": 3
+        },
+        {
+          "d100": "56–60",
+          "drawback": "Mindslave",
+          "valueMP": 2
+        },
+        {
+          "d100": "61–65",
+          "drawback": "Neutrad Dependency",
+          "valueMP": 5
+        },
+        {
+          "d100": "66–70",
+          "drawback": "Pheromone Repulsion",
+          "valueMP": 1
+        },
+        {
+          "d100": "71–75",
+          "drawback": "Poisonous Blood",
+          "valueMP": 6
+        },
+        {
+          "d100": "76–80",
+          "drawback": "Rapid Aging",
+          "valueMP": 2
+        },
+        {
+          "d100": "81–85",
+          "drawback": "Reduced Speed¹",
+          "valueMP": 3
+        },
+        {
+          "d100": "86–90",
+          "drawback": "Thin Skin",
+          "valueMP": 5
+        },
+        {
+          "d100": "91–95",
+          "drawback": "Ultraviolet Allergy",
+          "valueMP": 3
+        },
+        {
+          "d100": "96–100",
+          "drawback": "Weak Immune System",
+          "valueMP": 1
+        }
+      ],
+      "notes": [
+        "¹ Can be selected multiple times; effects stack. The Ability Decay worked example says 3 MP and both the table and description give 4. Neutrad Dependency’s descriptive entry gives 6 rather than the table’s 5."
+      ]
+    },
+    {
+      "id": "future.rule.sidebar-hiding-physical-deformities",
+      "name": "Sidebar — Hiding Physical Deformities",
+      "kind": "rule",
+      "source": {
+        "section": "Sidebar — Hiding Physical Deformities",
+        "pdfPages": [
+          206
+        ],
+        "printedPages": [
+          205
+        ]
+      },
+      "notes": [
+        "For a Disguise check to conceal mutations, take −1 per physically apparent cosmetic mutation and −2 per physically apparent minor or major mutation. Penalties stack. Drawbacks impose no mutation-based Disguise penalty."
+      ],
+      "effects": [
+        {
+          "target": "character.disguise",
+          "op": "add",
+          "value": -1,
+          "when": "per visibly apparent cosmetic mutation being hidden"
+        },
+        {
+          "target": "character.disguise",
+          "op": "add",
+          "value": -2,
+          "when": "per visibly apparent minor or major mutation being hidden"
+        }
+      ]
+    },
+    {
+      "id": "future.trait.mutation-extra-digits",
+      "name": "Extra Digits",
+      "kind": "trait",
+      "source": {
+        "section": "Extra Digits",
+        "pdfPages": [
+          206
+        ],
+        "printedPages": [
+          205
+        ]
+      },
+      "notes": [
+        "Cosmetic, 0 MP. Extra fingers or toes; no special benefit."
+      ],
+      "effects": [
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 0,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "cosmetic",
+      "mutationPointCost": 0
+    },
+    {
+      "id": "future.trait.mutation-fins",
+      "name": "Fins",
+      "kind": "trait",
+      "source": {
+        "section": "Fins",
+        "pdfPages": [
+          206
+        ],
+        "printedPages": [
+          205
+        ]
+      },
+      "notes": [
+        "Cosmetic, 0 MP. Cosmetic fins; no special benefit."
+      ],
+      "effects": [
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 0,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "cosmetic",
+      "mutationPointCost": 0
+    },
+    {
+      "id": "future.trait.mutation-forked-tongue",
+      "name": "Forked Tongue",
+      "kind": "trait",
+      "source": {
+        "section": "Forked Tongue",
+        "pdfPages": [
+          206
+        ],
+        "printedPages": [
+          205
+        ]
+      },
+      "notes": [
+        "Cosmetic, 0 MP. Cosmetic split tongue; no special benefit."
+      ],
+      "effects": [
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 0,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "cosmetic",
+      "mutationPointCost": 0
+    },
+    {
+      "id": "future.trait.mutation-horns",
+      "name": "Horns",
+      "kind": "trait",
+      "source": {
+        "section": "Horns",
+        "pdfPages": [
+          207
+        ],
+        "printedPages": [
+          206
+        ]
+      },
+      "notes": [
+        "Cosmetic, 0 MP. Cosmetic horns; no combat use."
+      ],
+      "effects": [
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 0,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "cosmetic",
+      "mutationPointCost": 0
+    },
+    {
+      "id": "future.trait.mutation-scaly-skin",
+      "name": "Scaly Skin",
+      "kind": "trait",
+      "source": {
+        "section": "Scaly Skin",
+        "pdfPages": [
+          208
+        ],
+        "printedPages": [
+          207
+        ]
+      },
+      "notes": [
+        "Cosmetic, 0 MP. Cosmetic scales; unavailable if already furred, scaled or chitinous."
+      ],
+      "effects": [
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 0,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "cosmetic",
+      "mutationPointCost": 0
+    },
+    {
+      "id": "future.trait.mutation-thin-fur-coat",
+      "name": "Thin Fur Coat",
+      "kind": "trait",
+      "source": {
+        "section": "Thin Fur Coat",
+        "pdfPages": [
+          209
+        ],
+        "printedPages": [
+          208
+        ]
+      },
+      "notes": [
+        "Cosmetic, 0 MP. Cosmetic fur; unavailable if already furred, scaled or chitinous."
+      ],
+      "effects": [
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 0,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "cosmetic",
+      "mutationPointCost": 0
+    },
+    {
+      "id": "future.trait.mutation-unnatural-eyes",
+      "name": "Unnatural Eyes",
+      "kind": "trait",
+      "source": {
+        "section": "Unnatural Eyes",
+        "pdfPages": [
+          210
+        ],
+        "printedPages": [
+          209
+        ]
+      },
+      "notes": [
+        "Cosmetic, 0 MP. Cosmetic coloration or appearance changes; no special benefit."
+      ],
+      "effects": [
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 0,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "cosmetic",
+      "mutationPointCost": 0
+    },
+    {
+      "id": "future.trait.mutation-unnatural-hair",
+      "name": "Unnatural Hair",
+      "kind": "trait",
+      "source": {
+        "section": "Unnatural Hair",
+        "pdfPages": [
+          210
+        ],
+        "printedPages": [
+          209
+        ]
+      },
+      "notes": [
+        "Cosmetic, 0 MP. Cosmetic hair or fur changes; no special benefit."
+      ],
+      "effects": [
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 0,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "cosmetic",
+      "mutationPointCost": 0
+    },
+    {
+      "id": "future.trait.mutation-unnatural-skin",
+      "name": "Unnatural Skin",
+      "kind": "trait",
+      "source": {
+        "section": "Unnatural Skin",
+        "pdfPages": [
+          210
+        ],
+        "printedPages": [
+          209
+        ]
+      },
+      "notes": [
+        "Cosmetic, 0 MP. Cosmetic pigmentation or texture changes; no special benefit."
+      ],
+      "effects": [
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 0,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "cosmetic",
+      "mutationPointCost": 0
+    },
+    {
+      "id": "future.trait.mutation-unnatural-voice",
+      "name": "Unnatural Voice",
+      "kind": "trait",
+      "source": {
+        "section": "Unnatural Voice",
+        "pdfPages": [
+          210
+        ],
+        "printedPages": [
+          209
+        ]
+      },
+      "notes": [
+        "Cosmetic, 0 MP. Cosmetic change to vocal quality; no special benefit."
+      ],
+      "effects": [
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 0,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "cosmetic",
+      "mutationPointCost": 0
+    },
+    {
+      "id": "future.trait.mutation-acidic-saliva",
+      "name": "Acidic Saliva",
+      "kind": "trait",
+      "source": {
+        "section": "Acidic Saliva",
+        "pdfPages": [
+          204
+        ],
+        "printedPages": [
+          203
+        ]
+      },
+      "notes": [
+        "Minor, 1 MP. Natural bite required. Successful bite deals +1d4 acid. Incompatible with Venomous Bite."
+      ],
+      "effects": [
+        {
+          "target": "character.biteAcidDamage",
+          "op": "add",
+          "value": "1d4",
+          "when": "successful natural bite"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -1,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "minor",
+      "mutationPointCost": 1
+    },
+    {
+      "id": "future.trait.mutation-adrenaline-jolt",
+      "name": "Adrenaline Jolt",
+      "kind": "trait",
+      "source": {
+        "section": "Adrenaline Jolt",
+        "pdfPages": [
+          204
+        ],
+        "printedPages": [
+          203
+        ]
+      },
+      "notes": [
+        "Minor, 3 MP. Free action once daily. Choose Strength or Dexterity and add 1d4+1 for 3 + Constitution modifier rounds."
+      ],
+      "effects": [
+        {
+          "target": "character.chosenAbility",
+          "op": "add",
+          "value": "1d4+1",
+          "when": "while jolt is active"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -3,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "minor",
+      "mutationPointCost": 3
+    },
+    {
+      "id": "future.trait.mutation-claws",
+      "name": "Claws",
+      "kind": "trait",
+      "source": {
+        "section": "Claws",
+        "pdfPages": [
+          205
+        ],
+        "printedPages": [
+          204
+        ]
+      },
+      "notes": [
+        "Minor, 1 MP. Single natural claw attack, Small 1d4, Medium 1d6, Large 1d8 slashing. May use it for multiple attacks if available. No opportunity attack or loss of manual dexterity."
+      ],
+      "effects": [
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -1,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "minor",
+      "mutationPointCost": 1
+    },
+    {
+      "id": "future.trait.mutation-darkvision",
+      "name": "Darkvision",
+      "kind": "trait",
+      "source": {
+        "section": "Darkvision",
+        "pdfPages": [
+          205
+        ],
+        "printedPages": [
+          204
+        ]
+      },
+      "notes": [
+        "Minor, 3 MP. Darkvision 60 feet, black and white."
+      ],
+      "effects": [
+        {
+          "target": "character.darkvisionFeet",
+          "op": "set",
+          "value": 60
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -3,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "minor",
+      "mutationPointCost": 3
+    },
+    {
+      "id": "future.trait.mutation-energy-diffusion",
+      "name": "Energy Diffusion",
+      "kind": "trait",
+      "source": {
+        "section": "Energy Diffusion",
+        "pdfPages": [
+          205
+        ],
+        "printedPages": [
+          204
+        ]
+      },
+      "notes": [
+        "Minor, 2 MP. Choose acid, cold, electricity, fire or sonic/concussion. Gain resistance 5 to two types or resistance 10 to one."
+      ],
+      "effects": [
+        {
+          "target": "character.chosenEnergyResistance",
+          "op": "set",
+          "value": 5,
+          "when": "two energy types selected"
+        },
+        {
+          "target": "character.chosenEnergyResistance",
+          "op": "set",
+          "value": 10,
+          "when": "one energy type selected"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -2,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "minor",
+      "mutationPointCost": 2
+    },
+    {
+      "id": "future.trait.mutation-fangs",
+      "name": "Fangs",
+      "kind": "trait",
+      "source": {
+        "section": "Fangs",
+        "pdfPages": [
+          206
+        ],
+        "printedPages": [
+          205
+        ]
+      },
+      "notes": [
+        "Minor, 1 MP. Natural bite, 1d4 Small, 1d6 Medium or 1d8 Large piercing. Multiple attacks if available and no opportunity attack. Compatible with Acidic Saliva or Venomous Bite."
+      ],
+      "effects": [
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -1,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "minor",
+      "mutationPointCost": 1
+    },
+    {
+      "id": "future.trait.mutation-force-barrier",
+      "name": "Force Barrier",
+      "kind": "trait",
+      "source": {
+        "section": "Force Barrier",
+        "pdfPages": [
+          206
+        ],
+        "printedPages": [
+          205
+        ]
+      },
+      "notes": [
+        "Minor, 3 MP. Free action three times per day. DR 3/— against incoming weapons and force effects for Constitution modifier rounds (minimum 1). Personal portable electronics do not function while it is active."
+      ],
+      "effects": [
+        {
+          "target": "character.damageReduction",
+          "op": "set",
+          "value": "3/—",
+          "when": "barrier active and damage is from a weapon or force effect"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -3,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "minor",
+      "mutationPointCost": 3
+    },
+    {
+      "id": "future.trait.mutation-gills",
+      "name": "Gills",
+      "kind": "trait",
+      "source": {
+        "section": "Gills",
+        "pdfPages": [
+          206
+        ],
+        "printedPages": [
+          205
+        ]
+      },
+      "notes": [
+        "Minor, 2 MP. Breathe air or water and remain underwater indefinitely without drowning."
+      ],
+      "effects": [
+        {
+          "target": "character.breathesWater",
+          "op": "set",
+          "value": true
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -2,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "minor",
+      "mutationPointCost": 2
+    },
+    {
+      "id": "future.trait.mutation-great-horns",
+      "name": "Great Horns",
+      "kind": "trait",
+      "source": {
+        "section": "Great Horns",
+        "pdfPages": [
+          207
+        ],
+        "printedPages": [
+          206
+        ]
+      },
+      "notes": [
+        "Minor, 1 MP. Natural gore, 1d4 Small, 1d6 Medium or 1d8 Large. Curved horns or antlers deal bludgeoning; pointed horns deal piercing. Multiple attacks if available and no opportunity attack."
+      ],
+      "effects": [
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -1,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "minor",
+      "mutationPointCost": 1
+    },
+    {
+      "id": "future.trait.mutation-hypersensitivity",
+      "name": "Hypersensitivity",
+      "kind": "trait",
+      "source": {
+        "section": "Hypersensitivity",
+        "pdfPages": [
+          207
+        ],
+        "printedPages": [
+          206
+        ]
+      },
+      "notes": [
+        "Minor, 3 MP. Mutation +2 to Listen, Search and Spot. Gain Blind-Fight."
+      ],
+      "effects": [
+        {
+          "target": "character.listen",
+          "op": "add",
+          "value": 2,
+          "bonusType": "mutation"
+        },
+        {
+          "target": "character.search",
+          "op": "add",
+          "value": 2,
+          "bonusType": "mutation"
+        },
+        {
+          "target": "character.spot",
+          "op": "add",
+          "value": 2,
+          "bonusType": "mutation"
+        },
+        {
+          "target": "character.feats",
+          "op": "grant",
+          "value": "blind-fight"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -3,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "minor",
+      "mutationPointCost": 3
+    },
+    {
+      "id": "future.trait.mutation-leaper",
+      "name": "Leaper",
+      "kind": "trait",
+      "source": {
+        "section": "Leaper",
+        "pdfPages": [
+          207
+        ],
+        "printedPages": [
+          206
+        ]
+      },
+      "notes": [
+        "Minor, 1 MP. Mutation +10 Jump."
+      ],
+      "effects": [
+        {
+          "target": "character.jump",
+          "op": "add",
+          "value": 10,
+          "bonusType": "mutation"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -1,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "minor",
+      "mutationPointCost": 1
+    },
+    {
+      "id": "future.trait.mutation-scaly-armor",
+      "name": "Scaly Armor",
+      "kind": "trait",
+      "source": {
+        "section": "Scaly Armor",
+        "pdfPages": [
+          208
+        ],
+        "printedPages": [
+          207
+        ]
+      },
+      "notes": [
+        "Minor, 3 MP. Gain +2 natural armor or add +2 to existing natural armor. Unavailable with fur, chitin or Exoskeleton."
+      ],
+      "effects": [
+        {
+          "target": "character.naturalArmorDefense",
+          "op": "add",
+          "value": 2
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -3,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "minor",
+      "mutationPointCost": 3
+    },
+    {
+      "id": "future.trait.mutation-scent",
+      "name": "Scent",
+      "kind": "trait",
+      "source": {
+        "section": "Scent",
+        "pdfPages": [
+          208
+        ],
+        "printedPages": [
+          207
+        ]
+      },
+      "notes": [
+        "Minor, 2 MP. Gain the Core scent special ability."
+      ],
+      "effects": [
+        {
+          "target": "character.specialAbilities",
+          "op": "grant",
+          "value": "scent"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -2,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "minor",
+      "mutationPointCost": 2
+    },
+    {
+      "id": "future.trait.mutation-second-wind",
+      "name": "Second Wind",
+      "kind": "trait",
+      "source": {
+        "section": "Second Wind",
+        "pdfPages": [
+          208
+        ],
+        "printedPages": [
+          207
+        ]
+      },
+      "notes": [
+        "Minor, 2 MP. Free action once daily, heal HP equal to Constitution modifier (minimum 1)."
+      ],
+      "effects": [
+        {
+          "target": "character.healHP",
+          "op": "set",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "ref": "ability.con.modifier"
+              }
+            ]
+          },
+          "when": "Second Wind activated"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -2,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "minor",
+      "mutationPointCost": 2
+    },
+    {
+      "id": "future.trait.mutation-smokescreen",
+      "name": "Smokescreen",
+      "kind": "trait",
+      "source": {
+        "section": "Smokescreen",
+        "pdfPages": [
+          208
+        ],
+        "printedPages": [
+          207
+        ]
+      },
+      "notes": [
+        "Minor, 1 MP. Free action once daily, stationary 20-foot-radius cloud centered on you. At 5 feet, one-half concealment (20% miss); farther, total concealment (50% and target cannot be found by sight). Blocks darkvision, works underwater. Moderate wind or current disperses it in four rounds; strong in one."
+      ],
+      "effects": [
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -1,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "minor",
+      "mutationPointCost": 1
+    },
+    {
+      "id": "future.trait.mutation-tail",
+      "name": "Tail",
+      "kind": "trait",
+      "source": {
+        "section": "Tail",
+        "pdfPages": [
+          209
+        ],
+        "printedPages": [
+          208
+        ]
+      },
+      "notes": [
+        "Minor, 1 MP. Gain +2 mutation Balance and a natural slam (bludgeoning 1d4 Small, 1d6 Medium, 1d8 Large). No opportunity attack; repeat if multiple attacks. No existing tail or Prehensile Tail. Compatible with Stinger, subject to its round limit."
+      ],
+      "effects": [
+        {
+          "target": "character.balance",
+          "op": "add",
+          "value": 2,
+          "bonusType": "mutation"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -1,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "minor",
+      "mutationPointCost": 1
+    },
+    {
+      "id": "future.trait.mutation-thick-fur-coat",
+      "name": "Thick Fur Coat",
+      "kind": "trait",
+      "source": {
+        "section": "Thick Fur Coat",
+        "pdfPages": [
+          209
+        ],
+        "printedPages": [
+          208
+        ]
+      },
+      "notes": [
+        "Minor, 1 MP. Mutation +4 Fortitude versus extreme cold. Unavailable with fur, scales or chitin."
+      ],
+      "effects": [
+        {
+          "target": "character.fortitude",
+          "op": "add",
+          "value": 4,
+          "when": "against extreme cold",
+          "bonusType": "mutation"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -1,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "minor",
+      "mutationPointCost": 1
+    },
+    {
+      "id": "future.trait.mutation-ultra-immune-system",
+      "name": "Ultra Immune System",
+      "kind": "trait",
+      "source": {
+        "section": "Ultra Immune System",
+        "pdfPages": [
+          210
+        ],
+        "printedPages": [
+          209
+        ]
+      },
+      "notes": [
+        "Minor, 2 MP. Gain Ultra Immune System feat ignoring its prerequisite. The feat’s Fortitude bonus against poison, disease and radiation is a mutation bonus."
+      ],
+      "effects": [
+        {
+          "target": "character.feats",
+          "op": "grant",
+          "value": "ultra-immune-system"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -2,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "minor",
+      "mutationPointCost": 2
+    },
+    {
+      "id": "future.trait.mutation-wall-crawler",
+      "name": "Wall Crawler",
+      "kind": "trait",
+      "source": {
+        "section": "Wall Crawler",
+        "pdfPages": [
+          210
+        ],
+        "printedPages": [
+          209
+        ]
+      },
+      "notes": [
+        "Minor, 2 MP. Bare hands and feet allow climbing smooth vertical surfaces. Gain mutation +4 Climb, reduced to +2 with gloves or footwear and zero with both. Mutation +4 Balance on slippery ground is lost with footwear."
+      ],
+      "effects": [
+        {
+          "target": "character.climb",
+          "op": "add",
+          "value": 4,
+          "when": "bare hands and feet",
+          "bonusType": "mutation"
+        },
+        {
+          "target": "character.climb",
+          "op": "add",
+          "value": 2,
+          "when": "gloves or footwear, but not both",
+          "bonusType": "mutation"
+        },
+        {
+          "target": "character.balance",
+          "op": "add",
+          "value": 4,
+          "when": "slippery surface and barefoot",
+          "bonusType": "mutation"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -2,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "minor",
+      "mutationPointCost": 2
+    },
+    {
+      "id": "future.trait.mutation-webbed-digits",
+      "name": "Webbed Digits",
+      "kind": "trait",
+      "source": {
+        "section": "Webbed Digits",
+        "pdfPages": [
+          210
+        ],
+        "printedPages": [
+          209
+        ]
+      },
+      "notes": [
+        "Minor, 1 MP. Mutation +4 Swim, without affecting grasp."
+      ],
+      "effects": [
+        {
+          "target": "character.swim",
+          "op": "add",
+          "value": 4,
+          "bonusType": "mutation"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -1,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "minor",
+      "mutationPointCost": 1
+    },
+    {
+      "id": "future.trait.mutation-echolocator",
+      "name": "Echolocator",
+      "kind": "trait",
+      "source": {
+        "section": "Echolocator",
+        "pdfPages": [
+          205
+        ],
+        "printedPages": [
+          204
+        ]
+      },
+      "notes": [
+        "Major, 5 MP. Blindsight 60 feet."
+      ],
+      "effects": [
+        {
+          "target": "character.blindsightFeet",
+          "op": "set",
+          "value": 60
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -5,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "major",
+      "mutationPointCost": 5
+    },
+    {
+      "id": "future.trait.mutation-elasticity",
+      "name": "Elasticity",
+      "kind": "trait",
+      "source": {
+        "section": "Elasticity",
+        "pdfPages": [
+          205
+        ],
+        "printedPages": [
+          204
+        ]
+      },
+      "notes": [
+        "Major, 4 MP. Mutation +10 Escape Artist. Move at one-quarter speed through a gap as wide and tall as one-tenth your height in inches. Description MP 4; table MP 5."
+      ],
+      "effects": [
+        {
+          "target": "character.escapeArtist",
+          "op": "add",
+          "value": 10,
+          "bonusType": "mutation"
+        },
+        {
+          "target": "character.speedMultiplier",
+          "op": "set",
+          "value": 0.25,
+          "when": "squeezing with Elasticity"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -4,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "major",
+      "mutationPointCost": 4
+    },
+    {
+      "id": "future.trait.mutation-energy-absorption",
+      "name": "Energy Absorption",
+      "kind": "trait",
+      "source": {
+        "section": "Energy Absorption",
+        "pdfPages": [
+          205
+        ],
+        "printedPages": [
+          204
+        ]
+      },
+      "notes": [
+        "Major, 4 MP. Choose acid, cold, electricity, fire or sonic/concussion. Gain resistance 10 to two types or 20 to one."
+      ],
+      "effects": [
+        {
+          "target": "character.chosenEnergyResistance",
+          "op": "set",
+          "value": 10,
+          "when": "two energy types selected"
+        },
+        {
+          "target": "character.chosenEnergyResistance",
+          "op": "set",
+          "value": 20,
+          "when": "one energy type selected"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -4,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "major",
+      "mutationPointCost": 4
+    },
+    {
+      "id": "future.trait.mutation-enlarged-form",
+      "name": "Enlarged Form",
+      "kind": "trait",
+      "source": {
+        "section": "Enlarged Form",
+        "pdfPages": [
+          205
+        ],
+        "printedPages": [
+          204
+        ]
+      },
+      "notes": [
+        "Major, 6 MP. Physical body remains its size and reaches no farther. Treat as one size larger when advantageous for opposed-check size modifiers, for qualification for size-based special attacks, and wielding weapons intended for one size larger without penalty."
+      ],
+      "effects": [
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -6,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "major",
+      "mutationPointCost": 6
+    },
+    {
+      "id": "future.trait.mutation-exoskeleton",
+      "name": "Exoskeleton",
+      "kind": "trait",
+      "source": {
+        "section": "Exoskeleton",
+        "pdfPages": [
+          205,
+          206
+        ],
+        "printedPages": [
+          204,
+          205
+        ]
+      },
+      "notes": [
+        "Major, 5 MP. Gain +3 natural armor or improve existing natural armor by 3. Unavailable with fur, scales or Scaly Armor."
+      ],
+      "effects": [
+        {
+          "target": "character.naturalArmorDefense",
+          "op": "add",
+          "value": 3
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -5,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "major",
+      "mutationPointCost": 5
+    },
+    {
+      "id": "future.trait.mutation-extra-arms",
+      "name": "Extra Arms",
+      "kind": "trait",
+      "source": {
+        "section": "Extra Arms",
+        "pdfPages": [
+          206
+        ],
+        "printedPages": [
+          205
+        ]
+      },
+      "notes": [
+        "Major, 6 MP. Two additional arms count as off hands. Mutation +4 Climb and grapple. Three or more natural claw attacks can satisfy Multiattack prerequisites; this does not grant Multiattack."
+      ],
+      "effects": [
+        {
+          "target": "character.climb",
+          "op": "add",
+          "value": 4,
+          "bonusType": "mutation"
+        },
+        {
+          "target": "character.grapple",
+          "op": "add",
+          "value": 4,
+          "bonusType": "mutation"
+        },
+        {
+          "target": "character.arms",
+          "op": "add",
+          "value": 2
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -6,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "major",
+      "mutationPointCost": 6
+    },
+    {
+      "id": "future.trait.mutation-gazing-eye",
+      "name": "Gazing Eye",
+      "kind": "trait",
+      "source": {
+        "section": "Gazing Eye",
+        "pdfPages": [
+          206
+        ],
+        "printedPages": [
+          205
+        ]
+      },
+      "notes": [
+        "Major, 4 MP. Mutation +2 Search and Spot. Free action gaze at a target within 20 feet. Will DC 10 + half character level + Cha modifier or shaken 2d6 rounds. Mind-affecting compulsion. A successful save gives 24 hours immunity; creatures with Gazing Eye are immune."
+      ],
+      "effects": [
+        {
+          "target": "character.search",
+          "op": "add",
+          "value": 2,
+          "bonusType": "mutation"
+        },
+        {
+          "target": "character.spot",
+          "op": "add",
+          "value": 2,
+          "bonusType": "mutation"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -4,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "major",
+      "mutationPointCost": 4
+    },
+    {
+      "id": "future.trait.mutation-pheromone-attraction",
+      "name": "Pheromone Attraction",
+      "kind": "trait",
+      "source": {
+        "section": "Pheromone Attraction",
+        "pdfPages": [
+          207
+        ],
+        "printedPages": [
+          206
+        ]
+      },
+      "notes": [
+        "Major, 6 MP. Mutation +4 Bluff, Diplomacy, Handle Animal and Intimidate against creatures within 30 feet. Incompatible with Pheromone Repulsion."
+      ],
+      "effects": [
+        {
+          "target": "character.bluff",
+          "op": "add",
+          "value": 4,
+          "when": "target within 30 feet",
+          "bonusType": "mutation"
+        },
+        {
+          "target": "character.diplomacy",
+          "op": "add",
+          "value": 4,
+          "when": "target within 30 feet",
+          "bonusType": "mutation"
+        },
+        {
+          "target": "character.handleAnimal",
+          "op": "add",
+          "value": 4,
+          "when": "target within 30 feet",
+          "bonusType": "mutation"
+        },
+        {
+          "target": "character.intimidate",
+          "op": "add",
+          "value": 4,
+          "when": "target within 30 feet",
+          "bonusType": "mutation"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -6,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "major",
+      "mutationPointCost": 6
+    },
+    {
+      "id": "future.trait.mutation-prehensile-tail",
+      "name": "Prehensile Tail",
+      "kind": "trait",
+      "source": {
+        "section": "Prehensile Tail",
+        "pdfPages": [
+          207,
+          208
+        ],
+        "printedPages": [
+          206,
+          207
+        ]
+      },
+      "notes": [
+        "Major, 4 MP. Mutation +2 Balance. Grasp simple objects up to one size smaller or hang indefinitely. Cannot perform fine manipulation, fire ranged weapons or attack in melee with it. Unavailable if you already have a tail."
+      ],
+      "effects": [
+        {
+          "target": "character.balance",
+          "op": "add",
+          "value": 2,
+          "bonusType": "mutation"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -4,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "major",
+      "mutationPointCost": 4
+    },
+    {
+      "id": "future.trait.mutation-prickly-pear",
+      "name": "Prickly Pear",
+      "kind": "trait",
+      "source": {
+        "section": "Prickly Pear",
+        "pdfPages": [
+          208
+        ],
+        "printedPages": [
+          207
+        ]
+      },
+      "notes": [
+        "Major, 4 MP. A creature grappling or grappled by you takes 1d4 piercing. If swallowed whole, deal 1d4 piercing per round to the swallowing creature."
+      ],
+      "effects": [
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -4,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "major",
+      "mutationPointCost": 4
+    },
+    {
+      "id": "future.trait.mutation-radioactive",
+      "name": "Radioactive",
+      "kind": "trait",
+      "source": {
+        "section": "Radioactive",
+        "pdfPages": [
+          208
+        ],
+        "printedPages": [
+          207
+        ]
+      },
+      "notes": [
+        "Major, 5 MP. Immune to mild, low and moderate radiation. Free action once per day, 60-foot-radius moderate exposure centered on you, Fortitude DC 18, incubation 3d6 hours, primary and secondary 1d6−1 Constitution."
+      ],
+      "effects": [
+        {
+          "target": "character.radiationImmunity",
+          "op": "set",
+          "value": "mild, low and moderate"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -5,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "major",
+      "mutationPointCost": 5
+    },
+    {
+      "id": "future.trait.mutation-skeletal-reinforcement",
+      "name": "Skeletal Reinforcement",
+      "kind": "trait",
+      "source": {
+        "section": "Skeletal Reinforcement",
+        "pdfPages": [
+          208
+        ],
+        "printedPages": [
+          207
+        ]
+      },
+      "notes": [
+        "Major, 5 MP. Raise massive damage threshold +3 and reduce fall damage by one die. Stacks with Improved Damage Threshold. Incompatible with Brittle Bones."
+      ],
+      "effects": [
+        {
+          "target": "character.massiveDamageThreshold",
+          "op": "add",
+          "value": 3
+        },
+        {
+          "target": "character.fallDamageDice",
+          "op": "add",
+          "value": -1
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -5,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "major",
+      "mutationPointCost": 5
+    },
+    {
+      "id": "future.trait.mutation-stinger",
+      "name": "Stinger",
+      "kind": "trait",
+      "source": {
+        "section": "Stinger",
+        "pdfPages": [
+          208,
+          209
+        ],
+        "printedPages": [
+          207,
+          208
+        ]
+      },
+      "notes": [
+        "Major, 4 MP. Natural piercing attack deals 1d4 Small, 1d6 Medium, 1d8 Large, no opportunity attack, and injects puffer-poison-equivalent fictional effects. May repeat for multiple attacks, but cannot also use a bludgeoning Tail attack in the same round."
+      ],
+      "effects": [
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -4,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "major",
+      "mutationPointCost": 4
+    },
+    {
+      "id": "future.trait.mutation-telekinetic-mind",
+      "name": "Telekinetic Mind",
+      "kind": "trait",
+      "source": {
+        "section": "Telekinetic Mind",
+        "pdfPages": [
+          209
+        ],
+        "printedPages": [
+          208
+        ]
+      },
+      "notes": [
+        "Major, 5 MP. Move action at will, no opportunity attack. Move one visible unattended object of up to 5 pounds up to 15 feet. It falls if concentration breaks."
+      ],
+      "effects": [
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -5,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "major",
+      "mutationPointCost": 5
+    },
+    {
+      "id": "future.trait.mutation-telepathy",
+      "name": "Telepathy",
+      "kind": "trait",
+      "source": {
+        "section": "Telepathy",
+        "pdfPages": [
+          209
+        ],
+        "printedPages": [
+          208
+        ]
+      },
+      "notes": [
+        "Major, 5 MP. Free action at will, link one willing living creature with Int 6+ within 100 feet. Shared language unnecessary. Link breaks beyond 100 feet and confers no control. One linked creature per round."
+      ],
+      "effects": [
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -5,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "major",
+      "mutationPointCost": 5
+    },
+    {
+      "id": "future.trait.mutation-tentacle",
+      "name": "Tentacle",
+      "kind": "trait",
+      "source": {
+        "section": "Tentacle",
+        "pdfPages": [
+          209
+        ],
+        "printedPages": [
+          208
+        ]
+      },
+      "notes": [
+        "Major, 6 MP. Mutation +4 grapple. Manipulate simple objects your size or smaller and hang indefinitely. No fine manipulation or ranged weapons. Natural slam reaches 10 feet, bludgeoning 1d4 Small, 1d6 Medium, 1d8 Large; may repeat and does not provoke."
+      ],
+      "effects": [
+        {
+          "target": "character.grapple",
+          "op": "add",
+          "value": 4,
+          "bonusType": "mutation"
+        },
+        {
+          "target": "character.tentacleReachFeet",
+          "op": "set",
+          "value": 10
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -6,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "major",
+      "mutationPointCost": 6
+    },
+    {
+      "id": "future.trait.mutation-venomous-bite",
+      "name": "Venomous Bite",
+      "kind": "trait",
+      "source": {
+        "section": "Venomous Bite",
+        "pdfPages": [
+          210
+        ],
+        "printedPages": [
+          209
+        ]
+      },
+      "notes": [
+        "Major, 4 MP. Natural bite required. Successful bite forces Fortitude DC 10 + half level + Constitution modifier. Failed save causes initial and secondary 1d4 Constitution damage. Incompatible with Acidic Saliva."
+      ],
+      "effects": [
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -4,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "major",
+      "mutationPointCost": 4
+    },
+    {
+      "id": "future.trait.mutation-vexing-voice",
+      "name": "Vexing Voice",
+      "kind": "trait",
+      "source": {
+        "section": "Vexing Voice",
+        "pdfPages": [
+          210
+        ],
+        "printedPages": [
+          209
+        ]
+      },
+      "notes": [
+        "Major, 4 MP. Free action three times daily against an audible living target within 30 feet. Will DC 10 + half level + Charisma modifier or dazed one round. A successful save negates. Mind-affecting compulsion."
+      ],
+      "effects": [
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -4,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "major",
+      "mutationPointCost": 4
+    },
+    {
+      "id": "future.trait.mutation-wings",
+      "name": "Wings",
+      "kind": "trait",
+      "source": {
+        "section": "Wings",
+        "pdfPages": [
+          210
+        ],
+        "printedPages": [
+          209
+        ]
+      },
+      "notes": [
+        "Major, 6 MP. Natural fly speed 60 feet (average)."
+      ],
+      "effects": [
+        {
+          "target": "character.flySpeedFeet",
+          "op": "set",
+          "value": 60
+        },
+        {
+          "target": "character.flyManeuverability",
+          "op": "set",
+          "value": "average"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -6,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "major",
+      "mutationPointCost": 6
+    },
+    {
+      "id": "future.trait.mutation-x-ray-vision",
+      "name": "X-Ray Vision",
+      "kind": "trait",
+      "source": {
+        "section": "X-Ray Vision",
+        "pdfPages": [
+          210
+        ],
+        "printedPages": [
+          209
+        ]
+      },
+      "notes": [
+        "Major, 6 MP. See up to 20 feet through 1 foot of brick or stone, 1 inch of metal or composite alloy, or 3 feet of wood, plaster or dirt. Thicker materials and a thin sheet of lead block vision. Works without light."
+      ],
+      "effects": [
+        {
+          "target": "character.xrayVisionRangeFeet",
+          "op": "set",
+          "value": 20
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": -6,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "major",
+      "mutationPointCost": 6
+    },
+    {
+      "id": "future.trait.mutation-ability-decay",
+      "name": "Ability Decay",
+      "kind": "trait",
+      "source": {
+        "section": "Ability Decay",
+        "pdfPages": [
+          204
+        ],
+        "printedPages": [
+          203
+        ]
+      },
+      "notes": [
+        "Drawback, 4 MP gained. Choose an ability score above 3 and permanently reduce it by 2. Repeatable and stacks."
+      ],
+      "effects": [
+        {
+          "target": "character.chosenAbility",
+          "op": "add",
+          "value": -2
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 4,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "drawback",
+      "mutationPointsGranted": 4,
+      "repeatable": true
+    },
+    {
+      "id": "future.trait.mutation-blood-hunger",
+      "name": "Blood Hunger",
+      "kind": "trait",
+      "source": {
+        "section": "Blood Hunger",
+        "pdfPages": [
+          205
+        ],
+        "printedPages": [
+          204
+        ]
+      },
+      "notes": [
+        "Drawback, 1 MP gained. Natural bite required. Every 24 hours drain a pint from a willing, helpless or dying living target as an attack action, inflicting bite damage plus 1d6. Missing a dose deals 1d4 Constitution damage. Drinking restores only this deprivation damage in 1d6 rounds; natural healing cannot restore it."
+      ],
+      "effects": [
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 1,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "drawback",
+      "mutationPointsGranted": 1,
+      "repeatable": false
+    },
+    {
+      "id": "future.trait.mutation-brittle-bones",
+      "name": "Brittle Bones",
+      "kind": "trait",
+      "source": {
+        "section": "Brittle Bones",
+        "pdfPages": [
+          205
+        ],
+        "printedPages": [
+          204
+        ]
+      },
+      "notes": [
+        "Drawback, 4 MP gained. Massive damage threshold −3 and add 1d6 fall damage. Incompatible with Skeletal Reinforcement."
+      ],
+      "effects": [
+        {
+          "target": "character.massiveDamageThreshold",
+          "op": "add",
+          "value": -3
+        },
+        {
+          "target": "character.fallDamage",
+          "op": "add",
+          "value": "1d6"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 4,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "drawback",
+      "mutationPointsGranted": 4,
+      "repeatable": false
+    },
+    {
+      "id": "future.trait.mutation-combat-fear",
+      "name": "Combat Fear",
+      "kind": "trait",
+      "source": {
+        "section": "Combat Fear",
+        "pdfPages": [
+          205
+        ],
+        "printedPages": [
+          204
+        ]
+      },
+      "notes": [
+        "Drawback, 4 MP gained. After initiative and before first action, Will DC 15 or shaken (−2 attacks, saves and skills) for the encounter."
+      ],
+      "effects": [
+        {
+          "target": "character.shaken",
+          "op": "set",
+          "value": true,
+          "when": "failed precombat Will DC 15"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 4,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "drawback",
+      "mutationPointsGranted": 4,
+      "repeatable": false
+    },
+    {
+      "id": "future.trait.mutation-cybernetic-dependency",
+      "name": "Cybernetic Dependency",
+      "kind": "trait",
+      "source": {
+        "section": "Cybernetic Dependency",
+        "pdfPages": [
+          205
+        ],
+        "printedPages": [
+          204
+        ]
+      },
+      "notes": [
+        "Drawback, 6 MP gained. PL 7+. Requires a functioning body repair weave for natural healing and receives none of the weave’s ordinary enhanced healing. If the implant is destroyed, no natural healing until repair or replacement."
+      ],
+      "effects": [
+        {
+          "target": "character.naturalHealing",
+          "op": "set",
+          "value": false,
+          "when": "body repair weave not functioning"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 6,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "drawback",
+      "mutationPointsGranted": 6,
+      "repeatable": false
+    },
+    {
+      "id": "future.trait.mutation-festering-sores",
+      "name": "Festering Sores",
+      "kind": "trait",
+      "source": {
+        "section": "Festering Sores",
+        "pdfPages": [
+          206
+        ],
+        "printedPages": [
+          205
+        ]
+      },
+      "notes": [
+        "Drawback, 2 MP gained. While wearing armor, reduce its maximum Dexterity bonus by 2 and make the armor penalty 4 worse."
+      ],
+      "effects": [
+        {
+          "target": "character.armorMaxDexBonus",
+          "op": "add",
+          "value": -2,
+          "when": "wearing armor"
+        },
+        {
+          "target": "character.armorCheckPenalty",
+          "op": "add",
+          "value": -4,
+          "when": "wearing armor"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 2,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "drawback",
+      "mutationPointsGranted": 2,
+      "repeatable": false
+    },
+    {
+      "id": "future.trait.mutation-frailty",
+      "name": "Frailty",
+      "kind": "trait",
+      "source": {
+        "section": "Frailty",
+        "pdfPages": [
+          206
+        ],
+        "printedPages": [
+          205
+        ]
+      },
+      "notes": [
+        "Drawback, 3 MP gained. −2 on all Fortitude saves, including stabilization. Incompatible with Great Fortitude."
+      ],
+      "effects": [
+        {
+          "target": "character.fortitude",
+          "op": "add",
+          "value": -2
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 3,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "drawback",
+      "mutationPointsGranted": 3,
+      "repeatable": false
+    },
+    {
+      "id": "future.trait.mutation-heat-cold-susceptibility",
+      "name": "Heat/Cold Susceptibility",
+      "kind": "trait",
+      "source": {
+        "section": "Heat/Cold Susceptibility",
+        "pdfPages": [
+          207
+        ],
+        "printedPages": [
+          206
+        ]
+      },
+      "notes": [
+        "Drawback, 1 MP gained. Prolonged exposure to extreme heat or cold deals double damage."
+      ],
+      "effects": [
+        {
+          "target": "character.environmentalDamageMultiplier",
+          "op": "set",
+          "value": 2,
+          "when": "prolonged extreme heat or cold"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 1,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "drawback",
+      "mutationPointsGranted": 1,
+      "repeatable": false
+    },
+    {
+      "id": "future.trait.mutation-lethargy",
+      "name": "Lethargy",
+      "kind": "trait",
+      "source": {
+        "section": "Lethargy",
+        "pdfPages": [
+          207
+        ],
+        "printedPages": [
+          206
+        ]
+      },
+      "notes": [
+        "Drawback, 2 MP gained. −2 on Reflex saves. Incompatible with Lightning Reflexes."
+      ],
+      "effects": [
+        {
+          "target": "character.reflex",
+          "op": "add",
+          "value": -2
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 2,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "drawback",
+      "mutationPointsGranted": 2,
+      "repeatable": false
+    },
+    {
+      "id": "future.trait.mutation-light-sensitivity",
+      "name": "Light Sensitivity",
+      "kind": "trait",
+      "source": {
+        "section": "Light Sensitivity",
+        "pdfPages": [
+          207
+        ],
+        "printedPages": [
+          206
+        ]
+      },
+      "notes": [
+        "Drawback, 1 MP gained. Abrupt bright light blinds for one round. On subsequent rounds take −1 attack, Search and Spot while in the area."
+      ],
+      "effects": [
+        {
+          "target": "character.attack",
+          "op": "add",
+          "value": -1,
+          "when": "after first round in bright light"
+        },
+        {
+          "target": "character.search",
+          "op": "add",
+          "value": -1,
+          "when": "after first round in bright light"
+        },
+        {
+          "target": "character.spot",
+          "op": "add",
+          "value": -1,
+          "when": "after first round in bright light"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 1,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "drawback",
+      "mutationPointsGranted": 1,
+      "repeatable": false
+    },
+    {
+      "id": "future.trait.mutation-lost-arm",
+      "name": "Lost Arm",
+      "kind": "trait",
+      "source": {
+        "section": "Lost Arm",
+        "pdfPages": [
+          207
+        ],
+        "printedPages": [
+          206
+        ]
+      },
+      "notes": [
+        "Drawback, 3 MP gained. Lose one chosen arm, cannot effectively use two-handed weapons, −2 Climb, Swim and grapple. A cybernetic replacement is possible."
+      ],
+      "effects": [
+        {
+          "target": "character.arms",
+          "op": "add",
+          "value": -1
+        },
+        {
+          "target": "character.climb",
+          "op": "add",
+          "value": -2,
+          "when": "arm has not been replaced"
+        },
+        {
+          "target": "character.swim",
+          "op": "add",
+          "value": -2,
+          "when": "arm has not been replaced"
+        },
+        {
+          "target": "character.grapple",
+          "op": "add",
+          "value": -2,
+          "when": "arm has not been replaced"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 3,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "drawback",
+      "mutationPointsGranted": 3,
+      "repeatable": false
+    },
+    {
+      "id": "future.trait.mutation-mindslave",
+      "name": "Mindslave",
+      "kind": "trait",
+      "source": {
+        "section": "Mindslave",
+        "pdfPages": [
+          207
+        ],
+        "printedPages": [
+          206
+        ]
+      },
+      "notes": [
+        "Drawback, 2 MP gained. −2 all Will saves. Incompatible with Iron Will."
+      ],
+      "effects": [
+        {
+          "target": "character.will",
+          "op": "add",
+          "value": -2
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 2,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "drawback",
+      "mutationPointsGranted": 2,
+      "repeatable": false
+    },
+    {
+      "id": "future.trait.mutation-neutrad-dependency",
+      "name": "Neutrad Dependency",
+      "kind": "trait",
+      "source": {
+        "section": "Neutrad Dependency",
+        "pdfPages": [
+          207
+        ],
+        "printedPages": [
+          206
+        ]
+      },
+      "notes": [
+        "Drawback, 6 MP gained. PL 6+. Every 24 hours without Neutrad make Fortitude DC 15 or take 1 Strength and 1 Constitution damage. A dose restores deprivation damage in 1d6 rounds; natural healing does not. Description MP 6, table MP 5."
+      ],
+      "effects": [
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 6,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "drawback",
+      "mutationPointsGranted": 6,
+      "repeatable": false
+    },
+    {
+      "id": "future.trait.mutation-pheromone-repulsion",
+      "name": "Pheromone Repulsion",
+      "kind": "trait",
+      "source": {
+        "section": "Pheromone Repulsion",
+        "pdfPages": [
+          207
+        ],
+        "printedPages": [
+          206
+        ]
+      },
+      "notes": [
+        "Drawback, 1 MP gained. −4 Diplomacy and Handle Animal against creatures within 30 feet. Incompatible with Pheromone Attraction."
+      ],
+      "effects": [
+        {
+          "target": "character.diplomacy",
+          "op": "add",
+          "value": -4,
+          "when": "target within 30 feet"
+        },
+        {
+          "target": "character.handleAnimal",
+          "op": "add",
+          "value": -4,
+          "when": "target within 30 feet"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 1,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "drawback",
+      "mutationPointsGranted": 1,
+      "repeatable": false
+    },
+    {
+      "id": "future.trait.mutation-poisonous-blood",
+      "name": "Poisonous Blood",
+      "kind": "trait",
+      "source": {
+        "section": "Poisonous Blood",
+        "pdfPages": [
+          207
+        ],
+        "printedPages": [
+          206
+        ]
+      },
+      "notes": [
+        "Drawback, 6 MP gained. PL 6+. Every 24 hours without antitox make Fortitude DC 15 or take 1d4 Constitution damage. A dose restores deprivation damage in 1d6 rounds. Natural healing does not work."
+      ],
+      "effects": [
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 6,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "drawback",
+      "mutationPointsGranted": 6,
+      "repeatable": false
+    },
+    {
+      "id": "future.trait.mutation-rapid-aging",
+      "name": "Rapid Aging",
+      "kind": "trait",
+      "source": {
+        "section": "Rapid Aging",
+        "pdfPages": [
+          208
+        ],
+        "printedPages": [
+          207
+        ]
+      },
+      "notes": [
+        "Drawback, 2 MP gained. Double the effective age for age penalties only. No mental ability bonuses from effective aging."
+      ],
+      "effects": [
+        {
+          "target": "character.effectiveAgeMultiplier",
+          "op": "set",
+          "value": 2
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 2,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "drawback",
+      "mutationPointsGranted": 2,
+      "repeatable": false
+    },
+    {
+      "id": "future.trait.mutation-reduced-speed",
+      "name": "Reduced Speed",
+      "kind": "trait",
+      "source": {
+        "section": "Reduced Speed",
+        "pdfPages": [
+          208
+        ],
+        "printedPages": [
+          207
+        ]
+      },
+      "notes": [
+        "Drawback, 3 MP gained. Each selection reduces all movement modes by 5 feet. Repeatable and stacks."
+      ],
+      "effects": [
+        {
+          "target": "character.movementSpeedFeet",
+          "op": "add",
+          "value": -5
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 3,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "drawback",
+      "mutationPointsGranted": 3,
+      "repeatable": true
+    },
+    {
+      "id": "future.trait.mutation-thin-skin",
+      "name": "Thin Skin",
+      "kind": "trait",
+      "source": {
+        "section": "Thin Skin",
+        "pdfPages": [
+          209
+        ],
+        "printedPages": [
+          208
+        ]
+      },
+      "notes": [
+        "Drawback, 5 MP gained. Take one additional damage each time wounded."
+      ],
+      "effects": [
+        {
+          "target": "character.damageTaken",
+          "op": "add",
+          "value": 1,
+          "when": "wounded"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 5,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "drawback",
+      "mutationPointsGranted": 5,
+      "repeatable": false
+    },
+    {
+      "id": "future.trait.mutation-ultraviolet-allergy",
+      "name": "Ultraviolet Allergy",
+      "kind": "trait",
+      "source": {
+        "section": "Ultraviolet Allergy",
+        "pdfPages": [
+          210
+        ],
+        "printedPages": [
+          209
+        ]
+      },
+      "notes": [
+        "Drawback, 3 MP gained. UV exposure including direct sunlight deals 2d6 fire damage per round and ignites light flammable clothing."
+      ],
+      "effects": [
+        {
+          "target": "character.fireDamagePerRound",
+          "op": "set",
+          "value": "2d6",
+          "when": "exposed to ultraviolet light"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 3,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "drawback",
+      "mutationPointsGranted": 3,
+      "repeatable": false
+    },
+    {
+      "id": "future.trait.mutation-weak-immune-system",
+      "name": "Weak Immune System",
+      "kind": "trait",
+      "source": {
+        "section": "Weak Immune System",
+        "pdfPages": [
+          210
+        ],
+        "printedPages": [
+          209
+        ]
+      },
+      "notes": [
+        "Drawback, 1 MP gained. −2 Fortitude against poison, disease and radiation sickness. Incompatible with Ultra Immune System."
+      ],
+      "effects": [
+        {
+          "target": "character.fortitude",
+          "op": "add",
+          "value": -2,
+          "when": "against poison, disease or radiation sickness"
+        },
+        {
+          "target": "character.mutationPoints",
+          "op": "add",
+          "value": 1,
+          "when": "selected"
+        }
+      ],
+      "mutationType": "drawback",
+      "mutationPointsGranted": 1,
+      "repeatable": false
+    }
+  ]
+}

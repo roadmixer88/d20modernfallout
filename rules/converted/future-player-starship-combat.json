@@ -1,0 +1,1117 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Future.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Starship combat, physical pages 109–120, through general Starship Statistics before subtype profiles."
+  },
+  "records": [
+    {
+      "id": "future.rule.starship-fighting-space-and-ship-types",
+      "kind": "rule",
+      "name": "Fighting space and ship types",
+      "source": {
+        "section": "Fighting space and ship types",
+        "pdfPages": [
+          109,
+          110
+        ],
+        "printedPages": [
+          108,
+          109
+        ]
+      },
+      "notes": [
+        "Use a square grid, 500 feet per square, with six-second rounds. Ship type sets the fighting space. Subtype describes the design’s purpose, such as fighter, destroyer or freighter.",
+        "Ultralight (up to 250 feet long) uses a 250-foot square, four fitting in one grid square. Light (251–500 feet) uses a 500-foot square. Mediumweight (501–1,000) uses a 1,000-foot square. Heavy (1,001–1,500) uses a 1,500-foot square. Superheavy starts at 1,501 feet and a 2,000-foot square, with larger spaces possible."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.gridSquareFeet",
+          "value": 500
+        },
+        {
+          "op": "set",
+          "target": "starship.roundSeconds",
+          "value": 6
+        }
+      ]
+    },
+    {
+      "id": "future.rule.starship-combat-sequence-initiative-and-surprise",
+      "kind": "rule",
+      "name": "Combat sequence, initiative and surprise",
+      "source": {
+        "section": "Combat sequence, initiative and surprise",
+        "pdfPages": [
+          110,
+          115
+        ],
+        "printedPages": [
+          109,
+          114
+        ]
+      },
+      "notes": [
+        "Each ship opens flat-footed and loses that status after acting. Make one awareness check per ship if required. If some ships are aware, they roll initiative and act once (move or attack) in a surprise round. Then roll all remaining initiatives and take regular turns. Crew act on their ship’s turn. New arrivals roll initiative when joining.",
+        "Initiative uses the pilot’s Dexterity modifier or +0 with no pilot. Improved Initiative adds +4. Break ties by total modifier and then a die roll."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "starship.initiative",
+          "value": 4,
+          "when": "pilot has Improved Initiative"
+        }
+      ]
+    },
+    {
+      "id": "future.table.starship-starship-sizes",
+      "kind": "table",
+      "name": "Starship Sizes",
+      "source": {
+        "section": "Starship Sizes",
+        "pdfPages": [
+          111
+        ],
+        "printedPages": [
+          110
+        ]
+      },
+      "columns": [
+        "size",
+        "sizeModifier",
+        "targetingBonus",
+        "autopilotBonus",
+        "length",
+        "weight"
+      ],
+      "rows": [
+        {
+          "size": "Colossal",
+          "sizeModifier": -8,
+          "targetingBonus": 3,
+          "autopilotBonus": 3,
+          "length": "64 ft. or more",
+          "weight": "250,000 lb. or more"
+        },
+        {
+          "size": "Gargantuan",
+          "sizeModifier": -4,
+          "targetingBonus": 2,
+          "autopilotBonus": 2,
+          "length": "32–64 ft.",
+          "weight": "32,000–250,000 lb."
+        },
+        {
+          "size": "Huge",
+          "sizeModifier": -2,
+          "targetingBonus": 1,
+          "autopilotBonus": 1,
+          "length": "Less than 32 ft.",
+          "weight": "4,000–32,000 lb."
+        }
+      ],
+      "notes": [
+        "¹ Size applies to attacks and Defense. ² Targeting applies to attacks. ³ Autopilot applies to Defense when engaged."
+      ]
+    },
+    {
+      "id": "future.rule.starship-attacks-and-defense",
+      "kind": "rule",
+      "name": "Attacks and Defense",
+      "source": {
+        "section": "Attacks and Defense",
+        "pdfPages": [
+          111
+        ],
+        "printedPages": [
+          110
+        ]
+      },
+      "notes": [
+        "Attack with 1d20 + gunner ranged attack bonus + range penalty + size modifier + targeting equipment bonus. Meet Defense to hit. Natural 1 misses, natural 20 hits and threatens. Without Starship Gunnery take −4 to attack. Each full range increment applies −2. Beam weapons are limited to ten increments. Projectiles have unlimited range in space.",
+        "Piloted Defense is 10 + size modifier + pilot class Defense bonus + pilot Dexterity modifier if transferred. Without the appropriate Starship Operation feat use half class Defense. Transferring Dexterity gives up the pilot’s own Dexterity bonus to Defense that round. Flat-footed pilots or ships cannot transfer it. Autopilot Defense is 10 + size modifier + autopilot equipment bonus."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "starship.attack",
+          "value": -4,
+          "when": "gunner lacks Starship Gunnery"
+        },
+        {
+          "op": "set",
+          "target": "starship.rangePenaltyPerIncrement",
+          "value": -2
+        },
+        {
+          "op": "set",
+          "target": "starship.beamMaximumIncrements",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "future.table.starship-crew-quality",
+      "kind": "table",
+      "name": "Crew Quality",
+      "source": {
+        "section": "Crew Quality",
+        "pdfPages": [
+          112
+        ],
+        "printedPages": [
+          111
+        ]
+      },
+      "columns": [
+        "quality",
+        "skillModifier",
+        "pilotClassDefense",
+        "pilotDexterity",
+        "gunnerAttack",
+        "basePurchaseDCModifier"
+      ],
+      "rows": [
+        {
+          "quality": "Untrained",
+          "skillModifier": 0,
+          "pilotClassDefense": 1,
+          "pilotDexterity": 0,
+          "gunnerAttack": -4,
+          "basePurchaseDCModifier": -4
+        },
+        {
+          "quality": "Trained",
+          "skillModifier": 4,
+          "pilotClassDefense": 3,
+          "pilotDexterity": 2,
+          "gunnerAttack": 2,
+          "basePurchaseDCModifier": 0
+        },
+        {
+          "quality": "Expert",
+          "skillModifier": 8,
+          "pilotClassDefense": 5,
+          "pilotDexterity": 4,
+          "gunnerAttack": 4,
+          "basePurchaseDCModifier": 4
+        },
+        {
+          "quality": "Ace",
+          "skillModifier": 12,
+          "pilotClassDefense": 7,
+          "pilotDexterity": 6,
+          "gunnerAttack": "+8/+3",
+          "basePurchaseDCModifier": 8
+        }
+      ],
+      "notes": [
+        "¹ Skill check modifier includes Pilot."
+      ]
+    },
+    {
+      "id": "future.table.starship-crew-improvement",
+      "kind": "table",
+      "name": "Crew Improvement",
+      "source": {
+        "section": "Crew Improvement",
+        "pdfPages": [
+          112
+        ],
+        "printedPages": [
+          111
+        ]
+      },
+      "columns": [
+        "quality",
+        "tour",
+        "battles"
+      ],
+      "rows": [
+        {
+          "quality": "Untrained",
+          "tour": "0–5 months",
+          "battles": "0"
+        },
+        {
+          "quality": "Trained",
+          "tour": "6–11 months",
+          "battles": "0–3"
+        },
+        {
+          "quality": "Expert",
+          "tour": "12–35 months",
+          "battles": "4–11"
+        },
+        {
+          "quality": "Ace",
+          "tour": "3 years or more",
+          "battles": "12+"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.rule.starship-crew-and-experience",
+      "kind": "rule",
+      "name": "Crew and experience",
+      "source": {
+        "section": "Crew and experience",
+        "pdfPages": [
+          111,
+          112,
+          119
+        ],
+        "printedPages": [
+          110,
+          111,
+          118
+        ]
+      },
+      "notes": [
+        "Baseline crews are trained. Crew skill, pilot Dexterity/class Defense, gunner attack, and purchase modifiers follow Table 7-2. The pilot’s class bonus also applies to opposed grapple checks. Nonheroic supplemental crew improve when they meet both tour length and battles survived. A ship cannot operate normally below one-quarter standard complement."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.minimumCrewFraction",
+          "value": 0.25
+        }
+      ]
+    },
+    {
+      "id": "future.rule.starship-damage-critical-hits-and-armor",
+      "kind": "rule",
+      "name": "Damage, critical hits and armor",
+      "source": {
+        "section": "Damage, critical hits and armor",
+        "pdfPages": [
+          112,
+          113
+        ],
+        "printedPages": [
+          111,
+          112
+        ]
+      },
+      "notes": [
+        "Subtract ship hardness from damage to a minimum of zero, then deduct damage from current hit points. Armor grants hardness instead of Defense. Confirm critical threats with another attack roll at the same modifiers. Multiply damage with modifiers as in character combat. Extra damage dice, including Engineer upgrades, are not multiplied."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.rule.starship-sidebar-optional-critical-hit-results",
+      "kind": "rule",
+      "name": "Sidebar — Optional Critical Hit Results",
+      "source": {
+        "section": "Sidebar — Optional Critical Hit Results",
+        "pdfPages": [
+          113
+        ],
+        "printedPages": [
+          112
+        ]
+      },
+      "notes": [
+        "On a confirmed critical, roll d100 and consult Table 7-4 if adopting this variant. A normal critical uses its ordinary multiplier. A severe critical instead uses ×10 and shakes the crew for one round.",
+        "Crew casualties are 1d10 crew and, when carried, 1d10 passengers, affecting only supporting GM characters. A functioning ship at less than half standard complement takes −2 attacks and checks and at less than one-quarter takes −4. With no crew it flies by functioning autopilot and cannot attack, otherwise it is immobile.",
+        "If artificial gravity is disabled it stays off 1d10 rounds. Untrained crew take −4 attacks and skill checks. Trained or better crews are treated as having Zero-G Training. Reroll a redundant loss.",
+        "Damaged systems are inactive until 10 hours and Repair DC 30. Full-round Repair DC 25 jury-rigging works until battle ends or the system is disabled again. The ship can act while repairs are in progress. The attacker selects an affected comm, defense, or weapon system. Damaged engines reduce tactical speed by 1,000 feet per result. Damaged sensors blind the ship (50% miss chance against all targets). Damaged targeting removes targeting equipment bonuses. Reroll losses when the type has no systems left to lose, a single affected system is already damaged, or engines have already reduced speed to zero.",
+        "Destroyed defense and weapon systems require replacement. Surviving fire-linked or battery weapons remain functional."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.severeCriticalMultiplier",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "starship.damageRepairDC",
+          "value": 30
+        },
+        {
+          "op": "set",
+          "target": "starship.juryRigRepairDC",
+          "value": 25
+        },
+        {
+          "op": "add",
+          "target": "starship.tacticalSpeedFeet",
+          "value": -1000,
+          "when": "engines damaged"
+        }
+      ]
+    },
+    {
+      "id": "future.table.starship-optional-critical-hit-results",
+      "kind": "table",
+      "name": "Optional Critical Hit Results",
+      "source": {
+        "section": "Optional Critical Hit Results",
+        "pdfPages": [
+          113
+        ],
+        "printedPages": [
+          112
+        ]
+      },
+      "columns": [
+        "roll",
+        "result"
+      ],
+      "rows": [
+        {
+          "roll": "01–35",
+          "result": "Normal critical hit"
+        },
+        {
+          "roll": "36–50",
+          "result": "Normal critical hit and crew casualties"
+        },
+        {
+          "roll": "51–55",
+          "result": "Severe critical hit and artificial gravity disabled"
+        },
+        {
+          "roll": "56–60",
+          "result": "Severe critical hit and crew casualties"
+        },
+        {
+          "roll": "61–65",
+          "result": "Damage comm system"
+        },
+        {
+          "roll": "66–70",
+          "result": "Damage defense system"
+        },
+        {
+          "roll": "71–75",
+          "result": "Damage engines"
+        },
+        {
+          "roll": "76–80",
+          "result": "Damage sensors"
+        },
+        {
+          "roll": "81–85",
+          "result": "Damage targeting system"
+        },
+        {
+          "roll": "86–90",
+          "result": "Damage weapon"
+        },
+        {
+          "roll": "91–95",
+          "result": "Destroy defensive system"
+        },
+        {
+          "roll": "96–100",
+          "result": "Destroy weapon"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.rule.starship-damage-control-and-hit-points",
+      "kind": "rule",
+      "name": "Damage control and hit points",
+      "source": {
+        "section": "Damage control and hit points",
+        "pdfPages": [
+          113,
+          114
+        ],
+        "printedPages": [
+          112,
+          113
+        ]
+      },
+      "notes": [
+        "Damage control is a move action using Repair DC 15. Restore hit points from the installed damage control system’s entry. Damage control cannot work below zero HP. Positive HP imposes no damage penalty.",
+        "At exactly zero HP the ship is disabled and helpless. It can take a move or attack action each turn. Racing away, attacking or another strenuous action deals 1 HP after it resolves unless the action raised its HP. It cannot jump to cruise or take full-round actions. Repair above zero restores normal operation.",
+        "Below zero HP the ship is immobile and helpless, cannot act or be repaired, and loses 1 HP each round until its destruction threshold. At that threshold it explodes and ejects remaining occupants into space for 20d6 damage, no save."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.damageControlRepairDC",
+          "value": 15
+        },
+        {
+          "op": "add",
+          "target": "starship.hitPoints",
+          "value": -1,
+          "when": "each round below 0 HP but before destruction"
+        }
+      ]
+    },
+    {
+      "id": "future.table.starship-destruction-threshold",
+      "kind": "table",
+      "name": "Destruction Threshold",
+      "source": {
+        "section": "Destruction Threshold",
+        "pdfPages": [
+          114
+        ],
+        "printedPages": [
+          113
+        ]
+      },
+      "columns": [
+        "type",
+        "hitPoints"
+      ],
+      "rows": [
+        {
+          "type": "Ultralight",
+          "hitPoints": -20
+        },
+        {
+          "type": "Light",
+          "hitPoints": -40
+        },
+        {
+          "type": "Mediumweight",
+          "hitPoints": -60
+        },
+        {
+          "type": "Heavy",
+          "hitPoints": -80
+        },
+        {
+          "type": "Superheavy",
+          "hitPoints": -100
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.rule.starship-sidebar-starship-condition-summary",
+      "kind": "rule",
+      "name": "Sidebar — Starship Condition Summary",
+      "source": {
+        "section": "Sidebar — Starship Condition Summary",
+        "pdfPages": [
+          114
+        ],
+        "printedPages": [
+          113
+        ]
+      },
+      "notes": [
+        "Apply compatible conditions together. When incompatible, use the more severe. Blinded ship sensors grant targets total concealment (50% miss). Dazed prevents ship, crew and passenger actions, usually for one round, with no Defense penalty. Flat-footed removes pilot Dexterity from Defense.",
+        "Entangled gives −2 attacks and Defense. Anchored ships cannot move. Otherwise move at half tactical speed without surging. Grappled prohibits movement and removes pilot Dexterity from Defense but allows attacks, escape and other actions. Immobilized is not helpless, imposes −4 Defense, and removes pilot Dexterity from Defense. Helpless Defense is 5 + size modifier.",
+        "Shaken gives occupants −2 attacks, saves and skills. Stunned occupants lose Dexterity bonuses, drop held items, take no attack or move actions and take −2 Defense. Autopilot takes over while the pilot is stunned. Breaking apart and destroyed use the hit-point rules."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.rule.starship-evacuation",
+      "kind": "rule",
+      "name": "Evacuation",
+      "source": {
+        "section": "Evacuation",
+        "pdfPages": [
+          114,
+          115
+        ],
+        "printedPages": [
+          113,
+          114
+        ]
+      },
+      "notes": [
+        "Escape before destruction in the supplied evacuation pods or detachable cockpits. Use launch statistics for a typical pod. While evacuating, a ship at 1 HP or higher flies by autopilot. A disabled or breaking-apart ship is stopped."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.table.starship-evacuation-times",
+      "kind": "table",
+      "name": "Evacuation Times",
+      "source": {
+        "section": "Evacuation Times",
+        "pdfPages": [
+          114
+        ],
+        "printedPages": [
+          113
+        ]
+      },
+      "columns": [
+        "type",
+        "untrained",
+        "trained"
+      ],
+      "rows": [
+        {
+          "type": "Ultralight",
+          "untrained": "1d3 rounds",
+          "trained": "Move action"
+        },
+        {
+          "type": "Light",
+          "untrained": "1d6 rounds",
+          "trained": "Full-round action"
+        },
+        {
+          "type": "Mediumweight",
+          "untrained": "2d6 rounds",
+          "trained": "1d4 rounds"
+        },
+        {
+          "type": "Heavy",
+          "untrained": "3d6 rounds",
+          "trained": "2d4 rounds"
+        },
+        {
+          "type": "Superheavy",
+          "untrained": "4d6 rounds",
+          "trained": "3d4 rounds"
+        }
+      ],
+      "notes": [
+        "¹ Trained timing also applies to expert and ace crews."
+      ]
+    },
+    {
+      "id": "future.rule.starship-speed-action-economy-and-shifts",
+      "kind": "rule",
+      "name": "Speed, action economy and shifts",
+      "source": {
+        "section": "Speed, action economy and shifts",
+        "pdfPages": [
+          115,
+          116
+        ],
+        "printedPages": [
+          114,
+          115
+        ]
+      },
+      "notes": [
+        "Use tactical speed for encounters and cruising speed for travel. A ship entering a battle drops to tactical speed. Take two move actions and one attack action in any order, two move actions alone, or a single full-round action, plus reasonable free actions.",
+        "Move up to tactical speed per move action. A ship may take a 500-foot shift if it has not otherwise moved this turn. Some full-round actions prohibit a shift."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.moveActionsPerRound",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "starship.attackActionsPerRound",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "starship.freeShiftFeet",
+          "value": 500,
+          "when": "no other movement"
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "confirm conflicting source rules",
+          "reason": "The tactical speed paragraph suggests swapping an attack for a second move, while the starship actions section expressly grants two moves and one attack."
+        }
+      ]
+    },
+    {
+      "id": "future.table.starship-starship-actions",
+      "kind": "table",
+      "name": "Starship Actions",
+      "source": {
+        "section": "Starship Actions",
+        "pdfPages": [
+          116
+        ],
+        "printedPages": [
+          115
+        ]
+      },
+      "columns": [
+        "type",
+        "action",
+        "provokes"
+      ],
+      "rows": [
+        {
+          "type": "Attack",
+          "action": "Aid another",
+          "provokes": false
+        },
+        {
+          "type": "Attack",
+          "action": "Attack (ranged)",
+          "provokes": false
+        },
+        {
+          "type": "Attack",
+          "action": "Attack an object",
+          "provokes": false
+        },
+        {
+          "type": "Attack",
+          "action": "Escape a grappling ship",
+          "provokes": false
+        },
+        {
+          "type": "Attack",
+          "action": "Feint",
+          "provokes": false
+        },
+        {
+          "type": "Attack",
+          "action": "Grapple another ship",
+          "provokes": true
+        },
+        {
+          "type": "Attack",
+          "action": "Total defense",
+          "provokes": false
+        },
+        {
+          "type": "Move",
+          "action": "Damage control",
+          "provokes": false
+        },
+        {
+          "type": "Move",
+          "action": "Move at tactical speed",
+          "provokes": false
+        },
+        {
+          "type": "Move",
+          "action": "Operate sensors",
+          "provokes": false
+        },
+        {
+          "type": "Move",
+          "action": "Ram",
+          "provokes": true
+        },
+        {
+          "type": "Move",
+          "action": "Send or jam transmission",
+          "provokes": false
+        },
+        {
+          "type": "Move",
+          "action": "Start or complete full-round action",
+          "provokes": "Varies"
+        },
+        {
+          "type": "Full-round",
+          "action": "Jump to cruising speed",
+          "provokes": true
+        },
+        {
+          "type": "Full-round",
+          "action": "Surge forward",
+          "provokes": true
+        },
+        {
+          "type": "Full-round",
+          "action": "Withdraw",
+          "provokes": false
+        },
+        {
+          "type": "Free",
+          "action": "Communicate via comm system",
+          "provokes": false
+        },
+        {
+          "type": "Free",
+          "action": "Turn",
+          "provokes": false
+        },
+        {
+          "type": "Special initiative",
+          "action": "Delay",
+          "provokes": false
+        },
+        {
+          "type": "Special initiative",
+          "action": "Ready",
+          "provokes": false
+        },
+        {
+          "type": "None",
+          "action": "500-foot shift",
+          "provokes": false
+        },
+        {
+          "type": "None",
+          "action": "Avoid hazard",
+          "provokes": false
+        }
+      ],
+      "notes": [
+        "¹ Grapple is one melee attack, made during an attack action or as an attack of opportunity. ² Only point-defense-equipped ships make attacks of opportunity. ³ Ramming is part of a move action."
+      ]
+    },
+    {
+      "id": "future.rule.starship-ranged-attacks-aid-defense-and-objects",
+      "kind": "rule",
+      "name": "Ranged attacks, aid, defense and objects",
+      "source": {
+        "section": "Ranged attacks, aid, defense and objects",
+        "pdfPages": [
+          116,
+          117
+        ],
+        "printedPages": [
+          115,
+          116
+        ]
+      },
+      "notes": [
+        "An attack action fires one or more weapons at targets in range and line of sight. Assign later weapons after seeing earlier results. A target adjacent to an ally imposes −4. Ranged attacks themselves do not provoke. Cover and concealment follow Core's rules (sidebar).",
+        "Aid another requires an attack against Defense 10 within weapon range. On success the ally gets a +2 circumstance bonus to attack rolls or Defense against the opponent for their next turn. Total defense spends the ship’s attack and grants +4 dodge Defense for one round. Fighting defensively grants +2 dodge Defense for the round at −4 attacks. Bluff feints and sensor or comm actions follow the expanded skills. Colossal space objects occupy 2×2 squares, others one."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.table.starship-space-objects",
+      "kind": "table",
+      "name": "Space Objects",
+      "source": {
+        "section": "Space Objects",
+        "pdfPages": [
+          116
+        ],
+        "printedPages": [
+          115
+        ]
+      },
+      "columns": [
+        "object",
+        "defense",
+        "hardness",
+        "hitPoints"
+      ],
+      "rows": [
+        {
+          "object": "Asteroid, Colossal",
+          "defense": -3,
+          "hardness": 8,
+          "hitPoints": 36000
+        },
+        {
+          "object": "Asteroid, Gargantuan",
+          "defense": 1,
+          "hardness": 8,
+          "hitPoints": 9000
+        },
+        {
+          "object": "Asteroid, Huge",
+          "defense": 3,
+          "hardness": 8,
+          "hitPoints": 4500
+        },
+        {
+          "object": "Asteroid, Large",
+          "defense": 4,
+          "hardness": 8,
+          "hitPoints": 1125
+        },
+        {
+          "object": "Debris cloud, Colossal",
+          "defense": -3,
+          "hardness": 0,
+          "hitPoints": 1600
+        },
+        {
+          "object": "Debris cloud, Gargantuan",
+          "defense": 1,
+          "hardness": 0,
+          "hitPoints": 400
+        },
+        {
+          "object": "Iceball, Colossal",
+          "defense": -3,
+          "hardness": 0,
+          "hitPoints": 7200
+        },
+        {
+          "object": "Iceball, Gargantuan",
+          "defense": 1,
+          "hardness": 0,
+          "hitPoints": 1800
+        },
+        {
+          "object": "Iceball, Huge",
+          "defense": 3,
+          "hardness": 0,
+          "hitPoints": 900
+        },
+        {
+          "object": "Iceball, Large",
+          "defense": 4,
+          "hardness": 0,
+          "hitPoints": 225
+        },
+        {
+          "object": "Mine, Medium",
+          "defense": 5,
+          "hardness": 10,
+          "hitPoints": 50
+        },
+        {
+          "object": "Space hulk, Colossal",
+          "defense": -3,
+          "hardness": 10,
+          "hitPoints": 3600
+        },
+        {
+          "object": "Space hulk, Gargantuan",
+          "defense": 1,
+          "hardness": 10,
+          "hitPoints": 900
+        },
+        {
+          "object": "Space hulk, Huge",
+          "defense": 3,
+          "hardness": 10,
+          "hitPoints": 450
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.rule.starship-ramming-and-collisions",
+      "kind": "rule",
+      "name": "Ramming and collisions",
+      "source": {
+        "section": "Ramming and collisions",
+        "pdfPages": [
+          117
+        ],
+        "printedPages": [
+          116
+        ]
+      },
+      "notes": [
+        "Enter the target’s fighting space, allow its point-defense attack of opportunity if installed, then make Pilot DC 5 + target Defense. On failure miss and continue movement. On success apply damage to both, reduced by their hardness if applicable. Cannot ram the same target twice in a round. After a failed attempt, another target is possible if movement remains."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.table.starship-collision-damage",
+      "kind": "table",
+      "name": "Collision Damage",
+      "source": {
+        "section": "Collision Damage",
+        "pdfPages": [
+          117
+        ],
+        "printedPages": [
+          116
+        ]
+      },
+      "columns": [
+        "smallerSize",
+        "damage"
+      ],
+      "rows": [
+        {
+          "smallerSize": "Colossal",
+          "damage": "12d6×10"
+        },
+        {
+          "smallerSize": "Gargantuan",
+          "damage": "6d6×10"
+        },
+        {
+          "smallerSize": "Huge",
+          "damage": "3d6×10"
+        },
+        {
+          "smallerSize": "Large",
+          "damage": "1d6×10"
+        },
+        {
+          "smallerSize": "Medium or smaller",
+          "damage": null
+        }
+      ],
+      "notes": [
+        "¹ Both the ship and the target take damage."
+      ]
+    },
+    {
+      "id": "future.rule.starship-full-round-free-and-initiative-actions",
+      "kind": "rule",
+      "name": "Full-round, free and initiative actions",
+      "source": {
+        "section": "Full-round, free and initiative actions",
+        "pdfPages": [
+          117,
+          118
+        ],
+        "printedPages": [
+          116,
+          117
+        ]
+      },
+      "notes": [
+        "Use a move action at end of turn to start a full-round action and a move action first next turn to finish it. To jump to cruise, take a full-round action and provoke from threatening point defenses. The ship must have positive HP.",
+        "Surge forward as a full-round action with afterburners for up to four times tactical speed in a straight line. Give up pilot Dexterity and dodge bonuses to Defense. It provokes and excludes a shift. Withdraw as a full-round action for up to twice tactical speed, no shift, and ignore threats from only the starting square.",
+        "Free actions include turning and short communications. Facing has no effect on firing. Delay and ready follow Core."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.rule.starship-sidebar-moving-on-a-grid",
+      "kind": "rule",
+      "name": "Sidebar — Moving on a Grid",
+      "source": {
+        "section": "Sidebar — Moving on a Grid",
+        "pdfPages": [
+          118
+        ],
+        "printedPages": [
+          117
+        ]
+      },
+      "notes": [
+        "Use one-inch physical squares to represent 500 feet. Move through allied, nonopposing and unresisting enemy ships safely. Moving through a resisting enemy’s space can provoke installed point defense. Moving through a hazard requires a Pilot check.",
+        "Allied ships on directly opposite sides of the target and within 1,000 feet of it gain +2 on attacks against it."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "starship.attack",
+          "value": 2,
+          "when": "crossfire conditions met"
+        }
+      ]
+    },
+    {
+      "id": "future.rule.starship-avoiding-hazards",
+      "kind": "rule",
+      "name": "Avoiding hazards",
+      "source": {
+        "section": "Avoiding hazards",
+        "pdfPages": [
+          118
+        ],
+        "printedPages": [
+          117
+        ]
+      },
+      "notes": [
+        "An unattended Large or bigger obstacle entering or sharing a ship square requires a Pilot check, no action, every round that they share the space. Failure causes collision damage to both. Electromagnetic storms deal electricity damage."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.table.starship-avoid-hazard-dcs",
+      "kind": "table",
+      "name": "Avoid Hazard DCs",
+      "source": {
+        "section": "Avoid Hazard DCs",
+        "pdfPages": [
+          118
+        ],
+        "printedPages": [
+          117
+        ]
+      },
+      "columns": [
+        "size",
+        "pilotDC"
+      ],
+      "rows": [
+        {
+          "size": "Colossal",
+          "pilotDC": 25
+        },
+        {
+          "size": "Gargantuan",
+          "pilotDC": 20
+        },
+        {
+          "size": "Huge",
+          "pilotDC": 15
+        },
+        {
+          "size": "Large",
+          "pilotDC": 10
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.rule.starship-attacks-of-opportunity",
+      "kind": "rule",
+      "name": "Attacks of opportunity",
+      "source": {
+        "section": "Attacks of opportunity",
+        "pdfPages": [
+          119
+        ],
+        "printedPages": [
+          118
+        ]
+      },
+      "notes": [
+        "Only ships with point-defense systems threaten their fighting space and adjacent squares and make attacks of opportunity. Leaving a threatened square or performing specified distracting actions can provoke. A 500-foot shift or withdrawal can avoid the usual provocation. Make a single ranged attack at the normal attack bonus, no more than once per round and optionally declined."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.attacksOfOpportunityPerRound",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "future.rule.starship-hull-construction-and-statistics",
+      "kind": "rule",
+      "name": "Hull construction and statistics",
+      "source": {
+        "section": "Hull construction and statistics",
+        "pdfPages": [
+          119,
+          120
+        ],
+        "printedPages": [
+          118,
+          119
+        ]
+      },
+      "notes": [
+        "Build a hull with Craft (structural) DC 30 and use the ship’s base purchase DC for the Wealth check. No mechanical toolkit imposes −4. Assembly time in hours is ultralight 600, light 1,200, mediumweight 2,400, heavy 4,800 and superheavy 9,600.",
+        "Standard profiles use maximum HP per Hit Die. Most tactical speeds start at 3,000 feet. Pilot class Defense applies to normal and flat-footed Defense. Do not add pilot Dexterity while grappled or flat-footed. Standard grapple size modifiers are Huge +8, Gargantuan +12 and Colossal +16. Base purchase DC includes hull and trained crew. Engines, armor and other systems are separate."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.hullCraftDC",
+          "value": 30
+        },
+        {
+          "op": "add",
+          "target": "starship.hullCraftCheck",
+          "value": -4,
+          "when": "without a mechanical tool kit"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3920 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - D20 Future Tech.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Base starships, space stations and templates, physical PDF 44–54."
+  },
+  "records": [
+    {
+      "id": "future-tech.vehicle.drone",
+      "name": "Drone",
+      "kind": "vehicle",
+      "source": {
+        "section": "Drone",
+        "pdfPages": [
+          44
+        ],
+        "printedPages": [
+          43
+        ]
+      },
+      "notes": [
+        "An unmanned ship for remote operation, autopilot, sensor work and communications relay."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.progressLevel",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.shipType",
+          "value": "Ultralight"
+        },
+        {
+          "op": "set",
+          "target": "starship.sizeModifier",
+          "value": -1
+        },
+        {
+          "op": "set",
+          "target": "starship.size",
+          "value": "Large"
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedFeet",
+          "value": 2500
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedSquares",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.lengthFeet",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "starship.weight",
+          "value": "800 lb."
+        },
+        {
+          "op": "set",
+          "target": "starship.defense",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "starship.flatFootedDefense",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "starship.autopilotDefense",
+          "value": 9
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 20
+        },
+        {
+          "op": "set",
+          "target": "starship.hitDice",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "starship.hitPoints",
+          "value": 20
+        },
+        {
+          "op": "set",
+          "target": "starship.initiativeModifier",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotClassDefenseBonus",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotDexterityModifier",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "starship.gunnerAttackBonus",
+          "value": -4
+        },
+        {
+          "op": "set",
+          "target": "starship.targetingBonus",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "starship.crew",
+          "value": "0 (untrained +0)"
+        },
+        {
+          "op": "set",
+          "target": "starship.passengers",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "starship.cargo",
+          "value": "0 lb."
+        },
+        {
+          "op": "set",
+          "target": "starship.grappleModifier",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.purchaseDC",
+          "value": 32
+        },
+        {
+          "op": "set",
+          "target": "starship.restriction",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.powerCore",
+          "value": "Power cell"
+        },
+        {
+          "op": "set",
+          "target": "starship.engines",
+          "value": "Thrusters"
+        },
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Alloy plating"
+        },
+        {
+          "op": "set",
+          "target": "starship.defenses",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.sensors",
+          "value": "Class I sensor array"
+        },
+        {
+          "op": "set",
+          "target": "starship.communications",
+          "value": "Radio transceiver"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapons",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.grappling",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.attack",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.attackOfOpportunity",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.crewCount",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoAmount",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoUnit",
+          "value": "lb."
+        },
+        {
+          "op": "set",
+          "target": "starship.weightAmount",
+          "value": 800
+        },
+        {
+          "op": "set",
+          "target": "starship.weightUnit",
+          "value": "lb."
+        }
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.escape-pod",
+      "name": "Escape Pod",
+      "kind": "vehicle",
+      "source": {
+        "section": "Escape Pod",
+        "pdfPages": [
+          44,
+          45
+        ],
+        "printedPages": [
+          43,
+          44
+        ]
+      },
+      "notes": [
+        "Carries one pilot and up to four passengers. Consumables support five humans for up to three days. It has limited controls and can land if a suitable environment is nearby."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.progressLevel",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.shipType",
+          "value": "Ultralight"
+        },
+        {
+          "op": "set",
+          "target": "starship.sizeModifier",
+          "value": -1
+        },
+        {
+          "op": "set",
+          "target": "starship.size",
+          "value": "Large"
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedFeet",
+          "value": 2500
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedSquares",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.lengthFeet",
+          "value": 14
+        },
+        {
+          "op": "set",
+          "target": "starship.weight",
+          "value": "2,000 lb."
+        },
+        {
+          "op": "set",
+          "target": "starship.defense",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "starship.flatFootedDefense",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "starship.autopilotDefense",
+          "value": 9
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 20
+        },
+        {
+          "op": "set",
+          "target": "starship.hitDice",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "starship.hitPoints",
+          "value": 40
+        },
+        {
+          "op": "set",
+          "target": "starship.initiativeModifier",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotClassDefenseBonus",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotDexterityModifier",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "starship.gunnerAttackBonus",
+          "value": -4
+        },
+        {
+          "op": "set",
+          "target": "starship.targetingBonus",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "starship.crew",
+          "value": "1 (untrained +0)"
+        },
+        {
+          "op": "set",
+          "target": "starship.passengers",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.cargo",
+          "value": "60 lb."
+        },
+        {
+          "op": "set",
+          "target": "starship.grappleModifier",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.purchaseDC",
+          "value": 32
+        },
+        {
+          "op": "set",
+          "target": "starship.restriction",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.powerCore",
+          "value": "Power cell"
+        },
+        {
+          "op": "set",
+          "target": "starship.engines",
+          "value": "Thrusters"
+        },
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Alloy plating"
+        },
+        {
+          "op": "set",
+          "target": "starship.defenses",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.sensors",
+          "value": "Class I sensor array"
+        },
+        {
+          "op": "set",
+          "target": "starship.communications",
+          "value": "Radio transceiver"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapons",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.grappling",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.attack",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.attackOfOpportunity",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.crewCount",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoAmount",
+          "value": 60
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoUnit",
+          "value": "lb."
+        },
+        {
+          "op": "set",
+          "target": "starship.weightAmount",
+          "value": 2000
+        },
+        {
+          "op": "set",
+          "target": "starship.weightUnit",
+          "value": "lb."
+        }
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.bomber",
+      "name": "Bomber",
+      "kind": "vehicle",
+      "source": {
+        "section": "Bomber",
+        "pdfPages": [
+          45
+        ],
+        "printedPages": [
+          44
+        ]
+      },
+      "notes": [
+        "An attack design that carries a heavy payload for large targets."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.progressLevel",
+          "value": 6
+        },
+        {
+          "op": "set",
+          "target": "starship.shipType",
+          "value": "Ultralight"
+        },
+        {
+          "op": "set",
+          "target": "starship.sizeModifier",
+          "value": -4
+        },
+        {
+          "op": "set",
+          "target": "starship.size",
+          "value": "Gargantuan"
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedFeet",
+          "value": 3500
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedSquares",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "target": "starship.lengthFeet",
+          "value": 48
+        },
+        {
+          "op": "set",
+          "target": "starship.weight",
+          "value": "63,000 lb."
+        },
+        {
+          "op": "set",
+          "target": "starship.defense",
+          "value": 15
+        },
+        {
+          "op": "set",
+          "target": "starship.flatFootedDefense",
+          "value": 11
+        },
+        {
+          "op": "set",
+          "target": "starship.autopilotDefense",
+          "value": 8
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 30
+        },
+        {
+          "op": "set",
+          "target": "starship.hitDice",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "starship.hitPoints",
+          "value": 200
+        },
+        {
+          "op": "set",
+          "target": "starship.initiativeModifier",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotClassDefenseBonus",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotDexterityModifier",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.gunnerAttackBonus",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.targetingBonus",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "starship.crew",
+          "value": "2 (expert +8)"
+        },
+        {
+          "op": "set",
+          "target": "starship.passengers",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "starship.cargo",
+          "value": "2,000 lb."
+        },
+        {
+          "op": "set",
+          "target": "starship.grappleModifier",
+          "value": 12
+        },
+        {
+          "op": "set",
+          "target": "starship.purchaseDC",
+          "value": 52
+        },
+        {
+          "op": "set",
+          "target": "starship.restriction",
+          "value": "Restricted (+2)"
+        },
+        {
+          "op": "set",
+          "target": "starship.powerCore",
+          "value": "Fission generator"
+        },
+        {
+          "op": "set",
+          "target": "starship.engines",
+          "value": "Fusion torch, thrusters"
+        },
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Vanadium"
+        },
+        {
+          "op": "set",
+          "target": "starship.defenses",
+          "value": "Decoy drone launcher, magnetic field, stealth screen"
+        },
+        {
+          "op": "set",
+          "target": "starship.sensors",
+          "value": "Class III sensor array, targeting system"
+        },
+        {
+          "op": "set",
+          "target": "starship.communications",
+          "value": "Laser transceiver, radio transceiver"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapons",
+          "value": "Two fire-linked CHE missile launchers (8 missiles each), one nuclear missile launcher (8 missiles)"
+        },
+        {
+          "op": "set",
+          "target": "starship.grappling",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.attack",
+          "value": "Two fire-linked CHE missile launchers +2 ranged (9d12). One nuclear missile launcher +2 ranged"
+        },
+        {
+          "op": "set",
+          "target": "starship.attackOfOpportunity",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.crewCount",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoAmount",
+          "value": 2000
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoUnit",
+          "value": "lb."
+        },
+        {
+          "op": "set",
+          "target": "starship.weightAmount",
+          "value": 63000
+        },
+        {
+          "op": "set",
+          "target": "starship.weightUnit",
+          "value": "lb."
+        }
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.drop-ship",
+      "name": "Drop Ship",
+      "kind": "vehicle",
+      "source": {
+        "section": "Drop Ship",
+        "pdfPages": [
+          45,
+          46
+        ],
+        "printedPages": [
+          44,
+          45
+        ]
+      },
+      "notes": [
+        "A transport designed to deploy passengers between orbit and the surface or into another ship’s hangar."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.progressLevel",
+          "value": 6
+        },
+        {
+          "op": "set",
+          "target": "starship.shipType",
+          "value": "Ultralight"
+        },
+        {
+          "op": "set",
+          "target": "starship.sizeModifier",
+          "value": -4
+        },
+        {
+          "op": "set",
+          "target": "starship.size",
+          "value": "Gargantuan"
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedFeet",
+          "value": 3500
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedSquares",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "target": "starship.lengthFeet",
+          "value": 56
+        },
+        {
+          "op": "set",
+          "target": "starship.weight",
+          "value": "132,000 lb."
+        },
+        {
+          "op": "set",
+          "target": "starship.defense",
+          "value": 15
+        },
+        {
+          "op": "set",
+          "target": "starship.flatFootedDefense",
+          "value": 11
+        },
+        {
+          "op": "set",
+          "target": "starship.autopilotDefense",
+          "value": 8
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 20
+        },
+        {
+          "op": "set",
+          "target": "starship.hitDice",
+          "value": 8
+        },
+        {
+          "op": "set",
+          "target": "starship.hitPoints",
+          "value": 160
+        },
+        {
+          "op": "set",
+          "target": "starship.initiativeModifier",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotClassDefenseBonus",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotDexterityModifier",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.gunnerAttackBonus",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.targetingBonus",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "starship.crew",
+          "value": "2 (expert +8)"
+        },
+        {
+          "op": "set",
+          "target": "starship.passengers",
+          "value": 20
+        },
+        {
+          "op": "set",
+          "target": "starship.cargo",
+          "value": "6,000 lb."
+        },
+        {
+          "op": "set",
+          "target": "starship.grappleModifier",
+          "value": 12
+        },
+        {
+          "op": "set",
+          "target": "starship.purchaseDC",
+          "value": 52
+        },
+        {
+          "op": "set",
+          "target": "starship.restriction",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.powerCore",
+          "value": "Fission generator"
+        },
+        {
+          "op": "set",
+          "target": "starship.engines",
+          "value": "Ion engine, thrusters"
+        },
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Polymeric"
+        },
+        {
+          "op": "set",
+          "target": "starship.defenses",
+          "value": "Chaff launcher, point-defense system, radiation shielding"
+        },
+        {
+          "op": "set",
+          "target": "starship.sensors",
+          "value": "Class II sensor array, targeting system"
+        },
+        {
+          "op": "set",
+          "target": "starship.communications",
+          "value": "Laser transceiver, radio transceiver"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapons",
+          "value": "Two fire-linked lasers"
+        },
+        {
+          "op": "set",
+          "target": "starship.grappling",
+          "value": "Grapplers"
+        },
+        {
+          "op": "set",
+          "target": "starship.attack",
+          "value": "Two fire-linked lasers +2 ranged (9d8)"
+        },
+        {
+          "op": "set",
+          "target": "starship.attackOfOpportunity",
+          "value": "Point-defense system +2 ranged (1d12×10)"
+        },
+        {
+          "op": "set",
+          "target": "starship.crewCount",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoAmount",
+          "value": 6000
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoUnit",
+          "value": "lb."
+        },
+        {
+          "op": "set",
+          "target": "starship.weightAmount",
+          "value": 132000
+        },
+        {
+          "op": "set",
+          "target": "starship.weightUnit",
+          "value": "lb."
+        }
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.light-freighter",
+      "name": "Light Freighter",
+      "kind": "vehicle",
+      "source": {
+        "section": "Light Freighter",
+        "pdfPages": [
+          46
+        ],
+        "printedPages": [
+          45
+        ]
+      },
+      "notes": [
+        "A common personal or commercial ship with more cargo capacity than a fast freighter.",
+        "The stat block gives both 3,000 feet and 7 squares. Both figures are retained. The default 500-foot square would yield 6 squares."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.progressLevel",
+          "value": 6
+        },
+        {
+          "op": "set",
+          "target": "starship.shipType",
+          "value": "Light"
+        },
+        {
+          "op": "set",
+          "target": "starship.sizeModifier",
+          "value": -8
+        },
+        {
+          "op": "set",
+          "target": "starship.size",
+          "value": "Colossal"
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedFeet",
+          "value": 3000
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedSquares",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "target": "starship.lengthFeet",
+          "value": 140
+        },
+        {
+          "op": "set",
+          "target": "starship.weight",
+          "value": "4,000 tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.defense",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "target": "starship.flatFootedDefense",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.autopilotDefense",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 20
+        },
+        {
+          "op": "set",
+          "target": "starship.hitDice",
+          "value": 32
+        },
+        {
+          "op": "set",
+          "target": "starship.hitPoints",
+          "value": 640
+        },
+        {
+          "op": "set",
+          "target": "starship.initiativeModifier",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotClassDefenseBonus",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotDexterityModifier",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "starship.gunnerAttackBonus",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "starship.targetingBonus",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "target": "starship.crew",
+          "value": "8 (trained +4)"
+        },
+        {
+          "op": "set",
+          "target": "starship.passengers",
+          "value": 18
+        },
+        {
+          "op": "set",
+          "target": "starship.cargo",
+          "value": "2,000 tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.grappleModifier",
+          "value": 16
+        },
+        {
+          "op": "set",
+          "target": "starship.purchaseDC",
+          "value": 56
+        },
+        {
+          "op": "set",
+          "target": "starship.restriction",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.powerCore",
+          "value": "Fission reactor"
+        },
+        {
+          "op": "set",
+          "target": "starship.engines",
+          "value": "Fusion torch, thrusters"
+        },
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Alloy plating"
+        },
+        {
+          "op": "set",
+          "target": "starship.defenses",
+          "value": "Magnetic field, point-defense system, radiation shielding"
+        },
+        {
+          "op": "set",
+          "target": "starship.sensors",
+          "value": "Class III sensor array, targeting system"
+        },
+        {
+          "op": "set",
+          "target": "starship.communications",
+          "value": "Laser transceiver, radio transceiver"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapons",
+          "value": "Two fire-linked heavy lasers"
+        },
+        {
+          "op": "set",
+          "target": "starship.grappling",
+          "value": "Grappler"
+        },
+        {
+          "op": "set",
+          "target": "starship.attack",
+          "value": "Two fire-linked heavy lasers −3 ranged (12d8)"
+        },
+        {
+          "op": "set",
+          "target": "starship.attackOfOpportunity",
+          "value": "Point-defense system +3 ranged (2d12×10)"
+        },
+        {
+          "op": "set",
+          "target": "starship.crewCount",
+          "value": 8
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoAmount",
+          "value": 2000
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoUnit",
+          "value": "tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.weightAmount",
+          "value": 4000
+        },
+        {
+          "op": "set",
+          "target": "starship.weightUnit",
+          "value": "tons"
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "reconcile source values",
+          "reason": "The stat block gives both 3,000 feet and 7 squares. Both figures are retained. The default 500-foot square would yield 6 squares."
+        }
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.blockade-runner",
+      "name": "Blockade Runner",
+      "kind": "vehicle",
+      "source": {
+        "section": "Blockade Runner",
+        "pdfPages": [
+          47
+        ],
+        "printedPages": [
+          46
+        ]
+      },
+      "notes": [
+        "An armored vessel with powerful engines for breaking blockades."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.progressLevel",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "target": "starship.shipType",
+          "value": "Mediumweight"
+        },
+        {
+          "op": "set",
+          "target": "starship.sizeModifier",
+          "value": -8
+        },
+        {
+          "op": "set",
+          "target": "starship.size",
+          "value": "Colossal"
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedFeet",
+          "value": 4000
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedSquares",
+          "value": 8
+        },
+        {
+          "op": "set",
+          "target": "starship.lengthFeet",
+          "value": 800
+        },
+        {
+          "op": "set",
+          "target": "starship.weight",
+          "value": "38,250 tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.defense",
+          "value": 11
+        },
+        {
+          "op": "set",
+          "target": "starship.flatFootedDefense",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "target": "starship.autopilotDefense",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 30
+        },
+        {
+          "op": "set",
+          "target": "starship.hitDice",
+          "value": 225
+        },
+        {
+          "op": "set",
+          "target": "starship.hitPoints",
+          "value": 4500
+        },
+        {
+          "op": "set",
+          "target": "starship.initiativeModifier",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotClassDefenseBonus",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotDexterityModifier",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.gunnerAttackBonus",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.targetingBonus",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.crew",
+          "value": "35 (expert +8)"
+        },
+        {
+          "op": "set",
+          "target": "starship.passengers",
+          "value": 50
+        },
+        {
+          "op": "set",
+          "target": "starship.cargo",
+          "value": "2,000 tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.grappleModifier",
+          "value": 16
+        },
+        {
+          "op": "set",
+          "target": "starship.purchaseDC",
+          "value": 68
+        },
+        {
+          "op": "set",
+          "target": "starship.restriction",
+          "value": "Military (+3)"
+        },
+        {
+          "op": "set",
+          "target": "starship.powerCore",
+          "value": "Mass reactor"
+        },
+        {
+          "op": "set",
+          "target": "starship.engines",
+          "value": "Particle impulse engine, thrusters"
+        },
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Cerametal"
+        },
+        {
+          "op": "set",
+          "target": "starship.defenses",
+          "value": "Chaff launcher, decoy drone launcher, improved autopilot system, light fortification, magnetic field, point-defense system, radiation shielding, repair drones, self-destruct system"
+        },
+        {
+          "op": "set",
+          "target": "starship.sensors",
+          "value": "Class V sensor array, improved targeting system"
+        },
+        {
+          "op": "set",
+          "target": "starship.communications",
+          "value": "Drivesat comm array, mass transceiver"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapons",
+          "value": "Four fire-linked heavy mass cannons, battery of four mass reaction missile launchers (4 missiles)"
+        },
+        {
+          "op": "set",
+          "target": "starship.grappling",
+          "value": "Tractor beam emitter"
+        },
+        {
+          "op": "set",
+          "target": "starship.attack",
+          "value": "Four fire-linked heavy mass cannons +1 ranged (20d12). Battery of four mass reaction missiles +4 ranged (20d8, threat 18–20)"
+        },
+        {
+          "op": "set",
+          "target": "starship.attackOfOpportunity",
+          "value": "Point-defense system +5 ranged (3d12×10)"
+        },
+        {
+          "op": "set",
+          "target": "starship.crewCount",
+          "value": 35
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoAmount",
+          "value": 2000
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoUnit",
+          "value": "tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.weightAmount",
+          "value": 38250
+        },
+        {
+          "op": "set",
+          "target": "starship.weightUnit",
+          "value": "tons"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.maintenance-tug",
+      "name": "Maintenance Tug",
+      "kind": "vehicle",
+      "source": {
+        "section": "Maintenance Tug",
+        "pdfPages": [
+          47,
+          48
+        ],
+        "printedPages": [
+          46,
+          47
+        ]
+      },
+      "notes": [
+        "A mobile shipyard for servicing ships, with hangars for smaller craft."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.progressLevel",
+          "value": 6
+        },
+        {
+          "op": "set",
+          "target": "starship.shipType",
+          "value": "Heavy"
+        },
+        {
+          "op": "set",
+          "target": "starship.sizeModifier",
+          "value": -8
+        },
+        {
+          "op": "set",
+          "target": "starship.size",
+          "value": "Colossal"
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedFeet",
+          "value": 3000
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedSquares",
+          "value": 6
+        },
+        {
+          "op": "set",
+          "target": "starship.lengthFeet",
+          "value": 1500
+        },
+        {
+          "op": "set",
+          "target": "starship.weight",
+          "value": "150,000 tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.defense",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "target": "starship.flatFootedDefense",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.autopilotDefense",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 20
+        },
+        {
+          "op": "set",
+          "target": "starship.hitDice",
+          "value": 300
+        },
+        {
+          "op": "set",
+          "target": "starship.hitPoints",
+          "value": 6000
+        },
+        {
+          "op": "set",
+          "target": "starship.initiativeModifier",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotClassDefenseBonus",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotDexterityModifier",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "starship.gunnerAttackBonus",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "starship.targetingBonus",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "target": "starship.crew",
+          "value": "45 (trained +4)"
+        },
+        {
+          "op": "set",
+          "target": "starship.passengers",
+          "value": 200
+        },
+        {
+          "op": "set",
+          "target": "starship.cargo",
+          "value": "80,000 tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.grappleModifier",
+          "value": 16
+        },
+        {
+          "op": "set",
+          "target": "starship.purchaseDC",
+          "value": 64
+        },
+        {
+          "op": "set",
+          "target": "starship.restriction",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.powerCore",
+          "value": "Fission generator"
+        },
+        {
+          "op": "set",
+          "target": "starship.engines",
+          "value": "Fusion torch, thrusters"
+        },
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Alloy plating"
+        },
+        {
+          "op": "set",
+          "target": "starship.defenses",
+          "value": "Improved autopilot system, improved damage control (+5d10), point-defense system, radiation shielding, self-destruct system"
+        },
+        {
+          "op": "set",
+          "target": "starship.sensors",
+          "value": "Class II sensor array, targeting system"
+        },
+        {
+          "op": "set",
+          "target": "starship.communications",
+          "value": "Laser transceiver, radio transceiver"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapons",
+          "value": "Two fire-linked lasers, battery of three lasers"
+        },
+        {
+          "op": "set",
+          "target": "starship.grappling",
+          "value": "Grapplers"
+        },
+        {
+          "op": "set",
+          "target": "starship.attack",
+          "value": "Two fire-linked lasers −3 ranged (9d8). Battery of three lasers −1 ranged (6d8, threat 19–20)"
+        },
+        {
+          "op": "set",
+          "target": "starship.attackOfOpportunity",
+          "value": "Point-defense system +3 ranged (4d12×10)"
+        },
+        {
+          "op": "set",
+          "target": "starship.crewCount",
+          "value": 45
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoAmount",
+          "value": 80000
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoUnit",
+          "value": "tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.weightAmount",
+          "value": 150000
+        },
+        {
+          "op": "set",
+          "target": "starship.weightUnit",
+          "value": "tons"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.ravager",
+      "name": "Ravager",
+      "kind": "vehicle",
+      "source": {
+        "section": "Ravager",
+        "pdfPages": [
+          48
+        ],
+        "printedPages": [
+          47
+        ]
+      },
+      "notes": [
+        "A slow, heavily armed vessel adapted from an asteroid-breaking design."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.progressLevel",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "target": "starship.shipType",
+          "value": "Heavy"
+        },
+        {
+          "op": "set",
+          "target": "starship.sizeModifier",
+          "value": -8
+        },
+        {
+          "op": "set",
+          "target": "starship.size",
+          "value": "Colossal"
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedFeet",
+          "value": 3000
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedSquares",
+          "value": 6
+        },
+        {
+          "op": "set",
+          "target": "starship.lengthFeet",
+          "value": 1300
+        },
+        {
+          "op": "set",
+          "target": "starship.weight",
+          "value": "160,000 tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.defense",
+          "value": 11
+        },
+        {
+          "op": "set",
+          "target": "starship.flatFootedDefense",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "target": "starship.autopilotDefense",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 40
+        },
+        {
+          "op": "set",
+          "target": "starship.hitDice",
+          "value": 400
+        },
+        {
+          "op": "set",
+          "target": "starship.hitPoints",
+          "value": 8000
+        },
+        {
+          "op": "set",
+          "target": "starship.initiativeModifier",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotClassDefenseBonus",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotDexterityModifier",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.gunnerAttackBonus",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.targetingBonus",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.crew",
+          "value": "200 (expert +8)"
+        },
+        {
+          "op": "set",
+          "target": "starship.passengers",
+          "value": 40
+        },
+        {
+          "op": "set",
+          "target": "starship.cargo",
+          "value": "40,000 tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.grappleModifier",
+          "value": 16
+        },
+        {
+          "op": "set",
+          "target": "starship.purchaseDC",
+          "value": 72
+        },
+        {
+          "op": "set",
+          "target": "starship.restriction",
+          "value": "Military (+3)"
+        },
+        {
+          "op": "set",
+          "target": "starship.powerCore",
+          "value": "Antimatter reactor"
+        },
+        {
+          "op": "set",
+          "target": "starship.engines",
+          "value": "Fusion torch, thrusters"
+        },
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Neutronite"
+        },
+        {
+          "op": "set",
+          "target": "starship.defenses",
+          "value": "Improved autopilot system, improved damage control (+5d10), light fortification, magnetic field, particle field, radiation shielding, repair drones, self-destruct system"
+        },
+        {
+          "op": "set",
+          "target": "starship.sensors",
+          "value": "Class IV sensor array, improved targeting system"
+        },
+        {
+          "op": "set",
+          "target": "starship.communications",
+          "value": "Drivesat comm array, mass transceiver"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapons",
+          "value": "Two fire-linked particle beams, two fire-linked heavy plasma cannons, two fire-linked mass cannons, mass reaction missile launcher (16 missiles)"
+        },
+        {
+          "op": "set",
+          "target": "starship.grappling",
+          "value": "Tractor beam emitter"
+        },
+        {
+          "op": "set",
+          "target": "starship.attack",
+          "value": "Two fire-linked mass cannons +1 ranged (12d12), two fire-linked particle beams +1 ranged (18d8), two fire-linked heavy plasma cannons +1 ranged (27d8), mass reaction missile launcher +1 ranged (20d8)"
+        },
+        {
+          "op": "set",
+          "target": "starship.attackOfOpportunity",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.crewCount",
+          "value": 200
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoAmount",
+          "value": 40000
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoUnit",
+          "value": "tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.weightAmount",
+          "value": 160000
+        },
+        {
+          "op": "set",
+          "target": "starship.weightUnit",
+          "value": "tons"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.flagship",
+      "name": "Flagship",
+      "kind": "vehicle",
+      "source": {
+        "section": "Flagship",
+        "pdfPages": [
+          48,
+          49
+        ],
+        "printedPages": [
+          47,
+          48
+        ]
+      },
+      "notes": [
+        "A fleet command ship carrying command staff and supporting fighter and bomber deployment.",
+        "The attack block calls the plasma cannons heavy. The standard design list calls them plasma cannons."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.progressLevel",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "target": "starship.shipType",
+          "value": "Superheavy"
+        },
+        {
+          "op": "set",
+          "target": "starship.sizeModifier",
+          "value": -8
+        },
+        {
+          "op": "set",
+          "target": "starship.size",
+          "value": "Colossal"
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedFeet",
+          "value": 3500
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedSquares",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "target": "starship.lengthFeet",
+          "value": 5500
+        },
+        {
+          "op": "set",
+          "target": "starship.weight",
+          "value": "500,000 tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.defense",
+          "value": 11
+        },
+        {
+          "op": "set",
+          "target": "starship.flatFootedDefense",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "target": "starship.autopilotDefense",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 40
+        },
+        {
+          "op": "set",
+          "target": "starship.hitDice",
+          "value": 2200
+        },
+        {
+          "op": "set",
+          "target": "starship.hitPoints",
+          "value": 44000
+        },
+        {
+          "op": "set",
+          "target": "starship.initiativeModifier",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotClassDefenseBonus",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotDexterityModifier",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.gunnerAttackBonus",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.targetingBonus",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.crew",
+          "value": "3,000 (expert +8)"
+        },
+        {
+          "op": "set",
+          "target": "starship.passengers",
+          "value": 3000
+        },
+        {
+          "op": "set",
+          "target": "starship.cargo",
+          "value": "200,000 tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.grappleModifier",
+          "value": 16
+        },
+        {
+          "op": "set",
+          "target": "starship.purchaseDC",
+          "value": 76
+        },
+        {
+          "op": "set",
+          "target": "starship.restriction",
+          "value": "Military (+3)"
+        },
+        {
+          "op": "set",
+          "target": "starship.powerCore",
+          "value": "Antimatter reactor"
+        },
+        {
+          "op": "set",
+          "target": "starship.engines",
+          "value": "Particle impulse engine, thrusters"
+        },
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Neutronite"
+        },
+        {
+          "op": "set",
+          "target": "starship.defenses",
+          "value": "Decoy drone launcher, improved autopilot, improved damage control (+6d10), light fortification, magnetic field, particle field, point-defense system, radiation shielding, repair drones, self-destruct system, stealth screen"
+        },
+        {
+          "op": "set",
+          "target": "starship.sensors",
+          "value": "Class V sensor array, improved targeting system"
+        },
+        {
+          "op": "set",
+          "target": "starship.communications",
+          "value": "Drivesat comm array, mass transceiver"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapons",
+          "value": "Two fire-linked plasma cannons, two fire-linked heavy mass cannons, four fire-linked heavy particle beams, battery of four mass reaction missiles, quantum cannon"
+        },
+        {
+          "op": "set",
+          "target": "starship.grappling",
+          "value": "Tractor beam emitter"
+        },
+        {
+          "op": "set",
+          "target": "starship.attack",
+          "value": "Two fire-linked heavy mass cannons +1 (15d12), two fire-linked heavy plasma cannons +1 (27d8), four fire-linked heavy particle beams +1 (32d8), battery of four mass reaction missiles +4 (20d8), quantum cannon +1 (16d8), all ranged"
+        },
+        {
+          "op": "set",
+          "target": "starship.attackOfOpportunity",
+          "value": "Point-defense system +5 ranged (5d12×10)"
+        },
+        {
+          "op": "set",
+          "target": "starship.crewCount",
+          "value": 3000
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoAmount",
+          "value": 200000
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoUnit",
+          "value": "tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.weightAmount",
+          "value": 500000
+        },
+        {
+          "op": "set",
+          "target": "starship.weightUnit",
+          "value": "tons"
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "reconcile source values",
+          "reason": "The attack block calls the plasma cannons heavy. The standard design list calls them plasma cannons."
+        }
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.fortress-ship",
+      "name": "Fortress Ship",
+      "kind": "vehicle",
+      "source": {
+        "section": "Fortress Ship",
+        "pdfPages": [
+          49
+        ],
+        "printedPages": [
+          48
+        ]
+      },
+      "notes": [
+        "An interstellar carrier and mobile habitat designed to house many smaller ships.",
+        "The vessel heading says PL 8. Its design-specification heading says PL 7."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.progressLevel",
+          "value": 8
+        },
+        {
+          "op": "set",
+          "target": "starship.shipType",
+          "value": "Superheavy"
+        },
+        {
+          "op": "set",
+          "target": "starship.sizeModifier",
+          "value": -8
+        },
+        {
+          "op": "set",
+          "target": "starship.size",
+          "value": "Colossal"
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedFeet",
+          "value": 4000
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedSquares",
+          "value": 8
+        },
+        {
+          "op": "set",
+          "target": "starship.lengthFeet",
+          "value": 10900
+        },
+        {
+          "op": "set",
+          "target": "starship.weight",
+          "value": "6,000,000 tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.defense",
+          "value": 11
+        },
+        {
+          "op": "set",
+          "target": "starship.flatFootedDefense",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "target": "starship.autopilotDefense",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 40
+        },
+        {
+          "op": "set",
+          "target": "starship.hitDice",
+          "value": 4500
+        },
+        {
+          "op": "set",
+          "target": "starship.hitPoints",
+          "value": 90000
+        },
+        {
+          "op": "set",
+          "target": "starship.initiativeModifier",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotClassDefenseBonus",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotDexterityModifier",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.gunnerAttackBonus",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.targetingBonus",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "target": "starship.crew",
+          "value": "5,000 (expert +8)"
+        },
+        {
+          "op": "set",
+          "target": "starship.passengers",
+          "value": 20000
+        },
+        {
+          "op": "set",
+          "target": "starship.cargo",
+          "value": "2,000,000 tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.grappleModifier",
+          "value": 16
+        },
+        {
+          "op": "set",
+          "target": "starship.purchaseDC",
+          "value": 80
+        },
+        {
+          "op": "set",
+          "target": "starship.restriction",
+          "value": "Military (+3)"
+        },
+        {
+          "op": "set",
+          "target": "starship.powerCore",
+          "value": "Zero-point cell"
+        },
+        {
+          "op": "set",
+          "target": "starship.engines",
+          "value": "Gravitic redirector, thrusters"
+        },
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Neutronite"
+        },
+        {
+          "op": "set",
+          "target": "starship.defenses",
+          "value": "Active shielding (22,500 hp), advanced damage control (+7d10), cloaking screen, decoy drone launcher, improved autopilot, magnetic field, medium fortification, particle field, point-defense system, radiation shielding, repair drones, self-destruct system"
+        },
+        {
+          "op": "set",
+          "target": "starship.sensors",
+          "value": "Achilles targeting software, Class VII sensor array, improved targeting system"
+        },
+        {
+          "op": "set",
+          "target": "starship.communications",
+          "value": "Drivesat comm array, drive transceiver"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapons",
+          "value": "Two fire-linked heavy mass cannons, two fire-linked heavy plasma cannons, two fire-linked neutronium drivers, four fire-linked heavy particle beams, four fire-linked zero bores, battery of five EMP cannons, battery of five mass reaction missiles, battery of five nova burst missiles, quantum cannon"
+        },
+        {
+          "op": "set",
+          "target": "starship.grappling",
+          "value": "Tractor beam emitter"
+        },
+        {
+          "op": "set",
+          "target": "starship.attack",
+          "value": "Two fire-linked heavy mass cannons +1 (15d12), two fire-linked heavy plasma cannons +1 (27d8), two fire-linked neutronium drivers +1 (18d8), four fire-linked heavy particle beams +1 (32d8), four fire-linked zero bores +1 (32d8), battery of five EMP cannons +5 (8d8, threat 19–20), battery of five mass reaction missiles +5 (20d8, threat 18–20), battery of five nova burst missiles +5 (12d8, threat 18–20), quantum cannon +1 (16d8), all ranged"
+        },
+        {
+          "op": "set",
+          "target": "starship.attackOfOpportunity",
+          "value": "Point-defense system +5 ranged (5d12×10)"
+        },
+        {
+          "op": "set",
+          "target": "starship.crewCount",
+          "value": 5000
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoAmount",
+          "value": 2000000
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoUnit",
+          "value": "tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.weightAmount",
+          "value": 6000000
+        },
+        {
+          "op": "set",
+          "target": "starship.weightUnit",
+          "value": "tons"
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "reconcile source values",
+          "reason": "The vessel heading says PL 8. Its design-specification heading says PL 7."
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.space-station-chassis",
+      "name": "Space station chassis",
+      "kind": "rule",
+      "source": {
+        "section": "Space station chassis",
+        "pdfPages": [
+          49
+        ],
+        "printedPages": [
+          48
+        ]
+      },
+      "notes": [
+        "Stations may have no engine. Station propulsion uses thrusters only."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.size",
+          "value": "Colossal"
+        },
+        {
+          "op": "set",
+          "target": "starship.baseTacticalSpeedFeet",
+          "value": 1000,
+          "when": "station has thrusters"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.spacedock",
+      "name": "Spacedock",
+      "kind": "vehicle",
+      "source": {
+        "section": "Spacedock",
+        "pdfPages": [
+          49,
+          50
+        ],
+        "printedPages": [
+          48,
+          49
+        ]
+      },
+      "notes": [
+        "A small early orbital facility. It can normally berth one or two ships and has no internal hangar."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.progressLevel",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.shipType",
+          "value": "Light"
+        },
+        {
+          "op": "set",
+          "target": "starship.sizeModifier",
+          "value": -8
+        },
+        {
+          "op": "set",
+          "target": "starship.size",
+          "value": "Colossal"
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedFeet",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedSquares",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.lengthFeet",
+          "value": 240
+        },
+        {
+          "op": "set",
+          "target": "starship.weight",
+          "value": "80 tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.defense",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "target": "starship.flatFootedDefense",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "starship.autopilotDefense",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 20
+        },
+        {
+          "op": "set",
+          "target": "starship.hitDice",
+          "value": 30
+        },
+        {
+          "op": "set",
+          "target": "starship.hitPoints",
+          "value": 600
+        },
+        {
+          "op": "set",
+          "target": "starship.initiativeModifier",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotClassDefenseBonus",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotDexterityModifier",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "starship.gunnerAttackBonus",
+          "value": -4
+        },
+        {
+          "op": "set",
+          "target": "starship.targetingBonus",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.crew",
+          "value": "Varies (untrained +0)"
+        },
+        {
+          "op": "set",
+          "target": "starship.passengers",
+          "value": 16
+        },
+        {
+          "op": "set",
+          "target": "starship.cargo",
+          "value": "1,100 tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.grappleModifier",
+          "value": 16
+        },
+        {
+          "op": "set",
+          "target": "starship.purchaseDC",
+          "value": 48
+        },
+        {
+          "op": "set",
+          "target": "starship.restriction",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.powerCore",
+          "value": "Power cell"
+        },
+        {
+          "op": "set",
+          "target": "starship.engines",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Alloy plating"
+        },
+        {
+          "op": "set",
+          "target": "starship.defenses",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.sensors",
+          "value": "Class I sensor array"
+        },
+        {
+          "op": "set",
+          "target": "starship.communications",
+          "value": "Radio transceiver"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapons",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.grappling",
+          "value": "Grappler"
+        },
+        {
+          "op": "set",
+          "target": "starship.attack",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.attackOfOpportunity",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.crewCount",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoAmount",
+          "value": 1100
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoUnit",
+          "value": "tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.weightAmount",
+          "value": 80
+        },
+        {
+          "op": "set",
+          "target": "starship.weightUnit",
+          "value": "tons"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.orbital-colony",
+      "name": "Orbital Colony",
+      "kind": "vehicle",
+      "source": {
+        "section": "Orbital Colony",
+        "pdfPages": [
+          50,
+          51
+        ],
+        "printedPages": [
+          49,
+          50
+        ]
+      },
+      "notes": [
+        "A permanent orbital habitat, generally in a fixed orbit around a planet or moon.",
+        "The attack block describes the pair of CHE missile launchers as fire-linked. The design list omits this qualification."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.progressLevel",
+          "value": 6
+        },
+        {
+          "op": "set",
+          "target": "starship.shipType",
+          "value": "Superheavy"
+        },
+        {
+          "op": "set",
+          "target": "starship.sizeModifier",
+          "value": -8
+        },
+        {
+          "op": "set",
+          "target": "starship.size",
+          "value": "Colossal"
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedFeet",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedSquares",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.lengthFeet",
+          "value": 4700
+        },
+        {
+          "op": "set",
+          "target": "starship.weight",
+          "value": "500,000 tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.defense",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "target": "starship.flatFootedDefense",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "starship.autopilotDefense",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 20
+        },
+        {
+          "op": "set",
+          "target": "starship.hitDice",
+          "value": 1000
+        },
+        {
+          "op": "set",
+          "target": "starship.hitPoints",
+          "value": 20000
+        },
+        {
+          "op": "set",
+          "target": "starship.initiativeModifier",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotClassDefenseBonus",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotDexterityModifier",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "starship.gunnerAttackBonus",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "starship.targetingBonus",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "target": "starship.crew",
+          "value": "400 (trained +4)"
+        },
+        {
+          "op": "set",
+          "target": "starship.passengers",
+          "value": 6000
+        },
+        {
+          "op": "set",
+          "target": "starship.cargo",
+          "value": "300,000 tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.grappleModifier",
+          "value": 16
+        },
+        {
+          "op": "set",
+          "target": "starship.purchaseDC",
+          "value": 72
+        },
+        {
+          "op": "set",
+          "target": "starship.restriction",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.powerCore",
+          "value": "Fusion generator"
+        },
+        {
+          "op": "set",
+          "target": "starship.engines",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Alloy plating"
+        },
+        {
+          "op": "set",
+          "target": "starship.defenses",
+          "value": "Damage control system (+5d10), point-defense systems"
+        },
+        {
+          "op": "set",
+          "target": "starship.sensors",
+          "value": "Class II sensor array, targeting system"
+        },
+        {
+          "op": "set",
+          "target": "starship.communications",
+          "value": "Laser transceiver, radio transceiver"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapons",
+          "value": "Two CHE missile launchers, battery of four heavy lasers"
+        },
+        {
+          "op": "set",
+          "target": "starship.grappling",
+          "value": "Grappler"
+        },
+        {
+          "op": "set",
+          "target": "starship.attack",
+          "value": "Two fire-linked CHE missile launchers −3 ranged (9d12). Battery of four heavy lasers +0 ranged (8d8)"
+        },
+        {
+          "op": "set",
+          "target": "starship.attackOfOpportunity",
+          "value": "Point-defense system +3 ranged (5d12×10)"
+        },
+        {
+          "op": "set",
+          "target": "starship.crewCount",
+          "value": 400
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoAmount",
+          "value": 300000
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoUnit",
+          "value": "tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.weightAmount",
+          "value": 500000
+        },
+        {
+          "op": "set",
+          "target": "starship.weightUnit",
+          "value": "tons"
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "reconcile source values",
+          "reason": "The attack block describes the pair of CHE missile launchers as fire-linked. The design list omits this qualification."
+        }
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.military-base",
+      "name": "Military Base",
+      "kind": "vehicle",
+      "source": {
+        "section": "Military Base",
+        "pdfPages": [
+          51
+        ],
+        "printedPages": [
+          50
+        ]
+      },
+      "notes": [
+        "A defended orbital base for staging spacecraft and personnel."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.progressLevel",
+          "value": 6
+        },
+        {
+          "op": "set",
+          "target": "starship.shipType",
+          "value": "Superheavy"
+        },
+        {
+          "op": "set",
+          "target": "starship.sizeModifier",
+          "value": -8
+        },
+        {
+          "op": "set",
+          "target": "starship.size",
+          "value": "Colossal"
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedFeet",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedSquares",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.lengthFeet",
+          "value": 2600
+        },
+        {
+          "op": "set",
+          "target": "starship.weight",
+          "value": "270,000 tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.defense",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "target": "starship.flatFootedDefense",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "starship.autopilotDefense",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 30
+        },
+        {
+          "op": "set",
+          "target": "starship.hitDice",
+          "value": 1200
+        },
+        {
+          "op": "set",
+          "target": "starship.hitPoints",
+          "value": 24000
+        },
+        {
+          "op": "set",
+          "target": "starship.initiativeModifier",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotClassDefenseBonus",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotDexterityModifier",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.gunnerAttackBonus",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.targetingBonus",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "target": "starship.crew",
+          "value": "800 (expert +8)"
+        },
+        {
+          "op": "set",
+          "target": "starship.passengers",
+          "value": 2000
+        },
+        {
+          "op": "set",
+          "target": "starship.cargo",
+          "value": "150,000 tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.grappleModifier",
+          "value": 16
+        },
+        {
+          "op": "set",
+          "target": "starship.purchaseDC",
+          "value": 76
+        },
+        {
+          "op": "set",
+          "target": "starship.restriction",
+          "value": "Military (+3)"
+        },
+        {
+          "op": "set",
+          "target": "starship.powerCore",
+          "value": "Fusion generator"
+        },
+        {
+          "op": "set",
+          "target": "starship.engines",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Vanadium"
+        },
+        {
+          "op": "set",
+          "target": "starship.defenses",
+          "value": "Damage control system (+5d10), magnetic field, point-defense systems, radiation shielding, self-destruct system"
+        },
+        {
+          "op": "set",
+          "target": "starship.sensors",
+          "value": "Class III sensor array, targeting system"
+        },
+        {
+          "op": "set",
+          "target": "starship.communications",
+          "value": "Laser transceiver, radio transceiver"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapons",
+          "value": "Two fire-linked nuclear missile launchers, battery of four heavy neutron guns"
+        },
+        {
+          "op": "set",
+          "target": "starship.grappling",
+          "value": "Grappler"
+        },
+        {
+          "op": "set",
+          "target": "starship.attack",
+          "value": "Two fire-linked nuclear missile launchers −1 ranged (24d8). Battery of four heavy neutron guns +2 ranged (15d8, threat 19–20)"
+        },
+        {
+          "op": "set",
+          "target": "starship.attackOfOpportunity",
+          "value": "Point-defense system +3 ranged (5d12×10)"
+        },
+        {
+          "op": "set",
+          "target": "starship.crewCount",
+          "value": 800
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoAmount",
+          "value": 150000
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoUnit",
+          "value": "tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.weightAmount",
+          "value": 270000
+        },
+        {
+          "op": "set",
+          "target": "starship.weightUnit",
+          "value": "tons"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.deep-space-outpost",
+      "name": "Deep Space Outpost",
+      "kind": "vehicle",
+      "source": {
+        "section": "Deep Space Outpost",
+        "pdfPages": [
+          51
+        ],
+        "printedPages": [
+          50
+        ]
+      },
+      "notes": [
+        "A lightly crewed listening station designed for long service far from settled areas."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.progressLevel",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "target": "starship.shipType",
+          "value": "Light"
+        },
+        {
+          "op": "set",
+          "target": "starship.sizeModifier",
+          "value": -8
+        },
+        {
+          "op": "set",
+          "target": "starship.size",
+          "value": "Colossal"
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedFeet",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.tacticalSpeedSquares",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.lengthFeet",
+          "value": 600
+        },
+        {
+          "op": "set",
+          "target": "starship.weight",
+          "value": "10,000 tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.defense",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "target": "starship.flatFootedDefense",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "starship.autopilotDefense",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 30
+        },
+        {
+          "op": "set",
+          "target": "starship.hitDice",
+          "value": 60
+        },
+        {
+          "op": "set",
+          "target": "starship.hitPoints",
+          "value": 1200
+        },
+        {
+          "op": "set",
+          "target": "starship.initiativeModifier",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotClassDefenseBonus",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "starship.pilotDexterityModifier",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "starship.gunnerAttackBonus",
+          "value": -4
+        },
+        {
+          "op": "set",
+          "target": "starship.targetingBonus",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "target": "starship.crew",
+          "value": "Varies (untrained +0)"
+        },
+        {
+          "op": "set",
+          "target": "starship.passengers",
+          "value": 40
+        },
+        {
+          "op": "set",
+          "target": "starship.cargo",
+          "value": "50,000 tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.grappleModifier",
+          "value": 16
+        },
+        {
+          "op": "set",
+          "target": "starship.purchaseDC",
+          "value": 52
+        },
+        {
+          "op": "set",
+          "target": "starship.restriction",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.powerCore",
+          "value": "Fusion generator"
+        },
+        {
+          "op": "set",
+          "target": "starship.engines",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Cerametal"
+        },
+        {
+          "op": "set",
+          "target": "starship.defenses",
+          "value": "Point-defense system, repair drones"
+        },
+        {
+          "op": "set",
+          "target": "starship.sensors",
+          "value": "Class IV sensor array, targeting system"
+        },
+        {
+          "op": "set",
+          "target": "starship.communications",
+          "value": "Drivesat comm array, mass transceiver"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapons",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.grappling",
+          "value": "Tractor beam emitter"
+        },
+        {
+          "op": "set",
+          "target": "starship.attack",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.attackOfOpportunity",
+          "value": "Point-defense system +3 ranged (2d12×10)"
+        },
+        {
+          "op": "set",
+          "target": "starship.crewCount",
+          "value": null
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoAmount",
+          "value": 50000
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoUnit",
+          "value": "tons"
+        },
+        {
+          "op": "set",
+          "target": "starship.weightAmount",
+          "value": 10000
+        },
+        {
+          "op": "set",
+          "target": "starship.weightUnit",
+          "value": "tons"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.thorn-class-attack-drone-template",
+      "name": "Thorn-Class Attack Drone Template",
+      "kind": "rule",
+      "source": {
+        "section": "Thorn-Class Attack Drone Template",
+        "pdfPages": [
+          51
+        ],
+        "printedPages": [
+          50
+        ]
+      },
+      "appliesWhen": "Base ship matches: any ultralight drone, and PL is 6 or higher",
+      "notes": [
+        "Hit Dice — +1d20",
+        "Engines — Ion engines, thrusters (tactical speed +500 feet)",
+        "Armor — Vanadium (hardness 30)",
+        "Defense systems — No change",
+        "Sensors — Targeting system",
+        "Communications — No change",
+        "Weapons — Two fire-linked lasers (9d8, range increment 3,000 feet)"
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Vanadium (hardness 30)"
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 30
+        },
+        {
+          "op": "add",
+          "target": "starship.hitDice",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "starship.engines",
+          "value": "Ion engines, thrusters"
+        },
+        {
+          "op": "add",
+          "target": "starship.tacticalSpeedFeet",
+          "value": 500
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.archer-class-interceptor-template",
+      "name": "Archer-Class Interceptor Template",
+      "kind": "rule",
+      "source": {
+        "section": "Archer-Class Interceptor Template",
+        "pdfPages": [
+          51,
+          52
+        ],
+        "printedPages": [
+          50,
+          51
+        ]
+      },
+      "appliesWhen": "Base ship matches: any ultralight fighter or assault fighter, and PL is 7 or higher",
+      "notes": [
+        "Hit Dice — +1d20",
+        "Engines — Particle impulse engine, thrusters (tactical speed +1,000 feet)",
+        "Armor — Deflective (hardness 20 against ballistic damage, 40 against all other attacks)",
+        "Defense systems — Improved damage control (2d10), magnetic field, point-defense system",
+        "Sensors — Class V sensor array (+2 initiative), improved targeting system, Achilles (threat range +1), Daedalus (range +1,000 feet)",
+        "Communications — Mass transceiver",
+        "Weapons — Two fire-linked plasma cannons (21d8, range increment 3,000 feet). Replace a PL 6 or 7 fire-linked weapon system."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Deflective (hardness 20 against ballistic damage, 40 against all other attacks)"
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 20,
+          "when": "attack deals ballistic damage"
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 40,
+          "when": "attack does not deal ballistic damage"
+        },
+        {
+          "op": "add",
+          "target": "starship.hitDice",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "starship.engines",
+          "value": "Particle impulse engine, thrusters"
+        },
+        {
+          "op": "add",
+          "target": "starship.tacticalSpeedFeet",
+          "value": 1000
+        },
+        {
+          "op": "add",
+          "target": "starship.initiativeModifier",
+          "value": 2,
+          "when": "installed array is active and its initiative bonus has not already been applied"
+        },
+        {
+          "op": "add",
+          "target": "starship.weaponThreatRange",
+          "value": 1,
+          "when": "Achilles is active and its threat range bonus has not already been applied"
+        },
+        {
+          "op": "add",
+          "target": "starship.weaponRangeFeet",
+          "value": 1000,
+          "when": "Daedalus is active and its range bonus has not already been applied"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.junker-template",
+      "name": "Junker Template",
+      "kind": "rule",
+      "source": {
+        "section": "Junker Template",
+        "pdfPages": [
+          52
+        ],
+        "printedPages": [
+          51
+        ]
+      },
+      "appliesWhen": "Base ship matches: any starship, and PL is 7 or higher",
+      "notes": [
+        "Hit Dice — -5d20",
+        "Engines — No change",
+        "Armor — Alloy plating (hardness 20)",
+        "Defense systems — Light fortification (25% chance to ignore a critical hit). Replace a PL 6 or 7 defense system.",
+        "Sensors — Decrease sensors by one class",
+        "Communications — No change",
+        "Weapons — Two fire-linked lasers (9d8, range increment 3,000 feet). Replace a PL 6 or 7 fire-linked weapon system.",
+        "The Hit Dice reduction has a minimum result of 1d20."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Alloy plating (hardness 20)"
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 20
+        },
+        {
+          "op": "add",
+          "target": "starship.hitDice",
+          "value": -5
+        },
+        {
+          "op": "add",
+          "target": "starship.sensorClass",
+          "value": -1
+        },
+        {
+          "op": "set",
+          "target": "starship.hitDice",
+          "value": 1,
+          "when": "Junker-adjusted Hit Dice would be below 1"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.fleming-class-espionage-ship-template",
+      "name": "Fleming-Class Espionage Ship Template",
+      "kind": "rule",
+      "source": {
+        "section": "Fleming-Class Espionage Ship Template",
+        "pdfPages": [
+          52
+        ],
+        "printedPages": [
+          51
+        ]
+      },
+      "appliesWhen": "Base ship matches: any ultralight or light starship, and PL is 8 or higher",
+      "notes": [
+        "Hit Dice — +5d20",
+        "Engines — Gravitic redirector, thrusters (tactical speed +1,500 feet)",
+        "Armor — Ablative (hardness 40)",
+        "Defense systems — Cloaking screen (replaces a PL 6 or 7 defense system), self-destruct system, sensor jammer",
+        "Sensors — Class VII sensor array (+2 initiative), improved targeting system",
+        "Communications — Drive transceiver",
+        "Weapons — None listed"
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Ablative (hardness 40)"
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 40
+        },
+        {
+          "op": "add",
+          "target": "starship.hitDice",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.engines",
+          "value": "Gravitic redirector, thrusters"
+        },
+        {
+          "op": "add",
+          "target": "starship.tacticalSpeedFeet",
+          "value": 1500
+        },
+        {
+          "op": "add",
+          "target": "starship.initiativeModifier",
+          "value": 2,
+          "when": "installed array is active and its initiative bonus has not already been applied"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.judgment-class-heavy-bomber-template",
+      "name": "Judgment-Class Heavy Bomber Template",
+      "kind": "rule",
+      "source": {
+        "section": "Judgment-Class Heavy Bomber Template",
+        "pdfPages": [
+          53
+        ],
+        "printedPages": [
+          52
+        ]
+      },
+      "appliesWhen": "Base ship matches: any ultralight or light starship, and PL is 8 or higher",
+      "notes": [
+        "Hit Dice — +4d20",
+        "Engines — Ion engines, thrusters (tactical speed +500 feet)",
+        "Armor — Vanadium (hardness 30)",
+        "Defense systems — Point-defense system, self-destruct system, sensor jammer, stealth screen",
+        "Sensors — Class V sensor array (+2 initiative), improved targeting system, Achilles (threat range +1)",
+        "Communications — Mass transceiver",
+        "Weapons — Two fire-linked mass reaction missiles (30d8, 16 carried)"
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Vanadium (hardness 30)"
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 30
+        },
+        {
+          "op": "add",
+          "target": "starship.hitDice",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.engines",
+          "value": "Ion engines, thrusters"
+        },
+        {
+          "op": "add",
+          "target": "starship.tacticalSpeedFeet",
+          "value": 500
+        },
+        {
+          "op": "add",
+          "target": "starship.initiativeModifier",
+          "value": 2,
+          "when": "installed array is active and its initiative bonus has not already been applied"
+        },
+        {
+          "op": "add",
+          "target": "starship.weaponThreatRange",
+          "value": 1,
+          "when": "Achilles is active and its threat range bonus has not already been applied"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.living-starship-template",
+      "name": "Living Starship Template",
+      "kind": "rule",
+      "source": {
+        "section": "Living Starship Template",
+        "pdfPages": [
+          53
+        ],
+        "printedPages": [
+          52
+        ]
+      },
+      "appliesWhen": "Base ship matches: any starship, and PL is 8 or higher",
+      "notes": [
+        "Hit Dice — No change",
+        "Engines — Particle impulse engine, thrusters (tactical speed +1,000 feet)",
+        "Armor — Polymeric (hardness 30)",
+        "Defense systems — Advanced damage control, light fortification (25% chance to ignore a critical hit)",
+        "Sensors — Increase sensors by one class",
+        "Communications — No change",
+        "Weapons — No change",
+        "The starship heals 10 hit points per round. Weapons attacking it increase their threat range by 1."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Polymeric (hardness 30)"
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 30
+        },
+        {
+          "op": "set",
+          "target": "starship.engines",
+          "value": "Particle impulse engine, thrusters"
+        },
+        {
+          "op": "add",
+          "target": "starship.tacticalSpeedFeet",
+          "value": 1000
+        },
+        {
+          "op": "add",
+          "target": "starship.sensorClass",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "starship.hitPointRecoveryPerRound",
+          "value": 10
+        },
+        {
+          "op": "add",
+          "target": "attacker.weaponThreatRange",
+          "value": 1,
+          "when": "attacking a Living Starship"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.ticonderoga-class-fighter-carrier-template",
+      "name": "Ticonderoga-Class Fighter Carrier Template",
+      "kind": "rule",
+      "source": {
+        "section": "Ticonderoga-Class Fighter Carrier Template",
+        "pdfPages": [
+          53
+        ],
+        "printedPages": [
+          52
+        ]
+      },
+      "appliesWhen": "Base ship matches: any mediumweight or heavy starship, and PL is 8 or higher",
+      "notes": [
+        "Hit Dice — +50d20",
+        "Engines — No change",
+        "Armor — Neutronite (hardness 40)",
+        "Defense systems — Point-defense system",
+        "Sensors — Achilles (threat range +1)",
+        "Communications — Mass transceiver",
+        "Weapons — None listed",
+        "Convert half of cargo capacity to space for ultralight fighters, assault fighters or bombers."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Neutronite (hardness 40)"
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 40
+        },
+        {
+          "op": "add",
+          "target": "starship.hitDice",
+          "value": 50
+        },
+        {
+          "op": "add",
+          "target": "starship.weaponThreatRange",
+          "value": 1,
+          "when": "Achilles is active and its threat range bonus has not already been applied"
+        },
+        {
+          "op": "set",
+          "target": "starship.cargoCapacityFractionConvertedToHangar",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.aleerin-engineered-template",
+      "name": "Aleerin-Engineered Template",
+      "kind": "rule",
+      "source": {
+        "section": "Aleerin-Engineered Template",
+        "pdfPages": [
+          53
+        ],
+        "printedPages": [
+          52
+        ]
+      },
+      "appliesWhen": "Base ship matches: any starship, and PL is 8 or higher",
+      "notes": [
+        "Hit Dice — No change",
+        "Engines — Particle impulse engine, thrusters (tactical speed +1,000 feet)",
+        "Armor — Neutronite (hardness 40)",
+        "Defense systems — Improved autopilot system, light fortification (25% chance to ignore a critical hit), repair drones",
+        "Sensors — Improved targeting system, Achilles (threat range +1)",
+        "Communications — Drivesat comm array",
+        "Weapons — Two fire-linked maser cannons (18d8, range increment 6,000 feet). Replace a PL 6 or 7 fire-linked weapon system."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Neutronite (hardness 40)"
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 40
+        },
+        {
+          "op": "set",
+          "target": "starship.engines",
+          "value": "Particle impulse engine, thrusters"
+        },
+        {
+          "op": "add",
+          "target": "starship.tacticalSpeedFeet",
+          "value": 1000
+        },
+        {
+          "op": "add",
+          "target": "starship.weaponThreatRange",
+          "value": 1,
+          "when": "Achilles is active and its threat range bonus has not already been applied"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.dralasite-engineered-template",
+      "name": "Dralasite-Engineered Template",
+      "kind": "rule",
+      "source": {
+        "section": "Dralasite-Engineered Template",
+        "pdfPages": [
+          53
+        ],
+        "printedPages": [
+          52
+        ]
+      },
+      "appliesWhen": "Base ship matches: any starship, and PL is 7 or higher",
+      "notes": [
+        "Hit Dice — No change",
+        "Engines — Induction engine, thrusters (tactical speed +1,000 feet)",
+        "Armor — Cerametal (hardness 30)",
+        "Defense systems — Magnetic field, particle field, radiation shielding. The ship may exceed its normal defense system allotment by one.",
+        "Sensors — Increase sensors by one class",
+        "Communications — Mass transceiver",
+        "Weapons — Remove one weapon system.",
+        "The defense allotment may increase by one."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Cerametal (hardness 30)"
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 30
+        },
+        {
+          "op": "set",
+          "target": "starship.engines",
+          "value": "Induction engine, thrusters"
+        },
+        {
+          "op": "add",
+          "target": "starship.tacticalSpeedFeet",
+          "value": 1000
+        },
+        {
+          "op": "add",
+          "target": "starship.sensorClass",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "target": "starship.defenseSystemLimit",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "target": "starship.installedWeaponSystems",
+          "value": -1
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.fraal-engineered-template",
+      "name": "Fraal-Engineered Template",
+      "kind": "rule",
+      "source": {
+        "section": "Fraal-Engineered Template",
+        "pdfPages": [
+          53
+        ],
+        "printedPages": [
+          52
+        ]
+      },
+      "appliesWhen": "Base ship matches: any starship, and PL is 8 or higher",
+      "notes": [
+        "Hit Dice — No change",
+        "Engines — Gravitic redirector, thrusters (tactical speed +1,500 feet)",
+        "Armor — Ablative (hardness 40)",
+        "Defense systems — Advanced damage control (+2d10), magnetic field, repair drones",
+        "Sensors — Increase sensors by one class",
+        "Communications — Drive transceiver",
+        "Weapons — No change"
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Ablative (hardness 40)"
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 40
+        },
+        {
+          "op": "set",
+          "target": "starship.engines",
+          "value": "Gravitic redirector, thrusters"
+        },
+        {
+          "op": "add",
+          "target": "starship.tacticalSpeedFeet",
+          "value": 1500
+        },
+        {
+          "op": "add",
+          "target": "starship.sensorClass",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.tsa-engineered-template",
+      "name": "T’sa-Engineered Template",
+      "kind": "rule",
+      "source": {
+        "section": "T’sa-Engineered Template",
+        "pdfPages": [
+          53
+        ],
+        "printedPages": [
+          52
+        ]
+      },
+      "appliesWhen": "Base ship matches: any starship, and PL is 8 or higher",
+      "notes": [
+        "Hit Dice — +2d20",
+        "Engines — Inertial flux engine, thrusters (tactical speed +1,500 feet)",
+        "Armor — Deflective (hardness 20 against ballistic damage, 40 against all other attacks)",
+        "Defense systems — Advanced damage control (+2d10), improved autopilot system",
+        "Sensors — No change",
+        "Communications — Drivesat comm array",
+        "Weapons — No change"
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Deflective (hardness 20 against ballistic damage, 40 against all other attacks)"
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 20,
+          "when": "attack deals ballistic damage"
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 40,
+          "when": "attack does not deal ballistic damage"
+        },
+        {
+          "op": "add",
+          "target": "starship.hitDice",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "starship.engines",
+          "value": "Inertial flux engine, thrusters"
+        },
+        {
+          "op": "add",
+          "target": "starship.tacticalSpeedFeet",
+          "value": 1500
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.vrusk-engineered-template",
+      "name": "Vrusk-Engineered Template",
+      "kind": "rule",
+      "source": {
+        "section": "Vrusk-Engineered Template",
+        "pdfPages": [
+          54
+        ],
+        "printedPages": [
+          53
+        ]
+      },
+      "appliesWhen": "Base ship matches: any starship",
+      "notes": [
+        "Hit Dice — +5d20",
+        "Engines — Particle impulse engine, thrusters (tactical speed +1,000 feet)",
+        "Armor — Ablative (hardness 40)",
+        "Defense systems — Advanced damage control, improved autopilot system, radiation shielding, repair drones",
+        "Sensors — Improved targeting system, pilot assistance maneuvering software",
+        "Communications — Mass transceiver",
+        "Weapons — Two fire-linked plasma cannons (21d8, range increment 3,000 feet). Replace a PL 6 or 7 fire-linked weapon system."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Ablative (hardness 40)"
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 40
+        },
+        {
+          "op": "add",
+          "target": "starship.hitDice",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.engines",
+          "value": "Particle impulse engine, thrusters"
+        },
+        {
+          "op": "add",
+          "target": "starship.tacticalSpeedFeet",
+          "value": 1000
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "confirm progress level",
+          "reason": "The template heading omits an explicit progress level."
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.yazirian-engineered-template",
+      "name": "Yazirian-Engineered Template",
+      "kind": "rule",
+      "source": {
+        "section": "Yazirian-Engineered Template",
+        "pdfPages": [
+          54
+        ],
+        "printedPages": [
+          53
+        ]
+      },
+      "appliesWhen": "Base ship matches: any starship",
+      "notes": [
+        "Hit Dice — +4d20",
+        "Engines — Inertial flux engine, thrusters (tactical speed +1,500 feet)",
+        "Armor — Ablative (hardness 40)",
+        "Defense systems — Improved autopilot system, magnetic field, medium fortification (50% chance to ignore a critical hit), particle field",
+        "Sensors — Improved targeting system, Achilles (threat range +1), Daedalus (range +1,000 feet)",
+        "Communications — Drivesat comm array",
+        "Weapons — Two fire-linked heavy plasma cannons (27d8, range increment 4,000 feet) replace a PL 6 or 7 fire-linked weapon system. A plasma missile launcher (18d8, threat 19–20) replaces a PL 6 or 7 missile weapon."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.armor",
+          "value": "Ablative (hardness 40)"
+        },
+        {
+          "op": "set",
+          "target": "starship.hardness",
+          "value": 40
+        },
+        {
+          "op": "add",
+          "target": "starship.hitDice",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "starship.engines",
+          "value": "Inertial flux engine, thrusters"
+        },
+        {
+          "op": "add",
+          "target": "starship.tacticalSpeedFeet",
+          "value": 1500
+        },
+        {
+          "op": "add",
+          "target": "starship.weaponThreatRange",
+          "value": 1,
+          "when": "Achilles is active and its threat range bonus has not already been applied"
+        },
+        {
+          "op": "add",
+          "target": "starship.weaponRangeFeet",
+          "value": 1000,
+          "when": "Daedalus is active and its range bonus has not already been applied"
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "confirm progress level",
+          "reason": "The template heading omits an explicit progress level."
+        }
+      ]
+    }
+  ]
+}

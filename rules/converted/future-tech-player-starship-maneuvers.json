@@ -1,0 +1,675 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - D20 Future Tech.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Player starship maneuvers and expanded crew actions on physical PDF 39–41."
+  },
+  "records": [
+    {
+      "id": "future-tech.action.starship-afterburn",
+      "name": "Afterburn",
+      "kind": "action",
+      "source": {
+        "section": "Afterburn",
+        "pdfPages": [
+          39
+        ],
+        "printedPages": [
+          38
+        ]
+      },
+      "notes": [
+        "With afterburners, a pilot can make a DC 10 Pilot check during normal movement to gain the installed system’s tactical speed bonus. Without dedicated afterburners, a DC 15 Pilot check grants +500 feet (1 square) for the round. On a failed check using the latter method, the ship loses the benefit of one move action."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.afterburn.pilotDC",
+          "value": 10,
+          "when": "dedicated afterburners installed"
+        },
+        {
+          "op": "set",
+          "target": "starship.afterburn.pilotDC",
+          "value": 15,
+          "when": "no dedicated afterburners"
+        },
+        {
+          "op": "add",
+          "target": "starship.tacticalSpeedFeet",
+          "value": 500,
+          "when": "successful check without dedicated afterburners"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.action.starship-attack-run",
+      "name": "Attack Run",
+      "kind": "action",
+      "source": {
+        "section": "Attack Run",
+        "pdfPages": [
+          39
+        ],
+        "printedPages": [
+          38
+        ]
+      },
+      "notes": [
+        "An ultralight or light starship can attack-run a mediumweight, heavy or superheavy ship. The pilot makes a DC 20 Pilot check to enter the target’s square. Failure causes a normal collision. Success allows one free attack per gunner, including one for a pilot acting as sole gunner. The target may fire point defenses as a free action. The attacker leaves the target’s square at the end."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.attackRun.pilotDC",
+          "value": 20
+        },
+        {
+          "op": "grant",
+          "target": "starship.attackRun.freeAttacksPerGunner",
+          "value": 1,
+          "when": "Pilot check succeeds"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.action.starship-jinking",
+      "name": "Jinking",
+      "kind": "action",
+      "source": {
+        "section": "Jinking",
+        "pdfPages": [
+          39
+        ],
+        "printedPages": [
+          38
+        ]
+      },
+      "notes": [
+        "Make a Pilot check modified by ship type and size. The adjusted result grants the listed Defense bonus and applies the listed penalty to attack rolls from the jinking ship."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.table.starship-jinking-size",
+      "name": "Jinking size and type modifiers",
+      "kind": "table",
+      "source": {
+        "section": "Jinking size and type modifiers",
+        "pdfPages": [
+          39
+        ],
+        "printedPages": [
+          38
+        ]
+      },
+      "columns": [
+        "shipType",
+        "size",
+        "pilotCheckModifier"
+      ],
+      "rows": [
+        {
+          "shipType": "Superheavy",
+          "size": "Colossal",
+          "pilotCheckModifier": -16
+        },
+        {
+          "shipType": "Heavy",
+          "size": "Colossal",
+          "pilotCheckModifier": -8
+        },
+        {
+          "shipType": "Heavy",
+          "size": "Gargantuan",
+          "pilotCheckModifier": -4
+        },
+        {
+          "shipType": "Mediumweight",
+          "size": "Colossal",
+          "pilotCheckModifier": -2
+        },
+        {
+          "shipType": "Mediumweight",
+          "size": "Gargantuan",
+          "pilotCheckModifier": 0
+        },
+        {
+          "shipType": "Light",
+          "size": "Colossal",
+          "pilotCheckModifier": 2
+        },
+        {
+          "shipType": "Light",
+          "size": "Gargantuan",
+          "pilotCheckModifier": 8
+        },
+        {
+          "shipType": "Ultralight",
+          "size": "Colossal",
+          "pilotCheckModifier": 12
+        },
+        {
+          "shipType": "Ultralight",
+          "size": "Gargantuan",
+          "pilotCheckModifier": 16
+        },
+        {
+          "shipType": "Ultralight",
+          "size": "Huge",
+          "pilotCheckModifier": 20
+        },
+        {
+          "shipType": "Ultralight",
+          "size": "Large",
+          "pilotCheckModifier": 24
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future-tech.table.starship-jinking-results",
+      "name": "Jinking check results",
+      "kind": "table",
+      "source": {
+        "section": "Jinking check results",
+        "pdfPages": [
+          39
+        ],
+        "printedPages": [
+          38
+        ]
+      },
+      "columns": [
+        "pilotCheck",
+        "defenseBonus",
+        "attackPenalty"
+      ],
+      "rows": [
+        {
+          "pilotCheck": "Up to 9",
+          "defenseBonus": 2,
+          "attackPenalty": -4
+        },
+        {
+          "pilotCheck": "10–14",
+          "defenseBonus": 3,
+          "attackPenalty": -6
+        },
+        {
+          "pilotCheck": "15–19",
+          "defenseBonus": 4,
+          "attackPenalty": -8
+        },
+        {
+          "pilotCheck": "20–24",
+          "defenseBonus": 5,
+          "attackPenalty": -10
+        },
+        {
+          "pilotCheck": "25–29",
+          "defenseBonus": 6,
+          "attackPenalty": -12
+        },
+        {
+          "pilotCheck": "30–34",
+          "defenseBonus": 7,
+          "attackPenalty": -14
+        },
+        {
+          "pilotCheck": "35+",
+          "defenseBonus": 8,
+          "attackPenalty": -16
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future-tech.action.starship-sideswipe",
+      "name": "Sideswipe",
+      "kind": "action",
+      "source": {
+        "section": "Sideswipe",
+        "pdfPages": [
+          39,
+          40
+        ],
+        "printedPages": [
+          38,
+          39
+        ]
+      },
+      "notes": [
+        "Enter the target’s square during movement at no additional movement cost. Pilots make opposed Pilot checks. If the initiator succeeds, both ships take collision damage with a multiplier of one-quarter. The target pilot can make a DC 15 Reflex save to halve that damage for both ships. At the start of its next turn, the target pilot must make a DC 15 Pilot check or lose control. The continuation also lists a base sideswipe DC of 15 with relative size modifiers."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.sideswipe.collisionDamageMultiplier",
+          "value": 0.25
+        },
+        {
+          "op": "set",
+          "target": "starship.sideswipe.targetReflexDC",
+          "value": 15
+        },
+        {
+          "op": "set",
+          "target": "starship.sideswipe.targetControlPilotDC",
+          "value": 15
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "resolve initiating Pilot check",
+          "reason": "The starship text presents opposed checks and a modified fixed DC without explaining which controls."
+        },
+        {
+          "condition": "resolve collision damage on a failed check",
+          "reason": "Future Tech conditions collision damage on success. The Core vehicle rule also applies it on failure."
+        }
+      ]
+    },
+    {
+      "id": "future-tech.table.starship-sideswipe-dc",
+      "name": "Sideswipe DC modifiers",
+      "kind": "table",
+      "source": {
+        "section": "Sideswipe DC modifiers",
+        "pdfPages": [
+          40
+        ],
+        "printedPages": [
+          39
+        ]
+      },
+      "columns": [
+        "targetCondition",
+        "dcModifier"
+      ],
+      "rows": [
+        {
+          "targetCondition": "Each size category larger",
+          "dcModifier": -5
+        },
+        {
+          "targetCondition": "Each size category smaller",
+          "dcModifier": 5
+        }
+      ],
+      "notes": [
+        "The prose also mentions relative speed. The printed table gives only size modifiers. See the adjudication questions."
+      ]
+    },
+    {
+      "id": "future-tech.action.starship-complex-maneuver",
+      "name": "Commander — Complex Maneuver",
+      "kind": "action",
+      "source": {
+        "section": "Commander — Complex Maneuver",
+        "pdfPages": [
+          40
+        ],
+        "printedPages": [
+          39
+        ]
+      },
+      "notes": [
+        "As a full-round action, select a number of crewmembers equal to the commander’s Charisma bonus. A successful DC 15 Charisma check grants those crew a +2 competence bonus on skill checks. Attack rolls receive no bonus."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "crew.skillChecks",
+          "bonusType": "competence",
+          "value": 2,
+          "when": "selected crewmember and successful DC 15 Charisma check"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.action.starship-tactical-orders",
+      "name": "Commander — Tactical Orders",
+      "kind": "action",
+      "source": {
+        "section": "Commander — Tactical Orders",
+        "pdfPages": [
+          40
+        ],
+        "printedPages": [
+          39
+        ]
+      },
+      "notes": [
+        "As a full-round action, give either the ship +1 Defense or every gunner aboard +1 on attack rolls."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "starship.defense",
+          "value": 1,
+          "when": "Defense selected"
+        },
+        {
+          "op": "add",
+          "target": "crew.gunner.attack",
+          "value": 1,
+          "when": "gunner attacks selected"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.action.starship-perform-combat-maneuver",
+      "name": "Pilot or copilot — Perform Combat Maneuver",
+      "kind": "action",
+      "source": {
+        "section": "Pilot or copilot — Perform Combat Maneuver",
+        "pdfPages": [
+          40
+        ],
+        "printedPages": [
+          39
+        ]
+      },
+      "notes": [
+        "Perform one starship combat maneuver as a move action. The chosen maneuver supplies its own checks and handling."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.action.starship-cover-fire",
+      "name": "Gunner — Provide Cover Fire",
+      "kind": "action",
+      "source": {
+        "section": "Gunner — Provide Cover Fire",
+        "pdfPages": [
+          40
+        ],
+        "printedPages": [
+          39
+        ]
+      },
+      "notes": [
+        "As a full-round action, grant the ship +2 Defense against attacks by enemies within range of that gunner’s weapons."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "starship.defense",
+          "value": 2,
+          "when": "attacker is within range of the covering gunner’s weapon"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.action.starship-alert-with-sensors",
+      "name": "Sensor operator — Alert with Sensors",
+      "kind": "action",
+      "source": {
+        "section": "Sensor operator — Alert with Sensors",
+        "pdfPages": [
+          40
+        ],
+        "printedPages": [
+          39
+        ]
+      },
+      "notes": [
+        "As an attack action, make a DC 15 Computer Use check. Success grants +1 to the ship’s Defense for one round."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "starship.defense",
+          "value": 1,
+          "when": "successful DC 15 Computer Use check, for one round"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.action.starship-jam-targeting-data",
+      "name": "Sensor operator — Jam Targeting Data",
+      "kind": "action",
+      "source": {
+        "section": "Sensor operator — Jam Targeting Data",
+        "pdfPages": [
+          40
+        ],
+        "printedPages": [
+          39
+        ]
+      },
+      "notes": [
+        "As an attack action, make a DC 15 Computer Use check to negate the attacking ship’s targeting computer bonus on attack rolls."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "opposingStarship.targetingComputer.attackBonus",
+          "value": 0,
+          "when": "successful DC 15 Computer Use check"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.action.starship-jam-transmissions",
+      "name": "Sensor operator — Jam Transmissions",
+      "kind": "action",
+      "source": {
+        "section": "Sensor operator — Jam Transmissions",
+        "pdfPages": [
+          40
+        ],
+        "printedPages": [
+          39
+        ]
+      },
+      "notes": [
+        "As a full-round action, select a ship within sensor range. When that ship tries to transmit, its sensor operator must win an opposed Computer Use check against the jammer to transmit."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.action.starship-pinpoint-with-sensors",
+      "name": "Sensor operator — Pinpoint with Sensors",
+      "kind": "action",
+      "source": {
+        "section": "Sensor operator — Pinpoint with Sensors",
+        "pdfPages": [
+          40
+        ],
+        "printedPages": [
+          39
+        ]
+      },
+      "notes": [
+        "As an attack action, make a DC 15 Repair check to raise the targeting computer’s attack bonus by 2. Equipment that negates the targeting computer bonus also negates this bonus."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "starship.targetingComputer.attackBonus",
+          "value": 2,
+          "when": "successful DC 15 Repair check and targeting bonus is active"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.action.starship-angle-shields",
+      "name": "Engineer — Angle Shields",
+      "kind": "action",
+      "source": {
+        "section": "Engineer — Angle Shields",
+        "pdfPages": [
+          40
+        ],
+        "printedPages": [
+          39
+        ]
+      },
+      "notes": [
+        "With shields installed, make a DC 15 Computer Use check and choose one side to remove shielding from and another to reinforce. Hits on the exposed side bypass shields and hit normal HP. Hits on the reinforced side deal half damage. Restore normal coverage as a move action."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.shields.reinforcedSideDamageMultiplier",
+          "value": 0.5,
+          "when": "reinforced side is hit"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.action.starship-reroute-power",
+      "name": "Engineer — Reroute Power",
+      "kind": "action",
+      "source": {
+        "section": "Engineer — Reroute Power",
+        "pdfPages": [
+          40,
+          41
+        ],
+        "printedPages": [
+          39,
+          40
+        ]
+      },
+      "notes": [
+        "As a full-round action, make a DC 15 Computer Use check. On success, drain one system and boost one other system using the options below."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.reroutePower.computerUseDC",
+          "value": 15
+        }
+      ]
+    },
+    {
+      "id": "future-tech.table.starship-reroute-sources",
+      "name": "Reroute Power source options",
+      "kind": "table",
+      "source": {
+        "section": "Reroute Power source options",
+        "pdfPages": [
+          41
+        ],
+        "printedPages": [
+          40
+        ]
+      },
+      "columns": [
+        "system",
+        "effect"
+      ],
+      "rows": [
+        {
+          "system": "Defenses",
+          "effect": "Disable one defense system"
+        },
+        {
+          "system": "Engines",
+          "effect": "Tactical speed −500 feet (−1 square)"
+        },
+        {
+          "system": "FTL",
+          "effect": "Disable faster-than-light travel"
+        },
+        {
+          "system": "Minor systems",
+          "effect": "Disable one minor internal system"
+        },
+        {
+          "system": "Sensors",
+          "effect": "Disable sensors or targeting computer"
+        },
+        {
+          "system": "Shields",
+          "effect": "Remove half remaining shield HD, minimum 1 HD"
+        },
+        {
+          "system": "Weapons",
+          "effect": "Disable one weapons system. A battery counts as one system. Fire-linked weapons do not count as one system."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future-tech.table.starship-reroute-destinations",
+      "name": "Reroute Power destination options",
+      "kind": "table",
+      "source": {
+        "section": "Reroute Power destination options",
+        "pdfPages": [
+          41
+        ],
+        "printedPages": [
+          40
+        ]
+      },
+      "columns": [
+        "system",
+        "effect"
+      ],
+      "rows": [
+        {
+          "system": "Engines",
+          "effect": "Tactical speed +500 feet (+1 square)"
+        },
+        {
+          "system": "Shields",
+          "effect": "Add half remaining shield HD, minimum 1 HD"
+        },
+        {
+          "system": "Weapons",
+          "effect": "Add half the base damage to an energy weapon. For fire-linked weapons use half the linked weapons’ base damage rather than half the linked damage dice."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future-tech.action.starship-restore-system",
+      "name": "Engineer — Restore a System",
+      "kind": "action",
+      "source": {
+        "section": "Engineer — Restore a System",
+        "pdfPages": [
+          41
+        ],
+        "printedPages": [
+          40
+        ]
+      },
+      "notes": [
+        "Restore one system deactivated by an earlier Reroute Power action."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.action.starship-restore-shields",
+      "name": "Engineer — Restore Shields",
+      "kind": "action",
+      "source": {
+        "section": "Engineer — Restore Shields",
+        "pdfPages": [
+          41
+        ],
+        "printedPages": [
+          40
+        ]
+      },
+      "notes": [
+        "As an attack action, make a DC 15 Repair check. Restore shield Hit Dice equal to the engineer’s Intelligence bonus, capped at the shield’s normal maximum."
+      ],
+      "effects": []
+    }
+  ]
+}

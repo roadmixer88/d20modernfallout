@@ -1,0 +1,936 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - D20 Future Tech.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Player mecha combat and the Walking Tanks variant, physical PDF 63–67, before New Mecha Base Models."
+  },
+  "records": [
+    {
+      "id": "future-tech.rule.mecha-combat-basics",
+      "name": "New Mecha Combat Rules",
+      "kind": "rule",
+      "source": {
+        "section": "New Mecha Combat Rules",
+        "pdfPages": [
+          63
+        ],
+        "printedPages": [
+          62
+        ]
+      },
+      "notes": [
+        "Use character combat as the basis for mecha combat. Apply the supplemental mecha options below where they govern a particular action."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.action.mecha-copilot-fire-weapons",
+      "name": "Fire Weapons",
+      "kind": "action",
+      "source": {
+        "section": "Fire Weapons",
+        "pdfPages": [
+          64
+        ],
+        "printedPages": [
+          63
+        ]
+      },
+      "notes": [
+        "As an attack action, fire one of the mecha’s ranged weapons in the direction it faces. This uses the mecha’s existing attacks. Each ranged weapon can fire only once regardless of which crew member fires it. Delay the action to act simultaneously with the operator if that is needed to face the target."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.copilot.fireWeapons.actionType",
+          "value": "attack"
+        },
+        {
+          "op": "cap",
+          "target": "mecha.rangedWeapon.activationLimit",
+          "value": 1,
+          "when": "allocating attacks between operator and copilot"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.action.mecha-copilot-operate-sensors",
+      "name": "Operate Sensors",
+      "kind": "action",
+      "source": {
+        "section": "Operate Sensors",
+        "pdfPages": [
+          64
+        ],
+        "printedPages": [
+          63
+        ]
+      },
+      "notes": [
+        "As a move action, operate an installed sensor system to obtain information it normally provides. Make a Computer Use check using that system’s description."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.copilot.operateSensors.actionType",
+          "value": "move"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.action.mecha-copilot-aid-another",
+      "name": "Aid Another",
+      "kind": "action",
+      "source": {
+        "section": "Aid Another",
+        "pdfPages": [
+          64
+        ],
+        "printedPages": [
+          63
+        ]
+      },
+      "notes": [
+        "Use the standard Aid Another action. A successful DC 10 check with the appropriate skill gives the operator +2 on one check with that skill."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.copilot.aidAnother.skillDC",
+          "value": 10
+        },
+        {
+          "op": "add",
+          "target": "mecha.operator.skillCheck",
+          "value": 2,
+          "when": "DC 10 Aid Another check succeeds"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.action.mecha-copilot-emergency-repairs",
+      "name": "Emergency Repairs",
+      "kind": "action",
+      "source": {
+        "section": "Emergency Repairs",
+        "pdfPages": [
+          64
+        ],
+        "printedPages": [
+          63
+        ]
+      },
+      "notes": [
+        "As an attack action, make a DC 25 Repair check to restore a damaged or destroyed mounted system or item temporarily. It works for a number of rounds equal to the copilot’s Intelligence modifier, with a minimum of one round."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.copilot.emergencyRepairs.actionType",
+          "value": "attack"
+        },
+        {
+          "op": "set",
+          "target": "mecha.copilot.emergencyRepairs.repairDC",
+          "value": 25
+        },
+        {
+          "op": "set",
+          "target": "mecha.copilot.emergencyRepairs.minimumRounds",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "future-tech.action.mecha-copilot-boost-weapon-damage",
+      "name": "Boost Weapon Damage",
+      "kind": "action",
+      "source": {
+        "section": "Boost Weapon Damage",
+        "pdfPages": [
+          64
+        ],
+        "printedPages": [
+          63
+        ]
+      },
+      "notes": [
+        "As an attack action, make a DC 25 Computer Use check. On success, increase the damage dice of one mounted weapon by one step, such as d6 to d8, d8 to d10, or d10 to d12. The boost expires if the weapon is unused within one round. The action applies only to mounted weaponry."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.copilot.boostWeaponDamage.actionType",
+          "value": "attack"
+        },
+        {
+          "op": "set",
+          "target": "mecha.copilot.boostWeaponDamage.computerUseDC",
+          "value": 25
+        },
+        {
+          "op": "add",
+          "target": "mecha.mountedWeapon.damageDieSteps",
+          "value": 1,
+          "when": "successful boost and weapon used within one round"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.action.mecha-copilot-send-jam-communications",
+      "name": "Send/Jam Communications",
+      "kind": "action",
+      "source": {
+        "section": "Send/Jam Communications",
+        "pdfPages": [
+          64
+        ],
+        "printedPages": [
+          63
+        ]
+      },
+      "notes": [
+        "A copilot with a comm system can send a normal transmission as a free action. As a move action, attempt to jam another mecha within one mile. The jammer rolls Computer Use. Before the target mecha can transmit, its operator or a copilot must make a Computer Use check against a DC equal to that result."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.copilot.sendCommunications.actionType",
+          "value": "free"
+        },
+        {
+          "op": "set",
+          "target": "mecha.copilot.jamCommunications.actionType",
+          "value": "move"
+        },
+        {
+          "op": "set",
+          "target": "mecha.copilot.jamCommunications.rangeMiles",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "future-tech.action.mecha-copilot-provide-targeting-data",
+      "name": "Provide Targeting Data",
+      "kind": "action",
+      "source": {
+        "section": "Provide Targeting Data",
+        "pdfPages": [
+          64
+        ],
+        "printedPages": [
+          63
+        ]
+      },
+      "notes": [
+        "With a sensor system, spend a full-round action and make a DC 15 Computer Use check. On success the operator gains a +2 equipment bonus on attack rolls this round."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.copilot.provideTargetingData.actionType",
+          "value": "full-round"
+        },
+        {
+          "op": "set",
+          "target": "mecha.copilot.provideTargetingData.computerUseDC",
+          "value": 15
+        },
+        {
+          "op": "add",
+          "target": "mecha.operator.attack",
+          "value": 2,
+          "when": "check succeeds, this round",
+          "bonusType": "equipment"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.action.mecha-throw-large-objects",
+      "name": "Throwing Large Objects",
+      "kind": "action",
+      "source": {
+        "section": "Throwing Large Objects",
+        "pdfPages": [
+          64
+        ],
+        "printedPages": [
+          63
+        ]
+      },
+      "notes": [
+        "The mecha needs an empty hand and must be at least one size category larger than the object to throw it. The mecha can pick up an object of its own size but cannot throw it effectively in combat.",
+        "Pick up a stationary object with a move action. To grab a moving object, make a touch attack. If the object is a piloted vehicle, also make opposed Drive or Pilot checks as appropriate. The mecha must win to grab it. A vehicle that escapes continues moving normally.",
+        "Use the object’s range increment and make a ranged attack. The maximum is five increments, with −2 to the attack roll per increment beyond the first. On a hit, add the mecha’s Strength modifier to damage if the object is at least two size categories smaller than the mecha."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.throw.minimumSizeAdvantage",
+          "value": 1
+        },
+        {
+          "op": "cap",
+          "target": "mecha.throw.maximumRangeIncrements",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "mecha.throw.attackPenaltyPerAdditionalIncrement",
+          "value": -2
+        },
+        {
+          "op": "set",
+          "target": "mecha.throw.minimumSizeAdvantageForStrengthDamage",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "future-tech.table.mecha-throwing-large-objects",
+      "name": "Table 4-1 — Throwing Large Objects",
+      "kind": "table",
+      "source": {
+        "section": "Table 4-1 — Throwing Large Objects",
+        "pdfPages": [
+          64
+        ],
+        "printedPages": [
+          63
+        ]
+      },
+      "columns": [
+        "object",
+        "size",
+        "rangeIncrementFeet",
+        "damage"
+      ],
+      "rows": [
+        {
+          "object": "Large mecha",
+          "size": "Large",
+          "rangeIncrementFeet": 30,
+          "damage": "6d6"
+        },
+        {
+          "object": "Motorcycle",
+          "size": "Large",
+          "rangeIncrementFeet": 30,
+          "damage": "4d6"
+        },
+        {
+          "object": "Small car",
+          "size": "Large",
+          "rangeIncrementFeet": 30,
+          "damage": "5d6"
+        },
+        {
+          "object": "Stone/concrete fragment",
+          "size": "Large",
+          "rangeIncrementFeet": 35,
+          "damage": "5d6"
+        },
+        {
+          "object": "Street lamp",
+          "size": "Large",
+          "rangeIncrementFeet": 35,
+          "damage": "4d6"
+        },
+        {
+          "object": "Huge mecha",
+          "size": "Huge",
+          "rangeIncrementFeet": 60,
+          "damage": "9d6"
+        },
+        {
+          "object": "Standard car or van",
+          "size": "Huge",
+          "rangeIncrementFeet": 60,
+          "damage": "8d6"
+        },
+        {
+          "object": "Stone/concrete chunk",
+          "size": "Huge",
+          "rangeIncrementFeet": 65,
+          "damage": "8d6"
+        },
+        {
+          "object": "Telephone pole",
+          "size": "Huge",
+          "rangeIncrementFeet": 70,
+          "damage": "8d6"
+        },
+        {
+          "object": "Helicopter or airplane",
+          "size": "Gargantuan",
+          "rangeIncrementFeet": 130,
+          "damage": "11d6"
+        },
+        {
+          "object": "Gargantuan mecha",
+          "size": "Gargantuan",
+          "rangeIncrementFeet": 120,
+          "damage": "12d6"
+        },
+        {
+          "object": "Tank",
+          "size": "Gargantuan",
+          "rangeIncrementFeet": 120,
+          "damage": "12d6"
+        },
+        {
+          "object": "Yacht",
+          "size": "Gargantuan",
+          "rangeIncrementFeet": 140,
+          "damage": "10d6"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.action.mecha-sunder-equipment",
+      "name": "Sundering Mecha Equipment",
+      "kind": "action",
+      "source": {
+        "section": "Sundering Mecha Equipment",
+        "pdfPages": [
+          65
+        ],
+        "printedPages": [
+          64
+        ]
+      },
+      "notes": [
+        "Declare which equipment you will target and make a normal attack against it. Equipment mounted in the torso or back cannot be separately sundered. Attacking it uses the ordinary mecha target.",
+        "Equipment Defense equals the base from Table 4-2 + mecha armor bonus + pilot Dexterity modifier + pilot class Defense bonus + miscellaneous equipment Defense modifiers. Fighting defensively and similar pilot Defense adjustments carry over. Omit the armor bonus for held objects and touch attacks.",
+        "On a hit, subtract the hardness of the target’s superstructure material. Equipment stops working at half its hit points and is destroyed at 0. Typical equipment HP are Large 30, Huge 60, Gargantuan 90 and Colossal 120, based on the carrying mecha’s size. Fragile parts may have half, and sturdy parts may have double. Equipment damage does not decrease the mecha’s hit points."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.equipment.damageThresholdFraction",
+          "value": 0.5
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipment.destructionThresholdHP",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipment.normalHP",
+          "value": 30,
+          "when": "Large mecha"
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipment.normalHP",
+          "value": 60,
+          "when": "Huge mecha"
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipment.normalHP",
+          "value": 90,
+          "when": "Gargantuan mecha"
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipment.normalHP",
+          "value": 120,
+          "when": "Colossal mecha"
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipment.hpFraction",
+          "value": 0.5,
+          "when": "fragile equipment at GM discretion"
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipment.hpFraction",
+          "value": 2,
+          "when": "sturdy equipment at GM discretion"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.table.mecha-equipment-base-defense",
+      "name": "Table 4-2 — Mecha Equipment Base Defense",
+      "kind": "table",
+      "source": {
+        "section": "Table 4-2 — Mecha Equipment Base Defense",
+        "pdfPages": [
+          65
+        ],
+        "printedPages": [
+          64
+        ]
+      },
+      "columns": [
+        "slot",
+        "large",
+        "huge",
+        "gargantuan",
+        "colossal"
+      ],
+      "rows": [
+        {
+          "slot": "Helmet",
+          "large": 11,
+          "huge": 10,
+          "gargantuan": 9,
+          "colossal": 8
+        },
+        {
+          "slot": "Visor",
+          "large": 12,
+          "huge": 11,
+          "gargantuan": 10,
+          "colossal": 9
+        },
+        {
+          "slot": "Cranium",
+          "large": 12,
+          "huge": 11,
+          "gargantuan": 10,
+          "colossal": 9
+        },
+        {
+          "slot": "Arms",
+          "large": 10,
+          "huge": 9,
+          "gargantuan": 8,
+          "colossal": 6
+        },
+        {
+          "slot": "Hands",
+          "large": 11,
+          "huge": 10,
+          "gargantuan": 9,
+          "colossal": 8
+        },
+        {
+          "slot": "Shoulders",
+          "large": 10,
+          "huge": 9,
+          "gargantuan": 8,
+          "colossal": 6
+        },
+        {
+          "slot": "Belt",
+          "large": 12,
+          "huge": 11,
+          "gargantuan": 10,
+          "colossal": 9
+        },
+        {
+          "slot": "Legs",
+          "large": 10,
+          "huge": 9,
+          "gargantuan": 8,
+          "colossal": 6
+        },
+        {
+          "slot": "Boots",
+          "large": 11,
+          "huge": 10,
+          "gargantuan": 9,
+          "colossal": 8
+        }
+      ]
+    },
+    {
+      "id": "future-tech.action.mecha-damage-equipment-slot",
+      "name": "Damaging Equipment Slots",
+      "kind": "action",
+      "source": {
+        "section": "Damaging Equipment Slots",
+        "pdfPages": [
+          65
+        ],
+        "printedPages": [
+          64
+        ]
+      },
+      "notes": [
+        "Target an empty slot or one holding destroyed equipment. Use the Defense of equipment installed in that slot. On a hit, roll normal damage and subtract superstructure hardness.",
+        "Each slot has 10% of the mecha’s maximum HP. Half of all post-hardness damage dealt to a slot is also dealt to the mecha’s HP. The slot becomes damaged at half HP and destroyed at 0."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlot.maximumHpFraction",
+          "value": 0.1
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlot.damageFractionPassedToMecha",
+          "value": 0.5
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlot.damagedThresholdFraction",
+          "value": 0.5
+        },
+        {
+          "op": "set",
+          "target": "mecha.equipmentSlot.destroyedThresholdHP",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.mecha-limb-loss-and-replacement",
+      "name": "Blowing off Limbs",
+      "kind": "rule",
+      "source": {
+        "section": "Blowing off Limbs",
+        "pdfPages": [
+          65
+        ],
+        "printedPages": [
+          64
+        ]
+      },
+      "notes": [
+        "A limb falls off when all of its slots are destroyed. For an arm, destroy all its arm and hand slots plus one shoulder slot. For a leg, destroy all its leg and boot slots plus one belt slot. Equipment on the lost limb is destroyed. Loss of a leg causes the mecha to fall and prevents movement until replacement.",
+        "A replacement limb has purchase DC equal to half the mecha’s total purchase DC. Installation requires 24 hours and a DC 35 Craft (mechanical) check. The replacement has the original slots. Purchase and install equipment separately."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.replacementLimb.purchaseDCFraction",
+          "value": 0.5
+        },
+        {
+          "op": "set",
+          "target": "mecha.replacementLimb.installationHours",
+          "value": 24
+        },
+        {
+          "op": "set",
+          "target": "mecha.replacementLimb.craftMechanicalDC",
+          "value": 35
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.mecha-disabled-destroyed",
+      "name": "Disabled/Destroyed Mecha",
+      "kind": "rule",
+      "source": {
+        "section": "Disabled/Destroyed Mecha",
+        "pdfPages": [
+          65,
+          66
+        ],
+        "printedPages": [
+          64,
+          65
+        ]
+      },
+      "notes": [
+        "A mecha becomes disabled when its bonus HP run out. Until repaired, the pilot cannot operate its systems, move it normally or make attacks in it. The pilot can still eject if an escape pod is present or exit the cockpit and fight normally.",
+        "When its bonus HP run out, there is a 10% chance of toxic fumes in the cockpit and a 20% chance of cockpit fire. Use Core cyanogen gas and fire rules.",
+        "If an attack that deals at least 50 damage after hardness depletes the bonus HP, the mecha explodes 1d4 rounds later. The pilot, copilots and passengers take 12d6 damage. Characters, vehicles and objects within 60 feet take 10d6 damage, Reflex DC 15 for half. An individual power core can specify more damage or a greater radius."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.disabled.bonusHPThreshold",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "mecha.disabled.cockpitToxicFumesPercent",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "mecha.disabled.cockpitFirePercent",
+          "value": 20
+        },
+        {
+          "op": "set",
+          "target": "mecha.explosion.minimumTriggeringPostHardnessDamage",
+          "value": 50
+        },
+        {
+          "op": "set",
+          "target": "mecha.explosion.delayRounds",
+          "value": "1d4"
+        },
+        {
+          "op": "set",
+          "target": "mecha.explosion.occupantDamage",
+          "value": "12d6"
+        },
+        {
+          "op": "set",
+          "target": "mecha.explosion.radiusFeet",
+          "value": 60
+        },
+        {
+          "op": "set",
+          "target": "mecha.explosion.radiusDamage",
+          "value": "10d6"
+        },
+        {
+          "op": "set",
+          "target": "mecha.explosion.radiusReflexDCHalf",
+          "value": 15
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.mecha-as-walking-tanks",
+      "name": "Mecha as Walking Tanks",
+      "kind": "rule",
+      "source": {
+        "section": "Mecha as Walking Tanks",
+        "pdfPages": [
+          66,
+          67
+        ],
+        "printedPages": [
+          65,
+          66
+        ]
+      },
+      "notes": [
+        "This optional variant gives a mecha its own base Strength, Dexterity, hit points and Defense, keyed to its size. It still uses character combat. Size, superstructure, armor, armor penalty, speed, hardness, fighting space and reach carry over.",
+        "**Strength and Dexterity.** Add the mecha’s Strength bonus from size and equipment to its base Strength. Add the pilot’s Dexterity bonus to the mecha’s base Dexterity. Set Constitution equal to the mecha’s final Strength. Intelligence, Wisdom and Charisma come from the pilot. The Tempest example below prints Dexterity 6 for a Gargantuan mecha with a Dexterity 12 pilot. The written formula yields 7.",
+        "**Hit points and Defense.** Add the bonus hit points from size and equipment to its base HP. Defense uses the base value, the mecha’s armor bonus, and the pilot’s Dexterity modifier and class Defense bonus.",
+        "**Initiative and attacks.** For initiative, combine the Dexterity penalty based on the mecha’s base Dexterity score and the pilot’s initiative modifier. For attacks, use the mecha’s Strength and Dexterity modifiers, the pilot’s base attack bonus, and equipment modifiers. Apply the mecha’s targeting bonus to ranged attacks only.",
+        "**Saves.** Fortitude uses the mecha’s Strength bonus. Reflex and Will use the pilot’s saves, with the mecha’s Dexterity modifying Reflex."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.ability.str",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "ref": "mecha.baseStrength"
+              },
+              {
+                "ref": "mecha.strengthBonus"
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "mecha.ability.dex",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "ref": "mecha.baseDexterity"
+              },
+              {
+                "ref": "mecha.pilot.dexterityBonus"
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "mecha.ability.con",
+          "value": {
+            "ref": "mecha.ability.str"
+          }
+        },
+        {
+          "op": "set",
+          "target": "mecha.ability.int",
+          "value": {
+            "ref": "mecha.pilot.ability.int"
+          }
+        },
+        {
+          "op": "set",
+          "target": "mecha.ability.wis",
+          "value": {
+            "ref": "mecha.pilot.ability.wis"
+          }
+        },
+        {
+          "op": "set",
+          "target": "mecha.ability.cha",
+          "value": {
+            "ref": "mecha.pilot.ability.cha"
+          }
+        },
+        {
+          "op": "set",
+          "target": "mecha.maximumHP",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "ref": "mecha.baseHP"
+              },
+              {
+                "ref": "mecha.bonusHP"
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "mecha.defense",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "ref": "mecha.baseDefense"
+              },
+              {
+                "ref": "mecha.armorDefenseBonus"
+              },
+              {
+                "ref": "mecha.pilot.dexterityModifier"
+              },
+              {
+                "ref": "mecha.pilot.classDefenseBonus"
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "mecha.initiative",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "ref": "mecha.baseDexterityModifier"
+              },
+              {
+                "ref": "mecha.pilot.initiativeModifier"
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "mecha.save.fortitude",
+          "value": {
+            "ref": "mecha.strengthModifier"
+          }
+        },
+        {
+          "op": "set",
+          "target": "mecha.save.reflex",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "ref": "mecha.pilot.save.reflex"
+              },
+              {
+                "ref": "mecha.dexterityModifier"
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "mecha.save.will",
+          "value": {
+            "ref": "mecha.pilot.save.will"
+          }
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "walking tank Dexterity conflicts with the Tempest example",
+          "reason": "Table 4-3 gives Gargantuan base Dexterity 6. The rule adds the pilot Dexterity bonus (+1 with Dexterity 12), while the example prints Dexterity 6."
+        }
+      ]
+    },
+    {
+      "id": "future-tech.table.mecha-vehicle-base-stats",
+      "name": "Table 4-3 — Mecha as Vehicles",
+      "kind": "table",
+      "source": {
+        "section": "Table 4-3 — Mecha as Vehicles",
+        "pdfPages": [
+          67
+        ],
+        "printedPages": [
+          66
+        ]
+      },
+      "columns": [
+        "size",
+        "baseStrength",
+        "baseDexterity",
+        "baseDefense",
+        "hitPoints"
+      ],
+      "rows": [
+        {
+          "size": "Colossal",
+          "baseStrength": 36,
+          "baseDexterity": 2,
+          "baseDefense": 2,
+          "hitPoints": 240
+        },
+        {
+          "size": "Gargantuan",
+          "baseStrength": 30,
+          "baseDexterity": 6,
+          "baseDefense": 6,
+          "hitPoints": 120
+        },
+        {
+          "size": "Huge",
+          "baseStrength": 24,
+          "baseDexterity": 10,
+          "baseDefense": 8,
+          "hitPoints": 40
+        },
+        {
+          "size": "Large",
+          "baseStrength": 18,
+          "baseDexterity": 10,
+          "baseDefense": 9,
+          "hitPoints": 20
+        }
+      ]
+    },
+    {
+      "id": "future-tech.reference.mecha-tempest-walking-tank-example",
+      "name": "Tempest walking tank example (PL 7)",
+      "kind": "reference",
+      "source": {
+        "section": "Tempest walking tank example (PL 7)",
+        "pdfPages": [
+          67
+        ],
+        "printedPages": [
+          66
+        ]
+      },
+      "notes": [
+        "The pilot has base attack +2, class Defense +4, base Reflex +3 and base Will +1. Pilot ability scores are Str 10, Dex 12, Con 11, Int 14, Wis 12 and Cha 13.",
+        "The Gargantuan Tempest has 570 HP, initiative −1, speed 50 feet, fly speed 150 feet (average), Defense 23, touch 9, flat-footed 21, BAB +2, grapple +24, fighting space 20 by 20 feet, reach 15 feet, Fort +22, Ref +2, Will +2, AP 14, Str 54, Dex 6, Con 54, Int 14, Wis 12 and Cha 13.",
+        "Printed attacks are +27 melee (2d8+22 for the slam or 6d10+22 for the XJ-A Python electrowhip) and +4 ranged (12d6 for the Tsunami 480 plasma cannon, 15d6 for M–87 Talon missiles, or by weapon).",
+        "Standard equipment includes a pilot cockpit (torso and belt), Mark III Oracle targeting system (visor), Class IV sensors (cranium), jet-assist wings (back), Tsunami 480 plasma cannon (left hand, left shoulder and helmet), Bulwark tactical shield (left arm), M–87 Talon missile launcher (right shoulder), four M–87 Talon missiles (right arm), XJ-A Python electrowhip (right hand), HV–5 Haven escape pod (torso), life support (left leg), thruster boots (boots), a 50-HP structural enhancement (one slot equivalent) and a communications system (no slots)."
+      ],
+      "effects": []
+    }
+  ]
+}

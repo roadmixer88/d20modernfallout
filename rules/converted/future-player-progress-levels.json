@@ -1,0 +1,216 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Future.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Player-facing introduction, Progress Level descriptors, and purchase adjustments from physical PDF 5–8."
+  },
+  "records": [
+    {
+      "id": "future.table.progress-levels",
+      "name": "Progress Levels",
+      "kind": "table",
+      "source": {
+        "section": "Progress Levels",
+        "pdfPages": [
+          6,
+          7,
+          8
+        ],
+        "printedPages": [
+          5,
+          6,
+          7
+        ]
+      },
+      "columns": [
+        "progressLevel",
+        "name",
+        "notes"
+      ],
+      "rows": [
+        {
+          "progressLevel": 0,
+          "name": "Stone Age",
+          "notes": "Fire, early agriculture, simple tools and travel"
+        },
+        {
+          "progressLevel": 1,
+          "name": "Bronze/Iron Age",
+          "notes": "Metal tools, cities, trade and seafaring"
+        },
+        {
+          "progressLevel": 2,
+          "name": "Middle Ages",
+          "notes": "Developed metallurgy, printing, agriculture and navigation"
+        },
+        {
+          "progressLevel": 3,
+          "name": "Age of Reason",
+          "notes": "Experimental science, trade expansion and early industrial change"
+        },
+        {
+          "progressLevel": 4,
+          "name": "Industrial Age",
+          "notes": "Mechanized industry, railways, telecommunications and powered transport"
+        },
+        {
+          "progressLevel": 5,
+          "name": "Information Age",
+          "notes": "Computers, satellite communication, fission power and early space travel"
+        },
+        {
+          "progressLevel": 6,
+          "name": "Fusion Age",
+          "notes": "Fusion power, advanced computing, space settlements and early gravity technology"
+        },
+        {
+          "progressLevel": 7,
+          "name": "Gravity Age",
+          "notes": "Gravity induction, interstellar travel, powered armor and early energy weapons"
+        },
+        {
+          "progressLevel": 8,
+          "name": "Energy Age",
+          "notes": "Miniaturized induction, force screens and advanced energy weapons"
+        },
+        {
+          "progressLevel": 9,
+          "name": "PL 9 and higher",
+          "notes": "Technology beyond reliable prediction, potentially including time or space manipulation"
+        }
+      ],
+      "notes": [
+        "The final row covers Progress Level 9 and higher, without separate numerical bands above 9."
+      ]
+    },
+    {
+      "id": "future.rule.cross-progress-level-purchase",
+      "name": "Purchasing Items of Lower or Higher Progress Level",
+      "kind": "rule",
+      "source": {
+        "section": "Purchasing Items of Lower or Higher Progress Level sidebar",
+        "pdfPages": [
+          6
+        ],
+        "printedPages": [
+          5
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": {
+            "op": "multiply",
+            "args": [
+              2,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "ref": "item.progressLevel"
+                  },
+                  {
+                    "op": "multiply",
+                    "args": [
+                      -1,
+                      {
+                        "ref": "market.progressLevel"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "ref": "market.usesProgressLevelPricing"
+              },
+              {
+                "op": "lt",
+                "args": [
+                  {
+                    "op": "sum",
+                    "args": [
+                      {
+                        "ref": "item.progressLevel"
+                      },
+                      {
+                        "op": "multiply",
+                        "args": [
+                          -1,
+                          {
+                            "ref": "market.progressLevel"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  0
+                ]
+              },
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "ref": "item.valuableAntique"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 5,
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "ref": "market.usesProgressLevelPricing"
+              },
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "sum",
+                    "args": [
+                      {
+                        "ref": "item.progressLevel"
+                      },
+                      {
+                        "op": "multiply",
+                        "args": [
+                          -1,
+                          {
+                            "ref": "market.progressLevel"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  1
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "notes": [
+        "The GM decides campaign availability and whether to use these adjustments. Progress Level more than one above the market’s level is ordinarily unavailable unless the GM expressly permits it. Valuable antiques are exempt from the lower-level discount."
+      ]
+    }
+  ]
+}

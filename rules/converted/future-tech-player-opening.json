@@ -1,0 +1,3263 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - D20 Future Tech.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Physical PDF pp5–15: introduction, universal gear gadgets/flaws, opening Progress Level 6 equipment tables and in-scope item effects."
+  },
+  "records": [
+    {
+      "id": "future-tech.equipment.weapon-gadget-automated",
+      "name": "Automated",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          7
+        ],
+        "printedPages": [
+          6
+        ]
+      },
+      "description": "Watch a chosen 10-ft. square and attack visually detected entrants. Treat the item’s Spot modifier as +0. Each repeat replaces a crew member.",
+      "purchaseDCModifier": 3,
+      "restriction": "Mounted ranged weapon",
+      "repeatable": true,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 3
+        }
+      ],
+      "modificationType": "weapon-gadget"
+    },
+    {
+      "id": "future-tech.equipment.weapon-gadget-concealable",
+      "name": "Concealable",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          7,
+          8
+        ],
+        "printedPages": [
+          6,
+          7
+        ]
+      },
+      "description": "Operate from within another object. Close scrutiny or use reveals it.",
+      "purchaseDCModifier": 2,
+      "restriction": "Weapon no larger than host item",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        }
+      ],
+      "modificationType": "weapon-gadget"
+    },
+    {
+      "id": "future-tech.equipment.weapon-gadget-electrified",
+      "name": "Electrified",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          8
+        ],
+        "printedPages": [
+          7
+        ]
+      },
+      "description": "Deal +4d6 electricity on a successful hit.",
+      "purchaseDCModifier": 2,
+      "restriction": "Melee weapon",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        }
+      ],
+      "modificationType": "weapon-gadget"
+    },
+    {
+      "id": "future-tech.equipment.weapon-gadget-extended-range",
+      "name": "Extended Range",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          8
+        ],
+        "printedPages": [
+          7
+        ]
+      },
+      "description": "Double range.",
+      "purchaseDCModifier": 2,
+      "restriction": "Ranged weapon",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "weapon.rangeIncrement",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "weapon.rangeIncrement.beforeModification"
+              },
+              2
+            ]
+          }
+        }
+      ],
+      "modificationType": "weapon-gadget"
+    },
+    {
+      "id": "future-tech.equipment.weapon-gadget-grappling-sheath",
+      "name": "Grappling Sheath",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          8
+        ],
+        "printedPages": [
+          7
+        ]
+      },
+      "description": "For in-game deviation, within one range increment choose a corner. At 2–3 increments use the 1–5 ft. diagram, and at 4–5 use the 6–10 ft. diagram. A placed item requires a Strength DC 20 check to dislodge and may trigger under its game rule.",
+      "purchaseDCModifier": 2,
+      "restriction": "Grenade or mine",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        }
+      ],
+      "modificationType": "weapon-gadget"
+    },
+    {
+      "id": "future-tech.equipment.weapon-gadget-improved-accuracy",
+      "name": "Improved Accuracy",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          8
+        ],
+        "printedPages": [
+          7
+        ]
+      },
+      "description": "+1 equipment bonus on attack rolls per selection.",
+      "purchaseDCModifier": 2,
+      "restriction": "Ranged weapon",
+      "repeatable": true,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": 1,
+          "bonusType": "equipment"
+        }
+      ],
+      "modificationType": "weapon-gadget"
+    },
+    {
+      "id": "future-tech.equipment.weapon-gadget-improved-damage",
+      "name": "Improved Damage",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          8
+        ],
+        "printedPages": [
+          7
+        ]
+      },
+      "description": "Add +1 damage.",
+      "purchaseDCModifier": 2,
+      "restriction": "Ranged weapon",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "weapon.damage.flat",
+          "value": 1
+        }
+      ],
+      "modificationType": "weapon-gadget"
+    },
+    {
+      "id": "future-tech.equipment.weapon-gadget-improved-stopping-power",
+      "name": "Improved Stopping Power",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          8
+        ],
+        "printedPages": [
+          7
+        ]
+      },
+      "description": "Add one die to the damage dice pool.",
+      "purchaseDCModifier": 10,
+      "restriction": "Ranged weapon",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 10
+        },
+        {
+          "op": "add",
+          "target": "weapon.damage.diceCount",
+          "value": 1
+        }
+      ],
+      "modificationType": "weapon-gadget"
+    },
+    {
+      "id": "future-tech.equipment.weapon-gadget-motion-sensitive",
+      "name": "Motion-Sensitive",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          8
+        ],
+        "printedPages": [
+          7
+        ]
+      },
+      "description": "Watch a chosen 10-ft. square and attack an eligible target moving faster than 5 ft. per round.",
+      "purchaseDCModifier": 4,
+      "restriction": "Grenade, mine or automated ranged weapon",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 4
+        }
+      ],
+      "modificationType": "weapon-gadget"
+    },
+    {
+      "id": "future-tech.equipment.weapon-gadget-plastic",
+      "name": "Plastic",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          8
+        ],
+        "printedPages": [
+          7
+        ]
+      },
+      "description": "Undetectable by metal detection, visible on X-rays, hardness 2 and half normal HP.",
+      "purchaseDCModifier": 1,
+      "restriction": "Any weapon",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "weapon.hardness",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "weapon.hitPoints",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "weapon.hitPoints.beforeModification"
+              },
+              0.5
+            ]
+          }
+        }
+      ],
+      "modificationType": "weapon-gadget"
+    },
+    {
+      "id": "future-tech.equipment.weapon-gadget-reduced-weight",
+      "name": "Reduced Weight",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          8
+        ],
+        "printedPages": [
+          7
+        ]
+      },
+      "description": "Reduce weight by 25%.",
+      "purchaseDCModifier": 2,
+      "restriction": "Any weapon",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "weapon.weightPounds",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "weapon.weightPounds.beforeModification"
+              },
+              0.75
+            ]
+          }
+        }
+      ],
+      "modificationType": "weapon-gadget"
+    },
+    {
+      "id": "future-tech.equipment.weapon-gadget-sound-activated",
+      "name": "Sound-Activated",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          8
+        ],
+        "printedPages": [
+          7
+        ]
+      },
+      "description": "Watch a chosen 10-ft. square and respond only to audible targets. Use Listen modifier +0 against Move Silently.",
+      "purchaseDCModifier": 4,
+      "restriction": "Grenade, mine or automated ranged weapon",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 4
+        }
+      ],
+      "modificationType": "weapon-gadget"
+    },
+    {
+      "id": "future-tech.equipment.weapon-gadget-thermal-targeting",
+      "name": "Thermal Targeting",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          8,
+          9
+        ],
+        "printedPages": [
+          7,
+          8
+        ]
+      },
+      "description": "+2 circumstance attack bonus against the chosen temperature band and −4 against others. Changing the band is a full-round action.",
+      "purchaseDCModifier": 3,
+      "restriction": "Grenade, mine or automated ranged weapon",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 3
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": 2,
+          "bonusType": "circumstance",
+          "when": {
+            "ref": "attack.targetMatchesThermalBand"
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -4,
+          "when": {
+            "op": "not",
+            "args": [
+              {
+                "ref": "attack.targetMatchesThermalBand"
+              }
+            ]
+          }
+        }
+      ],
+      "modificationType": "weapon-gadget",
+      "tableRef": "future-tech.table.thermal-targeting-bands"
+    },
+    {
+      "id": "future-tech.equipment.weapon-gadget-voice-activated",
+      "name": "Voice-Activated",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          9
+        ],
+        "printedPages": [
+          8
+        ]
+      },
+      "description": "Switch modes by voice as a free action even without holding the item. The optional voice-recognition version is +4 DC and accepts only its registered owner.",
+      "purchaseDCModifier": 2,
+      "restriction": "Ranged weapon",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        }
+      ],
+      "modificationType": "weapon-gadget",
+      "alternatePurchaseDCModifier": 4
+    },
+    {
+      "id": "future-tech.equipment.weapon-flaw-decreased-range",
+      "name": "Decreased Range",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon flaws",
+        "pdfPages": [
+          9
+        ],
+        "printedPages": [
+          8
+        ]
+      },
+      "description": "Halve range.",
+      "purchaseDCModifier": -2,
+      "restriction": "Ranged weapon",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -2
+        },
+        {
+          "op": "set",
+          "target": "weapon.rangeIncrement",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "weapon.rangeIncrement.beforeModification"
+              },
+              0.5
+            ]
+          }
+        }
+      ],
+      "modificationType": "weapon-flaw"
+    },
+    {
+      "id": "future-tech.equipment.weapon-flaw-disposable",
+      "name": "Disposable",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon flaws",
+        "pdfPages": [
+          9
+        ],
+        "printedPages": [
+          8
+        ]
+      },
+      "description": "Cannot be reloaded.",
+      "purchaseDCModifier": -2,
+      "restriction": "Ranged weapon",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -2
+        },
+        {
+          "op": "set",
+          "target": "weapon.canReload",
+          "value": false
+        }
+      ],
+      "modificationType": "weapon-flaw"
+    },
+    {
+      "id": "future-tech.equipment.weapon-flaw-increased-size",
+      "name": "Increased Size",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon flaws",
+        "pdfPages": [
+          9
+        ],
+        "printedPages": [
+          8
+        ]
+      },
+      "description": "Increase size by one category.",
+      "purchaseDCModifier": -2,
+      "restriction": "Any weapon",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "weapon.size.step",
+          "value": 1
+        }
+      ],
+      "modificationType": "weapon-flaw"
+    },
+    {
+      "id": "future-tech.equipment.weapon-flaw-increased-weight",
+      "name": "Increased Weight",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon flaws",
+        "pdfPages": [
+          9
+        ],
+        "printedPages": [
+          8
+        ]
+      },
+      "description": "Increase weight by 50%.",
+      "purchaseDCModifier": -2,
+      "restriction": "Any weapon",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -2
+        },
+        {
+          "op": "set",
+          "target": "weapon.weightPounds",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "weapon.weightPounds.beforeModification"
+              },
+              1.5
+            ]
+          }
+        }
+      ],
+      "modificationType": "weapon-flaw"
+    },
+    {
+      "id": "future-tech.equipment.weapon-flaw-reduced-accuracy",
+      "name": "Reduced Accuracy",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon flaws",
+        "pdfPages": [
+          9
+        ],
+        "printedPages": [
+          8
+        ]
+      },
+      "description": "−1 on attack rolls per selection.",
+      "purchaseDCModifier": -2,
+      "restriction": "Ranged weapon",
+      "repeatable": true,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -1
+        }
+      ],
+      "modificationType": "weapon-flaw"
+    },
+    {
+      "id": "future-tech.equipment.weapon-flaw-reduced-damage",
+      "name": "Reduced Damage",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon flaws",
+        "pdfPages": [
+          9
+        ],
+        "printedPages": [
+          8
+        ]
+      },
+      "description": "−1 damage.",
+      "purchaseDCModifier": -2,
+      "restriction": "Ranged weapon",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "weapon.damage.flat",
+          "value": -1
+        }
+      ],
+      "modificationType": "weapon-flaw"
+    },
+    {
+      "id": "future-tech.equipment.weapon-flaw-reduced-stopping-power",
+      "name": "Reduced Stopping Power",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon flaws",
+        "pdfPages": [
+          9
+        ],
+        "printedPages": [
+          8
+        ]
+      },
+      "description": "Remove one damage die.",
+      "purchaseDCModifier": -5,
+      "restriction": "Ranged weapon with more than one damage die",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -5
+        },
+        {
+          "op": "add",
+          "target": "weapon.damage.diceCount",
+          "value": -1
+        }
+      ],
+      "modificationType": "weapon-flaw"
+    },
+    {
+      "id": "future-tech.equipment.ammunition-gadget-chemical-muscle-relaxant",
+      "name": "Chemical, Muscle Relaxant",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal ammunition gadgets",
+        "pdfPages": [
+          9
+        ],
+        "printedPages": [
+          8
+        ]
+      },
+      "description": "Half range increment and base damage 1d3. If damage penetrates DR, deal 1d4+1 Dexterity damage, Fortitude DC 14 half.",
+      "purchaseDCModifier": 4,
+      "restriction": "Ballistic weapon and ammunition",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "weapon.rangeIncrement",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "weapon.rangeIncrement.beforeModification"
+              },
+              0.5
+            ]
+          }
+        }
+      ],
+      "modificationType": "ammunition-gadget"
+    },
+    {
+      "id": "future-tech.equipment.ammunition-gadget-extended-range",
+      "name": "Extended Range",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal ammunition gadgets",
+        "pdfPages": [
+          9
+        ],
+        "printedPages": [
+          8
+        ]
+      },
+      "description": "Double range.",
+      "purchaseDCModifier": 2,
+      "restriction": "Ranged weapon",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "weapon.rangeIncrement",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "weapon.rangeIncrement.beforeModification"
+              },
+              2
+            ]
+          }
+        }
+      ],
+      "modificationType": "ammunition-gadget"
+    },
+    {
+      "id": "future-tech.equipment.ammunition-gadget-flechette",
+      "name": "Flechette",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal ammunition gadgets",
+        "pdfPages": [
+          9
+        ],
+        "printedPages": [
+          8
+        ]
+      },
+      "description": "Widen critical threat range by 1 and take −1 on attack rolls.",
+      "purchaseDCModifier": 4,
+      "restriction": "Projectile weapon",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 4
+        },
+        {
+          "op": "add",
+          "target": "weapon.critical.threatWidth",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -1
+        }
+      ],
+      "modificationType": "ammunition-gadget"
+    },
+    {
+      "id": "future-tech.equipment.ammunition-gadget-improved-damage",
+      "name": "Improved Damage",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal ammunition gadgets",
+        "pdfPages": [
+          9
+        ],
+        "printedPages": [
+          8
+        ]
+      },
+      "description": "Add +1 damage.",
+      "purchaseDCModifier": 2,
+      "restriction": "Ranged weapon",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "weapon.damage.flat",
+          "value": 1
+        }
+      ],
+      "modificationType": "ammunition-gadget"
+    },
+    {
+      "id": "future-tech.equipment.ammunition-gadget-improved-penetration",
+      "name": "Improved Penetration",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal ammunition gadgets",
+        "pdfPages": [
+          9
+        ],
+        "printedPages": [
+          8
+        ]
+      },
+      "description": "+2 on attacks against opponents wearing armor.",
+      "purchaseDCModifier": 3,
+      "restriction": "Ranged nonballistic weapon",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 3
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": 2,
+          "when": {
+            "ref": "attack.targetWearsArmor"
+          }
+        }
+      ],
+      "modificationType": "ammunition-gadget"
+    },
+    {
+      "id": "future-tech.equipment.ammunition-gadget-improved-stopping-power",
+      "name": "Improved Stopping Power",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal ammunition gadgets",
+        "pdfPages": [
+          10
+        ],
+        "printedPages": [
+          9
+        ]
+      },
+      "description": "Add one die to the damage dice pool.",
+      "purchaseDCModifier": 10,
+      "restriction": "Ranged weapon",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 10
+        },
+        {
+          "op": "add",
+          "target": "weapon.damage.diceCount",
+          "value": 1
+        }
+      ],
+      "modificationType": "ammunition-gadget"
+    },
+    {
+      "id": "future-tech.equipment.ammunition-gadget-reduced-ammo-size",
+      "name": "Reduced Ammo Size",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal ammunition gadgets",
+        "pdfPages": [
+          10
+        ],
+        "printedPages": [
+          9
+        ]
+      },
+      "description": "Increase magazine capacity by 50%.",
+      "purchaseDCModifier": 3,
+      "restriction": "Ranged weapon",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "target": "weapon.magazine.capacity",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "weapon.magazine.capacity.beforeModification"
+              },
+              1.5
+            ]
+          }
+        }
+      ],
+      "modificationType": "ammunition-gadget"
+    },
+    {
+      "id": "future-tech.equipment.ammunition-flaw-birdshot",
+      "name": "Birdshot",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal ammunition flaws",
+        "pdfPages": [
+          10
+        ],
+        "printedPages": [
+          9
+        ]
+      },
+      "description": "Remove one damage die.",
+      "purchaseDCModifier": -1,
+      "restriction": "Shotgun",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -1
+        },
+        {
+          "op": "add",
+          "target": "weapon.damage.diceCount",
+          "value": -1
+        }
+      ],
+      "modificationType": "ammunition-flaw"
+    },
+    {
+      "id": "future-tech.equipment.ammunition-flaw-diffusing",
+      "name": "Diffusing",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal ammunition flaws",
+        "pdfPages": [
+          10
+        ],
+        "printedPages": [
+          9
+        ]
+      },
+      "description": "Reduce damage by 2.",
+      "purchaseDCModifier": -1,
+      "restriction": "Ranged energy weapon",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -1
+        },
+        {
+          "op": "add",
+          "target": "weapon.damage.flat",
+          "value": -2
+        }
+      ],
+      "modificationType": "ammunition-flaw"
+    },
+    {
+      "id": "future-tech.equipment.armor-gadget-concussive-plating",
+      "name": "Concussive Plating",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal armor gadgets",
+        "pdfPages": [
+          10
+        ],
+        "printedPages": [
+          9
+        ]
+      },
+      "description": "DR 2 against ballistic or bludgeoning damage.",
+      "purchaseDCModifier": 3,
+      "restriction": "Medium, heavy or powered armor",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 3
+        }
+      ],
+      "modificationType": "armor-gadget"
+    },
+    {
+      "id": "future-tech.equipment.armor-gadget-improved-defense",
+      "name": "Improved Defense",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal armor gadgets",
+        "pdfPages": [
+          10
+        ],
+        "printedPages": [
+          9
+        ]
+      },
+      "description": "+1 armor Defense per selection.",
+      "purchaseDCModifier": 2,
+      "restriction": "Any armor",
+      "repeatable": true,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "armor.defense",
+          "value": 1
+        }
+      ],
+      "modificationType": "armor-gadget"
+    },
+    {
+      "id": "future-tech.equipment.armor-gadget-increased-range-of-motion",
+      "name": "Increased Range of Motion",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal armor gadgets",
+        "pdfPages": [
+          10
+        ],
+        "printedPages": [
+          9
+        ]
+      },
+      "description": "+1 maximum Dexterity bonus per selection.",
+      "purchaseDCModifier": 2,
+      "restriction": "Any armor",
+      "repeatable": true,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "armor.maxDexBonus",
+          "value": 1
+        }
+      ],
+      "modificationType": "armor-gadget"
+    },
+    {
+      "id": "future-tech.equipment.armor-gadget-reduced-weight",
+      "name": "Reduced Weight",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal armor gadgets",
+        "pdfPages": [
+          10
+        ],
+        "printedPages": [
+          9
+        ]
+      },
+      "description": "Reduce weight by 25%.",
+      "purchaseDCModifier": 2,
+      "restriction": "Any armor",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "armor.weightPounds",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "armor.weightPounds.beforeModification"
+              },
+              0.75
+            ]
+          }
+        }
+      ],
+      "modificationType": "armor-gadget"
+    },
+    {
+      "id": "future-tech.equipment.armor-gadget-segmented",
+      "name": "Segmented",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal armor gadgets",
+        "pdfPages": [
+          10
+        ],
+        "printedPages": [
+          9
+        ]
+      },
+      "description": "Reduce the magnitude of the armor penalty by 1 per selection, minimum zero.",
+      "purchaseDCModifier": 2,
+      "restriction": "Any armor",
+      "repeatable": true,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "armor.penalty",
+          "value": {
+            "op": "multiply",
+            "args": [
+              -1,
+              {
+                "op": "max",
+                "args": [
+                  0,
+                  {
+                    "op": "sum",
+                    "args": [
+                      {
+                        "op": "multiply",
+                        "args": [
+                          -1,
+                          {
+                            "ref": "armor.penalty.beforeModification"
+                          }
+                        ]
+                      },
+                      -1
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "modificationType": "armor-gadget"
+    },
+    {
+      "id": "future-tech.equipment.armor-gadget-voice-activated",
+      "name": "Voice-Activated",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal armor gadgets",
+        "pdfPages": [
+          10
+        ],
+        "printedPages": [
+          9
+        ]
+      },
+      "description": "Activate suit functions by voice as a free action. The optional voice-recognition version is +3 DC and accepts only its registered owner.",
+      "purchaseDCModifier": 1,
+      "restriction": "Powered armor",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 1
+        }
+      ],
+      "modificationType": "armor-gadget",
+      "alternatePurchaseDCModifier": 3
+    },
+    {
+      "id": "future-tech.equipment.armor-flaw-ablative",
+      "name": "Ablative",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal armor flaws",
+        "pdfPages": [
+          10
+        ],
+        "printedPages": [
+          9
+        ]
+      },
+      "description": "Reduce armor Defense by 1 per 10 damage taken by wearer.",
+      "purchaseDCModifier": -4,
+      "restriction": "Any armor",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -4
+        }
+      ],
+      "modificationType": "armor-flaw"
+    },
+    {
+      "id": "future-tech.equipment.armor-flaw-increased-weight",
+      "name": "Increased Weight",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal armor flaws",
+        "pdfPages": [
+          10
+        ],
+        "printedPages": [
+          9
+        ]
+      },
+      "description": "Increase weight by 50%.",
+      "purchaseDCModifier": -2,
+      "restriction": "Any armor",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -2
+        },
+        {
+          "op": "set",
+          "target": "armor.weightPounds",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "armor.weightPounds.beforeModification"
+              },
+              1.5
+            ]
+          }
+        }
+      ],
+      "modificationType": "armor-flaw"
+    },
+    {
+      "id": "future-tech.equipment.armor-flaw-reduced-defense",
+      "name": "Reduced Defense",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal armor flaws",
+        "pdfPages": [
+          10
+        ],
+        "printedPages": [
+          9
+        ]
+      },
+      "description": "Reduce armor Defense by 1 per selection, minimum +1.",
+      "purchaseDCModifier": -2,
+      "restriction": "Any armor",
+      "repeatable": true,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -2
+        },
+        {
+          "op": "set",
+          "target": "armor.defense",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "ref": "armor.defense.beforeModification"
+                  },
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "modificationType": "armor-flaw"
+    },
+    {
+      "id": "future-tech.equipment.armor-flaw-reduced-range-of-motion",
+      "name": "Reduced Range of Motion",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal armor flaws",
+        "pdfPages": [
+          11
+        ],
+        "printedPages": [
+          10
+        ]
+      },
+      "description": "Reduce maximum Dexterity bonus by 1 per selection.",
+      "purchaseDCModifier": -2,
+      "restriction": "Any armor",
+      "repeatable": true,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "armor.maxDexBonus",
+          "value": -1
+        }
+      ],
+      "modificationType": "armor-flaw"
+    },
+    {
+      "id": "future-tech.equipment.armor-flaw-rigid",
+      "name": "Rigid",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal armor flaws",
+        "pdfPages": [
+          11
+        ],
+        "printedPages": [
+          10
+        ]
+      },
+      "description": "Increase the magnitude of the armor penalty by 1 per selection.",
+      "purchaseDCModifier": -2,
+      "restriction": "Any armor",
+      "repeatable": true,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "armor.penalty",
+          "value": -1
+        }
+      ],
+      "modificationType": "armor-flaw"
+    },
+    {
+      "id": "future-tech.equipment.equipment-gadget-concealable",
+      "name": "Concealable",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal equipment gadgets",
+        "pdfPages": [
+          11
+        ],
+        "printedPages": [
+          10
+        ]
+      },
+      "description": "Operate from within an object. Close scrutiny or use reveals it.",
+      "purchaseDCModifier": 2,
+      "restriction": "Equipment no larger than host item",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        }
+      ],
+      "modificationType": "equipment-gadget"
+    },
+    {
+      "id": "future-tech.equipment.equipment-gadget-durable",
+      "name": "Durable",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal equipment gadgets",
+        "pdfPages": [
+          11
+        ],
+        "printedPages": [
+          10
+        ]
+      },
+      "description": "Add 50% of original HP per selection.",
+      "purchaseDCModifier": 2,
+      "restriction": "Any equipment",
+      "repeatable": true,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "equipment.hitPoints",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "equipment.hitPoints.original"
+              },
+              0.5
+            ]
+          }
+        }
+      ],
+      "modificationType": "equipment-gadget"
+    },
+    {
+      "id": "future-tech.equipment.equipment-gadget-reduced-size",
+      "name": "Reduced Size",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal equipment gadgets",
+        "pdfPages": [
+          11
+        ],
+        "printedPages": [
+          10
+        ]
+      },
+      "description": "Reduce size by one category.",
+      "purchaseDCModifier": 2,
+      "restriction": "Any equipment",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "equipment.size.step",
+          "value": -1
+        }
+      ],
+      "modificationType": "equipment-gadget"
+    },
+    {
+      "id": "future-tech.equipment.equipment-gadget-reduced-weight",
+      "name": "Reduced Weight",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal equipment gadgets",
+        "pdfPages": [
+          11
+        ],
+        "printedPages": [
+          10
+        ]
+      },
+      "description": "Reduce weight by 25%.",
+      "purchaseDCModifier": 2,
+      "restriction": "Any equipment",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "equipment.weightPounds",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "equipment.weightPounds.beforeModification"
+              },
+              0.75
+            ]
+          }
+        }
+      ],
+      "modificationType": "equipment-gadget"
+    },
+    {
+      "id": "future-tech.equipment.equipment-gadget-tough",
+      "name": "Tough",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal equipment gadgets",
+        "pdfPages": [
+          11
+        ],
+        "printedPages": [
+          10
+        ]
+      },
+      "description": "+2 hardness per selection.",
+      "purchaseDCModifier": 1,
+      "restriction": "Any equipment",
+      "repeatable": true,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "target": "equipment.hardness",
+          "value": 2
+        }
+      ],
+      "modificationType": "equipment-gadget"
+    },
+    {
+      "id": "future-tech.equipment.equipment-flaw-flimsy",
+      "name": "Flimsy",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal equipment flaws",
+        "pdfPages": [
+          11
+        ],
+        "printedPages": [
+          10
+        ]
+      },
+      "description": "−2 hardness per selection, minimum zero.",
+      "purchaseDCModifier": -1,
+      "restriction": "Any equipment",
+      "repeatable": true,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -1
+        },
+        {
+          "op": "set",
+          "target": "equipment.hardness",
+          "value": {
+            "op": "max",
+            "args": [
+              0,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "ref": "equipment.hardness.beforeModification"
+                  },
+                  -2
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "modificationType": "equipment-flaw"
+    },
+    {
+      "id": "future-tech.equipment.equipment-flaw-fragile",
+      "name": "Fragile",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal equipment flaws",
+        "pdfPages": [
+          11
+        ],
+        "printedPages": [
+          10
+        ]
+      },
+      "description": "Subtract 25% of original HP per selection, up to four selections.",
+      "purchaseDCModifier": -2,
+      "restriction": "Any equipment",
+      "repeatable": true,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -2
+        },
+        {
+          "op": "set",
+          "target": "equipment.hitPoints",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "ref": "equipment.hitPoints.beforeModification"
+              },
+              {
+                "op": "multiply",
+                "args": [
+                  {
+                    "ref": "equipment.hitPoints.original"
+                  },
+                  -0.25
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "modificationType": "equipment-flaw",
+      "maximumSelections": 4
+    },
+    {
+      "id": "future-tech.equipment.equipment-flaw-increased-size",
+      "name": "Increased Size",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal equipment flaws",
+        "pdfPages": [
+          11
+        ],
+        "printedPages": [
+          10
+        ]
+      },
+      "description": "Increase size by one category.",
+      "purchaseDCModifier": -2,
+      "restriction": "Any equipment",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "equipment.size.step",
+          "value": 1
+        }
+      ],
+      "modificationType": "equipment-flaw"
+    },
+    {
+      "id": "future-tech.equipment.equipment-flaw-increased-weight",
+      "name": "Increased Weight",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal equipment flaws",
+        "pdfPages": [
+          11
+        ],
+        "printedPages": [
+          10
+        ]
+      },
+      "description": "Increase weight by 50%.",
+      "purchaseDCModifier": -2,
+      "restriction": "Any equipment",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -2
+        },
+        {
+          "op": "set",
+          "target": "equipment.weightPounds",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "equipment.weightPounds.beforeModification"
+              },
+              1.5
+            ]
+          }
+        }
+      ],
+      "modificationType": "equipment-flaw"
+    },
+    {
+      "id": "future-tech.equipment.computer-gadget-durable",
+      "name": "Durable",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal computer gadgets",
+        "pdfPages": [
+          11
+        ],
+        "printedPages": [
+          10
+        ]
+      },
+      "description": "Add 50% of original HP per selection.",
+      "purchaseDCModifier": 2,
+      "restriction": "Any computer",
+      "repeatable": true,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "computer.hitPoints",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "computer.hitPoints.original"
+              },
+              0.5
+            ]
+          }
+        }
+      ],
+      "modificationType": "computer-gadget"
+    },
+    {
+      "id": "future-tech.equipment.computer-gadget-improved-database",
+      "name": "Improved Database",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal computer gadgets",
+        "pdfPages": [
+          11
+        ],
+        "printedPages": [
+          10
+        ]
+      },
+      "description": "+2 equipment bonus on Research when using the computer.",
+      "purchaseDCModifier": 2,
+      "restriction": "Any computer",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "skill.research.check",
+          "value": 2,
+          "bonusType": "equipment",
+          "when": {
+            "ref": "skill.usesModifiedComputer"
+          }
+        }
+      ],
+      "modificationType": "computer-gadget"
+    },
+    {
+      "id": "future-tech.equipment.computer-gadget-reduced-size",
+      "name": "Reduced Size",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal computer gadgets",
+        "pdfPages": [
+          12
+        ],
+        "printedPages": [
+          11
+        ]
+      },
+      "description": "Reduce size by one category.",
+      "purchaseDCModifier": 2,
+      "restriction": "Any computer",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "computer.size.step",
+          "value": -1
+        }
+      ],
+      "modificationType": "computer-gadget"
+    },
+    {
+      "id": "future-tech.equipment.computer-gadget-reduced-weight",
+      "name": "Reduced Weight",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal computer gadgets",
+        "pdfPages": [
+          12
+        ],
+        "printedPages": [
+          11
+        ]
+      },
+      "description": "Reduce weight by 25%.",
+      "purchaseDCModifier": 2,
+      "restriction": "Any computer",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "computer.weightPounds",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "computer.weightPounds.beforeModification"
+              },
+              0.75
+            ]
+          }
+        }
+      ],
+      "modificationType": "computer-gadget"
+    },
+    {
+      "id": "future-tech.equipment.computer-gadget-tough",
+      "name": "Tough",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal computer gadgets",
+        "pdfPages": [
+          12
+        ],
+        "printedPages": [
+          11
+        ]
+      },
+      "description": "+2 hardness per selection.",
+      "purchaseDCModifier": 1,
+      "restriction": "Any computer",
+      "repeatable": true,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "target": "computer.hardness",
+          "value": 2
+        }
+      ],
+      "modificationType": "computer-gadget"
+    },
+    {
+      "id": "future-tech.equipment.computer-flaw-flimsy",
+      "name": "Flimsy",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal computer flaws",
+        "pdfPages": [
+          12
+        ],
+        "printedPages": [
+          11
+        ]
+      },
+      "description": "−2 hardness per selection, minimum zero.",
+      "purchaseDCModifier": -1,
+      "restriction": "Any computer",
+      "repeatable": true,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -1
+        },
+        {
+          "op": "set",
+          "target": "computer.hardness",
+          "value": {
+            "op": "max",
+            "args": [
+              0,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "ref": "computer.hardness.beforeModification"
+                  },
+                  -2
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "modificationType": "computer-flaw"
+    },
+    {
+      "id": "future-tech.equipment.computer-flaw-fragile",
+      "name": "Fragile",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal computer flaws",
+        "pdfPages": [
+          12
+        ],
+        "printedPages": [
+          11
+        ]
+      },
+      "description": "Subtract 25% of original HP per selection, up to four. Minimum 1 HP.",
+      "purchaseDCModifier": -2,
+      "restriction": "Any computer",
+      "repeatable": true,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -2
+        },
+        {
+          "op": "set",
+          "target": "computer.hitPoints",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "ref": "computer.hitPoints.beforeModification"
+                  },
+                  {
+                    "op": "multiply",
+                    "args": [
+                      {
+                        "ref": "computer.hitPoints.original"
+                      },
+                      -0.25
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "modificationType": "computer-flaw",
+      "maximumSelections": 4
+    },
+    {
+      "id": "future-tech.equipment.computer-flaw-increased-size",
+      "name": "Increased Size",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal computer flaws",
+        "pdfPages": [
+          12
+        ],
+        "printedPages": [
+          11
+        ]
+      },
+      "description": "Increase size by one category.",
+      "purchaseDCModifier": -2,
+      "restriction": "Any computer",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "computer.size.step",
+          "value": 1
+        }
+      ],
+      "modificationType": "computer-flaw"
+    },
+    {
+      "id": "future-tech.equipment.computer-flaw-increased-weight",
+      "name": "Increased Weight",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal computer flaws",
+        "pdfPages": [
+          12
+        ],
+        "printedPages": [
+          11
+        ]
+      },
+      "description": "Increase weight by 50%.",
+      "purchaseDCModifier": -2,
+      "restriction": "Any computer",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -2
+        },
+        {
+          "op": "set",
+          "target": "computer.weightPounds",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "computer.weightPounds.beforeModification"
+              },
+              1.5
+            ]
+          }
+        }
+      ],
+      "modificationType": "computer-flaw"
+    },
+    {
+      "id": "future-tech.equipment.psitech-gadget-increased-duration",
+      "name": "Increased Duration",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal psitech gadgets",
+        "pdfPages": [
+          12
+        ],
+        "printedPages": [
+          11
+        ]
+      },
+      "description": "Double effect duration.",
+      "purchaseDCModifier": 2,
+      "restriction": "Psitech with a duration",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "psitech.duration",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "psitech.duration.beforeModification"
+              },
+              2
+            ]
+          }
+        }
+      ],
+      "modificationType": "psitech-gadget"
+    },
+    {
+      "id": "future-tech.equipment.psitech-gadget-increased-power-area",
+      "name": "Increased Power Area",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal psitech gadgets",
+        "pdfPages": [
+          12
+        ],
+        "printedPages": [
+          11
+        ]
+      },
+      "description": "Double dimensions of a burst, emanation, line or spread.",
+      "purchaseDCModifier": 3,
+      "restriction": "Psitech with an area",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "target": "psitech.area.dimensions",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "psitech.area.dimensions.beforeModification"
+              },
+              2
+            ]
+          }
+        }
+      ],
+      "modificationType": "psitech-gadget"
+    },
+    {
+      "id": "future-tech.equipment.psitech-gadget-extended-range",
+      "name": "Extended Range",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal psitech gadgets",
+        "pdfPages": [
+          12
+        ],
+        "printedPages": [
+          11
+        ]
+      },
+      "description": "Double range.",
+      "purchaseDCModifier": 2,
+      "restriction": "Ranged psitech",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "psitech.range",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "psitech.range.beforeModification"
+              },
+              2
+            ]
+          }
+        }
+      ],
+      "modificationType": "psitech-gadget"
+    },
+    {
+      "id": "future-tech.equipment.psitech-gadget-increased-variables",
+      "name": "Increased Variables",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal psitech gadgets",
+        "pdfPages": [
+          12
+        ],
+        "printedPages": [
+          11
+        ]
+      },
+      "description": "Multiply random numeric effects by 1.5. Saves and opposed rolls are unchanged.",
+      "purchaseDCModifier": 3,
+      "restriction": "Any psitech",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "target": "psitech.randomNumericEffect",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "psitech.randomNumericEffect.beforeModification"
+              },
+              1.5
+            ]
+          }
+        }
+      ],
+      "modificationType": "psitech-gadget"
+    },
+    {
+      "id": "future-tech.equipment.psitech-gadget-maximized-variables",
+      "name": "Maximized Variables",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal psitech gadgets",
+        "pdfPages": [
+          12
+        ],
+        "printedPages": [
+          11
+        ]
+      },
+      "description": "Use maximum random numeric effects. Saves and opposed rolls are unchanged.",
+      "purchaseDCModifier": 5,
+      "restriction": "Any psitech",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 5
+        }
+      ],
+      "modificationType": "psitech-gadget"
+    },
+    {
+      "id": "future-tech.equipment.psitech-gadget-reduced-manifestation-time",
+      "name": "Reduced Manifestation Time",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal psitech gadgets",
+        "pdfPages": [
+          12
+        ],
+        "printedPages": [
+          11
+        ]
+      },
+      "description": "Activate as a free action, at most once per round for items with this gadget.",
+      "purchaseDCModifier": 4,
+      "restriction": "Psitech activated in a full-round action or less",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 4
+        }
+      ],
+      "modificationType": "psitech-gadget"
+    },
+    {
+      "id": "future-tech.equipment.psitech-gadget-reduced-power-point-cost",
+      "name": "Reduced Power Point Cost",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal psitech gadgets",
+        "pdfPages": [
+          12
+        ],
+        "printedPages": [
+          11
+        ]
+      },
+      "description": "Reduce PP cost by 1, minimum 1.",
+      "purchaseDCModifier": 1,
+      "restriction": "Psitech with a PP cost",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "psitech.powerPointCost",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "ref": "psitech.powerPointCost.beforeModification"
+                  },
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "modificationType": "psitech-gadget"
+    },
+    {
+      "id": "future-tech.equipment.psitech-gadget-reduced-size",
+      "name": "Reduced Size",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal psitech gadgets",
+        "pdfPages": [
+          12,
+          13
+        ],
+        "printedPages": [
+          11,
+          12
+        ]
+      },
+      "description": "Reduce size by one category.",
+      "purchaseDCModifier": 2,
+      "restriction": "Any psitech",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "psitech.size.step",
+          "value": -1
+        }
+      ],
+      "modificationType": "psitech-gadget"
+    },
+    {
+      "id": "future-tech.equipment.psitech-gadget-reduced-weight",
+      "name": "Reduced Weight",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal psitech gadgets",
+        "pdfPages": [
+          13
+        ],
+        "printedPages": [
+          12
+        ]
+      },
+      "description": "Reduce weight by 25%.",
+      "purchaseDCModifier": 2,
+      "restriction": "Any psitech",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "psitech.weightPounds",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "psitech.weightPounds.beforeModification"
+              },
+              0.75
+            ]
+          }
+        }
+      ],
+      "modificationType": "psitech-gadget"
+    },
+    {
+      "id": "future-tech.equipment.psitech-gadget-variable-energy-type",
+      "name": "Variable Energy Type",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal psitech gadgets",
+        "pdfPages": [
+          13
+        ],
+        "printedPages": [
+          12
+        ]
+      },
+      "description": "Switch configured energy type as a free action. Each repeat adds one choice from acid, cold, electricity, fire and sonic/concussion.",
+      "purchaseDCModifier": 4,
+      "restriction": "Psitech weapon",
+      "repeatable": true,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 4
+        }
+      ],
+      "modificationType": "psitech-gadget"
+    },
+    {
+      "id": "future-tech.equipment.psitech-flaw-increased-manifestation-time",
+      "name": "Increased Manifestation Time",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal psitech flaws",
+        "pdfPages": [
+          13
+        ],
+        "printedPages": [
+          12
+        ]
+      },
+      "description": "Use the activation time lookup.",
+      "purchaseDCModifier": -4,
+      "restriction": "Any psitech",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -4
+        }
+      ],
+      "modificationType": "psitech-flaw",
+      "tableRef": "future-tech.table.psitech-activation-time"
+    },
+    {
+      "id": "future-tech.equipment.psitech-flaw-increased-power-point-cost",
+      "name": "Increased Power Point Cost",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal psitech flaws",
+        "pdfPages": [
+          13
+        ],
+        "printedPages": [
+          12
+        ]
+      },
+      "description": "Increase PP cost by 1 per selection. The printed purchase DC modifier is +1.",
+      "purchaseDCModifier": 1,
+      "restriction": "Psitech with a PP cost",
+      "repeatable": true,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "target": "psitech.powerPointCost",
+          "value": 1
+        }
+      ],
+      "modificationType": "psitech-flaw"
+    },
+    {
+      "id": "future-tech.equipment.psitech-flaw-increased-size",
+      "name": "Increased Size",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal psitech flaws",
+        "pdfPages": [
+          13
+        ],
+        "printedPages": [
+          12
+        ]
+      },
+      "description": "Increase size by one category.",
+      "purchaseDCModifier": -2,
+      "restriction": "Any psitech",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "psitech.size.step",
+          "value": 1
+        }
+      ],
+      "modificationType": "psitech-flaw"
+    },
+    {
+      "id": "future-tech.equipment.psitech-flaw-increased-weight",
+      "name": "Increased Weight",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal psitech flaws",
+        "pdfPages": [
+          13
+        ],
+        "printedPages": [
+          12
+        ]
+      },
+      "description": "Increase weight by 50%.",
+      "purchaseDCModifier": -2,
+      "restriction": "Any psitech",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -2
+        },
+        {
+          "op": "set",
+          "target": "psitech.weightPounds",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "psitech.weightPounds.beforeModification"
+              },
+              1.5
+            ]
+          }
+        }
+      ],
+      "modificationType": "psitech-flaw"
+    },
+    {
+      "id": "future-tech.equipment.psitech-flaw-minimized-variables",
+      "name": "Minimized Variables",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal psitech flaws",
+        "pdfPages": [
+          13
+        ],
+        "printedPages": [
+          12
+        ]
+      },
+      "description": "The prose reduces variable values to 1 and also mentions minimum effects. Saves and opposed rolls remain unchanged.",
+      "purchaseDCModifier": -5,
+      "restriction": "Any psitech",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -5
+        }
+      ],
+      "modificationType": "psitech-flaw"
+    },
+    {
+      "id": "future-tech.equipment.psitech-flaw-psychic-feedback",
+      "name": "Psychic Feedback",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal psitech flaws",
+        "pdfPages": [
+          13
+        ],
+        "printedPages": [
+          12
+        ]
+      },
+      "description": "User takes nonlethal damage equal to half the item’s damage on each use, or 1d6 if the item normally deals no damage.",
+      "purchaseDCModifier": -4,
+      "restriction": "Any psitech",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -4
+        }
+      ],
+      "modificationType": "psitech-flaw"
+    },
+    {
+      "id": "future-tech.equipment.psitech-flaw-reduced-duration",
+      "name": "Reduced Duration",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal psitech flaws",
+        "pdfPages": [
+          13
+        ],
+        "printedPages": [
+          12
+        ]
+      },
+      "description": "Halve duration.",
+      "purchaseDCModifier": -2,
+      "restriction": "Psitech with a duration",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -2
+        },
+        {
+          "op": "set",
+          "target": "psitech.duration",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "psitech.duration.beforeModification"
+              },
+              0.5
+            ]
+          }
+        }
+      ],
+      "modificationType": "psitech-flaw"
+    },
+    {
+      "id": "future-tech.equipment.psitech-flaw-reduced-power-area",
+      "name": "Reduced Power Area",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal psitech flaws",
+        "pdfPages": [
+          13
+        ],
+        "printedPages": [
+          12
+        ]
+      },
+      "description": "Halve dimensions of burst, emanation, line or spread.",
+      "purchaseDCModifier": -3,
+      "restriction": "Psitech with an area",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -3
+        },
+        {
+          "op": "set",
+          "target": "psitech.area.dimensions",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "psitech.area.dimensions.beforeModification"
+              },
+              0.5
+            ]
+          }
+        }
+      ],
+      "modificationType": "psitech-flaw"
+    },
+    {
+      "id": "future-tech.equipment.psitech-flaw-reduced-range",
+      "name": "Reduced Range",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal psitech flaws",
+        "pdfPages": [
+          13
+        ],
+        "printedPages": [
+          12
+        ]
+      },
+      "description": "Halve range.",
+      "purchaseDCModifier": -2,
+      "restriction": "Ranged psitech",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -2
+        },
+        {
+          "op": "set",
+          "target": "psitech.range",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "psitech.range.beforeModification"
+              },
+              0.5
+            ]
+          }
+        }
+      ],
+      "modificationType": "psitech-flaw"
+    },
+    {
+      "id": "future-tech.equipment.psitech-flaw-reduced-variables",
+      "name": "Reduced Variables",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal psitech flaws",
+        "pdfPages": [
+          13
+        ],
+        "printedPages": [
+          12
+        ]
+      },
+      "description": "Halve random numeric effects. Saves and opposed rolls remain unchanged.",
+      "purchaseDCModifier": -3,
+      "restriction": "Any psitech",
+      "repeatable": false,
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -3
+        },
+        {
+          "op": "set",
+          "target": "psitech.randomNumericEffect",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "psitech.randomNumericEffect.beforeModification"
+              },
+              0.5
+            ]
+          }
+        }
+      ],
+      "modificationType": "psitech-flaw"
+    },
+    {
+      "id": "future-tech.table.thermal-targeting-bands",
+      "name": "Thermal Targeting temperature ranges",
+      "kind": "table",
+      "source": {
+        "section": "Thermal Targeting temperature ranges",
+        "pdfPages": [
+          8
+        ],
+        "printedPages": [
+          7
+        ]
+      },
+      "columns": [
+        "band",
+        "examples"
+      ],
+      "rows": [
+        {
+          "band": "Low",
+          "examples": "Medium reptiles, Small mammals, Tiny robots"
+        },
+        {
+          "band": "Average",
+          "examples": "Large reptiles, Medium mammals including most humanoids, Small robots, lanterns, candles"
+        },
+        {
+          "band": "Above average",
+          "examples": "Huge reptiles, Large mammals, Medium robots or vehicles, torches, campfires, hot oven, electric vehicle"
+        },
+        {
+          "band": "High",
+          "examples": "Gargantuan reptiles, Huge mammals, Large robots or vehicles"
+        },
+        {
+          "band": "Very high",
+          "examples": "Colossal reptiles, Gargantuan mammals, Huge robots or vehicles, bonfires, furnaces"
+        },
+        {
+          "band": "Extremely high",
+          "examples": "Colossal mammals, Gargantuan robots or vehicles, lava, lasers"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future-tech.table.psitech-activation-time",
+      "name": "Increased Manifestation Time",
+      "kind": "table",
+      "source": {
+        "section": "Increased Manifestation Time",
+        "pdfPages": [
+          13
+        ],
+        "printedPages": [
+          12
+        ]
+      },
+      "columns": [
+        "original",
+        "replacement"
+      ],
+      "rows": [
+        {
+          "original": "Free action",
+          "replacement": "Move action"
+        },
+        {
+          "original": "Move action",
+          "replacement": "Attack action"
+        },
+        {
+          "original": "Attack action",
+          "replacement": "Full-round action"
+        },
+        {
+          "original": "Full-round action or longer",
+          "replacement": "Double activation time"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future-tech.table.pl6-ranged",
+      "name": "Table 1-1 · Progress Level 6 Ranged Weapons",
+      "kind": "table",
+      "source": {
+        "section": "Table 1-1 · Progress Level 6 Ranged Weapons",
+        "pdfPages": [
+          14
+        ],
+        "printedPages": [
+          13
+        ]
+      },
+      "columns": [
+        "name",
+        "damage",
+        "critical",
+        "type",
+        "rangeFeet",
+        "fireModes",
+        "magazine",
+        "size",
+        "weightLb",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Charge pistol",
+          "damage": "2d8",
+          "critical": "20",
+          "type": "Ballistic",
+          "rangeFeet": 60,
+          "fireModes": "S, A",
+          "magazine": "30 box",
+          "size": "Medium",
+          "weightLb": 2,
+          "purchaseDC": 18,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "Charge rifle",
+          "damage": "2d10",
+          "critical": "20",
+          "type": "Ballistic",
+          "rangeFeet": 150,
+          "fireModes": "S, A",
+          "magazine": "50 box",
+          "size": "Large",
+          "weightLb": 14,
+          "purchaseDC": 24,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "Compression gun",
+          "damage": "2d10 nonlethal",
+          "critical": "20",
+          "type": "Concussion",
+          "rangeFeet": 10,
+          "fireModes": "S",
+          "magazine": "Special¹",
+          "size": "Large",
+          "weightLb": 9,
+          "purchaseDC": 16,
+          "restriction": "—"
+        },
+        {
+          "name": "Falcon .55",
+          "damage": "2d8",
+          "critical": "20",
+          "type": "Ballistic",
+          "rangeFeet": 40,
+          "fireModes": "S, A",
+          "magazine": "16 box",
+          "size": "Medium",
+          "weightLb": 2,
+          "purchaseDC": 19,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "Flechette pistol",
+          "damage": "2d6",
+          "critical": "20",
+          "type": "Piercing, Slashing",
+          "rangeFeet": 40,
+          "fireModes": "S, A",
+          "magazine": "30 box",
+          "size": "Medium",
+          "weightLb": 2,
+          "purchaseDC": 20,
+          "restriction": "Res (+2)"
+        },
+        {
+          "name": "Flechette rifle",
+          "damage": "2d8",
+          "critical": "20",
+          "type": "Piercing, Slashing",
+          "rangeFeet": 80,
+          "fireModes": "S, A",
+          "magazine": "50 box",
+          "size": "Large",
+          "weightLb": 12,
+          "purchaseDC": 26,
+          "restriction": "Res (+2)"
+        },
+        {
+          "name": "Gyrojet pistol",
+          "damage": "2d6",
+          "critical": "20",
+          "type": "Ballistic",
+          "rangeFeet": 60,
+          "fireModes": "S",
+          "magazine": "8 box",
+          "size": "Medium",
+          "weightLb": 2,
+          "purchaseDC": 14,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "Gyrojet rifle",
+          "damage": "2d6",
+          "critical": "20",
+          "type": "Ballistic",
+          "rangeFeet": 140,
+          "fireModes": "S",
+          "magazine": "15 box",
+          "size": "Large",
+          "weightLb": 15,
+          "purchaseDC": 18,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "Sleep pistol",
+          "damage": "Special¹",
+          "critical": "n/a",
+          "type": "n/a",
+          "rangeFeet": "Special",
+          "fireModes": "S",
+          "magazine": "6 int.",
+          "size": "Medium",
+          "weightLb": 2,
+          "purchaseDC": 18,
+          "restriction": "Res (+2)"
+        }
+      ],
+      "notes": [
+        "¹ Consult the weapon description. The printed Flechette pistol range also bears a ¹. The Sleep pistol description is outside this opening batch."
+      ]
+    },
+    {
+      "id": "future-tech.table.pl6-melee",
+      "name": "Table 1-2 · Progress Level 6 Melee Weapons",
+      "kind": "table",
+      "source": {
+        "section": "Table 1-2 · Progress Level 6 Melee Weapons",
+        "pdfPages": [
+          14
+        ],
+        "printedPages": [
+          13
+        ]
+      },
+      "columns": [
+        "name",
+        "damage",
+        "critical",
+        "type",
+        "range",
+        "size",
+        "weightLb",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Chainsword",
+          "damage": "2d8",
+          "critical": "19–20",
+          "type": "Slashing",
+          "range": "—",
+          "size": "Large",
+          "weightLb": 4,
+          "purchaseDC": 17,
+          "restriction": "Ill (+4)"
+        },
+        {
+          "name": "Ketch-all pole, electric¹",
+          "damage": "1d4¹",
+          "critical": "20",
+          "type": "Bludgeoning",
+          "range": "—",
+          "size": "Large",
+          "weightLb": 8,
+          "purchaseDC": 14,
+          "restriction": "Lic (+1)"
+        }
+      ],
+      "notes": [
+        "¹ Consult the weapon description. The electric ketch-all pole description follows in the later section."
+      ]
+    },
+    {
+      "id": "future-tech.table.pl6-ammunition",
+      "name": "Table 1-3 · Progress Level 6 Ammunition",
+      "kind": "table",
+      "source": {
+        "section": "Table 1-3 · Progress Level 6 Ammunition",
+        "pdfPages": [
+          14
+        ],
+        "printedPages": [
+          13
+        ]
+      },
+      "columns": [
+        "name",
+        "quantity",
+        "damageType",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Distraction round",
+          "quantity": 1,
+          "damageType": "—",
+          "purchaseDC": 13,
+          "restriction": "Res (+2)"
+        },
+        {
+          "name": "Jammer round",
+          "quantity": 1,
+          "damageType": "—",
+          "purchaseDC": 15,
+          "restriction": "Res (+2)"
+        },
+        {
+          "name": "Microphone round",
+          "quantity": 1,
+          "damageType": "—",
+          "purchaseDC": 14,
+          "restriction": "Res (+2)"
+        },
+        {
+          "name": "Surveillance round",
+          "quantity": 1,
+          "damageType": "—",
+          "purchaseDC": 15,
+          "restriction": "Res (+2)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future-tech.rule.chainsword-battery",
+      "name": "Chainsword battery",
+      "kind": "rule",
+      "source": {
+        "section": "Chainsword battery",
+        "pdfPages": [
+          13,
+          14
+        ],
+        "printedPages": [
+          12,
+          13
+        ]
+      },
+      "description": "Power lasts 20 minutes or 200 rounds. Replacement battery purchase DC 8, change as a move action.",
+      "ruleData": {
+        "durationRounds": 200,
+        "batteryPurchaseDC": 8,
+        "replaceBatteryAction": "move"
+      },
+      "effects": []
+    },
+    {
+      "id": "future-tech.rule.compression-gun-recharge",
+      "name": "Compression gun recharge",
+      "kind": "rule",
+      "source": {
+        "section": "Compression gun recharge",
+        "pdfPages": [
+          14
+        ],
+        "printedPages": [
+          13
+        ]
+      },
+      "description": "No ammunition is used. Recharge after each shot as a move action. Damage is nonlethal.",
+      "ruleData": {
+        "rechargeAction": "move",
+        "ammunitionRequired": false
+      },
+      "effects": []
+    },
+    {
+      "id": "future-tech.rule.distraction-round",
+      "name": "Distraction round",
+      "kind": "rule",
+      "source": {
+        "section": "Distraction round",
+        "pdfPages": [
+          14
+        ],
+        "printedPages": [
+          13
+        ]
+      },
+      "description": "No damage. It sticks to a solid surface and makes faint noises detectable at Listen DC 13.",
+      "ruleData": {
+        "listenDC": 13,
+        "dealsDamage": false
+      },
+      "effects": []
+    },
+    {
+      "id": "future-tech.rule.flechette-pistol-range",
+      "name": "Flechette pistol range",
+      "kind": "rule",
+      "source": {
+        "section": "Flechette pistol range",
+        "pdfPages": [
+          14
+        ],
+        "printedPages": [
+          13
+        ]
+      },
+      "description": "Damage is halved beyond two range increments.",
+      "ruleData": {
+        "rangeIncrementsBeforePenalty": 2,
+        "damageMultiplierBeyondThreshold": 0.5
+      },
+      "effects": []
+    },
+    {
+      "id": "future-tech.rule.midnighter-darkness",
+      "name": "Midnighter grenade",
+      "kind": "rule",
+      "source": {
+        "section": "Midnighter grenade",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          14
+        ]
+      },
+      "description": "Darkness covers a 10-foot radius and defeats ordinary light, darkvision, and night-vision goggles. Blackout goggles work.",
+      "ruleData": {
+        "radiusFeet": 10
+      },
+      "effects": []
+    },
+    {
+      "id": "future-tech.rule.sleep-grenade",
+      "name": "Sleep grenade",
+      "kind": "rule",
+      "source": {
+        "section": "Sleep grenade",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          14
+        ]
+      },
+      "description": "Living creatures within 20 feet make Fortitude DC 18 or fall unconscious for 2d4 rounds.",
+      "ruleData": {
+        "radiusFeet": 20,
+        "save": {
+          "ability": "fortitude",
+          "dc": 18
+        },
+        "failure": {
+          "condition": "unconscious",
+          "durationRounds": "2d4"
+        }
+      },
+      "effects": []
+    },
+    {
+      "id": "future-tech.rule.superadhesive-grenade",
+      "name": "Superadhesive grenade",
+      "kind": "rule",
+      "source": {
+        "section": "Superadhesive grenade",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          14
+        ]
+      },
+      "description": "Fills a 5-ft. square with a barrier, hardness 8, 60 HP and break DC 20. An occupant can break out with Strength. The barrier loses one hardness every ten minutes, or Solvaway clears it as a full-round action.",
+      "ruleData": {
+        "squareFeet": 5,
+        "hardness": 8,
+        "hp": 60,
+        "breakDC": 20,
+        "hardnessReductionPerTenMinutes": 1
+      },
+      "effects": []
+    },
+    {
+      "id": "future-tech.rule.superlube-grenade",
+      "name": "Superlube grenade",
+      "kind": "rule",
+      "source": {
+        "section": "Superlube grenade",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          14
+        ]
+      },
+      "description": "Coats a 10-ft. by 10-ft. area. Leaving a coated square requires Balance or the mover falls there. Crawling gives +5 circumstance to the check.",
+      "ruleData": {
+        "areaSideFeet": 10,
+        "crawlBalanceBonus": 5
+      },
+      "effects": []
+    }
+  ]
+}

@@ -1,0 +1,3219 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Future.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Gear, physical PDF 73–80, from Progress Level 7 Gear to the chapter end."
+  },
+  "records": [
+    {
+      "id": "future.table.table-3-11-progress-level-7-ranged-weapons",
+      "name": "Table 3-11: Progress Level 7 Ranged Weapons",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-11: Progress Level 7 Ranged Weapons",
+        "pdfPages": [
+          73
+        ],
+        "printedPages": [
+          72
+        ]
+      },
+      "columns": [
+        "name",
+        "damage",
+        "critical",
+        "damageType",
+        "rangeIncrementFeet",
+        "rateOfFire",
+        "magazine",
+        "size",
+        "weightPounds",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Concussion rifle",
+          "damage": "2d10 + special",
+          "critical": 20,
+          "damageType": "Concussion",
+          "rangeIncrementFeet": 20,
+          "rateOfFire": "S",
+          "magazine": null,
+          "size": "Large",
+          "weightPounds": 6,
+          "purchaseDC": 22,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "Gravity snare",
+          "damage": "Special",
+          "critical": null,
+          "damageType": null,
+          "rangeIncrementFeet": 30,
+          "rateOfFire": "S",
+          "magazine": null,
+          "size": "Large",
+          "weightPounds": 7,
+          "purchaseDC": 17,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "Plasma pistol",
+          "damage": "2d10",
+          "critical": 20,
+          "damageType": "Fire",
+          "rangeIncrementFeet": 40,
+          "rateOfFire": "S",
+          "magazine": "50 box",
+          "size": "Medium",
+          "weightPounds": 3,
+          "purchaseDC": 17,
+          "restriction": "Lic (+2)"
+        },
+        {
+          "name": "Plasma rifle",
+          "damage": "3d10",
+          "critical": 20,
+          "damageType": "Fire",
+          "rangeIncrementFeet": 80,
+          "rateOfFire": "S, A",
+          "magazine": "50 box",
+          "size": "Large",
+          "weightPounds": 8,
+          "purchaseDC": 19,
+          "restriction": "Res (+2)"
+        },
+        {
+          "name": "Rail gun",
+          "damage": "3d12",
+          "critical": 20,
+          "damageType": "Ballistic",
+          "rangeIncrementFeet": 100,
+          "rateOfFire": "S",
+          "magazine": "20 box",
+          "size": "Large",
+          "weightPounds": 18,
+          "purchaseDC": 24,
+          "restriction": "Mil (+3)"
+        }
+      ],
+      "notes": [
+        "Footnote 1. All weapons in this table require Personal Firearms Proficiency.",
+        "The plasma pistol’s restriction is printed Lic (+2)."
+      ],
+      "progressLevel": 7
+    },
+    {
+      "id": "future.table.table-3-12-progress-level-7-melee-weapons",
+      "name": "Table 3-12: Progress Level 7 Melee Weapons",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-12: Progress Level 7 Melee Weapons",
+        "pdfPages": [
+          73
+        ],
+        "printedPages": [
+          72
+        ]
+      },
+      "columns": [
+        "name",
+        "damage",
+        "critical",
+        "damageType",
+        "rangeIncrementFeet",
+        "size",
+        "weightPounds",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Concussion rod",
+          "damage": "2d8",
+          "critical": 20,
+          "damageType": "Bludgeoning/Concussion",
+          "rangeIncrementFeet": null,
+          "size": "Medium",
+          "weightPounds": 3,
+          "purchaseDC": 17,
+          "restriction": null
+        }
+      ],
+      "notes": [
+        "Footnote 1. All weapons in this table require Simple Weapons Proficiency."
+      ],
+      "progressLevel": 7
+    },
+    {
+      "id": "future.table.table-3-13-progress-level-7-ammunition-types",
+      "name": "Table 3-13: Progress Level 7 Ammunition Types",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-13: Progress Level 7 Ammunition Types",
+        "pdfPages": [
+          73
+        ],
+        "printedPages": [
+          72
+        ]
+      },
+      "columns": [
+        "name",
+        "quantity",
+        "damageType",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Deflecting",
+          "quantity": 20,
+          "damageType": "Ballistic",
+          "purchaseDC": 12,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "Plasma-coated",
+          "quantity": 20,
+          "damageType": "Ballistic/Fire",
+          "purchaseDC": 13,
+          "restriction": "Res (+2)"
+        },
+        {
+          "name": "Rail gun shards",
+          "quantity": 20,
+          "damageType": "Ballistic",
+          "purchaseDC": 10,
+          "restriction": null
+        },
+        {
+          "name": "Seeker",
+          "quantity": 20,
+          "damageType": "Ballistic",
+          "purchaseDC": 15,
+          "restriction": "Res (+2)"
+        }
+      ],
+      "notes": [],
+      "progressLevel": 7
+    },
+    {
+      "id": "future.table.table-3-14-progress-level-7-explosives-and-splash-weapons",
+      "name": "Table 3-14: Progress Level 7 Explosives and Splash Weapons",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-14: Progress Level 7 Explosives and Splash Weapons",
+        "pdfPages": [
+          73
+        ],
+        "printedPages": [
+          72
+        ]
+      },
+      "columns": [
+        "name",
+        "damage",
+        "critical",
+        "damageType",
+        "burstRadiusFeet",
+        "reflexDC",
+        "rangeIncrementFeet",
+        "size",
+        "weightPounds",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Dissolver grenade",
+          "damage": "2d6",
+          "critical": null,
+          "damageType": "Acid",
+          "burstRadiusFeet": 5,
+          "reflexDC": 15,
+          "rangeIncrementFeet": 10,
+          "size": "Small",
+          "weightPounds": 2,
+          "purchaseDC": 14,
+          "restriction": "Res (+2)"
+        },
+        {
+          "name": "Gravitic grenade",
+          "damage": "6d6",
+          "critical": null,
+          "damageType": "Bludgeoning",
+          "burstRadiusFeet": 10,
+          "reflexDC": 15,
+          "rangeIncrementFeet": 10,
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 20,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "name": "Stun grenade",
+          "damage": "Special",
+          "critical": null,
+          "damageType": null,
+          "burstRadiusFeet": 10,
+          "reflexDC": 18,
+          "rangeIncrementFeet": 10,
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 17,
+          "restriction": "Mil (+3)"
+        }
+      ],
+      "notes": [
+        "Footnote 1. See the weapon description for details. Its marker is on the stun grenade’s Special damage entry."
+      ],
+      "progressLevel": 7
+    },
+    {
+      "id": "future.equipment.deflecting",
+      "name": "Deflecting",
+      "kind": "equipment",
+      "source": {
+        "section": "Deflecting",
+        "pdfPages": [
+          73
+        ],
+        "printedPages": [
+          72
+        ]
+      },
+      "notes": [
+        "Deflecting ammunition grants the benefit of the Skip Shot feat while used."
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "attack.featBenefits",
+          "value": "Skip Shot",
+          "when": "firing deflecting ammunition"
+        }
+      ],
+      "progressLevel": 7,
+      "itemStats": {
+        "quantity": 20,
+        "damageType": "Ballistic",
+        "purchaseDC": 12,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.equipment.plasma-coated",
+      "name": "Plasma-coated",
+      "kind": "equipment",
+      "source": {
+        "section": "Plasma-coated",
+        "pdfPages": [
+          73
+        ],
+        "printedPages": [
+          72
+        ]
+      },
+      "notes": [
+        "Plasma-coated ammunition reduces the target armor’s Defense bonus by 2, to a minimum of +1. It deals half fire and half ballistic damage."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "target.defense.armorBonus",
+          "value": -2,
+          "when": "hit by plasma-coated ammunition, minimum resulting bonus +1"
+        }
+      ],
+      "progressLevel": 7,
+      "itemStats": {
+        "quantity": 20,
+        "damageType": "Ballistic/Fire",
+        "purchaseDC": 13,
+        "restriction": "Res (+2)"
+      }
+    },
+    {
+      "id": "future.equipment.seeker",
+      "name": "Seeker",
+      "kind": "equipment",
+      "source": {
+        "section": "Seeker",
+        "pdfPages": [
+          73
+        ],
+        "printedPages": [
+          72
+        ]
+      },
+      "notes": [
+        "Seeker ammunition gives +1 on ranged attacks using it."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.ranged",
+          "value": 1,
+          "when": "using seeker ammunition"
+        }
+      ],
+      "progressLevel": 7,
+      "itemStats": {
+        "quantity": 20,
+        "damageType": "Ballistic",
+        "purchaseDC": 15,
+        "restriction": "Res (+2)"
+      }
+    },
+    {
+      "id": "future.equipment.concussion-rifle",
+      "name": "Concussion rifle",
+      "kind": "equipment",
+      "source": {
+        "section": "Concussion rifle",
+        "pdfPages": [
+          73
+        ],
+        "printedPages": [
+          72
+        ]
+      },
+      "notes": [
+        "A hit deals 2d10 concussion damage and pushes the target directly away by 5 feet for every 5 damage. The target must succeed on a Fortitude save with DC equal to damage dealt or fall prone. If thrown into a solid surface, take falling damage as for a fall equal to the distance thrown."
+      ],
+      "effects": [],
+      "progressLevel": 7,
+      "itemStats": {
+        "damage": "2d10 + special",
+        "critical": 20,
+        "damageType": "Concussion",
+        "rangeIncrementFeet": 20,
+        "rateOfFire": "S",
+        "magazine": null,
+        "size": "Large",
+        "weightPounds": 6,
+        "purchaseDC": 22,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.equipment.concussion-rod",
+      "name": "Concussion rod",
+      "kind": "equipment",
+      "source": {
+        "section": "Concussion rod",
+        "pdfPages": [
+          73
+        ],
+        "printedPages": [
+          72
+        ]
+      },
+      "notes": [
+        "A successful hit deals 2d8 damage, half bludgeoning and half concussion."
+      ],
+      "effects": [],
+      "progressLevel": 7,
+      "itemStats": {
+        "damage": "2d8",
+        "critical": 20,
+        "damageType": "Bludgeoning/Concussion",
+        "rangeIncrementFeet": null,
+        "size": "Medium",
+        "weightPounds": 3,
+        "purchaseDC": 17,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.gravity-snare",
+      "name": "Gravity snare",
+      "kind": "equipment",
+      "source": {
+        "section": "Gravity snare",
+        "pdfPages": [
+          73,
+          74
+        ],
+        "printedPages": [
+          72,
+          73
+        ]
+      },
+      "notes": [
+        "A hit requires a DC 13 Reflex save. On failure, the target is entangled and unable to move for 1d6 rounds. It can escape with a DC 40 Escape Artist check or break free with a DC 30 Strength check."
+      ],
+      "effects": [],
+      "progressLevel": 7,
+      "itemStats": {
+        "damage": "Special",
+        "critical": null,
+        "damageType": null,
+        "rangeIncrementFeet": 30,
+        "rateOfFire": "S",
+        "magazine": null,
+        "size": "Large",
+        "weightPounds": 7,
+        "purchaseDC": 17,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.equipment.dissolver-grenade",
+      "name": "Dissolver grenade",
+      "kind": "equipment",
+      "source": {
+        "section": "Dissolver grenade",
+        "pdfPages": [
+          73,
+          74
+        ],
+        "printedPages": [
+          72,
+          73
+        ]
+      },
+      "notes": [
+        "A persistent cloud affects living creatures and organic materials in a 5-foot radius, dealing 2d6 acid damage per round for 1 minute. The gravity well prevents even strong winds from dispersing it."
+      ],
+      "effects": [],
+      "progressLevel": 7,
+      "itemStats": {
+        "damage": "2d6",
+        "critical": null,
+        "damageType": "Acid",
+        "burstRadiusFeet": 5,
+        "reflexDC": 15,
+        "rangeIncrementFeet": 10,
+        "size": "Small",
+        "weightPounds": 2,
+        "purchaseDC": 14,
+        "restriction": "Res (+2)"
+      },
+      "manualResolution": [
+        {
+          "condition": "use item",
+          "reason": "The table lists Reflex DC 15 and the entry does not specify its effect or when to make the save against recurring damage."
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.gravitic-grenade",
+      "name": "Gravitic grenade",
+      "kind": "equipment",
+      "source": {
+        "section": "Gravitic grenade",
+        "pdfPages": [
+          73,
+          74
+        ],
+        "printedPages": [
+          72,
+          73
+        ]
+      },
+      "notes": [
+        "Creatures within its 10-foot burst take 6d6 bludgeoning damage. A successful DC 15 Reflex save halves it."
+      ],
+      "effects": [],
+      "progressLevel": 7,
+      "itemStats": {
+        "damage": "6d6",
+        "critical": null,
+        "damageType": "Bludgeoning",
+        "burstRadiusFeet": 10,
+        "reflexDC": 15,
+        "rangeIncrementFeet": 10,
+        "size": "Tiny",
+        "weightPounds": 1,
+        "purchaseDC": 20,
+        "restriction": "Mil (+3)"
+      }
+    },
+    {
+      "id": "future.equipment.stun-grenade",
+      "name": "Stun grenade",
+      "kind": "equipment",
+      "source": {
+        "section": "Stun grenade",
+        "pdfPages": [
+          73,
+          74
+        ],
+        "printedPages": [
+          72,
+          73
+        ]
+      },
+      "notes": [
+        "The grenade deals no damage. A creature in the burst first attempts a DC 18 Reflex save. On failure, a DC 15 Fortitude save prevents 1d4 rounds of stun. Robots and other stun-immune creatures are unaffected."
+      ],
+      "effects": [],
+      "progressLevel": 7,
+      "itemStats": {
+        "damage": "Special",
+        "critical": null,
+        "damageType": null,
+        "burstRadiusFeet": 10,
+        "reflexDC": 18,
+        "rangeIncrementFeet": 10,
+        "size": "Tiny",
+        "weightPounds": 1,
+        "purchaseDC": 17,
+        "restriction": "Mil (+3)"
+      },
+      "manualResolution": [
+        {
+          "condition": "use item",
+          "reason": "The table lists a 10-foot burst radius. The description specifies 15 feet."
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.plasma-pistol",
+      "name": "Plasma pistol",
+      "kind": "equipment",
+      "source": {
+        "section": "Plasma pistol",
+        "pdfPages": [
+          73,
+          74
+        ],
+        "printedPages": [
+          72,
+          73
+        ]
+      },
+      "notes": [
+        "Uses standard power packs from Table 3-7 instead of ammunition."
+      ],
+      "effects": [],
+      "progressLevel": 7,
+      "itemStats": {
+        "damage": "2d10",
+        "critical": 20,
+        "damageType": "Fire",
+        "rangeIncrementFeet": 40,
+        "rateOfFire": "S",
+        "magazine": "50 box",
+        "size": "Medium",
+        "weightPounds": 3,
+        "purchaseDC": 17,
+        "restriction": "Lic (+2)"
+      },
+      "manualResolution": [
+        {
+          "condition": "use item",
+          "reason": "The table prints Lic (+2), while the usual Licensed black-market modifier is +1."
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.plasma-rifle",
+      "name": "Plasma rifle",
+      "kind": "equipment",
+      "source": {
+        "section": "Plasma rifle",
+        "pdfPages": [
+          73,
+          74
+        ],
+        "printedPages": [
+          72,
+          73
+        ]
+      },
+      "notes": [
+        "Uses standard power packs from Table 3-7 instead of ammunition."
+      ],
+      "effects": [],
+      "progressLevel": 7,
+      "itemStats": {
+        "damage": "3d10",
+        "critical": 20,
+        "damageType": "Fire",
+        "rangeIncrementFeet": 80,
+        "rateOfFire": "S, A",
+        "magazine": "50 box",
+        "size": "Large",
+        "weightPounds": 8,
+        "purchaseDC": 19,
+        "restriction": "Res (+2)"
+      }
+    },
+    {
+      "id": "future.equipment.rail-gun",
+      "name": "Rail gun",
+      "kind": "equipment",
+      "source": {
+        "section": "Rail gun",
+        "pdfPages": [
+          73,
+          74
+        ],
+        "printedPages": [
+          72,
+          73
+        ]
+      },
+      "notes": [
+        "Accelerates metal shards using gravity pulses."
+      ],
+      "effects": [],
+      "progressLevel": 7,
+      "itemStats": {
+        "damage": "3d12",
+        "critical": 20,
+        "damageType": "Ballistic",
+        "rangeIncrementFeet": 100,
+        "rateOfFire": "S",
+        "magazine": "20 box",
+        "size": "Large",
+        "weightPounds": 18,
+        "purchaseDC": 24,
+        "restriction": "Mil (+3)"
+      }
+    },
+    {
+      "id": "future.equipment.rail-gun-shards",
+      "name": "Rail gun shards",
+      "kind": "equipment",
+      "source": {
+        "section": "Rail gun shards",
+        "pdfPages": [
+          73
+        ],
+        "printedPages": [
+          72
+        ]
+      },
+      "notes": [
+        "The listed 20-shard ammunition package supplies rail guns."
+      ],
+      "effects": [],
+      "progressLevel": 7,
+      "itemStats": {
+        "quantity": 20,
+        "damageType": "Ballistic",
+        "purchaseDC": 10,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.sound-suppressor-weapon",
+      "name": "Sound Suppressor (weapon)",
+      "kind": "equipment",
+      "source": {
+        "section": "Sound Suppressor (weapon)",
+        "pdfPages": [
+          74
+        ],
+        "printedPages": [
+          73
+        ]
+      },
+      "progressLevel": 7,
+      "modificationType": "weapon-gadget",
+      "restriction": "Ranged weapons only",
+      "purchaseDCModifier": 3,
+      "notes": [
+        "Add +10 to the DC of Listen checks to hear the modified weapon fire."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 3
+        },
+        {
+          "op": "add",
+          "target": "skill.listen.dc",
+          "value": 10,
+          "when": "to hear this weapon firing"
+        }
+      ]
+    },
+    {
+      "id": "future.table.table-3-15-progress-level-7-armor",
+      "name": "Table 3-15: Progress Level 7 Armor",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-15: Progress Level 7 Armor",
+        "pdfPages": [
+          75
+        ],
+        "printedPages": [
+          74
+        ]
+      },
+      "columns": [
+        "name",
+        "category",
+        "type",
+        "equipmentBonus",
+        "nonproficientBonus",
+        "maxDexBonus",
+        "armorPenalty",
+        "speedAtBase30Feet",
+        "speedAtBase20Feet",
+        "weightPounds",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Medium combat armor",
+          "category": "Medium",
+          "type": "Tactical",
+          "equipmentBonus": 4,
+          "nonproficientBonus": 2,
+          "maxDexBonus": 4,
+          "armorPenalty": -2,
+          "speedAtBase30Feet": 20,
+          "speedAtBase20Feet": 15,
+          "weightPounds": 8,
+          "purchaseDC": 14,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "Silent suit",
+          "category": "Medium",
+          "type": "Concealable",
+          "equipmentBonus": 1,
+          "nonproficientBonus": 1,
+          "maxDexBonus": 8,
+          "armorPenalty": 0,
+          "speedAtBase30Feet": 30,
+          "speedAtBase20Feet": 20,
+          "weightPounds": 1,
+          "purchaseDC": 18,
+          "restriction": null
+        },
+        {
+          "name": "Space combat suit",
+          "category": "Powered",
+          "type": "Tactical",
+          "equipmentBonus": 9,
+          "nonproficientBonus": 3,
+          "maxDexBonus": 1,
+          "armorPenalty": -7,
+          "speedAtBase30Feet": 15,
+          "speedAtBase20Feet": 10,
+          "weightPounds": 40,
+          "purchaseDC": 17,
+          "restriction": "Lic (+1)"
+        }
+      ],
+      "notes": [
+        "The source prints the Silent Suit’s armor penalty as −0."
+      ],
+      "progressLevel": 7
+    },
+    {
+      "id": "future.armor.medium-combat-armor",
+      "name": "Medium combat armor",
+      "kind": "armor",
+      "source": {
+        "section": "Medium combat armor",
+        "pdfPages": [
+          74,
+          75
+        ],
+        "printedPages": [
+          73,
+          74
+        ]
+      },
+      "category": "medium",
+      "printedCategory": "Medium",
+      "poweredArmor": false,
+      "armorGroup": "Medium",
+      "type": "tactical",
+      "stats": {
+        "equipmentBonus": 4,
+        "nonproficientBonus": 2,
+        "maxDexBonus": 4,
+        "armorPenalty": -2,
+        "speedAtBase30Feet": 20,
+        "speedAtBase20Feet": 15,
+        "weightPounds": 8,
+        "purchaseDC": 14,
+        "restriction": {
+          "rating": "Lic",
+          "blackMarketDCModifier": 1
+        }
+      },
+      "appliesWhen": "wearing this armor",
+      "progressLevel": 7,
+      "effectTemplate": "core.rule.armor-table-effects",
+      "notes": [
+        "The helmet fits closely without limiting field of view."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.armor.silent-suit",
+      "name": "Silent suit",
+      "kind": "armor",
+      "source": {
+        "section": "Silent suit",
+        "pdfPages": [
+          75
+        ],
+        "printedPages": [
+          74
+        ]
+      },
+      "category": "medium",
+      "printedCategory": "Medium",
+      "poweredArmor": false,
+      "armorGroup": "Medium",
+      "type": "concealable",
+      "stats": {
+        "equipmentBonus": 1,
+        "nonproficientBonus": 1,
+        "maxDexBonus": 8,
+        "armorPenalty": 0,
+        "speedAtBase30Feet": 30,
+        "speedAtBase20Feet": 20,
+        "weightPounds": 1,
+        "purchaseDC": 18,
+        "restriction": null
+      },
+      "appliesWhen": "wearing this armor",
+      "progressLevel": 7,
+      "effectTemplate": "core.rule.armor-table-effects",
+      "notes": [
+        "Sonic dampening grants +10 equipment on Move Silently checks."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.move-silently",
+          "value": 10,
+          "when": "wearing the silent suit",
+          "bonusType": "equipment"
+        }
+      ]
+    },
+    {
+      "id": "future.armor.space-combat-suit",
+      "name": "Space combat suit",
+      "kind": "armor",
+      "source": {
+        "section": "Space combat suit",
+        "pdfPages": [
+          75
+        ],
+        "printedPages": [
+          74
+        ]
+      },
+      "category": "powered",
+      "proficiencyFeatId": "future.feat.armor-proficiency-powered",
+      "printedCategory": "Powered",
+      "poweredArmor": true,
+      "armorGroup": "Powered",
+      "type": "tactical",
+      "stats": {
+        "equipmentBonus": 9,
+        "nonproficientBonus": 3,
+        "maxDexBonus": 1,
+        "armorPenalty": -7,
+        "speedAtBase30Feet": 15,
+        "speedAtBase20Feet": 10,
+        "weightPounds": 40,
+        "purchaseDC": 17,
+        "restriction": {
+          "rating": "Lic",
+          "blackMarketDCModifier": 1
+        }
+      },
+      "appliesWhen": "wearing this armor",
+      "progressLevel": 7,
+      "effectTemplate": "core.rule.armor-table-effects",
+      "notes": [
+        "The space combat armor entry describes an environmental seal, communications gear and a space jetpack for zero-gravity maneuvering."
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "armor.builtInSystems",
+          "value": "environmental seal, communications, zero-G jetpack"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.chameleonic-surface",
+      "name": "Chameleonic Surface",
+      "kind": "equipment",
+      "source": {
+        "section": "Chameleonic Surface",
+        "pdfPages": [
+          75
+        ],
+        "printedPages": [
+          74
+        ]
+      },
+      "progressLevel": 7,
+      "modificationType": "armor-gadget",
+      "restriction": "None",
+      "purchaseDCModifier": 6,
+      "notes": [
+        "Grants +4 on Hide checks for light armor, +6 for medium, or +10 for heavy, powered or environmentally sealed armor."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 6
+        },
+        {
+          "op": "add",
+          "target": "skill.hide",
+          "value": 4,
+          "when": "wearing eligible light armor"
+        },
+        {
+          "op": "add",
+          "target": "skill.hide",
+          "value": 6,
+          "when": "wearing eligible medium armor"
+        },
+        {
+          "op": "add",
+          "target": "skill.hide",
+          "value": 10,
+          "when": "wearing heavy, powered or environmentally sealed armor"
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "apply gadget",
+          "reason": "The text assigns one bonus for armor category and +10 for an environmental seal. Confirm which value applies when a light or medium armor is also sealed."
+        }
+      ]
+    },
+    {
+      "id": "future.table.table-3-16-progress-level-7-equipment",
+      "name": "Table 3-16: Progress Level 7 Equipment",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-16: Progress Level 7 Equipment",
+        "pdfPages": [
+          76
+        ],
+        "printedPages": [
+          75
+        ]
+      },
+      "columns": [
+        "name",
+        "category",
+        "size",
+        "weightPounds",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Biocort",
+          "category": "Chemical and medical",
+          "size": "Diminutive",
+          "weightPounds": null,
+          "purchaseDC": 6,
+          "restriction": null
+        },
+        {
+          "name": "GalPos device",
+          "category": "Miscellaneous",
+          "size": "Small",
+          "weightPounds": 3,
+          "purchaseDC": 6,
+          "restriction": null
+        },
+        {
+          "name": "Grappling tether",
+          "category": "Miscellaneous",
+          "size": "Small",
+          "weightPounds": 2,
+          "purchaseDC": 9,
+          "restriction": null
+        },
+        {
+          "name": "Piercing visor",
+          "category": "Miscellaneous",
+          "size": "Small",
+          "weightPounds": 1,
+          "purchaseDC": 15,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "name": "Power backpack",
+          "category": "Miscellaneous",
+          "size": "Medium",
+          "weightPounds": 3,
+          "purchaseDC": 8,
+          "restriction": null
+        },
+        {
+          "name": "Projectile deflector",
+          "category": "Miscellaneous",
+          "size": "Small",
+          "weightPounds": 0.5,
+          "purchaseDC": 15,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "Armacomp sensor",
+          "category": "Sensor",
+          "size": "Small",
+          "weightPounds": 1,
+          "purchaseDC": 18,
+          "restriction": null
+        },
+        {
+          "name": "Democomp sensor",
+          "category": "Sensor",
+          "size": "Small",
+          "weightPounds": 1,
+          "purchaseDC": 18,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "Electricomp sensor",
+          "category": "Sensor",
+          "size": "Small",
+          "weightPounds": 1,
+          "purchaseDC": 18,
+          "restriction": null
+        },
+        {
+          "name": "Mechanicomp sensor",
+          "category": "Sensor",
+          "size": "Small",
+          "weightPounds": 1,
+          "purchaseDC": 18,
+          "restriction": null
+        },
+        {
+          "name": "Medicomp sensor",
+          "category": "Sensor",
+          "size": "Small",
+          "weightPounds": 1,
+          "purchaseDC": 18,
+          "restriction": "Lic (+1)"
+        }
+      ],
+      "notes": [],
+      "progressLevel": 7
+    },
+    {
+      "id": "future.equipment.biocort",
+      "name": "Biocort",
+      "kind": "equipment",
+      "source": {
+        "section": "Biocort",
+        "pdfPages": [
+          75,
+          76
+        ],
+        "printedPages": [
+          74,
+          75
+        ]
+      },
+      "notes": [
+        "After injection, heal at twice the normal rate for 24 hours."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "healing.naturalMultiplier",
+          "value": 2,
+          "when": "for 24 hours after injection"
+        }
+      ],
+      "progressLevel": 7,
+      "itemStats": {
+        "category": "Chemical and medical",
+        "size": "Diminutive",
+        "weightPounds": null,
+        "purchaseDC": 6,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.galpos-device",
+      "name": "GalPos device",
+      "kind": "equipment",
+      "source": {
+        "section": "GalPos device",
+        "pdfPages": [
+          75,
+          76
+        ],
+        "printedPages": [
+          74,
+          75
+        ]
+      },
+      "notes": [
+        "Identifies the current planet or star system if both the galactic satellite network and the relevant charts are available. With Satellite Uplink, it also works as a GPS receiver on worlds that support one."
+      ],
+      "effects": [],
+      "progressLevel": 7,
+      "itemStats": {
+        "category": "Miscellaneous",
+        "size": "Small",
+        "weightPounds": 3,
+        "purchaseDC": 6,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.grappling-tether",
+      "name": "Grappling tether",
+      "kind": "equipment",
+      "source": {
+        "section": "Grappling tether",
+        "pdfPages": [
+          75,
+          76
+        ],
+        "printedPages": [
+          74,
+          75
+        ]
+      },
+      "notes": [
+        "Fires a gravitational anchor up to 200 feet. It latches to a solid object and releases by a button or equally strong antigravity. Retracting it pulls a lighter target toward the user or pulls the user toward a heavier or fixed target."
+      ],
+      "effects": [],
+      "progressLevel": 7,
+      "itemStats": {
+        "category": "Miscellaneous",
+        "size": "Small",
+        "weightPounds": 2,
+        "purchaseDC": 9,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.piercing-visor",
+      "name": "Piercing visor",
+      "kind": "equipment",
+      "source": {
+        "section": "Piercing visor",
+        "pdfPages": [
+          75,
+          76
+        ],
+        "printedPages": [
+          74,
+          75
+        ]
+      },
+      "notes": [
+        "An attack action activates imaging out to 100 feet. It can see through up to 6 inches of metal other than lead or 1 foot of other material."
+      ],
+      "effects": [],
+      "progressLevel": 7,
+      "itemStats": {
+        "category": "Miscellaneous",
+        "size": "Small",
+        "weightPounds": 1,
+        "purchaseDC": 15,
+        "restriction": "Mil (+3)"
+      }
+    },
+    {
+      "id": "future.equipment.power-backpack",
+      "name": "Power backpack",
+      "kind": "equipment",
+      "source": {
+        "section": "Power backpack",
+        "pdfPages": [
+          75,
+          76
+        ],
+        "printedPages": [
+          74,
+          75
+        ]
+      },
+      "notes": [
+        "While attached, provides unlimited power in place of power packs for laser and plasma weapons. It can provide electrical power for other devices."
+      ],
+      "effects": [],
+      "progressLevel": 7,
+      "itemStats": {
+        "category": "Miscellaneous",
+        "size": "Medium",
+        "weightPounds": 3,
+        "purchaseDC": 8,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.projectile-deflector",
+      "name": "Projectile deflector",
+      "kind": "equipment",
+      "source": {
+        "section": "Projectile deflector",
+        "pdfPages": [
+          75,
+          76
+        ],
+        "printedPages": [
+          74,
+          75
+        ]
+      },
+      "notes": [
+        "+4 equipment to Defense against ranged attacks."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense",
+          "value": 4,
+          "when": "against ranged attacks while wearing it",
+          "bonusType": "equipment"
+        }
+      ],
+      "progressLevel": 7,
+      "itemStats": {
+        "category": "Miscellaneous",
+        "size": "Small",
+        "weightPounds": 0.5,
+        "purchaseDC": 15,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.equipment.armacomp-sensor",
+      "name": "Armacomp sensor",
+      "kind": "equipment",
+      "source": {
+        "section": "Armacomp sensor",
+        "pdfPages": [
+          76
+        ],
+        "printedPages": [
+          75
+        ]
+      },
+      "notes": [
+        "+6 equipment on Search for weapons and +4 equipment on Repair for weapons. Explosive devices use the democomp."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.search",
+          "value": 6,
+          "when": "searching for weapons other than explosives",
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "skill.repair",
+          "value": 4,
+          "when": "repairing weapons other than explosives",
+          "bonusType": "equipment"
+        }
+      ],
+      "progressLevel": 7,
+      "itemStats": {
+        "category": "Sensor",
+        "size": "Small",
+        "weightPounds": 1,
+        "purchaseDC": 18,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.democomp-sensor",
+      "name": "Democomp sensor",
+      "kind": "equipment",
+      "source": {
+        "section": "Democomp sensor",
+        "pdfPages": [
+          76
+        ],
+        "printedPages": [
+          75
+        ]
+      },
+      "notes": [
+        "+6 equipment on Search for explosives and +4 equipment on Demolitions and Disable Device involving explosives."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.search",
+          "value": 6,
+          "when": "searching for explosives",
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "skill.demolitions",
+          "value": 4,
+          "when": "working with explosives",
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "skill.disable-device",
+          "value": 4,
+          "when": "working with explosives",
+          "bonusType": "equipment"
+        }
+      ],
+      "progressLevel": 7,
+      "itemStats": {
+        "category": "Sensor",
+        "size": "Small",
+        "weightPounds": 1,
+        "purchaseDC": 18,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.equipment.electricomp-sensor",
+      "name": "Electricomp sensor",
+      "kind": "equipment",
+      "source": {
+        "section": "Electricomp sensor",
+        "pdfPages": [
+          76
+        ],
+        "printedPages": [
+          75
+        ]
+      },
+      "notes": [
+        "+6 equipment on Search for a specific type of electronics and +4 equipment on Repair for computers and other electronics. It also identifies flaws in cybernetics."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.search",
+          "value": 6,
+          "when": "searching for a specific type of electronics",
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "skill.repair",
+          "value": 4,
+          "when": "repairing computers or electronics",
+          "bonusType": "equipment"
+        }
+      ],
+      "progressLevel": 7,
+      "itemStats": {
+        "category": "Sensor",
+        "size": "Small",
+        "weightPounds": 1,
+        "purchaseDC": 18,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.mechanicomp-sensor",
+      "name": "Mechanicomp sensor",
+      "kind": "equipment",
+      "source": {
+        "section": "Mechanicomp sensor",
+        "pdfPages": [
+          76
+        ],
+        "printedPages": [
+          75
+        ]
+      },
+      "notes": [
+        "Shows current and maximum HP of vehicles, starships, or mecha and grants +4 equipment on Repair concerning them."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.repair",
+          "value": 4,
+          "when": "repairing a vehicle, starship, or mecha",
+          "bonusType": "equipment"
+        }
+      ],
+      "progressLevel": 7,
+      "itemStats": {
+        "category": "Sensor",
+        "size": "Small",
+        "weightPounds": 1,
+        "purchaseDC": 18,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.medicomp-sensor",
+      "name": "Medicomp sensor",
+      "kind": "equipment",
+      "source": {
+        "section": "Medicomp sensor",
+        "pdfPages": [
+          76
+        ],
+        "printedPages": [
+          75
+        ]
+      },
+      "notes": [
+        "Shows a creature’s current and maximum HP and grants +4 equipment on Treat Injury checks using it."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.treat-injury",
+          "value": 4,
+          "when": "using Medicomp",
+          "bonusType": "equipment"
+        }
+      ],
+      "progressLevel": 7,
+      "itemStats": {
+        "category": "Sensor",
+        "size": "Small",
+        "weightPounds": 1,
+        "purchaseDC": 18,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.equipment.hud-software-ammunition-tracker",
+      "name": "HUD Software, Ammunition Tracker",
+      "kind": "equipment",
+      "source": {
+        "section": "HUD Software, Ammunition Tracker",
+        "pdfPages": [
+          76
+        ],
+        "printedPages": [
+          75
+        ]
+      },
+      "progressLevel": 7,
+      "modificationType": "equipment-gadget",
+      "restriction": "HUD only, with a weapon that has an integrated computer",
+      "purchaseDCModifier": 1,
+      "notes": [
+        "Counts spent ammunition and warns when a reload is impending."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.sound-suppressor-equipment",
+      "name": "Sound Suppressor (equipment)",
+      "kind": "equipment",
+      "source": {
+        "section": "Sound Suppressor (equipment)",
+        "pdfPages": [
+          76
+        ],
+        "printedPages": [
+          75
+        ]
+      },
+      "progressLevel": 7,
+      "modificationType": "equipment-gadget",
+      "restriction": "None",
+      "purchaseDCModifier": 3,
+      "notes": [
+        "The gadget’s field reduces noise to a whine. Its numerical rule specifies +10 to Listen DC for hearing weapon fire."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 3
+        },
+        {
+          "op": "add",
+          "target": "skill.listen.dc",
+          "value": 10,
+          "when": "to hear the affected weapon firing"
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "apply gadget",
+          "reason": "The equipment entry describes silencing almost any noise but gives a Listen DC modifier only for weapon fire."
+        }
+      ]
+    },
+    {
+      "id": "future.table.table-3-17-progress-level-8-ranged-weapons",
+      "name": "Table 3-17: Progress Level 8 Ranged Weapons",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-17: Progress Level 8 Ranged Weapons",
+        "pdfPages": [
+          77
+        ],
+        "printedPages": [
+          76
+        ]
+      },
+      "columns": [
+        "name",
+        "damage",
+        "critical",
+        "damageType",
+        "rangeIncrementFeet",
+        "rateOfFire",
+        "magazine",
+        "size",
+        "weightPounds",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Cryonic rifle",
+          "damage": "3d6",
+          "critical": 20,
+          "damageType": "Cold",
+          "rangeIncrementFeet": 20,
+          "rateOfFire": "S",
+          "magazine": "10 box",
+          "size": "Large",
+          "weightPounds": 8,
+          "purchaseDC": 21,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "Disintegrator",
+          "damage": "3d8",
+          "critical": 20,
+          "damageType": "Energy",
+          "rangeIncrementFeet": 30,
+          "rateOfFire": "S",
+          "magazine": "10 box",
+          "size": "Large",
+          "weightPounds": 6,
+          "purchaseDC": 23,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "name": "Lightning gun",
+          "damage": "3d6",
+          "critical": 20,
+          "damageType": "Electricity",
+          "rangeIncrementFeet": 50,
+          "rateOfFire": "S, A",
+          "magazine": "30 box",
+          "size": "Huge",
+          "weightPounds": 30,
+          "purchaseDC": 24,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "name": "Pulse rifle",
+          "damage": "3d10",
+          "critical": 20,
+          "damageType": "Fire",
+          "rangeIncrementFeet": 80,
+          "rateOfFire": "S, A",
+          "magazine": "50 box",
+          "size": "Large",
+          "weightPounds": 11,
+          "purchaseDC": 21,
+          "restriction": "Res (+2)"
+        },
+        {
+          "name": "Sonic beam",
+          "damage": "2d6 + special",
+          "critical": 20,
+          "damageType": "Sonic",
+          "rangeIncrementFeet": 40,
+          "rateOfFire": "S",
+          "magazine": "50 box",
+          "size": "Medium",
+          "weightPounds": 3,
+          "purchaseDC": 18,
+          "restriction": "Lic (+1)"
+        }
+      ],
+      "notes": [
+        "Footnote 1. All weapons in this table require Personal Firearms Proficiency.",
+        "Footnote 2. This nonspecific energy damage is unaffected by energy resistance. Its marker is on the disintegrator’s Energy damage type."
+      ],
+      "progressLevel": 8
+    },
+    {
+      "id": "future.table.table-3-18-progress-level-8-melee-weapons",
+      "name": "Table 3-18: Progress Level 8 Melee Weapons",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-18: Progress Level 8 Melee Weapons",
+        "pdfPages": [
+          77
+        ],
+        "printedPages": [
+          76
+        ]
+      },
+      "columns": [
+        "name",
+        "damage",
+        "critical",
+        "damageType",
+        "rangeIncrementFeet",
+        "size",
+        "weightPounds",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Beam sword",
+          "damage": "2d8",
+          "critical": "19–20",
+          "damageType": "Fire",
+          "rangeIncrementFeet": null,
+          "size": "Medium",
+          "weightPounds": 1,
+          "purchaseDC": 17,
+          "restriction": null
+        }
+      ],
+      "notes": [
+        "Footnote 1. All weapons in this table require Simple Weapons Proficiency."
+      ],
+      "progressLevel": 8
+    },
+    {
+      "id": "future.table.table-3-19-progress-level-8-ammunition-types",
+      "name": "Table 3-19: Progress Level 8 Ammunition Types",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-19: Progress Level 8 Ammunition Types",
+        "pdfPages": [
+          77
+        ],
+        "printedPages": [
+          76
+        ]
+      },
+      "columns": [
+        "name",
+        "quantity",
+        "damageType",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Phasing",
+          "quantity": 20,
+          "damageType": "Ballistic",
+          "purchaseDC": 16,
+          "restriction": "Res (+2)"
+        }
+      ],
+      "notes": [],
+      "progressLevel": 8
+    },
+    {
+      "id": "future.table.table-3-20-progress-level-8-explosives-and-splash-weapons",
+      "name": "Table 3-20: Progress Level 8 Explosives and Splash Weapons",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-20: Progress Level 8 Explosives and Splash Weapons",
+        "pdfPages": [
+          77
+        ],
+        "printedPages": [
+          76
+        ]
+      },
+      "columns": [
+        "name",
+        "damage",
+        "critical",
+        "damageType",
+        "burstRadiusFeet",
+        "reflexDC",
+        "rangeIncrementFeet",
+        "size",
+        "weightPounds",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Cryonic grenade",
+          "damage": "8d6",
+          "critical": null,
+          "damageType": "Cold",
+          "burstRadiusFeet": 10,
+          "reflexDC": 15,
+          "rangeIncrementFeet": 10,
+          "size": "Small",
+          "weightPounds": 2,
+          "purchaseDC": 19,
+          "restriction": "Res (+2)"
+        },
+        {
+          "name": "Psionic grenade",
+          "damage": "Special",
+          "critical": null,
+          "damageType": null,
+          "burstRadiusFeet": 10,
+          "reflexDC": 18,
+          "rangeIncrementFeet": 10,
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 22,
+          "restriction": "Res (+2)"
+        },
+        {
+          "name": "Singularity grenade",
+          "damage": "15d6",
+          "critical": null,
+          "damageType": "Energy",
+          "burstRadiusFeet": 5,
+          "reflexDC": 15,
+          "rangeIncrementFeet": 10,
+          "size": "Small",
+          "weightPounds": 2,
+          "purchaseDC": 26,
+          "restriction": "Mil (+3)"
+        }
+      ],
+      "notes": [
+        "Footnote 1. See the weapon description for details. Its marker is on the psionic grenade’s Special damage entry.",
+        "Footnote 2. This nonspecific energy damage is unaffected by energy resistance. Its marker is on the singularity grenade’s Energy damage type."
+      ],
+      "progressLevel": 8
+    },
+    {
+      "id": "future.equipment.phasing",
+      "name": "Phasing",
+      "kind": "equipment",
+      "source": {
+        "section": "Phasing",
+        "pdfPages": [
+          76,
+          77
+        ],
+        "printedPages": [
+          75,
+          76
+        ]
+      },
+      "notes": [
+        "Phasing ammunition negates the benefits of cover."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.ignoresCover",
+          "value": true,
+          "when": "using phasing ammunition"
+        }
+      ],
+      "progressLevel": 8,
+      "itemStats": {
+        "quantity": 20,
+        "damageType": "Ballistic",
+        "purchaseDC": 16,
+        "restriction": "Res (+2)"
+      }
+    },
+    {
+      "id": "future.equipment.beam-sword",
+      "name": "Beam sword",
+      "kind": "equipment",
+      "source": {
+        "section": "Beam sword",
+        "pdfPages": [
+          76,
+          77
+        ],
+        "printedPages": [
+          75,
+          76
+        ]
+      },
+      "notes": [
+        "A hilt projects an enclosed plasma blade."
+      ],
+      "effects": [],
+      "progressLevel": 8,
+      "itemStats": {
+        "damage": "2d8",
+        "critical": "19–20",
+        "damageType": "Fire",
+        "rangeIncrementFeet": null,
+        "size": "Medium",
+        "weightPounds": 1,
+        "purchaseDC": 17,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.cryonic-rifle",
+      "name": "Cryonic rifle",
+      "kind": "equipment",
+      "source": {
+        "section": "Cryonic rifle",
+        "pdfPages": [
+          76,
+          77
+        ],
+        "printedPages": [
+          75,
+          76
+        ]
+      },
+      "notes": [
+        "A hit deals 3d6 cold damage. A creature reduced below 0 HP stabilizes, including a creature reduced to −10 or lower, which is set to −9 HP and stabilized. Special power packs hold 10 shots and cost purchase DC 8."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "target.hitPoints",
+          "value": -9,
+          "when": "a hit would reduce the target to −10 HP or below"
+        },
+        {
+          "op": "set",
+          "target": "target.stable",
+          "value": true,
+          "when": "a hit reduces target below 0 HP"
+        }
+      ],
+      "progressLevel": 8,
+      "itemStats": {
+        "damage": "3d6",
+        "critical": 20,
+        "damageType": "Cold",
+        "rangeIncrementFeet": 20,
+        "rateOfFire": "S",
+        "magazine": "10 box",
+        "size": "Large",
+        "weightPounds": 8,
+        "purchaseDC": 21,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.equipment.disintegrator",
+      "name": "Disintegrator",
+      "kind": "equipment",
+      "source": {
+        "section": "Disintegrator",
+        "pdfPages": [
+          77
+        ],
+        "printedPages": [
+          76
+        ]
+      },
+      "notes": [
+        "A living creature reduced to −10 HP, or an object or nonliving creature reduced to 0 HP, disintegrates. The weapon uses 10-shot power packs, purchase DC 8."
+      ],
+      "effects": [],
+      "progressLevel": 8,
+      "itemStats": {
+        "damage": "3d8",
+        "critical": 20,
+        "damageType": "Energy",
+        "rangeIncrementFeet": 30,
+        "rateOfFire": "S",
+        "magazine": "10 box",
+        "size": "Large",
+        "weightPounds": 6,
+        "purchaseDC": 23,
+        "restriction": "Mil (+3)"
+      }
+    },
+    {
+      "id": "future.equipment.cryonic-grenade",
+      "name": "Cryonic grenade",
+      "kind": "equipment",
+      "source": {
+        "section": "Cryonic grenade",
+        "pdfPages": [
+          77
+        ],
+        "printedPages": [
+          76
+        ]
+      },
+      "notes": [
+        "Creatures in the 10-foot burst take 8d6 cold damage. Reflex DC 15 halves damage. A creature reduced below 0 HP stabilizes. If reduced to −10 or lower, it is set to −9 HP and automatically stabilized."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "target.hitPoints",
+          "value": -9,
+          "when": "blast would reduce target to −10 HP or below"
+        },
+        {
+          "op": "set",
+          "target": "target.stable",
+          "value": true,
+          "when": "blast reduces target below 0 HP"
+        }
+      ],
+      "progressLevel": 8,
+      "itemStats": {
+        "damage": "8d6",
+        "critical": null,
+        "damageType": "Cold",
+        "burstRadiusFeet": 10,
+        "reflexDC": 15,
+        "rangeIncrementFeet": 10,
+        "size": "Small",
+        "weightPounds": 2,
+        "purchaseDC": 19,
+        "restriction": "Res (+2)"
+      }
+    },
+    {
+      "id": "future.equipment.psionic-grenade",
+      "name": "Psionic grenade",
+      "kind": "equipment",
+      "source": {
+        "section": "Psionic grenade",
+        "pdfPages": [
+          77
+        ],
+        "printedPages": [
+          76
+        ]
+      },
+      "notes": [
+        "Only creatures with psionic abilities or powers are affected. Within the 10-foot burst, Reflex DC 18 avoids temporary loss of psionic abilities and powers for 1d4 rounds. The description also calls for Will DC 15 to avoid 1d6 temporary Intelligence, Wisdom, and Charisma damage."
+      ],
+      "effects": [],
+      "progressLevel": 8,
+      "itemStats": {
+        "damage": "Special",
+        "critical": null,
+        "damageType": null,
+        "burstRadiusFeet": 10,
+        "reflexDC": 18,
+        "rangeIncrementFeet": 10,
+        "size": "Tiny",
+        "weightPounds": 1,
+        "purchaseDC": 22,
+        "restriction": "Res (+2)"
+      },
+      "manualResolution": [
+        {
+          "condition": "use item",
+          "reason": "The second save is introduced separately. Confirm whether a psionic target must roll Will when it succeeds at the Reflex save."
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.singularity-grenade",
+      "name": "Singularity grenade",
+      "kind": "equipment",
+      "source": {
+        "section": "Singularity grenade",
+        "pdfPages": [
+          77
+        ],
+        "printedPages": [
+          76
+        ]
+      },
+      "notes": [
+        "Creatures and objects within its 5-foot burst take 15d6 nonspecific energy damage. Reflex DC 15 halves damage. A creature reduced to −10 HP leaves no remains."
+      ],
+      "effects": [],
+      "progressLevel": 8,
+      "itemStats": {
+        "damage": "15d6",
+        "critical": null,
+        "damageType": "Energy",
+        "burstRadiusFeet": 5,
+        "reflexDC": 15,
+        "rangeIncrementFeet": 10,
+        "size": "Small",
+        "weightPounds": 2,
+        "purchaseDC": 26,
+        "restriction": "Mil (+3)"
+      }
+    },
+    {
+      "id": "future.equipment.lightning-gun",
+      "name": "Lightning gun",
+      "kind": "equipment",
+      "source": {
+        "section": "Lightning gun",
+        "pdfPages": [
+          77
+        ],
+        "printedPages": [
+          76
+        ]
+      },
+      "notes": [
+        "Usually mounted on a tripod. The wielder gains the benefits of Strafe. Special power packs hold 30 shots and cost purchase DC 8."
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "attack.featBenefits",
+          "value": "Strafe",
+          "when": "wielding lightning gun"
+        }
+      ],
+      "progressLevel": 8,
+      "itemStats": {
+        "damage": "3d6",
+        "critical": 20,
+        "damageType": "Electricity",
+        "rangeIncrementFeet": 50,
+        "rateOfFire": "S, A",
+        "magazine": "30 box",
+        "size": "Huge",
+        "weightPounds": 30,
+        "purchaseDC": 24,
+        "restriction": "Mil (+3)"
+      }
+    },
+    {
+      "id": "future.equipment.pulse-rifle",
+      "name": "Pulse rifle",
+      "kind": "equipment",
+      "source": {
+        "section": "Pulse rifle",
+        "pdfPages": [
+          77
+        ],
+        "printedPages": [
+          76
+        ]
+      },
+      "notes": [
+        "Uses standard power packs from Table 3-7 instead of ammunition."
+      ],
+      "effects": [],
+      "progressLevel": 8,
+      "itemStats": {
+        "damage": "3d10",
+        "critical": 20,
+        "damageType": "Fire",
+        "rangeIncrementFeet": 80,
+        "rateOfFire": "S, A",
+        "magazine": "50 box",
+        "size": "Large",
+        "weightPounds": 11,
+        "purchaseDC": 21,
+        "restriction": "Res (+2)"
+      }
+    },
+    {
+      "id": "future.equipment.sonic-beam",
+      "name": "Sonic beam",
+      "kind": "equipment",
+      "source": {
+        "section": "Sonic beam",
+        "pdfPages": [
+          77
+        ],
+        "printedPages": [
+          76
+        ]
+      },
+      "notes": [
+        "A hit deals 2d6 sonic damage. A creature damaged must succeed on a DC 15 Fortitude save or be deafened and shaken for 1d4 rounds. Uses standard power packs from Table 3-7."
+      ],
+      "effects": [],
+      "progressLevel": 8,
+      "itemStats": {
+        "damage": "2d6 + special",
+        "critical": 20,
+        "damageType": "Sonic",
+        "rangeIncrementFeet": 40,
+        "rateOfFire": "S",
+        "magazine": "50 box",
+        "size": "Medium",
+        "weightPounds": 3,
+        "purchaseDC": 18,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.equipment.teleporting-magazine",
+      "name": "Teleporting Magazine",
+      "kind": "equipment",
+      "source": {
+        "section": "Teleporting Magazine",
+        "pdfPages": [
+          78
+        ],
+        "printedPages": [
+          77
+        ]
+      },
+      "progressLevel": 8,
+      "modificationType": "weapon-gadget",
+      "restriction": "Ranged weapons only",
+      "purchaseDCModifier": 6,
+      "notes": [
+        "When the weapon runs dry, it instantly exchanges the depleted magazine or power pack for a spare the user possesses."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 6
+        },
+        {
+          "op": "set",
+          "target": "weapon.automaticReload",
+          "value": true,
+          "when": "the weapon is empty and a compatible spare is available"
+        }
+      ]
+    },
+    {
+      "id": "future.table.table-3-21-progress-level-8-armor",
+      "name": "Table 3-21: Progress Level 8 Armor",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-21: Progress Level 8 Armor",
+        "pdfPages": [
+          78
+        ],
+        "printedPages": [
+          77
+        ]
+      },
+      "columns": [
+        "name",
+        "category",
+        "type",
+        "equipmentBonus",
+        "nonproficientBonus",
+        "maxDexBonus",
+        "armorPenalty",
+        "speedAtBase30Feet",
+        "speedAtBase20Feet",
+        "weightPounds",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Unisoldier combat armor",
+          "category": "Heavy",
+          "type": "Tactical",
+          "equipmentBonus": 10,
+          "nonproficientBonus": 3,
+          "maxDexBonus": 1,
+          "armorPenalty": -6,
+          "speedAtBase30Feet": 20,
+          "speedAtBase20Feet": 15,
+          "weightPounds": 30,
+          "purchaseDC": 19,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "Boost Armor",
+          "category": "Powered",
+          "type": "Tactical",
+          "equipmentBonus": 7,
+          "nonproficientBonus": 2,
+          "maxDexBonus": 4,
+          "armorPenalty": -3,
+          "speedAtBase30Feet": 20,
+          "speedAtBase20Feet": 15,
+          "weightPounds": 20,
+          "purchaseDC": 18,
+          "restriction": "Lic (+1)"
+        }
+      ],
+      "notes": [],
+      "progressLevel": 8
+    },
+    {
+      "id": "future.armor.boost-armor",
+      "name": "Boost Armor",
+      "kind": "armor",
+      "source": {
+        "section": "Boost Armor",
+        "pdfPages": [
+          78
+        ],
+        "printedPages": [
+          77
+        ]
+      },
+      "category": "powered",
+      "proficiencyFeatId": "future.feat.armor-proficiency-powered",
+      "printedCategory": "Powered",
+      "poweredArmor": true,
+      "armorGroup": "Powered",
+      "type": "tactical",
+      "stats": {
+        "equipmentBonus": 7,
+        "nonproficientBonus": 2,
+        "maxDexBonus": 4,
+        "armorPenalty": -3,
+        "speedAtBase30Feet": 20,
+        "speedAtBase20Feet": 15,
+        "weightPounds": 20,
+        "purchaseDC": 18,
+        "restriction": {
+          "rating": "Lic",
+          "blackMarketDCModifier": 1
+        }
+      },
+      "appliesWhen": "wearing this armor",
+      "progressLevel": 8,
+      "effectTemplate": "core.rule.armor-table-effects",
+      "notes": [
+        "While worn, gain +4 Strength, +2 on Reflex saves and +10 feet of movement speed."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.str",
+          "value": 4,
+          "when": "wearing boost armor"
+        },
+        {
+          "op": "add",
+          "target": "save.reflex",
+          "value": 2,
+          "when": "wearing boost armor"
+        },
+        {
+          "op": "add",
+          "target": "speed.landFeet",
+          "value": 10,
+          "when": "wearing boost armor"
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "resolve movement speed",
+          "reason": "The description grants +10 feet while wearing Boost Armor. The source leaves open whether the listed armor speed already includes this bonus."
+        }
+      ]
+    },
+    {
+      "id": "future.armor.unisoldier-combat-armor",
+      "name": "Unisoldier combat armor",
+      "kind": "armor",
+      "source": {
+        "section": "Unisoldier combat armor",
+        "pdfPages": [
+          78
+        ],
+        "printedPages": [
+          77
+        ]
+      },
+      "category": "heavy",
+      "printedCategory": "Heavy",
+      "poweredArmor": false,
+      "armorGroup": "Heavy",
+      "type": "tactical",
+      "stats": {
+        "equipmentBonus": 10,
+        "nonproficientBonus": 3,
+        "maxDexBonus": 1,
+        "armorPenalty": -6,
+        "speedAtBase30Feet": 20,
+        "speedAtBase20Feet": 15,
+        "weightPounds": 30,
+        "purchaseDC": 19,
+        "restriction": {
+          "rating": "Lic",
+          "blackMarketDCModifier": 1
+        }
+      },
+      "appliesWhen": "wearing this armor",
+      "progressLevel": 8,
+      "effectTemplate": "core.rule.armor-table-effects",
+      "notes": [
+        "The helmet has a built-in HUD and tinted protection that nullifies flash-bang grenades. The armor may have slots for optional onboard computers. The description calls it Unisoldier Heavy Combat Armor."
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "armor.builtInSystems",
+          "value": "HUD"
+        },
+        {
+          "op": "grant",
+          "target": "armor.immunity",
+          "value": "flash-bang grenade effects",
+          "when": "wearing Unisoldier combat armor"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.gravity-anchor",
+      "name": "Gravity Anchor",
+      "kind": "equipment",
+      "source": {
+        "section": "Gravity Anchor",
+        "pdfPages": [
+          78
+        ],
+        "printedPages": [
+          77
+        ]
+      },
+      "progressLevel": 8,
+      "modificationType": "armor-gadget",
+      "restriction": "None",
+      "purchaseDCModifier": 4,
+      "notes": [
+        "While active, gives the wearer the benefits of full gravity in low or zero gravity."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "environment.gravityEffects",
+          "value": "normal",
+          "when": "gadget active in low or zero gravity"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.morphic-metal-alloy",
+      "name": "Morphic Metal Alloy",
+      "kind": "equipment",
+      "source": {
+        "section": "Morphic Metal Alloy",
+        "pdfPages": [
+          78,
+          79
+        ],
+        "printedPages": [
+          77,
+          78
+        ]
+      },
+      "progressLevel": 8,
+      "modificationType": "armor-gadget",
+      "restriction": "None",
+      "purchaseDCModifier": 6,
+      "notes": [
+        "Reduces the armor check penalty by 1 and increases the maximum Dexterity bonus by 1."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 6
+        },
+        {
+          "op": "add",
+          "target": "armor.armorPenalty",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "target": "armor.maxDexBonus",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.neg-grav-boosters",
+      "name": "Neg-Grav Boosters",
+      "kind": "equipment",
+      "source": {
+        "section": "Neg-Grav Boosters",
+        "pdfPages": [
+          79
+        ],
+        "printedPages": [
+          78
+        ]
+      },
+      "progressLevel": 8,
+      "modificationType": "armor-gadget",
+      "restriction": "None",
+      "purchaseDCModifier": 4,
+      "notes": [
+        "Add +10 on Jump checks where gravity is present. The gadget has no effect in zero gravity."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 4
+        },
+        {
+          "op": "add",
+          "target": "skill.jump",
+          "value": 10,
+          "when": "wearing modified armor where gravity is present"
+        }
+      ]
+    },
+    {
+      "id": "future.table.table-3-22-progress-level-8-equipment",
+      "name": "Table 3-22: Progress Level 8 Equipment",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-22: Progress Level 8 Equipment",
+        "pdfPages": [
+          80
+        ],
+        "printedPages": [
+          79
+        ]
+      },
+      "columns": [
+        "name",
+        "category",
+        "size",
+        "weightPounds",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Plastiflesh",
+          "category": "Chemical and medical",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 6,
+          "restriction": null
+        },
+        {
+          "name": "Truthtell",
+          "category": "Chemical and medical",
+          "size": "Diminutive",
+          "weightPounds": null,
+          "purchaseDC": 8,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "Regen wand",
+          "category": "Chemical and medical",
+          "size": "Small",
+          "weightPounds": 1,
+          "purchaseDC": 18,
+          "restriction": null
+        },
+        {
+          "name": "Neural computer link",
+          "category": "Computer",
+          "size": "Fine",
+          "weightPounds": null,
+          "purchaseDC": 25,
+          "restriction": null
+        },
+        {
+          "name": "Wireless neural network jack",
+          "category": "Computer",
+          "size": "Fine",
+          "weightPounds": null,
+          "purchaseDC": 12,
+          "restriction": null
+        },
+        {
+          "name": "Energy shield",
+          "category": "Miscellaneous",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 16,
+          "restriction": null
+        },
+        {
+          "name": "Personal force field (DR 5/—)",
+          "category": "Miscellaneous",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 18,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "name": "Personal force field (DR 10/—)",
+          "category": "Miscellaneous",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 22,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "name": "Hologram player",
+          "category": "Miscellaneous",
+          "size": "Small",
+          "weightPounds": 2,
+          "purchaseDC": 6,
+          "restriction": null
+        },
+        {
+          "name": "Hologram recorder",
+          "category": "Miscellaneous",
+          "size": "Diminutive",
+          "weightPounds": null,
+          "purchaseDC": 9,
+          "restriction": null
+        },
+        {
+          "name": "Hologuise",
+          "category": "Miscellaneous",
+          "size": "Small",
+          "weightPounds": 1,
+          "purchaseDC": 15,
+          "restriction": null
+        },
+        {
+          "name": "Matter shield",
+          "category": "Miscellaneous",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 20,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "name": "Micro-aural communicator",
+          "category": "Miscellaneous",
+          "size": "Fine",
+          "weightPounds": null,
+          "purchaseDC": 6,
+          "restriction": null
+        },
+        {
+          "name": "Neural recorder",
+          "category": "Miscellaneous",
+          "size": "Small",
+          "weightPounds": 1,
+          "purchaseDC": 15,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "Photon shield",
+          "category": "Miscellaneous",
+          "size": "Small",
+          "weightPounds": 2,
+          "purchaseDC": 24,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "name": "Polyvox",
+          "category": "Miscellaneous",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 10,
+          "restriction": null
+        },
+        {
+          "name": "Robocomp sensor",
+          "category": "Sensor",
+          "size": "Small",
+          "weightPounds": 1,
+          "purchaseDC": 18,
+          "restriction": null
+        }
+      ],
+      "notes": [],
+      "progressLevel": 8
+    },
+    {
+      "id": "future.equipment.plastiflesh",
+      "name": "Plastiflesh",
+      "kind": "equipment",
+      "source": {
+        "section": "Plastiflesh",
+        "pdfPages": [
+          79,
+          80
+        ],
+        "printedPages": [
+          78,
+          79
+        ]
+      },
+      "notes": [
+        "Immediately heals 1d4 HP without a Treat Injury check."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "hitPoints.current",
+          "value": "1d4",
+          "when": "plastiflesh applied"
+        }
+      ],
+      "progressLevel": 8,
+      "itemStats": {
+        "category": "Chemical and medical",
+        "size": "Tiny",
+        "weightPounds": 0.5,
+        "purchaseDC": 6,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.truthtell",
+      "name": "Truthtell",
+      "kind": "equipment",
+      "source": {
+        "section": "Truthtell",
+        "pdfPages": [
+          79,
+          80
+        ],
+        "printedPages": [
+          78,
+          79
+        ]
+      },
+      "notes": [
+        "A DC 18 Will save negates the effect. On failure, the target can decline to answer but must tell the truth when answering for 3d10 minutes."
+      ],
+      "effects": [],
+      "progressLevel": 8,
+      "itemStats": {
+        "category": "Chemical and medical",
+        "size": "Diminutive",
+        "weightPounds": null,
+        "purchaseDC": 8,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.equipment.energy-shield",
+      "name": "Energy shield",
+      "kind": "equipment",
+      "source": {
+        "section": "Energy shield",
+        "pdfPages": [
+          79,
+          80
+        ],
+        "printedPages": [
+          78,
+          79
+        ]
+      },
+      "notes": [
+        "On activation choose resistance 5 to cold, electricity, fire, or sonic/concussion. Change type as a move action."
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "resistance.energy",
+          "value": 5,
+          "when": "for the selected type while shield is active"
+        }
+      ],
+      "progressLevel": 8,
+      "itemStats": {
+        "category": "Miscellaneous",
+        "size": "Tiny",
+        "weightPounds": 0.5,
+        "purchaseDC": 16,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.personal-force-field",
+      "name": "Personal force field",
+      "kind": "equipment",
+      "source": {
+        "section": "Personal force field",
+        "pdfPages": [
+          79
+        ],
+        "printedPages": [
+          78
+        ]
+      },
+      "notes": [
+        "Offers DR 5/— or DR 10/— according to model. The field covers one Medium or smaller character or item. The included pack lasts up to 2 hours, or up to 8 hours with a power backpack."
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "damageReduction",
+          "value": 5,
+          "when": "DR 5/— model and field active"
+        },
+        {
+          "op": "grant",
+          "target": "damageReduction",
+          "value": 10,
+          "when": "DR 10/— model and field active"
+        }
+      ],
+      "progressLevel": 8,
+      "itemVariants": [
+        {
+          "name": "Personal force field (DR 5/—)",
+          "category": "Miscellaneous",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 18,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "name": "Personal force field (DR 10/—)",
+          "category": "Miscellaneous",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 22,
+          "restriction": "Mil (+3)"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.hologram-player",
+      "name": "Hologram player",
+      "kind": "equipment",
+      "source": {
+        "section": "Hologram player",
+        "pdfPages": [
+          79,
+          80
+        ],
+        "printedPages": [
+          78,
+          79
+        ]
+      },
+      "notes": [
+        "Projects full-color three-dimensional images from 3 inches tall to Medium size. Connect a recorder for playback or a unicom for real-time transmission."
+      ],
+      "effects": [],
+      "progressLevel": 8,
+      "itemStats": {
+        "category": "Miscellaneous",
+        "size": "Small",
+        "weightPounds": 2,
+        "purchaseDC": 6,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.hologram-recorder",
+      "name": "Hologram recorder",
+      "kind": "equipment",
+      "source": {
+        "section": "Hologram recorder",
+        "pdfPages": [
+          79,
+          80
+        ],
+        "printedPages": [
+          78,
+          79
+        ]
+      },
+      "notes": [
+        "Captures objects within its cone and stores up to one hour of three-dimensional recordings. Play via a hologram player or transfer to a computer. Most models can feed a unicom live."
+      ],
+      "effects": [],
+      "progressLevel": 8,
+      "itemStats": {
+        "category": "Miscellaneous",
+        "size": "Diminutive",
+        "weightPounds": null,
+        "purchaseDC": 9,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.hologuise",
+      "name": "Hologuise",
+      "kind": "equipment",
+      "source": {
+        "section": "Hologuise",
+        "pdfPages": [
+          79,
+          80
+        ],
+        "printedPages": [
+          78,
+          79
+        ]
+      },
+      "notes": [
+        "Projects a false face or another obscuring image and grants +10 equipment on Disguise checks while active."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.disguise",
+          "value": 10,
+          "when": "active hologuise",
+          "bonusType": "equipment"
+        }
+      ],
+      "progressLevel": 8,
+      "itemStats": {
+        "category": "Miscellaneous",
+        "size": "Small",
+        "weightPounds": 1,
+        "purchaseDC": 15,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.matter-shield",
+      "name": "Matter shield",
+      "kind": "equipment",
+      "source": {
+        "section": "Matter shield",
+        "pdfPages": [
+          79,
+          80
+        ],
+        "printedPages": [
+          78,
+          79
+        ]
+      },
+      "notes": [
+        "Grants DR 5/— against ballistic, bludgeoning, piercing, and slashing damage."
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "damageReduction",
+          "value": 5,
+          "when": "against ballistic, bludgeoning, piercing, or slashing damage"
+        }
+      ],
+      "progressLevel": 8,
+      "itemStats": {
+        "category": "Miscellaneous",
+        "size": "Tiny",
+        "weightPounds": 0.5,
+        "purchaseDC": 20,
+        "restriction": "Mil (+3)"
+      }
+    },
+    {
+      "id": "future.equipment.micro-aural-communicator",
+      "name": "Micro-aural communicator",
+      "kind": "equipment",
+      "source": {
+        "section": "Micro-aural communicator",
+        "pdfPages": [
+          79,
+          80
+        ],
+        "printedPages": [
+          78,
+          79
+        ]
+      },
+      "notes": [
+        "Supports whispered communications and input or output through a wristband. Its operation is inaudible by ordinary means and does not prompt a normal Listen check."
+      ],
+      "effects": [],
+      "progressLevel": 8,
+      "itemStats": {
+        "category": "Miscellaneous",
+        "size": "Fine",
+        "weightPounds": null,
+        "purchaseDC": 6,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.neural-computer-link",
+      "name": "Neural computer link",
+      "kind": "equipment",
+      "source": {
+        "section": "Neural computer link",
+        "pdfPages": [
+          79,
+          80
+        ],
+        "printedPages": [
+          78,
+          79
+        ]
+      },
+      "notes": [
+        "Permits hands-free computer interface via a network jack. Computer Use and Research checks become free actions when linked to the specific computer used. No skill ranks are granted. Also interfaces with shepherd chips and compatible bloodstream nanites."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "skill.computer-use.action",
+          "value": "free",
+          "when": "linked to the specific computer"
+        },
+        {
+          "op": "set",
+          "target": "skill.research.action",
+          "value": "free",
+          "when": "linked to the specific computer"
+        }
+      ],
+      "progressLevel": 8,
+      "itemStats": {
+        "category": "Computer",
+        "size": "Fine",
+        "weightPounds": null,
+        "purchaseDC": 25,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.wireless-neural-network-jack",
+      "name": "Wireless neural network jack",
+      "kind": "equipment",
+      "source": {
+        "section": "Wireless neural network jack",
+        "pdfPages": [
+          80
+        ],
+        "printedPages": [
+          79
+        ]
+      },
+      "notes": [
+        "Requires a neural computer link and enables remote network access. With Satellite Datalink, it can access global or galaxy-wide networks."
+      ],
+      "effects": [],
+      "progressLevel": 8,
+      "itemStats": {
+        "category": "Computer",
+        "size": "Fine",
+        "weightPounds": null,
+        "purchaseDC": 12,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.neural-recorder",
+      "name": "Neural recorder",
+      "kind": "equipment",
+      "source": {
+        "section": "Neural recorder",
+        "pdfPages": [
+          80
+        ],
+        "printedPages": [
+          79
+        ]
+      },
+      "notes": [
+        "A DC 15 Computer Use check activates and operates the recorder. It stores up to two hours of visual or auditory memories or thoughts as two- or three-dimensional recordings. An unwilling subject can block operation with a DC 17 Will save."
+      ],
+      "effects": [],
+      "progressLevel": 8,
+      "itemStats": {
+        "category": "Miscellaneous",
+        "size": "Small",
+        "weightPounds": 1,
+        "purchaseDC": 15,
+        "restriction": "Lic (+1)"
+      }
+    },
+    {
+      "id": "future.equipment.photon-shield",
+      "name": "Photon shield",
+      "kind": "equipment",
+      "source": {
+        "section": "Photon shield",
+        "pdfPages": [
+          80
+        ],
+        "printedPages": [
+          79
+        ]
+      },
+      "notes": [
+        "Renders a Medium or smaller creature or a Huge or smaller object invisible. Hide gains +40 equipment while stationary or +20 while moving. To pinpoint a wearer who is not hiding, use Spot DC 40 when stationary or DC 20 when moving. The wearer retains total concealment with a 50% miss chance after its square is known."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.hide",
+          "value": 40,
+          "when": "active photon shield and stationary",
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "skill.hide",
+          "value": 20,
+          "when": "active photon shield and moving",
+          "bonusType": "equipment"
+        },
+        {
+          "op": "set",
+          "target": "concealment.missChancePercent",
+          "value": 50,
+          "when": "wearing active photon shield"
+        }
+      ],
+      "progressLevel": 8,
+      "itemStats": {
+        "category": "Miscellaneous",
+        "size": "Small",
+        "weightPounds": 2,
+        "purchaseDC": 24,
+        "restriction": "Mil (+3)"
+      }
+    },
+    {
+      "id": "future.equipment.polyvox",
+      "name": "Polyvox",
+      "kind": "equipment",
+      "source": {
+        "section": "Polyvox",
+        "pdfPages": [
+          80
+        ],
+        "printedPages": [
+          79
+        ]
+      },
+      "notes": [
+        "Translates languages of different cultures and species."
+      ],
+      "effects": [],
+      "progressLevel": 8,
+      "itemStats": {
+        "category": "Miscellaneous",
+        "size": "Tiny",
+        "weightPounds": 0.5,
+        "purchaseDC": 10,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.regen-wand",
+      "name": "Regen wand",
+      "kind": "equipment",
+      "source": {
+        "section": "Regen wand",
+        "pdfPages": [
+          80
+        ],
+        "printedPages": [
+          79
+        ]
+      },
+      "notes": [
+        "Can substitute for a first aid kit or medical kit and gives +4 equipment on Treat Injury checks made with it."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.treat-injury",
+          "value": 4,
+          "when": "using the regen wand",
+          "bonusType": "equipment"
+        }
+      ],
+      "progressLevel": 8,
+      "itemStats": {
+        "category": "Chemical and medical",
+        "size": "Small",
+        "weightPounds": 1,
+        "purchaseDC": 18,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.robocomp-sensor",
+      "name": "Robocomp sensor",
+      "kind": "equipment",
+      "source": {
+        "section": "Robocomp sensor",
+        "pdfPages": [
+          80
+        ],
+        "printedPages": [
+          79
+        ]
+      },
+      "notes": [
+        "Displays a robot’s current and maximum HP and provides +4 equipment on Repair checks involving robots."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.repair",
+          "value": 4,
+          "when": "repairing a robot using the robocomp",
+          "bonusType": "equipment"
+        }
+      ],
+      "progressLevel": 8,
+      "itemStats": {
+        "category": "Sensor",
+        "size": "Small",
+        "weightPounds": 1,
+        "purchaseDC": 18,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.hud-software-biosensor",
+      "name": "HUD Software, Biosensor",
+      "kind": "equipment",
+      "source": {
+        "section": "HUD Software, Biosensor",
+        "pdfPages": [
+          80
+        ],
+        "printedPages": [
+          79
+        ]
+      },
+      "progressLevel": 8,
+      "modificationType": "equipment-gadget",
+      "restriction": "Heads-up display only",
+      "purchaseDCModifier": 4,
+      "notes": [
+        "As a full-round action, scan to learn a target’s exact current HP. The target must remain within sensor range throughout. A separate medicomp is unnecessary."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 4
+        }
+      ]
+    }
+  ]
+}

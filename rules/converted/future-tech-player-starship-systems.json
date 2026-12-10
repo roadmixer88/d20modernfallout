@@ -1,0 +1,1467 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - D20 Future Tech.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Player starship defense systems, sensors, and weapons on physical PDF 42–44, ending before the Starships heading."
+  },
+  "records": [
+    {
+      "id": "future-tech.rule.starship-shield-hit-points",
+      "name": "New Defense System: Shields",
+      "kind": "rule",
+      "source": {
+        "section": "New Defense System: Shields",
+        "pdfPages": [
+          42
+        ],
+        "printedPages": [
+          41
+        ]
+      },
+      "notes": [
+        "Shields add a pool of bonus hit points. Shield Hit Dice equal one-quarter of the ship’s total Hit Dice, rounded down with a minimum of 1. Each shield Hit Die provides 20 hit points. Damage removes shield hit points before normal ship hit points. Critical hits bypass shields and reduce normal ship hit points directly."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.shields.hitDice",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "starship.hitDice"
+                      },
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "starship.shields.hitPointsPerHitDie",
+          "value": 20
+        },
+        {
+          "op": "set",
+          "target": "starship.shields.hitPoints",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "starship.shields.hitDice"
+              },
+              20
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "starship.shields.absorbsBeforeHull",
+          "value": true,
+          "when": "incoming noncritical damage eligible for the installed shields"
+        },
+        {
+          "op": "set",
+          "target": "starship.shields.bypassed",
+          "value": true,
+          "when": "incoming critical hit"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-ablative-heat-shielding",
+      "name": "Ablative Heat Shielding (PL 5)",
+      "kind": "equipment",
+      "source": {
+        "section": "Ablative Heat Shielding (PL 5)",
+        "pdfPages": [
+          42
+        ],
+        "printedPages": [
+          41
+        ]
+      },
+      "notes": [
+        "This heat-diffusing hull coating halves all fire damage taken during atmospheric entry.",
+        "Purchase DC 5 + one-quarter the ship’s base purchase DC. Restriction None."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.incomingDamage.multiplier",
+          "value": 0.5,
+          "when": "fire damage during atmospheric entry"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.purchaseDCBase",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.purchaseDCShipBaseFraction",
+          "value": 0.25
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-interceptor-missiles",
+      "name": "Interceptor Missiles (PL 6)",
+      "kind": "equipment",
+      "source": {
+        "section": "Interceptor Missiles (PL 6)",
+        "pdfPages": [
+          42
+        ],
+        "printedPages": [
+          41
+        ]
+      },
+      "notes": [
+        "A gunner or pilot can make an opposed attack roll against an incoming missile attack. Winning makes the missile miss. Each gunner or pilot can do this per round a number of times equal to their own Dexterity modifier. Interceptors are ineffective against energy weapons.",
+        "Purchase DC 30. Restriction Restricted (+2)."
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "starship.crew.opposedInterceptionAttack",
+          "value": true,
+          "when": "pilot or gunner against incoming missile attack"
+        },
+        {
+          "op": "cap",
+          "target": "starship.crew.interceptorUsesPerRound",
+          "value": {
+            "ref": "crew.member.dexterityModifier"
+          }
+        },
+        {
+          "op": "set",
+          "target": "starship.incomingAttack.misses",
+          "value": true,
+          "when": "interceptor wins opposed attack roll"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.purchaseDCBase",
+          "value": 30
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.purchaseDCShipBaseFraction",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.restriction",
+          "value": "Restricted"
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.restrictionModifier",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-wormhole-screen",
+      "name": "Wormhole Screen (PL 6)",
+      "kind": "equipment",
+      "source": {
+        "section": "Wormhole Screen (PL 6)",
+        "pdfPages": [
+          42
+        ],
+        "printedPages": [
+          41
+        ]
+      },
+      "notes": [
+        "An energy field allows safe passage through naturally occurring wormholes, which can destroy unprotected ships. Stable wormholes, including those created by stardrives and jump drives, need no screen.",
+        "Purchase DC 10 + one-half the ship’s base purchase DC. Restriction None."
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "starship.travel.safeNaturalWormholePassage",
+          "value": true
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.purchaseDCBase",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.purchaseDCShipBaseFraction",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-active-shielding",
+      "name": "Active Shielding (PL 7)",
+      "kind": "equipment",
+      "source": {
+        "section": "Active Shielding (PL 7)",
+        "pdfPages": [
+          42
+        ],
+        "printedPages": [
+          41
+        ]
+      },
+      "notes": [
+        "The shields cover part of the ship at any given time. An engineer or another crewmember makes a Computer Use check opposed by the incoming attack roll to move them into position.",
+        "Purchase DC 15 + one-half the ship’s base purchase DC. Restriction Military (+3)."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.shields.positionedForAttack",
+          "value": true,
+          "when": "crewmember wins Computer Use check opposed by incoming attack roll"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.purchaseDCBase",
+          "value": 15
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.purchaseDCShipBaseFraction",
+          "value": 0.5
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.restriction",
+          "value": "Military"
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.restrictionModifier",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-magnetic-shields",
+      "name": "Magnetic Shields (PL 7)",
+      "kind": "equipment",
+      "source": {
+        "section": "Magnetic Shields (PL 7)",
+        "pdfPages": [
+          42
+        ],
+        "printedPages": [
+          41
+        ]
+      },
+      "notes": [
+        "The shields absorb damage from missiles and weapons that deal ballistic damage.",
+        "Purchase DC 15 + one-half the ship’s base purchase DC. Restriction Military (+3)."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.shields.damageEligible",
+          "value": true,
+          "when": "incoming missile or ballistic weapon damage"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.purchaseDCBase",
+          "value": 15
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.purchaseDCShipBaseFraction",
+          "value": 0.5
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.restriction",
+          "value": "Military"
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.restrictionModifier",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-nanite-cloud",
+      "name": "Nanite Cloud (PL 7)",
+      "kind": "equipment",
+      "source": {
+        "section": "Nanite Cloud (PL 7)",
+        "pdfPages": [
+          42,
+          43
+        ],
+        "printedPages": [
+          41,
+          42
+        ]
+      },
+      "notes": [
+        "Communications and sensor systems activate orbiting nanites when they detect an incoming missile. The cloud clusters in the missile’s path, providing one-half cover against incoming missile attacks.",
+        "Purchase DC 10 + one-half the ship’s base purchase DC. Restriction Restricted (+2)."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.cover.fraction",
+          "value": 0.5,
+          "when": "incoming missile detected by the ship"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.purchaseDCBase",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.purchaseDCShipBaseFraction",
+          "value": 0.5
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.restriction",
+          "value": "Restricted"
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.restrictionModifier",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-particle-shields",
+      "name": "Particle Shields (PL 8)",
+      "kind": "equipment",
+      "source": {
+        "section": "Particle Shields (PL 8)",
+        "pdfPages": [
+          43
+        ],
+        "printedPages": [
+          42
+        ]
+      },
+      "notes": [
+        "The shields absorb damage from weapons that deal concussion, electricity, fire, or nonspecific energy damage.",
+        "Purchase DC 20 + one-half the ship’s base purchase DC. Restriction Military (+3)."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.shields.damageEligible",
+          "value": true,
+          "when": "weapon damage is concussion, electricity, fire, or nonspecific energy"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.purchaseDCBase",
+          "value": 20
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.purchaseDCShipBaseFraction",
+          "value": 0.5
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.restriction",
+          "value": "Military"
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.restrictionModifier",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-singularity-defense-array",
+      "name": "Singularity Defense Array (PL 8)",
+      "kind": "equipment",
+      "source": {
+        "section": "Singularity Defense Array (PL 8)",
+        "pdfPages": [
+          43
+        ],
+        "printedPages": [
+          42
+        ]
+      },
+      "notes": [
+        "The array creates small black holes to swallow attacks. A gunner or pilot can make an opposed attack roll against an incoming attack. Winning makes the attack miss. Each gunner or pilot can do this per round a number of times equal to their own Dexterity modifier.",
+        "Purchase DC 25 + one-half the ship’s base purchase DC. Restriction Restricted (+2)."
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "starship.crew.opposedInterceptionAttack",
+          "value": true,
+          "when": "pilot or gunner against incoming attack"
+        },
+        {
+          "op": "cap",
+          "target": "starship.crew.singularityArrayUsesPerRound",
+          "value": {
+            "ref": "crew.member.dexterityModifier"
+          }
+        },
+        {
+          "op": "set",
+          "target": "starship.incomingAttack.misses",
+          "value": true,
+          "when": "singularity array wins opposed attack roll"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.purchaseDCBase",
+          "value": 25
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.purchaseDCShipBaseFraction",
+          "value": 0.5
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.restriction",
+          "value": "Restricted"
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.restrictionModifier",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-solid-defense-field",
+      "name": "Solid Defense Field (PL 8)",
+      "kind": "equipment",
+      "source": {
+        "section": "Solid Defense Field (PL 8)",
+        "pdfPages": [
+          43
+        ],
+        "printedPages": [
+          42
+        ]
+      },
+      "notes": [
+        "Missiles and weapons that deal ballistic, concussion, electricity, fire, or nonspecific energy damage take a −4 penalty on attack rolls against the ship.",
+        "Purchase DC 15 + one-half the ship’s base purchase DC. Restriction Military (+3)."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "starship.incomingAttack.roll",
+          "value": -4,
+          "when": "missile or weapon deals ballistic, concussion, electricity, fire, or nonspecific energy damage"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.purchaseDCBase",
+          "value": 15
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.purchaseDCShipBaseFraction",
+          "value": 0.5
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.restriction",
+          "value": "Military"
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.restrictionModifier",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-deflector-shields",
+      "name": "Deflector Shields (PL 9)",
+      "kind": "equipment",
+      "source": {
+        "section": "Deflector Shields (PL 9)",
+        "pdfPages": [
+          43
+        ],
+        "printedPages": [
+          42
+        ]
+      },
+      "notes": [
+        "The shields cover all sides of the ship simultaneously and absorb damage from any type of weapon. Under the general Shields rule, critical hits bypass the shield pool.",
+        "Purchase DC 20 + one-half the ship’s base purchase DC. Restriction Military (+3)."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.shields.coverage",
+          "value": "all sides"
+        },
+        {
+          "op": "set",
+          "target": "starship.shields.damageEligible",
+          "value": true,
+          "when": "incoming weapon damage"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.purchaseDCBase",
+          "value": 20
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.purchaseDCShipBaseFraction",
+          "value": 0.5
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.restriction",
+          "value": "Military"
+        },
+        {
+          "op": "set",
+          "target": "starship.defenseSystem.restrictionModifier",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-collision-detection-sensors",
+      "name": "Collision Detection Sensors (PL 6)",
+      "kind": "equipment",
+      "source": {
+        "section": "Collision Detection Sensors (PL 6)",
+        "pdfPages": [
+          43
+        ],
+        "printedPages": [
+          42
+        ]
+      },
+      "notes": [
+        "The sensors warn of collisions with starships, asteroids, and other large bodies. The ship gets +4 Defense against ram attacks.",
+        "Purchase DC 20. Restriction None."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "starship.defense",
+          "value": 4,
+          "when": "incoming ram attack"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.sensorSystem.purchaseDCBase",
+          "value": 20
+        },
+        {
+          "op": "set",
+          "target": "starship.sensorSystem.purchaseDCShipBaseFraction",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-missile-lock-alert",
+      "name": "Missile Lock Alert (PL 6)",
+      "kind": "equipment",
+      "source": {
+        "section": "Missile Lock Alert (PL 6)",
+        "pdfPages": [
+          43
+        ],
+        "printedPages": [
+          42
+        ]
+      },
+      "notes": [
+        "The alert provides trajectory and momentum data on incoming missiles. The ship gets +4 Defense against all missile weapons.",
+        "Purchase DC 24. Restriction None."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "starship.defense",
+          "value": 4,
+          "when": "incoming missile weapon attack"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.sensorSystem.purchaseDCBase",
+          "value": 24
+        },
+        {
+          "op": "set",
+          "target": "starship.sensorSystem.purchaseDCShipBaseFraction",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-stellar-navigation-system",
+      "name": "Stellar Navigation System (PL 6)",
+      "kind": "equipment",
+      "source": {
+        "section": "Stellar Navigation System (PL 6)",
+        "pdfPages": [
+          43
+        ],
+        "printedPages": [
+          42
+        ]
+      },
+      "notes": [
+        "The system gives a +6 equipment bonus on Navigate checks made to plot courses in a starship.",
+        "Purchase DC 18. Restriction None."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.navigate.check",
+          "value": 6,
+          "bonusType": "equipment",
+          "when": "plotting a course in the equipped starship"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.sensorSystem.purchaseDCBase",
+          "value": 18
+        },
+        {
+          "op": "set",
+          "target": "starship.sensorSystem.purchaseDCShipBaseFraction",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-daedalus-long-range-targeting-software",
+      "name": "Daedalus Long-Range Targeting Software (PL 7)",
+      "kind": "equipment",
+      "source": {
+        "section": "Daedalus Long-Range Targeting Software (PL 7)",
+        "pdfPages": [
+          43
+        ],
+        "printedPages": [
+          42
+        ]
+      },
+      "notes": [
+        "Requires a targeting system and uses no sensor system slot. Increase the range increments of all of the ship’s beam, projectile, and missile weapons by 1,000 feet. This stacks with other systems that increase weapon range increments.",
+        "Purchase DC 22 (Huge), 27 (Gargantuan), 32 (Colossal). Restriction Restricted (+2)."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.sensorSystem.slotsUsed",
+          "value": 0
+        },
+        {
+          "op": "add",
+          "target": "starship.weapon.rangeIncrementFeet",
+          "value": 1000,
+          "stacking": "stacks with other range-increment systems",
+          "when": "beam, projectile, or missile weapon with a range increment"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.sensorSystem.purchaseDCBase",
+          "value": 22,
+          "when": "ship size is Huge"
+        },
+        {
+          "op": "set",
+          "target": "starship.sensorSystem.purchaseDCBase",
+          "value": 27,
+          "when": "ship size is Gargantuan"
+        },
+        {
+          "op": "set",
+          "target": "starship.sensorSystem.purchaseDCBase",
+          "value": 32,
+          "when": "ship size is Colossal"
+        },
+        {
+          "op": "set",
+          "target": "starship.sensorSystem.restriction",
+          "value": "Restricted"
+        },
+        {
+          "op": "set",
+          "target": "starship.sensorSystem.restrictionModifier",
+          "value": 2
+        }
+      ],
+      "prerequisites": {
+        "op": "has",
+        "args": [
+          {
+            "ref": "starship.systems"
+          },
+          "targeting system"
+        ]
+      }
+    },
+    {
+      "id": "future-tech.equipment.starship-pilot-assistance-maneuvering-software",
+      "name": "Pilot Assistance Maneuvering Software (PL 7)",
+      "kind": "equipment",
+      "source": {
+        "section": "Pilot Assistance Maneuvering Software (PL 7)",
+        "pdfPages": [
+          43
+        ],
+        "printedPages": [
+          42
+        ]
+      },
+      "notes": [
+        "Requires a sensor array and uses no sensor system slot. The ship’s pilot or copilot gains a +4 equipment bonus on all Pilot checks.",
+        "Purchase DC 20 (Huge), 25 (Gargantuan), 30 (Colossal). Restriction None."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.sensorSystem.slotsUsed",
+          "value": 0
+        },
+        {
+          "op": "add",
+          "target": "skill.pilot.check",
+          "value": 4,
+          "bonusType": "equipment",
+          "when": "piloting or copiloting the equipped starship"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.sensorSystem.purchaseDCBase",
+          "value": 20,
+          "when": "ship size is Huge"
+        },
+        {
+          "op": "set",
+          "target": "starship.sensorSystem.purchaseDCBase",
+          "value": 25,
+          "when": "ship size is Gargantuan"
+        },
+        {
+          "op": "set",
+          "target": "starship.sensorSystem.purchaseDCBase",
+          "value": 30,
+          "when": "ship size is Colossal"
+        }
+      ],
+      "prerequisites": {
+        "op": "has",
+        "args": [
+          {
+            "ref": "starship.systems"
+          },
+          "sensor array"
+        ]
+      }
+    },
+    {
+      "id": "future-tech.equipment.starship-predictive-defense-software",
+      "name": "Predictive Defense Software (PL 7)",
+      "kind": "equipment",
+      "source": {
+        "section": "Predictive Defense Software (PL 7)",
+        "pdfPages": [
+          43
+        ],
+        "printedPages": [
+          42
+        ]
+      },
+      "notes": [
+        "Requires a sensor array and uses no sensor system slot. When the pilot takes total defense or fights defensively, the ship gets another +2 Defense on top of the normal bonus.",
+        "Purchase DC 24 (Huge), 29 (Gargantuan), 34 (Colossal). Restriction Restricted (+2)."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.sensorSystem.slotsUsed",
+          "value": 0
+        },
+        {
+          "op": "add",
+          "target": "starship.defense",
+          "value": 2,
+          "stacking": "adds to the selected defensive action’s normal Defense bonus",
+          "when": "pilot takes total defense or fights defensively"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.sensorSystem.purchaseDCBase",
+          "value": 24,
+          "when": "ship size is Huge"
+        },
+        {
+          "op": "set",
+          "target": "starship.sensorSystem.purchaseDCBase",
+          "value": 29,
+          "when": "ship size is Gargantuan"
+        },
+        {
+          "op": "set",
+          "target": "starship.sensorSystem.purchaseDCBase",
+          "value": 34,
+          "when": "ship size is Colossal"
+        },
+        {
+          "op": "set",
+          "target": "starship.sensorSystem.restriction",
+          "value": "Restricted"
+        },
+        {
+          "op": "set",
+          "target": "starship.sensorSystem.restrictionModifier",
+          "value": 2
+        }
+      ],
+      "prerequisites": {
+        "op": "has",
+        "args": [
+          {
+            "ref": "starship.systems"
+          },
+          "sensor array"
+        ]
+      }
+    },
+    {
+      "id": "future-tech.table.starship-weapons",
+      "name": "Table 2-8: Starship Weapons",
+      "kind": "table",
+      "source": {
+        "section": "Table 2-8: Starship Weapons",
+        "pdfPages": [
+          44
+        ],
+        "printedPages": [
+          43
+        ]
+      },
+      "columns": [
+        "progressLevel",
+        "weapon",
+        "damage",
+        "printedAverageDamage",
+        "critical",
+        "damageType",
+        "rangeIncrementFeet",
+        "rateOfFire",
+        "minimumShipSize",
+        "purchaseDC",
+        "restriction",
+        "footnote"
+      ],
+      "rows": [
+        {
+          "progressLevel": 6,
+          "weapon": "Fusion shells",
+          "damage": "10d8",
+          "printedAverageDamage": 45,
+          "critical": "20",
+          "damageType": "Ballistic/Fire",
+          "rangeIncrementFeet": 3000,
+          "rateOfFire": "Single",
+          "minimumShipSize": "Huge",
+          "purchaseDC": 35,
+          "restriction": "Res (+2)",
+          "footnote": 1
+        },
+        {
+          "progressLevel": 6,
+          "weapon": "Missile, internal burst",
+          "damage": "5d12",
+          "printedAverageDamage": 32,
+          "critical": "19–20",
+          "damageType": "Ballistic",
+          "rangeIncrementFeet": null,
+          "rateOfFire": "Single",
+          "minimumShipSize": "Gargantuan",
+          "purchaseDC": 40,
+          "restriction": "Mil (+3)",
+          "footnote": 1
+        },
+        {
+          "progressLevel": 7,
+          "weapon": "Magnetic warp beam",
+          "damage": "12d12",
+          "printedAverageDamage": 78,
+          "critical": "20",
+          "damageType": "Energy",
+          "rangeIncrementFeet": 4000,
+          "rateOfFire": "Single",
+          "minimumShipSize": "Gargantuan",
+          "purchaseDC": 39,
+          "restriction": "Res (+2)",
+          "footnote": null
+        },
+        {
+          "progressLevel": 8,
+          "weapon": "Molecular disruptor",
+          "damage": "14d12",
+          "printedAverageDamage": 91,
+          "critical": "19–20",
+          "damageType": "Energy",
+          "rangeIncrementFeet": 6000,
+          "rateOfFire": "Single",
+          "minimumShipSize": "Colossal",
+          "purchaseDC": 46,
+          "restriction": "Mil (+3)",
+          "footnote": null
+        },
+        {
+          "progressLevel": 8,
+          "weapon": "Phase-shift laser cannon",
+          "damage": "12d8",
+          "printedAverageDamage": 54,
+          "critical": "20",
+          "damageType": "Fire",
+          "rangeIncrementFeet": 4000,
+          "rateOfFire": "Single",
+          "minimumShipSize": "Gargantuan",
+          "purchaseDC": 44,
+          "restriction": "Mil (+3)",
+          "footnote": 1
+        },
+        {
+          "progressLevel": 9,
+          "weapon": "Blink cannon",
+          "damage": "18d12",
+          "printedAverageDamage": 117,
+          "critical": "20",
+          "damageType": "Ballistic",
+          "rangeIncrementFeet": 5000,
+          "rateOfFire": "Single",
+          "minimumShipSize": "Colossal",
+          "purchaseDC": 54,
+          "restriction": "Mil (+3)",
+          "footnote": null
+        }
+      ],
+      "notes": [
+        "1. See the individual weapon description for details.",
+        "The scanned header splits the labels for Damage Type, Range Increment, Rate of Fire, Minimum Ship Size, and Purchase DC across adjacent columns. The labels below follow the values in each column."
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-fusion-shell-cannon",
+      "name": "Fusion Shell Cannon (PL 6)",
+      "kind": "equipment",
+      "source": {
+        "section": "Fusion Shell Cannon (PL 6)",
+        "pdfPages": [
+          44
+        ],
+        "printedPages": [
+          43
+        ]
+      },
+      "notes": [
+        "The projectile initiates its fusion reaction on impact. It bypasses any shield or field capable of deflecting energy attacks.",
+        "Purchase DC 35. Restriction Restricted (+2)."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.attack.bypassesShield",
+          "value": true,
+          "when": "target shield or field can deflect energy attacks"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.damage",
+          "value": "10d8"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.criticalRange",
+          "value": "20"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.damageType",
+          "value": "Ballistic/Fire"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.rateOfFire",
+          "value": "Single"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.minimumShipSize",
+          "value": "Huge"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.rangeIncrementFeet",
+          "value": 3000
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.weapon.purchaseDCBase",
+          "value": 35
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.purchaseDCShipBaseFraction",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.restriction",
+          "value": "Restricted"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.restrictionModifier",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-internal-burst-missile",
+      "name": "Missile, Internal Burst (PL 6)",
+      "kind": "equipment",
+      "source": {
+        "section": "Missile, Internal Burst (PL 6)",
+        "pdfPages": [
+          44
+        ],
+        "printedPages": [
+          43
+        ]
+      },
+      "notes": [
+        "The missile bores into armor before detonating. Ignore one-half of the target’s hardness. Table 2-8 gives a dash for range increment.",
+        "Purchase DC 40. Restriction Military (+3)."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.attack.targetHardnessIgnoredFraction",
+          "value": 0.5
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.damage",
+          "value": "5d12"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.criticalRange",
+          "value": "19–20"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.damageType",
+          "value": "Ballistic"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.rateOfFire",
+          "value": "Single"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.minimumShipSize",
+          "value": "Gargantuan"
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.weapon.purchaseDCBase",
+          "value": 40
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.purchaseDCShipBaseFraction",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.restriction",
+          "value": "Military"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.restrictionModifier",
+          "value": 3
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "Assign the missile’s range or launcher compatibility",
+          "reason": "Table 2-8 prints a dash for range increment and the description has no range rule."
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-magnetic-warp-beam",
+      "name": "Magnetic Warp Beam (PL 7)",
+      "kind": "equipment",
+      "source": {
+        "section": "Magnetic Warp Beam (PL 7)",
+        "pdfPages": [
+          44
+        ],
+        "printedPages": [
+          43
+        ]
+      },
+      "notes": [
+        "The beam fires magnetized energy that warps the target’s hull on impact and penetrates to the interior.",
+        "Purchase DC 39. Restriction Restricted (+2)."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.weapon.damage",
+          "value": "12d12"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.criticalRange",
+          "value": "20"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.damageType",
+          "value": "Energy"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.rateOfFire",
+          "value": "Single"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.minimumShipSize",
+          "value": "Gargantuan"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.rangeIncrementFeet",
+          "value": 4000
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.weapon.purchaseDCBase",
+          "value": 39
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.purchaseDCShipBaseFraction",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.restriction",
+          "value": "Restricted"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.restrictionModifier",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-molecular-disruptor",
+      "name": "Molecular Disruptor (PL 8)",
+      "kind": "equipment",
+      "source": {
+        "section": "Molecular Disruptor (PL 8)",
+        "pdfPages": [
+          44
+        ],
+        "printedPages": [
+          43
+        ]
+      },
+      "notes": [
+        "The energy beam disrupts the molecular bonds holding the target’s armor together.",
+        "Purchase DC 46. Restriction Military (+3)."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.weapon.damage",
+          "value": "14d12"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.criticalRange",
+          "value": "19–20"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.damageType",
+          "value": "Energy"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.rateOfFire",
+          "value": "Single"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.minimumShipSize",
+          "value": "Colossal"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.rangeIncrementFeet",
+          "value": 6000
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.weapon.purchaseDCBase",
+          "value": 46
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.purchaseDCShipBaseFraction",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.restriction",
+          "value": "Military"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.restrictionModifier",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-phase-shift-laser-cannon",
+      "name": "Phase-Shift Laser Cannon (PL 8)",
+      "kind": "equipment",
+      "source": {
+        "section": "Phase-Shift Laser Cannon (PL 8)",
+        "pdfPages": [
+          44
+        ],
+        "printedPages": [
+          43
+        ]
+      },
+      "notes": [
+        "The beam vanishes before impact and rematerializes inside the target. Ignore one-half of the target’s hardness.",
+        "Purchase DC 44. Restriction Military (+3)."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.attack.targetHardnessIgnoredFraction",
+          "value": 0.5
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.damage",
+          "value": "12d8"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.criticalRange",
+          "value": "20"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.damageType",
+          "value": "Fire"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.rateOfFire",
+          "value": "Single"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.minimumShipSize",
+          "value": "Gargantuan"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.rangeIncrementFeet",
+          "value": 4000
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.weapon.purchaseDCBase",
+          "value": 44
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.purchaseDCShipBaseFraction",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.restriction",
+          "value": "Military"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.restrictionModifier",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-blink-cannon",
+      "name": "Blink Cannons (PL 9)",
+      "kind": "equipment",
+      "source": {
+        "section": "Blink Cannons (PL 9)",
+        "pdfPages": [
+          44
+        ],
+        "printedPages": [
+          43
+        ]
+      },
+      "notes": [
+        "The ammunition carries tiny warpdrives. The projectiles arrive before observers see the muzzle flash.",
+        "Purchase DC 54. Restriction Military (+3)."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.weapon.damage",
+          "value": "18d12"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.criticalRange",
+          "value": "20"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.damageType",
+          "value": "Ballistic"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.rateOfFire",
+          "value": "Single"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.minimumShipSize",
+          "value": "Colossal"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.rangeIncrementFeet",
+          "value": 5000
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "set",
+          "target": "starship.weapon.purchaseDCBase",
+          "value": 54
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.purchaseDCShipBaseFraction",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.restriction",
+          "value": "Military"
+        },
+        {
+          "op": "set",
+          "target": "starship.weapon.restrictionModifier",
+          "value": 3
+        }
+      ]
+    }
+  ]
+}

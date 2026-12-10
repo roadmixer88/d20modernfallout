@@ -1,0 +1,6169 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Future.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Future player mecha, physical PDF pages 153–174."
+  },
+  "records": [
+    {
+      "id": "future.table.mecha-sizes",
+      "name": "Mecha Sizes",
+      "kind": "table",
+      "source": {
+        "section": "Mecha Sizes",
+        "pdfPages": [
+          154
+        ],
+        "printedPages": [
+          153
+        ]
+      },
+      "columns": [
+        "size",
+        "sizeModifier",
+        "equipmentSlots",
+        "hitPoints",
+        "baseSpeedFeet",
+        "height",
+        "weight",
+        "fightingSpace",
+        "reachFeet",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "size": "Colossal",
+          "sizeModifier": -8,
+          "equipmentSlots": 25,
+          "hitPoints": 800,
+          "baseSpeedFeet": 60,
+          "height": "64–128 ft.",
+          "weight": "250,000 lb. or more",
+          "fightingSpace": "30 × 30 ft.",
+          "reachFeet": 15,
+          "purchaseDC": 60,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "size": "Gargantuan",
+          "sizeModifier": -4,
+          "equipmentSlots": 17,
+          "hitPoints": 400,
+          "baseSpeedFeet": 50,
+          "height": "32–64 ft.",
+          "weight": "32,000–250,000 lb.",
+          "fightingSpace": "20 × 20 ft.",
+          "reachFeet": 15,
+          "purchaseDC": 48,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "size": "Huge",
+          "sizeModifier": -2,
+          "equipmentSlots": 11,
+          "hitPoints": 200,
+          "baseSpeedFeet": 40,
+          "height": "16–32 ft.",
+          "weight": "4,000–32,000 lb.",
+          "fightingSpace": "15 × 15 ft.",
+          "reachFeet": 10,
+          "purchaseDC": 44,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "size": "Large",
+          "sizeModifier": -1,
+          "equipmentSlots": 7,
+          "hitPoints": 100,
+          "baseSpeedFeet": 30,
+          "height": "8–16 ft.",
+          "weight": "500–4,000 lb.",
+          "fightingSpace": "10 × 10 ft.",
+          "reachFeet": 10,
+          "purchaseDC": 40,
+          "restriction": "Res (+2)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.vehicle.large-mecha-hull",
+      "name": "Large Mecha Hull",
+      "kind": "vehicle",
+      "source": {
+        "section": "Large Mecha Hull",
+        "pdfPages": [
+          154
+        ],
+        "printedPages": [
+          153
+        ]
+      },
+      "notes": [
+        "7 slots (Helmet 1, Back 1, Left arm 1, Right arm 1, Shoulders 1, Torso 1, Boots 1). Strength +8 equipment, Dexterity +0, Hide -4, attack/Defense size modifier -1. One slam deals 1d8 plus enhanced Strength modifier. Bonus HP 100 is lost before operator HP."
+      ],
+      "effects": [
+        {
+          "target": "operator.strength",
+          "op": "add",
+          "value": 8,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.dexterity",
+          "op": "add",
+          "value": 0
+        },
+        {
+          "target": "operator.hide",
+          "op": "add",
+          "value": -4
+        },
+        {
+          "target": "mecha.attack",
+          "op": "add",
+          "value": -1,
+          "bonusType": "size"
+        },
+        {
+          "target": "mecha.defense",
+          "op": "add",
+          "value": -1,
+          "bonusType": "size"
+        },
+        {
+          "target": "mecha.bonusHitPoints",
+          "op": "set",
+          "value": 100
+        },
+        {
+          "target": "mecha.baseLandSpeedFeet",
+          "op": "set",
+          "value": 30
+        }
+      ],
+      "hull": {
+        "size": "Large",
+        "sizeModifier": -1,
+        "equipmentSlots": 7,
+        "hitPoints": 100,
+        "baseSpeedFeet": 30,
+        "height": "8–16 ft.",
+        "weight": "500–4,000 lb.",
+        "fightingSpace": "10 × 10 ft.",
+        "reachFeet": 10,
+        "purchaseDC": 40,
+        "restriction": "Res (+2)",
+        "equipmentSlotsByBodyPart": {
+          "helmet": 1,
+          "back": 1,
+          "leftArm": 1,
+          "rightArm": 1,
+          "shoulders": 1,
+          "torso": 1,
+          "boots": 1
+        },
+        "slam": "1d8"
+      }
+    },
+    {
+      "id": "future.vehicle.huge-mecha-hull",
+      "name": "Huge Mecha Hull",
+      "kind": "vehicle",
+      "source": {
+        "section": "Huge Mecha Hull",
+        "pdfPages": [
+          154,
+          155
+        ],
+        "printedPages": [
+          153,
+          154
+        ]
+      },
+      "notes": [
+        "11 slots (Helmet 1, Visor 1, Back 1, Left arm 1, Left hand 1, Right arm 1, Right hand 1, Shoulders 1, Torso 1, Belt 1, Boots 1). Strength +16 equipment, Dexterity +0, Hide -8, attack/Defense size modifier -2. One slam deals 2d6 plus enhanced Strength modifier. Bonus HP 200 is lost before operator HP."
+      ],
+      "effects": [
+        {
+          "target": "operator.strength",
+          "op": "add",
+          "value": 16,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.dexterity",
+          "op": "add",
+          "value": 0
+        },
+        {
+          "target": "operator.hide",
+          "op": "add",
+          "value": -8
+        },
+        {
+          "target": "mecha.attack",
+          "op": "add",
+          "value": -2,
+          "bonusType": "size"
+        },
+        {
+          "target": "mecha.defense",
+          "op": "add",
+          "value": -2,
+          "bonusType": "size"
+        },
+        {
+          "target": "mecha.bonusHitPoints",
+          "op": "set",
+          "value": 200
+        },
+        {
+          "target": "mecha.baseLandSpeedFeet",
+          "op": "set",
+          "value": 40
+        }
+      ],
+      "hull": {
+        "size": "Huge",
+        "sizeModifier": -2,
+        "equipmentSlots": 11,
+        "hitPoints": 200,
+        "baseSpeedFeet": 40,
+        "height": "16–32 ft.",
+        "weight": "4,000–32,000 lb.",
+        "fightingSpace": "15 × 15 ft.",
+        "reachFeet": 10,
+        "purchaseDC": 44,
+        "restriction": "Mil (+3)",
+        "equipmentSlotsByBodyPart": {
+          "helmet": 1,
+          "visor": 1,
+          "back": 1,
+          "leftArm": 1,
+          "leftHand": 1,
+          "rightArm": 1,
+          "rightHand": 1,
+          "shoulders": 1,
+          "torso": 1,
+          "belt": 1,
+          "boots": 1
+        },
+        "slam": "2d6"
+      }
+    },
+    {
+      "id": "future.vehicle.gargantuan-mecha-hull",
+      "name": "Gargantuan Mecha Hull",
+      "kind": "vehicle",
+      "source": {
+        "section": "Gargantuan Mecha Hull",
+        "pdfPages": [
+          155
+        ],
+        "printedPages": [
+          154
+        ]
+      },
+      "notes": [
+        "17 slots (Helmet 1, Visor 1, Cranium 1, Back 2, Left arm 1, Left hand 1, Right arm 1, Right hand 1, Shoulders 2, Torso 2, Belt 1, Left leg 1, Right leg 1, Boots 1). Strength +24 equipment, Dexterity -2, Hide -12, attack/Defense size modifier -4. One slam deals 2d8 plus enhanced Strength modifier. Bonus HP 400 is lost before operator HP."
+      ],
+      "effects": [
+        {
+          "target": "operator.strength",
+          "op": "add",
+          "value": 24,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.dexterity",
+          "op": "add",
+          "value": -2
+        },
+        {
+          "target": "operator.hide",
+          "op": "add",
+          "value": -12
+        },
+        {
+          "target": "mecha.attack",
+          "op": "add",
+          "value": -4,
+          "bonusType": "size"
+        },
+        {
+          "target": "mecha.defense",
+          "op": "add",
+          "value": -4,
+          "bonusType": "size"
+        },
+        {
+          "target": "mecha.bonusHitPoints",
+          "op": "set",
+          "value": 400
+        },
+        {
+          "target": "mecha.baseLandSpeedFeet",
+          "op": "set",
+          "value": 50
+        }
+      ],
+      "hull": {
+        "size": "Gargantuan",
+        "sizeModifier": -4,
+        "equipmentSlots": 17,
+        "hitPoints": 400,
+        "baseSpeedFeet": 50,
+        "height": "32–64 ft.",
+        "weight": "32,000–250,000 lb.",
+        "fightingSpace": "20 × 20 ft.",
+        "reachFeet": 15,
+        "purchaseDC": 48,
+        "restriction": "Mil (+3)",
+        "equipmentSlotsByBodyPart": {
+          "helmet": 1,
+          "visor": 1,
+          "cranium": 1,
+          "back": 2,
+          "leftArm": 1,
+          "leftHand": 1,
+          "rightArm": 1,
+          "rightHand": 1,
+          "shoulders": 2,
+          "torso": 2,
+          "belt": 1,
+          "leftLeg": 1,
+          "rightLeg": 1,
+          "boots": 1
+        },
+        "slam": "2d8"
+      }
+    },
+    {
+      "id": "future.vehicle.colossal-mecha-hull",
+      "name": "Colossal Mecha Hull",
+      "kind": "vehicle",
+      "source": {
+        "section": "Colossal Mecha Hull",
+        "pdfPages": [
+          155
+        ],
+        "printedPages": [
+          154
+        ]
+      },
+      "notes": [
+        "25 slots (Helmet 2, Visor 1, Cranium 1, Back 2, Left arm 2, Left hand 1, Right arm 2, Right hand 1, Shoulders 2, Torso 4, Belt 2, Left leg 2, Right leg 2, Boots 1). Strength +32 equipment, Dexterity -4, Hide -16, attack/Defense size modifier -8. One slam deals 4d6 plus enhanced Strength modifier. Bonus HP 800 is lost before operator HP."
+      ],
+      "effects": [
+        {
+          "target": "operator.strength",
+          "op": "add",
+          "value": 32,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.dexterity",
+          "op": "add",
+          "value": -4
+        },
+        {
+          "target": "operator.hide",
+          "op": "add",
+          "value": -16
+        },
+        {
+          "target": "mecha.attack",
+          "op": "add",
+          "value": -8,
+          "bonusType": "size"
+        },
+        {
+          "target": "mecha.defense",
+          "op": "add",
+          "value": -8,
+          "bonusType": "size"
+        },
+        {
+          "target": "mecha.bonusHitPoints",
+          "op": "set",
+          "value": 800
+        },
+        {
+          "target": "mecha.baseLandSpeedFeet",
+          "op": "set",
+          "value": 60
+        }
+      ],
+      "hull": {
+        "size": "Colossal",
+        "sizeModifier": -8,
+        "equipmentSlots": 25,
+        "hitPoints": 800,
+        "baseSpeedFeet": 60,
+        "height": "64–128 ft.",
+        "weight": "250,000 lb. or more",
+        "fightingSpace": "30 × 30 ft.",
+        "reachFeet": 15,
+        "purchaseDC": 60,
+        "restriction": "Mil (+3)",
+        "equipmentSlotsByBodyPart": {
+          "helmet": 2,
+          "visor": 1,
+          "cranium": 1,
+          "back": 2,
+          "leftArm": 2,
+          "leftHand": 1,
+          "rightArm": 2,
+          "rightHand": 1,
+          "shoulders": 2,
+          "torso": 4,
+          "belt": 2,
+          "leftLeg": 2,
+          "rightLeg": 2,
+          "boots": 1
+        },
+        "slam": "4d6"
+      }
+    },
+    {
+      "id": "future.rule.sidebar-quadrupedal-mecha",
+      "name": "Sidebar — Quadrupedal Mecha",
+      "kind": "rule",
+      "source": {
+        "section": "Sidebar — Quadrupedal Mecha",
+        "pdfPages": [
+          155
+        ],
+        "printedPages": [
+          154
+        ]
+      },
+      "notes": [
+        "Gain 10 feet base land speed and +4 stability against bull rush and trip. Large has 6 equipment slots and loses boots. Huge has 8, Gargantuan 14 and Colossal 22; each loses both hand slots and boots."
+      ],
+      "effects": [
+        {
+          "target": "mecha.baseLandSpeedFeet",
+          "op": "add",
+          "value": 10
+        },
+        {
+          "target": "mecha.bullRushOrTripResistance",
+          "op": "add",
+          "value": 4,
+          "bonusType": "stability"
+        }
+      ],
+      "slotsBySize": {
+        "Large": 6,
+        "Huge": 8,
+        "Gargantuan": 14,
+        "Colossal": 22
+      }
+    },
+    {
+      "id": "future.rule.building-mecha-superstructure",
+      "name": "Building mecha superstructure",
+      "kind": "rule",
+      "source": {
+        "section": "Building mecha superstructure",
+        "pdfPages": [
+          155,
+          156
+        ],
+        "printedPages": [
+          154,
+          155
+        ]
+      },
+      "notes": [
+        "Make Craft (mechanical) DC 30 and Craft (structural) DC 30, and a Wealth check against base purchase DC. Without a mechanical kit take −4 on both skill checks. Assembly in hours by size: Large 150, Huge 300, Gargantuan 600, Colossal 1,200. Hardness reduces weapon and collision damage. Material purchase itself has no additional license restriction."
+      ],
+      "effects": [
+        {
+          "target": "build.craftMechanicalDC",
+          "op": "set",
+          "value": 30
+        },
+        {
+          "target": "build.craftStructuralDC",
+          "op": "set",
+          "value": 30
+        },
+        {
+          "target": "build.craftCheck",
+          "op": "add",
+          "value": -4,
+          "when": "without mechanical toolkit"
+        }
+      ]
+    },
+    {
+      "id": "future.table.superstructure-materials",
+      "name": "Superstructure Materials",
+      "kind": "table",
+      "source": {
+        "section": "Superstructure Materials",
+        "pdfPages": [
+          156
+        ],
+        "printedPages": [
+          155
+        ]
+      },
+      "columns": [
+        "material",
+        "progressLevel",
+        "hardness",
+        "largePurchaseDC",
+        "hugePurchaseDC",
+        "gargantuanPurchaseDC",
+        "colossalPurchaseDC"
+      ],
+      "rows": [
+        {
+          "material": "Alumisteel",
+          "progressLevel": 5,
+          "hardness": 10,
+          "largePurchaseDC": 36,
+          "hugePurchaseDC": 40,
+          "gargantuanPurchaseDC": 44,
+          "colossalPurchaseDC": 56
+        },
+        {
+          "material": "Duralloy",
+          "progressLevel": 6,
+          "hardness": 15,
+          "largePurchaseDC": 40,
+          "hugePurchaseDC": 44,
+          "gargantuanPurchaseDC": 48,
+          "colossalPurchaseDC": 60
+        },
+        {
+          "material": "Vanadium",
+          "progressLevel": 6,
+          "hardness": 20,
+          "largePurchaseDC": 44,
+          "hugePurchaseDC": 48,
+          "gargantuanPurchaseDC": 52,
+          "colossalPurchaseDC": 64
+        },
+        {
+          "material": "Neovulcanium",
+          "progressLevel": 7,
+          "hardness": 20,
+          "largePurchaseDC": 40,
+          "hugePurchaseDC": 44,
+          "gargantuanPurchaseDC": 48,
+          "colossalPurchaseDC": 60
+        },
+        {
+          "material": "Neutronite",
+          "progressLevel": 7,
+          "hardness": 25,
+          "largePurchaseDC": 44,
+          "hugePurchaseDC": 48,
+          "gargantuanPurchaseDC": 52,
+          "colossalPurchaseDC": 64
+        },
+        {
+          "material": "Megatanium",
+          "progressLevel": 8,
+          "hardness": 30,
+          "largePurchaseDC": 40,
+          "hugePurchaseDC": 40,
+          "gargantuanPurchaseDC": 48,
+          "colossalPurchaseDC": 60
+        }
+      ],
+      "notes": [
+        "Megatanium’s Huge price is printed as 40. The description states no base purchase DC modification."
+      ]
+    },
+    {
+      "id": "future.equipment.alumisteel-mecha-superstructure",
+      "name": "Alumisteel Mecha Superstructure",
+      "kind": "equipment",
+      "source": {
+        "section": "Alumisteel Mecha Superstructure",
+        "pdfPages": [
+          156
+        ],
+        "printedPages": [
+          155
+        ]
+      },
+      "material": {
+        "material": "Alumisteel",
+        "progressLevel": 5,
+        "hardness": 10,
+        "largePurchaseDC": 36,
+        "hugePurchaseDC": 40,
+        "gargantuanPurchaseDC": 44,
+        "colossalPurchaseDC": 56
+      },
+      "effects": [
+        {
+          "target": "mecha.hardness",
+          "op": "set",
+          "value": 10
+        },
+        {
+          "target": "mecha.basePurchaseDC",
+          "op": "add",
+          "value": -4
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.equipment.duralloy-mecha-superstructure",
+      "name": "Duralloy Mecha Superstructure",
+      "kind": "equipment",
+      "source": {
+        "section": "Duralloy Mecha Superstructure",
+        "pdfPages": [
+          156
+        ],
+        "printedPages": [
+          155
+        ]
+      },
+      "material": {
+        "material": "Duralloy",
+        "progressLevel": 6,
+        "hardness": 15,
+        "largePurchaseDC": 40,
+        "hugePurchaseDC": 44,
+        "gargantuanPurchaseDC": 48,
+        "colossalPurchaseDC": 60
+      },
+      "effects": [
+        {
+          "target": "mecha.hardness",
+          "op": "set",
+          "value": 15
+        },
+        {
+          "target": "mecha.basePurchaseDC",
+          "op": "add",
+          "value": 0
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.equipment.vanadium-mecha-superstructure",
+      "name": "Vanadium Mecha Superstructure",
+      "kind": "equipment",
+      "source": {
+        "section": "Vanadium Mecha Superstructure",
+        "pdfPages": [
+          156
+        ],
+        "printedPages": [
+          155
+        ]
+      },
+      "material": {
+        "material": "Vanadium",
+        "progressLevel": 6,
+        "hardness": 20,
+        "largePurchaseDC": 44,
+        "hugePurchaseDC": 48,
+        "gargantuanPurchaseDC": 52,
+        "colossalPurchaseDC": 64
+      },
+      "effects": [
+        {
+          "target": "mecha.hardness",
+          "op": "set",
+          "value": 20
+        },
+        {
+          "target": "mecha.basePurchaseDC",
+          "op": "add",
+          "value": 4
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.equipment.neovulcanium-mecha-superstructure",
+      "name": "Neovulcanium Mecha Superstructure",
+      "kind": "equipment",
+      "source": {
+        "section": "Neovulcanium Mecha Superstructure",
+        "pdfPages": [
+          156
+        ],
+        "printedPages": [
+          155
+        ]
+      },
+      "material": {
+        "material": "Neovulcanium",
+        "progressLevel": 7,
+        "hardness": 20,
+        "largePurchaseDC": 40,
+        "hugePurchaseDC": 44,
+        "gargantuanPurchaseDC": 48,
+        "colossalPurchaseDC": 60
+      },
+      "effects": [
+        {
+          "target": "mecha.hardness",
+          "op": "set",
+          "value": 20
+        },
+        {
+          "target": "mecha.basePurchaseDC",
+          "op": "add",
+          "value": 0
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.equipment.neutronite-mecha-superstructure",
+      "name": "Neutronite Mecha Superstructure",
+      "kind": "equipment",
+      "source": {
+        "section": "Neutronite Mecha Superstructure",
+        "pdfPages": [
+          156
+        ],
+        "printedPages": [
+          155
+        ]
+      },
+      "material": {
+        "material": "Neutronite",
+        "progressLevel": 7,
+        "hardness": 25,
+        "largePurchaseDC": 44,
+        "hugePurchaseDC": 48,
+        "gargantuanPurchaseDC": 52,
+        "colossalPurchaseDC": 64
+      },
+      "effects": [
+        {
+          "target": "mecha.hardness",
+          "op": "set",
+          "value": 25
+        },
+        {
+          "target": "mecha.basePurchaseDC",
+          "op": "add",
+          "value": 4
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.equipment.megatanium-mecha-superstructure",
+      "name": "Megatanium Mecha Superstructure",
+      "kind": "equipment",
+      "source": {
+        "section": "Megatanium Mecha Superstructure",
+        "pdfPages": [
+          156
+        ],
+        "printedPages": [
+          155
+        ]
+      },
+      "material": {
+        "material": "Megatanium",
+        "progressLevel": 8,
+        "hardness": 30,
+        "largePurchaseDC": 40,
+        "hugePurchaseDC": 40,
+        "gargantuanPurchaseDC": 48,
+        "colossalPurchaseDC": 60
+      },
+      "effects": [
+        {
+          "target": "mecha.hardness",
+          "op": "set",
+          "value": 30
+        },
+        {
+          "target": "mecha.basePurchaseDC",
+          "op": "add",
+          "value": 0
+        }
+      ],
+      "notes": [
+        "Use the source table’s size-specific price."
+      ]
+    },
+    {
+      "id": "future.rule.mecha-armor-installation",
+      "name": "Mecha armor installation",
+      "kind": "rule",
+      "source": {
+        "section": "Mecha armor installation",
+        "pdfPages": [
+          156
+        ],
+        "printedPages": [
+          155
+        ]
+      },
+      "notes": [
+        "Armor has no maximum Dexterity bonus or separate feat requirement. Craft (mechanical) DC 20 after Large 3, Huge 6, Gargantuan 12 or Colossal 24 hours. Remove with Repair DC 20 in half that time. Armor penalty applies to Balance, Climb, Escape Artist, Hide, Jump, Move Silently and Tumble. Purchase is unrestricted beyond the mecha’s own license."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.alumisteel-mecha-armor",
+      "name": "Alumisteel Mecha Armor",
+      "kind": "equipment",
+      "source": {
+        "section": "Alumisteel Mecha Armor",
+        "pdfPages": [
+          156
+        ],
+        "printedPages": [
+          155
+        ]
+      },
+      "notes": [
+        "PL 5. Equipment Defense +5, armor penalty -6, base land speed modifier -5 feet. Purchase DC 10 + half mecha base purchase DC."
+      ],
+      "effects": [
+        {
+          "target": "mecha.defense",
+          "op": "add",
+          "value": 5,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.mechaArmorSkillChecks",
+          "op": "add",
+          "value": -6
+        },
+        {
+          "target": "mecha.baseLandSpeedFeet",
+          "op": "add",
+          "value": -5
+        }
+      ],
+      "progressLevel": 5,
+      "purchaseDCBase": 10,
+      "purchaseDCBaseFraction": 0.5
+    },
+    {
+      "id": "future.equipment.duraplastic-mecha-armor",
+      "name": "Duraplastic Mecha Armor",
+      "kind": "equipment",
+      "source": {
+        "section": "Duraplastic Mecha Armor",
+        "pdfPages": [
+          156
+        ],
+        "printedPages": [
+          155
+        ]
+      },
+      "notes": [
+        "PL 5. Equipment Defense +3, armor penalty -4, base land speed modifier +0 feet. Purchase DC 5 + half mecha base purchase DC."
+      ],
+      "effects": [
+        {
+          "target": "mecha.defense",
+          "op": "add",
+          "value": 3,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.mechaArmorSkillChecks",
+          "op": "add",
+          "value": -4
+        },
+        {
+          "target": "mecha.baseLandSpeedFeet",
+          "op": "add",
+          "value": 0
+        }
+      ],
+      "progressLevel": 5,
+      "purchaseDCBase": 5,
+      "purchaseDCBaseFraction": 0.5
+    },
+    {
+      "id": "future.equipment.duralloy-mecha-armor",
+      "name": "Duralloy Mecha Armor",
+      "kind": "equipment",
+      "source": {
+        "section": "Duralloy Mecha Armor",
+        "pdfPages": [
+          156
+        ],
+        "printedPages": [
+          155
+        ]
+      },
+      "notes": [
+        "PL 6. Equipment Defense +8, armor penalty -8, base land speed modifier -10 feet. Purchase DC 10 + half mecha base purchase DC."
+      ],
+      "effects": [
+        {
+          "target": "mecha.defense",
+          "op": "add",
+          "value": 8,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.mechaArmorSkillChecks",
+          "op": "add",
+          "value": -8
+        },
+        {
+          "target": "mecha.baseLandSpeedFeet",
+          "op": "add",
+          "value": -10
+        }
+      ],
+      "progressLevel": 6,
+      "purchaseDCBase": 10,
+      "purchaseDCBaseFraction": 0.5
+    },
+    {
+      "id": "future.equipment.resilium-mecha-armor",
+      "name": "Resilium Mecha Armor",
+      "kind": "equipment",
+      "source": {
+        "section": "Resilium Mecha Armor",
+        "pdfPages": [
+          156
+        ],
+        "printedPages": [
+          155
+        ]
+      },
+      "notes": [
+        "PL 6. Equipment Defense +6, armor penalty -5, base land speed modifier +0 feet. Purchase DC 5 + half mecha base purchase DC."
+      ],
+      "effects": [
+        {
+          "target": "mecha.defense",
+          "op": "add",
+          "value": 6,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.mechaArmorSkillChecks",
+          "op": "add",
+          "value": -5
+        },
+        {
+          "target": "mecha.baseLandSpeedFeet",
+          "op": "add",
+          "value": 0
+        }
+      ],
+      "progressLevel": 6,
+      "purchaseDCBase": 5,
+      "purchaseDCBaseFraction": 0.5
+    },
+    {
+      "id": "future.equipment.crystal-carbon-mecha-armor",
+      "name": "Crystal Carbon Mecha Armor",
+      "kind": "equipment",
+      "source": {
+        "section": "Crystal Carbon Mecha Armor",
+        "pdfPages": [
+          157
+        ],
+        "printedPages": [
+          156
+        ]
+      },
+      "notes": [
+        "PL 7. Equipment Defense +10, armor penalty -8, base land speed modifier +0 feet. Purchase DC 15 + half mecha base purchase DC."
+      ],
+      "effects": [
+        {
+          "target": "mecha.defense",
+          "op": "add",
+          "value": 10,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.mechaArmorSkillChecks",
+          "op": "add",
+          "value": -8
+        },
+        {
+          "target": "mecha.baseLandSpeedFeet",
+          "op": "add",
+          "value": 0
+        }
+      ],
+      "progressLevel": 7,
+      "purchaseDCBase": 15,
+      "purchaseDCBaseFraction": 0.5
+    },
+    {
+      "id": "future.equipment.neovulcanium-mecha-armor",
+      "name": "Neovulcanium Mecha Armor",
+      "kind": "equipment",
+      "source": {
+        "section": "Neovulcanium Mecha Armor",
+        "pdfPages": [
+          157
+        ],
+        "printedPages": [
+          156
+        ]
+      },
+      "notes": [
+        "PL 7. Equipment Defense +10, armor penalty -10, base land speed modifier -5 feet. Purchase DC 10 + half mecha base purchase DC."
+      ],
+      "effects": [
+        {
+          "target": "mecha.defense",
+          "op": "add",
+          "value": 10,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.mechaArmorSkillChecks",
+          "op": "add",
+          "value": -10
+        },
+        {
+          "target": "mecha.baseLandSpeedFeet",
+          "op": "add",
+          "value": -5
+        }
+      ],
+      "progressLevel": 7,
+      "purchaseDCBase": 10,
+      "purchaseDCBaseFraction": 0.5
+    },
+    {
+      "id": "future.equipment.megatanium-mecha-armor",
+      "name": "Megatanium Mecha Armor",
+      "kind": "equipment",
+      "source": {
+        "section": "Megatanium Mecha Armor",
+        "pdfPages": [
+          157
+        ],
+        "printedPages": [
+          156
+        ]
+      },
+      "notes": [
+        "PL 8. Equipment Defense +12, armor penalty -10, base land speed modifier -10 feet. Purchase DC 10 + half mecha base purchase DC."
+      ],
+      "effects": [
+        {
+          "target": "mecha.defense",
+          "op": "add",
+          "value": 12,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.mechaArmorSkillChecks",
+          "op": "add",
+          "value": -10
+        },
+        {
+          "target": "mecha.baseLandSpeedFeet",
+          "op": "add",
+          "value": -10
+        }
+      ],
+      "progressLevel": 8,
+      "purchaseDCBase": 10,
+      "purchaseDCBaseFraction": 0.5
+    },
+    {
+      "id": "future.equipment.reactive-mecha-armor",
+      "name": "Reactive Mecha Armor",
+      "kind": "equipment",
+      "source": {
+        "section": "Reactive Mecha Armor",
+        "pdfPages": [
+          157
+        ],
+        "printedPages": [
+          156
+        ]
+      },
+      "notes": [
+        "PL 8. Equipment Defense +8, armor penalty -5, base land speed modifier +0 feet. Purchase DC 5 + half mecha base purchase DC."
+      ],
+      "effects": [
+        {
+          "target": "mecha.defense",
+          "op": "add",
+          "value": 8,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.mechaArmorSkillChecks",
+          "op": "add",
+          "value": -5
+        },
+        {
+          "target": "mecha.baseLandSpeedFeet",
+          "op": "add",
+          "value": 0
+        }
+      ],
+      "progressLevel": 8,
+      "purchaseDCBase": 5,
+      "purchaseDCBaseFraction": 0.5
+    },
+    {
+      "id": "future.rule.installing-mecha-equipment",
+      "name": "Installing mecha equipment",
+      "kind": "rule",
+      "source": {
+        "section": "Installing mecha equipment",
+        "pdfPages": [
+          157
+        ],
+        "printedPages": [
+          156
+        ]
+      },
+      "notes": [
+        "Craft (mechanical) DC 20. Installation per slot: Large 10 minutes, Huge 30 minutes, Gargantuan one hour, Colossal three hours. Multiply by number of slots. Remove in half the time with Repair DC 20. An increment implies up to ten increments unless specified otherwise. Persistent equipment remains active until switched off (usually free action) or the mecha reaches 0 HP. Use individual component ranges, targets, areas, activation, saves and restrictions."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.rule.build-a-mecha-flight-system",
+      "name": "Build a mecha flight system",
+      "kind": "rule",
+      "source": {
+        "section": "Build a mecha flight system",
+        "pdfPages": [
+          157
+        ],
+        "printedPages": [
+          156
+        ]
+      },
+      "notes": [
+        "60 hours plus Craft (mechanical) DC 30 and Wealth against component purchase DC. Without mechanical toolkit take −4 on the skill check."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.afterburner-system",
+      "name": "Afterburner System",
+      "kind": "equipment",
+      "source": {
+        "section": "Afterburner System",
+        "pdfPages": [
+          157
+        ],
+        "printedPages": [
+          156
+        ]
+      },
+      "notes": [
+        "PL 6. Slots 1 torso, back or leg. Purchase DC 8 + 0.25 × base mecha purchase DC. Free action. Double fly speed for one round. Each use consumes one afterburner system."
+      ],
+      "effects": [
+        {
+          "target": "mecha.flySpeedMultiplier",
+          "op": "set",
+          "value": 2,
+          "when": "one round after activation"
+        }
+      ],
+      "component": {
+        "progressLevel": 6,
+        "slots": "1 torso, back or leg",
+        "purchaseDC": 8,
+        "purchaseDCBaseFraction": 0.25
+      }
+    },
+    {
+      "id": "future.equipment.mecha-jetpack",
+      "name": "Jetpack",
+      "kind": "equipment",
+      "source": {
+        "section": "Jetpack",
+        "pdfPages": [
+          157
+        ],
+        "printedPages": [
+          156
+        ]
+      },
+      "notes": [
+        "PL 6. Slots 1 back or boots, or 2 both legs. Purchase DC 10 + 0.25 × base mecha purchase DC. Free action, persistent while fueled. Fly 100 feet (clumsy), up to 1,000 feet total per fuel load. Refuel purchase DC 16."
+      ],
+      "effects": [
+        {
+          "target": "mecha.flySpeedFeet",
+          "op": "set",
+          "value": 100
+        },
+        {
+          "target": "mecha.flyManeuverability",
+          "op": "set",
+          "value": "clumsy"
+        }
+      ],
+      "component": {
+        "progressLevel": 6,
+        "slots": "1 back or boots, or 2 both legs",
+        "purchaseDC": 10,
+        "purchaseDCBaseFraction": 0.25
+      }
+    },
+    {
+      "id": "future.equipment.jet-assist-wings",
+      "name": "Jet-Assist Wings",
+      "kind": "equipment",
+      "source": {
+        "section": "Jet-Assist Wings",
+        "pdfPages": [
+          158
+        ],
+        "printedPages": [
+          157
+        ]
+      },
+      "notes": [
+        "PL 7. Slots 1 back or shoulders on Large/Huge; 2 on Gargantuan/Colossal. Purchase DC 5 + 0.25 × base mecha purchase DC. Persistent, no activation. Raise existing flight maneuverability by one category. Grants no fly speed."
+      ],
+      "effects": [
+        {
+          "target": "mecha.flightManeuverabilityCategory",
+          "op": "add",
+          "value": 1
+        }
+      ],
+      "component": {
+        "progressLevel": 7,
+        "slots": "1 back or shoulders on Large/Huge; 2 on Gargantuan/Colossal",
+        "purchaseDC": 5,
+        "purchaseDCBaseFraction": 0.25
+      }
+    },
+    {
+      "id": "future.equipment.thruster-boots",
+      "name": "Thruster Boots",
+      "kind": "equipment",
+      "source": {
+        "section": "Thruster Boots",
+        "pdfPages": [
+          158
+        ],
+        "printedPages": [
+          157
+        ]
+      },
+      "notes": [
+        "PL 7. Slots 1 boots. Purchase DC 10 + 0.25 × base mecha purchase DC. Persistent, no activation. Fly 150 feet (poor)."
+      ],
+      "effects": [
+        {
+          "target": "mecha.flySpeedFeet",
+          "op": "set",
+          "value": 150
+        },
+        {
+          "target": "mecha.flyManeuverability",
+          "op": "set",
+          "value": "poor"
+        }
+      ],
+      "component": {
+        "progressLevel": 7,
+        "slots": "1 boots",
+        "purchaseDC": 10,
+        "purchaseDCBaseFraction": 0.25
+      }
+    },
+    {
+      "id": "future.equipment.ramjet-thruster-boots",
+      "name": "Ramjet Thruster Boots",
+      "kind": "equipment",
+      "source": {
+        "section": "Ramjet Thruster Boots",
+        "pdfPages": [
+          158
+        ],
+        "printedPages": [
+          157
+        ]
+      },
+      "notes": [
+        "PL 8. Slots 1 boots. Purchase DC 10 + 0.25 × base mecha purchase DC. Persistent, no activation. Fly 200 feet (poor)."
+      ],
+      "effects": [
+        {
+          "target": "mecha.flySpeedFeet",
+          "op": "set",
+          "value": 200
+        },
+        {
+          "target": "mecha.flyManeuverability",
+          "op": "set",
+          "value": "poor"
+        }
+      ],
+      "component": {
+        "progressLevel": 8,
+        "slots": "1 boots",
+        "purchaseDC": 10,
+        "purchaseDCBaseFraction": 0.25
+      }
+    },
+    {
+      "id": "future.rule.sidebar-leave-room-for-the-pilot",
+      "name": "Sidebar — Leave Room for the Pilot",
+      "kind": "rule",
+      "source": {
+        "section": "Sidebar — Leave Room for the Pilot",
+        "pdfPages": [
+          158
+        ],
+        "printedPages": [
+          157
+        ]
+      },
+      "notes": [
+        "The operator cockpit is included in base price and occupies two slots. On a Large hull choose two of helmet, torso and back. Huge and larger hulls can choose more freely. Copilot and passenger spaces are separate equipment."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.rule.using-and-building-mecha-sensors",
+      "name": "Using and building mecha sensors",
+      "kind": "rule",
+      "source": {
+        "section": "Using and building mecha sensors",
+        "pdfPages": [
+          158
+        ],
+        "printedPages": [
+          157
+        ]
+      },
+      "notes": [
+        "Passive sensing continuously surveys surroundings in all directions. An active scan needs a move action and Computer Use DC 15 and gives specified details for one nonliving target. Build a sensor system in 60 hours with Craft (electronic) DC 30 and Wealth against component DC. A character without the appropriate toolkit takes −4. The PDF writes Craft (electrical); the reviewed key follows Core Craft (electronic)."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.class-i-sensor-system",
+      "name": "Class I Sensor System",
+      "kind": "equipment",
+      "source": {
+        "section": "Class I Sensor System",
+        "pdfPages": [
+          158
+        ],
+        "printedPages": [
+          157
+        ]
+      },
+      "notes": [
+        "PL 6. Slots 1. Purchase DC 18. Navigate and Spot +2 equipment. Radius 1 mile(s). Passive sensing is persistent. Active scan reveals size, locomotion, and current direction or trajectory for one round. Unrestricted."
+      ],
+      "effects": [
+        {
+          "target": "operator.navigate",
+          "op": "add",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.spot",
+          "op": "add",
+          "value": 2,
+          "bonusType": "equipment"
+        }
+      ],
+      "component": {
+        "progressLevel": 6,
+        "slots": "1",
+        "purchaseDC": 18,
+        "purchaseDCBaseFraction": 0,
+        "rangeMiles": 1,
+        "activation": "Move action to scan",
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.class-ii-sensor-system",
+      "name": "Class II Sensor System",
+      "kind": "equipment",
+      "source": {
+        "section": "Class II Sensor System",
+        "pdfPages": [
+          158,
+          159
+        ],
+        "printedPages": [
+          157,
+          158
+        ]
+      },
+      "notes": [
+        "PL 6. Slots 1. Purchase DC 21. Navigate and Spot +2 equipment. Radius 1 mile(s). Passive sensing is persistent. Active scan reveals size, locomotion, and current direction or trajectory, occupants, structure and armor, and functioning or disabled weapons for one round. Unrestricted."
+      ],
+      "effects": [
+        {
+          "target": "operator.navigate",
+          "op": "add",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.spot",
+          "op": "add",
+          "value": 2,
+          "bonusType": "equipment"
+        }
+      ],
+      "component": {
+        "progressLevel": 6,
+        "slots": "1",
+        "purchaseDC": 21,
+        "purchaseDCBaseFraction": 0,
+        "rangeMiles": 1,
+        "activation": "Move action to scan",
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.class-iii-sensor-system",
+      "name": "Class III Sensor System",
+      "kind": "equipment",
+      "source": {
+        "section": "Class III Sensor System",
+        "pdfPages": [
+          159
+        ],
+        "printedPages": [
+          158
+        ]
+      },
+      "notes": [
+        "PL 6. Slots 1. Purchase DC 25. Navigate and Spot +2 equipment. Darkvision 90 feet. Radius 1 mile(s). Passive sensing is persistent. Active scan reveals size, locomotion, and current direction or trajectory, occupants, structure and armor, and functioning or disabled weapons for one round. Licensed (+1)."
+      ],
+      "effects": [
+        {
+          "target": "operator.navigate",
+          "op": "add",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.spot",
+          "op": "add",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.darkvisionFeet",
+          "op": "set",
+          "value": 90
+        }
+      ],
+      "component": {
+        "progressLevel": 6,
+        "slots": "1",
+        "purchaseDC": 25,
+        "purchaseDCBaseFraction": 0,
+        "rangeMiles": 1,
+        "activation": "Move action to scan",
+        "restriction": "Licensed (+1)"
+      }
+    },
+    {
+      "id": "future.equipment.class-iv-sensor-system",
+      "name": "Class IV Sensor System",
+      "kind": "equipment",
+      "source": {
+        "section": "Class IV Sensor System",
+        "pdfPages": [
+          159
+        ],
+        "printedPages": [
+          158
+        ]
+      },
+      "notes": [
+        "PL 7. Slots 1. Purchase DC 27. Navigate and Spot +4 equipment. Darkvision 120 feet. Radius 10 mile(s). Passive sensing is persistent. Active scan reveals size, locomotion, and current direction or trajectory, occupants, structure and armor, and functioning or disabled weapons, damage taken for one round. Licensed (+1)."
+      ],
+      "effects": [
+        {
+          "target": "operator.navigate",
+          "op": "add",
+          "value": 4,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.spot",
+          "op": "add",
+          "value": 4,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.darkvisionFeet",
+          "op": "set",
+          "value": 120
+        }
+      ],
+      "component": {
+        "progressLevel": 7,
+        "slots": "1",
+        "purchaseDC": 27,
+        "purchaseDCBaseFraction": 0,
+        "rangeMiles": 10,
+        "activation": "Move action to scan",
+        "restriction": "Licensed (+1)"
+      }
+    },
+    {
+      "id": "future.equipment.class-v-sensor-system",
+      "name": "Class V Sensor System",
+      "kind": "equipment",
+      "source": {
+        "section": "Class V Sensor System",
+        "pdfPages": [
+          160
+        ],
+        "printedPages": [
+          159
+        ]
+      },
+      "notes": [
+        "PL 7. Slots 1. Purchase DC 30. Navigate and Spot +6 equipment. Darkvision 180 feet. Radius 10 mile(s). Passive sensing is persistent. Active scan reveals size, locomotion, and current direction or trajectory, occupants, structure and armor, functional and disabled weapons, defenses and sensors, and damage taken for one round. Licensed (+1)."
+      ],
+      "effects": [
+        {
+          "target": "operator.navigate",
+          "op": "add",
+          "value": 6,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.spot",
+          "op": "add",
+          "value": 6,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.darkvisionFeet",
+          "op": "set",
+          "value": 180
+        }
+      ],
+      "component": {
+        "progressLevel": 7,
+        "slots": "1",
+        "purchaseDC": 30,
+        "purchaseDCBaseFraction": 0,
+        "rangeMiles": 10,
+        "activation": "Move action to scan",
+        "restriction": "Licensed (+1)"
+      }
+    },
+    {
+      "id": "future.equipment.class-vi-sensor-system",
+      "name": "Class VI Sensor System",
+      "kind": "equipment",
+      "source": {
+        "section": "Class VI Sensor System",
+        "pdfPages": [
+          160
+        ],
+        "printedPages": [
+          159
+        ]
+      },
+      "notes": [
+        "PL 8. Slots 1. Purchase DC 32. Navigate and Spot +8 equipment. Darkvision 180 feet. Radius 100 mile(s). Passive sensing is persistent. Active scan reveals size, locomotion, and current direction or trajectory, occupants, structure and armor, functional and disabled weapons, defenses and sensors, damage taken and remaining hit points for one round. Licensed (+1)."
+      ],
+      "effects": [
+        {
+          "target": "operator.navigate",
+          "op": "add",
+          "value": 8,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.spot",
+          "op": "add",
+          "value": 8,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "operator.darkvisionFeet",
+          "op": "set",
+          "value": 180
+        }
+      ],
+      "component": {
+        "progressLevel": 8,
+        "slots": "1",
+        "purchaseDC": 32,
+        "purchaseDCBaseFraction": 0,
+        "rangeMiles": 100,
+        "activation": "Move action to scan",
+        "restriction": "Licensed (+1)"
+      }
+    },
+    {
+      "id": "future.equipment.enigma-sensor-suite",
+      "name": "Enigma Sensor Suite",
+      "kind": "equipment",
+      "source": {
+        "section": "Enigma Sensor Suite",
+        "pdfPages": [
+          159
+        ],
+        "printedPages": [
+          158
+        ]
+      },
+      "notes": [
+        "PL 6. Slots 1. Purchase DC 29. 150-foot cone, one round, no activation or save. Reduce concealment by two grades (total 50% becomes three-quarters 30%)."
+      ],
+      "effects": [
+        {
+          "target": "target.concealmentGrades",
+          "op": "add",
+          "value": -2
+        }
+      ],
+      "component": {
+        "progressLevel": 6,
+        "slots": "1",
+        "purchaseDC": 29,
+        "purchaseDCBaseFraction": 0
+      }
+    },
+    {
+      "id": "future.equipment.oracle-targeting-system",
+      "name": "Oracle Targeting System",
+      "kind": "equipment",
+      "source": {
+        "section": "Oracle Targeting System",
+        "pdfPages": [
+          159
+        ],
+        "printedPages": [
+          158
+        ]
+      },
+      "notes": [
+        "PL 6. Slots 1 helmet or visor. Purchase DC See description. Move action to activate or switch weapon. Persistent enhancement to one selected ranged weapon. Marks I–V give +1 to +5 for DC 16, 18, 20, 22 or 24."
+      ],
+      "effects": [
+        {
+          "target": "operator.rangedAttack",
+          "op": "add",
+          "value": 1,
+          "when": "Mark 1 and selected weapon",
+          "bonusType": "enhancement"
+        },
+        {
+          "target": "operator.rangedAttack",
+          "op": "add",
+          "value": 2,
+          "when": "Mark 2 and selected weapon",
+          "bonusType": "enhancement"
+        },
+        {
+          "target": "operator.rangedAttack",
+          "op": "add",
+          "value": 3,
+          "when": "Mark 3 and selected weapon",
+          "bonusType": "enhancement"
+        },
+        {
+          "target": "operator.rangedAttack",
+          "op": "add",
+          "value": 4,
+          "when": "Mark 4 and selected weapon",
+          "bonusType": "enhancement"
+        },
+        {
+          "target": "operator.rangedAttack",
+          "op": "add",
+          "value": 5,
+          "when": "Mark 5 and selected weapon",
+          "bonusType": "enhancement"
+        }
+      ],
+      "component": {
+        "progressLevel": 6,
+        "slots": "1 helmet or visor",
+        "purchaseDC": null,
+        "purchaseDCBaseFraction": 0,
+        "variants": [
+          {
+            "mark": 1,
+            "attackBonus": 1,
+            "purchaseDC": 16
+          },
+          {
+            "mark": 2,
+            "attackBonus": 2,
+            "purchaseDC": 18
+          },
+          {
+            "mark": 3,
+            "attackBonus": 3,
+            "purchaseDC": 20
+          },
+          {
+            "mark": 4,
+            "attackBonus": 4,
+            "purchaseDC": 22
+          },
+          {
+            "mark": 5,
+            "attackBonus": 5,
+            "purchaseDC": 24
+          }
+        ]
+      }
+    },
+    {
+      "id": "future.rule.build-a-mecha-defense-system",
+      "name": "Build a mecha defense system",
+      "kind": "rule",
+      "source": {
+        "section": "Build a mecha defense system",
+        "pdfPages": [
+          160
+        ],
+        "printedPages": [
+          159
+        ]
+      },
+      "notes": [
+        "60 hours plus Craft (mechanical) DC 30 and Wealth against component purchase DC. Without mechanical toolkit take −4 on the skill check."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.bulwark-tactical-shield",
+      "name": "Bulwark Tactical Shield",
+      "kind": "equipment",
+      "source": {
+        "section": "Bulwark Tactical Shield",
+        "pdfPages": [
+          160
+        ],
+        "printedPages": [
+          159
+        ]
+      },
+      "notes": [
+        "PL 5. Slots 1 arm. Purchase DC 5 + 0.25 × base mecha purchase DC. Improve existing equipment bonus to Defense by +4. No activation. "
+      ],
+      "effects": [
+        {
+          "target": "mecha.defense",
+          "op": "add",
+          "value": 4,
+          "bonusType": "equipment"
+        }
+      ],
+      "component": {
+        "progressLevel": 5,
+        "slots": "1 arm",
+        "purchaseDC": 5,
+        "purchaseDCBaseFraction": 0.25
+      }
+    },
+    {
+      "id": "future.equipment.bastion-tactical-shield",
+      "name": "Bastion Tactical Shield",
+      "kind": "equipment",
+      "source": {
+        "section": "Bastion Tactical Shield",
+        "pdfPages": [
+          160
+        ],
+        "printedPages": [
+          159
+        ]
+      },
+      "notes": [
+        "PL 6. Slots 1 arm. Purchase DC 5 + 0.25 × base mecha purchase DC. Improve existing equipment bonus to Defense by +6. Deploy or retract as a move action. "
+      ],
+      "effects": [
+        {
+          "target": "mecha.defense",
+          "op": "add",
+          "value": 6,
+          "bonusType": "equipment"
+        }
+      ],
+      "component": {
+        "progressLevel": 6,
+        "slots": "1 arm",
+        "purchaseDC": 5,
+        "purchaseDCBaseFraction": 0.25
+      }
+    },
+    {
+      "id": "future.equipment.barricade-tactical-shield",
+      "name": "Barricade Tactical Shield",
+      "kind": "equipment",
+      "source": {
+        "section": "Barricade Tactical Shield",
+        "pdfPages": [
+          160,
+          161
+        ],
+        "printedPages": [
+          159,
+          160
+        ]
+      },
+      "notes": [
+        "PL 7. Slots 1 arm. Purchase DC 8 + 0.25 × base mecha purchase DC. Improve existing equipment bonus to Defense by +8. Deploy or retract as a move action. Fire resistance 10."
+      ],
+      "effects": [
+        {
+          "target": "mecha.defense",
+          "op": "add",
+          "value": 8,
+          "bonusType": "equipment"
+        },
+        {
+          "target": "mecha.fireResistance",
+          "op": "set",
+          "value": 10
+        }
+      ],
+      "component": {
+        "progressLevel": 7,
+        "slots": "1 arm",
+        "purchaseDC": 8,
+        "purchaseDCBaseFraction": 0.25
+      }
+    },
+    {
+      "id": "future.equipment.lx-10-antishock-array",
+      "name": "LX-10 Antishock Array",
+      "kind": "equipment",
+      "source": {
+        "section": "LX-10 Antishock Array",
+        "pdfPages": [
+          160
+        ],
+        "printedPages": [
+          159
+        ]
+      },
+      "notes": [
+        "PL 6. Slots 1. Purchase DC 21. Persistent electricity resistance 10."
+      ],
+      "effects": [
+        {
+          "target": "mecha.electricityResistance",
+          "op": "set",
+          "value": 10
+        }
+      ],
+      "component": {
+        "progressLevel": 6,
+        "slots": "1",
+        "purchaseDC": 21,
+        "purchaseDCBaseFraction": 0
+      }
+    },
+    {
+      "id": "future.equipment.lx-20-antishock-array",
+      "name": "LX-20 Antishock Array",
+      "kind": "equipment",
+      "source": {
+        "section": "LX-20 Antishock Array",
+        "pdfPages": [
+          161
+        ],
+        "printedPages": [
+          160
+        ]
+      },
+      "notes": [
+        "PL 7. Slots 1, as LX-10. Purchase DC See description. Electricity resistance 20 and protection for crew against collateral EMP effects."
+      ],
+      "effects": [
+        {
+          "target": "mecha.electricityResistance",
+          "op": "set",
+          "value": 20
+        }
+      ],
+      "component": {
+        "progressLevel": 7,
+        "slots": "1, as LX-10",
+        "purchaseDC": null,
+        "purchaseDCBaseFraction": 0
+      }
+    },
+    {
+      "id": "future.equipment.delphi-defense-suite",
+      "name": "Delphi Defense Suite",
+      "kind": "equipment",
+      "source": {
+        "section": "Delphi Defense Suite",
+        "pdfPages": [
+          161
+        ],
+        "printedPages": [
+          160
+        ]
+      },
+      "notes": [
+        "PL 7. Slots 1 (I–II) or 2 (III–V). Purchase DC See description. Attack action. One minute resistance bonus on all pilot saves. Marks I–V give +1 to +5 and cost DC 21, 23, 25, 27 and 29."
+      ],
+      "effects": [
+        {
+          "target": "operator.saves",
+          "op": "add",
+          "value": 1,
+          "when": "Mark 1 active",
+          "bonusType": "resistance"
+        },
+        {
+          "target": "operator.saves",
+          "op": "add",
+          "value": 2,
+          "when": "Mark 2 active",
+          "bonusType": "resistance"
+        },
+        {
+          "target": "operator.saves",
+          "op": "add",
+          "value": 3,
+          "when": "Mark 3 active",
+          "bonusType": "resistance"
+        },
+        {
+          "target": "operator.saves",
+          "op": "add",
+          "value": 4,
+          "when": "Mark 4 active",
+          "bonusType": "resistance"
+        },
+        {
+          "target": "operator.saves",
+          "op": "add",
+          "value": 5,
+          "when": "Mark 5 active",
+          "bonusType": "resistance"
+        }
+      ],
+      "component": {
+        "progressLevel": 7,
+        "slots": "1 (I–II) or 2 (III–V)",
+        "purchaseDC": null,
+        "purchaseDCBaseFraction": 0
+      }
+    },
+    {
+      "id": "future.equipment.light-fortification",
+      "name": "Light Fortification",
+      "kind": "equipment",
+      "source": {
+        "section": "Light Fortification",
+        "pdfPages": [
+          161
+        ],
+        "printedPages": [
+          160
+        ]
+      },
+      "notes": [
+        "PL 7. Slots 1 equivalent. Purchase DC 10 + 0.5 × base mecha purchase DC. Convert 25% of critical hits into normal hits. Install with Craft (structural). Licensed (+1)."
+      ],
+      "effects": [
+        {
+          "target": "mecha.criticalConversionPercent",
+          "op": "set",
+          "value": 25
+        }
+      ],
+      "component": {
+        "progressLevel": 7,
+        "slots": "1 equivalent",
+        "purchaseDC": 10,
+        "purchaseDCBaseFraction": 0.5
+      }
+    },
+    {
+      "id": "future.equipment.medium-fortification",
+      "name": "Medium Fortification",
+      "kind": "equipment",
+      "source": {
+        "section": "Medium Fortification",
+        "pdfPages": [
+          161
+        ],
+        "printedPages": [
+          160
+        ]
+      },
+      "notes": [
+        "PL 8. Slots 2 equivalent. Purchase DC See description. Convert 75% of critical hits into normal hits. Install with Craft (structural). See light fortification for the general procedure."
+      ],
+      "effects": [
+        {
+          "target": "mecha.criticalConversionPercent",
+          "op": "set",
+          "value": 75
+        }
+      ],
+      "component": {
+        "progressLevel": 8,
+        "slots": "2 equivalent",
+        "purchaseDC": null,
+        "purchaseDCBaseFraction": 0
+      }
+    },
+    {
+      "id": "future.equipment.heavy-fortification",
+      "name": "Heavy Fortification",
+      "kind": "equipment",
+      "source": {
+        "section": "Heavy Fortification",
+        "pdfPages": [
+          161
+        ],
+        "printedPages": [
+          160
+        ]
+      },
+      "notes": [
+        "PL 9. Slots 3 equivalent. Purchase DC See description. Convert 100% of critical hits into normal hits. Install with Craft (structural). See light fortification for the general procedure."
+      ],
+      "effects": [
+        {
+          "target": "mecha.criticalConversionPercent",
+          "op": "set",
+          "value": 100
+        }
+      ],
+      "component": {
+        "progressLevel": 9,
+        "slots": "3 equivalent",
+        "purchaseDC": null,
+        "purchaseDCBaseFraction": 0
+      }
+    },
+    {
+      "id": "future.equipment.cloaking-screen",
+      "name": "Cloaking Screen",
+      "kind": "equipment",
+      "source": {
+        "section": "Cloaking Screen",
+        "pdfPages": [
+          161
+        ],
+        "printedPages": [
+          160
+        ]
+      },
+      "notes": [
+        "PL 8. Slots 1. Purchase DC 20 + 0.25 × base mecha purchase DC. Attack or move action, persistent. Total concealment (50% miss after choosing the correct square); Hide +40 stationary or +20 moving. To pinpoint a cloaked mecha while the operator is not actively hiding, Spot DC 40 stationary or DC 20 moving. Military (+3)."
+      ],
+      "effects": [
+        {
+          "target": "mecha.hideCheck",
+          "op": "add",
+          "value": 40,
+          "when": "cloaked and stationary"
+        },
+        {
+          "target": "mecha.hideCheck",
+          "op": "add",
+          "value": 20,
+          "when": "cloaked and moving"
+        }
+      ],
+      "component": {
+        "progressLevel": 8,
+        "slots": "1",
+        "purchaseDC": 20,
+        "purchaseDCBaseFraction": 0.25,
+        "restriction": "Military (+3)"
+      }
+    },
+    {
+      "id": "future.equipment.deflection-field",
+      "name": "Deflection Field",
+      "kind": "equipment",
+      "source": {
+        "section": "Deflection Field",
+        "pdfPages": [
+          161
+        ],
+        "printedPages": [
+          160
+        ]
+      },
+      "notes": [
+        "PL 8. Slots 1. Purchase DC See description. Toggle once per round as a free action. Marks I–V give +1 to +5 deflection Defense and cost DC 24, 27, 30, 33 and 36. Licensed (+1)."
+      ],
+      "effects": [
+        {
+          "target": "mecha.defense",
+          "op": "add",
+          "value": 1,
+          "when": "Mark 1 field active",
+          "bonusType": "deflection"
+        },
+        {
+          "target": "mecha.defense",
+          "op": "add",
+          "value": 2,
+          "when": "Mark 2 field active",
+          "bonusType": "deflection"
+        },
+        {
+          "target": "mecha.defense",
+          "op": "add",
+          "value": 3,
+          "when": "Mark 3 field active",
+          "bonusType": "deflection"
+        },
+        {
+          "target": "mecha.defense",
+          "op": "add",
+          "value": 4,
+          "when": "Mark 4 field active",
+          "bonusType": "deflection"
+        },
+        {
+          "target": "mecha.defense",
+          "op": "add",
+          "value": 5,
+          "when": "Mark 5 field active",
+          "bonusType": "deflection"
+        }
+      ],
+      "component": {
+        "progressLevel": 8,
+        "slots": "1",
+        "purchaseDC": null,
+        "purchaseDCBaseFraction": 0
+      }
+    },
+    {
+      "id": "future.rule.building-and-using-mecha-weapons",
+      "name": "Building and using mecha weapons",
+      "kind": "rule",
+      "source": {
+        "section": "Building and using mecha weapons",
+        "pdfPages": [
+          161
+        ],
+        "printedPages": [
+          160
+        ]
+      },
+      "notes": [
+        "Handheld weapons use no installed slot but can be disarmed. An integrated weapon takes the listed slots and cannot be disarmed. Build either type with Craft (mechanical) DC 30, 60 hours and a Wealth check against weapon purchase DC. Take −4 on the skill check without a mechanical toolkit."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.table.mecha-weapons",
+      "name": "Mecha Weapons",
+      "kind": "table",
+      "source": {
+        "section": "Mecha Weapons",
+        "pdfPages": [
+          163
+        ],
+        "printedPages": [
+          162
+        ]
+      },
+      "columns": [
+        "progressLevel",
+        "weapon",
+        "damage",
+        "critical",
+        "damageType",
+        "rangeIncrement",
+        "rateOfFire",
+        "magazine",
+        "size",
+        "weight",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "progressLevel": 5,
+          "weapon": "A3X Dragon flame-thrower",
+          "damage": "4d6",
+          "critical": null,
+          "damageType": "Fire",
+          "rangeIncrement": null,
+          "rateOfFire": "Single",
+          "magazine": "20 int.",
+          "size": "Large",
+          "weight": "75 lb.",
+          "purchaseDC": 21,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "progressLevel": 5,
+          "weapon": "M-9 Barrage chaingun",
+          "damage": "5d6",
+          "critical": 20,
+          "damageType": "Ballistic",
+          "rangeIncrement": "60 ft.",
+          "rateOfFire": "S, A",
+          "magazine": "Linked",
+          "size": "Huge",
+          "weight": "100 lb.",
+          "purchaseDC": 21,
+          "restriction": "Res (+2)"
+        },
+        {
+          "progressLevel": 5,
+          "weapon": "M-53 Firestar rocket launcher",
+          "damage": "10d6",
+          "critical": null,
+          "damageType": "Fire",
+          "rangeIncrement": null,
+          "rateOfFire": "Single",
+          "magazine": "6 int.",
+          "size": "Huge",
+          "weight": "35 lb.",
+          "purchaseDC": 24,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "progressLevel": 5,
+          "weapon": "M-55 Crud rocket launcher",
+          "damage": "10d6",
+          "critical": null,
+          "damageType": "Slashing",
+          "rangeIncrement": null,
+          "rateOfFire": "Single",
+          "magazine": "6 int.",
+          "size": "Huge",
+          "weight": "35 lb.",
+          "purchaseDC": 24,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "progressLevel": 5,
+          "weapon": "M-87 Talon missile launcher",
+          "damage": "15d6",
+          "critical": 20,
+          "damageType": "Ballistic/Fire",
+          "rangeIncrement": null,
+          "rateOfFire": "Single",
+          "magazine": "4 int.",
+          "size": "Huge",
+          "weight": "20 lb.",
+          "purchaseDC": 23,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "progressLevel": 5,
+          "weapon": "PS-15 Panther claws",
+          "damage": "Varies¹",
+          "critical": "19–20",
+          "damageType": "Slashing",
+          "rangeIncrement": null,
+          "rateOfFire": null,
+          "magazine": null,
+          "size": "Varies¹",
+          "weight": null,
+          "purchaseDC": "Varies¹",
+          "restriction": null
+        },
+        {
+          "progressLevel": 5,
+          "weapon": "Thunderbolt shock rod",
+          "damage": "Varies¹",
+          "critical": 20,
+          "damageType": "Electricity/Bludgeoning",
+          "rangeIncrement": null,
+          "rateOfFire": null,
+          "magazine": null,
+          "size": "Varies¹",
+          "weight": null,
+          "purchaseDC": "Varies¹",
+          "restriction": null
+        },
+        {
+          "progressLevel": 5,
+          "weapon": "Warpath recoilless rifle",
+          "damage": "10d6",
+          "critical": 20,
+          "damageType": "Ballistic",
+          "rangeIncrement": "40 ft.",
+          "rateOfFire": "S, A",
+          "magazine": "20 box",
+          "size": "Huge",
+          "weight": "50 lb.",
+          "purchaseDC": 22,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "progressLevel": 6,
+          "weapon": "Corona microwave beam",
+          "damage": "5d6",
+          "critical": 20,
+          "damageType": "Fire",
+          "rangeIncrement": "15 ft.",
+          "rateOfFire": "Single",
+          "magazine": null,
+          "size": "Large",
+          "weight": "15 lb.",
+          "purchaseDC": 19,
+          "restriction": "Res (+2)"
+        },
+        {
+          "progressLevel": 6,
+          "weapon": "LK8 armor-piercing pike",
+          "damage": "Varies¹",
+          "critical": "×3",
+          "damageType": "Piercing",
+          "rangeIncrement": null,
+          "rateOfFire": null,
+          "magazine": null,
+          "size": "Varies¹",
+          "weight": null,
+          "purchaseDC": "Varies¹",
+          "restriction": null
+        },
+        {
+          "progressLevel": 6,
+          "weapon": "M-21 Comet autolaser",
+          "damage": "8d6",
+          "critical": 20,
+          "damageType": "Fire",
+          "rangeIncrement": "75 ft.",
+          "rateOfFire": "S, A",
+          "magazine": null,
+          "size": "Huge",
+          "weight": "40 lb.",
+          "purchaseDC": 22,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "progressLevel": 6,
+          "weapon": "M-70 EMP rocket launcher",
+          "damage": "10d6²",
+          "critical": 20,
+          "damageType": "Electricity",
+          "rangeIncrement": null,
+          "rateOfFire": "Single",
+          "magazine": "6 int.",
+          "size": "Huge",
+          "weight": "35 lb.",
+          "purchaseDC": 27,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "progressLevel": 6,
+          "weapon": "M-75 Cricket rocket launcher",
+          "damage": "10d6²",
+          "critical": 20,
+          "damageType": "Sonic",
+          "rangeIncrement": null,
+          "rateOfFire": "Single",
+          "magazine": "6 int.",
+          "size": "Huge",
+          "weight": "35 lb.",
+          "purchaseDC": 25,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "progressLevel": 6,
+          "weapon": "NKP Puma pop-up turret",
+          "damage": "8d6",
+          "critical": 20,
+          "damageType": "Fire",
+          "rangeIncrement": "75 ft.",
+          "rateOfFire": "Single",
+          "magazine": null,
+          "size": "Large",
+          "weight": "20 lb.",
+          "purchaseDC": 23,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "progressLevel": 6,
+          "weapon": "T-95 Cavalcade chaingun",
+          "damage": "7d6",
+          "critical": 20,
+          "damageType": "Ballistic",
+          "rangeIncrement": "60 ft.",
+          "rateOfFire": "S, A",
+          "magazine": "Linked",
+          "size": "Huge",
+          "weight": "80 lb.",
+          "purchaseDC": 21,
+          "restriction": "Res (+2)"
+        },
+        {
+          "progressLevel": 6,
+          "weapon": "Typhoon 240 laser cannon",
+          "damage": "10d6",
+          "critical": 20,
+          "damageType": "Fire",
+          "rangeIncrement": "100 ft.",
+          "rateOfFire": "Single",
+          "magazine": null,
+          "size": "Huge",
+          "weight": "80 lb.",
+          "purchaseDC": 25,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "progressLevel": 7,
+          "weapon": "Chrysanthemum laser array",
+          "damage": "16d6",
+          "critical": null,
+          "damageType": "Fire",
+          "rangeIncrement": null,
+          "rateOfFire": "Single",
+          "magazine": "1 int.",
+          "size": "Huge",
+          "weight": "50 lb.",
+          "purchaseDC": 26,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "progressLevel": 7,
+          "weapon": "M-300 Rhino mass cannon",
+          "damage": "8d12",
+          "critical": 20,
+          "damageType": "Ballistic",
+          "rangeIncrement": "100 ft.",
+          "rateOfFire": "Single",
+          "magazine": null,
+          "size": "Huge",
+          "weight": "65 lb.",
+          "purchaseDC": 29,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "progressLevel": 7,
+          "weapon": "PS-25 Tiger claws",
+          "damage": "Varies¹",
+          "critical": "19–20",
+          "damageType": "Slashing",
+          "rangeIncrement": null,
+          "rateOfFire": null,
+          "magazine": null,
+          "size": "Varies¹",
+          "weight": null,
+          "purchaseDC": "Varies¹",
+          "restriction": null
+        },
+        {
+          "progressLevel": 7,
+          "weapon": "Tsunami 480 plasma cannon",
+          "damage": "12d6",
+          "critical": "See text",
+          "damageType": "Fire",
+          "rangeIncrement": "See text",
+          "rateOfFire": "Single",
+          "magazine": null,
+          "size": "Huge",
+          "weight": "75 lb.",
+          "purchaseDC": 25,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "progressLevel": 7,
+          "weapon": "XJ-A Python electro-whip",
+          "damage": "Varies¹",
+          "critical": 20,
+          "damageType": "Electricity",
+          "rangeIncrement": null,
+          "rateOfFire": null,
+          "magazine": null,
+          "size": "Varies¹",
+          "weight": null,
+          "purchaseDC": "Varies¹",
+          "restriction": null
+        },
+        {
+          "progressLevel": 8,
+          "weapon": "Avenger electro-scimitar³",
+          "damage": "Varies¹",
+          "critical": "18–20",
+          "damageType": "Slashing/Electricity",
+          "rangeIncrement": null,
+          "rateOfFire": null,
+          "magazine": null,
+          "size": "Varies¹",
+          "weight": null,
+          "purchaseDC": "Varies¹",
+          "restriction": null
+        },
+        {
+          "progressLevel": 8,
+          "weapon": "LT-5 Longshot mass driver",
+          "damage": "15d6",
+          "critical": 20,
+          "damageType": "Ballistic",
+          "rangeIncrement": "120 ft.",
+          "rateOfFire": "Single",
+          "magazine": "10 box",
+          "size": "Huge",
+          "weight": "90 lb.",
+          "purchaseDC": 24,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "progressLevel": 8,
+          "weapon": "RP-91 Reaper laser scythe³",
+          "damage": "Varies¹",
+          "critical": "×4",
+          "damageType": "Slashing/Fire",
+          "rangeIncrement": null,
+          "rateOfFire": null,
+          "magazine": null,
+          "size": "Varies¹",
+          "weight": null,
+          "purchaseDC": "Varies¹",
+          "restriction": null
+        }
+      ],
+      "notes": [
+        "¹ See the weapon’s description.",
+        "² See the description for collateral crew and passenger effects.",
+        "³ Mastercraft grants +1 on attack rolls."
+      ]
+    },
+    {
+      "id": "future.equipment.a3x-dragon-flame-thrower",
+      "name": "A3X Dragon flame-thrower",
+      "kind": "equipment",
+      "source": {
+        "section": "A3X Dragon flame-thrower",
+        "pdfPages": [
+          162
+        ],
+        "printedPages": [
+          161
+        ]
+      },
+      "notes": [
+        "PL 5. Slots 1. Purchase DC 21. Attack action. 30-foot cone from the mecha, Reflex DC 13 half. Twenty attacks per fuel load; refill DC 12."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 5,
+        "slots": "1",
+        "purchaseDC": 21,
+        "purchaseDCBaseFraction": 0,
+        "weapon": {
+          "progressLevel": 5,
+          "weapon": "A3X Dragon flame-thrower",
+          "damage": "4d6",
+          "critical": null,
+          "damageType": "Fire",
+          "rangeIncrement": null,
+          "rateOfFire": "Single",
+          "magazine": "20 int.",
+          "size": "Large",
+          "weight": "75 lb.",
+          "purchaseDC": 21,
+          "restriction": "Mil (+3)"
+        }
+      }
+    },
+    {
+      "id": "future.equipment.m-9-barrage-chaingun",
+      "name": "M-9 Barrage chaingun",
+      "kind": "equipment",
+      "source": {
+        "section": "M-9 Barrage chaingun",
+        "pdfPages": [
+          162
+        ],
+        "printedPages": [
+          161
+        ]
+      },
+      "notes": [
+        "PL 5. Slots 1 hand (arm on Large), arm or shoulders. Purchase DC 21. Attack action. Single target within 600 feet or autofire. Four 50-round belts; each additional ammo-storage slot holds six more. Extra belt DC 8."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 5,
+        "slots": "1 hand (arm on Large), arm or shoulders",
+        "purchaseDC": 21,
+        "purchaseDCBaseFraction": 0,
+        "weapon": {
+          "progressLevel": 5,
+          "weapon": "M-9 Barrage chaingun",
+          "damage": "5d6",
+          "critical": 20,
+          "damageType": "Ballistic",
+          "rangeIncrement": "60 ft.",
+          "rateOfFire": "S, A",
+          "magazine": "Linked",
+          "size": "Huge",
+          "weight": "100 lb.",
+          "purchaseDC": 21,
+          "restriction": "Res (+2)"
+        }
+      }
+    },
+    {
+      "id": "future.equipment.m-53-firestar-rocket-launcher",
+      "name": "M-53 Firestar rocket launcher",
+      "kind": "equipment",
+      "source": {
+        "section": "M-53 Firestar rocket launcher",
+        "pdfPages": [
+          162
+        ],
+        "printedPages": [
+          161
+        ]
+      },
+      "notes": [
+        "PL 5. Slots 1 hand (arm on Large), arm or shoulders plus 1 per six-pack. Purchase DC 24. Attack action. 200-foot range, 20-foot-radius burst, Reflex DC 17 half. Price includes six rockets. Extra six-pack DC 12."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 5,
+        "slots": "1 hand (arm on Large), arm or shoulders plus 1 per six-pack",
+        "purchaseDC": 24,
+        "purchaseDCBaseFraction": 0,
+        "weapon": {
+          "progressLevel": 5,
+          "weapon": "M-53 Firestar rocket launcher",
+          "damage": "10d6",
+          "critical": null,
+          "damageType": "Fire",
+          "rangeIncrement": null,
+          "rateOfFire": "Single",
+          "magazine": "6 int.",
+          "size": "Huge",
+          "weight": "35 lb.",
+          "purchaseDC": 24,
+          "restriction": "Mil (+3)"
+        }
+      }
+    },
+    {
+      "id": "future.equipment.m-55-crud-rocket-launcher",
+      "name": "M-55 Crud rocket launcher",
+      "kind": "equipment",
+      "source": {
+        "section": "M-55 Crud rocket launcher",
+        "pdfPages": [
+          162
+        ],
+        "printedPages": [
+          161
+        ]
+      },
+      "notes": [
+        "PL 5. Slots as Firestar. Purchase DC 24. Uses the Firestar pattern, with slashing damage instead of fire. Reflex DC 17 half."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 5,
+        "slots": "as Firestar",
+        "purchaseDC": 24,
+        "purchaseDCBaseFraction": 0,
+        "weapon": {
+          "progressLevel": 5,
+          "weapon": "M-55 Crud rocket launcher",
+          "damage": "10d6",
+          "critical": null,
+          "damageType": "Slashing",
+          "rangeIncrement": null,
+          "rateOfFire": "Single",
+          "magazine": "6 int.",
+          "size": "Huge",
+          "weight": "35 lb.",
+          "purchaseDC": 24,
+          "restriction": "Mil (+3)"
+        }
+      }
+    },
+    {
+      "id": "future.equipment.m-87-talon-missile-launcher",
+      "name": "M-87 Talon missile launcher",
+      "kind": "equipment",
+      "source": {
+        "section": "M-87 Talon missile launcher",
+        "pdfPages": [
+          162
+        ],
+        "printedPages": [
+          161
+        ]
+      },
+      "notes": [
+        "PL 5. Slots 1 hand (arm on Large), arm or shoulders plus 1 per four-pack. Purchase DC 23. Attack action. Single target within 2,000 feet. Guidance ignores range-increment penalty. Equal ballistic and fire damage. Includes four missiles; extra four-pack DC 21."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 5,
+        "slots": "1 hand (arm on Large), arm or shoulders plus 1 per four-pack",
+        "purchaseDC": 23,
+        "purchaseDCBaseFraction": 0,
+        "weapon": {
+          "progressLevel": 5,
+          "weapon": "M-87 Talon missile launcher",
+          "damage": "15d6",
+          "critical": 20,
+          "damageType": "Ballistic/Fire",
+          "rangeIncrement": null,
+          "rateOfFire": "Single",
+          "magazine": "4 int.",
+          "size": "Huge",
+          "weight": "20 lb.",
+          "purchaseDC": 23,
+          "restriction": "Mil (+3)"
+        }
+      }
+    },
+    {
+      "id": "future.equipment.ps-15-panther-claws",
+      "name": "PS-15 Panther claws",
+      "kind": "equipment",
+      "source": {
+        "section": "PS-15 Panther claws",
+        "pdfPages": [
+          162
+        ],
+        "printedPages": [
+          161
+        ]
+      },
+      "notes": [
+        "PL 5. Slots 1 hand (arm on Large). Purchase DC 10 + 0.25 × base mecha purchase DC. Extend or retract as a free action. Replace slam with claws. Damage by size: Large 2d6, Huge 2d8, Gargantuan 4d6, Colossal 4d10. Claws are one size smaller than mecha."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 5,
+        "slots": "1 hand (arm on Large)",
+        "purchaseDC": 10,
+        "purchaseDCBaseFraction": 0.25,
+        "weapon": {
+          "progressLevel": 5,
+          "weapon": "PS-15 Panther claws",
+          "damage": "Varies¹",
+          "critical": "19–20",
+          "damageType": "Slashing",
+          "rangeIncrement": null,
+          "rateOfFire": null,
+          "magazine": null,
+          "size": "Varies¹",
+          "weight": null,
+          "purchaseDC": "Varies¹",
+          "restriction": null
+        }
+      }
+    },
+    {
+      "id": "future.equipment.thunderbolt-shock-rod",
+      "name": "Thunderbolt shock rod",
+      "kind": "equipment",
+      "source": {
+        "section": "Thunderbolt shock rod",
+        "pdfPages": [
+          162
+        ],
+        "printedPages": [
+          161
+        ]
+      },
+      "notes": [
+        "PL 5. Slots 1 hand (arm on Large). Purchase DC 10 + 0.25 × base mecha purchase DC. One-handed touch attack. Damage by size: 6d6, 8d6, 10d6 or 12d6. Half bludgeoning and half electricity. Rod size matches mecha."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 5,
+        "slots": "1 hand (arm on Large)",
+        "purchaseDC": 10,
+        "purchaseDCBaseFraction": 0.25,
+        "weapon": {
+          "progressLevel": 5,
+          "weapon": "Thunderbolt shock rod",
+          "damage": "Varies¹",
+          "critical": 20,
+          "damageType": "Electricity/Bludgeoning",
+          "rangeIncrement": null,
+          "rateOfFire": null,
+          "magazine": null,
+          "size": "Varies¹",
+          "weight": null,
+          "purchaseDC": "Varies¹",
+          "restriction": null
+        }
+      }
+    },
+    {
+      "id": "future.equipment.warpath-recoilless-rifle",
+      "name": "Warpath recoilless rifle",
+      "kind": "equipment",
+      "source": {
+        "section": "Warpath recoilless rifle",
+        "pdfPages": [
+          162
+        ],
+        "printedPages": [
+          161
+        ]
+      },
+      "notes": [
+        "PL 5. Slots 1 hand (arm on Large) plus 1 per magazine. Purchase DC 22. Attack action. Single target within 400 feet or autofire. Includes 20-round magazine. Extra magazine DC 15."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 5,
+        "slots": "1 hand (arm on Large) plus 1 per magazine",
+        "purchaseDC": 22,
+        "purchaseDCBaseFraction": 0,
+        "weapon": {
+          "progressLevel": 5,
+          "weapon": "Warpath recoilless rifle",
+          "damage": "10d6",
+          "critical": 20,
+          "damageType": "Ballistic",
+          "rangeIncrement": "40 ft.",
+          "rateOfFire": "S, A",
+          "magazine": "20 box",
+          "size": "Huge",
+          "weight": "50 lb.",
+          "purchaseDC": 22,
+          "restriction": "Mil (+3)"
+        }
+      }
+    },
+    {
+      "id": "future.equipment.corona-microwave-beam",
+      "name": "Corona microwave beam",
+      "kind": "equipment",
+      "source": {
+        "section": "Corona microwave beam",
+        "pdfPages": [
+          163
+        ],
+        "printedPages": [
+          162
+        ]
+      },
+      "notes": [
+        "PL 6. Slots 1. Purchase DC 19. Attack action. Single target within 150 feet."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 6,
+        "slots": "1",
+        "purchaseDC": 19,
+        "purchaseDCBaseFraction": 0,
+        "weapon": {
+          "progressLevel": 6,
+          "weapon": "Corona microwave beam",
+          "damage": "5d6",
+          "critical": 20,
+          "damageType": "Fire",
+          "rangeIncrement": "15 ft.",
+          "rateOfFire": "Single",
+          "magazine": null,
+          "size": "Large",
+          "weight": "15 lb.",
+          "purchaseDC": 19,
+          "restriction": "Res (+2)"
+        }
+      }
+    },
+    {
+      "id": "future.equipment.lk8-armor-piercing-pike",
+      "name": "LK8 armor-piercing pike",
+      "kind": "equipment",
+      "source": {
+        "section": "LK8 armor-piercing pike",
+        "pdfPages": [
+          163
+        ],
+        "printedPages": [
+          162
+        ]
+      },
+      "notes": [
+        "PL 6. Slots 1 hand (arm on Large). Purchase DC 10 + 0.25 × base mecha purchase DC. Two-handed attack adds 1½ Strength bonus to damage. Damage by size: 2d10, 4d10, 6d10, 8d10. Extra 5 feet of reach. Weapon one size larger than mecha, capped at Colossal."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 6,
+        "slots": "1 hand (arm on Large)",
+        "purchaseDC": 10,
+        "purchaseDCBaseFraction": 0.25,
+        "weapon": {
+          "progressLevel": 6,
+          "weapon": "LK8 armor-piercing pike",
+          "damage": "Varies¹",
+          "critical": "×3",
+          "damageType": "Piercing",
+          "rangeIncrement": null,
+          "rateOfFire": null,
+          "magazine": null,
+          "size": "Varies¹",
+          "weight": null,
+          "purchaseDC": "Varies¹",
+          "restriction": null
+        }
+      }
+    },
+    {
+      "id": "future.equipment.m-21-comet-autolaser",
+      "name": "M-21 Comet autolaser",
+      "kind": "equipment",
+      "source": {
+        "section": "M-21 Comet autolaser",
+        "pdfPages": [
+          163
+        ],
+        "printedPages": [
+          162
+        ]
+      },
+      "notes": [
+        "PL 6. Slots 2 including hand (arm on Large), arm or shoulders. Purchase DC 22. Attack action. Single target within 750 feet or autofire."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 6,
+        "slots": "2 including hand (arm on Large), arm or shoulders",
+        "purchaseDC": 22,
+        "purchaseDCBaseFraction": 0,
+        "weapon": {
+          "progressLevel": 6,
+          "weapon": "M-21 Comet autolaser",
+          "damage": "8d6",
+          "critical": 20,
+          "damageType": "Fire",
+          "rangeIncrement": "75 ft.",
+          "rateOfFire": "S, A",
+          "magazine": null,
+          "size": "Huge",
+          "weight": "40 lb.",
+          "purchaseDC": 22,
+          "restriction": "Mil (+3)"
+        }
+      }
+    },
+    {
+      "id": "future.equipment.m-70-emp-rocket-launcher",
+      "name": "M-70 EMP rocket launcher",
+      "kind": "equipment",
+      "source": {
+        "section": "M-70 EMP rocket launcher",
+        "pdfPages": [
+          164
+        ],
+        "printedPages": [
+          163
+        ]
+      },
+      "notes": [
+        "PL 6. Slots as Firestar. Purchase DC 27. Use Firestar’s area and Reflex DC 17 half. If the mecha takes any damage, each occupant makes Fortitude DC 15 or is dazed one round. Includes six rockets. Extra six-pack DC 15."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 6,
+        "slots": "as Firestar",
+        "purchaseDC": 27,
+        "purchaseDCBaseFraction": 0,
+        "weapon": {
+          "progressLevel": 6,
+          "weapon": "M-70 EMP rocket launcher",
+          "damage": "10d6²",
+          "critical": 20,
+          "damageType": "Electricity",
+          "rangeIncrement": null,
+          "rateOfFire": "Single",
+          "magazine": "6 int.",
+          "size": "Huge",
+          "weight": "35 lb.",
+          "purchaseDC": 27,
+          "restriction": "Mil (+3)"
+        }
+      }
+    },
+    {
+      "id": "future.equipment.m-75-cricket-rocket-launcher",
+      "name": "M-75 Cricket rocket launcher",
+      "kind": "equipment",
+      "source": {
+        "section": "M-75 Cricket rocket launcher",
+        "pdfPages": [
+          164
+        ],
+        "printedPages": [
+          163
+        ]
+      },
+      "notes": [
+        "PL 6. Slots as Firestar. Purchase DC 25. Use Firestar’s area and Reflex DC 17 half. Damage to a mecha makes each occupant save Fortitude DC 15 or become deafened 1d6 rounds. Includes six rockets. Extra six-pack DC 13."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 6,
+        "slots": "as Firestar",
+        "purchaseDC": 25,
+        "purchaseDCBaseFraction": 0,
+        "weapon": {
+          "progressLevel": 6,
+          "weapon": "M-75 Cricket rocket launcher",
+          "damage": "10d6²",
+          "critical": 20,
+          "damageType": "Sonic",
+          "rangeIncrement": null,
+          "rateOfFire": "Single",
+          "magazine": "6 int.",
+          "size": "Huge",
+          "weight": "35 lb.",
+          "purchaseDC": 25,
+          "restriction": "Mil (+3)"
+        }
+      }
+    },
+    {
+      "id": "future.equipment.nkp-puma-pop-up-turret",
+      "name": "NKP Puma pop-up turret",
+      "kind": "equipment",
+      "source": {
+        "section": "NKP Puma pop-up turret",
+        "pdfPages": [
+          164
+        ],
+        "printedPages": [
+          163
+        ]
+      },
+      "notes": [
+        "PL 6. Slots 1 anywhere. Purchase DC 23. Attack action. Single target within 750 feet. The description prints Military (+2); the weapon table prints Military (+3)."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 6,
+        "slots": "1 anywhere",
+        "purchaseDC": 23,
+        "purchaseDCBaseFraction": 0,
+        "weapon": {
+          "progressLevel": 6,
+          "weapon": "NKP Puma pop-up turret",
+          "damage": "8d6",
+          "critical": 20,
+          "damageType": "Fire",
+          "rangeIncrement": "75 ft.",
+          "rateOfFire": "Single",
+          "magazine": null,
+          "size": "Large",
+          "weight": "20 lb.",
+          "purchaseDC": 23,
+          "restriction": "Mil (+3)"
+        }
+      }
+    },
+    {
+      "id": "future.equipment.t-95-cavalcade-chaingun",
+      "name": "T-95 Cavalcade chaingun",
+      "kind": "equipment",
+      "source": {
+        "section": "T-95 Cavalcade chaingun",
+        "pdfPages": [
+          164
+        ],
+        "printedPages": [
+          163
+        ]
+      },
+      "notes": [
+        "PL 6. Slots 1 hand (arm on Large), arm or shoulders. Purchase DC 21. Attack action. Single target within 600 feet or autofire. Four 50-round belts. Each additional ammo slot holds six more. Extra belt DC 10."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 6,
+        "slots": "1 hand (arm on Large), arm or shoulders",
+        "purchaseDC": 21,
+        "purchaseDCBaseFraction": 0,
+        "weapon": {
+          "progressLevel": 6,
+          "weapon": "T-95 Cavalcade chaingun",
+          "damage": "7d6",
+          "critical": 20,
+          "damageType": "Ballistic",
+          "rangeIncrement": "60 ft.",
+          "rateOfFire": "S, A",
+          "magazine": "Linked",
+          "size": "Huge",
+          "weight": "80 lb.",
+          "purchaseDC": 21,
+          "restriction": "Res (+2)"
+        }
+      }
+    },
+    {
+      "id": "future.equipment.typhoon-240-laser-cannon",
+      "name": "Typhoon 240 laser cannon",
+      "kind": "equipment",
+      "source": {
+        "section": "Typhoon 240 laser cannon",
+        "pdfPages": [
+          164,
+          165
+        ],
+        "printedPages": [
+          163,
+          164
+        ]
+      },
+      "notes": [
+        "PL 6. Slots 2 including hand (arm on Large), arm, shoulders or visor. Purchase DC 25. Attack action. Single target within 1,000 feet."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 6,
+        "slots": "2 including hand (arm on Large), arm, shoulders or visor",
+        "purchaseDC": 25,
+        "purchaseDCBaseFraction": 0,
+        "weapon": {
+          "progressLevel": 6,
+          "weapon": "Typhoon 240 laser cannon",
+          "damage": "10d6",
+          "critical": 20,
+          "damageType": "Fire",
+          "rangeIncrement": "100 ft.",
+          "rateOfFire": "Single",
+          "magazine": null,
+          "size": "Huge",
+          "weight": "80 lb.",
+          "purchaseDC": 25,
+          "restriction": "Mil (+3)"
+        }
+      }
+    },
+    {
+      "id": "future.equipment.chrysanthemum-laser-array",
+      "name": "Chrysanthemum laser array",
+      "kind": "equipment",
+      "source": {
+        "section": "Chrysanthemum laser array",
+        "pdfPages": [
+          165
+        ],
+        "printedPages": [
+          164
+        ]
+      },
+      "notes": [
+        "PL 7. Slots 1. Purchase DC 26. Attack action, 60-foot-radius burst centered on mecha. Everything except firing mecha takes damage, Reflex DC 25 half. Replace after firing."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 7,
+        "slots": "1",
+        "purchaseDC": 26,
+        "purchaseDCBaseFraction": 0,
+        "weapon": {
+          "progressLevel": 7,
+          "weapon": "Chrysanthemum laser array",
+          "damage": "16d6",
+          "critical": null,
+          "damageType": "Fire",
+          "rangeIncrement": null,
+          "rateOfFire": "Single",
+          "magazine": "1 int.",
+          "size": "Huge",
+          "weight": "50 lb.",
+          "purchaseDC": 26,
+          "restriction": "Mil (+3)"
+        }
+      }
+    },
+    {
+      "id": "future.equipment.m-300-rhino-mass-cannon",
+      "name": "M-300 Rhino mass cannon",
+      "kind": "equipment",
+      "source": {
+        "section": "M-300 Rhino mass cannon",
+        "pdfPages": [
+          165
+        ],
+        "printedPages": [
+          164
+        ]
+      },
+      "notes": [
+        "PL 7. Slots 2 including hand (arm on Large), arm or shoulders. Purchase DC 29. Attack action. Single target within 1,000 feet."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 7,
+        "slots": "2 including hand (arm on Large), arm or shoulders",
+        "purchaseDC": 29,
+        "purchaseDCBaseFraction": 0,
+        "weapon": {
+          "progressLevel": 7,
+          "weapon": "M-300 Rhino mass cannon",
+          "damage": "8d12",
+          "critical": 20,
+          "damageType": "Ballistic",
+          "rangeIncrement": "100 ft.",
+          "rateOfFire": "Single",
+          "magazine": null,
+          "size": "Huge",
+          "weight": "65 lb.",
+          "purchaseDC": 29,
+          "restriction": "Mil (+3)"
+        }
+      }
+    },
+    {
+      "id": "future.equipment.ps-25-tiger-claws",
+      "name": "PS-25 Tiger claws",
+      "kind": "equipment",
+      "source": {
+        "section": "PS-25 Tiger claws",
+        "pdfPages": [
+          165
+        ],
+        "printedPages": [
+          164
+        ]
+      },
+      "notes": [
+        "PL 7. Slots 1 hand (arm on Large). Purchase DC 10 + 0.25 × base mecha purchase DC. Extend or retract as a free action. Replace slam with claws. Damage by size: 6d8, 8d8, 10d8, 12d8. Claws are one size smaller than mecha."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 7,
+        "slots": "1 hand (arm on Large)",
+        "purchaseDC": 10,
+        "purchaseDCBaseFraction": 0.25,
+        "weapon": {
+          "progressLevel": 7,
+          "weapon": "PS-25 Tiger claws",
+          "damage": "Varies¹",
+          "critical": "19–20",
+          "damageType": "Slashing",
+          "rangeIncrement": null,
+          "rateOfFire": null,
+          "magazine": null,
+          "size": "Varies¹",
+          "weight": null,
+          "purchaseDC": "Varies¹",
+          "restriction": null
+        }
+      }
+    },
+    {
+      "id": "future.equipment.tsunami-480-plasma-cannon",
+      "name": "Tsunami 480 plasma cannon",
+      "kind": "equipment",
+      "source": {
+        "section": "Tsunami 480 plasma cannon",
+        "pdfPages": [
+          165
+        ],
+        "printedPages": [
+          164
+        ]
+      },
+      "notes": [
+        "PL 7. Slots 3 including hand (arm on Large), arm, shoulders or visor. Purchase DC 25. Switch modes as a move action. Focused beam has 150-foot increments, 1,500-foot maximum, threat 20. Wide-angle mode automatically hits within a 60-foot cone, Reflex DC 19 half, no critical hit."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 7,
+        "slots": "3 including hand (arm on Large), arm, shoulders or visor",
+        "purchaseDC": 25,
+        "purchaseDCBaseFraction": 0,
+        "weapon": {
+          "progressLevel": 7,
+          "weapon": "Tsunami 480 plasma cannon",
+          "damage": "12d6",
+          "critical": "See text",
+          "damageType": "Fire",
+          "rangeIncrement": "See text",
+          "rateOfFire": "Single",
+          "magazine": null,
+          "size": "Huge",
+          "weight": "75 lb.",
+          "purchaseDC": 25,
+          "restriction": "Mil (+3)"
+        }
+      }
+    },
+    {
+      "id": "future.equipment.xj-a-python-electro-whip",
+      "name": "XJ-A Python electro-whip",
+      "kind": "equipment",
+      "source": {
+        "section": "XJ-A Python electro-whip",
+        "pdfPages": [
+          165
+        ],
+        "printedPages": [
+          164
+        ]
+      },
+      "notes": [
+        "PL 7. Slots 1 hand (arm on Large). Purchase DC 10 + 0.25 × base mecha purchase DC. Damage by size: 2d10, 4d10, 6d10, 8d10. Extra 15 feet reach, +2 equipment on opposed disarm and avoiding counter-disarm. Make a trip attempt via melee touch, and drop it to avoid a counter-trip. Whip size matches mecha."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 7,
+        "slots": "1 hand (arm on Large)",
+        "purchaseDC": 10,
+        "purchaseDCBaseFraction": 0.25,
+        "weapon": {
+          "progressLevel": 7,
+          "weapon": "XJ-A Python electro-whip",
+          "damage": "Varies¹",
+          "critical": 20,
+          "damageType": "Electricity",
+          "rangeIncrement": null,
+          "rateOfFire": null,
+          "magazine": null,
+          "size": "Varies¹",
+          "weight": null,
+          "purchaseDC": "Varies¹",
+          "restriction": null
+        }
+      }
+    },
+    {
+      "id": "future.equipment.avenger-electro-scimitar",
+      "name": "Avenger electro-scimitar",
+      "kind": "equipment",
+      "source": {
+        "section": "Avenger electro-scimitar",
+        "pdfPages": [
+          165
+        ],
+        "printedPages": [
+          164
+        ]
+      },
+      "notes": [
+        "PL 8. Slots 1 hand (arm on Large). Purchase DC 15 + 0.25 × base mecha purchase DC. Mastercraft +1 attack. One-handed. Damage by size: 4d6, 8d6, 12d6, 16d6. Equal slashing and electricity. Weapon size matches mecha."
+      ],
+      "effects": [
+        {
+          "target": "operator.rangedOrMeleeAttack",
+          "op": "add",
+          "value": 1,
+          "bonusType": "mastercraft"
+        }
+      ],
+      "component": {
+        "progressLevel": 8,
+        "slots": "1 hand (arm on Large)",
+        "purchaseDC": 15,
+        "purchaseDCBaseFraction": 0.25,
+        "weapon": {
+          "progressLevel": 8,
+          "weapon": "Avenger electro-scimitar³",
+          "damage": "Varies¹",
+          "critical": "18–20",
+          "damageType": "Slashing/Electricity",
+          "rangeIncrement": null,
+          "rateOfFire": null,
+          "magazine": null,
+          "size": "Varies¹",
+          "weight": null,
+          "purchaseDC": "Varies¹",
+          "restriction": null
+        }
+      }
+    },
+    {
+      "id": "future.equipment.lt-5-longshot-mass-driver",
+      "name": "LT-5 Longshot mass driver",
+      "kind": "equipment",
+      "source": {
+        "section": "LT-5 Longshot mass driver",
+        "pdfPages": [
+          166
+        ],
+        "printedPages": [
+          165
+        ]
+      },
+      "notes": [
+        "PL 8. Slots 2 including hand (arm on Large), arm or shoulders; 1 per magazine. Purchase DC 24. Attack action. Single target within 1,200 feet. Includes one 10-round magazine, extra magazine DC 12."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 8,
+        "slots": "2 including hand (arm on Large), arm or shoulders; 1 per magazine",
+        "purchaseDC": 24,
+        "purchaseDCBaseFraction": 0,
+        "weapon": {
+          "progressLevel": 8,
+          "weapon": "LT-5 Longshot mass driver",
+          "damage": "15d6",
+          "critical": 20,
+          "damageType": "Ballistic",
+          "rangeIncrement": "120 ft.",
+          "rateOfFire": "Single",
+          "magazine": "10 box",
+          "size": "Huge",
+          "weight": "90 lb.",
+          "purchaseDC": 24,
+          "restriction": "Mil (+3)"
+        }
+      }
+    },
+    {
+      "id": "future.equipment.rp-91-reaper-laser-scythe",
+      "name": "RP-91 Reaper laser scythe",
+      "kind": "equipment",
+      "source": {
+        "section": "RP-91 Reaper laser scythe",
+        "pdfPages": [
+          166
+        ],
+        "printedPages": [
+          165
+        ]
+      },
+      "notes": [
+        "PL 8. Slots 2 hand (arm on Large). Purchase DC 15 + 0.25 × base mecha purchase DC. Mastercraft +1 attack. Two-handed, adds 1½ Strength bonus damage. Damage by size: 4d10, 6d10, 8d10, 10d10, half slashing and half fire. Size one category larger than mecha, capped at Colossal."
+      ],
+      "effects": [
+        {
+          "target": "operator.rangedOrMeleeAttack",
+          "op": "add",
+          "value": 1,
+          "bonusType": "mastercraft"
+        }
+      ],
+      "component": {
+        "progressLevel": 8,
+        "slots": "2 hand (arm on Large)",
+        "purchaseDC": 15,
+        "purchaseDCBaseFraction": 0.25,
+        "weapon": {
+          "progressLevel": 8,
+          "weapon": "RP-91 Reaper laser scythe³",
+          "damage": "Varies¹",
+          "critical": "×4",
+          "damageType": "Slashing/Fire",
+          "rangeIncrement": null,
+          "rateOfFire": null,
+          "magazine": null,
+          "size": "Varies¹",
+          "weight": null,
+          "purchaseDC": "Varies¹",
+          "restriction": null
+        }
+      }
+    },
+    {
+      "id": "future.rule.building-miscellaneous-mecha-equipment",
+      "name": "Building miscellaneous mecha equipment",
+      "kind": "rule",
+      "source": {
+        "section": "Building miscellaneous mecha equipment",
+        "pdfPages": [
+          166
+        ],
+        "printedPages": [
+          165
+        ]
+      },
+      "notes": [
+        "Make a Wealth check against the component price and Craft (electronic), Craft (mechanical) or Craft (structural) DC 30, whichever fits. Apply −4 without the relevant tool kit. The source uses the wording Craft (electrical) for electronic systems."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.copilot-cockpit",
+      "name": "Copilot Cockpit",
+      "kind": "equipment",
+      "source": {
+        "section": "Copilot Cockpit",
+        "pdfPages": [
+          166
+        ],
+        "printedPages": [
+          165
+        ]
+      },
+      "notes": [
+        "PL 5. Slots 3 torso or back. Purchase DC 20. Small or Medium copilot can fire ranged weapons, run active scans and aid the pilot’s attacks and checks. No extra attacks, and only one operator can fire each ranged weapon that round. Transfer weapon controls as a free action. Pilot locks a cockpit out as a move action. Transfer overall control to copilot with Computer Use DC 25 when pilot is disabled or DC 35 if active."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 5,
+        "slots": "3 torso or back",
+        "purchaseDC": 20,
+        "purchaseDCBaseFraction": 0
+      }
+    },
+    {
+      "id": "future.equipment.passenger-cockpit",
+      "name": "Passenger Cockpit",
+      "kind": "equipment",
+      "source": {
+        "section": "Passenger Cockpit",
+        "pdfPages": [
+          166
+        ],
+        "printedPages": [
+          165
+        ]
+      },
+      "notes": [
+        "PL 5. Slots 2 torso or back. Purchase DC 20. Small or Medium passenger can observe, communicate and leave as a full-round action. Pilot may disable these capabilities as a move action."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 5,
+        "slots": "2 torso or back",
+        "purchaseDC": 20,
+        "purchaseDCBaseFraction": 0
+      }
+    },
+    {
+      "id": "future.equipment.mecha-comm-system",
+      "name": "Mecha Comm System",
+      "kind": "equipment",
+      "source": {
+        "section": "Mecha Comm System",
+        "pdfPages": [
+          166
+        ],
+        "printedPages": [
+          165
+        ]
+      },
+      "notes": [
+        "PL 5. Slots 0. Purchase DC 21. Free action. 100-mile range, LOS or omnidirectional, up to ten simultaneous two-way conversations."
+      ],
+      "effects": [
+        {
+          "target": "mecha.communicationRangeMiles",
+          "op": "set",
+          "value": 100
+        }
+      ],
+      "component": {
+        "progressLevel": 5,
+        "slots": "0",
+        "purchaseDC": 21,
+        "purchaseDCBaseFraction": 0
+      }
+    },
+    {
+      "id": "future.equipment.mecha-life-support-system",
+      "name": "Mecha Life Support System",
+      "kind": "equipment",
+      "source": {
+        "section": "Mecha Life Support System",
+        "pdfPages": [
+          166,
+          167
+        ],
+        "printedPages": [
+          165,
+          166
+        ]
+      },
+      "notes": [
+        "PL 5. Slots 1 equivalent. Purchase DC 14. Persistent closed system protects operator from inhaled poisons and immersion for a 24-hour air supply."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 5,
+        "slots": "1 equivalent",
+        "purchaseDC": 14,
+        "purchaseDCBaseFraction": 0
+      }
+    },
+    {
+      "id": "future.equipment.hv-5-haven-escape-pod",
+      "name": "HV-5 Haven Escape Pod",
+      "kind": "equipment",
+      "source": {
+        "section": "HV-5 Haven Escape Pod",
+        "pdfPages": [
+          167
+        ],
+        "printedPages": [
+          166
+        ]
+      },
+      "notes": [
+        "PL 6. Slots 1 torso. Purchase DC 15 + 0.25 × base mecha purchase DC. Move action to eject and fly normally, or free action to fly straight up to speed and stop moving for the round. Fly 90 feet (clumsy), 50 HP, hardness 10, Defense 18. Fuel expires after three rounds."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 6,
+        "slots": "1 torso",
+        "purchaseDC": 15,
+        "purchaseDCBaseFraction": 0.25
+      }
+    },
+    {
+      "id": "future.equipment.space-skin",
+      "name": "Space Skin",
+      "kind": "equipment",
+      "source": {
+        "section": "Space Skin",
+        "pdfPages": [
+          167
+        ],
+        "printedPages": [
+          166
+        ]
+      },
+      "notes": [
+        "PL 6. Slots 1 equivalent. Purchase DC 18. Persistent. Operator and living occupants ignore effects of vacuum. Needed to operate mecha in outer space."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 6,
+        "slots": "1 equivalent",
+        "purchaseDC": 18,
+        "purchaseDCBaseFraction": 0
+      }
+    },
+    {
+      "id": "future.equipment.stealth-suite",
+      "name": "Stealth Suite",
+      "kind": "equipment",
+      "source": {
+        "section": "Stealth Suite",
+        "pdfPages": [
+          167
+        ],
+        "printedPages": [
+          166
+        ]
+      },
+      "notes": [
+        "PL 6. Slots 1. Purchase DC 10 + 0.25 × base mecha purchase DC. Persistent +10 Hide and Move Silently. Licensed (+1)."
+      ],
+      "effects": [
+        {
+          "target": "operator.hide",
+          "op": "add",
+          "value": 10
+        },
+        {
+          "target": "operator.moveSilently",
+          "op": "add",
+          "value": 10
+        }
+      ],
+      "component": {
+        "progressLevel": 6,
+        "slots": "1",
+        "purchaseDC": 10,
+        "purchaseDCBaseFraction": 0.25
+      }
+    },
+    {
+      "id": "future.equipment.advanced-diagnostics",
+      "name": "Advanced Diagnostics",
+      "kind": "equipment",
+      "source": {
+        "section": "Advanced Diagnostics",
+        "pdfPages": [
+          167
+        ],
+        "printedPages": [
+          166
+        ]
+      },
+      "notes": [
+        "PL 7. Slots 1. Purchase DC 15 + 0.25 × base mecha purchase DC. Move action. Restore 1d10 damage per hour to mecha bonus HP while unable to move or attack. The stat block prints duration one round."
+      ],
+      "effects": [],
+      "component": {
+        "progressLevel": 7,
+        "slots": "1",
+        "purchaseDC": 15,
+        "purchaseDCBaseFraction": 0.25
+      }
+    },
+    {
+      "id": "future.equipment.structural-enhancement",
+      "name": "Structural Enhancement",
+      "kind": "equipment",
+      "source": {
+        "section": "Structural Enhancement",
+        "pdfPages": [
+          167
+        ],
+        "printedPages": [
+          166
+        ]
+      },
+      "notes": [
+        "PL 7. Slots 1 equivalent per use. Purchase DC 15 + 0.5 × base mecha purchase DC. Gain 50 bonus HP per enhancement, capped at double the hull’s starting HP. Craft (structural) DC 30. Work requires Large 30, Huge 60, Gargantuan 120, Colossal 240 hours. Without mechanical toolkit take −4. Each use consumes one slot."
+      ],
+      "effects": [
+        {
+          "target": "mecha.bonusHitPoints",
+          "op": "add",
+          "value": 50
+        },
+        {
+          "target": "mecha.availableSlots",
+          "op": "add",
+          "value": -1
+        }
+      ],
+      "component": {
+        "progressLevel": 7,
+        "slots": "1 equivalent per use",
+        "purchaseDC": 15,
+        "purchaseDCBaseFraction": 0.5
+      }
+    },
+    {
+      "id": "future.equipment.zero-g-stabilizer",
+      "name": "Zero-G Stabilizer",
+      "kind": "equipment",
+      "source": {
+        "section": "Zero-G Stabilizer",
+        "pdfPages": [
+          167
+        ],
+        "printedPages": [
+          166
+        ]
+      },
+      "notes": [
+        "PL 7. Slots 1. Purchase DC 15. Allows the mecha and operator to function in low and zero gravity as if the operator had Zero-G Training."
+      ],
+      "effects": [
+        {
+          "target": "operator.zeroGTrained",
+          "op": "set",
+          "value": true
+        }
+      ],
+      "component": {
+        "progressLevel": 7,
+        "slots": "1",
+        "purchaseDC": 15,
+        "purchaseDCBaseFraction": 0
+      }
+    },
+    {
+      "id": "future.equipment.crackerjack-neural-link",
+      "name": "Crackerjack Neural Link",
+      "kind": "equipment",
+      "source": {
+        "section": "Crackerjack Neural Link",
+        "pdfPages": [
+          167
+        ],
+        "printedPages": [
+          166
+        ]
+      },
+      "notes": [
+        "PL 8. Slots 1 helmet or cranium. Purchase DC 15 + 0.25 × base mecha purchase DC. Gain +2 initiative when driving or piloting this mecha and access the operator’s existing non-mecha feats while operating it. Restricted (+2)."
+      ],
+      "effects": [
+        {
+          "target": "operator.initiative",
+          "op": "add",
+          "value": 2
+        }
+      ],
+      "component": {
+        "progressLevel": 8,
+        "slots": "1 helmet or cranium",
+        "purchaseDC": 15,
+        "purchaseDCBaseFraction": 0.25
+      }
+    },
+    {
+      "id": "future.equipment.nanorepair-unit",
+      "name": "Nanorepair Unit",
+      "kind": "equipment",
+      "source": {
+        "section": "Nanorepair Unit",
+        "pdfPages": [
+          168
+        ],
+        "printedPages": [
+          167
+        ]
+      },
+      "notes": [
+        "PL 8. Slots 1. Purchase DC 15 + 0.25 × base mecha purchase DC. Automatically restore 5 damage per round until the mecha reaches 0 HP. Restricted (+2)."
+      ],
+      "effects": [
+        {
+          "target": "mecha.repairPerRound",
+          "op": "set",
+          "value": 5,
+          "when": "mecha has at least 1 HP"
+        }
+      ],
+      "component": {
+        "progressLevel": 8,
+        "slots": "1",
+        "purchaseDC": 15,
+        "purchaseDCBaseFraction": 0.25
+      }
+    },
+    {
+      "id": "future.rule.sidebar-a-mecha-s-total-purchase-dc",
+      "name": "Sidebar — A Mecha’s Total Purchase DC",
+      "kind": "rule",
+      "source": {
+        "section": "Sidebar — A Mecha’s Total Purchase DC",
+        "pdfPages": [
+          168
+        ],
+        "printedPages": [
+          167
+        ]
+      },
+      "notes": [
+        "Buy the base hull and components separately or calculate the equipped DC. Use Table 7-16 to convert each purchase DC to dollars, sum the dollars and convert the result back to a DC. Combined gear commonly increases the base DC by 1. The Myrmidon example totals $694,920 for DC 41."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.vehicle.myrmidon-sample-mecha",
+      "name": "Myrmidon Sample Mecha",
+      "kind": "vehicle",
+      "source": {
+        "section": "Myrmidon Sample Mecha",
+        "pdfPages": [
+          168
+        ],
+        "printedPages": [
+          167
+        ]
+      },
+      "notes": [
+        "PL 6, Large. Base DC 40; equipped DC 41. Duralloy superstructure (hardness 15); Duralloy armor (Defense +8, penalty -8). Bonus HP 100; Strength +8, Dexterity +0, reach 10 feet; land 20 feet and fly 90 feet (clumsy).\n\nStandard equipment package: Cockpit (torso/back), Class II sensor (helmet), M-9 Barrage (left arm), six 50-round belts (shoulders), Panther claws (right arm), jetpack (boots), comms."
+      ],
+      "effects": [
+        {
+          "target": "mecha.progressLevel",
+          "op": "set",
+          "value": 6
+        },
+        {
+          "target": "mecha.size",
+          "op": "set",
+          "value": "Large"
+        },
+        {
+          "target": "mecha.sizeModifier",
+          "op": "set",
+          "value": -1
+        },
+        {
+          "target": "mecha.frame",
+          "op": "set",
+          "value": "Duralloy"
+        },
+        {
+          "target": "mecha.armor",
+          "op": "set",
+          "value": "Duralloy"
+        },
+        {
+          "target": "mecha.bonusHitPoints",
+          "op": "set",
+          "value": 100
+        },
+        {
+          "target": "mecha.hardness",
+          "op": "set",
+          "value": 15
+        },
+        {
+          "target": "mecha.defenseBonus",
+          "op": "set",
+          "value": 8
+        },
+        {
+          "target": "mecha.armorPenalty",
+          "op": "set",
+          "value": -8
+        },
+        {
+          "target": "mecha.strengthBonus",
+          "op": "set",
+          "value": 8
+        },
+        {
+          "target": "mecha.dexterityPenalty",
+          "op": "set",
+          "value": 0
+        },
+        {
+          "target": "mecha.reachFeet",
+          "op": "set",
+          "value": 10
+        },
+        {
+          "target": "mecha.landSpeedFeet",
+          "op": "set",
+          "value": 20
+        },
+        {
+          "target": "mecha.flySpeedFeet",
+          "op": "set",
+          "value": 90
+        },
+        {
+          "target": "mecha.maneuverability",
+          "op": "set",
+          "value": "clumsy"
+        },
+        {
+          "target": "mecha.basePurchaseDC",
+          "op": "set",
+          "value": 40
+        },
+        {
+          "target": "mecha.equippedPurchaseDC",
+          "op": "set",
+          "value": 41
+        }
+      ],
+      "build": {
+        "progressLevel": 6,
+        "name": "Myrmidon",
+        "size": "Large",
+        "sizeModifier": -1,
+        "frame": "Duralloy",
+        "armor": "Duralloy",
+        "bonusHitPoints": 100,
+        "hardness": 15,
+        "defenseBonus": 8,
+        "armorPenalty": -8,
+        "strengthBonus": 8,
+        "dexterityPenalty": 0,
+        "reachFeet": 10,
+        "landSpeedFeet": 20,
+        "flySpeedFeet": 90,
+        "maneuverability": "clumsy",
+        "basePurchaseDC": 40,
+        "equippedPurchaseDC": 41
+      },
+      "equipmentPackage": "Cockpit (torso/back), Class II sensor (helmet), M-9 Barrage (left arm), six 50-round belts (shoulders), Panther claws (right arm), jetpack (boots), comms."
+    },
+    {
+      "id": "future.vehicle.scourge-sample-mecha",
+      "name": "Scourge Sample Mecha",
+      "kind": "vehicle",
+      "source": {
+        "section": "Scourge Sample Mecha",
+        "pdfPages": [
+          168
+        ],
+        "printedPages": [
+          167
+        ]
+      },
+      "notes": [
+        "PL 6, Huge. Base DC 48; equipped DC 49. Vanadium superstructure (hardness 20); Duralloy armor (Defense +8, penalty -8). Bonus HP 200; Strength +16, Dexterity +0, reach 10 feet; land 30 feet and fly 90 feet (poor).\n\nStandard equipment package: Cockpit (torso/back), Class II sensor (helmet), Enigma suite (visor), Typhoon 240 (left arm/hand), Firestar launcher (right hand), six rockets (right arm), jet-assist wings (shoulders), LX-10 (belt), jetpack (boots), comms."
+      ],
+      "effects": [
+        {
+          "target": "mecha.progressLevel",
+          "op": "set",
+          "value": 6
+        },
+        {
+          "target": "mecha.size",
+          "op": "set",
+          "value": "Huge"
+        },
+        {
+          "target": "mecha.sizeModifier",
+          "op": "set",
+          "value": -2
+        },
+        {
+          "target": "mecha.frame",
+          "op": "set",
+          "value": "Vanadium"
+        },
+        {
+          "target": "mecha.armor",
+          "op": "set",
+          "value": "Duralloy"
+        },
+        {
+          "target": "mecha.bonusHitPoints",
+          "op": "set",
+          "value": 200
+        },
+        {
+          "target": "mecha.hardness",
+          "op": "set",
+          "value": 20
+        },
+        {
+          "target": "mecha.defenseBonus",
+          "op": "set",
+          "value": 8
+        },
+        {
+          "target": "mecha.armorPenalty",
+          "op": "set",
+          "value": -8
+        },
+        {
+          "target": "mecha.strengthBonus",
+          "op": "set",
+          "value": 16
+        },
+        {
+          "target": "mecha.dexterityPenalty",
+          "op": "set",
+          "value": 0
+        },
+        {
+          "target": "mecha.reachFeet",
+          "op": "set",
+          "value": 10
+        },
+        {
+          "target": "mecha.landSpeedFeet",
+          "op": "set",
+          "value": 30
+        },
+        {
+          "target": "mecha.flySpeedFeet",
+          "op": "set",
+          "value": 90
+        },
+        {
+          "target": "mecha.maneuverability",
+          "op": "set",
+          "value": "poor"
+        },
+        {
+          "target": "mecha.basePurchaseDC",
+          "op": "set",
+          "value": 48
+        },
+        {
+          "target": "mecha.equippedPurchaseDC",
+          "op": "set",
+          "value": 49
+        }
+      ],
+      "build": {
+        "progressLevel": 6,
+        "name": "Scourge",
+        "size": "Huge",
+        "sizeModifier": -2,
+        "frame": "Vanadium",
+        "armor": "Duralloy",
+        "bonusHitPoints": 200,
+        "hardness": 20,
+        "defenseBonus": 8,
+        "armorPenalty": -8,
+        "strengthBonus": 16,
+        "dexterityPenalty": 0,
+        "reachFeet": 10,
+        "landSpeedFeet": 30,
+        "flySpeedFeet": 90,
+        "maneuverability": "poor",
+        "basePurchaseDC": 48,
+        "equippedPurchaseDC": 49
+      },
+      "equipmentPackage": "Cockpit (torso/back), Class II sensor (helmet), Enigma suite (visor), Typhoon 240 (left arm/hand), Firestar launcher (right hand), six rockets (right arm), jet-assist wings (shoulders), LX-10 (belt), jetpack (boots), comms."
+    },
+    {
+      "id": "future.vehicle.manticore-sample-mecha",
+      "name": "Manticore Sample Mecha",
+      "kind": "vehicle",
+      "source": {
+        "section": "Manticore Sample Mecha",
+        "pdfPages": [
+          169
+        ],
+        "printedPages": [
+          168
+        ]
+      },
+      "notes": [
+        "PL 7, Huge. Base DC 44; equipped DC 45. Neovulcanium superstructure (hardness 20); Crystal Carbon armor (Defense +10, penalty -8). Bonus HP 200; Strength +16, Dexterity +0, reach 10 feet; land 50 feet and fly 100 feet (poor).\n\nStandard equipment package: Quadruped with a tail slot replacing belt. Cockpit (torso/helmet), Class IV sensor (visor), T-95 Cavalcade (right arm), six 50-round belts (left arm), Chrysanthemum array (tail), jet-assist wings (shoulders), jetpack (back), comms."
+      ],
+      "effects": [
+        {
+          "target": "mecha.progressLevel",
+          "op": "set",
+          "value": 7
+        },
+        {
+          "target": "mecha.size",
+          "op": "set",
+          "value": "Huge"
+        },
+        {
+          "target": "mecha.sizeModifier",
+          "op": "set",
+          "value": -2
+        },
+        {
+          "target": "mecha.frame",
+          "op": "set",
+          "value": "Neovulcanium"
+        },
+        {
+          "target": "mecha.armor",
+          "op": "set",
+          "value": "Crystal Carbon"
+        },
+        {
+          "target": "mecha.bonusHitPoints",
+          "op": "set",
+          "value": 200
+        },
+        {
+          "target": "mecha.hardness",
+          "op": "set",
+          "value": 20
+        },
+        {
+          "target": "mecha.defenseBonus",
+          "op": "set",
+          "value": 10
+        },
+        {
+          "target": "mecha.armorPenalty",
+          "op": "set",
+          "value": -8
+        },
+        {
+          "target": "mecha.strengthBonus",
+          "op": "set",
+          "value": 16
+        },
+        {
+          "target": "mecha.dexterityPenalty",
+          "op": "set",
+          "value": 0
+        },
+        {
+          "target": "mecha.reachFeet",
+          "op": "set",
+          "value": 10
+        },
+        {
+          "target": "mecha.landSpeedFeet",
+          "op": "set",
+          "value": 50
+        },
+        {
+          "target": "mecha.flySpeedFeet",
+          "op": "set",
+          "value": 100
+        },
+        {
+          "target": "mecha.maneuverability",
+          "op": "set",
+          "value": "poor"
+        },
+        {
+          "target": "mecha.basePurchaseDC",
+          "op": "set",
+          "value": 44
+        },
+        {
+          "target": "mecha.equippedPurchaseDC",
+          "op": "set",
+          "value": 45
+        }
+      ],
+      "build": {
+        "progressLevel": 7,
+        "name": "Manticore",
+        "size": "Huge",
+        "sizeModifier": -2,
+        "frame": "Neovulcanium",
+        "armor": "Crystal Carbon",
+        "bonusHitPoints": 200,
+        "hardness": 20,
+        "defenseBonus": 10,
+        "armorPenalty": -8,
+        "strengthBonus": 16,
+        "dexterityPenalty": 0,
+        "reachFeet": 10,
+        "landSpeedFeet": 50,
+        "flySpeedFeet": 100,
+        "maneuverability": "poor",
+        "basePurchaseDC": 44,
+        "equippedPurchaseDC": 45
+      },
+      "equipmentPackage": "Quadruped with a tail slot replacing belt. Cockpit (torso/helmet), Class IV sensor (visor), T-95 Cavalcade (right arm), six 50-round belts (left arm), Chrysanthemum array (tail), jet-assist wings (shoulders), jetpack (back), comms."
+    },
+    {
+      "id": "future.vehicle.tempest-sample-mecha",
+      "name": "Tempest Sample Mecha",
+      "kind": "vehicle",
+      "source": {
+        "section": "Tempest Sample Mecha",
+        "pdfPages": [
+          169
+        ],
+        "printedPages": [
+          168
+        ]
+      },
+      "notes": [
+        "PL 7, Gargantuan. Base DC 48; equipped DC 49. Neovulcanium superstructure (hardness 20); Crystal Carbon armor (Defense +10, penalty -8). Bonus HP 450; Strength +24, Dexterity -2, reach 15 feet; land 50 feet and fly 150 feet (average).\n\nStandard equipment package: Cockpit (torso/belt), Mark III Oracle (visor), Class IV sensor (cranium), jet-assist wings (back), Tsunami 480 (left hand/left shoulder/helmet), Bulwark (left arm), Talon launcher (right shoulder) and four missiles (right arm), Python whip (right hand), Haven pod (torso), life support (left leg), thruster boots, 50-HP enhancement, comms."
+      ],
+      "effects": [
+        {
+          "target": "mecha.progressLevel",
+          "op": "set",
+          "value": 7
+        },
+        {
+          "target": "mecha.size",
+          "op": "set",
+          "value": "Gargantuan"
+        },
+        {
+          "target": "mecha.sizeModifier",
+          "op": "set",
+          "value": -4
+        },
+        {
+          "target": "mecha.frame",
+          "op": "set",
+          "value": "Neovulcanium"
+        },
+        {
+          "target": "mecha.armor",
+          "op": "set",
+          "value": "Crystal Carbon"
+        },
+        {
+          "target": "mecha.bonusHitPoints",
+          "op": "set",
+          "value": 450
+        },
+        {
+          "target": "mecha.hardness",
+          "op": "set",
+          "value": 20
+        },
+        {
+          "target": "mecha.defenseBonus",
+          "op": "set",
+          "value": 10
+        },
+        {
+          "target": "mecha.armorPenalty",
+          "op": "set",
+          "value": -8
+        },
+        {
+          "target": "mecha.strengthBonus",
+          "op": "set",
+          "value": 24
+        },
+        {
+          "target": "mecha.dexterityPenalty",
+          "op": "set",
+          "value": -2
+        },
+        {
+          "target": "mecha.reachFeet",
+          "op": "set",
+          "value": 15
+        },
+        {
+          "target": "mecha.landSpeedFeet",
+          "op": "set",
+          "value": 50
+        },
+        {
+          "target": "mecha.flySpeedFeet",
+          "op": "set",
+          "value": 150
+        },
+        {
+          "target": "mecha.maneuverability",
+          "op": "set",
+          "value": "average"
+        },
+        {
+          "target": "mecha.basePurchaseDC",
+          "op": "set",
+          "value": 48
+        },
+        {
+          "target": "mecha.equippedPurchaseDC",
+          "op": "set",
+          "value": 49
+        }
+      ],
+      "build": {
+        "progressLevel": 7,
+        "name": "Tempest",
+        "size": "Gargantuan",
+        "sizeModifier": -4,
+        "frame": "Neovulcanium",
+        "armor": "Crystal Carbon",
+        "bonusHitPoints": 450,
+        "hardness": 20,
+        "defenseBonus": 10,
+        "armorPenalty": -8,
+        "strengthBonus": 24,
+        "dexterityPenalty": -2,
+        "reachFeet": 15,
+        "landSpeedFeet": 50,
+        "flySpeedFeet": 150,
+        "maneuverability": "average",
+        "basePurchaseDC": 48,
+        "equippedPurchaseDC": 49
+      },
+      "equipmentPackage": "Cockpit (torso/belt), Mark III Oracle (visor), Class IV sensor (cranium), jet-assist wings (back), Tsunami 480 (left hand/left shoulder/helmet), Bulwark (left arm), Talon launcher (right shoulder) and four missiles (right arm), Python whip (right hand), Haven pod (torso), life support (left leg), thruster boots, 50-HP enhancement, comms."
+    },
+    {
+      "id": "future.vehicle.paragon-sample-mecha",
+      "name": "Paragon Sample Mecha",
+      "kind": "vehicle",
+      "source": {
+        "section": "Paragon Sample Mecha",
+        "pdfPages": [
+          169
+        ],
+        "printedPages": [
+          168
+        ]
+      },
+      "notes": [
+        "PL 8, Colossal. Base DC 60; equipped DC 61. Megatanium superstructure (hardness 30); Megatanium armor (Defense +12, penalty -10). Bonus HP 900; Strength +32, Dexterity -4, reach 15 feet; land 50 feet and fly 200 feet (poor).\n\nStandard equipment package: Advanced diagnostics and Class V sensor (helmet), neural link (cranium), Mark IV Oracle (visor), jet-assist wings (back), Avenger (left hand), Barricade (right arm), Rhino (right hand/right arm), Talon (left shoulder) with two four-packs (left arm), EMP launcher (right shoulder) with two six-packs (torso), Haven pod and zero-G stabilizer (torso), Mark II deflection field (belt), life support (left leg), ramjet boots, 100-HP enhancement (two slots), light fortification (one slot), space skin (one slot)."
+      ],
+      "effects": [
+        {
+          "target": "mecha.progressLevel",
+          "op": "set",
+          "value": 8
+        },
+        {
+          "target": "mecha.size",
+          "op": "set",
+          "value": "Colossal"
+        },
+        {
+          "target": "mecha.sizeModifier",
+          "op": "set",
+          "value": -8
+        },
+        {
+          "target": "mecha.frame",
+          "op": "set",
+          "value": "Megatanium"
+        },
+        {
+          "target": "mecha.armor",
+          "op": "set",
+          "value": "Megatanium"
+        },
+        {
+          "target": "mecha.bonusHitPoints",
+          "op": "set",
+          "value": 900
+        },
+        {
+          "target": "mecha.hardness",
+          "op": "set",
+          "value": 30
+        },
+        {
+          "target": "mecha.defenseBonus",
+          "op": "set",
+          "value": 12
+        },
+        {
+          "target": "mecha.armorPenalty",
+          "op": "set",
+          "value": -10
+        },
+        {
+          "target": "mecha.strengthBonus",
+          "op": "set",
+          "value": 32
+        },
+        {
+          "target": "mecha.dexterityPenalty",
+          "op": "set",
+          "value": -4
+        },
+        {
+          "target": "mecha.reachFeet",
+          "op": "set",
+          "value": 15
+        },
+        {
+          "target": "mecha.landSpeedFeet",
+          "op": "set",
+          "value": 50
+        },
+        {
+          "target": "mecha.flySpeedFeet",
+          "op": "set",
+          "value": 200
+        },
+        {
+          "target": "mecha.maneuverability",
+          "op": "set",
+          "value": "poor"
+        },
+        {
+          "target": "mecha.basePurchaseDC",
+          "op": "set",
+          "value": 60
+        },
+        {
+          "target": "mecha.equippedPurchaseDC",
+          "op": "set",
+          "value": 61
+        }
+      ],
+      "build": {
+        "progressLevel": 8,
+        "name": "Paragon",
+        "size": "Colossal",
+        "sizeModifier": -8,
+        "frame": "Megatanium",
+        "armor": "Megatanium",
+        "bonusHitPoints": 900,
+        "hardness": 30,
+        "defenseBonus": 12,
+        "armorPenalty": -10,
+        "strengthBonus": 32,
+        "dexterityPenalty": -4,
+        "reachFeet": 15,
+        "landSpeedFeet": 50,
+        "flySpeedFeet": 200,
+        "maneuverability": "poor",
+        "basePurchaseDC": 60,
+        "equippedPurchaseDC": 61
+      },
+      "equipmentPackage": "Advanced diagnostics and Class V sensor (helmet), neural link (cranium), Mark IV Oracle (visor), jet-assist wings (back), Avenger (left hand), Barricade (right arm), Rhino (right hand/right arm), Talon (left shoulder) with two four-packs (left arm), EMP launcher (right shoulder) with two six-packs (torso), Haven pod and zero-G stabilizer (torso), Mark II deflection field (belt), life support (left leg), ramjet boots, 100-HP enhancement (two slots), light fortification (one slot), space skin (one slot)."
+    },
+    {
+      "id": "future.table.mecha-cargo-capacity",
+      "name": "Mecha Cargo Capacity",
+      "kind": "table",
+      "source": {
+        "section": "Mecha Cargo Capacity",
+        "pdfPages": [
+          169
+        ],
+        "printedPages": [
+          168
+        ]
+      },
+      "columns": [
+        "size",
+        "cargoPounds",
+        "maximumObjectSize"
+      ],
+      "rows": [
+        {
+          "size": "Colossal",
+          "cargoPounds": 1250,
+          "maximumObjectSize": "Huge"
+        },
+        {
+          "size": "Gargantuan",
+          "cargoPounds": 500,
+          "maximumObjectSize": "Large"
+        },
+        {
+          "size": "Huge",
+          "cargoPounds": 250,
+          "maximumObjectSize": "Medium-size"
+        },
+        {
+          "size": "Large",
+          "cargoPounds": 50,
+          "maximumObjectSize": "Small"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.rule.cockpit-access",
+      "name": "Cockpit access",
+      "kind": "rule",
+      "source": {
+        "section": "Cockpit access",
+        "pdfPages": [
+          169
+        ],
+        "printedPages": [
+          168
+        ]
+      },
+      "notes": [
+        "Entering or leaving the cockpit takes a full-round action. Activating systems is a move action. An escape pod or other expressly quicker equipment can shorten exit."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.rule.driving-piloting-and-movement",
+      "name": "Driving, piloting and movement",
+      "kind": "rule",
+      "source": {
+        "section": "Driving, piloting and movement",
+        "pdfPages": [
+          169,
+          170
+        ],
+        "printedPages": [
+          168,
+          169
+        ]
+      },
+      "notes": [
+        "Use Drive on land and Pilot in the air or space. Routine movement needs no check. Substitute the operating skill for Tumble to move past a foe, oppose a trip or recover from a stall as applicable. A copilot may aid the operator’s Drive or Pilot checks."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.table.flight-maneuverability",
+      "name": "Flight Maneuverability",
+      "kind": "table",
+      "source": {
+        "section": "Flight Maneuverability",
+        "pdfPages": [
+          170
+        ],
+        "printedPages": [
+          169
+        ]
+      },
+      "columns": [
+        "maneuver",
+        "perfect",
+        "good",
+        "average",
+        "poor",
+        "clumsy"
+      ],
+      "rows": [
+        {
+          "maneuver": "Minimum forward speed",
+          "perfect": "None",
+          "good": "None",
+          "average": "Half",
+          "poor": "Half",
+          "clumsy": "Half"
+        },
+        {
+          "maneuver": "Hover",
+          "perfect": "Yes",
+          "good": "Yes",
+          "average": "No",
+          "poor": "No",
+          "clumsy": "No"
+        },
+        {
+          "maneuver": "Fly backward",
+          "perfect": "Yes",
+          "good": "Yes",
+          "average": "No",
+          "poor": "No",
+          "clumsy": "No"
+        },
+        {
+          "maneuver": "Reverse",
+          "perfect": "Free",
+          "good": "−5 ft.",
+          "average": null,
+          "poor": null,
+          "clumsy": null
+        },
+        {
+          "maneuver": "Turn",
+          "perfect": "Any",
+          "good": "90°/5 ft.",
+          "average": "45°/5 ft.",
+          "poor": "45°/5 ft.",
+          "clumsy": "45°/10 ft."
+        },
+        {
+          "maneuver": "Turn in place",
+          "perfect": "Any",
+          "good": "+90°/5 ft.",
+          "average": "+45°/5 ft.",
+          "poor": "No",
+          "clumsy": "No"
+        },
+        {
+          "maneuver": "Maximum turn",
+          "perfect": "Any",
+          "good": "Any",
+          "average": "90°",
+          "poor": "45°",
+          "clumsy": "45°"
+        },
+        {
+          "maneuver": "Up angle",
+          "perfect": "Any",
+          "good": "Any",
+          "average": "60°",
+          "poor": "45°",
+          "clumsy": "45°"
+        },
+        {
+          "maneuver": "Up speed",
+          "perfect": "Full",
+          "good": "Half",
+          "average": "Half",
+          "poor": "Half",
+          "clumsy": "Half"
+        },
+        {
+          "maneuver": "Down angle",
+          "perfect": "Any",
+          "good": "Any",
+          "average": "Any",
+          "poor": "45°",
+          "clumsy": "45°"
+        },
+        {
+          "maneuver": "Down speed",
+          "perfect": "Double",
+          "good": "Double",
+          "average": "Double",
+          "poor": "Double",
+          "clumsy": "Double"
+        },
+        {
+          "maneuver": "Between down and up",
+          "perfect": "0 ft.",
+          "good": "0 ft.",
+          "average": "5 ft.",
+          "poor": "10 ft.",
+          "clumsy": "20 ft."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.rule.flying-mecha-movement",
+      "name": "Flying mecha movement",
+      "kind": "rule",
+      "source": {
+        "section": "Flying mecha movement",
+        "pdfPages": [
+          170
+        ],
+        "printedPages": [
+          169
+        ]
+      },
+      "notes": [
+        "Ground mecha move like characters. Flight uses the table; meet minimum forward speed or land. If too high to land, fall 150 feet the first round, then attempt Pilot DC 20 on the next turn or fall another 300 feet and repeat on later turns. Fall damage applies on ground impact. Turn-in-place headings spend movement; the down-to-up entries are minimum level distance after descending. There is no required distance between ascent and descent."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.rule.mecha-in-outer-space",
+      "name": "Mecha in outer space",
+      "kind": "rule",
+      "source": {
+        "section": "Mecha in outer space",
+        "pdfPages": [
+          170
+        ],
+        "printedPages": [
+          169
+        ]
+      },
+      "notes": [
+        "Requires space skin. Operator takes −4 to attacks and skill checks without Zero-G Training or Zero-G Stabilizer. Improve flight maneuverability one category. All mecha can hover and have no minimum forward speed, and can ascend/descend without angle or speed limits."
+      ],
+      "effects": [
+        {
+          "target": "operator.attackAndSkillChecks",
+          "op": "add",
+          "value": -4,
+          "when": "outer space without training or stabilizer"
+        },
+        {
+          "target": "mecha.flightManeuverabilityCategory",
+          "op": "add",
+          "value": 1,
+          "when": "outer space"
+        }
+      ]
+    },
+    {
+      "id": "future.table.mecha-critical-hits",
+      "name": "Mecha Critical Hits",
+      "kind": "table",
+      "source": {
+        "section": "Mecha Critical Hits",
+        "pdfPages": [
+          170
+        ],
+        "printedPages": [
+          169
+        ]
+      },
+      "columns": [
+        "d100",
+        "result"
+      ],
+      "rows": [
+        {
+          "d100": "01–15",
+          "result": "Normal damage, crew dazed"
+        },
+        {
+          "d100": "16–35",
+          "result": "Normal critical hit, crew dazed"
+        },
+        {
+          "d100": "36–45",
+          "result": "Normal critical hit, mecha knocked prone"
+        },
+        {
+          "d100": "46–50",
+          "result": "Severe critical hit, crew dazed, mecha stunned"
+        },
+        {
+          "d100": "51–55",
+          "result": "Severe critical hit, mecha knocked prone"
+        },
+        {
+          "d100": "56–60",
+          "result": "Crew hit (normal damage)"
+        },
+        {
+          "d100": "61–70",
+          "result": "Normal damage, equipment damaged"
+        },
+        {
+          "d100": "71–80",
+          "result": "Normal damage, equipment destroyed"
+        },
+        {
+          "d100": "81–90",
+          "result": "Normal critical hit, slot damaged"
+        },
+        {
+          "d100": "91–100",
+          "result": "Normal critical hit, slot destroyed"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.rule.optional-mecha-critical-hit-procedure",
+      "name": "Optional mecha critical hit procedure",
+      "kind": "rule",
+      "source": {
+        "section": "Optional mecha critical hit procedure",
+        "pdfPages": [
+          170,
+          171
+        ],
+        "printedPages": [
+          169,
+          170
+        ]
+      },
+      "notes": [
+        "After confirming a critical hit, choose the table instead of ordinary critical damage and accept the result. Normal damage omits the multiplier; normal critical uses the weapon multiplier; severe is ×5. Crew dazed: each occupant saves Fortitude DC 15 or is dazed one round (full Defense). Prone: occupants take 1d6 bludgeoning; mecha −4 melee attacks, cannot throw ranged weapons, +4 Defense versus ranged and −4 versus melee. Stand as a move action that provokes. Stunned: drops held items, loses move and attack actions one round, −2 Defense. Crew hit: randomly chosen occupant takes normal damage bypassing mecha protection. Equipment damaged: attacker chooses one piece, disabled until one hour of repair and Repair DC 20. Equipment destroyed: attacker chooses one piece, replace only. Slot damaged: attached equipment disabled until one hour and Repair DC 25. Slot destroyed: destroys installed equipment, rebuild in 12 hours with Craft (mechanical) DC 30."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.rule.mecha-ranged-attacks-and-opportunity-attacks",
+      "name": "Mecha ranged attacks and opportunity attacks",
+      "kind": "rule",
+      "source": {
+        "section": "Mecha ranged attacks and opportunity attacks",
+        "pdfPages": [
+          171
+        ],
+        "printedPages": [
+          170
+        ]
+      },
+      "notes": [
+        "A ranged firing mecha provokes only from threatening creatures at least its own size."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.rule.stowing-mecha-hand-equipment",
+      "name": "Stowing mecha hand equipment",
+      "kind": "rule",
+      "source": {
+        "section": "Stowing mecha hand equipment",
+        "pdfPages": [
+          171
+        ],
+        "printedPages": [
+          170
+        ]
+      },
+      "notes": [
+        "Integrated hand-slot equipment may be stowed as a move action to free the hand for manipulation or other equipment. More pieces can be carried than there are hand slots, but only a slot’s currently available equipment can be used."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.rule.sidebar-essential-mecha-feats",
+      "name": "Sidebar — Essential Mecha Feats",
+      "kind": "rule",
+      "source": {
+        "section": "Sidebar — Essential Mecha Feats",
+        "pdfPages": [
+          171
+        ],
+        "printedPages": [
+          170
+        ]
+      },
+      "notes": [
+        "Without Mecha Operation, take −4 Balance, Climb, Drive, Escape Artist, Hide, Move Silently, Pilot and Tumble; cannot run or charge. Without Mecha Weapon Proficiency, take −4 on attacks and cannot apply firearm feats to its weapons."
+      ],
+      "effects": [
+        {
+          "target": "operator.skill.balance",
+          "op": "add",
+          "value": -4,
+          "when": "operating a mecha without Mecha Operation"
+        },
+        {
+          "target": "operator.skill.climb",
+          "op": "add",
+          "value": -4,
+          "when": "operating a mecha without Mecha Operation"
+        },
+        {
+          "target": "operator.skill.drive",
+          "op": "add",
+          "value": -4,
+          "when": "operating a mecha without Mecha Operation"
+        },
+        {
+          "target": "operator.skill.escape-artist",
+          "op": "add",
+          "value": -4,
+          "when": "operating a mecha without Mecha Operation"
+        },
+        {
+          "target": "operator.skill.hide",
+          "op": "add",
+          "value": -4,
+          "when": "operating a mecha without Mecha Operation"
+        },
+        {
+          "target": "operator.skill.move-silently",
+          "op": "add",
+          "value": -4,
+          "when": "operating a mecha without Mecha Operation"
+        },
+        {
+          "target": "operator.skill.pilot",
+          "op": "add",
+          "value": -4,
+          "when": "operating a mecha without Mecha Operation"
+        },
+        {
+          "target": "operator.skill.tumble",
+          "op": "add",
+          "value": -4,
+          "when": "operating a mecha without Mecha Operation"
+        },
+        {
+          "target": "operator.attack",
+          "op": "add",
+          "value": -4,
+          "when": "operating a mecha without Mecha Weapon Proficiency"
+        }
+      ]
+    },
+    {
+      "id": "future.rule.sidebar-mecha-and-core-feats",
+      "name": "Sidebar — Mecha and Core Feats",
+      "kind": "rule",
+      "source": {
+        "section": "Sidebar — Mecha and Core Feats",
+        "pdfPages": [
+          172
+        ],
+        "printedPages": [
+          171
+        ]
+      },
+      "notes": [
+        "Mecha Weapon Proficiency extends relevant firearm feats to ranged mecha weapons. The Brawl and Combat Martial Arts trees do not normally apply. Mecha Operation allows an operator to threaten all squares within reach and make melee attacks without provoking. Defense Martial Arts feats function normally."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.feat.advanced-mecha-operation",
+      "name": "Advanced Mecha Operation",
+      "kind": "feat",
+      "source": {
+        "section": "Advanced Mecha Operation",
+        "pdfPages": [
+          172
+        ],
+        "printedPages": [
+          171
+        ]
+      },
+      "notes": [
+        "Prerequisites: Mecha Operation. Choose Large, Huge, Gargantuan or Colossal. While operating that size, gain +1 dodge Defense and reduce armor penalties by 2, with a floor of zero penalty."
+      ],
+      "effects": [
+        {
+          "target": "operator.defense",
+          "op": "add",
+          "value": 1,
+          "when": "in selected mecha size",
+          "bonusType": "dodge"
+        },
+        {
+          "target": "operator.mechaArmorPenalty",
+          "op": "add",
+          "value": 2,
+          "when": "in selected mecha size, never positive"
+        }
+      ],
+      "prerequisites": "Mecha Operation",
+      "choices": []
+    },
+    {
+      "id": "future.feat.hair-trigger",
+      "name": "Hair Trigger",
+      "kind": "feat",
+      "source": {
+        "section": "Hair Trigger",
+        "pdfPages": [
+          172
+        ],
+        "printedPages": [
+          171
+        ]
+      },
+      "notes": [
+        "Prerequisites: Base attack +6. Your mecha’s attacks add +2 to their Reflex save DC."
+      ],
+      "effects": [
+        {
+          "target": "mecha.attackReflexSaveDC",
+          "op": "add",
+          "value": 2
+        }
+      ],
+      "prerequisites": "Base attack +6",
+      "choices": []
+    },
+    {
+      "id": "future.feat.mecha-crush",
+      "name": "Mecha Crush",
+      "kind": "feat",
+      "source": {
+        "section": "Mecha Crush",
+        "pdfPages": [
+          172
+        ],
+        "printedPages": [
+          171
+        ]
+      },
+      "notes": [
+        "Prerequisites: Mecha Operation. Attack action, jump or fall on any creatures at least two sizes smaller that fit beneath the mecha. Roll size-based bludgeoning damage plus 1½ times modified Strength bonus. Each affected creature makes Reflex DC 10 + the mecha’s grapple size modifier or is pinned and takes the damage each round the pin persists."
+      ],
+      "effects": [],
+      "prerequisites": "Mecha Operation",
+      "choices": []
+    },
+    {
+      "id": "future.feat.mecha-fling",
+      "name": "Mecha Fling",
+      "kind": "feat",
+      "source": {
+        "section": "Mecha Fling",
+        "pdfPages": [
+          172
+        ],
+        "printedPages": [
+          171
+        ]
+      },
+      "notes": [
+        "Prerequisites: Mecha Operation, one free hand slot. Grapple a creature at least two sizes smaller with −20. On the next action fling it as an attack action, up to 100 feet with 10-foot range increments. Vertical throws use normal falling damage. Horizontal throws count as half the distance fallen, rounded down, and add modified Strength bonus. Throwing at another target requires a ranged attack at −4 in addition to range penalties; on a hit both take the thrown creature’s damage."
+      ],
+      "effects": [
+        {
+          "target": "mecha.flingGrappleCheck",
+          "op": "add",
+          "value": -20
+        },
+        {
+          "target": "mecha.flingAttack",
+          "op": "add",
+          "value": -4,
+          "when": "throwing a grappled creature at another target"
+        }
+      ],
+      "prerequisites": "Mecha Operation, one free hand slot",
+      "choices": []
+    },
+    {
+      "id": "future.feat.mecha-operation",
+      "name": "Mecha Operation",
+      "kind": "feat",
+      "source": {
+        "section": "Mecha Operation",
+        "pdfPages": [
+          172
+        ],
+        "printedPages": [
+          171
+        ]
+      },
+      "notes": [
+        "Prerequisites: None. Remove the movement and skill restrictions for unfamiliar operators. Threaten all spaces within reach even if unarmed."
+      ],
+      "effects": [
+        {
+          "target": "operator.mechaOperationProficient",
+          "op": "set",
+          "value": true
+        }
+      ],
+      "prerequisites": "None",
+      "choices": []
+    },
+    {
+      "id": "future.feat.mecha-sweep",
+      "name": "Mecha Sweep",
+      "kind": "feat",
+      "source": {
+        "section": "Mecha Sweep",
+        "pdfPages": [
+          172
+        ],
+        "printedPages": [
+          171
+        ]
+      },
+      "notes": [
+        "Prerequisites: Mecha Operation, Power Attack, two free hand slots. As an attack action use a heavy improvised object to sweep a half-circle with radius equal to reach. Damage all creatures at least two sizes smaller in the area. Use size-based damage plus 1½ modified Strength bonus. Until next turn take −2 Defense and Reflex saves."
+      ],
+      "effects": [
+        {
+          "target": "mecha.defense",
+          "op": "add",
+          "value": -2,
+          "when": "after sweeping, until next turn"
+        },
+        {
+          "target": "operator.reflex",
+          "op": "add",
+          "value": -2,
+          "when": "after sweeping, until next turn"
+        }
+      ],
+      "prerequisites": "Mecha Operation, Power Attack, two free hand slots",
+      "choices": []
+    },
+    {
+      "id": "future.feat.mecha-trample",
+      "name": "Mecha Trample",
+      "kind": "feat",
+      "source": {
+        "section": "Mecha Trample",
+        "pdfPages": [
+          173
+        ],
+        "printedPages": [
+          172
+        ]
+      },
+      "notes": [
+        "Prerequisites: Mecha Operation, base attack +4. Targets cannot step aside from your overrun. If you knock a target prone, make a free slam attack with +4 for the prone target."
+      ],
+      "effects": [
+        {
+          "target": "mecha.slamAttack",
+          "op": "add",
+          "value": 4,
+          "when": "against prone target just overrun"
+        }
+      ],
+      "prerequisites": "Mecha Operation, base attack +4",
+      "choices": []
+    },
+    {
+      "id": "future.feat.mecha-weapon-boost",
+      "name": "Mecha Weapon Boost",
+      "kind": "feat",
+      "source": {
+        "section": "Mecha Weapon Boost",
+        "pdfPages": [
+          173
+        ],
+        "printedPages": [
+          172
+        ]
+      },
+      "notes": [
+        "Prerequisites: Base attack +8, Repair 6 ranks. Choose attack penalty up to −5 until start of next turn. The next single attack gains +1d6 damage per point of penalty."
+      ],
+      "effects": [],
+      "prerequisites": "Base attack +8, Repair 6 ranks",
+      "choices": []
+    },
+    {
+      "id": "future.feat.mecha-weapon-proficiency",
+      "name": "Mecha Weapon Proficiency",
+      "kind": "feat",
+      "source": {
+        "section": "Mecha Weapon Proficiency",
+        "pdfPages": [
+          173
+        ],
+        "printedPages": [
+          172
+        ]
+      },
+      "notes": [
+        "Prerequisites: Mecha Operation. Remove the usual attack penalty and apply firearm feats to relevant ranged mecha weapons."
+      ],
+      "effects": [
+        {
+          "target": "operator.mechaWeaponProficient",
+          "op": "set",
+          "value": true
+        }
+      ],
+      "prerequisites": "Mecha Operation",
+      "choices": []
+    },
+    {
+      "id": "future.feat.stun-mecha",
+      "name": "Stun Mecha",
+      "kind": "feat",
+      "source": {
+        "section": "Stun Mecha",
+        "pdfPages": [
+          173
+        ],
+        "printedPages": [
+          172
+        ]
+      },
+      "notes": [
+        "Prerequisites: Base attack +8, Mecha Operation, Precise Shot. Automatic critical confirmation on electricity attacks against mecha. Target stunned 2d4 rounds: drops held items, loses move/attack actions and operator’s Defense takes −2."
+      ],
+      "effects": [],
+      "prerequisites": "Base attack +8, Mecha Operation, Precise Shot",
+      "choices": []
+    },
+    {
+      "id": "future.feat.thruster-blast",
+      "name": "Thruster Blast",
+      "kind": "feat",
+      "source": {
+        "section": "Thruster Blast",
+        "pdfPages": [
+          173
+        ],
+        "printedPages": [
+          172
+        ]
+      },
+      "notes": [
+        "Prerequisites: Pilot 10 ranks and jetpack, thruster boots or ramjet boots. Within 30 feet of a dusty or debris-covered surface, create 50-foot radius cloud below. Small fires go out, guided missiles attacking you take −4, unprotected eyes are blinded in cloud and one round after exiting. Creatures in cloud gain one-half concealment (20% miss); mecha sensors ignore concealment. Can create the cloud without hovering or flying upward."
+      ],
+      "effects": [
+        {
+          "target": "incoming.guidedMissileAttack",
+          "op": "add",
+          "value": -4,
+          "when": "thruster cloud active"
+        }
+      ],
+      "prerequisites": "Pilot 10 ranks and jetpack, thruster boots or ramjet boots",
+      "choices": []
+    },
+    {
+      "id": "future.table.mecha-crush-damage",
+      "name": "Mecha Crush Damage",
+      "kind": "table",
+      "source": {
+        "section": "Mecha Crush Damage",
+        "pdfPages": [
+          172
+        ],
+        "printedPages": [
+          171
+        ]
+      },
+      "columns": [
+        "size",
+        "damage"
+      ],
+      "rows": [
+        {
+          "size": "Large",
+          "damage": "2d6"
+        },
+        {
+          "size": "Huge",
+          "damage": "2d8"
+        },
+        {
+          "size": "Gargantuan",
+          "damage": "4d6"
+        },
+        {
+          "size": "Colossal",
+          "damage": "4d8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.table.mecha-sweep-damage",
+      "name": "Mecha Sweep Damage",
+      "kind": "table",
+      "source": {
+        "section": "Mecha Sweep Damage",
+        "pdfPages": [
+          172
+        ],
+        "printedPages": [
+          171
+        ]
+      },
+      "columns": [
+        "size",
+        "damage"
+      ],
+      "rows": [
+        {
+          "size": "Large",
+          "damage": "1d6"
+        },
+        {
+          "size": "Huge",
+          "damage": "1d8"
+        },
+        {
+          "size": "Gargantuan",
+          "damage": "2d6"
+        },
+        {
+          "size": "Colossal",
+          "damage": "2d8"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.class.mecha-jockey",
+      "name": "Mecha Jockey",
+      "kind": "class",
+      "source": {
+        "section": "Mecha Jockey",
+        "pdfPages": [
+          173,
+          174
+        ],
+        "printedPages": [
+          172,
+          173
+        ]
+      },
+      "notes": [
+        "Enter with Drive 6 ranks and Mecha Operation. Hit die d10 plus Constitution modifier. Gain 6 + half total character level (rounded down) action points each class level. Skill points 5 + Int modifier per level. Class skills: Bluff, Computer Use, Drive, Knowledge (current events, popular culture, streetwise, technology), Navigate, Pilot, Profession, Read/Write Language, Repair, Sleight of Hand, Speak Language, Spot and Tumble."
+      ],
+      "effects": [],
+      "hitDie": "d10",
+      "skillPointsPerLevel": 5,
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.drive.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "mecha-operation"
+            ]
+          }
+        ]
+      },
+      "classSkills": [
+        "bluff",
+        "computer-use",
+        "drive",
+        "knowledge.current-events",
+        "knowledge.popular-culture",
+        "knowledge.streetwise",
+        "knowledge.technology",
+        "navigate",
+        "pilot",
+        "profession",
+        "read-write-language",
+        "repair",
+        "sleight-of-hand",
+        "speak-language",
+        "spot",
+        "tumble"
+      ],
+      "onGainLevel": [
+        {
+          "target": "actionPoints",
+          "op": "add",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "target": "attack.base",
+                "op": "add",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.fortitude.base",
+                "op": "add",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.reflex.base",
+                "op": "add",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.will.base",
+                "op": "add",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "target": "defense.class",
+                "op": "add",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "target": "reputation.base",
+                "op": "add",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Mecha Weapon Proficiency"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "target": "attack.base",
+                "op": "add",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.fortitude.base",
+                "op": "add",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.reflex.base",
+                "op": "add",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.will.base",
+                "op": "add",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "target": "defense.class",
+                "op": "add",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "target": "reputation.base",
+                "op": "add",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Luv my mecha (+1)"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "target": "attack.base",
+                "op": "add",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.fortitude.base",
+                "op": "add",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.reflex.base",
+                "op": "add",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.will.base",
+                "op": "add",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "target": "defense.class",
+                "op": "add",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "target": "reputation.base",
+                "op": "add",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat"
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "target": "attack.base",
+                "op": "add",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.fortitude.base",
+                "op": "add",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.reflex.base",
+                "op": "add",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.will.base",
+                "op": "add",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "target": "defense.class",
+                "op": "add",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "target": "reputation.base",
+                "op": "add",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Mecha feint"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "target": "attack.base",
+                "op": "add",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.fortitude.base",
+                "op": "add",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.reflex.base",
+                "op": "add",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.will.base",
+                "op": "add",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "target": "defense.class",
+                "op": "add",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "target": "reputation.base",
+                "op": "add",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Luv my mecha (+2)"
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "target": "attack.base",
+                "op": "add",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.fortitude.base",
+                "op": "add",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.reflex.base",
+                "op": "add",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.will.base",
+                "op": "add",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "target": "defense.class",
+                "op": "add",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "target": "reputation.base",
+                "op": "add",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat"
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "target": "attack.base",
+                "op": "add",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.fortitude.base",
+                "op": "add",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.reflex.base",
+                "op": "add",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.will.base",
+                "op": "add",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "target": "defense.class",
+                "op": "add",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "target": "reputation.base",
+                "op": "add",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Evasive action"
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "target": "attack.base",
+                "op": "add",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.fortitude.base",
+                "op": "add",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.reflex.base",
+                "op": "add",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.will.base",
+                "op": "add",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "target": "defense.class",
+                "op": "add",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "target": "reputation.base",
+                "op": "add",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Luv my mecha (+3)"
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "target": "attack.base",
+                "op": "add",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.fortitude.base",
+                "op": "add",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.reflex.base",
+                "op": "add",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.will.base",
+                "op": "add",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "target": "defense.class",
+                "op": "add",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "target": "reputation.base",
+                "op": "add",
+                "value": 4,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat"
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              7
+            ],
+            "effects": [
+              {
+                "target": "attack.base",
+                "op": "add",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.fortitude.base",
+                "op": "add",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.reflex.base",
+                "op": "add",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "target": "save.will.base",
+                "op": "add",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "target": "defense.class",
+                "op": "add",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "target": "reputation.base",
+                "op": "add",
+                "value": 4,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Improved evasive action"
+          }
+        ]
+      }
+    },
+    {
+      "id": "future.table.mecha-jockey-progression",
+      "name": "Mecha Jockey Progression",
+      "kind": "table",
+      "source": {
+        "section": "Mecha Jockey Progression",
+        "pdfPages": [
+          173
+        ],
+        "printedPages": [
+          172
+        ]
+      },
+      "columns": [
+        "level",
+        "baseAttack",
+        "fortitude",
+        "reflex",
+        "will",
+        "feature",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "baseAttack": 0,
+          "fortitude": 0,
+          "reflex": 2,
+          "will": 1,
+          "feature": "Mecha Weapon Proficiency",
+          "defense": 1,
+          "reputation": 0
+        },
+        {
+          "level": 2,
+          "baseAttack": 1,
+          "fortitude": 0,
+          "reflex": 3,
+          "will": 2,
+          "feature": "Luv my mecha (+1)",
+          "defense": 1,
+          "reputation": 0
+        },
+        {
+          "level": 3,
+          "baseAttack": 2,
+          "fortitude": 1,
+          "reflex": 3,
+          "will": 2,
+          "feature": "Bonus feat",
+          "defense": 2,
+          "reputation": 1
+        },
+        {
+          "level": 4,
+          "baseAttack": 3,
+          "fortitude": 1,
+          "reflex": 4,
+          "will": 2,
+          "feature": "Mecha feint",
+          "defense": 2,
+          "reputation": 1
+        },
+        {
+          "level": 5,
+          "baseAttack": 3,
+          "fortitude": 1,
+          "reflex": 4,
+          "will": 3,
+          "feature": "Luv my mecha (+2)",
+          "defense": 3,
+          "reputation": 2
+        },
+        {
+          "level": 6,
+          "baseAttack": 4,
+          "fortitude": 2,
+          "reflex": 5,
+          "will": 3,
+          "feature": "Bonus feat",
+          "defense": 3,
+          "reputation": 2
+        },
+        {
+          "level": 7,
+          "baseAttack": 5,
+          "fortitude": 2,
+          "reflex": 5,
+          "will": 4,
+          "feature": "Evasive action",
+          "defense": 4,
+          "reputation": 3
+        },
+        {
+          "level": 8,
+          "baseAttack": 6,
+          "fortitude": 2,
+          "reflex": 6,
+          "will": 4,
+          "feature": "Luv my mecha (+3)",
+          "defense": 4,
+          "reputation": 3
+        },
+        {
+          "level": 9,
+          "baseAttack": 6,
+          "fortitude": 3,
+          "reflex": 6,
+          "will": 4,
+          "feature": "Bonus feat",
+          "defense": 5,
+          "reputation": 4
+        },
+        {
+          "level": 10,
+          "baseAttack": 7,
+          "fortitude": 3,
+          "reflex": 7,
+          "will": 5,
+          "feature": "Improved evasive action",
+          "defense": 5,
+          "reputation": 4
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.rule.mecha-jockey-weapon-proficiency",
+      "name": "Mecha Jockey Weapon Proficiency",
+      "kind": "rule",
+      "source": {
+        "section": "Mecha Jockey Weapon Proficiency",
+        "pdfPages": [
+          174
+        ],
+        "printedPages": [
+          173
+        ]
+      },
+      "notes": [
+        "Gain Mecha Weapon Proficiency at level 1."
+      ],
+      "effects": [
+        {
+          "target": "operator.feats",
+          "op": "grant",
+          "value": "future.feat.mecha-weapon-proficiency",
+          "when": "Mecha Jockey level 1"
+        }
+      ]
+    },
+    {
+      "id": "future.rule.luv-my-mecha",
+      "name": "Luv My Mecha",
+      "kind": "rule",
+      "source": {
+        "section": "Luv My Mecha",
+        "pdfPages": [
+          174
+        ],
+        "printedPages": [
+          173
+        ]
+      },
+      "notes": [
+        "At levels 2, 5 and 8 gain +1, +2 or +3 respectively to Drive, Pilot, Repair and ranged mecha attacks with one familiar machine. Becoming familiar takes a month of operation. Different size, superstructure, flight system or more than one new weapon requires another month before the machine is familiar."
+      ],
+      "effects": [
+        {
+          "target": "operator.drive",
+          "op": "add",
+          "value": 1,
+          "when": "Mecha Jockey level 2–4 and using familiar mecha"
+        },
+        {
+          "target": "operator.drive",
+          "op": "add",
+          "value": 2,
+          "when": "Mecha Jockey level 5–7 and using familiar mecha"
+        },
+        {
+          "target": "operator.drive",
+          "op": "add",
+          "value": 3,
+          "when": "Mecha Jockey level 8 or higher and using familiar mecha"
+        },
+        {
+          "target": "operator.pilot",
+          "op": "add",
+          "value": 1,
+          "when": "Mecha Jockey level 2–4 and using familiar mecha"
+        },
+        {
+          "target": "operator.pilot",
+          "op": "add",
+          "value": 2,
+          "when": "Mecha Jockey level 5–7 and using familiar mecha"
+        },
+        {
+          "target": "operator.pilot",
+          "op": "add",
+          "value": 3,
+          "when": "Mecha Jockey level 8 or higher and using familiar mecha"
+        },
+        {
+          "target": "operator.repair",
+          "op": "add",
+          "value": 1,
+          "when": "Mecha Jockey level 2–4 and using familiar mecha"
+        },
+        {
+          "target": "operator.repair",
+          "op": "add",
+          "value": 2,
+          "when": "Mecha Jockey level 5–7 and using familiar mecha"
+        },
+        {
+          "target": "operator.repair",
+          "op": "add",
+          "value": 3,
+          "when": "Mecha Jockey level 8 or higher and using familiar mecha"
+        },
+        {
+          "target": "operator.mechaRangedAttack",
+          "op": "add",
+          "value": 1,
+          "when": "Mecha Jockey level 2–4 and using familiar mecha"
+        },
+        {
+          "target": "operator.mechaRangedAttack",
+          "op": "add",
+          "value": 2,
+          "when": "Mecha Jockey level 5–7 and using familiar mecha"
+        },
+        {
+          "target": "operator.mechaRangedAttack",
+          "op": "add",
+          "value": 3,
+          "when": "Mecha Jockey level 8 or higher and using familiar mecha"
+        }
+      ]
+    },
+    {
+      "id": "future.rule.mecha-jockey-bonus-feats",
+      "name": "Mecha Jockey Bonus Feats",
+      "kind": "rule",
+      "source": {
+        "section": "Mecha Jockey Bonus Feats",
+        "pdfPages": [
+          174
+        ],
+        "printedPages": [
+          173
+        ]
+      },
+      "notes": [
+        "At levels 3, 6 and 9 select one qualifying feat from the following list. The source marks the feats introduced in this chapter with an asterisk. Advanced Firearms Proficiency, Advanced Mecha Operation*, Burst Fire, Cleave, Combat Expertise, Dead Aim, Dodge, Double Tap, Far Shot, Force Stop, Gearhead, Great Cleave, Hair Trigger*, Improved Bull Rush, Improved Disarm, Improved Sunder, Improved Trip, Mecha Crush*, Mecha Fling*, Mecha Operation*, Mecha Sweep*, Mecha Trample*, Mecha Weapon Boost*, Mobility, Personal Firearms Proficiency, Point Blank Shot, Power Attack, Precise Shot, Shot on the Run, Skip Shot, Spring Attack, Strafe, Stun Mecha*, Thruster Blast*, Weapon Focus (mecha weapon only) and Whirlwind Attack."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.rule.mecha-feint",
+      "name": "Mecha Feint",
+      "kind": "rule",
+      "source": {
+        "section": "Mecha Feint",
+        "pdfPages": [
+          174
+        ],
+        "printedPages": [
+          173
+        ]
+      },
+      "notes": [
+        "At level 4 feint using Bluff as a move action with +2 when operating a mecha. Improved Feint changes the bonus to +4."
+      ],
+      "effects": [
+        {
+          "target": "operator.bluff",
+          "op": "add",
+          "value": 2,
+          "when": "mecha feint without Improved Feint"
+        },
+        {
+          "target": "operator.bluff",
+          "op": "add",
+          "value": 4,
+          "when": "mecha feint with Improved Feint"
+        }
+      ]
+    },
+    {
+      "id": "future.rule.evasive-action",
+      "name": "Evasive Action",
+      "kind": "rule",
+      "source": {
+        "section": "Evasive Action",
+        "pdfPages": [
+          174
+        ],
+        "printedPages": [
+          173
+        ]
+      },
+      "notes": [
+        "At level 7 once per round oppose a successful attack roll against the mecha with Drive, Pilot or Tumble as appropriate. Exceeding the roll halves damage, rounding down to minimum 1. At level 10 a successful check instead negates all damage."
+      ],
+      "effects": []
+    }
+  ]
+}

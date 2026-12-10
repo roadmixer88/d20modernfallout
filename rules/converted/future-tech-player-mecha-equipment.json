@@ -1,0 +1,2612 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - D20 Future Tech.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Mecha Movement Systems through Sample Mecha, physical PDF 72–82."
+  },
+  "records": [
+    {
+      "id": "future-tech.equipment.mecha-tank-treads",
+      "kind": "equipment",
+      "name": "Tank Treads",
+      "source": {
+        "section": "Tank Treads",
+        "pdfPages": [
+          72
+        ],
+        "printedPages": [
+          71
+        ]
+      },
+      "component": {
+        "progressLevel": 5,
+        "equipmentSlots": "replaces all legs and boots",
+        "activation": "Free action",
+        "duration": "Persistent",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 8,
+        "restriction": null,
+        "basePurchaseDCFraction": 0.25,
+        "replacementSlotsBySize": {
+          "Large": 1,
+          "Huge": 2,
+          "Gargantuan": 4,
+          "Colossal": 4
+        }
+      },
+      "notes": [
+        "Gain +4 on stability checks such as resisting bull rush or trip, and +10 feet base land speed. New equipment slots depend on size: Large 1, Huge 2, Gargantuan and Colossal 4."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "mecha.stabilityChecks",
+          "value": 4
+        },
+        {
+          "op": "add",
+          "target": "mecha.baseLandSpeedFeet",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-deep-space-thrusters",
+      "kind": "equipment",
+      "name": "Deep Space Thrusters",
+      "source": {
+        "section": "Deep Space Thrusters",
+        "pdfPages": [
+          72
+        ],
+        "printedPages": [
+          71
+        ]
+      },
+      "component": {
+        "progressLevel": 6,
+        "equipmentSlots": "2, torso, back or leg",
+        "activation": "Free action",
+        "duration": "Persistent",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 12,
+        "restriction": null,
+        "basePurchaseDCFraction": 0.25
+      },
+      "notes": [
+        "Space tactical speed is 2,000 feet (4 squares). Works only in outer space."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.spaceTacticalSpeedFeet",
+          "value": 2000,
+          "when": "in outer space"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-maneuvering-thrusters",
+      "kind": "equipment",
+      "name": "Maneuvering Thrusters",
+      "source": {
+        "section": "Maneuvering Thrusters",
+        "pdfPages": [
+          72
+        ],
+        "printedPages": [
+          71
+        ]
+      },
+      "component": {
+        "progressLevel": 6,
+        "equipmentSlots": "2",
+        "activation": "Free action",
+        "duration": "Persistent",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 10,
+        "restriction": null,
+        "basePurchaseDCFraction": 0.25
+      },
+      "notes": [
+        "Improve flight maneuverability by one category."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "mecha.flightManeuverabilityCategory",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-spider-legs",
+      "kind": "equipment",
+      "name": "Spider Legs",
+      "source": {
+        "section": "Spider Legs",
+        "pdfPages": [
+          72
+        ],
+        "printedPages": [
+          71
+        ]
+      },
+      "component": {
+        "progressLevel": 6,
+        "equipmentSlots": "replaces all legs and boots",
+        "activation": "Free action",
+        "duration": "Persistent",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 10,
+        "restriction": null,
+        "basePurchaseDCFraction": 0.25,
+        "replacementLegs": 4,
+        "slotsPerLeg": 1
+      },
+      "notes": [
+        "Four legs each have one equipment slot. Gain +8 on stability checks such as resisting bull rush and trip, and lose 10 feet base land speed."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "mecha.stabilityChecks",
+          "value": 8
+        },
+        {
+          "op": "add",
+          "target": "mecha.baseLandSpeedFeet",
+          "value": -10
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-antigrav-cushion",
+      "kind": "equipment",
+      "name": "Antigrav Cushion",
+      "source": {
+        "section": "Antigrav Cushion",
+        "pdfPages": [
+          72,
+          73
+        ],
+        "printedPages": [
+          71,
+          72
+        ]
+      },
+      "component": {
+        "progressLevel": 7,
+        "equipmentSlots": "1, boots",
+        "activation": "Free action",
+        "duration": "5 rounds",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 8,
+        "restriction": null,
+        "basePurchaseDCFraction": 0.25
+      },
+      "notes": [
+        "Hover 10 feet above the ground. Move normally, ignore rough terrain penalties, and cross liquids as a solid surface."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.hoverHeightFeet",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "mecha.roughTerrainPenalty",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-laser-painter",
+      "kind": "equipment",
+      "name": "Laser Painter",
+      "source": {
+        "section": "Laser Painter",
+        "pdfPages": [
+          73
+        ],
+        "printedPages": [
+          72
+        ]
+      },
+      "component": {
+        "progressLevel": 5,
+        "equipmentSlots": "1",
+        "activation": "Free action",
+        "duration": "1 round",
+        "target": "One target within 1,000 feet",
+        "range": "100-foot increment",
+        "savingThrow": null,
+        "purchaseDC": 16,
+        "restriction": null,
+        "rangeIncrementFeet": 100,
+        "maximumRangeFeet": 1000
+      },
+      "notes": [
+        "Mark a target for laser-guided weapons or guided strikes. Use a ranged touch attack."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.mecha-sensor-baffler",
+      "kind": "equipment",
+      "name": "Sensor Baffler",
+      "source": {
+        "section": "Sensor Baffler",
+        "pdfPages": [
+          73
+        ],
+        "printedPages": [
+          72
+        ]
+      },
+      "component": {
+        "progressLevel": 6,
+        "equipmentSlots": "1",
+        "activation": "Free action",
+        "duration": "Persistent",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 24,
+        "restriction": null
+      },
+      "notes": [
+        "Checks to scan this mecha with sensors take −10."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "opponent.computerUseCheck",
+          "value": -10,
+          "when": "using sensors to scan the equipped mecha"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-satcom-array",
+      "kind": "equipment",
+      "name": "SatCom Array",
+      "source": {
+        "section": "SatCom Array",
+        "pdfPages": [
+          73
+        ],
+        "printedPages": [
+          72
+        ]
+      },
+      "component": {
+        "progressLevel": 6,
+        "equipmentSlots": "1",
+        "activation": "Free action",
+        "duration": "Persistent",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 22,
+        "restriction": null
+      },
+      "notes": [
+        "Extend onboard sensor range to 1,000 miles if satellites can relay communications and sensor data."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.sensorRangeMiles",
+          "value": 1000,
+          "when": "suitable relay satellites are available"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-chaff",
+      "kind": "equipment",
+      "name": "Chaff",
+      "source": {
+        "section": "Chaff",
+        "pdfPages": [
+          73
+        ],
+        "printedPages": [
+          72
+        ]
+      },
+      "component": {
+        "progressLevel": 5,
+        "equipmentSlots": "1",
+        "activation": "Move action",
+        "duration": "2 rounds",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 20,
+        "restriction": "Licensed (+1)"
+      },
+      "notes": [
+        "Missile attacks against the mecha take −4 while active."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "opponent.attackRoll",
+          "value": -4,
+          "when": "missile attack against active chaff"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-flares",
+      "kind": "equipment",
+      "name": "Flares",
+      "source": {
+        "section": "Flares",
+        "pdfPages": [
+          73
+        ],
+        "printedPages": [
+          72
+        ]
+      },
+      "component": {
+        "progressLevel": 5,
+        "equipmentSlots": "1",
+        "activation": "Free action",
+        "duration": "1 round",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 18,
+        "restriction": null
+      },
+      "notes": [
+        "Make an opposed attack roll against an incoming missile. On success, the missile targets a flare."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.mecha-depolarizing-charge",
+      "kind": "equipment",
+      "name": "Depolarizing Charge",
+      "source": {
+        "section": "Depolarizing Charge",
+        "pdfPages": [
+          73
+        ],
+        "printedPages": [
+          72
+        ]
+      },
+      "component": {
+        "progressLevel": 6,
+        "equipmentSlots": "1",
+        "activation": "Move action",
+        "duration": "1 round",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 18,
+        "restriction": null
+      },
+      "notes": [
+        "Detach weapons attached to the mecha."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.mecha-energy-shields",
+      "kind": "equipment",
+      "name": "Energy Shields",
+      "source": {
+        "section": "Energy Shields",
+        "pdfPages": [
+          73,
+          74
+        ],
+        "printedPages": [
+          72,
+          73
+        ]
+      },
+      "component": {
+        "progressLevel": 7,
+        "equipmentSlots": "2",
+        "activation": "Free action",
+        "duration": "Persistent",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 10,
+        "restriction": "Licensed (+1)",
+        "basePurchaseDCFraction": 0.25
+      },
+      "notes": [
+        "Gain +4 deflection Defense against electricity, fire and ion attacks."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "mecha.defense",
+          "value": 4,
+          "when": "electricity, fire or ion attack",
+          "bonusType": "deflection"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-mass-shields",
+      "kind": "equipment",
+      "name": "Mass Shields",
+      "source": {
+        "section": "Mass Shields",
+        "pdfPages": [
+          74
+        ],
+        "printedPages": [
+          73
+        ]
+      },
+      "component": {
+        "progressLevel": 7,
+        "equipmentSlots": "2",
+        "activation": "Free action",
+        "duration": "Persistent",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 10,
+        "restriction": "Licensed (+1)",
+        "basePurchaseDCFraction": 0.25
+      },
+      "notes": [
+        "Gain +4 deflection Defense against ballistic, slashing, bludgeoning and piercing attacks."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "mecha.defense",
+          "value": 4,
+          "when": "ballistic, slashing, bludgeoning or piercing attack",
+          "bonusType": "deflection"
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "resolve source ambiguity",
+          "reason": "The heading names Mass Shields, while the last sentence attributes the bonus to Particle Shields."
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-blackhole-singularity-shield",
+      "kind": "equipment",
+      "name": "Blackhole Singularity Shield",
+      "source": {
+        "section": "Blackhole Singularity Shield",
+        "pdfPages": [
+          74
+        ],
+        "printedPages": [
+          73
+        ]
+      },
+      "component": {
+        "progressLevel": 8,
+        "equipmentSlots": "2, torso, shoulders or back",
+        "activation": "Full-round action",
+        "duration": "1 round",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 36,
+        "restriction": "Military (+3)"
+      },
+      "notes": [
+        "Prime the shield. For the remainder of the round, win an opposed attack roll against an incoming weapon to negate its damage."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.mecha-barrage-rapid-fire-rocket-launcher",
+      "kind": "equipment",
+      "name": "Barrage Rapid-Fire Rocket Launcher",
+      "source": {
+        "section": "Barrage Rapid-Fire Rocket Launcher",
+        "pdfPages": [
+          74
+        ],
+        "printedPages": [
+          73
+        ]
+      },
+      "component": {
+        "progressLevel": 5,
+        "equipmentSlots": "2, back or shoulders, plus 1 per magazine",
+        "activation": "Attack action",
+        "duration": "Instantaneous",
+        "target": "Autofire area",
+        "range": "200-foot increment",
+        "savingThrow": "As autofire",
+        "purchaseDC": 28,
+        "restriction": "Military (+3)",
+        "rangeIncrementFeet": 200,
+        "replacementMagazinePurchaseDC": 16
+      },
+      "notes": [
+        "Autofire only. Expend the entire magazine and reload after each attack. Purchase DC 28 includes one magazine; each replacement is DC 16."
+      ],
+      "effects": [],
+      "manualResolution": [
+        {
+          "condition": "resolve source ambiguity",
+          "reason": "The entry gives autofire targeting and saves but omits the rockets’ damage."
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-buzzsaw-grapple-defense-system",
+      "kind": "equipment",
+      "name": "Buzzsaw Grapple Defense System",
+      "source": {
+        "section": "Buzzsaw Grapple Defense System",
+        "pdfPages": [
+          74
+        ],
+        "printedPages": [
+          73
+        ]
+      },
+      "component": {
+        "progressLevel": 5,
+        "equipmentSlots": "2, torso, shoulders, back or belt",
+        "activation": "Free action",
+        "duration": "Instantaneous",
+        "target": "Grappling or grappled opponent",
+        "range": "Touch",
+        "savingThrow": null,
+        "purchaseDC": 10,
+        "restriction": null,
+        "basePurchaseDCFraction": 0.25,
+        "damage": "5d6",
+        "damageType": "slashing"
+      },
+      "notes": [
+        "Automatically deal 5d6 slashing damage to a grappling or grappled opponent without a Strength bonus."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.mecha-chain-cutter",
+      "kind": "equipment",
+      "name": "Chain Cutter",
+      "source": {
+        "section": "Chain Cutter",
+        "pdfPages": [
+          74
+        ],
+        "printedPages": [
+          73
+        ]
+      },
+      "component": {
+        "progressLevel": 5,
+        "equipmentSlots": "1, including hand or arm",
+        "activation": "Attack action",
+        "duration": "Instantaneous",
+        "target": "One target within reach",
+        "range": "Touch",
+        "savingThrow": null,
+        "purchaseDC": 6,
+        "restriction": null,
+        "basePurchaseDCFraction": 0.25,
+        "damage": "6d6",
+        "damageType": "slashing",
+        "equipmentDamageBonus": "2d6"
+      },
+      "notes": [
+        "On a successful melee attack deal 6d6 slashing without a Strength bonus. Deal +2d6 when targeting a particular piece of equipment."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.mecha-hunter-laser-guided-missile",
+      "kind": "equipment",
+      "name": "Hunter Laser-Guided Missile",
+      "source": {
+        "section": "Hunter Laser-Guided Missile",
+        "pdfPages": [
+          74,
+          75
+        ],
+        "printedPages": [
+          73,
+          74
+        ]
+      },
+      "component": {
+        "progressLevel": 5,
+        "equipmentSlots": "2, hand, arm or shoulders, plus 1 per six-pack",
+        "activation": "Attack action",
+        "duration": "Instantaneous",
+        "target": "One target within 2,000 feet",
+        "range": "200-foot increment",
+        "savingThrow": "Reflex DC 17 half",
+        "purchaseDC": 22,
+        "restriction": "Restricted (+2)",
+        "damage": "10d6",
+        "rangeIncrementFeet": 200,
+        "maximumRangeFeet": 2000,
+        "ammunitionPurchaseDC": 14
+      },
+      "notes": [
+        "Deals 10d6 damage, half fire and half slashing. A laser-painted target grants +4 to the attack. Purchase DC 22 includes six missiles; replacement six-pack DC 14."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "mecha.weapon.attackRoll",
+          "value": 4,
+          "when": "target is laser painted"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-shock-tether",
+      "kind": "equipment",
+      "name": "Shock Tether",
+      "source": {
+        "section": "Shock Tether",
+        "pdfPages": [
+          75
+        ],
+        "printedPages": [
+          74
+        ]
+      },
+      "component": {
+        "progressLevel": 5,
+        "equipmentSlots": "1, including hand, arm or shoulders",
+        "activation": "Attack action",
+        "duration": "Instantaneous",
+        "target": "One target within 150 feet",
+        "range": "30 feet, ranged touch as printed",
+        "savingThrow": null,
+        "purchaseDC": null,
+        "restriction": null,
+        "damage": "8d6",
+        "perRoundDamage": "8d6",
+        "tetherHardness": 10,
+        "tetherHitPoints": 20
+      },
+      "notes": [
+        "A ranged touch hit attaches the tether and deals 8d6 electricity damage. A critical doubles only the initial damage. Leave it attached to deal 8d6 each round or detach it. The target can break the tether (hardness 10, 20 HP) or use a depolarizing charge."
+      ],
+      "effects": [],
+      "manualResolution": [
+        {
+          "condition": "resolve source ambiguity",
+          "reason": "The range line says 30 feet and the target line gives 150 feet. Its entry has no purchase DC or restriction before Venom starts."
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-venom-corrosive-spray",
+      "kind": "equipment",
+      "name": "Venom Corrosive Spray",
+      "source": {
+        "section": "Venom Corrosive Spray",
+        "pdfPages": [
+          75
+        ],
+        "printedPages": [
+          74
+        ]
+      },
+      "component": {
+        "progressLevel": 5,
+        "equipmentSlots": "1",
+        "activation": "Attack action",
+        "duration": "Instantaneous",
+        "target": "One target within reach",
+        "range": "Touch",
+        "savingThrow": "Reflex half, DC unspecified",
+        "purchaseDC": null,
+        "restriction": null,
+        "damage": "8d6",
+        "damageType": "acid",
+        "printedPricePairs": [
+          {
+            "purchaseDC": 16,
+            "restriction": "Licensed (+1)"
+          },
+          {
+            "purchaseDC": 18,
+            "restriction": null
+          }
+        ]
+      },
+      "notes": [
+        "Deals 8d6 acid damage."
+      ],
+      "effects": [],
+      "manualResolution": [
+        {
+          "condition": "resolve source ambiguity",
+          "reason": "Two adjacent purchase/restriction pairs appear under Venom (DC 16 Licensed and DC 18 unrestricted). Confirm which belongs to Venom and which to Shock Tether."
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-a-17-axel-driller-missile",
+      "kind": "equipment",
+      "name": "A–17 Axel Driller Missile",
+      "source": {
+        "section": "A–17 Axel Driller Missile",
+        "pdfPages": [
+          75
+        ],
+        "printedPages": [
+          74
+        ]
+      },
+      "component": {
+        "progressLevel": 6,
+        "equipmentSlots": "1, hand, arm or shoulders, plus 1 per four-pack",
+        "activation": "Attack action",
+        "duration": "Instantaneous",
+        "target": "One target within 2,000 feet",
+        "range": "200-foot increment",
+        "savingThrow": null,
+        "purchaseDC": 26,
+        "restriction": "Military (+3)",
+        "delayRounds": 2,
+        "rangeIncrementFeet": 200,
+        "maximumRangeFeet": 2000,
+        "ammunitionPurchaseDC": 14
+      },
+      "notes": [
+        "Deal damage two rounds after impact. Ignore half the mecha’s hardness and all fire resistance. Purchase includes four missiles; replacement four-pack DC 14."
+      ],
+      "effects": [],
+      "manualResolution": [
+        {
+          "condition": "resolve source ambiguity",
+          "reason": "The entry describes delayed damage but gives no damage dice."
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-flashlock-grenade-launcher",
+      "kind": "equipment",
+      "name": "Flashlock Grenade Launcher",
+      "source": {
+        "section": "Flashlock Grenade Launcher",
+        "pdfPages": [
+          75
+        ],
+        "printedPages": [
+          74
+        ]
+      },
+      "component": {
+        "progressLevel": 6,
+        "equipmentSlots": "2, arm, hand or shoulders, plus 1 per 10-round magazine",
+        "activation": "Attack action",
+        "duration": "Instantaneous",
+        "target": "One target within 600 feet, ranged touch",
+        "range": "60-foot increment",
+        "savingThrow": null,
+        "purchaseDC": 24,
+        "restriction": null,
+        "rangeIncrementFeet": 60,
+        "maximumRangeFeet": 600,
+        "ammunitionPurchaseDC": 12,
+        "escapeStrengthDC": 40
+      },
+      "notes": [
+        "A hit immobilizes the target and imposes −8 Dexterity. Breaking free is a full-round DC 40 Strength check. Magazine purchase DC 12."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "target.dexterity",
+          "value": -8,
+          "when": "trapped by gel"
+        },
+        {
+          "op": "set",
+          "target": "target.movementAllowed",
+          "value": false,
+          "when": "trapped by gel"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-gm-lt9-seeking-missile",
+      "kind": "equipment",
+      "name": "GM-LT9 Seeking Missile",
+      "source": {
+        "section": "GM-LT9 Seeking Missile",
+        "pdfPages": [
+          75
+        ],
+        "printedPages": [
+          74
+        ]
+      },
+      "component": {
+        "progressLevel": 6,
+        "equipmentSlots": "2, hand, arm or shoulders, plus 1 per four-pack",
+        "activation": "Attack action",
+        "duration": "Instantaneous",
+        "target": "One target within 3,000 feet",
+        "range": "300-foot increment",
+        "savingThrow": "Reflex DC 17 half",
+        "purchaseDC": 26,
+        "restriction": "Military (+3)",
+        "rangeIncrementFeet": 300,
+        "maximumRangeFeet": 3000,
+        "ammunitionPurchaseDC": 20
+      },
+      "notes": [
+        "Ignores chaff and flares. Mastercraft grants +1 on attacks. Purchase includes four missiles; replacement four-pack DC 20."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "mecha.weapon.attackRoll",
+          "value": 1
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "resolve source ambiguity",
+          "reason": "The entry gives Reflex half but no damage dice."
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-ic-6-subduer-ion-cannon",
+      "kind": "equipment",
+      "name": "IC–6 Subduer Ion Cannon",
+      "source": {
+        "section": "IC–6 Subduer Ion Cannon",
+        "pdfPages": [
+          75
+        ],
+        "printedPages": [
+          74
+        ]
+      },
+      "component": {
+        "progressLevel": 6,
+        "equipmentSlots": "2, including hand, arm or shoulders",
+        "activation": "Attack action",
+        "duration": "Instantaneous",
+        "target": "One target within 1,700 feet",
+        "range": "170-foot increment",
+        "savingThrow": null,
+        "purchaseDC": 24,
+        "restriction": null,
+        "damage": "5d6",
+        "damageType": "ion",
+        "dissipatesPerRound": 5,
+        "rangeIncrementFeet": 170,
+        "maximumRangeFeet": 1700
+      },
+      "notes": [
+        "Accumulate 5d6 ion damage without reducing HP. A total above target HP (bonus HP for mecha) shuts the target down until the ion damage dissipates at 5 per round. Ignores hardness and does not harm living targets. Treat it as electricity for resistance."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.mecha-ic-a-heavy-ion-cannon",
+      "kind": "equipment",
+      "name": "IC-A Heavy Ion Cannon",
+      "source": {
+        "section": "IC-A Heavy Ion Cannon",
+        "pdfPages": [
+          76
+        ],
+        "printedPages": [
+          75
+        ]
+      },
+      "component": {
+        "progressLevel": 6,
+        "equipmentSlots": "2, as IC–6",
+        "activation": "Attack action",
+        "duration": "Instantaneous",
+        "target": "One target within 1,700 feet, as IC–6",
+        "range": "170-foot increment, as IC–6",
+        "savingThrow": null,
+        "purchaseDC": 26,
+        "restriction": null,
+        "damage": "8d6",
+        "damageType": "ion",
+        "rangeIncrementFeet": 170,
+        "maximumRangeFeet": 1700
+      },
+      "notes": [
+        "Functions as the IC–6 except a hit deals 8d6 ion damage."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.mecha-magbarb",
+      "kind": "equipment",
+      "name": "Magbarb",
+      "source": {
+        "section": "Magbarb",
+        "pdfPages": [
+          76
+        ],
+        "printedPages": [
+          75
+        ]
+      },
+      "component": {
+        "progressLevel": 6,
+        "equipmentSlots": "1 each, hand or arm",
+        "activation": "Attack action",
+        "duration": "Instantaneous",
+        "target": "One target within 400 feet",
+        "range": "80-foot increment",
+        "savingThrow": null,
+        "purchaseDC": 18,
+        "restriction": "Restricted (+2)",
+        "damage": "8d6",
+        "perRoundDamage": "6d6",
+        "rounds": 5,
+        "rangeIncrementFeet": 80,
+        "maximumRangeFeet": 400
+      },
+      "notes": [
+        "Deal 8d6 on impact and an extra 6d6 per round for five rounds. A depolarizing charge removes it."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.mecha-radiation-beam",
+      "kind": "equipment",
+      "name": "Radiation Beam",
+      "source": {
+        "section": "Radiation Beam",
+        "pdfPages": [
+          76
+        ],
+        "printedPages": [
+          75
+        ]
+      },
+      "component": {
+        "progressLevel": 6,
+        "equipmentSlots": "2, including shoulder, hand or arm",
+        "activation": "Attack action",
+        "duration": "Instantaneous",
+        "target": "One target within 1,000 feet",
+        "range": "100-foot increment",
+        "savingThrow": "Fortitude DC 18 against radiation",
+        "purchaseDC": 22,
+        "restriction": "Military (+3)",
+        "damage": "5d6",
+        "exposureRounds": 1,
+        "exposureType": "moderately radioactive source",
+        "rangeIncrementFeet": 100,
+        "maximumRangeFeet": 1000
+      },
+      "notes": [
+        "On hit deal 5d6 and expose occupants of the mecha to one round of moderately radioactive material. The weapon lists Fortitude DC 18 against radiation."
+      ],
+      "effects": [],
+      "manualResolution": [
+        {
+          "condition": "resolve source ambiguity",
+          "reason": "The weapon gives Fortitude DC 18 even though a one-round moderately radioactive source gives low exposure and DC 15 in Future’s general table."
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-sapper-tag",
+      "kind": "equipment",
+      "name": "Sapper Tag",
+      "source": {
+        "section": "Sapper Tag",
+        "pdfPages": [
+          76
+        ],
+        "printedPages": [
+          75
+        ]
+      },
+      "component": {
+        "progressLevel": 6,
+        "equipmentSlots": "1, including hand or arm",
+        "activation": "Attack action",
+        "duration": "Instantaneous",
+        "target": "One target within 400 feet",
+        "range": "80-foot increment",
+        "savingThrow": null,
+        "purchaseDC": 20,
+        "restriction": null,
+        "perRoundDamage": "8d6",
+        "damageType": "ion",
+        "rangeIncrementFeet": 80,
+        "maximumRangeFeet": 400
+      },
+      "notes": [
+        "Hit to attach and deal 8d6 ion damage per round until removed. A depolarizing charge removes it."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.mecha-tangleweb-array",
+      "kind": "equipment",
+      "name": "Tangleweb Array",
+      "source": {
+        "section": "Tangleweb Array",
+        "pdfPages": [
+          76
+        ],
+        "printedPages": [
+          75
+        ]
+      },
+      "component": {
+        "progressLevel": 6,
+        "equipmentSlots": "1, hand, arm, shoulders, torso or belt, plus 1 per four-pack",
+        "activation": "Attack action",
+        "duration": "Instantaneous",
+        "target": "One target within 1,000 feet",
+        "range": "100-foot increment",
+        "savingThrow": null,
+        "purchaseDC": 16,
+        "restriction": null,
+        "rangeIncrementFeet": 100,
+        "maximumRangeFeet": 1000,
+        "tripStrength": 36
+      },
+      "notes": [
+        "On hit initiate a trip attack using the attacking mecha’s attack roll and the array’s Strength 36. A tripped target remains immobilized until the array is removed. A depolarizing charge removes it."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.mecha-avalanche-variable-charge-energy-cannon",
+      "kind": "equipment",
+      "name": "Avalanche Variable-Charge Energy Cannon",
+      "source": {
+        "section": "Avalanche Variable-Charge Energy Cannon",
+        "pdfPages": [
+          77
+        ],
+        "printedPages": [
+          76
+        ]
+      },
+      "component": {
+        "progressLevel": 7,
+        "equipmentSlots": "2, including hand, arm or shoulders",
+        "activation": "Attack action to fire; full-round action to prime",
+        "duration": "Instantaneous",
+        "target": "One target within 1,500 feet",
+        "range": "150-foot increment",
+        "savingThrow": null,
+        "purchaseDC": 24,
+        "restriction": "Military (+3)",
+        "damage": "10d6",
+        "bonusPerPrime": "2d6",
+        "safePrimeRounds": 3,
+        "overloadDamage": "16d6",
+        "rangeIncrementFeet": 150,
+        "maximumRangeFeet": 1500
+      },
+      "notes": [
+        "Base damage 10d6. Each full round of priming adds 2d6. Priming more than three times destroys the weapon and deals 16d6 to the wielder."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.mecha-cryovac-missile-launcher",
+      "kind": "equipment",
+      "name": "CryoVac Missile Launcher",
+      "source": {
+        "section": "CryoVac Missile Launcher",
+        "pdfPages": [
+          77
+        ],
+        "printedPages": [
+          76
+        ]
+      },
+      "component": {
+        "progressLevel": 7,
+        "equipmentSlots": "1, hand, arm or shoulders, plus 1 per four-pack",
+        "activation": "Attack action",
+        "duration": "Instantaneous",
+        "target": "One target within 2,000 feet",
+        "range": "200-foot increment",
+        "savingThrow": null,
+        "purchaseDC": 22,
+        "restriction": "Military (+3)",
+        "damage": "12d6",
+        "damageType": "cold",
+        "rangeIncrementFeet": 200,
+        "maximumRangeFeet": 2000,
+        "ammunitionPurchaseDC": 10
+      },
+      "notes": [
+        "A hit deals 12d6 cold and halves speed for one round. Further hits deal normal damage and do not stack the speed penalty. Purchase includes four missiles; replacement four-pack DC 10."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "target.speedMultiplier",
+          "value": 0.5,
+          "when": "for one round after a hit"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-f-40-singularity-rifle-mk-3",
+      "kind": "equipment",
+      "name": "F–40 Singularity Rifle Mk. 3",
+      "source": {
+        "section": "F–40 Singularity Rifle Mk. 3",
+        "pdfPages": [
+          77
+        ],
+        "printedPages": [
+          76
+        ]
+      },
+      "component": {
+        "progressLevel": 7,
+        "equipmentSlots": "2, including hand, arm or shoulders",
+        "activation": "Attack action",
+        "duration": "Instantaneous",
+        "target": "One target within 1,800 feet",
+        "range": "180-foot increment",
+        "savingThrow": null,
+        "purchaseDC": 26,
+        "restriction": "Military (+3)",
+        "damage": "18d6",
+        "rechargeRounds": 1,
+        "rangeIncrementFeet": 180,
+        "maximumRangeFeet": 1800
+      },
+      "notes": [
+        "A hit deals 18d6. Recharge for one round between shots."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.mecha-p-7-rail-gun",
+      "kind": "equipment",
+      "name": "P–7 Rail Gun",
+      "source": {
+        "section": "P–7 Rail Gun",
+        "pdfPages": [
+          77
+        ],
+        "printedPages": [
+          76
+        ]
+      },
+      "component": {
+        "progressLevel": 7,
+        "equipmentSlots": "2, including hand, arm or shoulders, plus 1 per six-pack",
+        "activation": "Attack action",
+        "duration": "Instantaneous",
+        "target": "One target within 2,500 feet",
+        "range": "250-foot increment",
+        "savingThrow": null,
+        "purchaseDC": 22,
+        "restriction": "Licensed (+1)",
+        "damage": "12d6",
+        "damageType": "slashing",
+        "rangeIncrementFeet": 250,
+        "maximumRangeFeet": 2500
+      },
+      "notes": [
+        "A hit deals 12d6 slashing."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.mecha-r55-gravity-trap",
+      "kind": "equipment",
+      "name": "R55 Gravity Trap",
+      "source": {
+        "section": "R55 Gravity Trap",
+        "pdfPages": [
+          77
+        ],
+        "printedPages": [
+          76
+        ]
+      },
+      "component": {
+        "progressLevel": 7,
+        "equipmentSlots": "2, including hand, arm or shoulders, plus 1 per six-pack",
+        "activation": "Attack action",
+        "duration": "Instantaneous",
+        "target": "One target within 1,000 feet",
+        "range": "100-foot increment",
+        "savingThrow": null,
+        "purchaseDC": 20,
+        "restriction": null,
+        "rangeIncrementFeet": 100,
+        "maximumRangeFeet": 1000
+      },
+      "notes": [
+        "On hit attach to the target, halve its speed and impose −4 Dexterity and −4 attack rolls until removed. A depolarizing charge removes it."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "target.speedMultiplier",
+          "value": 0.5,
+          "when": "trap attached"
+        },
+        {
+          "op": "add",
+          "target": "target.dexterity",
+          "value": -4,
+          "when": "trap attached"
+        },
+        {
+          "op": "add",
+          "target": "target.attackRoll",
+          "value": -4,
+          "when": "trap attached"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-rx-rex-cutting-laser",
+      "kind": "equipment",
+      "name": "RX Rex Cutting Laser",
+      "source": {
+        "section": "RX Rex Cutting Laser",
+        "pdfPages": [
+          77
+        ],
+        "printedPages": [
+          76
+        ]
+      },
+      "component": {
+        "progressLevel": 7,
+        "equipmentSlots": "2, including hand, arm or shoulders",
+        "activation": "Attack action",
+        "duration": "Instantaneous",
+        "target": "One target within 2,500 feet or autofire area",
+        "range": "250-foot increment",
+        "savingThrow": "Reflex DC 15 negates autofire",
+        "purchaseDC": 26,
+        "restriction": "Restricted (+2)",
+        "singleDamage": "15d6",
+        "autofireDamage": "12d6",
+        "cooldownRounds": 1,
+        "autofireAreaSideFeet": 10,
+        "rangeIncrementFeet": 250,
+        "maximumRangeFeet": 2500
+      },
+      "notes": [
+        "Single shot deals 15d6. Autofire deals 12d6 in a 10-foot-square area (Reflex DC 15 negates). Cool for one round after each shot. Firing without cooling overheats the laser and disables it until repaired."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.mecha-bt-11-laser-glaive",
+      "kind": "equipment",
+      "name": "BT–11 Laser Glaive",
+      "source": {
+        "section": "BT–11 Laser Glaive",
+        "pdfPages": [
+          77,
+          78
+        ],
+        "printedPages": [
+          76,
+          77
+        ]
+      },
+      "component": {
+        "progressLevel": 8,
+        "equipmentSlots": "2, hand or arm",
+        "activation": "Attack action",
+        "duration": "Instantaneous",
+        "target": "One target within reach",
+        "range": "Touch",
+        "savingThrow": null,
+        "purchaseDC": 14,
+        "restriction": null,
+        "basePurchaseDCFraction": 0.25,
+        "damageBySize": {
+          "Large": "3d10",
+          "Huge": "5d10",
+          "Gargantuan": "7d10",
+          "Colossal": "9d10"
+        },
+        "criticalMultiplier": 3,
+        "strengthBonusMultiplier": 1.5
+      },
+      "notes": [
+        "Wield two-handed. Mastercraft grants +1 on attacks. Damage by mecha size: Large 3d10, Huge 5d10, Gargantuan 7d10, Colossal 9d10. Half is slashing and half is fire. Triple damage on a critical and apply 1½ times Strength bonus to damage. Weapon size is one category larger than the mecha. Gain 10 feet reach."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "mecha.weapon.attackRoll",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "target": "mecha.weapon.reachFeet",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-pulsemaser",
+      "kind": "equipment",
+      "name": "Pulsemaser",
+      "source": {
+        "section": "Pulsemaser",
+        "pdfPages": [
+          78
+        ],
+        "printedPages": [
+          77
+        ]
+      },
+      "component": {
+        "progressLevel": 8,
+        "equipmentSlots": "1, hand, arm or shoulder",
+        "activation": "Attack action",
+        "duration": "Instantaneous",
+        "target": "One target within 1,500 feet",
+        "range": "150-foot increment",
+        "savingThrow": null,
+        "purchaseDC": 24,
+        "restriction": "Restricted (+2)",
+        "hardnessFractionIgnored": 0.5,
+        "rangeIncrementFeet": 150,
+        "maximumRangeFeet": 1500
+      },
+      "notes": [
+        "Treat as a normal laser weapon and ignore half the target’s hardness when applying damage."
+      ],
+      "effects": [],
+      "manualResolution": [
+        {
+          "condition": "resolve source ambiguity",
+          "reason": "The entry says to treat it as a normal laser weapon but gives no base damage or specific equivalent."
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-v-14-antimatter-cannon",
+      "kind": "equipment",
+      "name": "V–14 Antimatter Cannon",
+      "source": {
+        "section": "V–14 Antimatter Cannon",
+        "pdfPages": [
+          78
+        ],
+        "printedPages": [
+          77
+        ]
+      },
+      "component": {
+        "progressLevel": 8,
+        "equipmentSlots": "2, including hand, arm or shoulder",
+        "activation": "Attack action",
+        "duration": "Instantaneous",
+        "target": "One target within 2,000 feet",
+        "range": "200-foot increment",
+        "savingThrow": null,
+        "purchaseDC": 28,
+        "restriction": "Military (+3)",
+        "damage": "10d12",
+        "criticalSplashDamage": "6d12",
+        "rangeIncrementFeet": 200,
+        "maximumRangeFeet": 2000
+      },
+      "notes": [
+        "A normal hit deals 10d12. On a critical, splash also deals 6d12 in all squares adjacent to the target."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.mecha-dexterity-booster",
+      "kind": "equipment",
+      "name": "Dexterity Booster",
+      "source": {
+        "section": "Dexterity Booster",
+        "pdfPages": [
+          78,
+          79
+        ],
+        "printedPages": [
+          77,
+          78
+        ]
+      },
+      "component": {
+        "progressLevel": 5,
+        "equipmentSlots": "1, shoulders, arms, hands, legs or boots",
+        "activation": "Free action",
+        "duration": "Persistent",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 8,
+        "restriction": null,
+        "basePurchaseDCFraction": 0.25
+      },
+      "notes": [
+        "Gain +2 equipment Dexterity. Multiple installations stack."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "mecha.operator.dexterity",
+          "value": 2,
+          "bonusType": "equipment",
+          "stacking": "stacks with other Dexterity Boosters"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-hand-replacement",
+      "kind": "equipment",
+      "name": "Hand Replacement",
+      "source": {
+        "section": "Hand Replacement",
+        "pdfPages": [
+          78
+        ],
+        "printedPages": [
+          77
+        ]
+      },
+      "component": {
+        "progressLevel": 5,
+        "equipmentSlots": "1, hand",
+        "activation": "Free action",
+        "duration": "Persistent",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 4,
+        "restriction": null,
+        "basePurchaseDCFraction": 0.25
+      },
+      "notes": [
+        "Replace one hand slot with two hand equipment slots. That hand cannot grasp, grapple or lift, or stow permanently attached equipment."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "mecha.handSlots",
+          "value": 1,
+          "when": "for the replaced hand"
+        },
+        {
+          "op": "set",
+          "target": "mecha.handCanGrasp",
+          "value": false,
+          "when": "for the replaced hand"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-metabot-link",
+      "kind": "equipment",
+      "name": "Metabot Link",
+      "source": {
+        "section": "Metabot Link",
+        "pdfPages": [
+          78
+        ],
+        "printedPages": [
+          77
+        ]
+      },
+      "component": {
+        "progressLevel": 5,
+        "equipmentSlots": "1",
+        "activation": "Free action",
+        "duration": "Persistent",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 16,
+        "restriction": null
+      },
+      "notes": [
+        "Every component mecha must have the link to combine into a metabot."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.mecha-self-destruct-system",
+      "kind": "equipment",
+      "name": "Self-Destruct System",
+      "source": {
+        "section": "Self-Destruct System",
+        "pdfPages": [
+          79
+        ],
+        "printedPages": [
+          78
+        ]
+      },
+      "component": {
+        "progressLevel": 5,
+        "equipmentSlots": "1",
+        "activation": "Full-round action",
+        "duration": "Instantaneous",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 20,
+        "restriction": "Restricted (+2)"
+      },
+      "notes": [
+        "The mecha explodes using its usual destruction rules and any exceptions for its power core."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.mecha-speed-booster",
+      "kind": "equipment",
+      "name": "Speed Booster",
+      "source": {
+        "section": "Speed Booster",
+        "pdfPages": [
+          79
+        ],
+        "printedPages": [
+          78
+        ]
+      },
+      "component": {
+        "progressLevel": 5,
+        "equipmentSlots": "2, boots or legs",
+        "activation": "Free action",
+        "duration": "Persistent",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 4,
+        "restriction": null,
+        "basePurchaseDCFraction": 0.25
+      },
+      "notes": [
+        "Gain 10 feet base land speed. Multiple installations stack."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "mecha.baseLandSpeedFeet",
+          "value": 10,
+          "stacking": "stacks with other Speed Boosters"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-strength-booster",
+      "kind": "equipment",
+      "name": "Strength Booster",
+      "source": {
+        "section": "Strength Booster",
+        "pdfPages": [
+          79
+        ],
+        "printedPages": [
+          78
+        ]
+      },
+      "component": {
+        "progressLevel": 5,
+        "equipmentSlots": "2, arms",
+        "activation": "Free action",
+        "duration": "Persistent",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 6,
+        "restriction": null,
+        "basePurchaseDCFraction": 0.25
+      },
+      "notes": [
+        "Gain +8 equipment Strength."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "mecha.strength",
+          "value": 8,
+          "bonusType": "equipment"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-chameleonic-coating",
+      "kind": "equipment",
+      "name": "Chameleonic Coating",
+      "source": {
+        "section": "Chameleonic Coating",
+        "pdfPages": [
+          79
+        ],
+        "printedPages": [
+          78
+        ]
+      },
+      "component": {
+        "progressLevel": 6,
+        "equipmentSlots": "0",
+        "activation": "Move action",
+        "duration": "Persistent",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 6,
+        "restriction": null,
+        "basePurchaseDCFraction": 0.25
+      },
+      "notes": [
+        "Gain +10 equipment on Hide checks. Display operator-selected markings or color schemes."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "mecha.hideCheck",
+          "value": 10,
+          "bonusType": "equipment"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-repair-drones",
+      "kind": "equipment",
+      "name": "Repair Drones",
+      "source": {
+        "section": "Repair Drones",
+        "pdfPages": [
+          79
+        ],
+        "printedPages": [
+          78
+        ]
+      },
+      "component": {
+        "progressLevel": 6,
+        "equipmentSlots": "2",
+        "activation": "Move action",
+        "duration": "Persistent",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 22,
+        "restriction": null,
+        "repairPerMinute": 30,
+        "repairPerRound": 3,
+        "equipmentRepairComputerUseDC": 15
+      },
+      "notes": [
+        "Restore 30 damage per minute (3 per round). A DC 15 Computer Use check directs the drones to repair one piece of equipment or slot at that rate."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.repairHitPointsPerRound",
+          "value": 3,
+          "when": "repair drones deployed"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-integrated-ai",
+      "kind": "equipment",
+      "name": "Integrated AI",
+      "source": {
+        "section": "Integrated AI",
+        "pdfPages": [
+          79
+        ],
+        "printedPages": [
+          78
+        ]
+      },
+      "component": {
+        "progressLevel": 7,
+        "equipmentSlots": "1, helmet, visor or cranium",
+        "activation": "Free action",
+        "duration": "Persistent",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 18,
+        "restriction": "Licensed (+1)",
+        "computerUse": 10,
+        "craftMechanical": 5,
+        "repair": 10
+      },
+      "notes": [
+        "The AI acts as a copilot and follows the operator’s orders. Computer Use +10, Craft (mechanical) +5 and Repair +10."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.mecha-power-core-nuclear",
+      "kind": "equipment",
+      "name": "Power Core, Nuclear",
+      "source": {
+        "section": "Power Core, Nuclear",
+        "pdfPages": [
+          78
+        ],
+        "printedPages": [
+          77
+        ]
+      },
+      "component": {
+        "progressLevel": 5,
+        "equipmentSlots": "0",
+        "activation": "Free action",
+        "duration": "Persistent",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 10,
+        "restriction": "Restricted (+2)",
+        "basePurchaseDCFraction": 0.25,
+        "bonusSlots": 1,
+        "pilotExplosionDamage": "16d6",
+        "areaExplosionDamage": "12d6",
+        "explosionRadiusFeet": 90
+      },
+      "notes": [
+        "Gain 1 bonus equipment slot on body parts other than hands. When the mecha explodes, the pilot takes 16d6 damage and characters and objects within 90 feet take 12d6."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "mecha.equipmentSlots",
+          "value": 1,
+          "when": "bonus slots outside hands"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-power-core-fusion",
+      "kind": "equipment",
+      "name": "Power Core, Fusion",
+      "source": {
+        "section": "Power Core, Fusion",
+        "pdfPages": [
+          79
+        ],
+        "printedPages": [
+          78
+        ]
+      },
+      "component": {
+        "progressLevel": 6,
+        "equipmentSlots": "0",
+        "activation": "Free action",
+        "duration": "Persistent",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 14,
+        "restriction": "Restricted (+2)",
+        "basePurchaseDCFraction": 0.25,
+        "bonusSlots": 2,
+        "pilotExplosionDamage": "20d6",
+        "areaExplosionDamage": "16d6",
+        "explosionRadiusFeet": 120
+      },
+      "notes": [
+        "Gain 2 bonus equipment slots on body parts other than hands. When the mecha explodes, the pilot takes 20d6 damage and characters and objects within 120 feet take 16d6."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "mecha.equipmentSlots",
+          "value": 2,
+          "when": "bonus slots outside hands"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-power-core-singularity",
+      "kind": "equipment",
+      "name": "Power Core, Singularity",
+      "source": {
+        "section": "Power Core, Singularity",
+        "pdfPages": [
+          79,
+          80
+        ],
+        "printedPages": [
+          78,
+          79
+        ]
+      },
+      "component": {
+        "progressLevel": 7,
+        "equipmentSlots": "0",
+        "activation": "Free action",
+        "duration": "Persistent",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 18,
+        "restriction": "Restricted (+2)",
+        "basePurchaseDCFraction": 0.25,
+        "bonusSlots": 3,
+        "pilotExplosionDamage": "24d6",
+        "areaExplosionDamage": "20d6",
+        "explosionRadiusFeet": 180
+      },
+      "notes": [
+        "Gain 3 bonus equipment slots on body parts other than hands. When the mecha explodes, the pilot takes 24d6 damage and characters and objects within 180 feet take 20d6."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "mecha.equipmentSlots",
+          "value": 3,
+          "when": "bonus slots outside hands"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.mecha-power-core-zero-point-energy",
+      "kind": "equipment",
+      "name": "Power Core, Zero-Point Energy",
+      "source": {
+        "section": "Power Core, Zero-Point Energy",
+        "pdfPages": [
+          80
+        ],
+        "printedPages": [
+          79
+        ]
+      },
+      "component": {
+        "progressLevel": 8,
+        "equipmentSlots": "0",
+        "activation": "Free action",
+        "duration": "Persistent",
+        "target": "Self",
+        "range": "Personal",
+        "savingThrow": null,
+        "purchaseDC": 24,
+        "restriction": "Restricted (+2)",
+        "basePurchaseDCFraction": 0.25,
+        "bonusSlots": 4,
+        "pilotExplosionDamage": "30d6",
+        "areaExplosionDamage": "25d6",
+        "explosionRadiusFeet": 240
+      },
+      "notes": [
+        "Gain 4 bonus equipment slots on body parts other than hands. When the mecha explodes, the pilot takes 30d6 damage and characters and objects within 240 feet take 25d6."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "mecha.equipmentSlots",
+          "value": 4,
+          "when": "bonus slots outside hands"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.mecha-hive",
+      "kind": "vehicle",
+      "name": "Hive",
+      "source": {
+        "section": "Hive",
+        "pdfPages": [
+          80
+        ],
+        "printedPages": [
+          79
+        ]
+      },
+      "build": {
+        "sizeModifier": -2,
+        "bonusHitPoints": 200,
+        "hardness": 20,
+        "defenseBonus": 6,
+        "armorPenalty": -5,
+        "strengthBonus": 16,
+        "reachFeet": 10,
+        "dexterityPenalty": 0,
+        "landSpeedFeet": 40,
+        "basePurchaseDC": 50,
+        "equippedPurchaseDC": 51,
+        "progressLevel": 6,
+        "size": "Huge",
+        "role": "command mecha",
+        "superstructure": "Vanadium",
+        "armor": "Resilium",
+        "loadout": [
+          "Pilot’s cockpit (torso, belt)",
+          "Class III sensor array and Mark II Oracle targeting system (helmet)",
+          "SatCom array (visor)",
+          "Life support system (back)",
+          "Hunter missile launcher (left arm, left hand)",
+          "Six Hunter missiles (right arm)",
+          "Warpath recoilless rifle (right hand)",
+          "Self-destruct system (shoulders)",
+          "HV–5 Haven escape pod (torso)",
+          "LX–20 antishock array (boots)",
+          "Comm system (no slots)"
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.sizeModifier",
+          "value": -2
+        },
+        {
+          "op": "set",
+          "target": "mecha.bonusHitPoints",
+          "value": 200
+        },
+        {
+          "op": "set",
+          "target": "mecha.hardness",
+          "value": 20
+        },
+        {
+          "op": "set",
+          "target": "mecha.defenseBonus",
+          "value": 6
+        },
+        {
+          "op": "set",
+          "target": "mecha.armorPenalty",
+          "value": -5
+        },
+        {
+          "op": "set",
+          "target": "mecha.strengthBonus",
+          "value": 16
+        },
+        {
+          "op": "set",
+          "target": "mecha.reachFeet",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "mecha.dexterityPenalty",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "mecha.landSpeedFeet",
+          "value": 40
+        },
+        {
+          "op": "set",
+          "target": "mecha.basePurchaseDC",
+          "value": 50
+        },
+        {
+          "op": "set",
+          "target": "mecha.equippedPurchaseDC",
+          "value": 51
+        },
+        {
+          "op": "set",
+          "target": "mecha.progressLevel",
+          "value": 6
+        },
+        {
+          "op": "set",
+          "target": "mecha.size",
+          "value": "Huge"
+        },
+        {
+          "op": "set",
+          "target": "mecha.role",
+          "value": "command mecha"
+        },
+        {
+          "op": "set",
+          "target": "mecha.superstructure",
+          "value": "Vanadium"
+        },
+        {
+          "op": "set",
+          "target": "mecha.armor",
+          "value": "Resilium"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.mecha-scarab",
+      "kind": "vehicle",
+      "name": "Scarab",
+      "source": {
+        "section": "Scarab",
+        "pdfPages": [
+          80
+        ],
+        "printedPages": [
+          79
+        ]
+      },
+      "build": {
+        "sizeModifier": -1,
+        "bonusHitPoints": 80,
+        "hardness": 20,
+        "defenseBonus": 5,
+        "armorPenalty": -4,
+        "strengthBonus": 8,
+        "reachFeet": 10,
+        "dexterityPenalty": 0,
+        "landSpeedFeet": 60,
+        "basePurchaseDC": 48,
+        "equippedPurchaseDC": 49,
+        "progressLevel": 6,
+        "size": "Large",
+        "role": "scout walker",
+        "superstructure": "Vanadium",
+        "armor": "Darkstar stealth",
+        "loadout": [
+          "Pilot’s cockpit (torso, back)",
+          "Class III sensor array (helmet)",
+          "Sensor baffler (back)",
+          "M–9 chaingun (shoulders)",
+          "Laser painter (torso)",
+          "Self-destruct system (left leg)",
+          "Life support system (right leg)",
+          "Speed booster (boots)",
+          "Comm system (no slots)"
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.sizeModifier",
+          "value": -1
+        },
+        {
+          "op": "set",
+          "target": "mecha.bonusHitPoints",
+          "value": 80
+        },
+        {
+          "op": "set",
+          "target": "mecha.hardness",
+          "value": 20
+        },
+        {
+          "op": "set",
+          "target": "mecha.defenseBonus",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "mecha.armorPenalty",
+          "value": -4
+        },
+        {
+          "op": "set",
+          "target": "mecha.strengthBonus",
+          "value": 8
+        },
+        {
+          "op": "set",
+          "target": "mecha.reachFeet",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "mecha.dexterityPenalty",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "mecha.landSpeedFeet",
+          "value": 60
+        },
+        {
+          "op": "set",
+          "target": "mecha.basePurchaseDC",
+          "value": 48
+        },
+        {
+          "op": "set",
+          "target": "mecha.equippedPurchaseDC",
+          "value": 49
+        },
+        {
+          "op": "set",
+          "target": "mecha.progressLevel",
+          "value": 6
+        },
+        {
+          "op": "set",
+          "target": "mecha.size",
+          "value": "Large"
+        },
+        {
+          "op": "set",
+          "target": "mecha.role",
+          "value": "scout walker"
+        },
+        {
+          "op": "set",
+          "target": "mecha.superstructure",
+          "value": "Vanadium"
+        },
+        {
+          "op": "set",
+          "target": "mecha.armor",
+          "value": "Darkstar stealth"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.mecha-boulder",
+      "kind": "vehicle",
+      "name": "Boulder",
+      "source": {
+        "section": "Boulder",
+        "pdfPages": [
+          81
+        ],
+        "printedPages": [
+          80
+        ]
+      },
+      "build": {
+        "sizeModifier": -4,
+        "bonusHitPoints": 400,
+        "hardness": 30,
+        "defenseBonus": 10,
+        "armorPenalty": -10,
+        "strengthBonus": 32,
+        "reachFeet": 15,
+        "dexterityPenalty": -2,
+        "landSpeedFeet": 55,
+        "basePurchaseDC": 62,
+        "equippedPurchaseDC": 63,
+        "progressLevel": 7,
+        "size": "Gargantuan",
+        "role": "siege mecha",
+        "superstructure": "Cerametal",
+        "armor": "Neovulcanium",
+        "loadout": [
+          "Pilot’s cockpit (torso, belt)",
+          "Mark V Oracle targeting system (visor)",
+          "Class V sensor system (helmet)",
+          "Delphie defense suite Mk. 2 (cranium)",
+          "Light fortification and LX–20 antishock array (back)",
+          "Strength booster (left and right arms)",
+          "P–7 rail gun (left arm, left hand)",
+          "M–300 Rhino mass cannon (right arm, shoulders)",
+          "RX Rex cutting laser (right hand, shoulders)",
+          "Chrysanthemum laser array (torso)",
+          "Tank treads (replace legs and boots, four slots)",
+          "Mass shields and energy shields (tank treads)",
+          "Comm system (no slots)"
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.sizeModifier",
+          "value": -4
+        },
+        {
+          "op": "set",
+          "target": "mecha.bonusHitPoints",
+          "value": 400
+        },
+        {
+          "op": "set",
+          "target": "mecha.hardness",
+          "value": 30
+        },
+        {
+          "op": "set",
+          "target": "mecha.defenseBonus",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "mecha.armorPenalty",
+          "value": -10
+        },
+        {
+          "op": "set",
+          "target": "mecha.strengthBonus",
+          "value": 32
+        },
+        {
+          "op": "set",
+          "target": "mecha.reachFeet",
+          "value": 15
+        },
+        {
+          "op": "set",
+          "target": "mecha.dexterityPenalty",
+          "value": -2
+        },
+        {
+          "op": "set",
+          "target": "mecha.landSpeedFeet",
+          "value": 55
+        },
+        {
+          "op": "set",
+          "target": "mecha.basePurchaseDC",
+          "value": 62
+        },
+        {
+          "op": "set",
+          "target": "mecha.equippedPurchaseDC",
+          "value": 63
+        },
+        {
+          "op": "set",
+          "target": "mecha.progressLevel",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "target": "mecha.size",
+          "value": "Gargantuan"
+        },
+        {
+          "op": "set",
+          "target": "mecha.role",
+          "value": "siege mecha"
+        },
+        {
+          "op": "set",
+          "target": "mecha.superstructure",
+          "value": "Cerametal"
+        },
+        {
+          "op": "set",
+          "target": "mecha.armor",
+          "value": "Neovulcanium"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.mecha-sledgehammer",
+      "kind": "vehicle",
+      "name": "Sledgehammer",
+      "source": {
+        "section": "Sledgehammer",
+        "pdfPages": [
+          81,
+          82
+        ],
+        "printedPages": [
+          80,
+          81
+        ]
+      },
+      "build": {
+        "sizeModifier": -2,
+        "bonusHitPoints": 300,
+        "hardness": 20,
+        "defenseBonus": 10,
+        "armorPenalty": -8,
+        "strengthBonus": 16,
+        "reachFeet": 10,
+        "dexterityPenalty": 0,
+        "landSpeedFeet": 50,
+        "basePurchaseDC": 48,
+        "equippedPurchaseDC": 49,
+        "flySpeedFeet": 100,
+        "flyManeuverability": "clumsy",
+        "progressLevel": 7,
+        "size": "Huge",
+        "role": "infantry mecha",
+        "superstructure": "Neovulcanium",
+        "armor": "Crystal carbon",
+        "loadout": [
+          "Pilot’s cockpit (torso, belt)",
+          "Class IV sensor array (helmet)",
+          "Mark III Oracle targeting system (visor)",
+          "Jet pack (back)",
+          "Energy shield (back, shoulders)",
+          "Self-destruct system and life support system (left arm)",
+          "Hand replacements (left and right hands)",
+          "Avalanche variable-charge energy cannon (replacement left hand)",
+          "IC–6 Subduer ion cannon (right arm)",
+          "F–40 singularity rifle Mk. 3 (replacement right hand)",
+          "Chaff (shoulders)",
+          "Structural enhancement (one slot equivalent, boots)",
+          "Fusion power core (no slots)",
+          "GM-LT9 Seeker missile launcher (shoulders, fusion core slots)",
+          "Comm system (no slots)"
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.sizeModifier",
+          "value": -2
+        },
+        {
+          "op": "set",
+          "target": "mecha.bonusHitPoints",
+          "value": 300
+        },
+        {
+          "op": "set",
+          "target": "mecha.hardness",
+          "value": 20
+        },
+        {
+          "op": "set",
+          "target": "mecha.defenseBonus",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "mecha.armorPenalty",
+          "value": -8
+        },
+        {
+          "op": "set",
+          "target": "mecha.strengthBonus",
+          "value": 16
+        },
+        {
+          "op": "set",
+          "target": "mecha.reachFeet",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "mecha.dexterityPenalty",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "mecha.landSpeedFeet",
+          "value": 50
+        },
+        {
+          "op": "set",
+          "target": "mecha.basePurchaseDC",
+          "value": 48
+        },
+        {
+          "op": "set",
+          "target": "mecha.equippedPurchaseDC",
+          "value": 49
+        },
+        {
+          "op": "set",
+          "target": "mecha.flySpeedFeet",
+          "value": 100
+        },
+        {
+          "op": "set",
+          "target": "mecha.flyManeuverability",
+          "value": "clumsy"
+        },
+        {
+          "op": "set",
+          "target": "mecha.progressLevel",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "target": "mecha.size",
+          "value": "Huge"
+        },
+        {
+          "op": "set",
+          "target": "mecha.role",
+          "value": "infantry mecha"
+        },
+        {
+          "op": "set",
+          "target": "mecha.superstructure",
+          "value": "Neovulcanium"
+        },
+        {
+          "op": "set",
+          "target": "mecha.armor",
+          "value": "Crystal carbon"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.vehicle.mecha-final-judge",
+      "kind": "vehicle",
+      "name": "Final Judge",
+      "source": {
+        "section": "Final Judge",
+        "pdfPages": [
+          82
+        ],
+        "printedPages": [
+          81
+        ]
+      },
+      "build": {
+        "sizeModifier": -8,
+        "bonusHitPoints": 1000,
+        "hardness": 30,
+        "defenseBonus": 10,
+        "armorPenalty": -6,
+        "strengthBonus": 32,
+        "reachFeet": 15,
+        "dexterityPenalty": -4,
+        "landSpeedFeet": 60,
+        "basePurchaseDC": 60,
+        "equippedPurchaseDC": 61,
+        "flySpeedFeet": 200,
+        "flyManeuverability": "average",
+        "shieldedDefenseBonus": 18,
+        "progressLevel": 8,
+        "size": "Colossal",
+        "role": "sentinel mecha",
+        "superstructure": "Megatanium",
+        "armor": "Nanofluidic",
+        "loadout": [
+          "Pilot’s cockpit (torso)",
+          "Space skin (one slot equivalent, cranium)",
+          "Blackhole singularity shield (back)",
+          "BT–11 laser glaive (left arm and hand)",
+          "Pulsemaser (right arm and hand)",
+          "V–14 antimatter cannon (shoulders)",
+          "Afterburner and life support systems (torso)",
+          "Maneuvering thrusters (belt)",
+          "Medium fortification (two slot equivalents, left and right legs)",
+          "Deep space thruster (left and right legs)",
+          "Ramjet thruster boots (boots)",
+          "Zero-point power core and comm system (no slots)",
+          "Barricade tactical shield (left arm, zero-point slot)",
+          "Chrysanthemum laser array and self-destruct system (torso, zero-point slots)",
+          "Integrated AI (helmet, zero-point slot)"
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "mecha.sizeModifier",
+          "value": -8
+        },
+        {
+          "op": "set",
+          "target": "mecha.bonusHitPoints",
+          "value": 1000
+        },
+        {
+          "op": "set",
+          "target": "mecha.hardness",
+          "value": 30
+        },
+        {
+          "op": "set",
+          "target": "mecha.defenseBonus",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "mecha.armorPenalty",
+          "value": -6
+        },
+        {
+          "op": "set",
+          "target": "mecha.strengthBonus",
+          "value": 32
+        },
+        {
+          "op": "set",
+          "target": "mecha.reachFeet",
+          "value": 15
+        },
+        {
+          "op": "set",
+          "target": "mecha.dexterityPenalty",
+          "value": -4
+        },
+        {
+          "op": "set",
+          "target": "mecha.landSpeedFeet",
+          "value": 60
+        },
+        {
+          "op": "set",
+          "target": "mecha.basePurchaseDC",
+          "value": 60
+        },
+        {
+          "op": "set",
+          "target": "mecha.equippedPurchaseDC",
+          "value": 61
+        },
+        {
+          "op": "set",
+          "target": "mecha.flySpeedFeet",
+          "value": 200
+        },
+        {
+          "op": "set",
+          "target": "mecha.flyManeuverability",
+          "value": "average"
+        },
+        {
+          "op": "set",
+          "target": "mecha.shieldedDefenseBonus",
+          "value": 18,
+          "when": "shield active"
+        },
+        {
+          "op": "set",
+          "target": "mecha.progressLevel",
+          "value": 8
+        },
+        {
+          "op": "set",
+          "target": "mecha.size",
+          "value": "Colossal"
+        },
+        {
+          "op": "set",
+          "target": "mecha.role",
+          "value": "sentinel mecha"
+        },
+        {
+          "op": "set",
+          "target": "mecha.superstructure",
+          "value": "Megatanium"
+        },
+        {
+          "op": "set",
+          "target": "mecha.armor",
+          "value": "Nanofluidic"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3861 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Future.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Robotics physical PDF 175–192, player heroes, equipment and purchase rules."
+  },
+  "records": [
+    {
+      "id": "future.rule.robotics-robot-heroes",
+      "kind": "rule",
+      "name": "Robot heroes",
+      "source": {
+        "section": "Robot heroes",
+        "pdfPages": [
+          175,
+          176,
+          177,
+          178
+        ],
+        "printedPages": [
+          174,
+          175,
+          176,
+          177
+        ]
+      },
+      "notes": [
+        "PL 6 biodroids and PL 7 bioreplicas are Small or Medium player characters, using the emulated species’ size, locomotion and speed. Start in a basic heroic class and qualify normally for advanced classes. Generate Strength, Dexterity, Intelligence and Wisdom with four sets of 4d6 drop lowest, or assign 14, 13, 12 and 10. Apply emulated-species modifiers after assignment. Robots have no Constitution and use Charisma for Constitution-based checks. Their mental scores can increase every four levels; their physical scores do not improve from advancement. Each level grants 1d10 HP irrespective of class (10 at first level), plus size-based construct HP at first level. Small adds 5; Medium adds 10. There is no Constitution HP modifier. They gain skills as nonhumans, one free spoken and written language, normal action points and feats after first level. At first level they receive no feats or occupation. They have +0 level adjustment and weigh 1½ times their biological counterpart at the same height."
+      ],
+      "effects": [],
+      "parameters": {
+        "heroSizes": [
+          "Small",
+          "Medium"
+        ],
+        "abilityArray": [
+          14,
+          13,
+          12,
+          10
+        ],
+        "hitDie": "1d10",
+        "firstLevelHitPoints": 10,
+        "smallBonusHP": 5,
+        "mediumBonusHP": 10,
+        "levelAdjustment": 0,
+        "weightMultiplier": 1.5
+      }
+    },
+    {
+      "id": "future.rule.robotics-construct-traits-for-robot-heroes",
+      "kind": "rule",
+      "name": "Construct traits for robot heroes",
+      "source": {
+        "section": "Construct traits for robot heroes",
+        "pdfPages": [
+          176,
+          177
+        ],
+        "printedPages": [
+          175,
+          176
+        ]
+      },
+      "notes": [
+        "Critical hits affect either heroic frame. Cybernetics cannot be installed. Immunities include mind influence, poison, sleep, paralysis, stunning, disease, necromancy, and Fortitude effects that are neither harmless nor affect objects. Also immune to nonlethal damage, ability damage, ability drain except specific robot restoration, energy drain and massive damage. Cannot heal naturally or be raised. Repair DC 30 heals 1d10 HP per hour of work. Every 24 hours, spend eight hours inactive recharging. Each missed day adds −1 to attacks, ability checks, skill checks and saves until fully recharged. At zero HP the frame is destroyed. The brain may survive under Robot Resurrection."
+      ],
+      "effects": [],
+      "parameters": {
+        "repairDC": 30,
+        "repairHealing": "1d10",
+        "repairHours": 1,
+        "rechargeHoursPerDay": 8,
+        "missedDayPenalty": -1
+      }
+    },
+    {
+      "id": "future.trait.robotics-biodroid-hero",
+      "kind": "trait",
+      "name": "Biodroid hero",
+      "source": {
+        "section": "Biodroid hero",
+        "pdfPages": [
+          176,
+          177
+        ],
+        "printedPages": [
+          175,
+          176
+        ]
+      },
+      "notes": [
+        "PL 6. Starting Charisma 5. Spot DC 10 distinguishes it from its emulated species; Disguise can raise the DC. Starts with Class IV sensor system. It may wear armor or use integrated armor appropriate to the frame."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "character.ability.cha",
+          "value": 5
+        }
+      ],
+      "parameters": {
+        "progressLevel": 6,
+        "appearanceSpotDC": 10,
+        "sensorClass": 4
+      }
+    },
+    {
+      "id": "future.trait.robotics-bioreplica-hero",
+      "kind": "trait",
+      "name": "Bioreplica hero",
+      "source": {
+        "section": "Bioreplica hero",
+        "pdfPages": [
+          177,
+          178
+        ],
+        "printedPages": [
+          176,
+          177
+        ]
+      },
+      "notes": [
+        "PL 7. Starting Charisma 10. Spot DC 20 distinguishes it from its emulated species; Disguise can raise the DC. Starts with Class VII sensors. It does not inherit the emulated species’ natural armor."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "character.ability.cha",
+          "value": 10
+        }
+      ],
+      "parameters": {
+        "progressLevel": 7,
+        "appearanceSpotDC": 20,
+        "sensorClass": 7
+      }
+    },
+    {
+      "id": "future.rule.robotics-sidebar-robot-resurrection",
+      "kind": "rule",
+      "name": "Sidebar — Robot Resurrection",
+      "source": {
+        "section": "Sidebar — Robot Resurrection",
+        "pdfPages": [
+          178
+        ],
+        "printedPages": [
+          177
+        ]
+      },
+      "notes": [
+        "Destruction permanently drains one Charisma from the robot’s brain. At Charisma 0 the brain is lost. With at least 1 remaining, transfer it to an intact frame of the same size and type in 10 minutes with a mechanical kit and Repair. Without the kit take −4. The DC is 20 for an armature or biomorph, 30 for a biodroid, 40 for a bioreplica and 50 for liquid-state. Memories, recoverable skill and feat software, and mental upgrades carry over. Physical upgrades and the destroyed body’s accessories do not."
+      ],
+      "effects": [],
+      "parameters": {
+        "minutes": 10,
+        "noKitModifier": -4,
+        "repairDC": {
+          "armature": 20,
+          "biomorph": 20,
+          "biodroid": 30,
+          "bioreplica": 40,
+          "liquidState": 50
+        }
+      }
+    },
+    {
+      "id": "future.table.robotics-robot-resurrection-repair-check-dc",
+      "kind": "table",
+      "name": "Robot Resurrection — Repair check DC",
+      "source": {
+        "section": "Robot Resurrection — Repair check DC",
+        "pdfPages": [
+          178
+        ],
+        "printedPages": [
+          177
+        ]
+      },
+      "columns": [
+        "robotFrame",
+        "repairDC"
+      ],
+      "rows": [
+        {
+          "robotFrame": "Armature or biomorph",
+          "repairDC": 20
+        },
+        {
+          "robotFrame": "Biodroid",
+          "repairDC": 30
+        },
+        {
+          "robotFrame": "Bioreplica",
+          "repairDC": 40
+        },
+        {
+          "robotFrame": "Liquid-state",
+          "repairDC": 50
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.rule.robotics-player-built-robot-frames",
+      "kind": "rule",
+      "name": "Player-built robot frames",
+      "source": {
+        "section": "Player-built robot frames",
+        "pdfPages": [
+          178,
+          179,
+          180,
+          181
+        ],
+        "printedPages": [
+          177,
+          178,
+          179,
+          180
+        ]
+      },
+      "notes": [
+        "The frame includes chassis and power. Component purchase costs are separate. Base HD, extra HP and factory ability scores come from the frame table; add HD only where a maximum and per-HD modifier are shown. Armature craft uses mechanical DC 20 and takes 12 hours for Tiny or smaller, 24 for Small–Large, and 48 for Huge or larger. Biomorph uses mechanical DC 25 and takes 24 hours through Large or 72 for Huge or larger. Biodroid and bioreplica require mechanical and electronic DC 30, taking 48 hours through Large and 72 for Huge or larger. Liquid-state requires both DC 30 checks and 96 hours. Missing each relevant kit costs −4. Make a Wealth check for the frame. Armature and biomorph are unrestricted, biodroid Licensed (+1), bioreplica Restricted (+2) or Illegal (+4), liquid-state Military (+3). Armature, biomorph and liquid-state are immune to critical hits."
+      ],
+      "effects": [],
+      "parameters": {
+        "restrictions": {
+          "armature": null,
+          "biomorph": null,
+          "biodroid": "Licensed (+1)",
+          "bioreplica": "Restricted (+2) or Illegal (+4)",
+          "liquidState": "Military (+3)"
+        }
+      }
+    },
+    {
+      "id": "future.table.robotics-table-10-1-armature-robot-frames-pl-5",
+      "kind": "table",
+      "name": "Table 10-1 — Armature Robot Frames (PL 5)",
+      "source": {
+        "section": "Table 10-1 — Armature Robot Frames (PL 5)",
+        "pdfPages": [
+          179
+        ],
+        "printedPages": [
+          178
+        ]
+      },
+      "columns": [
+        "size",
+        "purchaseDC",
+        "baseHitDice",
+        "extraHitPoints",
+        "strength",
+        "dexterity",
+        "constitution",
+        "intelligence",
+        "wisdom",
+        "charisma",
+        "maxHitDice",
+        "purchaseDCPerExtraHD"
+      ],
+      "rows": [
+        {
+          "size": "Colossal",
+          "purchaseDC": 44,
+          "baseHitDice": "32d10",
+          "extraHitPoints": 120,
+          "strength": 47,
+          "dexterity": 6,
+          "constitution": null,
+          "intelligence": null,
+          "wisdom": 10,
+          "charisma": 1,
+          "maxHitDice": 64,
+          "purchaseDCPerExtraHD": 3
+        },
+        {
+          "size": "Gargantuan",
+          "purchaseDC": 36,
+          "baseHitDice": "16d10",
+          "extraHitPoints": 80,
+          "strength": 39,
+          "dexterity": 6,
+          "constitution": null,
+          "intelligence": null,
+          "wisdom": 10,
+          "charisma": 1,
+          "maxHitDice": 31,
+          "purchaseDCPerExtraHD": 3
+        },
+        {
+          "size": "Huge",
+          "purchaseDC": 28,
+          "baseHitDice": "8d10",
+          "extraHitPoints": 40,
+          "strength": 31,
+          "dexterity": 6,
+          "constitution": null,
+          "intelligence": null,
+          "wisdom": 10,
+          "charisma": 1,
+          "maxHitDice": 15,
+          "purchaseDCPerExtraHD": 2
+        },
+        {
+          "size": "Large",
+          "purchaseDC": 24,
+          "baseHitDice": "2d10",
+          "extraHitPoints": 20,
+          "strength": 23,
+          "dexterity": 8,
+          "constitution": null,
+          "intelligence": null,
+          "wisdom": 10,
+          "charisma": 1,
+          "maxHitDice": 7,
+          "purchaseDCPerExtraHD": 1
+        },
+        {
+          "size": "Medium",
+          "purchaseDC": 20,
+          "baseHitDice": "1d10",
+          "extraHitPoints": 10,
+          "strength": 15,
+          "dexterity": 10,
+          "constitution": null,
+          "intelligence": null,
+          "wisdom": 10,
+          "charisma": 1,
+          "maxHitDice": null,
+          "purchaseDCPerExtraHD": null
+        },
+        {
+          "size": "Small",
+          "purchaseDC": 16,
+          "baseHitDice": "1/2d10",
+          "extraHitPoints": 5,
+          "strength": 11,
+          "dexterity": 12,
+          "constitution": null,
+          "intelligence": null,
+          "wisdom": 10,
+          "charisma": 1,
+          "maxHitDice": null,
+          "purchaseDCPerExtraHD": null
+        },
+        {
+          "size": "Tiny",
+          "purchaseDC": 12,
+          "baseHitDice": "1/4d10",
+          "extraHitPoints": null,
+          "strength": 7,
+          "dexterity": 14,
+          "constitution": null,
+          "intelligence": null,
+          "wisdom": 10,
+          "charisma": 1,
+          "maxHitDice": null,
+          "purchaseDCPerExtraHD": null
+        },
+        {
+          "size": "Diminutive",
+          "purchaseDC": 8,
+          "baseHitDice": "1/8d10",
+          "extraHitPoints": null,
+          "strength": 5,
+          "dexterity": 16,
+          "constitution": null,
+          "intelligence": null,
+          "wisdom": 10,
+          "charisma": 1,
+          "maxHitDice": null,
+          "purchaseDCPerExtraHD": null
+        },
+        {
+          "size": "Fine",
+          "purchaseDC": 4,
+          "baseHitDice": "1/16d10",
+          "extraHitPoints": null,
+          "strength": 1,
+          "dexterity": 18,
+          "constitution": null,
+          "intelligence": null,
+          "wisdom": 10,
+          "charisma": 1,
+          "maxHitDice": null,
+          "purchaseDCPerExtraHD": null
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.table.robotics-table-10-2-biomorph-robot-frames-pl-5",
+      "kind": "table",
+      "name": "Table 10-2 — Biomorph Robot Frames (PL 5)",
+      "source": {
+        "section": "Table 10-2 — Biomorph Robot Frames (PL 5)",
+        "pdfPages": [
+          179
+        ],
+        "printedPages": [
+          178
+        ]
+      },
+      "columns": [
+        "size",
+        "purchaseDC",
+        "baseHitDice",
+        "extraHitPoints",
+        "strength",
+        "dexterity",
+        "constitution",
+        "intelligence",
+        "wisdom",
+        "charisma",
+        "maxHitDice",
+        "purchaseDCPerExtraHD"
+      ],
+      "rows": [
+        {
+          "size": "Colossal",
+          "purchaseDC": 48,
+          "baseHitDice": "32d10",
+          "extraHitPoints": 120,
+          "strength": 46,
+          "dexterity": 6,
+          "constitution": null,
+          "intelligence": null,
+          "wisdom": 10,
+          "charisma": 1,
+          "maxHitDice": 64,
+          "purchaseDCPerExtraHD": 3
+        },
+        {
+          "size": "Gargantuan",
+          "purchaseDC": 40,
+          "baseHitDice": "16d10",
+          "extraHitPoints": 80,
+          "strength": 38,
+          "dexterity": 6,
+          "constitution": null,
+          "intelligence": null,
+          "wisdom": 10,
+          "charisma": 1,
+          "maxHitDice": 31,
+          "purchaseDCPerExtraHD": 3
+        },
+        {
+          "size": "Huge",
+          "purchaseDC": 32,
+          "baseHitDice": "8d10",
+          "extraHitPoints": 40,
+          "strength": 30,
+          "dexterity": 6,
+          "constitution": null,
+          "intelligence": null,
+          "wisdom": 10,
+          "charisma": 1,
+          "maxHitDice": 15,
+          "purchaseDCPerExtraHD": 2
+        },
+        {
+          "size": "Large",
+          "purchaseDC": 28,
+          "baseHitDice": "2d10",
+          "extraHitPoints": 20,
+          "strength": 22,
+          "dexterity": 8,
+          "constitution": null,
+          "intelligence": null,
+          "wisdom": 10,
+          "charisma": 1,
+          "maxHitDice": 7,
+          "purchaseDCPerExtraHD": 1
+        },
+        {
+          "size": "Medium",
+          "purchaseDC": 24,
+          "baseHitDice": "1d10",
+          "extraHitPoints": 10,
+          "strength": 14,
+          "dexterity": 10,
+          "constitution": null,
+          "intelligence": null,
+          "wisdom": 10,
+          "charisma": 1,
+          "maxHitDice": null,
+          "purchaseDCPerExtraHD": null
+        },
+        {
+          "size": "Small",
+          "purchaseDC": 20,
+          "baseHitDice": "1/2d10",
+          "extraHitPoints": 5,
+          "strength": 10,
+          "dexterity": 12,
+          "constitution": null,
+          "intelligence": null,
+          "wisdom": 10,
+          "charisma": 1,
+          "maxHitDice": null,
+          "purchaseDCPerExtraHD": null
+        },
+        {
+          "size": "Tiny",
+          "purchaseDC": 16,
+          "baseHitDice": "1/4d10",
+          "extraHitPoints": null,
+          "strength": 6,
+          "dexterity": 14,
+          "constitution": null,
+          "intelligence": null,
+          "wisdom": 10,
+          "charisma": 1,
+          "maxHitDice": null,
+          "purchaseDCPerExtraHD": null
+        },
+        {
+          "size": "Diminutive",
+          "purchaseDC": 12,
+          "baseHitDice": "1/8d10",
+          "extraHitPoints": null,
+          "strength": 4,
+          "dexterity": 16,
+          "constitution": null,
+          "intelligence": null,
+          "wisdom": 10,
+          "charisma": 1,
+          "maxHitDice": null,
+          "purchaseDCPerExtraHD": null
+        },
+        {
+          "size": "Fine",
+          "purchaseDC": 8,
+          "baseHitDice": "1/16d10",
+          "extraHitPoints": null,
+          "strength": 1,
+          "dexterity": 18,
+          "constitution": null,
+          "intelligence": null,
+          "wisdom": 10,
+          "charisma": 1,
+          "maxHitDice": null,
+          "purchaseDCPerExtraHD": null
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.table.robotics-table-10-3-biodroid-robot-frames-pl-6",
+      "kind": "table",
+      "name": "Table 10-3 — Biodroid Robot Frames (PL 6)",
+      "source": {
+        "section": "Table 10-3 — Biodroid Robot Frames (PL 6)",
+        "pdfPages": [
+          180
+        ],
+        "printedPages": [
+          179
+        ]
+      },
+      "columns": [
+        "size",
+        "purchaseDC",
+        "baseHitDice",
+        "extraHitPoints",
+        "strength",
+        "dexterity",
+        "constitution",
+        "intelligence",
+        "wisdom",
+        "charisma",
+        "maxHitDice",
+        "purchaseDCPerExtraHD"
+      ],
+      "rows": [
+        {
+          "size": "Colossal",
+          "purchaseDC": 48,
+          "baseHitDice": "32d10",
+          "extraHitPoints": 120,
+          "strength": 44,
+          "dexterity": 7,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 10,
+          "charisma": 5,
+          "maxHitDice": 45,
+          "purchaseDCPerExtraHD": 4
+        },
+        {
+          "size": "Gargantuan",
+          "purchaseDC": 40,
+          "baseHitDice": "16d10",
+          "extraHitPoints": 80,
+          "strength": 36,
+          "dexterity": 7,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 10,
+          "charisma": 5,
+          "maxHitDice": 31,
+          "purchaseDCPerExtraHD": 3
+        },
+        {
+          "size": "Huge",
+          "purchaseDC": 32,
+          "baseHitDice": "8d10",
+          "extraHitPoints": 40,
+          "strength": 28,
+          "dexterity": 7,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 10,
+          "charisma": 5,
+          "maxHitDice": 15,
+          "purchaseDCPerExtraHD": 2
+        },
+        {
+          "size": "Large",
+          "purchaseDC": 28,
+          "baseHitDice": "2d10",
+          "extraHitPoints": 20,
+          "strength": 20,
+          "dexterity": 9,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 10,
+          "charisma": 5,
+          "maxHitDice": 7,
+          "purchaseDCPerExtraHD": 1
+        },
+        {
+          "size": "Medium",
+          "purchaseDC": 24,
+          "baseHitDice": "1d10",
+          "extraHitPoints": 10,
+          "strength": 12,
+          "dexterity": 11,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 10,
+          "charisma": 5,
+          "maxHitDice": null,
+          "purchaseDCPerExtraHD": null
+        },
+        {
+          "size": "Small",
+          "purchaseDC": 20,
+          "baseHitDice": "1/2d10",
+          "extraHitPoints": 5,
+          "strength": 8,
+          "dexterity": 13,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 10,
+          "charisma": 5,
+          "maxHitDice": null,
+          "purchaseDCPerExtraHD": null
+        },
+        {
+          "size": "Tiny",
+          "purchaseDC": 16,
+          "baseHitDice": "1/4d10",
+          "extraHitPoints": null,
+          "strength": 4,
+          "dexterity": 15,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 10,
+          "charisma": 5,
+          "maxHitDice": null,
+          "purchaseDCPerExtraHD": null
+        },
+        {
+          "size": "Diminutive",
+          "purchaseDC": 12,
+          "baseHitDice": "1/8d10",
+          "extraHitPoints": null,
+          "strength": 2,
+          "dexterity": 17,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 10,
+          "charisma": 5,
+          "maxHitDice": null,
+          "purchaseDCPerExtraHD": null
+        },
+        {
+          "size": "Fine",
+          "purchaseDC": 8,
+          "baseHitDice": "1/16d10",
+          "extraHitPoints": null,
+          "strength": 1,
+          "dexterity": 19,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 10,
+          "charisma": 5,
+          "maxHitDice": null,
+          "purchaseDCPerExtraHD": null
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.table.robotics-table-10-4-bioreplica-robot-frames-pl-7",
+      "kind": "table",
+      "name": "Table 10-4 — Bioreplica Robot Frames (PL 7)",
+      "source": {
+        "section": "Table 10-4 — Bioreplica Robot Frames (PL 7)",
+        "pdfPages": [
+          180
+        ],
+        "printedPages": [
+          179
+        ]
+      },
+      "columns": [
+        "size",
+        "purchaseDC",
+        "baseHitDice",
+        "extraHitPoints",
+        "strength",
+        "dexterity",
+        "constitution",
+        "intelligence",
+        "wisdom",
+        "charisma",
+        "maxHitDice",
+        "purchaseDCPerExtraHD"
+      ],
+      "rows": [
+        {
+          "size": "Colossal",
+          "purchaseDC": 52,
+          "baseHitDice": "32d10",
+          "extraHitPoints": 120,
+          "strength": 44,
+          "dexterity": 7,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 10,
+          "charisma": 10,
+          "maxHitDice": 45,
+          "purchaseDCPerExtraHD": 4
+        },
+        {
+          "size": "Gargantuan",
+          "purchaseDC": 44,
+          "baseHitDice": "16d10",
+          "extraHitPoints": 80,
+          "strength": 36,
+          "dexterity": 7,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 10,
+          "charisma": 10,
+          "maxHitDice": 31,
+          "purchaseDCPerExtraHD": 3
+        },
+        {
+          "size": "Huge",
+          "purchaseDC": 36,
+          "baseHitDice": "8d10",
+          "extraHitPoints": 40,
+          "strength": 28,
+          "dexterity": 7,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 10,
+          "charisma": 10,
+          "maxHitDice": 15,
+          "purchaseDCPerExtraHD": 2
+        },
+        {
+          "size": "Large",
+          "purchaseDC": 32,
+          "baseHitDice": "2d10",
+          "extraHitPoints": 20,
+          "strength": 20,
+          "dexterity": 9,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 10,
+          "charisma": 10,
+          "maxHitDice": 7,
+          "purchaseDCPerExtraHD": 1
+        },
+        {
+          "size": "Medium",
+          "purchaseDC": 28,
+          "baseHitDice": "1d10",
+          "extraHitPoints": 10,
+          "strength": 12,
+          "dexterity": 11,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 10,
+          "charisma": 10,
+          "maxHitDice": null,
+          "purchaseDCPerExtraHD": null
+        },
+        {
+          "size": "Small",
+          "purchaseDC": 24,
+          "baseHitDice": "1/2d10",
+          "extraHitPoints": 5,
+          "strength": 8,
+          "dexterity": 13,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 10,
+          "charisma": 10,
+          "maxHitDice": null,
+          "purchaseDCPerExtraHD": null
+        },
+        {
+          "size": "Tiny",
+          "purchaseDC": 20,
+          "baseHitDice": "1/4d10",
+          "extraHitPoints": null,
+          "strength": 4,
+          "dexterity": 15,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 10,
+          "charisma": 10,
+          "maxHitDice": null,
+          "purchaseDCPerExtraHD": null
+        },
+        {
+          "size": "Diminutive",
+          "purchaseDC": 16,
+          "baseHitDice": "1/8d10",
+          "extraHitPoints": null,
+          "strength": 2,
+          "dexterity": 17,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 10,
+          "charisma": 10,
+          "maxHitDice": null,
+          "purchaseDCPerExtraHD": null
+        },
+        {
+          "size": "Fine",
+          "purchaseDC": 12,
+          "baseHitDice": "1/16d10",
+          "extraHitPoints": null,
+          "strength": 1,
+          "dexterity": 19,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 10,
+          "charisma": 10,
+          "maxHitDice": null,
+          "purchaseDCPerExtraHD": null
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.table.robotics-table-10-5-liquid-state-robot-frames-pl-8",
+      "kind": "table",
+      "name": "Table 10-5 — Liquid-State Robot Frames (PL 8)",
+      "source": {
+        "section": "Table 10-5 — Liquid-State Robot Frames (PL 8)",
+        "pdfPages": [
+          181
+        ],
+        "printedPages": [
+          180
+        ]
+      },
+      "columns": [
+        "size",
+        "purchaseDC",
+        "baseHitDice",
+        "extraHitPoints",
+        "strength",
+        "dexterity",
+        "constitution",
+        "intelligence",
+        "wisdom",
+        "charisma",
+        "maxHitDice",
+        "purchaseDCPerExtraHD"
+      ],
+      "rows": [
+        {
+          "size": "Colossal",
+          "purchaseDC": 56,
+          "baseHitDice": "32d10",
+          "extraHitPoints": 120,
+          "strength": 45,
+          "dexterity": 8,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 11,
+          "charisma": 10,
+          "maxHitDice": 40,
+          "purchaseDCPerExtraHD": 3
+        },
+        {
+          "size": "Gargantuan",
+          "purchaseDC": 48,
+          "baseHitDice": "16d10",
+          "extraHitPoints": 80,
+          "strength": 37,
+          "dexterity": 8,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 11,
+          "charisma": 10,
+          "maxHitDice": 32,
+          "purchaseDCPerExtraHD": 3
+        },
+        {
+          "size": "Huge",
+          "purchaseDC": 40,
+          "baseHitDice": "8d10",
+          "extraHitPoints": 40,
+          "strength": 29,
+          "dexterity": 8,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 11,
+          "charisma": 10,
+          "maxHitDice": 24,
+          "purchaseDCPerExtraHD": 2
+        },
+        {
+          "size": "Large",
+          "purchaseDC": 36,
+          "baseHitDice": "4d10",
+          "extraHitPoints": 20,
+          "strength": 23,
+          "dexterity": 10,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 11,
+          "charisma": 10,
+          "maxHitDice": 16,
+          "purchaseDCPerExtraHD": 2
+        },
+        {
+          "size": "Medium",
+          "purchaseDC": 32,
+          "baseHitDice": "2d10",
+          "extraHitPoints": 10,
+          "strength": 13,
+          "dexterity": 12,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 11,
+          "charisma": 10,
+          "maxHitDice": 8,
+          "purchaseDCPerExtraHD": 1
+        },
+        {
+          "size": "Small",
+          "purchaseDC": 28,
+          "baseHitDice": "1d10",
+          "extraHitPoints": 5,
+          "strength": 9,
+          "dexterity": 14,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 11,
+          "charisma": 10,
+          "maxHitDice": null,
+          "purchaseDCPerExtraHD": null
+        },
+        {
+          "size": "Tiny",
+          "purchaseDC": 24,
+          "baseHitDice": "1/2d10",
+          "extraHitPoints": null,
+          "strength": 5,
+          "dexterity": 16,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 11,
+          "charisma": 10,
+          "maxHitDice": null,
+          "purchaseDCPerExtraHD": null
+        },
+        {
+          "size": "Diminutive",
+          "purchaseDC": 20,
+          "baseHitDice": "1/4d10",
+          "extraHitPoints": null,
+          "strength": 3,
+          "dexterity": 18,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 11,
+          "charisma": 10,
+          "maxHitDice": null,
+          "purchaseDCPerExtraHD": null
+        },
+        {
+          "size": "Fine",
+          "purchaseDC": 16,
+          "baseHitDice": "1/8d10",
+          "extraHitPoints": null,
+          "strength": 1,
+          "dexterity": 20,
+          "constitution": null,
+          "intelligence": 10,
+          "wisdom": 11,
+          "charisma": 10,
+          "maxHitDice": null,
+          "purchaseDCPerExtraHD": null
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.rule.robotics-liquid-state-frame-functions",
+      "kind": "rule",
+      "name": "Liquid-state frame functions",
+      "source": {
+        "section": "Liquid-state frame functions",
+        "pdfPages": [
+          180,
+          181
+        ],
+        "printedPages": [
+          179,
+          180
+        ]
+      },
+      "notes": [
+        "Reshape and reattach components at the same progress level or lower. Changing shape does not grant another movement type, powers or coloration. Gain +5 natural Defense, +10 Escape Artist, fast healing 10 until destroyed, and take 50% extra fire damage. It has two natural appendage attacks per round with bludgeoning, piercing or slashing type chosen by shaping them. Damage by size Fine through Colossal is 1, 1d2, 1d3, 1d4, 1d6, 1d8, 2d6, 2d8, 4d6."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "robot.defense",
+          "value": 5
+        },
+        {
+          "op": "add",
+          "target": "robot.escapeArtist",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "robot.fastHealing",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "robot.fireDamageTakenMultiplier",
+          "value": 1.5
+        }
+      ],
+      "parameters": {
+        "damageBySizeFineToColossal": [
+          "1",
+          "1d2",
+          "1d3",
+          "1d4",
+          "1d6",
+          "1d8",
+          "2d6",
+          "2d8",
+          "4d6"
+        ]
+      }
+    },
+    {
+      "id": "future.rule.robotics-sidebar-asimov-s-laws-of-robotics",
+      "kind": "rule",
+      "name": "Sidebar — Asimov’s Laws of Robotics",
+      "source": {
+        "section": "Sidebar — Asimov’s Laws of Robotics",
+        "pdfPages": [
+          181
+        ],
+        "printedPages": [
+          180
+        ]
+      },
+      "notes": [
+        "Optional fictional directives prioritize protecting humans from harm, then obeying their orders, then self-preservation. A later overriding directive prioritizes humanity as a whole. These are setting principles for robot conduct."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.rule.robotics-locomotion-construction",
+      "kind": "rule",
+      "name": "Locomotion construction",
+      "source": {
+        "section": "Locomotion construction",
+        "pdfPages": [
+          181,
+          182
+        ],
+        "printedPages": [
+          180,
+          181
+        ]
+      },
+      "notes": [
+        "Construct a mode in 24 hours with Craft (mechanical) DC 25, −4 without a tool kit, and a Wealth check. Each +5 feet increases purchase DC by +1 up to twice base speed. Stationary speed cannot increase."
+      ],
+      "effects": [],
+      "parameters": {
+        "craftDC": 25,
+        "hours": 24,
+        "feetPerDC": 5,
+        "speedCapMultiplier": 2
+      }
+    },
+    {
+      "id": "future.equipment.robotics-forced-air",
+      "kind": "equipment",
+      "name": "Forced Air",
+      "source": {
+        "section": "Forced Air",
+        "pdfPages": [
+          182
+        ],
+        "printedPages": [
+          181
+        ]
+      },
+      "notes": [
+        "PL 5. Base speed 30 feet (fly, clumsy). Purchase DC is 0.5 times frame base DC. Hovers close to the ground; half speed over poor surfaces."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 5,
+        "baseSpeedFeet": 30,
+        "movementMode": "fly, clumsy",
+        "framePriceFraction": 0.5
+      }
+    },
+    {
+      "id": "future.equipment.robotics-multiple-legs",
+      "kind": "equipment",
+      "name": "Multiple Legs",
+      "source": {
+        "section": "Multiple Legs",
+        "pdfPages": [
+          182
+        ],
+        "printedPages": [
+          181
+        ]
+      },
+      "notes": [
+        "PL 5. Base speed 30 feet (land). Purchase DC is 0.5 times frame base DC. Half speed on obstructions, stairs or poor surfaces; only robots with legs can jump."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 5,
+        "baseSpeedFeet": 30,
+        "movementMode": "land",
+        "framePriceFraction": 0.5
+      }
+    },
+    {
+      "id": "future.equipment.robotics-air-propeller",
+      "kind": "equipment",
+      "name": "Air Propeller",
+      "source": {
+        "section": "Air Propeller",
+        "pdfPages": [
+          182
+        ],
+        "printedPages": [
+          181
+        ]
+      },
+      "notes": [
+        "PL 5. Base speed 40 feet (fly, clumsy). Purchase DC is 0.25 times frame base DC. Cannot travel on land without another mode. Falls if speed drops below base speed."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 5,
+        "baseSpeedFeet": 40,
+        "movementMode": "fly, clumsy",
+        "framePriceFraction": 0.25
+      }
+    },
+    {
+      "id": "future.equipment.robotics-water-propeller",
+      "kind": "equipment",
+      "name": "Water Propeller",
+      "source": {
+        "section": "Water Propeller",
+        "pdfPages": [
+          182
+        ],
+        "printedPages": [
+          181
+        ]
+      },
+      "notes": [
+        "PL 5. Base speed 20 feet (swim). Purchase DC is 0.25 times frame base DC. Cannot travel on land without another mode."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 5,
+        "baseSpeedFeet": 20,
+        "movementMode": "swim",
+        "framePriceFraction": 0.25
+      }
+    },
+    {
+      "id": "future.equipment.robotics-rotor",
+      "kind": "equipment",
+      "name": "Rotor",
+      "source": {
+        "section": "Rotor",
+        "pdfPages": [
+          182
+        ],
+        "printedPages": [
+          181
+        ]
+      },
+      "notes": [
+        "PL 5. Base speed 30 feet (fly, poor). Purchase DC is 0.25 times frame base DC. May hover without falling."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 5,
+        "baseSpeedFeet": 30,
+        "movementMode": "fly, poor",
+        "framePriceFraction": 0.25
+      }
+    },
+    {
+      "id": "future.equipment.robotics-stationary",
+      "kind": "equipment",
+      "name": "Stationary",
+      "source": {
+        "section": "Stationary",
+        "pdfPages": [
+          182
+        ],
+        "printedPages": [
+          181
+        ]
+      },
+      "notes": [
+        "PL 5. Base speed 0 feet (none). Purchase DC is 0 times frame base DC. Fixed in place."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 5,
+        "baseSpeedFeet": 0,
+        "movementMode": "none",
+        "framePriceFraction": 0
+      }
+    },
+    {
+      "id": "future.equipment.robotics-track",
+      "kind": "equipment",
+      "name": "Track",
+      "source": {
+        "section": "Track",
+        "pdfPages": [
+          182
+        ],
+        "printedPages": [
+          181
+        ]
+      },
+      "notes": [
+        "PL 5. Base speed 10 feet (land). Purchase DC is 0.1 times frame base DC. Follows fixed track. A blockage stops it. Round purchase fraction down."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 5,
+        "baseSpeedFeet": 10,
+        "movementMode": "land",
+        "framePriceFraction": 0.1
+      }
+    },
+    {
+      "id": "future.equipment.robotics-treads",
+      "kind": "equipment",
+      "name": "Treads",
+      "source": {
+        "section": "Treads",
+        "pdfPages": [
+          182
+        ],
+        "printedPages": [
+          181
+        ]
+      },
+      "notes": [
+        "PL 5. Base speed 20 feet (land). Purchase DC is 0.25 times frame base DC. Handles shallow steps. Cannot use stairs, jump or swim."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 5,
+        "baseSpeedFeet": 20,
+        "movementMode": "land",
+        "framePriceFraction": 0.25
+      }
+    },
+    {
+      "id": "future.equipment.robotics-wheels",
+      "kind": "equipment",
+      "name": "Wheels",
+      "source": {
+        "section": "Wheels",
+        "pdfPages": [
+          182
+        ],
+        "printedPages": [
+          181
+        ]
+      },
+      "notes": [
+        "PL 5. Base speed 30 feet (land). Purchase DC is 0.5 times frame base DC. Half speed on poor surfaces. Cannot jump or swim."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 5,
+        "baseSpeedFeet": 30,
+        "movementMode": "land",
+        "framePriceFraction": 0.5
+      }
+    },
+    {
+      "id": "future.equipment.robotics-casters",
+      "kind": "equipment",
+      "name": "Casters",
+      "source": {
+        "section": "Casters",
+        "pdfPages": [
+          182
+        ],
+        "printedPages": [
+          181
+        ]
+      },
+      "notes": [
+        "PL 6. Base speed 20 feet (land). Purchase DC is 0.25 times frame base DC. Turns easily. Cannot jump or swim."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 6,
+        "baseSpeedFeet": 20,
+        "movementMode": "land",
+        "framePriceFraction": 0.25
+      }
+    },
+    {
+      "id": "future.equipment.robotics-pair-of-legs",
+      "kind": "equipment",
+      "name": "Pair of Legs",
+      "source": {
+        "section": "Pair of Legs",
+        "pdfPages": [
+          182
+        ],
+        "printedPages": [
+          181
+        ]
+      },
+      "notes": [
+        "PL 6. Base speed 20 feet (land). Purchase DC is 0.5 times frame base DC. Bipedal and can jump."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 6,
+        "baseSpeedFeet": 20,
+        "movementMode": "land",
+        "framePriceFraction": 0.5
+      }
+    },
+    {
+      "id": "future.equipment.robotics-thruster",
+      "kind": "equipment",
+      "name": "Thruster",
+      "source": {
+        "section": "Thruster",
+        "pdfPages": [
+          182
+        ],
+        "printedPages": [
+          181
+        ]
+      },
+      "notes": [
+        "PL 7. Base speed 30 feet (fly, poor). Purchase DC is 0.5 times frame base DC. Can hover."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 7,
+        "baseSpeedFeet": 30,
+        "movementMode": "fly, poor",
+        "framePriceFraction": 0.5
+      }
+    },
+    {
+      "id": "future.equipment.robotics-inductor",
+      "kind": "equipment",
+      "name": "Inductor",
+      "source": {
+        "section": "Inductor",
+        "pdfPages": [
+          182
+        ],
+        "printedPages": [
+          181
+        ]
+      },
+      "notes": [
+        "PL 8. Base speed 30 feet (hover). Purchase DC is 0.5 times frame base DC. Floats over liquids and cannot climb rapidly."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 8,
+        "baseSpeedFeet": 30,
+        "movementMode": "hover",
+        "framePriceFraction": 0.5
+      }
+    },
+    {
+      "id": "future.rule.robotics-manipulators",
+      "kind": "rule",
+      "name": "Manipulators",
+      "source": {
+        "section": "Manipulators",
+        "pdfPages": [
+          182,
+          183,
+          184
+        ],
+        "printedPages": [
+          181,
+          182,
+          183
+        ]
+      },
+      "notes": [
+        "A robot may have two manipulators at Medium or smaller, four at Large or eight at Huge or larger. Their size is usually two categories below the robot. Construct each in 24 hours using Craft (mechanical) DC 25, with −4 without tools, and a Wealth check. A mastercraft manipulator can be made with Mastercrafter."
+      ],
+      "effects": [],
+      "parameters": {
+        "craftDC": 25,
+        "hours": 24,
+        "manipulatorLimits": {
+          "mediumOrSmaller": 2,
+          "large": 4,
+          "hugeOrLarger": 8
+        }
+      }
+    },
+    {
+      "id": "future.table.robotics-manipulator-limit-by-frame-size",
+      "kind": "table",
+      "name": "Manipulator limit by frame size",
+      "source": {
+        "section": "Manipulator limit by frame size",
+        "pdfPages": [
+          182
+        ],
+        "printedPages": [
+          181
+        ]
+      },
+      "columns": [
+        "robotFrameSize",
+        "maxManipulators"
+      ],
+      "rows": [
+        {
+          "robotFrameSize": "Medium or smaller",
+          "maxManipulators": 2
+        },
+        {
+          "robotFrameSize": "Large",
+          "maxManipulators": 4
+        },
+        {
+          "robotFrameSize": "Huge or larger",
+          "maxManipulators": 8
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.table.robotics-table-10-6-manipulator-damage",
+      "kind": "table",
+      "name": "Table 10-6 — Manipulator Damage",
+      "source": {
+        "section": "Table 10-6 — Manipulator Damage",
+        "pdfPages": [
+          183
+        ],
+        "printedPages": [
+          182
+        ]
+      },
+      "columns": [
+        "manipulator",
+        "fine",
+        "diminutive",
+        "tiny",
+        "small",
+        "medium",
+        "large",
+        "huge",
+        "gargantuan",
+        "colossal"
+      ],
+      "rows": [
+        {
+          "manipulator": "Advanced hand",
+          "fine": null,
+          "diminutive": null,
+          "tiny": "1",
+          "small": "1d2",
+          "medium": "1d3",
+          "large": "1d4",
+          "huge": "1d6",
+          "gargantuan": "1d8",
+          "colossal": "2d6"
+        },
+        {
+          "manipulator": "Claw",
+          "fine": null,
+          "diminutive": "1",
+          "tiny": "1d2",
+          "small": "1d3",
+          "medium": "1d4",
+          "large": "1d6",
+          "huge": "1d8",
+          "gargantuan": "2d6",
+          "colossal": "2d8"
+        },
+        {
+          "manipulator": "Hand",
+          "fine": null,
+          "diminutive": null,
+          "tiny": "1",
+          "small": "1d2",
+          "medium": "1d3",
+          "large": "1d4",
+          "huge": "1d6",
+          "gargantuan": "1d8",
+          "colossal": "2d6"
+        },
+        {
+          "manipulator": "Jaws",
+          "fine": null,
+          "diminutive": "1",
+          "tiny": "1d2",
+          "small": "1d3",
+          "medium": "1d4",
+          "large": "1d6",
+          "huge": "1d8",
+          "gargantuan": "2d6",
+          "colossal": "2d8"
+        },
+        {
+          "manipulator": "Pincer",
+          "fine": null,
+          "diminutive": null,
+          "tiny": "1",
+          "small": "1d2",
+          "medium": "1d3",
+          "large": "1d4",
+          "huge": "1d6",
+          "gargantuan": "1d8",
+          "colossal": "2d6"
+        },
+        {
+          "manipulator": "Probe",
+          "fine": null,
+          "diminutive": null,
+          "tiny": null,
+          "small": "1",
+          "medium": "1d2",
+          "large": "1d3",
+          "huge": "1d4",
+          "gargantuan": "1d6",
+          "colossal": "1d8"
+        },
+        {
+          "manipulator": "Special-use gripper",
+          "fine": null,
+          "diminutive": null,
+          "tiny": "1",
+          "small": "1d2",
+          "medium": "1d3",
+          "large": "1d4",
+          "huge": "1d6",
+          "gargantuan": "1d8",
+          "colossal": "2d6"
+        },
+        {
+          "manipulator": "Task hand",
+          "fine": null,
+          "diminutive": null,
+          "tiny": "1",
+          "small": "1d2",
+          "medium": "1d3",
+          "large": "1d4",
+          "huge": "1d6",
+          "gargantuan": "1d8",
+          "colossal": "2d6"
+        }
+      ],
+      "notes": [
+        "¹ Advanced hands, hands, special-use grippers and task hands deal nonlethal damage only."
+      ]
+    },
+    {
+      "id": "future.equipment.robotics-advanced-hand",
+      "kind": "equipment",
+      "name": "Advanced hand",
+      "source": {
+        "section": "Advanced hand",
+        "pdfPages": [
+          184
+        ],
+        "printedPages": [
+          183
+        ]
+      },
+      "notes": [
+        "PL 7. Purchase DC 10 plus 0.25 times frame base DC. Nonlethal only. No manual dexterity penalty."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 7,
+        "basePurchaseDC": 10,
+        "framePriceFraction": 0.25
+      }
+    },
+    {
+      "id": "future.equipment.robotics-claw",
+      "kind": "equipment",
+      "name": "Claw",
+      "source": {
+        "section": "Claw",
+        "pdfPages": [
+          183
+        ],
+        "printedPages": [
+          182
+        ]
+      },
+      "notes": [
+        "PL 5. Purchase DC 10 plus 0.25 times frame base DC. Slashing or nonlethal bludgeoning. As pincer for manual tasks."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 5,
+        "basePurchaseDC": 10,
+        "framePriceFraction": 0.25
+      }
+    },
+    {
+      "id": "future.equipment.robotics-hand",
+      "kind": "equipment",
+      "name": "Hand",
+      "source": {
+        "section": "Hand",
+        "pdfPages": [
+          183,
+          184
+        ],
+        "printedPages": [
+          182,
+          183
+        ]
+      },
+      "notes": [
+        "PL 6. Purchase DC 10 plus 0.25 times frame base DC. Nonlethal only. −2 to manual dexterity tasks."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 6,
+        "basePurchaseDC": 10,
+        "framePriceFraction": 0.25
+      }
+    },
+    {
+      "id": "future.equipment.robotics-jaws",
+      "kind": "equipment",
+      "name": "Jaws",
+      "source": {
+        "section": "Jaws",
+        "pdfPages": [
+          183
+        ],
+        "printedPages": [
+          182
+        ]
+      },
+      "notes": [
+        "PL 5. Purchase DC 10 plus 0.25 times frame base DC. Lethal piercing. Only on frames modeled on creatures with bites."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 5,
+        "basePurchaseDC": 10,
+        "framePriceFraction": 0.25
+      }
+    },
+    {
+      "id": "future.equipment.robotics-pincer",
+      "kind": "equipment",
+      "name": "Pincer",
+      "source": {
+        "section": "Pincer",
+        "pdfPages": [
+          183
+        ],
+        "printedPages": [
+          182
+        ]
+      },
+      "notes": [
+        "PL 5. Purchase DC 5 plus 0.25 times frame base DC. Piercing or nonlethal bludgeoning. Manual dexterity may take −4 at GM discretion."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 5,
+        "basePurchaseDC": 5,
+        "framePriceFraction": 0.25
+      }
+    },
+    {
+      "id": "future.equipment.robotics-probe",
+      "kind": "equipment",
+      "name": "Probe",
+      "source": {
+        "section": "Probe",
+        "pdfPages": [
+          183
+        ],
+        "printedPages": [
+          182
+        ]
+      },
+      "notes": [
+        "PL 5. Purchase DC 5 plus 0.1 times frame base DC. Piercing or nonlethal bludgeoning. −4 when manipulating or lifting."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 5,
+        "basePurchaseDC": 5,
+        "framePriceFraction": 0.1
+      }
+    },
+    {
+      "id": "future.equipment.robotics-special-use-gripper",
+      "kind": "equipment",
+      "name": "Special-use gripper",
+      "source": {
+        "section": "Special-use gripper",
+        "pdfPages": [
+          183
+        ],
+        "printedPages": [
+          182
+        ]
+      },
+      "notes": [
+        "PL 5. Purchase DC 5 plus 0.1 times frame base DC. Nonlethal only. −4 on off-purpose manual strength or dexterity checks."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 5,
+        "basePurchaseDC": 5,
+        "framePriceFraction": 0.1
+      }
+    },
+    {
+      "id": "future.equipment.robotics-task-hand",
+      "kind": "equipment",
+      "name": "Task hand",
+      "source": {
+        "section": "Task hand",
+        "pdfPages": [
+          184
+        ],
+        "printedPages": [
+          183
+        ]
+      },
+      "notes": [
+        "PL 7. Purchase DC 10 plus 0.25 times frame base DC. Nonlethal only. +1 equipment on Climb, Craft, Demolitions, Disable Device, Drive, Escape Artist, Forgery, Pilot, Repair, Search, Sleight of Hand and Treat Injury. Two or more raise it to +2. GM may allow Perform."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 7,
+        "basePurchaseDC": 10,
+        "framePriceFraction": 0.25
+      }
+    },
+    {
+      "id": "future.rule.robotics-robot-armor-fitting",
+      "kind": "rule",
+      "name": "Robot armor fitting",
+      "source": {
+        "section": "Robot armor fitting",
+        "pdfPages": [
+          184
+        ],
+        "printedPages": [
+          183
+        ]
+      },
+      "notes": [
+        "Removable armor uses normal proficiency, Dexterity cap and penalties. Only one integrated armor may be fitted. Integrated armor with proper installation has no armor check penalty. Improper installation gives −10 to Balance, Climb, Escape Artist, Hide, Jump, Move Silently and Tumble. An armor speed penalty that reduces speed to zero prevents movement. Install using Craft (mechanical) DC 20. Hours by size: Colossal 24, Gargantuan 12, Huge 6, Large 3, Medium 2, Small 1, Tiny or smaller half an hour. Removing takes half the time and Repair DC 20. Liquid-state robots cannot wear armor."
+      ],
+      "effects": [],
+      "parameters": {
+        "installDC": 20,
+        "removeDC": 20,
+        "improperInstallPenalty": -10
+      }
+    },
+    {
+      "id": "future.equipment.robotics-integrated-alumisteel-armor",
+      "kind": "equipment",
+      "name": "Integrated Alumisteel Armor",
+      "source": {
+        "section": "Integrated Alumisteel Armor",
+        "pdfPages": [
+          184
+        ],
+        "printedPages": [
+          183
+        ]
+      },
+      "notes": [
+        "PL 5. Defense equipment bonus +5. Weight 0.25 times frame weight, rounded down. Speed modifier -5 feet. Purchase DC 10 + half base frame DC. Bioreplica excluded; all liquid-state frames excluded. Restriction none."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "robot.defense",
+          "value": 5,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.speedFeet",
+          "value": -5
+        }
+      ],
+      "parameters": {
+        "progressLevel": 5,
+        "weightFraction": 0.25,
+        "purchaseDCBase": 10,
+        "purchaseDCFrameFraction": 0.5,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.robotics-integrated-duraplastic-armor",
+      "kind": "equipment",
+      "name": "Integrated Duraplastic Armor",
+      "source": {
+        "section": "Integrated Duraplastic Armor",
+        "pdfPages": [
+          184
+        ],
+        "printedPages": [
+          183
+        ]
+      },
+      "notes": [
+        "PL 5. Defense equipment bonus +3. Weight 0.125 times frame weight, rounded down. Speed modifier +0 feet. Purchase DC 5 + half base frame DC. Bioreplica Medium or smaller excluded; all liquid-state frames excluded. Restriction none."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "robot.defense",
+          "value": 3,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.speedFeet",
+          "value": 0
+        }
+      ],
+      "parameters": {
+        "progressLevel": 5,
+        "weightFraction": 0.125,
+        "purchaseDCBase": 5,
+        "purchaseDCFrameFraction": 0.5,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.robotics-integrated-duralloy-armor",
+      "kind": "equipment",
+      "name": "Integrated Duralloy Armor",
+      "source": {
+        "section": "Integrated Duralloy Armor",
+        "pdfPages": [
+          184
+        ],
+        "printedPages": [
+          183
+        ]
+      },
+      "notes": [
+        "PL 6. Defense equipment bonus +8. Weight 0.5 times frame weight, rounded down. Speed modifier -10 feet. Purchase DC 10 + half base frame DC. Bioreplica excluded; all liquid-state frames excluded. Restriction none."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "robot.defense",
+          "value": 8,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.speedFeet",
+          "value": -10
+        }
+      ],
+      "parameters": {
+        "progressLevel": 6,
+        "weightFraction": 0.5,
+        "purchaseDCBase": 10,
+        "purchaseDCFrameFraction": 0.5,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.robotics-integrated-resilium-armor",
+      "kind": "equipment",
+      "name": "Integrated Resilium Armor",
+      "source": {
+        "section": "Integrated Resilium Armor",
+        "pdfPages": [
+          184,
+          185
+        ],
+        "printedPages": [
+          183,
+          184
+        ]
+      },
+      "notes": [
+        "PL 6. Defense equipment bonus +6. Weight 0.125 times frame weight, rounded down. Speed modifier +0 feet. Purchase DC 5 + half base frame DC. Bioreplica Medium or smaller excluded; all liquid-state frames excluded. Restriction none."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "robot.defense",
+          "value": 6,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.speedFeet",
+          "value": 0
+        }
+      ],
+      "parameters": {
+        "progressLevel": 6,
+        "weightFraction": 0.125,
+        "purchaseDCBase": 5,
+        "purchaseDCFrameFraction": 0.5,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.robotics-integrated-crystal-carbon-armor",
+      "kind": "equipment",
+      "name": "Integrated Crystal Carbon Armor",
+      "source": {
+        "section": "Integrated Crystal Carbon Armor",
+        "pdfPages": [
+          185
+        ],
+        "printedPages": [
+          184
+        ]
+      },
+      "notes": [
+        "PL 7. Defense equipment bonus +8. Weight 0.125 times frame weight, rounded down. Speed modifier +0 feet. Purchase DC 15 + half base frame DC. Bioreplica Medium or smaller excluded; all liquid-state frames excluded. Restriction Licensed (+1)."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "robot.defense",
+          "value": 8,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.speedFeet",
+          "value": 0
+        }
+      ],
+      "parameters": {
+        "progressLevel": 7,
+        "weightFraction": 0.125,
+        "purchaseDCBase": 15,
+        "purchaseDCFrameFraction": 0.5,
+        "restriction": "Licensed (+1)"
+      }
+    },
+    {
+      "id": "future.equipment.robotics-integrated-neovulcanium-armor",
+      "kind": "equipment",
+      "name": "Integrated Neovulcanium Armor",
+      "source": {
+        "section": "Integrated Neovulcanium Armor",
+        "pdfPages": [
+          185
+        ],
+        "printedPages": [
+          184
+        ]
+      },
+      "notes": [
+        "PL 7. Defense equipment bonus +7. Weight 0.25 times frame weight, rounded down. Speed modifier -5 feet. Purchase DC 10 + half base frame DC. Bioreplica excluded; all liquid-state frames excluded. Restriction none."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "robot.defense",
+          "value": 7,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.speedFeet",
+          "value": -5
+        }
+      ],
+      "parameters": {
+        "progressLevel": 7,
+        "weightFraction": 0.25,
+        "purchaseDCBase": 10,
+        "purchaseDCFrameFraction": 0.5,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.equipment.robotics-integrated-megatanium-armor",
+      "kind": "equipment",
+      "name": "Integrated Megatanium Armor",
+      "source": {
+        "section": "Integrated Megatanium Armor",
+        "pdfPages": [
+          185
+        ],
+        "printedPages": [
+          184
+        ]
+      },
+      "notes": [
+        "PL 8. Defense equipment bonus +10. Weight 0.25 times frame weight, rounded down. Speed modifier -5 feet. Purchase DC 10 + half base frame DC. Bioreplica excluded; all liquid-state frames excluded. Restriction Licensed (+1)."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "robot.defense",
+          "value": 10,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.speedFeet",
+          "value": -5
+        }
+      ],
+      "parameters": {
+        "progressLevel": 8,
+        "weightFraction": 0.25,
+        "purchaseDCBase": 10,
+        "purchaseDCFrameFraction": 0.5,
+        "restriction": "Licensed (+1)"
+      }
+    },
+    {
+      "id": "future.equipment.robotics-integrated-reactive-armor",
+      "kind": "equipment",
+      "name": "Integrated Reactive Armor",
+      "source": {
+        "section": "Integrated Reactive Armor",
+        "pdfPages": [
+          185
+        ],
+        "printedPages": [
+          184
+        ]
+      },
+      "notes": [
+        "PL 8. Defense equipment bonus +8. Weight 0.25 times frame weight, rounded down. Speed modifier -5 feet. Purchase DC 5 + half base frame DC. Biodroid and bioreplica excluded; all liquid-state frames excluded. Restriction none."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "robot.defense",
+          "value": 8,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.speedFeet",
+          "value": -5
+        }
+      ],
+      "parameters": {
+        "progressLevel": 8,
+        "weightFraction": 0.25,
+        "purchaseDCBase": 5,
+        "purchaseDCFrameFraction": 0.5,
+        "restriction": null
+      }
+    },
+    {
+      "id": "future.rule.robotics-sensor-requirements",
+      "kind": "rule",
+      "name": "Sensor requirements",
+      "source": {
+        "section": "Sensor requirements",
+        "pdfPages": [
+          185
+        ],
+        "printedPages": [
+          184
+        ]
+      },
+      "notes": [
+        "Without sight take −4 to skills and cannot use Spot. Without audio take −2 to skills and cannot use Listen. Without touch take −4 to Demolitions, Disable Device, Forgery and Repair. Missing smell and taste give no stated penalty. Construct a package using Craft (electronic) DC 30, 60 hours and a Wealth check. No electronic kit imposes −4."
+      ],
+      "effects": [],
+      "parameters": {
+        "craftDC": 30,
+        "hours": 60,
+        "withoutSightSkillModifier": -4,
+        "withoutAudioSkillModifier": -2,
+        "withoutTouchSkillModifier": -4
+      }
+    },
+    {
+      "id": "future.equipment.robotics-class-i-sensor-system",
+      "kind": "equipment",
+      "name": "Class I Sensor System",
+      "source": {
+        "section": "Class I Sensor System",
+        "pdfPages": [
+          185
+        ],
+        "printedPages": [
+          184
+        ]
+      },
+      "notes": [
+        "PL 5. Purchase DC 13. Audio and visual. −4 on manual sensor skills and −2 on other skills."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "robot.demolitions",
+          "value": -4
+        },
+        {
+          "op": "add",
+          "target": "robot.disableDevice",
+          "value": -4
+        },
+        {
+          "op": "add",
+          "target": "robot.forgery",
+          "value": -4
+        },
+        {
+          "op": "add",
+          "target": "robot.repair",
+          "value": -4
+        },
+        {
+          "op": "add",
+          "target": "robot.otherSkills",
+          "value": -2
+        }
+      ],
+      "parameters": {
+        "progressLevel": 5,
+        "purchaseDC": 13,
+        "darkvisionFeet": null
+      }
+    },
+    {
+      "id": "future.equipment.robotics-class-ii-sensor-system",
+      "kind": "equipment",
+      "name": "Class II Sensor System",
+      "source": {
+        "section": "Class II Sensor System",
+        "pdfPages": [
+          185
+        ],
+        "printedPages": [
+          184
+        ]
+      },
+      "notes": [
+        "PL 5. Purchase DC 15. Audio, olfactory and visual. −4 on manual sensor skills. The body text refers to Class I; this entry follows its Class II heading."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "robot.demolitions",
+          "value": -4
+        },
+        {
+          "op": "add",
+          "target": "robot.disableDevice",
+          "value": -4
+        },
+        {
+          "op": "add",
+          "target": "robot.forgery",
+          "value": -4
+        },
+        {
+          "op": "add",
+          "target": "robot.repair",
+          "value": -4
+        }
+      ],
+      "parameters": {
+        "progressLevel": 5,
+        "purchaseDC": 15,
+        "darkvisionFeet": null
+      }
+    },
+    {
+      "id": "future.equipment.robotics-class-iii-sensor-system",
+      "kind": "equipment",
+      "name": "Class III Sensor System",
+      "source": {
+        "section": "Class III Sensor System",
+        "pdfPages": [
+          185
+        ],
+        "printedPages": [
+          184
+        ]
+      },
+      "notes": [
+        "PL 5. Purchase DC 17. Audio, olfactory and visual. No skill penalties. The body text refers to Class I; this entry follows its Class III heading."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 5,
+        "purchaseDC": 17,
+        "darkvisionFeet": null
+      }
+    },
+    {
+      "id": "future.equipment.robotics-class-iv-sensor-system",
+      "kind": "equipment",
+      "name": "Class IV Sensor System",
+      "source": {
+        "section": "Class IV Sensor System",
+        "pdfPages": [
+          185,
+          186
+        ],
+        "printedPages": [
+          184,
+          185
+        ]
+      },
+      "notes": [
+        "PL 6. Purchase DC 17. Audio, olfactory, tactile and visual. +2 equipment on Listen and Spot."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "robot.listen",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.spot",
+          "value": 2,
+          "bonusType": "equipment"
+        }
+      ],
+      "parameters": {
+        "progressLevel": 6,
+        "purchaseDC": 17,
+        "darkvisionFeet": null
+      }
+    },
+    {
+      "id": "future.equipment.robotics-class-v-ladar-sensor-system",
+      "kind": "equipment",
+      "name": "Class V Ladar Sensor System",
+      "source": {
+        "section": "Class V Ladar Sensor System",
+        "pdfPages": [
+          186
+        ],
+        "printedPages": [
+          185
+        ]
+      },
+      "notes": [
+        "PL 6. Purchase DC 19. Audio, olfactory, tactile and visual. Ladar +4 Spot and +2 Listen. Darkvision 60 feet."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "robot.spot",
+          "value": 4,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.listen",
+          "value": 2,
+          "bonusType": "equipment"
+        }
+      ],
+      "parameters": {
+        "progressLevel": 6,
+        "purchaseDC": 19,
+        "darkvisionFeet": 60
+      }
+    },
+    {
+      "id": "future.equipment.robotics-class-v-sonar-sensor-system",
+      "kind": "equipment",
+      "name": "Class V Sonar Sensor System",
+      "source": {
+        "section": "Class V Sonar Sensor System",
+        "pdfPages": [
+          186
+        ],
+        "printedPages": [
+          185
+        ]
+      },
+      "notes": [
+        "PL 6. Purchase DC 19. Audio, olfactory, tactile and visual. Sonar +4 Listen and +2 Spot. Darkvision 60 feet."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "robot.spot",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.listen",
+          "value": 4,
+          "bonusType": "equipment"
+        }
+      ],
+      "parameters": {
+        "progressLevel": 6,
+        "purchaseDC": 19,
+        "darkvisionFeet": 60
+      }
+    },
+    {
+      "id": "future.equipment.robotics-class-vi-sensor-system",
+      "kind": "equipment",
+      "name": "Class VI Sensor System",
+      "source": {
+        "section": "Class VI Sensor System",
+        "pdfPages": [
+          186
+        ],
+        "printedPages": [
+          185
+        ]
+      },
+      "notes": [
+        "PL 6. Purchase DC 22. Audio, olfactory, tactile and visual. +2 Listen and Spot; +1 initiative. Darkvision 120 feet."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "robot.listen",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.spot",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.initiative",
+          "value": 1,
+          "bonusType": "equipment"
+        }
+      ],
+      "parameters": {
+        "progressLevel": 6,
+        "purchaseDC": 22,
+        "darkvisionFeet": 120
+      }
+    },
+    {
+      "id": "future.equipment.robotics-class-vii-sensor-system",
+      "kind": "equipment",
+      "name": "Class VII Sensor System",
+      "source": {
+        "section": "Class VII Sensor System",
+        "pdfPages": [
+          186
+        ],
+        "printedPages": [
+          185
+        ]
+      },
+      "notes": [
+        "PL 7. Purchase DC 22. Audio, olfactory, tactile and visual. +2 Listen, Search, Spot and initiative. Darkvision 120 feet."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "robot.listen",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.search",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.spot",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.initiative",
+          "value": 2,
+          "bonusType": "equipment"
+        }
+      ],
+      "parameters": {
+        "progressLevel": 7,
+        "purchaseDC": 22,
+        "darkvisionFeet": 120
+      }
+    },
+    {
+      "id": "future.equipment.robotics-class-viii-sensor-system",
+      "kind": "equipment",
+      "name": "Class VIII Sensor System",
+      "source": {
+        "section": "Class VIII Sensor System",
+        "pdfPages": [
+          186
+        ],
+        "printedPages": [
+          185
+        ]
+      },
+      "notes": [
+        "PL 7. Purchase DC 25. Audio, olfactory, tactile and visual. Scent plus +2 on the seven sensor skills and initiative. Darkvision 120 feet."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "robot.demolitions",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.disableDevice",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.forgery",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.repair",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.listen",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.search",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.spot",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.initiative",
+          "value": 2,
+          "bonusType": "equipment"
+        }
+      ],
+      "parameters": {
+        "progressLevel": 7,
+        "purchaseDC": 25,
+        "darkvisionFeet": 120
+      }
+    },
+    {
+      "id": "future.equipment.robotics-class-ix-sensor-system",
+      "kind": "equipment",
+      "name": "Class IX Sensor System",
+      "source": {
+        "section": "Class IX Sensor System",
+        "pdfPages": [
+          186
+        ],
+        "printedPages": [
+          185
+        ]
+      },
+      "notes": [
+        "PL 8. Purchase DC 26. Audio, olfactory, tactile and visual. Scent plus +2 on the seven sensor skills and +3 initiative. Darkvision 180 feet."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "robot.demolitions",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.disableDevice",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.forgery",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.repair",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.listen",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.search",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.spot",
+          "value": 2,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.initiative",
+          "value": 3,
+          "bonusType": "equipment"
+        }
+      ],
+      "parameters": {
+        "progressLevel": 8,
+        "purchaseDC": 26,
+        "darkvisionFeet": 180
+      }
+    },
+    {
+      "id": "future.equipment.robotics-nerve-web-sensor-system",
+      "kind": "equipment",
+      "name": "Nerve Web Sensor System",
+      "source": {
+        "section": "Nerve Web Sensor System",
+        "pdfPages": [
+          186
+        ],
+        "printedPages": [
+          185
+        ]
+      },
+      "notes": [
+        "PL 8. Purchase DC 28. Adds taste; scent, +4 on the seven sensor skills and +3 initiative. The prose in this entry calls the equipped unit Class IX. Darkvision 180 feet."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "robot.demolitions",
+          "value": 4,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.disableDevice",
+          "value": 4,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.forgery",
+          "value": 4,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.repair",
+          "value": 4,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.listen",
+          "value": 4,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.search",
+          "value": 4,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.spot",
+          "value": 4,
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "robot.initiative",
+          "value": 3,
+          "bonusType": "equipment"
+        }
+      ],
+      "parameters": {
+        "progressLevel": 8,
+        "purchaseDC": 28,
+        "darkvisionFeet": 180
+      }
+    },
+    {
+      "id": "future.rule.robotics-sidebar-programming-vs-artificial-intelligence",
+      "kind": "rule",
+      "name": "Sidebar — Programming vs. Artificial Intelligence",
+      "source": {
+        "section": "Sidebar — Programming vs. Artificial Intelligence",
+        "pdfPages": [
+          186
+        ],
+        "printedPages": [
+          185
+        ]
+      },
+      "notes": [
+        "PL 5 processors act within programmed conditions. PL 6 neural networks can learn and make autonomous decisions. PL 7 AI can plan, create and imitate independent behavior."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.rule.robotics-skill-software",
+      "kind": "rule",
+      "name": "Skill software",
+      "source": {
+        "section": "Skill software",
+        "pdfPages": [
+          186,
+          187
+        ],
+        "printedPages": [
+          185,
+          186
+        ]
+      },
+      "notes": [
+        "Program up to the creator’s ranks in the skill. Buy components and spend 12 hours, then Computer Use DC 20 + installed ranks. Installed skills become class skills. Software can survive destruction except a skill web."
+      ],
+      "effects": [],
+      "parameters": {
+        "hours": 12,
+        "computerUseDCBase": 20
+      }
+    },
+    {
+      "id": "future.rule.robotics-sidebar-heroic-droids-with-skill-or-feat-software",
+      "kind": "rule",
+      "name": "Sidebar — Heroic droids with skill or feat software",
+      "source": {
+        "section": "Sidebar — Heroic droids with skill or feat software",
+        "pdfPages": [
+          187
+        ],
+        "printedPages": [
+          186
+        ]
+      },
+      "notes": [
+        "With GM permission, heroic robots can use software. Installing skill software removes all class-earned skills and bars future class skill points. Installing feat software removes all class-earned feats and bars future feats from level advancement."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.robotics-skill-chip",
+      "kind": "equipment",
+      "name": "Skill chip",
+      "source": {
+        "section": "Skill chip",
+        "pdfPages": [
+          187
+        ],
+        "printedPages": [
+          186
+        ]
+      },
+      "notes": [
+        "PL 5. Up to eight ranks in one of Computer Use, Demolitions, Disable Device, Listen, Repair, Search or Spot. Multiple chips allowed, with no skill synergy. Reprogram in 12 hours with DC 20 plus ranks. Techies and Technosavants can reprogram it in one hour and raise its capacity to their own ranks. Purchase DC 4 + ranks."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 5,
+        "purchaseDCExpression": "4 + ranks"
+      }
+    },
+    {
+      "id": "future.equipment.robotics-language-chip",
+      "kind": "equipment",
+      "name": "Language chip",
+      "source": {
+        "section": "Language chip",
+        "pdfPages": [
+          187
+        ],
+        "printedPages": [
+          186
+        ]
+      },
+      "notes": [
+        "PL 6. Read, write and speak one language. Purchase DC 12."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 6,
+        "purchaseDCExpression": "12"
+      }
+    },
+    {
+      "id": "future.equipment.robotics-skill-progit",
+      "kind": "equipment",
+      "name": "Skill progit",
+      "source": {
+        "section": "Skill progit",
+        "pdfPages": [
+          187
+        ],
+        "printedPages": [
+          186
+        ]
+      },
+      "notes": [
+        "PL 6. One skill with typically four, eight or twelve ranks. Multiple progits allowed without skill synergy. Reprogram in 12 hours with DC 20 plus ranks. Purchase DC 3 × ranks."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 6,
+        "purchaseDCExpression": "3 × ranks"
+      }
+    },
+    {
+      "id": "future.equipment.robotics-skill-net",
+      "kind": "equipment",
+      "name": "Skill net",
+      "source": {
+        "section": "Skill net",
+        "pdfPages": [
+          187
+        ],
+        "printedPages": [
+          186
+        ]
+      },
+      "notes": [
+        "PL 7. Up to four skills at creator’s ranks; factory nets give four, eight or twelve ranks each. Allows synergy. Reprogram one skill at a time in one hour with DC 20 plus ranks. Purchase DC 18, 21, 23 for four skills at four, eight or twelve ranks each."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 7,
+        "purchaseDCExpression": "18, 21, 23 for four skills at four, eight or twelve ranks each"
+      }
+    },
+    {
+      "id": "future.equipment.robotics-skill-web",
+      "kind": "equipment",
+      "name": "Skill web",
+      "source": {
+        "section": "Skill web",
+        "pdfPages": [
+          187
+        ],
+        "printedPages": [
+          186
+        ]
+      },
+      "notes": [
+        "PL 8. Ordinary robot class levels grant skill points and synergy. Advancement alone alters skills; destruction destroys web. Purchase DC Half frame base DC."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 8,
+        "purchaseDCExpression": "Half frame base DC"
+      }
+    },
+    {
+      "id": "future.equipment.robotics-feat-progit",
+      "kind": "equipment",
+      "name": "Feat progit",
+      "source": {
+        "section": "Feat progit",
+        "pdfPages": [
+          187
+        ],
+        "printedPages": [
+          186
+        ]
+      },
+      "notes": [
+        "PL 6. One feat. Maximum total progits/installed feats is 1 + one-third HD rounded down. Reprogram in 12 hours with Computer Use DC 30. Purchase DC 20."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 6,
+        "purchaseDCExpression": "20"
+      }
+    },
+    {
+      "id": "future.equipment.robotics-feat-net",
+      "kind": "equipment",
+      "name": "Feat net",
+      "source": {
+        "section": "Feat net",
+        "pdfPages": [
+          188
+        ],
+        "printedPages": [
+          187
+        ]
+      },
+      "notes": [
+        "PL 7. Up to four feats in a single purchase. All installed feats together limited to 1 + one-third HD rounded down. Reprogram one feat in 12 hours with Computer Use DC 30. Purchase DC 15/17/19/20 for one/two/three/four feats."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 7,
+        "purchaseDCExpression": "15/17/19/20 for one/two/three/four feats"
+      }
+    },
+    {
+      "id": "future.equipment.robotics-feat-web",
+      "kind": "equipment",
+      "name": "Feat web",
+      "source": {
+        "section": "Feat web",
+        "pdfPages": [
+          188
+        ],
+        "printedPages": [
+          187
+        ]
+      },
+      "notes": [
+        "PL 8. Ordinary class advancement grants feats. Only advancement can change the feats, and the web is destroyed with the robot. Purchase DC 10 + half frame base DC."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 8,
+        "purchaseDCExpression": "10 + half frame base DC"
+      }
+    },
+    {
+      "id": "future.rule.robotics-feat-software",
+      "kind": "rule",
+      "name": "Feat software",
+      "source": {
+        "section": "Feat software",
+        "pdfPages": [
+          187,
+          188
+        ],
+        "printedPages": [
+          186,
+          187
+        ]
+      },
+      "notes": [
+        "The programmer must have the feat, purchase components, work 12 hours and make Computer Use DC 30. The robot must also satisfy the feat’s prerequisites. Software other than a web can survive frame destruction."
+      ],
+      "effects": [],
+      "parameters": {
+        "hours": 12,
+        "computerUseDC": 30
+      }
+    },
+    {
+      "id": "future.rule.robotics-ability-upgrades",
+      "kind": "rule",
+      "name": "Ability upgrades",
+      "source": {
+        "section": "Ability upgrades",
+        "pdfPages": [
+          188
+        ],
+        "printedPages": [
+          187
+        ]
+      },
+      "notes": [
+        "Multiple upgrades to an ability are allowed. No Constitution upgrades or Intelligence upgrades for an unintelligent armature or biomorph. Physical upgrades require a facility, 24 hours, Wealth and Craft (mechanical) DC 25, at −4 without tools. Mental upgrades require Wealth, one hour and Computer Use DC 30."
+      ],
+      "effects": [],
+      "parameters": {
+        "physicalHours": 24,
+        "physicalCraftDC": 25,
+        "mentalHours": 1,
+        "mentalComputerUseDC": 30
+      }
+    },
+    {
+      "id": "future.equipment.robotics-strength-upgrade",
+      "kind": "equipment",
+      "name": "Strength upgrade",
+      "source": {
+        "section": "Strength upgrade",
+        "pdfPages": [
+          188
+        ],
+        "printedPages": [
+          187
+        ]
+      },
+      "notes": [
+        "PL 5. +2 Strength. Purchase DC 5 plus half the frame’s base DC plus the prior Strength modifier."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "robot.ability.str",
+          "value": 2
+        }
+      ],
+      "parameters": {
+        "progressLevel": 5,
+        "purchaseDCBase": 5,
+        "framePriceFraction": 0.5
+      }
+    },
+    {
+      "id": "future.equipment.robotics-dexterity-upgrade",
+      "kind": "equipment",
+      "name": "Dexterity upgrade",
+      "source": {
+        "section": "Dexterity upgrade",
+        "pdfPages": [
+          188
+        ],
+        "printedPages": [
+          187
+        ]
+      },
+      "notes": [
+        "PL 6. +2 Dexterity. Purchase DC 5 plus half the frame’s base DC plus the prior Dexterity modifier."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "robot.ability.dex",
+          "value": 2
+        }
+      ],
+      "parameters": {
+        "progressLevel": 6,
+        "purchaseDCBase": 5,
+        "framePriceFraction": 0.5
+      }
+    },
+    {
+      "id": "future.equipment.robotics-intelligence-upgrade",
+      "kind": "equipment",
+      "name": "Intelligence upgrade",
+      "source": {
+        "section": "Intelligence upgrade",
+        "pdfPages": [
+          188
+        ],
+        "printedPages": [
+          187
+        ]
+      },
+      "notes": [
+        "PL 6. +2 Intelligence. Purchase DC 10 plus half the frame’s base DC plus the prior Intelligence modifier."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "robot.ability.int",
+          "value": 2
+        }
+      ],
+      "parameters": {
+        "progressLevel": 6,
+        "purchaseDCBase": 10,
+        "framePriceFraction": 0.5
+      }
+    },
+    {
+      "id": "future.equipment.robotics-charisma-upgrade",
+      "kind": "equipment",
+      "name": "Charisma upgrade",
+      "source": {
+        "section": "Charisma upgrade",
+        "pdfPages": [
+          188
+        ],
+        "printedPages": [
+          187
+        ]
+      },
+      "notes": [
+        "PL 7. +2 Charisma. Purchase DC 10 plus half the frame’s base DC plus the prior Charisma modifier."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "robot.ability.cha",
+          "value": 2
+        }
+      ],
+      "parameters": {
+        "progressLevel": 7,
+        "purchaseDCBase": 10,
+        "framePriceFraction": 0.5
+      }
+    },
+    {
+      "id": "future.equipment.robotics-wisdom-upgrade",
+      "kind": "equipment",
+      "name": "Wisdom upgrade",
+      "source": {
+        "section": "Wisdom upgrade",
+        "pdfPages": [
+          188
+        ],
+        "printedPages": [
+          187
+        ]
+      },
+      "notes": [
+        "PL 7. +2 Wisdom. Purchase DC 10 plus half the frame’s base DC plus the prior Wisdom modifier."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "robot.ability.wis",
+          "value": 2
+        }
+      ],
+      "parameters": {
+        "progressLevel": 7,
+        "purchaseDCBase": 10,
+        "framePriceFraction": 0.5
+      }
+    },
+    {
+      "id": "future.rule.robotics-accessories-and-installation",
+      "kind": "rule",
+      "name": "Accessories and installation",
+      "source": {
+        "section": "Accessories and installation",
+        "pdfPages": [
+          188
+        ],
+        "printedPages": [
+          187
+        ]
+      },
+      "notes": [
+        "Acquire components via Wealth and build an accessory in 24 hours with Craft (mechanical) DC 25. Install with Craft (mechanical) DC 15 in one hour in a facility or six hours without one. Missing tools impose −4. An accessory is generally two size categories smaller than its frame."
+      ],
+      "effects": [],
+      "parameters": {
+        "buildDC": 25,
+        "buildHours": 24,
+        "installDC": 15,
+        "installHoursWithFacility": 1,
+        "installHoursWithoutFacility": 6
+      }
+    },
+    {
+      "id": "future.equipment.robotics-av-recorder",
+      "kind": "equipment",
+      "name": "AV Recorder",
+      "source": {
+        "section": "AV Recorder",
+        "pdfPages": [
+          188
+        ],
+        "printedPages": [
+          187
+        ]
+      },
+      "notes": [
+        "PL 5. Purchase DC 13. Record up to eight hours through video and audio sensors."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 5,
+        "purchaseDC": 13,
+        "hours": 8
+      }
+    },
+    {
+      "id": "future.equipment.robotics-av-transmitter",
+      "kind": "equipment",
+      "name": "AV Transmitter",
+      "source": {
+        "section": "AV Transmitter",
+        "pdfPages": [
+          189
+        ],
+        "printedPages": [
+          188
+        ]
+      },
+      "notes": [
+        "PL 5. Purchase DC 16. Transmits sight and sound up to 1,000 feet without allowing control."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 5,
+        "purchaseDC": 16,
+        "rangeFeet": 1000
+      }
+    },
+    {
+      "id": "future.equipment.robotics-fire-extinguisher",
+      "kind": "equipment",
+      "name": "Fire extinguisher",
+      "source": {
+        "section": "Fire extinguisher",
+        "pdfPages": [
+          189
+        ],
+        "printedPages": [
+          188
+        ]
+      },
+      "notes": [
+        "PL 5. Purchase DC 5 + quarter frame base DC. Small or larger. A move action extinguishes a 10-foot square. Shots from Small to Colossal are 2, 4, 8, 16, 32 and 64."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 5,
+        "purchaseDC": "5 + quarter frame base DC",
+        "shotsBySize": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ]
+      }
+    },
+    {
+      "id": "future.equipment.robotics-integrated-cell-phone",
+      "kind": "equipment",
+      "name": "Integrated cell phone",
+      "source": {
+        "section": "Integrated cell phone",
+        "pdfPages": [
+          189
+        ],
+        "printedPages": [
+          188
+        ]
+      },
+      "notes": [
+        "PL 5. Purchase DC 11. Operate the phone without manipulators."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 5,
+        "purchaseDC": 11
+      }
+    },
+    {
+      "id": "future.equipment.robotics-loading-mechanism",
+      "kind": "equipment",
+      "name": "Loading mechanism",
+      "source": {
+        "section": "Loading mechanism",
+        "pdfPages": [
+          189
+        ],
+        "printedPages": [
+          188
+        ]
+      },
+      "notes": [
+        "PL 5. Purchase DC 12. Full-round reload for one handheld weapon using supported magazines, speed-loaders, grenades, tanks or cells. Carries three reloads. Ammunition separate."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 5,
+        "purchaseDC": 12,
+        "reloads": 3
+      }
+    },
+    {
+      "id": "future.equipment.robotics-remote-control-unit",
+      "kind": "equipment",
+      "name": "Remote control unit",
+      "source": {
+        "section": "Remote control unit",
+        "pdfPages": [
+          189
+        ],
+        "printedPages": [
+          188
+        ]
+      },
+      "notes": [
+        "PL 5. Purchase DC 15. Requires matching-frequency AV transmitter and robolink. Activation or deactivation is attack or move action; moving, attacking or a skill check is a full-round action for the operator."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 5,
+        "purchaseDC": 15
+      }
+    },
+    {
+      "id": "future.equipment.robotics-robolink",
+      "kind": "equipment",
+      "name": "Robolink",
+      "source": {
+        "section": "Robolink",
+        "pdfPages": [
+          189
+        ],
+        "printedPages": [
+          188
+        ]
+      },
+      "notes": [
+        "PL 5. Purchase DC 16. Allows a remote control unit to control a robot lacking Intelligence at up to 1,000 feet."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 5,
+        "purchaseDC": 16,
+        "rangeFeet": 1000
+      }
+    },
+    {
+      "id": "future.equipment.robotics-tool-mount",
+      "kind": "equipment",
+      "name": "Tool mount",
+      "source": {
+        "section": "Tool mount",
+        "pdfPages": [
+          189
+        ],
+        "printedPages": [
+          188
+        ]
+      },
+      "notes": [
+        "PL 5. Purchase DC 1 + tool DC. One tool up to one size category larger than frame. The mount supplies power; liquid-state frames excluded."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 5,
+        "purchaseDC": "1 + tool DC"
+      }
+    },
+    {
+      "id": "future.equipment.robotics-vocalizer",
+      "kind": "equipment",
+      "name": "Vocalizer",
+      "source": {
+        "section": "Vocalizer",
+        "pdfPages": [
+          189
+        ],
+        "printedPages": [
+          188
+        ]
+      },
+      "notes": [
+        "PL 5. Purchase DC 10. Speak a language already known through class skills or software."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 5,
+        "purchaseDC": 10
+      }
+    },
+    {
+      "id": "future.equipment.robotics-integrated-videophone",
+      "kind": "equipment",
+      "name": "Integrated videophone",
+      "source": {
+        "section": "Integrated videophone",
+        "pdfPages": [
+          190
+        ],
+        "printedPages": [
+          189
+        ]
+      },
+      "notes": [
+        "PL 6. Purchase DC 14. Makes and receives calls without manipulators. Reset camera view in one hour with Repair DC 15."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 6,
+        "purchaseDC": 14,
+        "resetRepairDC": 15
+      }
+    },
+    {
+      "id": "future.equipment.robotics-magnetic-feet",
+      "kind": "equipment",
+      "name": "Magnetic feet",
+      "source": {
+        "section": "Magnetic feet",
+        "pdfPages": [
+          190
+        ],
+        "printedPages": [
+          189
+        ]
+      },
+      "notes": [
+        "PL 6. Purchase DC 12. Climb speed 20 feet on ferrous surfaces without Climb checks."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 6,
+        "purchaseDC": 12,
+        "climbSpeedFeet": 20
+      }
+    },
+    {
+      "id": "future.equipment.robotics-survivor-array",
+      "kind": "equipment",
+      "name": "Survivor array",
+      "source": {
+        "section": "Survivor array",
+        "pdfPages": [
+          190
+        ],
+        "printedPages": [
+          189
+        ]
+      },
+      "notes": [
+        "PL 6. Purchase DC 15 + half frame base DC. Licensed (+1). +10 equipment Navigate and +10 feet base speed. Ignore abnormal gravity penalties, gain pressure and corrosion protection and resistance 10 to acid, cold, electricity and fire. Gain darkvision 60 feet or extend existing range by 60."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 6,
+        "purchaseDC": "15 + half frame base DC",
+        "navigateBonus": 10,
+        "speedBonusFeet": 10,
+        "resistance": 10,
+        "darkvisionBonusFeet": 60
+      }
+    },
+    {
+      "id": "future.equipment.robotics-holo-screen",
+      "kind": "equipment",
+      "name": "Holo screen",
+      "source": {
+        "section": "Holo screen",
+        "pdfPages": [
+          190,
+          191
+        ],
+        "printedPages": [
+          189,
+          190
+        ]
+      },
+      "notes": [
+        "PL 7. Purchase DC 28. Licensed (+1). Project a comparable-size disguise that moves with the robot. Attacks against the robot treat it as having 20% concealment."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 7,
+        "purchaseDC": 28,
+        "concealment": 0.2
+      }
+    },
+    {
+      "id": "future.equipment.robotics-inertial-inhibitor",
+      "kind": "equipment",
+      "name": "Inertial inhibitor",
+      "source": {
+        "section": "Inertial inhibitor",
+        "pdfPages": [
+          191
+        ],
+        "printedPages": [
+          190
+        ]
+      },
+      "notes": [
+        "PL 7. Purchase DC 29. Military (+3). Damage reduction 5/energy. Energy includes acid, cold, electricity, fire and sonic damage."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 7,
+        "purchaseDC": 29,
+        "damageReduction": 5
+      }
+    },
+    {
+      "id": "future.equipment.robotics-polyvox",
+      "kind": "equipment",
+      "name": "Polyvox",
+      "source": {
+        "section": "Polyvox",
+        "pdfPages": [
+          191
+        ],
+        "printedPages": [
+          190
+        ]
+      },
+      "notes": [
+        "PL 7. Purchase DC 17. Translate audible language into known language or binary. It grants no spoken-language knowledge."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 7,
+        "purchaseDC": 17
+      }
+    },
+    {
+      "id": "future.equipment.robotics-self-repair-unit",
+      "kind": "equipment",
+      "name": "Self-repair unit",
+      "source": {
+        "section": "Self-repair unit",
+        "pdfPages": [
+          191
+        ],
+        "printedPages": [
+          190
+        ]
+      },
+      "notes": [
+        "PL 7. Purchase DC 25. Licensed (+1). Repair self for 1d10 damage after one hour without a check."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 7,
+        "purchaseDC": 25,
+        "healing": "1d10",
+        "hours": 1
+      }
+    },
+    {
+      "id": "future.equipment.robotics-photon-screen",
+      "kind": "equipment",
+      "name": "Photon screen",
+      "source": {
+        "section": "Photon screen",
+        "pdfPages": [
+          191
+        ],
+        "printedPages": [
+          190
+        ]
+      },
+      "notes": [
+        "PL 8. Purchase DC 33. Restricted (+2). Invisibility includes carried gear. Hide +40 still or +20 moving. Spot the robot at DC 40 still or DC 20 moving when it is not attempting to hide. Attacks have 50% concealment even after pinpointing."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 8,
+        "purchaseDC": 33,
+        "hideStationary": 40,
+        "hideMoving": 20,
+        "spotStationary": 40,
+        "spotMoving": 20,
+        "concealment": 0.5
+      }
+    },
+    {
+      "id": "future.equipment.robotics-robot-repair-unit",
+      "kind": "equipment",
+      "name": "Robot repair unit",
+      "source": {
+        "section": "Robot repair unit",
+        "pdfPages": [
+          191
+        ],
+        "printedPages": [
+          190
+        ]
+      },
+      "notes": [
+        "PL 8. Purchase DC 28. Licensed (+1). Full-round action repairs self or adjacent robot for 1d10 without a check."
+      ],
+      "effects": [],
+      "parameters": {
+        "progressLevel": 8,
+        "purchaseDC": 28,
+        "healing": "1d10"
+      }
+    },
+    {
+      "id": "future.table.robotics-table-10-7-internal-storage-units",
+      "kind": "table",
+      "name": "Table 10-7 — Internal Storage Units",
+      "source": {
+        "section": "Table 10-7 — Internal Storage Units",
+        "pdfPages": [
+          189
+        ],
+        "printedPages": [
+          188
+        ]
+      },
+      "columns": [
+        "size",
+        "maximumPounds",
+        "purchaseDC"
+      ],
+      "rows": [
+        {
+          "size": "Small",
+          "maximumPounds": 10,
+          "purchaseDC": 6
+        },
+        {
+          "size": "Medium",
+          "maximumPounds": 20,
+          "purchaseDC": 8
+        },
+        {
+          "size": "Large",
+          "maximumPounds": 40,
+          "purchaseDC": 10
+        },
+        {
+          "size": "Huge",
+          "maximumPounds": 120,
+          "purchaseDC": 13
+        },
+        {
+          "size": "Gargantuan",
+          "maximumPounds": 360,
+          "purchaseDC": 17
+        },
+        {
+          "size": "Colossal",
+          "maximumPounds": 1000,
+          "purchaseDC": 22
+        }
+      ],
+      "notes": [
+        "Unrestricted PL 5 storage holds objects at least two size categories smaller than the frame."
+      ]
+    },
+    {
+      "id": "future.rule.robotics-weapon-mount",
+      "kind": "rule",
+      "name": "Weapon mount",
+      "source": {
+        "section": "Weapon mount",
+        "pdfPages": [
+          189,
+          190
+        ],
+        "printedPages": [
+          188,
+          189
+        ]
+      },
+      "notes": [
+        "PL 5, unrestricted. Fixed mounts on Diminutive or larger non-liquid frames carry a weapon through one size larger than the frame. Mount costs exclude the weapon and ammunition. Mounted and handheld weapons are separate configurations."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.rule.robotics-sidebar-robot-weapon-rules",
+      "kind": "rule",
+      "name": "Sidebar — Robot Weapon Rules",
+      "source": {
+        "section": "Sidebar — Robot Weapon Rules",
+        "pdfPages": [
+          190
+        ],
+        "printedPages": [
+          189
+        ]
+      },
+      "notes": [
+        "In a round, choose either natural manipulators, handheld weapons, or mounted weapons. Natural manipulator attacks do not provoke. Apply normal two-weapon penalties to handheld attacks. Choose one primary mounted attack; additional mounted attacks take −5. Mounted ranged attacks provoke."
+      ],
+      "effects": [],
+      "parameters": {
+        "secondaryMountedAttackModifier": -5
+      }
+    },
+    {
+      "id": "future.table.robotics-table-10-8-robot-weapon-mounts",
+      "kind": "table",
+      "name": "Table 10-8 — Robot Weapon Mounts",
+      "source": {
+        "section": "Table 10-8 — Robot Weapon Mounts",
+        "pdfPages": [
+          190
+        ],
+        "printedPages": [
+          189
+        ]
+      },
+      "columns": [
+        "size",
+        "maximumMounts",
+        "purchaseDCPerMount"
+      ],
+      "rows": [
+        {
+          "size": "Diminutive or Tiny",
+          "maximumMounts": 1,
+          "purchaseDCPerMount": 4
+        },
+        {
+          "size": "Small or Medium",
+          "maximumMounts": 2,
+          "purchaseDCPerMount": 6
+        },
+        {
+          "size": "Large",
+          "maximumMounts": 3,
+          "purchaseDCPerMount": 8
+        },
+        {
+          "size": "Huge",
+          "maximumMounts": 4,
+          "purchaseDCPerMount": 10
+        },
+        {
+          "size": "Gargantuan",
+          "maximumMounts": 5,
+          "purchaseDCPerMount": 12
+        },
+        {
+          "size": "Colossal",
+          "maximumMounts": 6,
+          "purchaseDCPerMount": 14
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.rule.robotics-self-destruct-system",
+      "kind": "rule",
+      "name": "Self-destruct system",
+      "source": {
+        "section": "Self-destruct system",
+        "pdfPages": [
+          190
+        ],
+        "printedPages": [
+          189
+        ]
+      },
+      "notes": [
+        "PL 6, Military (+3). Install with Demolitions DC 20 instead of Craft. Failure by 10 or more destroys the robot. Defaults to triggering at 0 HP; Demolitions DC 30 modifies threshold. The explosion destroys the unit and salvageable parts and deals slashing damage to adjacent creatures. Reflex DC 10 + half robot HD halves damage."
+      ],
+      "effects": [],
+      "parameters": {
+        "installDemolitionsDC": 20,
+        "modifyDemolitionsDC": 30,
+        "defaultThresholdHitPoints": 0
+      }
+    },
+    {
+      "id": "future.table.robotics-table-10-9-robot-self-destruct-systems",
+      "kind": "table",
+      "name": "Table 10-9 — Robot Self-Destruct Systems",
+      "source": {
+        "section": "Table 10-9 — Robot Self-Destruct Systems",
+        "pdfPages": [
+          190
+        ],
+        "printedPages": [
+          189
+        ]
+      },
+      "columns": [
+        "size",
+        "adjacentSlashingDamage",
+        "purchaseDC"
+      ],
+      "rows": [
+        {
+          "size": "Colossal",
+          "adjacentSlashingDamage": "12d6",
+          "purchaseDC": 27
+        },
+        {
+          "size": "Gargantuan",
+          "adjacentSlashingDamage": "9d6",
+          "purchaseDC": 24
+        },
+        {
+          "size": "Huge",
+          "adjacentSlashingDamage": "6d6",
+          "purchaseDC": 21
+        },
+        {
+          "size": "Large",
+          "adjacentSlashingDamage": "4d6",
+          "purchaseDC": 19
+        },
+        {
+          "size": "Medium",
+          "adjacentSlashingDamage": "2d6",
+          "purchaseDC": 17
+        },
+        {
+          "size": "Small",
+          "adjacentSlashingDamage": "1d6",
+          "purchaseDC": 16
+        },
+        {
+          "size": "Tiny",
+          "adjacentSlashingDamage": null,
+          "purchaseDC": 15
+        },
+        {
+          "size": "Diminutive",
+          "adjacentSlashingDamage": null,
+          "purchaseDC": 15
+        },
+        {
+          "size": "Fine",
+          "adjacentSlashingDamage": null,
+          "purchaseDC": 15
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.rule.robotics-sidebar-a-robot-s-total-purchase-dc",
+      "kind": "rule",
+      "name": "Sidebar — A Robot’s Total Purchase DC",
+      "source": {
+        "section": "Sidebar — A Robot’s Total Purchase DC",
+        "pdfPages": [
+          192
+        ],
+        "printedPages": [
+          191
+        ]
+      },
+      "notes": [
+        "Translate each separately purchased component’s DC to dollars using Table 7-16. Add the amounts and convert the total back to purchase DC. The printed worked Large biomorph totals $25,870, yielding DC 29."
+      ],
+      "effects": [],
+      "parameters": {
+        "exampleDollars": 25870,
+        "examplePurchaseDC": 29
+      }
+    },
+    {
+      "id": "future.rule.robotics-purchasable-sample-robots",
+      "kind": "rule",
+      "name": "Purchasable sample robots",
+      "source": {
+        "section": "Purchasable sample robots",
+        "pdfPages": [
+          191,
+          192
+        ],
+        "printedPages": [
+          190,
+          191
+        ]
+      },
+      "notes": [
+        "The Spot security robot (PL 6) is purchase DC 27, Licensed (+1). It has a walking biomorph frame, jaws, Resilium, Class IV sensors and a vocalizer. The APE police robot (PL 6) is DC 34, Military (+3), with a bipedal biodroid frame, Duralloy, Class V ladar, magnetic feet and two weapon mounts. The Nuyu replacement robot (PL 7) is DC 32, Restricted (+2), with a bipedal bioreplica frame, Class VII sensors, advanced hands, integrated cell phone, self-destruct, self-repair and vocalizer. Their nonhero encounter stat blocks are outside the player-character rules."
+      ],
+      "effects": [],
+      "parameters": {
+        "spotPurchaseDC": 27,
+        "apePurchaseDC": 34,
+        "nuyuPurchaseDC": 32
+      }
+    }
+  ]
+}

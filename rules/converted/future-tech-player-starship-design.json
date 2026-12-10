@@ -1,0 +1,1225 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - D20 Future Tech.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Player starship design on physical PDF 33–39, through the system patrol craft example."
+  },
+  "records": [
+    {
+      "id": "future-tech.rule.starship-design-sequence",
+      "name": "Design sequence",
+      "kind": "rule",
+      "source": {
+        "section": "Design sequence",
+        "pdfPages": [
+          33,
+          34
+        ],
+        "printedPages": [
+          32,
+          33
+        ]
+      },
+      "notes": [
+        "Start with the ship’s role and progress level. Apply a template when an existing hull fits that role. Design a new hull if the intended role calls for a new ship type.",
+        "1. Choose ship type and size.\n2. Set superstructure.\n3. Choose armor.\n4. Select a power core.\n5. Determine crew requirements.\n6. Set passenger capacity.\n7. Account for life support.\n8. Set cargo capacity.\n9. Plan hangar bays.\n10. Choose engines.\n11. Choose communications and sensors.\n12. Choose defenses.\n13. Choose weapons.\n14. Decide whether to add grappling systems.\n15. Add other components."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.rule.starship-hull",
+      "name": "Type, size and superstructure",
+      "kind": "rule",
+      "source": {
+        "section": "Type, size and superstructure",
+        "pdfPages": [
+          34
+        ],
+        "printedPages": [
+          33
+        ]
+      },
+      "notes": [
+        "Choose type and size first. They establish the hull’s base purchase DC, permitted Hit Dice, crew requirement and system limits. Standard systems are included in the base purchase DC. Separately priced additions are purchased independently.",
+        "Pick the ship’s Hit Dice within the entry’s range. Each Hit Die grants 20 hit points. Set length from the hull’s physical form within its size category, and estimate weight by comparison with ships of the same type and size."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.hitPointsPerHitDie",
+          "value": 20
+        }
+      ]
+    },
+    {
+      "id": "future-tech.table.starship-types",
+      "name": "Table 2-1: Starship Type",
+      "kind": "table",
+      "source": {
+        "section": "Table 2-1: Starship Type",
+        "pdfPages": [
+          34
+        ],
+        "printedPages": [
+          33
+        ]
+      },
+      "columns": [
+        "type",
+        "size",
+        "hitDiceRange",
+        "minimumCrew",
+        "printedMinimumPassenger",
+        "firstSystemsRange",
+        "secondSystemsRange",
+        "basePurchaseDC"
+      ],
+      "rows": [
+        {
+          "type": "Ultralight",
+          "size": "Large¹",
+          "hitDiceRange": "1–3",
+          "minimumCrew": 0,
+          "printedMinimumPassenger": 4,
+          "firstSystemsRange": "0–1",
+          "secondSystemsRange": "0–1",
+          "basePurchaseDC": 36
+        },
+        {
+          "type": "Ultralight",
+          "size": "Huge",
+          "hitDiceRange": "3–6",
+          "minimumCrew": 1,
+          "printedMinimumPassenger": 8,
+          "firstSystemsRange": "1–2",
+          "secondSystemsRange": "1–2",
+          "basePurchaseDC": 40
+        },
+        {
+          "type": "Ultralight",
+          "size": "Gargantuan",
+          "hitDiceRange": "6–10",
+          "minimumCrew": 1,
+          "printedMinimumPassenger": 20,
+          "firstSystemsRange": "2–3",
+          "secondSystemsRange": "2–3",
+          "basePurchaseDC": 48
+        },
+        {
+          "type": "Ultralight",
+          "size": "Colossal",
+          "hitDiceRange": "10–20",
+          "minimumCrew": 4,
+          "printedMinimumPassenger": 1000,
+          "firstSystemsRange": "3–6",
+          "secondSystemsRange": "3–6",
+          "basePurchaseDC": 52
+        },
+        {
+          "type": "Light",
+          "size": "Gargantuan",
+          "hitDiceRange": "20–30",
+          "minimumCrew": 4,
+          "printedMinimumPassenger": 50,
+          "firstSystemsRange": "2–3",
+          "secondSystemsRange": "2–3",
+          "basePurchaseDC": 52
+        },
+        {
+          "type": "Light",
+          "size": "Colossal",
+          "hitDiceRange": "30–80",
+          "minimumCrew": 8,
+          "printedMinimumPassenger": 2000,
+          "firstSystemsRange": "3–8",
+          "secondSystemsRange": "3–8",
+          "basePurchaseDC": 56
+        },
+        {
+          "type": "Mediumweight",
+          "size": "Gargantuan",
+          "hitDiceRange": "50–100",
+          "minimumCrew": 8,
+          "printedMinimumPassenger": 100,
+          "firstSystemsRange": "2–4",
+          "secondSystemsRange": "2–4",
+          "basePurchaseDC": 56
+        },
+        {
+          "type": "Mediumweight",
+          "size": "Colossal",
+          "hitDiceRange": "100–250",
+          "minimumCrew": 8,
+          "printedMinimumPassenger": 4000,
+          "firstSystemsRange": "4–10",
+          "secondSystemsRange": "4–10",
+          "basePurchaseDC": 60
+        },
+        {
+          "type": "Heavy",
+          "size": "Gargantuan",
+          "hitDiceRange": "100–250",
+          "minimumCrew": 16,
+          "printedMinimumPassenger": 400,
+          "firstSystemsRange": "2–5",
+          "secondSystemsRange": "2–5",
+          "basePurchaseDC": 60
+        },
+        {
+          "type": "Heavy",
+          "size": "Colossal",
+          "hitDiceRange": "250–800",
+          "minimumCrew": 24,
+          "printedMinimumPassenger": 8000,
+          "firstSystemsRange": "5–16",
+          "secondSystemsRange": "5–16",
+          "basePurchaseDC": 64
+        },
+        {
+          "type": "Superheavy",
+          "size": "Colossal",
+          "hitDiceRange": "800–6,000",
+          "minimumCrew": 40,
+          "printedMinimumPassenger": 16000,
+          "firstSystemsRange": "5–40",
+          "secondSystemsRange": "8–60",
+          "basePurchaseDC": 68
+        }
+      ],
+      "notes": [
+        "¹ Large starships are rare, and most are unmanned drones.",
+        "The source column reads “Minimum Passenger.” The passenger rules describe a maximum. The final three headings are visibly split as “Max Systems,” “Defense Systems,” and “Weapon Base Purchase DC.” The rules on physical page 38 give the same Hit Dice divisor for weapons and defenses. The table preserves the two range columns in their printed order."
+      ]
+    },
+    {
+      "id": "future-tech.table.starship-sizes",
+      "name": "Table 2-2: Starship Sizes",
+      "kind": "table",
+      "source": {
+        "section": "Table 2-2: Starship Sizes",
+        "pdfPages": [
+          34
+        ],
+        "printedPages": [
+          33
+        ]
+      },
+      "columns": [
+        "size",
+        "sizeModifier",
+        "targetingEquipmentBonus",
+        "autopilotEquipmentBonus",
+        "length",
+        "weight"
+      ],
+      "rows": [
+        {
+          "size": "Large",
+          "sizeModifier": -1,
+          "targetingEquipmentBonus": 0,
+          "autopilotEquipmentBonus": 0,
+          "length": "Less than 16 ft.",
+          "weight": "1,000–4,000 lb."
+        },
+        {
+          "size": "Huge",
+          "sizeModifier": -2,
+          "targetingEquipmentBonus": 1,
+          "autopilotEquipmentBonus": 1,
+          "length": "16–32 ft.",
+          "weight": "4,000–32,000 lb."
+        },
+        {
+          "size": "Gargantuan",
+          "sizeModifier": -4,
+          "targetingEquipmentBonus": 2,
+          "autopilotEquipmentBonus": 2,
+          "length": "32–64 ft.",
+          "weight": "32,000–250,000 lb."
+        },
+        {
+          "size": "Colossal",
+          "sizeModifier": -8,
+          "targetingEquipmentBonus": 3,
+          "autopilotEquipmentBonus": 3,
+          "length": "64 ft. or more",
+          "weight": "250,000 lb. or more"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future-tech.rule.starship-armor",
+      "name": "Armor",
+      "kind": "rule",
+      "source": {
+        "section": "Armor",
+        "pdfPages": [
+          34,
+          35
+        ],
+        "printedPages": [
+          33,
+          34
+        ]
+      },
+      "notes": [
+        "A ship uses one armor type appropriate to its progress level. Buy and install it as a separate component. Armor determines hardness, applies movement penalties and adds weight. Most armor prices are based on half the ship’s base purchase DC. See printed page 133 of D20 Future for armor entries."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.rule.starship-power-cores",
+      "name": "Power core",
+      "kind": "rule",
+      "source": {
+        "section": "Power core",
+        "pdfPages": [
+          35
+        ],
+        "printedPages": [
+          34
+        ]
+      },
+      "notes": [
+        "A ship’s original power core is included in its design cost, adjusted by the base price modifier. A replacement uses the independent purchase DC. An upgrade requires the new core plus modifications costing half that core’s base price modifier.",
+        "Additional cores follow the upgrade process. Only one core can be active. If the primary fails, bringing a secondary online requires a DC 20 Computer Use check."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.secondaryCoreActivation.computerUseDC",
+          "value": 20
+        }
+      ]
+    },
+    {
+      "id": "future-tech.table.starship-power-cores",
+      "name": "Table 2-3: Starship Power Cores",
+      "kind": "table",
+      "source": {
+        "section": "Table 2-3: Starship Power Cores",
+        "pdfPages": [
+          35
+        ],
+        "printedPages": [
+          34
+        ]
+      },
+      "columns": [
+        "name",
+        "progressLevel",
+        "fuelPurchaseDC",
+        "replacementPurchaseDC",
+        "restriction",
+        "basePurchaseDCModifier"
+      ],
+      "rows": [
+        {
+          "name": "Power cell",
+          "progressLevel": 5,
+          "fuelPurchaseDC": null,
+          "replacementPurchaseDC": 40,
+          "restriction": null,
+          "basePurchaseDCModifier": 0
+        },
+        {
+          "name": "Fission generator",
+          "progressLevel": 6,
+          "fuelPurchaseDC": 31,
+          "replacementPurchaseDC": 42,
+          "restriction": "Lic (+1)",
+          "basePurchaseDCModifier": 0
+        },
+        {
+          "name": "Fusion generator",
+          "progressLevel": 6,
+          "fuelPurchaseDC": 18,
+          "replacementPurchaseDC": 42,
+          "restriction": "Lic (+1)",
+          "basePurchaseDCModifier": 4
+        },
+        {
+          "name": "Grav-fusion cell",
+          "progressLevel": 6,
+          "fuelPurchaseDC": 18,
+          "replacementPurchaseDC": 44,
+          "restriction": "Lic (+1)",
+          "basePurchaseDCModifier": 8
+        },
+        {
+          "name": "Solar cell",
+          "progressLevel": 6,
+          "fuelPurchaseDC": null,
+          "replacementPurchaseDC": 39,
+          "restriction": null,
+          "basePurchaseDCModifier": 0
+        },
+        {
+          "name": "Antimatter reactor",
+          "progressLevel": 7,
+          "fuelPurchaseDC": 40,
+          "replacementPurchaseDC": 44,
+          "restriction": "Res (+2)",
+          "basePurchaseDCModifier": 4
+        },
+        {
+          "name": "Mass reactor",
+          "progressLevel": 7,
+          "fuelPurchaseDC": 26,
+          "replacementPurchaseDC": 42,
+          "restriction": "Lic (+1)",
+          "basePurchaseDCModifier": 0
+        },
+        {
+          "name": "Tachyonic collider",
+          "progressLevel": 7,
+          "fuelPurchaseDC": null,
+          "replacementPurchaseDC": 47,
+          "restriction": "Res (+2)",
+          "basePurchaseDCModifier": 8
+        },
+        {
+          "name": "Dynamic mass reactor",
+          "progressLevel": 8,
+          "fuelPurchaseDC": 26,
+          "replacementPurchaseDC": 46,
+          "restriction": "Lic (+1)",
+          "basePurchaseDCModifier": 4
+        },
+        {
+          "name": "Matter converter",
+          "progressLevel": 8,
+          "fuelPurchaseDC": 10,
+          "replacementPurchaseDC": 47,
+          "restriction": null,
+          "basePurchaseDCModifier": 4
+        },
+        {
+          "name": "Zero-point cell",
+          "progressLevel": 8,
+          "fuelPurchaseDC": null,
+          "replacementPurchaseDC": 47,
+          "restriction": "Res (+2)",
+          "basePurchaseDCModifier": 8
+        },
+        {
+          "name": "Singularity generator",
+          "progressLevel": 9,
+          "fuelPurchaseDC": 47,
+          "replacementPurchaseDC": 50,
+          "restriction": "Res (+2)",
+          "basePurchaseDCModifier": 0
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future-tech.rule.starship-core-containment",
+      "name": "Sidebar — Core Containment",
+      "kind": "rule",
+      "source": {
+        "section": "Sidebar — Core Containment",
+        "pdfPages": [
+          35
+        ],
+        "printedPages": [
+          34
+        ]
+      },
+      "notes": [
+        "When a defense system would be destroyed, core containment can take the damage instead. A breached containment field exposes crew to a moderately radioactive source. Power cells and solar cells are immune to core containment damage."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.equipment.starship-power-cell",
+      "name": "Power cell",
+      "kind": "equipment",
+      "source": {
+        "section": "Power cell",
+        "pdfPages": [
+          35
+        ],
+        "printedPages": [
+          34
+        ]
+      },
+      "notes": [
+        "Fuel duration is 2d4 weeks."
+      ],
+      "effects": [],
+      "tags": [
+        "starship",
+        "power-core"
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-fission-generator",
+      "name": "Fission generator",
+      "kind": "equipment",
+      "source": {
+        "section": "Fission generator",
+        "pdfPages": [
+          35
+        ],
+        "printedPages": [
+          34
+        ]
+      },
+      "notes": [
+        "Fuel duration is 1d4 years."
+      ],
+      "effects": [],
+      "tags": [
+        "starship",
+        "power-core"
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-fusion-generator",
+      "name": "Fusion generator",
+      "kind": "equipment",
+      "source": {
+        "section": "Fusion generator",
+        "pdfPages": [
+          35
+        ],
+        "printedPages": [
+          34
+        ]
+      },
+      "notes": [
+        "Fuel duration is 1d4 years."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "starship.basePurchaseDC",
+          "value": 4
+        }
+      ],
+      "tags": [
+        "starship",
+        "power-core"
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-grav-fusion-cell",
+      "name": "Grav-fusion cell",
+      "kind": "equipment",
+      "source": {
+        "section": "Grav-fusion cell",
+        "pdfPages": [
+          35
+        ],
+        "printedPages": [
+          34
+        ]
+      },
+      "notes": [
+        "Fuel duration is 1d4+2 years."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "starship.basePurchaseDC",
+          "value": 8
+        }
+      ],
+      "tags": [
+        "starship",
+        "power-core"
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-solar-cell",
+      "name": "Solar cell",
+      "kind": "equipment",
+      "source": {
+        "section": "Solar cell",
+        "pdfPages": [
+          35,
+          36
+        ],
+        "printedPages": [
+          34,
+          35
+        ]
+      },
+      "notes": [
+        "Fuel duration is 2 weeks stored.",
+        "Recharge within 2 AU of a star or other celestial body with collectible light and heat. Each hour of charging restores one day of operating power."
+      ],
+      "effects": [],
+      "tags": [
+        "starship",
+        "power-core"
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-antimatter-reactor",
+      "name": "Antimatter reactor",
+      "kind": "equipment",
+      "source": {
+        "section": "Antimatter reactor",
+        "pdfPages": [
+          36
+        ],
+        "printedPages": [
+          35
+        ]
+      },
+      "notes": [
+        "Fuel duration is 2d4+1 years."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "starship.basePurchaseDC",
+          "value": 4
+        }
+      ],
+      "tags": [
+        "starship",
+        "power-core"
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-mass-reactor",
+      "name": "Mass reactor",
+      "kind": "equipment",
+      "source": {
+        "section": "Mass reactor",
+        "pdfPages": [
+          36
+        ],
+        "printedPages": [
+          35
+        ]
+      },
+      "notes": [
+        "Fuel duration is 6 months.",
+        "Dark-matter scoops can gather ambient fuel. Dark-matter fuel cells can also be purchased."
+      ],
+      "effects": [],
+      "tags": [
+        "starship",
+        "power-core"
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-tachyonic-collider",
+      "name": "Tachyonic collider",
+      "kind": "equipment",
+      "source": {
+        "section": "Tachyonic collider",
+        "pdfPages": [
+          36
+        ],
+        "printedPages": [
+          35
+        ]
+      },
+      "notes": [
+        "Requires no fuel.",
+        "A containment breach adds a time dilation effect of 60.2 until repaired. See the Time Dilation sidebar on printed page 100 of D20 Future."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "starship.basePurchaseDC",
+          "value": 8
+        }
+      ],
+      "tags": [
+        "starship",
+        "power-core"
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-dynamic-mass-reactor",
+      "name": "Dynamic mass reactor",
+      "kind": "equipment",
+      "source": {
+        "section": "Dynamic mass reactor",
+        "pdfPages": [
+          36
+        ],
+        "printedPages": [
+          35
+        ]
+      },
+      "notes": [
+        "Fuel duration is 2 years.",
+        "Dark-matter scoops or purchased fuel cells can supply the core."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "starship.basePurchaseDC",
+          "value": 4
+        }
+      ],
+      "tags": [
+        "starship",
+        "power-core"
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-matter-converter",
+      "name": "Matter converter",
+      "kind": "equipment",
+      "source": {
+        "section": "Matter converter",
+        "pdfPages": [
+          36
+        ],
+        "printedPages": [
+          35
+        ]
+      },
+      "notes": [
+        "Fuel duration is 1d4 years.",
+        "Any solid matter can supply fuel. Ships may use purpose-made fuel or their own byproducts."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "starship.basePurchaseDC",
+          "value": 4
+        }
+      ],
+      "tags": [
+        "starship",
+        "power-core"
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-zero-point-cell",
+      "name": "Zero-point cell",
+      "kind": "equipment",
+      "source": {
+        "section": "Zero-point cell",
+        "pdfPages": [
+          36
+        ],
+        "printedPages": [
+          35
+        ]
+      },
+      "notes": [
+        "Requires no fuel."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "starship.basePurchaseDC",
+          "value": 8
+        }
+      ],
+      "tags": [
+        "starship",
+        "power-core"
+      ]
+    },
+    {
+      "id": "future-tech.equipment.starship-singularity-generator",
+      "name": "Singularity generator",
+      "kind": "equipment",
+      "source": {
+        "section": "Singularity generator",
+        "pdfPages": [
+          36
+        ],
+        "printedPages": [
+          35
+        ]
+      },
+      "notes": [
+        "Fuel duration is 2d8 years.",
+        "The description calls this a Singularity Stabilizer. Destroying the ship has a 1% chance of an expanding black hole consuming everything within 10 AU and a separately stated 1% chance of a wormhole opening to a distant part of the universe."
+      ],
+      "effects": [],
+      "tags": [
+        "starship",
+        "power-core"
+      ]
+    },
+    {
+      "id": "future-tech.rule.starship-crew",
+      "name": "Crew",
+      "kind": "rule",
+      "source": {
+        "section": "Crew",
+        "pdfPages": [
+          36,
+          37
+        ],
+        "printedPages": [
+          35,
+          36
+        ]
+      },
+      "notes": [
+        "Crew minimum depends on type and size. Extra crew are allowed. The text recommends keeping crew at or below the ship’s maximum passenger capacity. Standard crew life support is included in the base price.",
+        "For a hero-operated ship, use the heroes’ own statistics. Use the crew quality table when the GM supplies a default crew profile, including when a hero-owned ship needs more crew than the party can provide."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.table.starship-crew-quality",
+      "name": "Table 2-4: Crew Quality",
+      "kind": "table",
+      "source": {
+        "section": "Table 2-4: Crew Quality",
+        "pdfPages": [
+          36
+        ],
+        "printedPages": [
+          35
+        ]
+      },
+      "columns": [
+        "quality",
+        "skillCheckModifier",
+        "pilotClassDefenseBonus",
+        "pilotDexterityModifier",
+        "gunnerAttackBonus",
+        "basePurchaseDCModifier"
+      ],
+      "rows": [
+        {
+          "quality": "Untrained",
+          "skillCheckModifier": 0,
+          "pilotClassDefenseBonus": 1,
+          "pilotDexterityModifier": 0,
+          "gunnerAttackBonus": -4,
+          "basePurchaseDCModifier": -4
+        },
+        {
+          "quality": "Trained",
+          "skillCheckModifier": 4,
+          "pilotClassDefenseBonus": 3,
+          "pilotDexterityModifier": 2,
+          "gunnerAttackBonus": 2,
+          "basePurchaseDCModifier": 0
+        },
+        {
+          "quality": "Expert",
+          "skillCheckModifier": 8,
+          "pilotClassDefenseBonus": 5,
+          "pilotDexterityModifier": 4,
+          "gunnerAttackBonus": 4,
+          "basePurchaseDCModifier": 4
+        },
+        {
+          "quality": "Ace",
+          "skillCheckModifier": 12,
+          "pilotClassDefenseBonus": 7,
+          "pilotDexterityModifier": 6,
+          "gunnerAttackBonus": "+8/+3",
+          "basePurchaseDCModifier": 8
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future-tech.rule.starship-passengers",
+      "name": "Passenger capacity",
+      "kind": "rule",
+      "source": {
+        "section": "Passenger capacity",
+        "pdfPages": [
+          37
+        ],
+        "printedPages": [
+          36
+        ]
+      },
+      "notes": [
+        "Passenger capacity can be set from zero up to the maximum for the ship’s type and size. Dedicate at least 10 pounds of cargo capacity to life support per potential passenger."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.lifeSupport.cargoPoundsPerPassenger",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.starship-cargo",
+      "name": "Cargo capacity",
+      "kind": "rule",
+      "source": {
+        "section": "Cargo capacity",
+        "pdfPages": [
+          37
+        ],
+        "printedPages": [
+          36
+        ]
+      },
+      "notes": [
+        "Size determines whether an object fits. Once aboard, artificial gravity makes its weight irrelevant to ship operation. Build holds to fit each size of cargo or group smaller holds into a larger one. The table gives suggested weight equivalents. The text recommends limiting cargo capacity to three-quarters of ship weight.",
+        "Example. Twelve Huge holds can carry one Huge mecha each, or hold a total of 384,000 pounds at 32,000 pounds per hold. A single Colossal hold is an alternative."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.table.starship-cargo-capacity",
+      "name": "Table 2-5: Cargo Capacity Costs",
+      "kind": "table",
+      "source": {
+        "section": "Table 2-5: Cargo Capacity Costs",
+        "pdfPages": [
+          37
+        ],
+        "printedPages": [
+          36
+        ]
+      },
+      "columns": [
+        "cargoSize",
+        "cargoWeight",
+        "minimumShipSize",
+        "purchaseDC"
+      ],
+      "rows": [
+        {
+          "cargoSize": "Diminutive",
+          "cargoWeight": "Less than 10 lb.",
+          "minimumShipSize": "Any",
+          "purchaseDC": 2
+        },
+        {
+          "cargoSize": "Tiny",
+          "cargoWeight": "10–30 lb.",
+          "minimumShipSize": "Any",
+          "purchaseDC": 3
+        },
+        {
+          "cargoSize": "Small",
+          "cargoWeight": "30–100 lb.",
+          "minimumShipSize": "Any",
+          "purchaseDC": 4
+        },
+        {
+          "cargoSize": "Medium",
+          "cargoWeight": "100–600 lb.",
+          "minimumShipSize": "Any",
+          "purchaseDC": 7
+        },
+        {
+          "cargoSize": "Large",
+          "cargoWeight": "600–4,000 lb.",
+          "minimumShipSize": "Any",
+          "purchaseDC": 9
+        },
+        {
+          "cargoSize": "Huge",
+          "cargoWeight": "4,000–32,000 lb.",
+          "minimumShipSize": "Gargantuan",
+          "purchaseDC": 15
+        },
+        {
+          "cargoSize": "Gargantuan",
+          "cargoWeight": "32,000–250,000 lb.",
+          "minimumShipSize": "Colossal",
+          "purchaseDC": 25
+        },
+        {
+          "cargoSize": "Colossal",
+          "cargoWeight": "250,000+ lb.",
+          "minimumShipSize": "Colossal",
+          "purchaseDC": 35
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future-tech.rule.starship-hangars",
+      "name": "Hangar bays",
+      "kind": "rule",
+      "source": {
+        "section": "Hangar bays",
+        "pdfPages": [
+          37
+        ],
+        "printedPages": [
+          36
+        ]
+      },
+      "notes": [
+        "Choose the size and type of ship each bay must accommodate. Start with the purchase DC for an equivalent cargo hold and add the supported ship type’s modifier. A hangar can accommodate lighter ship types as long as they fit by size. A typical bay fits six ships one size category smaller.",
+        "The ship’s base price includes one bay, up to the capacity of one Colossal ship or a ship one size smaller than the carrier. An additional Colossal bay for a light ship has purchase DC 39 (35 + 4)."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.hangar.typicalCapacityOneSizeSmaller",
+          "value": 6
+        }
+      ]
+    },
+    {
+      "id": "future-tech.table.starship-hangar-costs",
+      "name": "Table 2-6: Hangar Bay Costs",
+      "kind": "table",
+      "source": {
+        "section": "Table 2-6: Hangar Bay Costs",
+        "pdfPages": [
+          37
+        ],
+        "printedPages": [
+          36
+        ]
+      },
+      "columns": [
+        "shipType",
+        "cargoPurchaseDCModifier"
+      ],
+      "rows": [
+        {
+          "shipType": "Ultralight",
+          "cargoPurchaseDCModifier": 2
+        },
+        {
+          "shipType": "Light",
+          "cargoPurchaseDCModifier": 4
+        },
+        {
+          "shipType": "Mediumweight",
+          "cargoPurchaseDCModifier": 6
+        },
+        {
+          "shipType": "Heavy",
+          "cargoPurchaseDCModifier": 8
+        },
+        {
+          "shipType": "Superheavy",
+          "cargoPurchaseDCModifier": 10
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future-tech.rule.starship-engines",
+      "name": "Engines",
+      "kind": "rule",
+      "source": {
+        "section": "Engines",
+        "pdfPages": [
+          37
+        ],
+        "printedPages": [
+          36
+        ]
+      },
+      "notes": [
+        "Choose engines available at the proper ship type, size and progress level. Most ships start with thrusters and one other engine type. PL 5 ultralights start with thrusters alone. Superheavy ships start with thrusters and two other engine types. Additional engines are separate upgrades. Base tactical speed is 3,000 feet or six squares."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.baseTacticalSpeedFeet",
+          "value": 3000
+        },
+        {
+          "op": "set",
+          "target": "starship.baseTacticalSpeedSquares",
+          "value": 6
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.starship-communications-and-sensors",
+      "name": "Communications and sensors",
+      "kind": "rule",
+      "source": {
+        "section": "Communications and sensors",
+        "pdfPages": [
+          37
+        ],
+        "printedPages": [
+          36
+        ]
+      },
+      "notes": [
+        "Ultralight and light ships include two sensor systems. Heavier types include three. All ships include two external communications systems. Additional systems require separate purchase and installation."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.standard.externalCommunicationsSystems",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.starship-defense-and-weapons",
+      "name": "Defense and weapons systems",
+      "kind": "rule",
+      "source": {
+        "section": "Defense and weapons systems",
+        "pdfPages": [
+          38
+        ],
+        "printedPages": [
+          37
+        ]
+      },
+      "notes": [
+        "The same allowance applies independently to defenses and weapons. Ultralights allow one system per 3 Hit Dice, light ships one per 10, mediumweight one per 25, heavy one per 50 and superheavy one per 150. Buy each defense and weapon separately. These purchases do not modify the ship’s base purchase DC. Weapon systems include beams, lasers, missiles and mines."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "starship.systemLimit.hitDicePerSystem",
+          "value": 3,
+          "when": "ship type is Ultralight"
+        },
+        {
+          "op": "set",
+          "target": "starship.systemLimit.hitDicePerSystem",
+          "value": 10,
+          "when": "ship type is Light"
+        },
+        {
+          "op": "set",
+          "target": "starship.systemLimit.hitDicePerSystem",
+          "value": 25,
+          "when": "ship type is Mediumweight"
+        },
+        {
+          "op": "set",
+          "target": "starship.systemLimit.hitDicePerSystem",
+          "value": 50,
+          "when": "ship type is Heavy"
+        },
+        {
+          "op": "set",
+          "target": "starship.systemLimit.hitDicePerSystem",
+          "value": 150,
+          "when": "ship type is Superheavy"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.starship-grappling",
+      "name": "Grappling systems",
+      "kind": "rule",
+      "source": {
+        "section": "Grappling systems",
+        "pdfPages": [
+          38
+        ],
+        "printedPages": [
+          37
+        ]
+      },
+      "notes": [
+        "A ship can have up to two grappling systems. Each takes one weapon system slot."
+      ],
+      "effects": [
+        {
+          "op": "cap",
+          "target": "starship.grapplingSystems",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "starship.grappling.weaponSlotsPerSystem",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "future-tech.table.starship-grapple-modifiers",
+      "name": "Table 2-7: Grapple Modifiers",
+      "kind": "table",
+      "source": {
+        "section": "Table 2-7: Grapple Modifiers",
+        "pdfPages": [
+          38
+        ],
+        "printedPages": [
+          37
+        ]
+      },
+      "columns": [
+        "size",
+        "grappleModifier"
+      ],
+      "rows": [
+        {
+          "size": "Colossal",
+          "grappleModifier": 16
+        },
+        {
+          "size": "Gargantuan",
+          "grappleModifier": 12
+        },
+        {
+          "size": "Huge",
+          "grappleModifier": 8
+        },
+        {
+          "size": "Large",
+          "grappleModifier": 4
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future-tech.rule.starship-other-components",
+      "name": "Other components",
+      "kind": "rule",
+      "source": {
+        "section": "Other components",
+        "pdfPages": [
+          38
+        ],
+        "printedPages": [
+          37
+        ]
+      },
+      "notes": [
+        "Purchase and install extra communications, sensors, defenses, weapons and miscellaneous equipment such as escape pods independently of the starship’s base price."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.rule.starship-system-patrol-craft",
+      "name": "Starship creation sample — System Patrol Craft",
+      "kind": "rule",
+      "source": {
+        "section": "Starship creation sample — System Patrol Craft",
+        "pdfPages": [
+          38,
+          39
+        ],
+        "printedPages": [
+          37,
+          38
+        ]
+      },
+      "notes": [
+        "This PL 7 ship is a Colossal ultralight with 15d20 Hit Dice (300 hp), Defense 7, flat-footed Defense 5, autopilot Defense 5, hardness 30, size modifier −8, initiative +2, targeting system bonus +5 and grapple +16. Its tactical speed is 4,000 feet (8 squares). It measures 140 feet and weighs 787 tons after adding 87 tons of cerametal armor.",
+        "It has four trained crew (+4), a pilot with +3 class Defense and +2 Dexterity, a gunner attack bonus of +2, room for eight passengers and 50,000 pounds of cargo. Its base purchase DC is 56 and its restriction is Restricted (+2). The armor is listed separately at purchase DC 36.",
+        "Systems include an antimatter reactor, induction engine and thrusters, light fortification and particle shield, Class V sensor array and improved targeting system, Drivesat comm array and mass transceiver, two fire-linked mass cannons, a plasma missile launcher with eight missiles, and a tractor beam emitter. The worked example gives a Colossal hangar for two Gargantuan assault fighters and two Large escape pods.",
+        "Attacks are +1 ranged for the fire-linked mass cannons (12d12) and +1 ranged for the plasma missile launcher (18d8). The ship has no attack of opportunity."
+      ],
+      "effects": []
+    }
+  ]
+}

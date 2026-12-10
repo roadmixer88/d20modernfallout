@@ -75,7 +75,7 @@ This pass covers rules that apply to player characters, including player choices
 | 395–396 | [Web enhancement radiation](core-player-web-enhancement-radiation.md) | [JSON](../../rules/converted/core-player-web-enhancement-radiation.json) |
 | 397–398 | [Web enhancement Craft rules](core-player-web-enhancement-craft.md) | [JSON](../../rules/converted/core-player-web-enhancement-craft.json) |
 
-The [adjudication questions](../rules-adjudication-questions.md) are collected for the session after conversion. Source review proceeds with Fallout after Core, then Future.
+The [adjudication questions](../rules-adjudication-questions.md) are collected for the session after conversion. The source review order is Core, Fallout, Future and Future Tech.
 
 ## Fallout player-facing review
 
@@ -93,6 +93,56 @@ The following extracts follow the physical pages of *Fallout d20 Rules*. They pr
 | 92–93 | [Character sheet field reference](fallout-character-sheet-reference.md) | [JSON](../../rules/converted/fallout-character-sheet-reference.json) |
 
 The Bestiary review covers outcomes that directly affect heroes. See the [adjudication questions](../rules-adjudication-questions.md) for unclear or conflicting values.
+
+## Future and Future Tech player-facing review
+
+| Source | Physical PDF pages reviewed in this pass | Markdown | Rules JSON |
+| --- | --- | --- | --- |
+| Future | 5–8 | [Progress levels and purchasing](future-player-progress-levels.md) | [JSON](../../rules/converted/future-player-progress-levels.json) |
+| Future | 9–16 | [Starting character options](future-player-opening.md) | [JSON](../../rules/converted/future-player-opening.json) |
+| Future | 17–26, through Explorer | [First five advanced classes](future-player-classes-part-1.md) | [JSON](../../rules/converted/future-player-classes-part-1.json) |
+| Future Tech | 5–15 | [Gadgets and opening personal gear](future-tech-player-opening.md) | [JSON](../../rules/converted/future-tech-player-opening.json) |
+| Future Tech | 16–19, before Progress Level 7 Gear | [Fusion Age equipment](future-tech-player-fusion-equipment.md) | [JSON](../../rules/converted/future-tech-player-fusion-equipment.json) |
+| Future | 26–36, Field Officer through Xenophile | [Remaining advanced classes and loyalty table](future-player-classes-part-2.md) | [JSON](../../rules/converted/future-player-classes-part-2.json) |
+| Future | 37–58 | [Player campaign options](future-player-campaigns.md) | [JSON](../../rules/converted/future-player-campaigns.json) |
+| Future Tech | 19–32, starting at Progress Level 7 Gear | [Progress Levels 7–9 gear and equipment packages](future-tech-player-advanced-gear.md) | [JSON](../../rules/converted/future-tech-player-advanced-gear.json) |
+| Future Tech | 33–39, through System Patrol Craft | [Starship design and component allowances](future-tech-player-starship-design.md) | [JSON](../../rules/converted/future-tech-player-starship-design.json) |
+| Future Tech | 39–41, through Restore Shields | [Starship maneuvers and expanded crew actions](future-tech-player-starship-maneuvers.md) | [JSON](../../rules/converted/future-tech-player-starship-maneuvers.json) |
+| Future Tech | 41–42, through Warpdrive | [Starship engine modifications](future-tech-player-starship-engines.md) | [JSON](../../rules/converted/future-tech-player-starship-engines.json) |
+| Future | 59–64, before Progress Level 5 Gear | [Gear rules and universal gadgets](future-player-gear-gadgets.md) | [JSON](../../rules/converted/future-player-gear-gadgets.json) |
+| Future | 64–72, Progress Levels 5–6 | [Information and Fusion Age gear](future-player-gear-pl5-6.md) | [JSON](../../rules/converted/future-player-gear-pl5-6.json) |
+| Future | 73–80, Progress Levels 7–8 | [Gravity and Energy Age gear](future-player-gear-pl7-8.md) | [JSON](../../rules/converted/future-player-gear-pl7-8.json) |
+| Future Tech | 42–44, Starship Defense Systems through Blink Cannons | [Starship defense, sensors, software and weapons](future-tech-player-starship-systems.md) | [JSON](../../rules/converted/future-tech-player-starship-systems.json) |
+| Future Tech | 44–54, Starships through engineered templates | [Base starships, stations and templates](future-tech-player-starships-templates.md) | [JSON](../../rules/converted/future-tech-player-starships-templates.json) |
+| Future | 81–86 | [Environmental hazards and gravity](future-player-environments.md) | [JSON](../../rules/converted/future-player-environments.json) |
+| Future Tech | 55–62 | [Communications, security, services and travel](future-tech-player-systems.md) | [JSON](../../rules/converted/future-tech-player-systems.json) |
+| Future | 87–98 | [Scientific Engineering player rules](future-player-scientific-engineering.md) | [JSON](../../rules/converted/future-player-scientific-engineering.json) |
+| Future Tech | 63–67, before New Mecha Base Models | [Mecha combat, copilots and Walking Tanks](future-tech-player-mecha-combat.md) | [JSON](../../rules/converted/future-tech-player-mecha-combat.json) |
+| Future Tech | 67–72, through Photonic Antiplasma Armor | [Mecha models, modifications and armor](future-tech-player-mecha-models.md) | [JSON](../../rules/converted/future-tech-player-mecha-models.json) |
+| Future Tech | 72–82, Mecha Movement Systems through Final Judge | [Mecha equipment and sample builds](future-tech-player-mecha-equipment.md) | [JSON](../../rules/converted/future-tech-player-mecha-equipment.json) |
+| Future | 99–108 | [Traveler Science](future-player-traveler-science.md) | [JSON](../../rules/converted/future-player-traveler-science.json) |
+| Future | 109–120, before ultralight subtypes | [Starship combat and maneuvers](future-player-starship-combat.md) | [JSON](../../rules/converted/future-player-starship-combat.json) |
+| Future | 120–132, through Katana-Class | [Starship profiles and subtypes](future-player-starship-profiles.md) | [JSON](../../rules/converted/future-player-starship-profiles.json) |
+| Future | 132–146 | [Starship engines, systems and equipment](future-player-starship-systems.md) | [JSON](../../rules/converted/future-player-starship-systems.json) |
+| Future | 147–152 | [Vehicles](future-player-vehicles.md) | [JSON](../../rules/converted/future-player-vehicles.json) |
+| Future | 153–174 | [Mecha](future-player-mecha.md) | [JSON](../../rules/converted/future-player-mecha.json) |
+| Future | 175–192 | [Robot heroes, frames and equipment](future-player-robotics.md) | [JSON](../../rules/converted/future-player-robotics.json) |
+| Future | 193–200 | [Cybernetics](future-player-cybernetics.md) | [JSON](../../rules/converted/future-player-cybernetics.json) |
+| Future | 201–210 | [Mutations](future-player-mutations.md) | [JSON](../../rules/converted/future-player-mutations.json) |
+| Future | 211–224 | [Playable species and xenobiology](future-player-xenobiology.md) | [JSON](../../rules/converted/future-player-xenobiology.json) |
+| Future Tech | 83–92 | [Robot heroes, feats and configurations](future-tech-player-robotics.md) | [JSON](../../rules/converted/future-tech-player-robotics.json) |
+| Future Tech | 93–97 | [Combat options](future-tech-player-combat.md) | [JSON](../../rules/converted/future-tech-player-combat.json) |
+
+Player-facing review reaches the end of both books. Future ends its rules on PDF 224, followed by a rewards advertisement and back cover on PDF 225–226. Future Tech ends its rules on PDF 97, which also includes author biographies, followed by the back cover on PDF 98.
+
+### Physical page ranges by chapter
+
+| Source | Sections |
+| --- | --- |
+| Future | Characters 9–36, Campaigns 37–58, Gear 59–80, Environments 81–86, Scientific Engineering 87–98, Traveler Science 99–108, Starships 109–146, Vehicles 147–152, Mecha 153–174, Robotics 175–192, Cybernetics 193–200, Mutations 201–210, Xenobiology 211–224 |
+| Future Tech | Personal Gear 7–32, Starships 33–54, Systems 55–62, Mecha 63–82, Robotics and Cybernetics 83–92, Combat 93–97 |
+
+Campaigns, Systems, and Xenobiology mix player rules with setting and GM material. The player scope includes selectable species, class and faction options, equipment, player-operated systems, and hazards that directly affect heroes.
 
 ## Validated rules
 

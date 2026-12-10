@@ -1,0 +1,1494 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - D20 Future Tech.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Systems chapter player-facing services, equipment and procedures, physical pages 55–62."
+  },
+  "records": [
+    {
+      "id": "future-tech.rule.calling-service",
+      "name": "Calling service",
+      "kind": "rule",
+      "source": {
+        "section": "Calling service",
+        "pdfPages": [
+          55,
+          56
+        ],
+        "printedPages": [
+          54,
+          55
+        ]
+      },
+      "notes": [
+        "Standard service supplies mute, three-way calling, call waiting, caller ID and voice mail. Calling-service licensing collects personal information mainly for billing. Service that does not require those details is described as easy to obtain."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.table.table-3-1-communications-and-data-transfer",
+      "name": "Table 3-1 — Communications and Data Transfer",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-1 — Communications and Data Transfer",
+        "pdfPages": [
+          56
+        ],
+        "printedPages": [
+          55
+        ]
+      },
+      "columns": [
+        "progressLevel",
+        "itemOrService",
+        "category",
+        "size",
+        "weightPounds",
+        "purchaseDC",
+        "purchaseBasis",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "progressLevel": 5,
+          "itemOrService": "Calling service",
+          "category": null,
+          "size": null,
+          "weightPounds": null,
+          "purchaseDC": 6,
+          "purchaseBasis": null,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 5,
+          "itemOrService": "Planetary",
+          "category": "Long distance",
+          "size": null,
+          "weightPounds": null,
+          "purchaseDC": 1,
+          "purchaseBasis": "Modifier per time zone",
+          "restriction": null
+        },
+        {
+          "progressLevel": 6,
+          "itemOrService": "Interplanetary",
+          "category": "Long distance",
+          "size": null,
+          "weightPounds": null,
+          "purchaseDC": 5,
+          "purchaseBasis": "Modifier",
+          "restriction": null
+        },
+        {
+          "progressLevel": 6,
+          "itemOrService": "Interstellar",
+          "category": "Long distance",
+          "size": null,
+          "weightPounds": null,
+          "purchaseDC": 10,
+          "purchaseBasis": "Modifier",
+          "restriction": null
+        },
+        {
+          "progressLevel": 6,
+          "itemOrService": "Earpiece telephone",
+          "category": null,
+          "size": "Fine",
+          "weightPounds": null,
+          "purchaseDC": 14,
+          "purchaseBasis": null,
+          "restriction": null
+        },
+        {
+          "progressLevel": 6,
+          "itemOrService": "Subcutaneous telephone",
+          "category": null,
+          "size": "Fine",
+          "weightPounds": null,
+          "purchaseDC": 15,
+          "purchaseBasis": null,
+          "restriction": null
+        },
+        {
+          "progressLevel": 7,
+          "itemOrService": "Videophone (basic)",
+          "category": null,
+          "size": "Small",
+          "weightPounds": 2,
+          "purchaseDC": 15,
+          "purchaseBasis": null,
+          "restriction": null
+        },
+        {
+          "progressLevel": 7,
+          "itemOrService": "Videophone (glasses)",
+          "category": null,
+          "size": "Fine",
+          "weightPounds": null,
+          "purchaseDC": 16,
+          "purchaseBasis": null,
+          "restriction": null
+        },
+        {
+          "progressLevel": 7,
+          "itemOrService": "Videophone (contacts)",
+          "category": null,
+          "size": "Fine",
+          "weightPounds": null,
+          "purchaseDC": 17,
+          "purchaseBasis": null,
+          "restriction": null
+        },
+        {
+          "progressLevel": 8,
+          "itemOrService": "Holophone (basic)",
+          "category": null,
+          "size": "Small",
+          "weightPounds": 2,
+          "purchaseDC": 17,
+          "purchaseBasis": null,
+          "restriction": null
+        },
+        {
+          "progressLevel": 8,
+          "itemOrService": "Holophone (cellular)",
+          "category": null,
+          "size": "Diminutive",
+          "weightPounds": 1,
+          "purchaseDC": 19,
+          "purchaseBasis": null,
+          "restriction": null
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future-tech.rule.telephony",
+      "name": "Telephony",
+      "kind": "rule",
+      "source": {
+        "section": "Telephony",
+        "pdfPages": [
+          56
+        ],
+        "printedPages": [
+          55
+        ]
+      },
+      "notes": [
+        "At PL 6, callers can turn on the microphone manually and speak a number or stored contact name. The phone has preset codes for information, police, fire, ambulance and customer support."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.rule.videophony",
+      "name": "Videophony",
+      "kind": "rule",
+      "source": {
+        "section": "Videophony",
+        "pdfPages": [
+          56
+        ],
+        "printedPages": [
+          55
+        ]
+      },
+      "notes": [
+        "At PL 7, a basic videophone supports touch controls and multiple windows for group calls. Users can mute audio, block their image or transmit a still or recording. Glasses or contacts can display a caller’s image and use voice dialing. A computer monitor can also place and receive calls."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.rule.holophony",
+      "name": "Holophony",
+      "kind": "rule",
+      "source": {
+        "section": "Holophony",
+        "pdfPages": [
+          56
+        ],
+        "printedPages": [
+          55
+        ]
+      },
+      "notes": [
+        "At PL 8, the holophone needs a horizontal surface and projects a live 3D field. Desktop and wall units transmit a 10-foot square; handheld units transmit a 5-foot square. Audio can pick up voices within about 15 feet. Caller ID can project a small image, and split-screen calls allocate half-size images for two parties, third-size for three, and so on."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "holophone.captureSquareFeetPerSide",
+          "value": 10,
+          "when": "desktop or wall-mounted unit"
+        },
+        {
+          "op": "set",
+          "target": "holophone.captureSquareFeetPerSide",
+          "value": 5,
+          "when": "handheld unit"
+        },
+        {
+          "op": "set",
+          "target": "holophone.audioPickupRangeFeet",
+          "value": 15
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.identification-systems-and-skill-checks",
+      "name": "Identification systems and skill checks",
+      "kind": "rule",
+      "source": {
+        "section": "Identification systems and skill checks",
+        "pdfPages": [
+          56
+        ],
+        "printedPages": [
+          55
+        ]
+      },
+      "notes": [
+        "Identification can be checked routinely while entering secured places or used to authorize purchases. Apply the normal Core rules for Computer Use and Disable Device to electronic identification and security systems."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.table.table-3-2-identification-and-security",
+      "name": "Table 3-2 — Identification and Security",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-2 — Identification and Security",
+        "pdfPages": [
+          57
+        ],
+        "printedPages": [
+          56
+        ]
+      },
+      "columns": [
+        "progressLevel",
+        "itemOrService",
+        "category",
+        "size",
+        "weightPounds",
+        "purchaseDC",
+        "purchaseBasis",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "progressLevel": 5,
+          "itemOrService": "Home security contract",
+          "category": null,
+          "size": null,
+          "weightPounds": null,
+          "purchaseDC": 8,
+          "purchaseBasis": "Monthly",
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 5,
+          "itemOrService": "Office security contract",
+          "category": null,
+          "size": null,
+          "weightPounds": null,
+          "purchaseDC": 10,
+          "purchaseBasis": "Monthly",
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 6,
+          "itemOrService": "I.D. badge",
+          "category": null,
+          "size": "Fine",
+          "weightPounds": null,
+          "purchaseDC": 4,
+          "purchaseBasis": null,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 6,
+          "itemOrService": "Badge scanner",
+          "category": null,
+          "size": "Tiny",
+          "weightPounds": 2,
+          "purchaseDC": 15,
+          "purchaseBasis": null,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 7,
+          "itemOrService": "Retinal scanner",
+          "category": null,
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 16,
+          "purchaseBasis": null,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 8,
+          "itemOrService": "Cell reader",
+          "category": null,
+          "size": "Small",
+          "weightPounds": 4,
+          "purchaseDC": 16,
+          "purchaseBasis": null,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 8,
+          "itemOrService": "Breath reader",
+          "category": null,
+          "size": "Medium",
+          "weightPounds": 16,
+          "purchaseDC": 20,
+          "purchaseBasis": null,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 9,
+          "itemOrService": "Bioelectric reader",
+          "category": null,
+          "size": "Large",
+          "weightPounds": 44,
+          "purchaseDC": 25,
+          "purchaseBasis": null,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 9,
+          "itemOrService": "Biomagnetic imager",
+          "category": null,
+          "size": "Small",
+          "weightPounds": 8,
+          "purchaseDC": 26,
+          "purchaseBasis": null,
+          "restriction": "Ill (+4)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future-tech.rule.personal-data-identification",
+      "name": "Personal Data Identification",
+      "kind": "rule",
+      "source": {
+        "section": "Personal Data Identification",
+        "pdfPages": [
+          57
+        ],
+        "printedPages": [
+          56
+        ]
+      },
+      "notes": [
+        "At PL 6, an I.D. badge stores identifying physical data. Badge readers reach at most 20 feet and usually no more than 5 feet. A stolen badge can grant the holder the same kinds of access as the owner. A security contract alerts the authorities to unusual entries or charges. Duplicating a badge takes a −16 Forgery penalty."
+      ],
+      "effects": [
+        {
+          "op": "cap",
+          "target": "badgeScanner.rangeFeet",
+          "value": 20
+        },
+        {
+          "op": "add",
+          "target": "skill.forgery",
+          "value": -16,
+          "when": "duplicating an I.D. badge"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.retinal-identification",
+      "name": "Retinal Identification",
+      "kind": "rule",
+      "source": {
+        "section": "Retinal Identification",
+        "pdfPages": [
+          57
+        ],
+        "printedPages": [
+          56
+        ]
+      },
+      "notes": [
+        "At PL 7, retinal scanners can identify a character or authorize purchases. The maximum range is 30 feet and most reach at most 10 feet. In the game, altering the cornea requires a DC 20 Treat Injury check. The scars trigger a scanner alert, and a person who undergoes the procedure must report for a rescan when medically safe."
+      ],
+      "effects": [
+        {
+          "op": "cap",
+          "target": "retinalScanner.rangeFeet",
+          "value": 30
+        },
+        {
+          "op": "set",
+          "target": "retinalIdentification.corneaProcedureDC",
+          "value": 20
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.genetic-identification",
+      "name": "Genetic Identification",
+      "kind": "rule",
+      "source": {
+        "section": "Genetic Identification",
+        "pdfPages": [
+          57
+        ],
+        "printedPages": [
+          56
+        ]
+      },
+      "notes": [
+        "At PL 8, a cell reader compares a small blood or skin-cell sample with a database. Submitting a sample takes a move action and causes no damage. A larger breath reader works within about 5 feet on breathing creatures. Public readers are usually attended. The source describes Forgery of samples as virtually impossible and supplies no DC."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "geneticIdentification.sampleAction",
+          "value": "move"
+        },
+        {
+          "op": "set",
+          "target": "breathReader.rangeFeet",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.bioelectric-identification",
+      "name": "Bioelectric Identification",
+      "kind": "rule",
+      "source": {
+        "section": "Bioelectric Identification",
+        "pdfPages": [
+          57
+        ],
+        "printedPages": [
+          56
+        ]
+      },
+      "notes": [
+        "At PL 9, a reader detects a character’s biomagnetic field within 40 feet. A biomagnetic imager can reproduce a field for up to 30 minutes and first needs a valid field recorded. The game gives DC 30 Computer Use for falsifying the recorded field."
+      ],
+      "effects": [
+        {
+          "op": "cap",
+          "target": "bioelectricReader.rangeFeet",
+          "value": 40
+        },
+        {
+          "op": "cap",
+          "target": "biomagneticImager.fieldDurationMinutes",
+          "value": 30
+        },
+        {
+          "op": "set",
+          "target": "biomagneticImager.computerUseDC",
+          "value": 30
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.marketing-subsidy",
+      "name": "Marketing subsidy",
+      "kind": "rule",
+      "source": {
+        "section": "Marketing subsidy",
+        "pdfPages": [
+          57,
+          58
+        ],
+        "printedPages": [
+          56,
+          57
+        ]
+      },
+      "notes": [
+        "Companies subsidize utility bills in return for permission to send advertising through their customers’ communications equipment. Product tones may replace ordinary ringtones."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -1,
+          "when": "eligible PL 6 or later utility subscription with marketing subsidy"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.table.table-3-3-advertising-and-marketing",
+      "name": "Table 3-3 — Advertising and Marketing",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-3 — Advertising and Marketing",
+        "pdfPages": [
+          58
+        ],
+        "printedPages": [
+          57
+        ]
+      },
+      "columns": [
+        "progressLevel",
+        "itemOrService",
+        "category",
+        "size",
+        "weightPounds",
+        "purchaseDC",
+        "purchaseBasis",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "progressLevel": 6,
+          "itemOrService": "Marketing subsidy¹",
+          "category": null,
+          "size": null,
+          "weightPounds": null,
+          "purchaseDC": -1,
+          "purchaseBasis": "Modifier",
+          "restriction": null
+        }
+      ],
+      "notes": [
+        "¹ This service is available in the Fusion Age (PL 6) and later."
+      ]
+    },
+    {
+      "id": "future-tech.rule.talking-products",
+      "name": "Talking Products",
+      "kind": "rule",
+      "source": {
+        "section": "Talking Products",
+        "pdfPages": [
+          58
+        ],
+        "printedPages": [
+          57
+        ]
+      },
+      "notes": [
+        "At PL 6, packaged products commonly include short-lived voice chips that deliver prerecorded advertisements while on store shelves and sometimes after purchase."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.rule.walk-up-ads",
+      "name": "Walk-Up Ads",
+      "kind": "rule",
+      "source": {
+        "section": "Walk-Up Ads",
+        "pdfPages": [
+          58
+        ],
+        "printedPages": [
+          57
+        ]
+      },
+      "notes": [
+        "Product-shaped robots deliver their sales messages to shoppers as they move around a store."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.rule.pinpoint-marketing",
+      "name": "Pinpoint Marketing",
+      "kind": "rule",
+      "source": {
+        "section": "Pinpoint Marketing",
+        "pdfPages": [
+          58,
+          59
+        ],
+        "printedPages": [
+          57,
+          58
+        ]
+      },
+      "notes": [
+        "At PL 7, shops can scan customers, identify them, and use purchasing histories to generate personal holographic advertising. Apply Core computer hacking procedures to reprogram the system. Its exceptional security has Computer Use DC 35. Finding a particular user’s data has Computer Use DC 25."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "pinpointMarketing.securityDC",
+          "value": 35
+        },
+        {
+          "op": "set",
+          "target": "pinpointMarketing.findUserDataDC",
+          "value": 25
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.pop-n-touch-ads",
+      "name": "Pop’n’Touch Ads",
+      "kind": "rule",
+      "source": {
+        "section": "Pop’n’Touch Ads",
+        "pdfPages": [
+          59
+        ],
+        "printedPages": [
+          58
+        ]
+      },
+      "notes": [
+        "Closing a deliberately difficult VRNet advertisement requires a melee touch attack against Defense 15."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "popNTouchAd.defense",
+          "value": 15
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.holomarketing",
+      "name": "Holomarketing",
+      "kind": "rule",
+      "source": {
+        "section": "Holomarketing",
+        "pdfPages": [
+          59
+        ],
+        "printedPages": [
+          58
+        ]
+      },
+      "notes": [
+        "At PL 8, interactive holophone displays can show virtual products and reduce shopping time. Common goods still require pickup or delivery. For less common items, purchasing takes half an hour per point of the item’s purchase DC."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "shopping.minutesPerPurchaseDC",
+          "value": 30,
+          "when": "less common item purchased via Holomall"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.health-care-and-insurance",
+      "name": "Health care and insurance",
+      "kind": "rule",
+      "source": {
+        "section": "Health care and insurance",
+        "pdfPages": [
+          59
+        ],
+        "printedPages": [
+          58
+        ]
+      },
+      "notes": [
+        "Basic health care covers checkups, consultations and access to prescription medicine through a physician. Health insurance gives −2 purchase DC on treatments and medication for a monthly payment."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -2,
+          "when": "insured treatment or medication"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.table.table-3-4-health-care",
+      "name": "Table 3-4 — Health Care",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-4 — Health Care",
+        "pdfPages": [
+          59
+        ],
+        "printedPages": [
+          58
+        ]
+      },
+      "columns": [
+        "progressLevel",
+        "itemOrService",
+        "category",
+        "size",
+        "weightPounds",
+        "purchaseDC",
+        "purchaseBasis",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "progressLevel": 5,
+          "itemOrService": "Basic health care",
+          "category": null,
+          "size": null,
+          "weightPounds": null,
+          "purchaseDC": 8,
+          "purchaseBasis": null,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 5,
+          "itemOrService": "Health insurance",
+          "category": null,
+          "size": null,
+          "weightPounds": null,
+          "purchaseDC": 5,
+          "purchaseBasis": "Monthly",
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 6,
+          "itemOrService": "Medevac",
+          "category": "Service",
+          "size": null,
+          "weightPounds": null,
+          "purchaseDC": 15,
+          "purchaseBasis": null,
+          "restriction": null
+        },
+        {
+          "progressLevel": 7,
+          "itemOrService": "Medifreeze",
+          "category": null,
+          "size": "Small",
+          "weightPounds": 8,
+          "purchaseDC": 21,
+          "purchaseBasis": null,
+          "restriction": null
+        },
+        {
+          "progressLevel": 8,
+          "itemOrService": "Mediport",
+          "category": "Service",
+          "size": null,
+          "weightPounds": null,
+          "purchaseDC": 18,
+          "purchaseBasis": null,
+          "restriction": null
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future-tech.rule.medevac",
+      "name": "Medevac",
+      "kind": "rule",
+      "source": {
+        "section": "Medevac",
+        "pdfPages": [
+          59
+        ],
+        "printedPages": [
+          58
+        ]
+      },
+      "notes": [
+        "At PL 6, emergency responders can be alerted by a Health-Alert chip. Response takes 1d4+2 minutes in heavily populated areas, 2d4+10 minutes in average population areas and 2d20+20 minutes in sparsely populated areas. Wilderness areas have no service."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "medevac.responseMinutes",
+          "value": "1d4+2",
+          "when": "heavily populated area"
+        },
+        {
+          "op": "set",
+          "target": "medevac.responseMinutes",
+          "value": "2d4+10",
+          "when": "average population area"
+        },
+        {
+          "op": "set",
+          "target": "medevac.responseMinutes",
+          "value": "2d20+20",
+          "when": "sparsely populated area"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.medifreeze",
+      "name": "Medifreeze",
+      "kind": "rule",
+      "source": {
+        "section": "Medifreeze",
+        "pdfPages": [
+          59
+        ],
+        "printedPages": [
+          58
+        ]
+      },
+      "notes": [
+        "The PL 7 harness activates when the wearer is in danger of dying at −1 hit points or lower. Its Health-Alert chip notifies nearby paramedics. The wearer stays unconscious and cannot act; the next hit point loss occurs after an hour instead of after a round. In alert mode, nearby characters have one round to deactivate the alarm before the device freezes the wearer. Freeze mode activates normally; off mode disables the device. Switching modes is a move action."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "dying.nextHitPointLossMinutes",
+          "value": 60,
+          "when": "active Medifreeze freezing the wearer"
+        },
+        {
+          "op": "set",
+          "target": "medifreeze.alertDelayRounds",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "medifreeze.switchModeAction",
+          "value": "move"
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "resolve source interpretation",
+          "reason": "The text specifies when the wearer loses the next hit point. It does not give the subsequent loss interval if freezing continues."
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.mediport",
+      "name": "Mediport",
+      "kind": "rule",
+      "source": {
+        "section": "Mediport",
+        "pdfPages": [
+          59
+        ],
+        "printedPages": [
+          58
+        ]
+      },
+      "notes": [
+        "At PL 8, paramedics can stabilize a patient and use a transportal to take the patient to the hospital, halving total emergency response and transport time. At PL 9, transport disks can send paramedics straight to the patient and return the stabilized patient via a second disk. Apply the Future teleport mishap rules. Health-Alert signal misrouting can delay the intended responders."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "mediport.totalResponseAndTransportMultiplier",
+          "value": 0.5,
+          "when": "PL 8 Mediport service"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.table.table-3-5-home-life",
+      "name": "Table 3-5 — Home Life",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-5 — Home Life",
+        "pdfPages": [
+          60
+        ],
+        "printedPages": [
+          59
+        ]
+      },
+      "columns": [
+        "progressLevel",
+        "itemOrService",
+        "category",
+        "size",
+        "weightPounds",
+        "purchaseDC",
+        "purchaseBasis",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "progressLevel": 5,
+          "itemOrService": "Home shopping",
+          "category": null,
+          "size": null,
+          "weightPounds": null,
+          "purchaseDC": 1,
+          "purchaseBasis": "Modifier",
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 6,
+          "itemOrService": "Autogrocer base unit",
+          "category": null,
+          "size": "Small",
+          "weightPounds": 5,
+          "purchaseDC": 17,
+          "purchaseBasis": null,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 7,
+          "itemOrService": "Fabricator unit",
+          "category": null,
+          "size": "Large",
+          "weightPounds": 88,
+          "purchaseDC": 28,
+          "purchaseBasis": null,
+          "restriction": null
+        },
+        {
+          "progressLevel": 7,
+          "itemOrService": "Compound (block)",
+          "category": null,
+          "size": "Small",
+          "weightPounds": 16,
+          "purchaseDC": 12,
+          "purchaseBasis": null,
+          "restriction": null
+        },
+        {
+          "progressLevel": 7,
+          "itemOrService": "Biomaterial add-on",
+          "category": null,
+          "size": "Tiny",
+          "weightPounds": 2,
+          "purchaseDC": 15,
+          "purchaseBasis": null,
+          "restriction": null
+        },
+        {
+          "progressLevel": 7,
+          "itemOrService": "Garbage add-on",
+          "category": null,
+          "size": "Small",
+          "weightPounds": 13,
+          "purchaseDC": 12,
+          "purchaseBasis": null,
+          "restriction": null
+        },
+        {
+          "progressLevel": 8,
+          "itemOrService": "Biofabricator unit",
+          "category": null,
+          "size": "Large",
+          "weightPounds": 128,
+          "purchaseDC": 34,
+          "purchaseBasis": null,
+          "restriction": null
+        },
+        {
+          "progressLevel": 8,
+          "itemOrService": "Biocompound (block)",
+          "category": null,
+          "size": "Medium",
+          "weightPounds": 44,
+          "purchaseDC": 18,
+          "purchaseBasis": null,
+          "restriction": null
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future-tech.rule.autogrocer",
+      "name": "Autogrocer",
+      "kind": "rule",
+      "source": {
+        "section": "Autogrocer",
+        "pdfPages": [
+          60
+        ],
+        "printedPages": [
+          59
+        ]
+      },
+      "notes": [
+        "At PL 6, the unit monitors the customer’s supplies using microchips, warns when an item is low and can place a replacement order. A store delivers an order within 2d4 hours."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "autogrocer.deliveryHours",
+          "value": "2d4"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.fabricator",
+      "name": "Fabricator",
+      "kind": "rule",
+      "source": {
+        "section": "Fabricator",
+        "pdfPages": [
+          60
+        ],
+        "printedPages": [
+          59
+        ]
+      },
+      "notes": [
+        "At PL 7, a fabricator turns a block of elemental compound into up to 8 pounds of simple, nonmechanical household material. Production takes one minute per pound. A standard unit cannot make food, pharmaceuticals or machines with moving parts. The game treats disabling its inhibitor as a felony and requires a DC 10 Repair check."
+      ],
+      "effects": [
+        {
+          "op": "cap",
+          "target": "fabricator.productPoundsPerBlock",
+          "value": 8
+        },
+        {
+          "op": "set",
+          "target": "fabricator.minutesPerPound",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "fabricator.inhibitorRepairDC",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.biomaterial-add-on",
+      "name": "Biomaterial Add-On",
+      "kind": "rule",
+      "source": {
+        "section": "Biomaterial Add-On",
+        "pdfPages": [
+          60
+        ],
+        "printedPages": [
+          59
+        ]
+      },
+      "notes": [
+        "A biomaterial add-on increases the range of organic materials the fabricator can make. Producing restricted consumables with it uses compound at four times the standard rate or worse. A block yields at most 2 pounds in that use."
+      ],
+      "effects": [
+        {
+          "op": "cap",
+          "target": "fabricator.productPoundsPerBlock",
+          "value": 2,
+          "when": "biomaterial add-on used for restricted consumables"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.garbage-add-on",
+      "name": "Garbage Add-On",
+      "kind": "rule",
+      "source": {
+        "section": "Garbage Add-On",
+        "pdfPages": [
+          60
+        ],
+        "printedPages": [
+          59
+        ]
+      },
+      "notes": [
+        "A recycler can substitute garbage for elemental compound. Gear made from garbage has half normal hardness and imposes −5 when used in a skill or ability check."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "fabricatedItem.hardnessMultiplier",
+          "value": 0.5,
+          "when": "made from garbage"
+        },
+        {
+          "op": "add",
+          "target": "check.modifier",
+          "value": -5,
+          "when": "skill or ability check using an item made from garbage"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.biofabricator",
+      "name": "Biofabricator",
+      "kind": "rule",
+      "source": {
+        "section": "Biofabricator",
+        "pdfPages": [
+          60,
+          61
+        ],
+        "printedPages": [
+          59,
+          60
+        ]
+      },
+      "notes": [
+        "At PL 8, the biofabricator produces up to 40 pounds of bio-organic material per block, including meat, dairy and complete meals. It has the same kind of inhibitor as the fabricator. Its rules give DC 15 Repair and describe the machine shutting down if the circuit is bypassed. A garbage converter can also supply feedstock, but food or drink made that way tastes bland or worse."
+      ],
+      "effects": [
+        {
+          "op": "cap",
+          "target": "biofabricator.productPoundsPerBlock",
+          "value": 40
+        },
+        {
+          "op": "set",
+          "target": "biofabricator.inhibitorRepairDC",
+          "value": 15
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "resolve source interpretation",
+          "reason": "The text says the machine shuts down if the inhibitor is bypassed but also gives a Repair DC for bypassing it. The outcome of a successful check is unclear."
+        }
+      ]
+    },
+    {
+      "id": "future-tech.table.table-3-6-travel",
+      "name": "Table 3-6 — Travel",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-6 — Travel",
+        "pdfPages": [
+          61
+        ],
+        "printedPages": [
+          60
+        ]
+      },
+      "columns": [
+        "progressLevel",
+        "itemOrService",
+        "category",
+        "purchaseDC",
+        "purchaseBasis",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "progressLevel": 6,
+          "itemOrService": "Domestic, coach",
+          "category": "Planetary",
+          "purchaseDC": 16,
+          "purchaseBasis": null,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 6,
+          "itemOrService": "Domestic, first class",
+          "category": "Planetary",
+          "purchaseDC": 20,
+          "purchaseBasis": null,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 6,
+          "itemOrService": "International, coach",
+          "category": "Planetary",
+          "purchaseDC": 21,
+          "purchaseBasis": null,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 6,
+          "itemOrService": "International, first class",
+          "category": "Planetary",
+          "purchaseDC": 25,
+          "purchaseBasis": null,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 6,
+          "itemOrService": "Orbital, coach",
+          "category": "Interplanetary",
+          "purchaseDC": 24,
+          "purchaseBasis": null,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 6,
+          "itemOrService": "Orbital, first class",
+          "category": "Interplanetary",
+          "purchaseDC": 28,
+          "purchaseBasis": null,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 6,
+          "itemOrService": "Interplanetary, coach",
+          "category": "Interplanetary",
+          "purchaseDC": 27,
+          "purchaseBasis": null,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 6,
+          "itemOrService": "Interplanetary, first class",
+          "category": "Interplanetary",
+          "purchaseDC": 31,
+          "purchaseBasis": null,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "progressLevel": 6,
+          "itemOrService": "Medical exam",
+          "category": "Interplanetary",
+          "purchaseDC": 8,
+          "purchaseBasis": null,
+          "restriction": null
+        },
+        {
+          "progressLevel": 7,
+          "itemOrService": "Small cabin",
+          "category": "Interstellar",
+          "purchaseDC": 16,
+          "purchaseBasis": "Monthly",
+          "restriction": null
+        },
+        {
+          "progressLevel": 7,
+          "itemOrService": "Large cabin",
+          "category": "Interstellar",
+          "purchaseDC": 18,
+          "purchaseBasis": "Monthly",
+          "restriction": null
+        },
+        {
+          "progressLevel": 7,
+          "itemOrService": "Small suite",
+          "category": "Interstellar",
+          "purchaseDC": 18,
+          "purchaseBasis": "Monthly",
+          "restriction": null
+        },
+        {
+          "progressLevel": 7,
+          "itemOrService": "Medium suite",
+          "category": "Interstellar",
+          "purchaseDC": 20,
+          "purchaseBasis": "Monthly",
+          "restriction": null
+        },
+        {
+          "progressLevel": 7,
+          "itemOrService": "Large suite",
+          "category": "Interstellar",
+          "purchaseDC": 22,
+          "purchaseBasis": "Monthly",
+          "restriction": null
+        },
+        {
+          "progressLevel": 8,
+          "itemOrService": "Common destination",
+          "category": "Transportal",
+          "purchaseDC": 24,
+          "purchaseBasis": null,
+          "restriction": null
+        },
+        {
+          "progressLevel": 8,
+          "itemOrService": "Uncommon destination",
+          "category": "Transportal",
+          "purchaseDC": 30,
+          "purchaseBasis": null,
+          "restriction": null
+        },
+        {
+          "progressLevel": 8,
+          "itemOrService": "Unusual destination",
+          "category": "Transportal",
+          "purchaseDC": 36,
+          "purchaseBasis": null,
+          "restriction": null
+        },
+        {
+          "progressLevel": 8,
+          "itemOrService": "No transportal at destination",
+          "category": "Transportal",
+          "purchaseDC": null,
+          "purchaseBasis": "Unavailable",
+          "restriction": null
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future-tech.rule.planetary-travel",
+      "name": "Planetary Travel",
+      "kind": "rule",
+      "source": {
+        "section": "Planetary Travel",
+        "pdfPages": [
+          61
+        ],
+        "printedPages": [
+          60
+        ]
+      },
+      "notes": [
+        "At PL 6, suborbital passenger craft take about half as long as their Information Age equivalents and carry about twice as many passengers. First class provides larger seating, meals and drinks. Coach provides less space and limited service."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "planetaryFlight.travelTimeMultiplier",
+          "value": 0.5,
+          "when": "compared with Information Age travel"
+        },
+        {
+          "op": "set",
+          "target": "planetaryFlight.passengerCapacityMultiplier",
+          "value": 2,
+          "when": "compared with Information Age travel"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.interplanetary-travel",
+      "name": "Interplanetary Travel",
+      "kind": "rule",
+      "source": {
+        "section": "Interplanetary Travel",
+        "pdfPages": [
+          61
+        ],
+        "printedPages": [
+          60
+        ]
+      },
+      "notes": [
+        "At PL 6, orbital travel connects a planet with an orbiting destination such as its moon. Interplanetary travel connects different planetary bodies in the same system. Routes use a connecting flight to a Lagrange point before departure. Coach is comparable to planetary first class. Interplanetary first class usually provides a small cabin with a private toilet and shower. Passengers follow planetary equipment restrictions, undergo medical examinations and receive a broad-spectrum antibiotic inoculation before boarding."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.rule.interstellar-travel",
+      "name": "Interstellar Travel",
+      "kind": "rule",
+      "source": {
+        "section": "Interstellar Travel",
+        "pdfPages": [
+          61
+        ],
+        "printedPages": [
+          60
+        ]
+      },
+      "notes": [
+        "At PL 7, flights between star systems follow interplanetary equipment and medical rules. Cargo holds can accommodate a wide range of goods and scan for explosives and biological agents. A passenger needs a purser to enter the hold. Fares charge by the month for cabins and suites."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.rule.jump-stations",
+      "name": "Jump Stations",
+      "kind": "rule",
+      "source": {
+        "section": "Jump Stations",
+        "pdfPages": [
+          61
+        ],
+        "printedPages": [
+          60
+        ]
+      },
+      "notes": [
+        "Where jump gates exist, ships commonly lay over at a jump station for a few days up to a week. A passenger in a hurry can generally transfer to another ship bound in the same direction."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future-tech.rule.teleportation-stations",
+      "name": "Teleportation Stations",
+      "kind": "rule",
+      "source": {
+        "section": "Teleportation Stations",
+        "pdfPages": [
+          62
+        ],
+        "printedPages": [
+          61
+        ]
+      },
+      "notes": [
+        "At PL 8, travel hubs operate transportals keyed to known destinations. Waiting depends on recharge between uses. Black-market stations also exist. Formal stations check travelers’ backgrounds and inspect luggage before a traveler comes within 500 feet of the portal."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "transportal.screeningBoundaryFeet",
+          "value": 500,
+          "when": "formal travel station"
+        }
+      ]
+    },
+    {
+      "id": "future-tech.rule.sidebar-safety-and-security",
+      "name": "Sidebar — Safety and Security",
+      "kind": "rule",
+      "source": {
+        "section": "Sidebar — Safety and Security",
+        "pdfPages": [
+          62
+        ],
+        "printedPages": [
+          61
+        ]
+      },
+      "notes": [
+        "The passenger-ship rules follow Information Age travel rules and continue into the Fusion Age.",
+        "**Firearms.** Firearms, including ballistic and energy weapons, go in checked baggage even if licensed. Declare them at check-in. They must be unloaded in a locked, hard-sided container. The passenger alone keeps the key or combination and must be found if the container needs opening for inspection. If it cannot be opened, the airline cannot carry it. The maximum weight of weapons plus ammunition is 11 pounds. BB guns, compressed-air guns, pellet guns, starter pistols and firearm parts are checked only. Flare guns, gun lighters and gunpowder are barred from both checked and carry-on baggage.",
+        "**Ammunition.** Check ammunition, pack it in original or equivalent protective packaging and use a separate container from the firearm. Loose ammunition is prohibited.",
+        "**Chemical agents and explosives.** In-game chemical repellents may be checked only if the volume is below 4 ounces and the active ingredient is below 2%. The Core pepper spray canister exceeds these limits. Explosives are prohibited on passenger flights, including in checked luggage.",
+        "**Melee weapons and tools.** These items must be checked. Sheath or securely wrap sharp objects. Check knives, razor blades, box knives, pointed scissors and bladed cooking implements.",
+        "**Armor.** Body armor cannot be worn aboard and must be checked in marked containers or packaging.",
+        "**Sporting goods.** Check items such as bats, clubs, sticks, pool cues, ski poles and spear guns.",
+        "Computer Use — Cellular telephones and computer modems may be used in flight.",
+        "Disable Device — Tools are generally unavailable. Checks take −4.",
+        "Investigate — Evidence kits cannot be carried on. Checks take −4.",
+        "Listen — Conventional engine noise imposes −2. Fusion engines impose no such penalty.",
+        "Move Silently — No direct modifier. A listener may have an engine-noise penalty.",
+        "Repair — Use the emergency kit as a multipurpose tool. Checks take −2 in place of the usual −4 for no tools.",
+        "Treat Injury — The medical kit and defibrillator allow basic surgery with a −2 penalty instead of the usual −4 for having no equipment."
+      ],
+      "effects": [
+        {
+          "op": "cap",
+          "target": "passengerFlight.checkedWeaponsAndAmmunitionPounds",
+          "value": 11
+        },
+        {
+          "op": "add",
+          "target": "skill.disable-device",
+          "value": -4,
+          "when": "aboard a passenger ship without tools"
+        },
+        {
+          "op": "add",
+          "target": "skill.investigate",
+          "value": -4,
+          "when": "aboard a passenger ship without an evidence kit"
+        },
+        {
+          "op": "add",
+          "target": "skill.listen",
+          "value": -2,
+          "when": "aboard a passenger ship with conventional engine noise"
+        },
+        {
+          "op": "add",
+          "target": "skill.repair",
+          "value": -2,
+          "when": "aboard a passenger ship using the emergency kit as a multipurpose tool"
+        },
+        {
+          "op": "add",
+          "target": "skill.treat-injury",
+          "value": -2,
+          "when": "performing surgery aboard a passenger ship with its medical equipment"
+        }
+      ]
+    }
+  ]
+}

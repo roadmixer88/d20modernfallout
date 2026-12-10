@@ -1,0 +1,1316 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Future.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Physical PDF 59–64, gear introduction, Cost by Progress Level sidebar and universal gadgets, before Progress Level 5 Gear."
+  },
+  "records": [
+    {
+      "id": "future.rule.gear-purchasing",
+      "name": "Gear purchasing and availability",
+      "kind": "rule",
+      "source": {
+        "section": "Gear purchasing and availability",
+        "pdfPages": [
+          59,
+          60
+        ],
+        "printedPages": [
+          58,
+          59
+        ]
+      },
+      "notes": [
+        "Buy weapons, armor and equipment through the Core Wealth system. Modifications can change purchase DC. An item can list separate DCs for different options. If its DC is special, use the item description.",
+        "The listed Progress Level identifies the era in which the item normally appears, and its purchase DC reflects that era’s economy. Most items remain available at later levels, subject to local availability and price. The GM may move a technology to a different level for the setting. An unusually advanced item may appear early as a rare exception, and obsolete equipment may become unavailable or more expensive.",
+        "The entries represent base models. The same function may look different across settings or Progress Levels. For example, a sonic grenade could shrink from tennis-ball size to marble size as the technology advances."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.rule.gear-cost-by-progress-level",
+      "name": "Cost by Progress Level",
+      "kind": "rule",
+      "source": {
+        "section": "Cost by Progress Level sidebar",
+        "pdfPages": [
+          60
+        ],
+        "printedPages": [
+          59
+        ]
+      },
+      "notes": [
+        "If the GM establishes an otherwise out-of-era technology as normally available in the campaign, keep the listed purchase DC. The local economy treats it as ordinary equipment.",
+        "For an individual purchase of gear that is normally out of era in that market, see the [Purchasing Items of Lower or Higher Progress Level sidebar](future-player-progress-levels.md) on physical page 6."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 0,
+          "when": "technology is normally available in this campaign"
+        }
+      ]
+    },
+    {
+      "id": "future.rule.gear-gadget-system",
+      "name": "The gadget system",
+      "kind": "rule",
+      "source": {
+        "section": "The gadget system",
+        "pdfPages": [
+          60
+        ],
+        "printedPages": [
+          59
+        ]
+      },
+      "notes": [
+        "Choose a base weapon, armor or equipment item. Select a gadget for that category and meet its restrictions. A universal gadget is eligible in any era. An era-specific gadget can be used on gear of the same or a later Progress Level. Apply the gadget’s purchase DC modifier to the base item, then handle the purchase normally.",
+        "Example. Integrated Equipment puts a heads-up display in a flight suit and helmet. The armor version adds +2 to reach purchase DC 12."
+      ],
+      "effects": []
+    },
+    {
+      "id": "future.equipment.weapon-gadget-alternate-weapon",
+      "name": "Alternate Weapon",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          60
+        ],
+        "printedPages": [
+          59
+        ]
+      },
+      "modificationType": "weapon-gadget",
+      "purchaseDCModifier": 4,
+      "restriction": "Buy the second weapon separately before modifying the base weapon.",
+      "notes": [
+        "Choose a second weapon and decide at purchase whether it can be removed. The added weapon can be used at any time. Each selection adds one weapon. Combining similar ranged weapon types is a design guideline."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 4
+        },
+        {
+          "op": "grant",
+          "target": "weapon.integratedWeapons",
+          "value": {
+            "ref": "selection.secondaryWeapon"
+          }
+        }
+      ],
+      "repeatable": true
+    },
+    {
+      "id": "future.equipment.weapon-gadget-autofire-module",
+      "name": "Autofire Module",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          60
+        ],
+        "printedPages": [
+          59
+        ]
+      },
+      "modificationType": "weapon-gadget",
+      "purchaseDCModifier": 2,
+      "restriction": "Ranged weapon without autofire.",
+      "notes": [
+        "Adds an autofire setting to a ranged weapon."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "grant",
+          "target": "weapon.fireModes",
+          "value": "autofire"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.weapon-gadget-autoloader-module",
+      "name": "Autoloader Module",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          60
+        ],
+        "printedPages": [
+          59
+        ]
+      },
+      "modificationType": "weapon-gadget",
+      "purchaseDCModifier": 3,
+      "restriction": "Ranged weapon using box magazines or power packs.",
+      "notes": [
+        "Automatically reloads as a free action when the current box magazine or power pack is exhausted. The module is keyed to its original weapon and cannot be transferred."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "target": "weapon.reload.action",
+          "value": "free",
+          "when": "the current magazine or power pack is exhausted"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.weapon-gadget-booby-trapped",
+      "name": "Booby Trapped",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          60,
+          61
+        ],
+        "printedPages": [
+          59,
+          60
+        ]
+      },
+      "modificationType": "weapon-gadget",
+      "purchaseDCModifier": 6,
+      "restriction": null,
+      "notes": [
+        "Set an authorized person or group, then choose a single trap. An unauthorized character triggers it on picking up or attempting to use the weapon. An authorized user can reset it. The GM may approve a trap from another source.",
+        "- **Barbs.** Deals 1d6 damage each round the unauthorized user holds the weapon.\n- **Electric shock.** Deals 1d6 electricity damage.\n- **Stun bolt.** A stun shock calls for a DC 15 Fortitude save. Use the Stun Module’s stun rules.\n- **Trigger integrated weapon.** Activates the integrated weapon against the unauthorized user. Requires Alternate Weapon."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 6
+        },
+        {
+          "op": "set",
+          "target": "weapon.authorization",
+          "value": {
+            "ref": "selection.authorizedUsers"
+          }
+        },
+        {
+          "op": "set",
+          "target": "gadget.trap.trigger",
+          "value": "unauthorized pickup or use"
+        },
+        {
+          "op": "set",
+          "target": "gadget.trap.resetPermission",
+          "value": "authorized user"
+        }
+      ],
+      "choices": [
+        {
+          "id": "trap",
+          "count": 1,
+          "options": [
+            {
+              "id": "barbs",
+              "damage": "1d6",
+              "cadence": "each round held"
+            },
+            {
+              "id": "electric-shock",
+              "damage": "1d6",
+              "damageType": "electricity"
+            },
+            {
+              "id": "stun-bolt",
+              "fortitudeDC": 15,
+              "condition": "stunned",
+              "durationRounds": "1d4 on a failed save"
+            },
+            {
+              "id": "integrated-weapon",
+              "requires": "future.equipment.weapon-gadget-alternate-weapon"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.weapon-gadget-collapsible",
+      "name": "Collapsible",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          61
+        ],
+        "printedPages": [
+          60
+        ]
+      },
+      "modificationType": "weapon-gadget",
+      "purchaseDCModifier": 2,
+      "restriction": null,
+      "notes": [
+        "Disassemble or reassemble the weapon as a separate full-round action. The weapon must be fully assembled to work. Identifying the collapsed weapon requires a DC 17 Knowledge (technology) check."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "weapon.disassembly.action",
+          "value": "full-round"
+        },
+        {
+          "op": "set",
+          "target": "weapon.reassembly.action",
+          "value": "full-round"
+        },
+        {
+          "op": "set",
+          "target": "weapon.collapsed.identificationDC.knowledgeTechnology",
+          "value": 17
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.weapon-gadget-compact",
+      "name": "Compact",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          61
+        ],
+        "printedPages": [
+          60
+        ]
+      },
+      "modificationType": "weapon-gadget",
+      "purchaseDCModifier": 2,
+      "restriction": "Ranged weapon.",
+      "notes": [
+        "Reduce the weapon’s size by one category, to a minimum of Diminutive."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "item.sizeCategory",
+          "value": -1,
+          "when": "size is greater than Diminutive"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.weapon-gadget-expanded-magazine",
+      "name": "Expanded Magazine",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          61
+        ],
+        "printedPages": [
+          60
+        ]
+      },
+      "modificationType": "weapon-gadget",
+      "purchaseDCModifier": 2,
+      "restriction": "Ranged weapon.",
+      "notes": [
+        "Doubles the weapon’s normal magazine capacity. Select it only once per weapon."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "weapon.magazineCapacity",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "weapon.magazineCapacity.beforeModification"
+              },
+              2
+            ]
+          }
+        }
+      ],
+      "repeatable": false
+    },
+    {
+      "id": "future.equipment.weapon-gadget-genetic-tags",
+      "name": "Genetic Tags",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          61
+        ],
+        "printedPages": [
+          60
+        ]
+      },
+      "modificationType": "weapon-gadget",
+      "purchaseDCModifier": 2,
+      "restriction": "Ranged ballistic weapon.",
+      "notes": [
+        "Each fired round carries a unique tag associated with the person assigned to the weapon. Forensic analysis can identify that person."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "grant",
+          "target": "weapon.ammunition.forensicIdentifier",
+          "value": "assigned person"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.weapon-gadget-integrated-equipment",
+      "name": "Integrated Equipment",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          61
+        ],
+        "printedPages": [
+          60
+        ]
+      },
+      "modificationType": "weapon-gadget",
+      "purchaseDCModifier": 1,
+      "restriction": "Buy the equipment separately before modifying the weapon.",
+      "notes": [
+        "Integrate one piece of nonweapon gear. It remains available at any time. At purchase decide whether it can be physically removed. Each selection adds one item."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 1
+        },
+        {
+          "op": "grant",
+          "target": "weapon.integratedEquipment",
+          "value": {
+            "ref": "selection.equipment"
+          }
+        }
+      ],
+      "repeatable": true
+    },
+    {
+      "id": "future.equipment.weapon-gadget-miniaturized",
+      "name": "Miniaturized",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          61
+        ],
+        "printedPages": [
+          60
+        ]
+      },
+      "modificationType": "weapon-gadget",
+      "purchaseDCModifier": 5,
+      "restriction": "Ranged weapon.",
+      "notes": [
+        "Reduce size by two categories, to a minimum of Diminutive. It must use compatible ammunition with the universal equipment Miniaturized gadget."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 5
+        },
+        {
+          "op": "add",
+          "target": "item.sizeCategory",
+          "value": -2,
+          "when": "at least two size categories above Diminutive"
+        },
+        {
+          "op": "set",
+          "target": "item.sizeCategory",
+          "value": "Diminutive",
+          "when": "within one size category above Diminutive"
+        },
+        {
+          "op": "set",
+          "target": "weapon.ammunition.requiredGadget",
+          "value": "future.equipment.equipment-gadget-miniaturized"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.weapon-gadget-rangefinding-laser-scope",
+      "name": "Scope, Rangefinding Laser",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          61
+        ],
+        "printedPages": [
+          60
+        ]
+      },
+      "modificationType": "weapon-gadget",
+      "purchaseDCModifier": 1,
+      "restriction": "Ranged weapon.",
+      "notes": [
+        "Multiply the range increment by 1.5. Relay target range to a second weapon with the same scope through a computer link. The second attacker gains a +1 equipment bonus on their first attack roll against that target."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "weapon.rangeIncrement",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "weapon.rangeIncrement.beforeModification"
+              },
+              1.5
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": 1,
+          "when": "first attack against the relayed target using a linked rangefinding laser scope",
+          "bonusType": "equipment",
+          "scope": {
+            "attacker": "receiving attacker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.weapon-gadget-sensor-baffling",
+      "name": "Sensor Baffling",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          61
+        ],
+        "printedPages": [
+          60
+        ]
+      },
+      "modificationType": "weapon-gadget",
+      "purchaseDCModifier": 2,
+      "restriction": null,
+      "notes": [
+        "Gain a +4 bonus on checks to conceal this weapon from sensors or detection devices."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "check.concealWeapon",
+          "value": 4,
+          "when": "concealing this weapon from a detection device"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.weapon-gadget-spring-loaded",
+      "name": "Spring-Loaded",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          62
+        ],
+        "printedPages": [
+          61
+        ]
+      },
+      "modificationType": "weapon-gadget",
+      "purchaseDCModifier": 2,
+      "restriction": "Weapon of Small size or smaller.",
+      "notes": [
+        "The bearer gains the benefits of Quick Draw with this weapon, including when it is hidden on the bearer’s person."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "grant",
+          "target": "weapon.draw.featBenefits",
+          "value": "quick-draw"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.weapon-gadget-stun-module",
+      "name": "Stun Module",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          62
+        ],
+        "printedPages": [
+          61
+        ]
+      },
+      "modificationType": "weapon-gadget",
+      "purchaseDCModifier": null,
+      "restriction": "Energy weapon.",
+      "notes": [
+        "This alternate firing mode can be toggled as a free action to apply nonlethal force. On a hit while set to stun, the target must make a Fortitude save or be stunned for 1d4 rounds.",
+        "| Purchase DC modifier | Fortitude DC |\n| ---: | ---: |\n| +2 | 12 |\n| +4 | 15 |\n| +6 | 18 |"
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "weapon.fireModes",
+          "value": "stun"
+        },
+        {
+          "op": "set",
+          "target": "weapon.switchToOrFromStun.action",
+          "value": "free"
+        },
+        {
+          "op": "grant",
+          "target": "condition.stunned",
+          "value": {
+            "op": "roll",
+            "args": [
+              "1d4"
+            ]
+          },
+          "when": "target fails the Fortitude save against a hit in stun mode"
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "a shot hits while set to stun",
+          "reason": "The source describes nonlethal force and a stun save, but gives no damage rule for a hit in this mode."
+        }
+      ],
+      "choices": [
+        {
+          "id": "fortitude-save-dc",
+          "count": 1,
+          "options": [
+            {
+              "id": "dc-12",
+              "effects": [
+                {
+                  "op": "add",
+                  "target": "purchase.dc",
+                  "value": 2
+                },
+                {
+                  "op": "set",
+                  "target": "weapon.stun.fortitudeDC",
+                  "value": 12
+                }
+              ]
+            },
+            {
+              "id": "dc-15",
+              "effects": [
+                {
+                  "op": "add",
+                  "target": "purchase.dc",
+                  "value": 4
+                },
+                {
+                  "op": "set",
+                  "target": "weapon.stun.fortitudeDC",
+                  "value": 15
+                }
+              ]
+            },
+            {
+              "id": "dc-18",
+              "effects": [
+                {
+                  "op": "add",
+                  "target": "purchase.dc",
+                  "value": 6
+                },
+                {
+                  "op": "set",
+                  "target": "weapon.stun.fortitudeDC",
+                  "value": 18
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.weapon-gadget-techno-organic-makeup",
+      "name": "Techno-Organic Makeup",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          62
+        ],
+        "printedPages": [
+          61
+        ]
+      },
+      "modificationType": "weapon-gadget",
+      "purchaseDCModifier": 2,
+      "restriction": null,
+      "notes": [
+        "Regains 1 hit point each hour while damaged. The item becomes susceptible to diseases and poisons specifically designed to target techno-organic materials."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "item.hitPoints",
+          "value": 1,
+          "when": "each hour while damaged"
+        },
+        {
+          "op": "grant",
+          "target": "item.susceptibilities",
+          "value": "techno-organic diseases and poisons"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.weapon-gadget-variable-ammunition",
+      "name": "Variable Ammunition",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          62
+        ],
+        "printedPages": [
+          61
+        ]
+      },
+      "modificationType": "weapon-gadget",
+      "purchaseDCModifier": 4,
+      "restriction": "Ranged ballistic weapon.",
+      "notes": [
+        "Each selection adds capacity for one additional magazine of a different ammunition type. Switch between loaded types as a free action. For example, one selection allows separate standard and shrapnel magazines."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 4
+        },
+        {
+          "op": "add",
+          "target": "weapon.ammunition.typeCapacity",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "weapon.ammunition.switchType.action",
+          "value": "free"
+        }
+      ],
+      "repeatable": true
+    },
+    {
+      "id": "future.equipment.weapon-gadget-variable-charge",
+      "name": "Variable Charge",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          62
+        ],
+        "printedPages": [
+          61
+        ]
+      },
+      "modificationType": "weapon-gadget",
+      "purchaseDCModifier": 6,
+      "restriction": "Ranged energy weapon.",
+      "notes": [
+        "Spend an attack action to prime the weapon. Each round primed adds one die of its usual type to the next shot, up to three rounds. The weapon must be fired on the fourth round if priming has reached the limit. Otherwise it explodes, dealing its usual damage plus four dice to the user and destroying the weapon."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 6
+        },
+        {
+          "op": "set",
+          "target": "weapon.prime.action",
+          "value": "attack"
+        },
+        {
+          "op": "add",
+          "target": "weapon.damage.diceCount",
+          "value": {
+            "ref": "weapon.primedRounds"
+          },
+          "when": "next shot after one to three rounds of priming"
+        },
+        {
+          "op": "add",
+          "target": "weapon.explosion.damage.diceCount",
+          "value": 4,
+          "when": "weapon is allowed to become unstable on the fourth round"
+        },
+        {
+          "op": "grant",
+          "target": "weapon.status",
+          "value": "destroyed",
+          "when": "weapon explodes"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.weapon-gadget-voice-recognition-system",
+      "name": "Voice Recognition System",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal weapon gadgets",
+        "pdfPages": [
+          62
+        ],
+        "printedPages": [
+          61
+        ]
+      },
+      "modificationType": "weapon-gadget",
+      "purchaseDCModifier": 1,
+      "restriction": null,
+      "notes": [
+        "The owner or designated group must give the command word before the weapon can fire or activate. The gadget can require a voice command to reset a weapon with the Booby Trapped gadget."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "weapon.activationRequirement",
+          "value": "authorized voice command"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.armor-gadget-environment-seal",
+      "name": "Environment Seal",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal armor gadgets",
+        "pdfPages": [
+          62
+        ],
+        "printedPages": [
+          61
+        ]
+      },
+      "modificationType": "armor-gadget",
+      "purchaseDCModifier": 4,
+      "restriction": "Medium, heavy or powered armor.",
+      "notes": [
+        "The sealed armor supplies breathable air and safe pressure for up to eight hours in environments including deep water and space."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "target": "armor.lifeSupport.hours",
+          "value": 8
+        },
+        {
+          "op": "grant",
+          "target": "armor.lifeSupport.protection",
+          "value": "breathable air and protective pressure"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.armor-gadget-integrated-equipment",
+      "name": "Integrated Equipment",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal armor gadgets",
+        "pdfPages": [
+          62
+        ],
+        "printedPages": [
+          61
+        ]
+      },
+      "modificationType": "armor-gadget",
+      "purchaseDCModifier": 2,
+      "restriction": "Buy the equipment separately before modifying the armor.",
+      "notes": [
+        "Add one piece of nonweapon gear with each selection. It remains available at any time. At purchase decide whether it can be physically removed."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2
+        },
+        {
+          "op": "grant",
+          "target": "armor.integratedEquipment",
+          "value": {
+            "ref": "selection.equipment"
+          }
+        }
+      ],
+      "repeatable": true
+    },
+    {
+      "id": "future.equipment.armor-gadget-integrated-weapon",
+      "name": "Integrated Weapon",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal armor gadgets",
+        "pdfPages": [
+          63
+        ],
+        "printedPages": [
+          62
+        ]
+      },
+      "modificationType": "armor-gadget",
+      "purchaseDCModifier": null,
+      "restriction": "Buy the weapon separately before modifying the armor.",
+      "notes": [
+        "Add one weapon per selection. It remains available at any time. At purchase decide whether it can be physically removed. The printed modifier directs the reader to the text, which gives no numerical gadget modifier."
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "armor.integratedWeapons",
+          "value": {
+            "ref": "selection.weapon"
+          }
+        }
+      ],
+      "repeatable": true,
+      "manualResolution": [
+        {
+          "condition": "buy the armor modification",
+          "reason": "The printed modifier says “See text,” which only states that the weapon is a separate purchase."
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.armor-gadget-storage-compartment",
+      "name": "Storage Compartment",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal armor gadgets",
+        "pdfPages": [
+          63
+        ],
+        "printedPages": [
+          62
+        ]
+      },
+      "modificationType": "armor-gadget",
+      "purchaseDCModifier": 1,
+      "restriction": null,
+      "notes": [
+        "A built-in compartment holds two items of Small size or smaller. Each selection adds another compartment."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "target": "item.storage.compartmentCount",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "target": "item.storage.capacity",
+          "value": 2,
+          "scope": {
+            "maximumStoredItemSize": "Small"
+          }
+        }
+      ],
+      "repeatable": true
+    },
+    {
+      "id": "future.equipment.armor-gadget-techno-organic-makeup",
+      "name": "Techno-Organic Makeup",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal armor gadgets",
+        "pdfPages": [
+          63
+        ],
+        "printedPages": [
+          62
+        ]
+      },
+      "modificationType": "armor-gadget",
+      "purchaseDCModifier": 4,
+      "restriction": null,
+      "notes": [
+        "Regains 1 hit point each hour while damaged. The item becomes susceptible to diseases and poisons specifically designed to target techno-organic materials."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 4
+        },
+        {
+          "op": "add",
+          "target": "item.hitPoints",
+          "value": 1,
+          "when": "each hour while damaged"
+        },
+        {
+          "op": "grant",
+          "target": "item.susceptibilities",
+          "value": "techno-organic diseases and poisons"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.armor-gadget-ultralight-composition",
+      "name": "Ultralight Composition",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal armor gadgets",
+        "pdfPages": [
+          63
+        ],
+        "printedPages": [
+          62
+        ]
+      },
+      "modificationType": "armor-gadget",
+      "purchaseDCModifier": 4,
+      "restriction": null,
+      "notes": [
+        "Reduce an existing armor check penalty by 1 and raise the armor’s movement speed limit by 5 feet, up to the wearer’s normal speed. The armor also weighs less, with no numerical weight reduction supplied. For example, a −2 armor check penalty and 20-foot speed limit become −1 and 25 feet."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 4
+        },
+        {
+          "op": "add",
+          "target": "armor.checkPenalty",
+          "value": 1,
+          "when": "armor has a check penalty"
+        },
+        {
+          "op": "add",
+          "target": "armor.speedLimitFeet",
+          "value": 5
+        },
+        {
+          "op": "cap",
+          "target": "armor.speedLimitFeet",
+          "value": {
+            "ref": "movement.normalSpeedFeet"
+          }
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "record armor weight",
+          "reason": "The gadget reduces weight without specifying the amount."
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.equipment-gadget-compact",
+      "name": "Compact",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal equipment gadgets",
+        "pdfPages": [
+          63
+        ],
+        "printedPages": [
+          62
+        ]
+      },
+      "modificationType": "equipment-gadget",
+      "purchaseDCModifier": 1,
+      "restriction": null,
+      "notes": [
+        "Reduce equipment size by one category, to a minimum of Diminutive."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "target": "item.sizeCategory",
+          "value": -1,
+          "when": "size is greater than Diminutive"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.equipment-gadget-miniaturized",
+      "name": "Miniaturized",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal equipment gadgets",
+        "pdfPages": [
+          63
+        ],
+        "printedPages": [
+          62
+        ]
+      },
+      "modificationType": "equipment-gadget",
+      "purchaseDCModifier": 3,
+      "restriction": null,
+      "notes": [
+        "Reduce equipment size by two categories, to a minimum of Diminutive. The description uses “weapon” in its final sentence, although the entry is under Universal Equipment Gadgets and the weapon gadget references this entry for ammunition."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 3
+        },
+        {
+          "op": "add",
+          "target": "item.sizeCategory",
+          "value": -2,
+          "when": "at least two size categories above Diminutive"
+        },
+        {
+          "op": "set",
+          "target": "item.sizeCategory",
+          "value": "Diminutive",
+          "when": "within one size category above Diminutive"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.equipment-gadget-multiple-use-item",
+      "name": "Multiple Use Item",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal equipment gadgets",
+        "pdfPages": [
+          63
+        ],
+        "printedPages": [
+          62
+        ]
+      },
+      "modificationType": "equipment-gadget",
+      "purchaseDCModifier": 1,
+      "restriction": "Buy the second item separately before modifying the base item.",
+      "notes": [
+        "Combine the functions of two items. The second item can be used at any time. Decide at purchase whether it can be separated. Each selection adds another item. The source’s references to a base weapon and armor occur in an entry otherwise describing general equipment."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 1
+        },
+        {
+          "op": "grant",
+          "target": "item.integratedEquipment",
+          "value": {
+            "ref": "selection.equipment"
+          }
+        }
+      ],
+      "repeatable": true
+    },
+    {
+      "id": "future.equipment.equipment-gadget-paint-on-lcd",
+      "name": "Paint-On LCD",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal equipment gadgets",
+        "pdfPages": [
+          63
+        ],
+        "printedPages": [
+          62
+        ]
+      },
+      "modificationType": "equipment-gadget",
+      "purchaseDCModifier": 4,
+      "restriction": null,
+      "notes": [
+        "The item becomes a display for computer or communications equipment. The same cost applies to weapons and armor, whose added capability is the display."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 4
+        },
+        {
+          "op": "grant",
+          "target": "item.capabilities",
+          "value": "computer and communications display"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.equipment-gadget-satellite-datalink",
+      "name": "Satellite Datalink",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal equipment gadgets",
+        "pdfPages": [
+          63,
+          64
+        ],
+        "printedPages": [
+          62,
+          63
+        ]
+      },
+      "modificationType": "equipment-gadget",
+      "purchaseDCModifier": 1,
+      "restriction": "Gear with computerized communications equipment.",
+      "notes": [
+        "Lets the item communicate with remote computers over a global or galactic satellite network where available."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 1
+        },
+        {
+          "op": "grant",
+          "target": "item.capabilities",
+          "value": "remote communication over an available satellite network"
+        }
+      ]
+    },
+    {
+      "id": "future.equipment.equipment-gadget-storage-compartment",
+      "name": "Storage Compartment",
+      "kind": "equipment",
+      "source": {
+        "section": "Universal equipment gadgets",
+        "pdfPages": [
+          64
+        ],
+        "printedPages": [
+          63
+        ]
+      },
+      "modificationType": "equipment-gadget",
+      "purchaseDCModifier": 1,
+      "restriction": null,
+      "notes": [
+        "A built-in compartment holds two items of Small size or smaller. Each selection adds another compartment."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "target": "item.storage.compartmentCount",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "target": "item.storage.capacity",
+          "value": 2,
+          "scope": {
+            "maximumStoredItemSize": "Small"
+          }
+        }
+      ],
+      "repeatable": true
+    }
+  ]
+}

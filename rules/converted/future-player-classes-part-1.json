@@ -1,0 +1,4811 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Future.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Player advanced classes Ambassador, Dogfighter, Dreadnought, Engineer, Explorer from physical PDF 17–26, ending before Field Officer. Five progression tables and four auxiliary source tables."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "future.class.ambassador",
+      "name": "Ambassador",
+      "kind": "class",
+      "source": {
+        "section": "Ambassador / Table 1-2",
+        "pdfPages": [
+          17,
+          18
+        ],
+        "printedPages": [
+          16,
+          17
+        ]
+      },
+      "hitDie": "1d6",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.diplomacy.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.knowledge.civics.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.knowledge.theology-and-philosophy.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "charm"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "favor"
+            ]
+          },
+          {
+            "ref": "allegiance.primaryRepresentsGovernmentOrFaction"
+          }
+        ]
+      },
+      "classSkills": [
+        "bluff",
+        "computer-use",
+        "diplomacy",
+        "gather-information",
+        "intimidate",
+        "knowledge.behavioral-sciences",
+        "knowledge.civics",
+        "knowledge.current-events",
+        "knowledge.history",
+        "knowledge.theology-and-philosophy",
+        "profession",
+        "read-write-language.*",
+        "research",
+        "sense-motive",
+        "speak-language.*"
+      ],
+      "notes": [],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Diplomatic immunity",
+            "featureIds": [
+              "future.rule.ambassador-diplomatic-immunity"
+            ]
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Open arms",
+            "featureIds": [
+              "future.rule.ambassador-open-arms"
+            ]
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat",
+            "featureIds": []
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Information access",
+            "featureIds": [
+              "future.rule.ambassador-information-access"
+            ]
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Stipend",
+            "featureIds": [
+              "future.rule.ambassador-stipend"
+            ]
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat",
+            "featureIds": []
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Restricted access",
+            "featureIds": [
+              "future.rule.ambassador-restricted-access"
+            ]
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Stipend",
+            "featureIds": [
+              "future.rule.ambassador-stipend"
+            ]
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat",
+            "featureIds": []
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              7
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 4,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Select consuls",
+            "featureIds": [
+              "future.rule.ambassador-select-consuls"
+            ]
+          }
+        ]
+      },
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d6"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "ref": "character.isHuman"
+                      },
+                      5,
+                      4
+                    ]
+                  },
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "bonusFeat": {
+          "levels": [
+            3,
+            6,
+            9
+          ],
+          "options": [
+            "attentive",
+            "defensive-martial-arts",
+            "dodge",
+            "educated",
+            "improved-initiative",
+            "low-profile",
+            "oathbound",
+            "renown",
+            "trustworthy"
+          ],
+          "requiresFeatPrerequisites": true
+        }
+      }
+    },
+    {
+      "id": "future.class.dogfighter",
+      "name": "Dogfighter",
+      "kind": "class",
+      "source": {
+        "section": "Dogfighter / Table 1-4",
+        "pdfPages": [
+          18,
+          19,
+          20
+        ],
+        "printedPages": [
+          17,
+          18,
+          19
+        ]
+      },
+      "hitDie": "1d8",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.pilot.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "starship-operation.ultralight"
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "save.reflex.base"
+              },
+              2
+            ]
+          }
+        ]
+      },
+      "classSkills": [
+        "bluff",
+        "computer-use",
+        "craft.electronic",
+        "craft.mechanical",
+        "knowledge.popular-culture",
+        "knowledge.streetwise",
+        "knowledge.technology",
+        "navigate",
+        "pilot",
+        "profession",
+        "repair"
+      ],
+      "notes": [],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat",
+            "featureIds": []
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Defender of the universe",
+            "featureIds": [
+              "future.rule.dogfighter-defender-of-the-universe"
+            ]
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat",
+            "featureIds": []
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Shake, rattle, and roll (1/day)",
+            "featureIds": [
+              "future.rule.dogfighter-shake-rattle-roll"
+            ]
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "To the max!",
+            "featureIds": [
+              "future.rule.dogfighter-to-the-max"
+            ]
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat",
+            "featureIds": []
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Shake, rattle, and roll (2/day)",
+            "featureIds": [
+              "future.rule.dogfighter-shake-rattle-roll"
+            ]
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Keep it together",
+            "featureIds": [
+              "future.rule.dogfighter-keep-it-together"
+            ]
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat",
+            "featureIds": []
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              7
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Shake, rattle, and roll (3/day)",
+            "featureIds": [
+              "future.rule.dogfighter-shake-rattle-roll"
+            ]
+          }
+        ]
+      },
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d8"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "ref": "character.isHuman"
+                      },
+                      5,
+                      4
+                    ]
+                  },
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "bonusFeat": {
+          "levels": [
+            1,
+            3,
+            6,
+            9
+          ],
+          "options": [
+            "blind-fight",
+            "brawl",
+            "gearhead",
+            "improved-brawl",
+            "improved-feint",
+            "spacer",
+            "starship-battle-run",
+            "starship-dodge",
+            "starship-feint",
+            "starship-gunnery",
+            "starship-mobility",
+            "starship-operation",
+            "starship-strafe",
+            "zero-g-training"
+          ],
+          "requiresFeatPrerequisites": true
+        }
+      }
+    },
+    {
+      "id": "future.class.dreadnought",
+      "name": "Dreadnought",
+      "kind": "class",
+      "source": {
+        "section": "Dreadnought / Table 1-5",
+        "pdfPages": [
+          20,
+          21
+        ],
+        "printedPages": [
+          19,
+          20
+        ]
+      },
+      "hitDie": "1d12",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.intimidate.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "improved-damage-threshold"
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "character.toughHeroTalentCount"
+              },
+              2
+            ]
+          }
+        ]
+      },
+      "classSkills": [
+        "balance",
+        "climb",
+        "concentration",
+        "intimidate",
+        "jump",
+        "profession",
+        "survival",
+        "swim",
+        "tumble"
+      ],
+      "notes": [],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Fearless, stability, unhindered",
+            "featureIds": [
+              "future.rule.dreadnought-fearless",
+              "future.rule.dreadnought-stability",
+              "future.rule.dreadnought-unhindered"
+            ]
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Ability surge (1/day), steamroller",
+            "featureIds": [
+              "future.rule.dreadnought-ability-surge",
+              "future.rule.dreadnought-steamroller"
+            ]
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat",
+            "featureIds": []
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Master defender (+2)",
+            "featureIds": [
+              "future.rule.dreadnought-master-defender"
+            ]
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Ability surge (2/day), knockdown",
+            "featureIds": [
+              "future.rule.dreadnought-ability-surge",
+              "future.rule.dreadnought-knockdown"
+            ]
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat",
+            "featureIds": []
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Master defender (+4)",
+            "featureIds": [
+              "future.rule.dreadnought-master-defender"
+            ]
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Ability surge (3/day), heavy artillery",
+            "featureIds": [
+              "future.rule.dreadnought-ability-surge",
+              "future.rule.dreadnought-heavy-artillery"
+            ]
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat",
+            "featureIds": []
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              7
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Master defender (+6)",
+            "featureIds": [
+              "future.rule.dreadnought-master-defender"
+            ]
+          }
+        ]
+      },
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d12"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "ref": "character.isHuman"
+                      },
+                      3,
+                      2
+                    ]
+                  },
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "bonusFeat": {
+          "levels": [
+            3,
+            6,
+            9
+          ],
+          "options": [
+            "action-boost",
+            "advanced-combat-martial-arts",
+            "advanced-firearms-proficiency",
+            "advanced-two-weapon-fighting",
+            "armor-proficiency-light",
+            "armor-proficiency-medium",
+            "armor-proficiency-heavy",
+            "armor-proficiency-powered",
+            "athletic",
+            "brawl",
+            "burst-fire",
+            "cleave",
+            "combat-expertise",
+            "combat-martial-arts",
+            "combat-reflexes",
+            "endurance",
+            "frightful-presence",
+            "great-cleave",
+            "improved-brawl",
+            "improved-bull-rush",
+            "improved-combat-martial-arts",
+            "improved-combat-throw",
+            "improved-disarm",
+            "improved-knockout-punch",
+            "improved-trip",
+            "improved-two-weapon-fighting",
+            "knockout-punch",
+            "mobility",
+            "power-attack",
+            "run",
+            "spring-attack",
+            "strafe",
+            "streetfighting",
+            "sunder",
+            "toughness",
+            "two-weapon-fighting",
+            "ultra-immune-system"
+          ],
+          "requiresFeatPrerequisites": true
+        }
+      }
+    },
+    {
+      "id": "future.class.engineer",
+      "name": "Engineer",
+      "kind": "class",
+      "source": {
+        "section": "Engineer / Table 1-6",
+        "pdfPages": [
+          21,
+          22,
+          23,
+          24
+        ],
+        "printedPages": [
+          20,
+          21,
+          22,
+          23
+        ]
+      },
+      "hitDie": "1d6",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.computer-use.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.craft.electronic.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.craft.mechanical.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.knowledge.technology.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.repair.ranks"
+              },
+              6
+            ]
+          }
+        ]
+      },
+      "classSkills": [
+        "computer-use",
+        "craft.electronic",
+        "craft.mechanical",
+        "craft.structural",
+        "disable-device",
+        "drive",
+        "knowledge.physical-sciences",
+        "knowledge.technology",
+        "navigate",
+        "pilot",
+        "profession",
+        "read-write-language.*",
+        "repair",
+        "search",
+        "speak-language.*"
+      ],
+      "notes": [
+        "The prerequisite calls the Craft specialty electrical. Class skills, the Core skill and the class's own other text use electronic. The prerequisite key is provisionally normalized to craft.electronic."
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Builder, improve kit (+1)",
+            "featureIds": [
+              "future.rule.engineer-builder",
+              "future.rule.engineer-improve-kit"
+            ]
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Quick craft, superior repair",
+            "featureIds": [
+              "future.rule.engineer-quick-craft",
+              "future.rule.engineer-superior-repair"
+            ]
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat",
+            "featureIds": []
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Improve kit (+2), reconfigure weapon, sabotage",
+            "featureIds": [
+              "future.rule.engineer-improve-kit",
+              "future.rule.engineer-reconfigure-weapon",
+              "future.rule.engineer-sabotage"
+            ]
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Craft XP reserve, quick craft",
+            "featureIds": [
+              "future.rule.engineer-quick-craft",
+              "future.rule.engineer-craft-xp-reserve"
+            ]
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat, craft XP reserve",
+            "featureIds": [
+              "future.rule.engineer-craft-xp-reserve"
+            ]
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Craft XP reserve, improve kit (+3), quick fix",
+            "featureIds": [
+              "future.rule.engineer-improve-kit",
+              "future.rule.engineer-craft-xp-reserve",
+              "future.rule.engineer-quick-fix"
+            ]
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Craft XP reserve, weapon upgrade",
+            "featureIds": [
+              "future.rule.engineer-craft-xp-reserve",
+              "future.rule.engineer-weapon-upgrade"
+            ]
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat, craft XP reserve",
+            "featureIds": [
+              "future.rule.engineer-craft-xp-reserve"
+            ]
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              7
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Craft XP reserve, unflustered",
+            "featureIds": [
+              "future.rule.engineer-craft-xp-reserve",
+              "future.rule.engineer-unflustered"
+            ]
+          }
+        ]
+      },
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d6"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "ref": "character.isHuman"
+                      },
+                      7,
+                      6
+                    ]
+                  },
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "bonusFeat": {
+          "levels": [
+            3,
+            6,
+            9
+          ],
+          "options": [
+            "aircraft-operation-spacecraft",
+            "builder",
+            "cautious",
+            "gearhead",
+            "mastercrafter",
+            "salvage",
+            "surface-vehicle-operation",
+            "vehicle-expert",
+            "zero-g-training"
+          ],
+          "requiresFeatPrerequisites": true
+        }
+      }
+    },
+    {
+      "id": "future.class.explorer",
+      "name": "Explorer",
+      "kind": "class",
+      "source": {
+        "section": "Explorer / Table 1-9",
+        "pdfPages": [
+          24,
+          25,
+          26
+        ],
+        "printedPages": [
+          23,
+          24,
+          25
+        ]
+      },
+      "hitDie": "1d8",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.knowledge.earth-and-life-sciences.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.search.ranks"
+              },
+              4
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.survival.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "ref": "skill.knowledge.history.ranks"
+                      },
+                      4
+                    ]
+                  },
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "ref": "skill.knowledge.physical-sciences.ranks"
+                      },
+                      4
+                    ]
+                  },
+                  {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "ref": "skill.knowledge.theology-and-philosophy.ranks"
+                      },
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "aware"
+            ]
+          }
+        ]
+      },
+      "classSkills": [
+        "balance",
+        "bluff",
+        "climb",
+        "decipher-script",
+        "disable-device",
+        "drive",
+        "gather-information",
+        "handle-animal",
+        "investigate",
+        "jump",
+        "knowledge.arcane-lore",
+        "knowledge.art",
+        "knowledge.earth-and-life-sciences",
+        "knowledge.history",
+        "knowledge.physical-sciences",
+        "knowledge.theology-and-philosophy",
+        "listen",
+        "navigate",
+        "pilot",
+        "read-write-language.*",
+        "research",
+        "ride",
+        "search",
+        "sense-motive",
+        "speak-language.*",
+        "spot",
+        "survival",
+        "swim",
+        "treat-injury"
+      ],
+      "notes": [],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Explorer lore, survivalist",
+            "featureIds": [
+              "future.rule.explorer-explorer-lore",
+              "future.rule.explorer-survivalist"
+            ]
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Resolve, skilled searcher",
+            "featureIds": [
+              "future.rule.explorer-resolve",
+              "future.rule.explorer-skilled-searcher"
+            ]
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat",
+            "featureIds": []
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Trap sense (+1)",
+            "featureIds": [
+              "future.rule.explorer-trap-sense"
+            ]
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Extra step",
+            "featureIds": [
+              "future.rule.explorer-extra-step"
+            ]
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat",
+            "featureIds": []
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Trap sense (+2)",
+            "featureIds": [
+              "future.rule.explorer-trap-sense"
+            ]
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Explorer’s evasion",
+            "featureIds": [
+              "future.rule.explorer-evasion"
+            ]
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat",
+            "featureIds": []
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              7
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Extra step, trap sense (+3)",
+            "featureIds": [
+              "future.rule.explorer-trap-sense",
+              "future.rule.explorer-extra-step"
+            ]
+          }
+        ]
+      },
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d8"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "ref": "character.isHuman"
+                      },
+                      7,
+                      6
+                    ]
+                  },
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "bonusFeat": {
+          "levels": [
+            3,
+            6,
+            9
+          ],
+          "options": [
+            "action-boost",
+            "advanced-two-weapon-fighting",
+            "aircraft-operation-spacecraft",
+            "archaic-weapons-proficiency",
+            "attentive",
+            "brawl",
+            "dodge",
+            "educated",
+            "endurance",
+            "exotic-firearms-proficiency",
+            "exotic-melee-weapon-proficiency",
+            "heroic-surge",
+            "improved-feint",
+            "improved-knockout-punch",
+            "improved-two-weapon-fighting",
+            "jack-of-all-trades",
+            "knockout-punch",
+            "mobility",
+            "nimble",
+            "renown",
+            "spacer",
+            "streetfighting",
+            "studious",
+            "track",
+            "two-weapon-fighting",
+            "vehicle-expert"
+          ],
+          "requiresFeatPrerequisites": true
+        }
+      }
+    },
+    {
+      "id": "future.rule.ambassador-diplomatic-immunity",
+      "kind": "rule",
+      "name": "Diplomatic Immunity",
+      "source": {
+        "section": "Ambassador / Diplomatic Immunity",
+        "pdfPages": [
+          18
+        ],
+        "printedPages": [
+          17
+        ]
+      },
+      "classId": "future.class.ambassador",
+      "levels": [
+        1
+      ],
+      "description": "Arrested Ambassador may invoke credentials with Diplomacy using Table 1-3. Success avoids normal punishment but can impose listed consequences. An Ambassador can aid a consul’s Diplomacy check or intercede after the consul fails. Repeated privilege use can lead to recall or termination at GM discretion.",
+      "effects": [],
+      "tableRef": "future.table.diplomatic-immunity",
+      "requiresAllegiance": true
+    },
+    {
+      "id": "future.rule.ambassador-open-arms",
+      "kind": "rule",
+      "name": "Open Arms",
+      "source": {
+        "section": "Ambassador / Open Arms",
+        "pdfPages": [
+          18
+        ],
+        "printedPages": [
+          17
+        ]
+      },
+      "classId": "future.class.ambassador",
+      "levels": [
+        2
+      ],
+      "description": "Add a competence bonus equal to half Ambassador class level on Diplomacy checks. Recognition and maintained allegiance govern the privilege.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.diplomacy.check",
+          "value": {
+            "op": "divide",
+            "args": [
+              {
+                "ref": "class.ambassador.level"
+              },
+              2
+            ]
+          },
+          "bonusType": "competence",
+          "when": {
+            "ref": "allegiance.ambassadorPrivilegesApply"
+          }
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "Odd Ambassador class level",
+          "reason": "The feature does not state how to round the half-level bonus."
+        }
+      ]
+    },
+    {
+      "id": "future.rule.ambassador-information-access",
+      "kind": "rule",
+      "name": "Information Access",
+      "source": {
+        "section": "Ambassador / Information Access",
+        "pdfPages": [
+          18
+        ],
+        "printedPages": [
+          17
+        ]
+      },
+      "classId": "future.class.ambassador",
+      "levels": [
+        4
+      ],
+      "description": "Gather Information needs no money or Wealth check when informants are helpful, friendly, indifferent, or unfriendly toward the Ambassador or those represented. Hostile informants use normal Wealth checks.",
+      "effects": [],
+      "withoutWealthCheckAttitudes": [
+        "helpful",
+        "friendly",
+        "indifferent",
+        "unfriendly"
+      ]
+    },
+    {
+      "id": "future.rule.ambassador-stipend",
+      "kind": "rule",
+      "name": "Stipend",
+      "source": {
+        "section": "Ambassador / Stipend",
+        "pdfPages": [
+          18
+        ],
+        "printedPages": [
+          17
+        ]
+      },
+      "classId": "future.class.ambassador",
+      "levels": [
+        5,
+        8
+      ],
+      "description": "Gain a one-time +4 Wealth at each listed class level.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 4
+        }
+      ],
+      "trigger": "on gaining the listed class level"
+    },
+    {
+      "id": "future.rule.ambassador-restricted-access",
+      "kind": "rule",
+      "name": "Restricted Access",
+      "source": {
+        "section": "Ambassador / Restricted Access",
+        "pdfPages": [
+          18
+        ],
+        "printedPages": [
+          17
+        ]
+      },
+      "classId": "future.class.ambassador",
+      "levels": [
+        7
+      ],
+      "description": "Gain clearance for classified information from a source recognizing the represented affiliation. Add +5 on Computer Use against computer security and on Research.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.computer-use.check",
+          "value": 5,
+          "when": {
+            "ref": "check.defeatsComputerSecurity"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.research.check",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "id": "future.rule.ambassador-select-consuls",
+      "kind": "rule",
+      "name": "Select Consuls",
+      "source": {
+        "section": "Ambassador / Select Consuls",
+        "pdfPages": [
+          18
+        ],
+        "printedPages": [
+          17
+        ]
+      },
+      "classId": "future.class.ambassador",
+      "levels": [
+        10
+      ],
+      "description": "Appoint up to Reputation bonus consuls or attachés. They share Diplomatic Immunity, Information Access, and Restricted Access. Invoke or revoke privileges in 1d4 hours and appoint replacements as needed.",
+      "effects": [],
+      "limit": {
+        "ref": "reputation.total"
+      },
+      "privilegeChangeHoursDice": "1d4"
+    },
+    {
+      "id": "future.rule.dogfighter-defender-of-the-universe",
+      "kind": "rule",
+      "name": "Defender of the Universe",
+      "source": {
+        "section": "Dogfighter / Defender of the Universe",
+        "pdfPages": [
+          20
+        ],
+        "printedPages": [
+          19
+        ]
+      },
+      "classId": "future.class.dogfighter",
+      "levels": [
+        2
+      ],
+      "description": "Add Reputation bonus when spending an action point to modify an attack, skill check, ability check, or save aboard a starship.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "roll.total",
+          "value": {
+            "ref": "reputation.total"
+          },
+          "when": {
+            "ref": "roll.actionPointSpentAboardStarship"
+          }
+        }
+      ]
+    },
+    {
+      "id": "future.rule.dogfighter-shake-rattle-roll",
+      "kind": "rule",
+      "name": "Shake, Rattle, and Roll",
+      "source": {
+        "section": "Dogfighter / Shake, Rattle, and Roll",
+        "pdfPages": [
+          20
+        ],
+        "printedPages": [
+          19
+        ]
+      },
+      "classId": "future.class.dogfighter",
+      "levels": [
+        4,
+        7,
+        10
+      ],
+      "description": "Declare before the attack. A miss wastes the attempt. On damaging a starship, all aboard are shaken for one round, taking −2 on attacks, saves and skill checks.",
+      "effects": [],
+      "usesPerDayByClassLevel": {
+        "4": 1,
+        "7": 2,
+        "10": 3
+      },
+      "durationRounds": 1,
+      "penalty": -2
+    },
+    {
+      "id": "future.rule.dogfighter-to-the-max",
+      "kind": "rule",
+      "name": "To the Max!",
+      "source": {
+        "section": "Dogfighter / To the Max!",
+        "pdfPages": [
+          20
+        ],
+        "printedPages": [
+          19
+        ]
+      },
+      "classId": "future.class.dogfighter",
+      "levels": [
+        5
+      ],
+      "description": "A starship the Dogfighter pilots gains +500 ft. tactical speed.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "starship.speed.tacticalFeet",
+          "value": 500,
+          "when": {
+            "ref": "character.pilotsStarship"
+          }
+        }
+      ]
+    },
+    {
+      "id": "future.rule.dogfighter-keep-it-together",
+      "kind": "rule",
+      "name": "Keep It Together",
+      "source": {
+        "section": "Dogfighter / Keep It Together",
+        "pdfPages": [
+          20
+        ],
+        "printedPages": [
+          19
+        ]
+      },
+      "classId": "future.class.dogfighter",
+      "levels": [
+        8
+      ],
+      "description": "Pilot a ship at negative HP. It may take one move or attack action each round, cannot be repaired, and loses 1 HP each round until it reaches its destruction threshold. Everyone aboard is shaken.",
+      "effects": [],
+      "hitPointLossPerRound": 1,
+      "permittedActionsPerRound": 1,
+      "permittedActionTypes": [
+        "move",
+        "attack"
+      ],
+      "allowsRepairs": false
+    },
+    {
+      "id": "future.rule.dreadnought-fearless",
+      "kind": "rule",
+      "name": "Fearless",
+      "source": {
+        "section": "Dreadnought / Fearless",
+        "pdfPages": [
+          21
+        ],
+        "printedPages": [
+          20
+        ]
+      },
+      "classId": "future.class.dreadnought",
+      "levels": [
+        1
+      ],
+      "description": "Immune to fear effects.",
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.immunities",
+          "value": "fear"
+        }
+      ]
+    },
+    {
+      "id": "future.rule.dreadnought-stability",
+      "kind": "rule",
+      "name": "Stability",
+      "source": {
+        "section": "Dreadnought / Stability",
+        "pdfPages": [
+          21
+        ],
+        "printedPages": [
+          20
+        ]
+      },
+      "classId": "future.class.dreadnought",
+      "levels": [
+        1
+      ],
+      "description": "+4 stability on rolls to resist trip, overrun, being knocked prone, and bull rush.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "roll.total",
+          "value": 4,
+          "bonusType": "stability",
+          "when": {
+            "ref": "roll.resistsTripOverrunProneOrBullRush"
+          }
+        }
+      ]
+    },
+    {
+      "id": "future.rule.dreadnought-unhindered",
+      "kind": "rule",
+      "name": "Unhindered",
+      "source": {
+        "section": "Dreadnought / Unhindered",
+        "pdfPages": [
+          21
+        ],
+        "printedPages": [
+          20
+        ]
+      },
+      "classId": "future.class.dreadnought",
+      "levels": [
+        1
+      ],
+      "description": "Treat worn armor as having an armor penalty 2 points better.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "armor.checkPenalty",
+          "value": 2,
+          "when": {
+            "ref": "character.armorIsWorn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "future.rule.dreadnought-ability-surge",
+      "kind": "rule",
+      "name": "Ability Surge",
+      "source": {
+        "section": "Dreadnought / Ability Surge",
+        "pdfPages": [
+          21
+        ],
+        "printedPages": [
+          20
+        ]
+      },
+      "classId": "future.class.dreadnought",
+      "levels": [
+        2,
+        5,
+        8
+      ],
+      "description": "As a free action gain +8 morale to Strength and −2 Defense for class level rounds. Then fatigue lasts the same number of rounds unless negated with an action point as a free action.",
+      "effects": [],
+      "strengthMoraleBonus": 8,
+      "defensePenalty": -2,
+      "durationRounds": {
+        "ref": "class.dreadnought.level"
+      },
+      "usesPerDayByClassLevel": {
+        "2": 1,
+        "5": 2,
+        "8": 3
+      },
+      "fatigueNegationActionPointCost": 1
+    },
+    {
+      "id": "future.rule.dreadnought-steamroller",
+      "kind": "rule",
+      "name": "Steamroller",
+      "source": {
+        "section": "Dreadnought / Steamroller",
+        "pdfPages": [
+          21
+        ],
+        "printedPages": [
+          20
+        ]
+      },
+      "classId": "future.class.dreadnought",
+      "levels": [
+        2
+      ],
+      "description": "May overrun without first moving. Gain +2 on a trip made against a foe who blocks the overrun.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "trip.check",
+          "value": 2,
+          "when": {
+            "ref": "trip.targetBlocksDreadnoughtOverrun"
+          }
+        }
+      ]
+    },
+    {
+      "id": "future.rule.dreadnought-master-defender",
+      "kind": "rule",
+      "name": "Master Defender",
+      "source": {
+        "section": "Dreadnought / Master Defender",
+        "pdfPages": [
+          21
+        ],
+        "printedPages": [
+          20
+        ]
+      },
+      "classId": "future.class.dreadnought",
+      "levels": [
+        4,
+        7,
+        10
+      ],
+      "description": "Gain +2 Defense, +4 at 7th and +6 at 10th, when fighting defensively or on total defense while wearing medium, heavy, or powered armor. This stacks with the ordinary dodge bonus for that action.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.total",
+          "value": {
+            "op": "if",
+            "args": [
+              {
+                "op": "gte",
+                "args": [
+                  {
+                    "ref": "class.dreadnought.level"
+                  },
+                  10
+                ]
+              },
+              6,
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "gte",
+                    "args": [
+                      {
+                        "ref": "class.dreadnought.level"
+                      },
+                      7
+                    ]
+                  },
+                  4,
+                  2
+                ]
+              }
+            ]
+          },
+          "when": {
+            "ref": "character.defendingInMediumHeavyOrPoweredArmor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "future.rule.dreadnought-knockdown",
+      "kind": "rule",
+      "name": "Knockdown",
+      "source": {
+        "section": "Dreadnought / Knockdown",
+        "pdfPages": [
+          21
+        ],
+        "printedPages": [
+          20
+        ]
+      },
+      "classId": "future.class.dreadnought",
+      "levels": [
+        5
+      ],
+      "description": "If a successful attack can add Strength to damage, the target must save Fortitude against damage dealt or fall prone.",
+      "effects": [],
+      "save": "fortitude",
+      "dc": {
+        "ref": "attack.damageDealt"
+      },
+      "onFailure": "prone"
+    },
+    {
+      "id": "future.rule.dreadnought-heavy-artillery",
+      "kind": "rule",
+      "name": "Heavy Artillery",
+      "source": {
+        "section": "Dreadnought / Heavy Artillery",
+        "pdfPages": [
+          21
+        ],
+        "printedPages": [
+          20
+        ]
+      },
+      "classId": "future.class.dreadnought",
+      "levels": [
+        8
+      ],
+      "description": "Treat weapons as one size smaller for one-handed use and light-weapon classification.",
+      "effects": [],
+      "effectiveSizeChange": -1,
+      "appliesTo": [
+        "one-handed-use",
+        "light-weapon-classification"
+      ]
+    },
+    {
+      "id": "future.rule.engineer-builder",
+      "kind": "rule",
+      "name": "Builder",
+      "source": {
+        "section": "Engineer / Builder",
+        "pdfPages": [
+          22
+        ],
+        "printedPages": [
+          21
+        ]
+      },
+      "classId": "future.class.engineer",
+      "levels": [
+        1
+      ],
+      "description": "Gain Builder as a bonus feat.",
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.feats",
+          "value": "builder"
+        }
+      ]
+    },
+    {
+      "id": "future.rule.engineer-improve-kit",
+      "kind": "rule",
+      "name": "Improve Kit",
+      "source": {
+        "section": "Engineer / Improve Kit",
+        "pdfPages": [
+          22,
+          23
+        ],
+        "printedPages": [
+          21,
+          22
+        ]
+      },
+      "classId": "future.class.engineer",
+      "levels": [
+        1,
+        4,
+        7
+      ],
+      "description": "Create mastercraft electrical or mechanical kits at ordinary kit cost. At class level 1, basic kits give +1 Repair for the relevant devices, deluxe kits give +3 Repair in place of +2 and +1 matching Craft. Deluxe mechanical also benefits Craft (structural). Increase these bonuses by 1 at class levels 4 and 7.",
+      "effects": [],
+      "ordinaryPrice": true,
+      "mastercraftBonusByClassLevel": {
+        "1": 1,
+        "4": 2,
+        "7": 3
+      },
+      "basicRepairBonusByTier": [
+        1,
+        2,
+        3
+      ],
+      "deluxeRepairBonusByTier": [
+        3,
+        4,
+        5
+      ],
+      "deluxeCraftBonusByTier": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "future.rule.engineer-quick-craft",
+      "kind": "rule",
+      "name": "Quick Craft",
+      "source": {
+        "section": "Engineer / Quick Craft",
+        "pdfPages": [
+          23
+        ],
+        "printedPages": [
+          22
+        ]
+      },
+      "classId": "future.class.engineer",
+      "levels": [
+        2,
+        5
+      ],
+      "description": "At level 2 reduce ordinary scratch-built electronic, mechanical, or structural project time by one-quarter. At level 5 reduce ordinary and mastercraft build time by half.",
+      "effects": [],
+      "durationMultiplierByClassLevel": {
+        "2": 0.75,
+        "5": 0.5
+      }
+    },
+    {
+      "id": "future.rule.engineer-superior-repair",
+      "kind": "rule",
+      "name": "Superior Repair",
+      "source": {
+        "section": "Engineer / Superior Repair",
+        "pdfPages": [
+          23
+        ],
+        "printedPages": [
+          22
+        ]
+      },
+      "classId": "future.class.engineer",
+      "levels": [
+        2
+      ],
+      "description": "Restore HP to a robot, vehicle, mecha, starship, or cybernetic attachment with one hour of work and the Superior Repair table. Use a suitable facility. Without a mechanical kit, take −4. Repeat by the hour to restore further HP.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.repair.check",
+          "value": -4,
+          "when": {
+            "ref": "engineer.superiorRepairWithoutMechanicalKit"
+          }
+        }
+      ],
+      "tableRef": "future.table.superior-repair",
+      "hoursPerCheck": 1
+    },
+    {
+      "id": "future.rule.engineer-reconfigure-weapon",
+      "kind": "rule",
+      "name": "Reconfigure Weapon",
+      "source": {
+        "section": "Engineer / Reconfigure Weapon",
+        "pdfPages": [
+          23
+        ],
+        "printedPages": [
+          22
+        ]
+      },
+      "classId": "future.class.engineer",
+      "levels": [
+        4
+      ],
+      "description": "As a tabletop equipment modification, choose a new weapon benefit with one hour and Repair DC 20 plus mastercraft bonus. Take 10 or 20 if eligible. Add −1 attacks for a reconfiguration. Choose a different benefit on each repeat. Undo with one hour and Disable Device DC 20 + Engineer class level.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -1,
+          "when": {
+            "ref": "weapon.isEngineerReconfigured"
+          }
+        }
+      ],
+      "gameOptions": [
+        "toggle eligible semiautomatic/automatic mode",
+        "50% greater ammunition capacity",
+        "+2 Sleight of Hand to conceal weapon",
+        "+10 ft. range increment",
+        "signature shooter; other users take −4 nonproficient penalty"
+      ],
+      "manualResolution": [
+        {
+          "condition": "Multiple reconfigurations",
+          "reason": "The feature permits repeated different benefits but does not expressly state whether the −1 attack penalty accumulates."
+        }
+      ]
+    },
+    {
+      "id": "future.rule.engineer-sabotage",
+      "kind": "rule",
+      "name": "Sabotage",
+      "source": {
+        "section": "Engineer / Sabotage",
+        "pdfPages": [
+          23
+        ],
+        "printedPages": [
+          22
+        ]
+      },
+      "classId": "future.class.engineer",
+      "levels": [
+        4
+      ],
+      "description": "A full-round tabletop action alters a device or weapon. Disable Device DC 20 plus mastercraft bonus. Detect with Search DC equal to the sabotage check result. Repair removes sabotage. A device applies the Engineer’s class-level penalty to checks using it. A weapon misfires or breaks at next use.",
+      "effects": [],
+      "actionType": "full-round",
+      "baseCheckDC": 20,
+      "userCheckPenalty": {
+        "op": "multiply",
+        "args": [
+          -1,
+          {
+            "ref": "class.engineer.level"
+          }
+        ]
+      }
+    },
+    {
+      "id": "future.rule.engineer-craft-xp-reserve",
+      "kind": "rule",
+      "name": "Craft XP Reserve",
+      "source": {
+        "section": "Engineer / Craft XP Reserve",
+        "pdfPages": [
+          23
+        ],
+        "printedPages": [
+          22
+        ]
+      },
+      "classId": "future.class.engineer",
+      "levels": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "description": "An Engineer with Mastercrafter receives 100 × Engineer class level XP for creating mastercraft items. Unspent reserve is lost at the next level. This XP does not count toward advancing.",
+      "effects": [
+        {
+          "op": "set",
+          "target": "craft.xpReserve",
+          "value": {
+            "op": "multiply",
+            "args": [
+              100,
+              {
+                "ref": "class.engineer.level"
+              }
+            ]
+          },
+          "when": {
+            "ref": "character.hasMastercrafter"
+          }
+        }
+      ],
+      "trigger": "on gaining the listed class level"
+    },
+    {
+      "id": "future.rule.engineer-quick-fix",
+      "kind": "rule",
+      "name": "Quick Fix",
+      "source": {
+        "section": "Engineer / Quick Fix",
+        "pdfPages": [
+          24
+        ],
+        "printedPages": [
+          23
+        ]
+      },
+      "classId": "future.class.engineer",
+      "levels": [
+        7
+      ],
+      "description": "Repair a mechanical or electrical device in half normal time at +5 check DC.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "repair.check.dc",
+          "value": 5,
+          "when": {
+            "ref": "engineer.usesQuickFix"
+          }
+        }
+      ],
+      "durationMultiplier": 0.5
+    },
+    {
+      "id": "future.rule.engineer-weapon-upgrade",
+      "kind": "rule",
+      "name": "Weapon Upgrade",
+      "source": {
+        "section": "Engineer / Weapon Upgrade",
+        "pdfPages": [
+          24
+        ],
+        "printedPages": [
+          23
+        ]
+      },
+      "classId": "future.class.engineer",
+      "levels": [
+        8
+      ],
+      "description": "Use Table 1-8 for the tabletop Craft (mechanical) check and upgrade. Usually one hour with retries allowed. Taking 20 uses 20 hours. After each use an upgraded weapon has a 10% chance to break; repair takes one hour and Repair DC 40.",
+      "effects": [],
+      "tableRef": "future.table.engineer-weapon-upgrade",
+      "baseHours": 1,
+      "take20Hours": 20,
+      "breakChancePercent": 10,
+      "repairDC": 40,
+      "repairHours": 1
+    },
+    {
+      "id": "future.rule.engineer-unflustered",
+      "kind": "rule",
+      "name": "Unflustered",
+      "source": {
+        "section": "Engineer / Unflustered",
+        "pdfPages": [
+          24
+        ],
+        "printedPages": [
+          23
+        ]
+      },
+      "classId": "future.class.engineer",
+      "levels": [
+        10
+      ],
+      "description": "Before Computer Use, Craft, Demolitions, Disable Device or Repair, a DC 15 Concentration check prevents attacks of opportunity by adjacent foes. This check takes no action. Take 10 allowed, take 20 barred.",
+      "effects": [],
+      "concentrationDC": 15,
+      "take10": true,
+      "take20": false
+    },
+    {
+      "id": "future.rule.explorer-explorer-lore",
+      "kind": "rule",
+      "name": "Explorer Lore",
+      "source": {
+        "section": "Explorer / Explorer Lore",
+        "pdfPages": [
+          25
+        ],
+        "printedPages": [
+          24
+        ]
+      },
+      "classId": "future.class.explorer",
+      "levels": [
+        1
+      ],
+      "description": "Roll Explorer class level + Intelligence modifier as a special knowledge check. Add +2 with at least 5 ranks in Knowledge (history). Lore can hint at a magic or psionic item’s function but cannot identify its powers.",
+      "effects": [
+        {
+          "op": "set",
+          "target": "explorer.lore.modifier",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "ref": "class.explorer.level"
+              },
+              {
+                "ref": "ability.intelligence.modifier"
+              },
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "gte",
+                    "args": [
+                      {
+                        "ref": "skill.knowledge.history.ranks"
+                      },
+                      5
+                    ]
+                  },
+                  2,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "tableRef": "future.table.explorer-lore",
+      "take20": false,
+      "manualResolution": [
+        {
+          "condition": "Taking 10 on Explorer Lore",
+          "reason": "The first paragraph allows taking 10. The next paragraph disallows taking 10 or 20 on ‘this check’ following the item discussion."
+        }
+      ]
+    },
+    {
+      "id": "future.rule.explorer-survivalist",
+      "kind": "rule",
+      "name": "Survivalist",
+      "source": {
+        "section": "Explorer / Survivalist",
+        "pdfPages": [
+          25
+        ],
+        "printedPages": [
+          24
+        ]
+      },
+      "classId": "future.class.explorer",
+      "levels": [
+        1
+      ],
+      "description": "Gain Guide and Track as bonus feats.",
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.feats",
+          "value": "guide"
+        },
+        {
+          "op": "grant",
+          "target": "character.feats",
+          "value": "track"
+        }
+      ]
+    },
+    {
+      "id": "future.rule.explorer-resolve",
+      "kind": "rule",
+      "name": "Resolve",
+      "source": {
+        "section": "Explorer / Resolve",
+        "pdfPages": [
+          25
+        ],
+        "printedPages": [
+          24
+        ]
+      },
+      "classId": "future.class.explorer",
+      "levels": [
+        2
+      ],
+      "description": "Add half Explorer class level rounded down as a morale bonus on saves against fear effects and Intimidate checks.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "save.total",
+          "value": {
+            "op": "floor",
+            "args": [
+              {
+                "op": "divide",
+                "args": [
+                  {
+                    "ref": "class.explorer.level"
+                  },
+                  2
+                ]
+              }
+            ]
+          },
+          "bonusType": "morale",
+          "when": {
+            "ref": "save.resistsFearOrIntimidate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "future.rule.explorer-skilled-searcher",
+      "kind": "rule",
+      "name": "Skilled Searcher",
+      "source": {
+        "section": "Explorer / Skilled Searcher",
+        "pdfPages": [
+          25
+        ],
+        "printedPages": [
+          24
+        ]
+      },
+      "classId": "future.class.explorer",
+      "levels": [
+        2
+      ],
+      "description": "Add half Explorer class level rounded down to active Search for traps and secret doors.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.search.check",
+          "value": {
+            "op": "floor",
+            "args": [
+              {
+                "op": "divide",
+                "args": [
+                  {
+                    "ref": "class.explorer.level"
+                  },
+                  2
+                ]
+              }
+            ]
+          },
+          "when": {
+            "ref": "search.activeTrapOrSecretDoor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "future.rule.explorer-trap-sense",
+      "kind": "rule",
+      "name": "Trap Sense",
+      "source": {
+        "section": "Explorer / Trap Sense",
+        "pdfPages": [
+          25
+        ],
+        "printedPages": [
+          24
+        ]
+      },
+      "classId": "future.class.explorer",
+      "levels": [
+        4,
+        7,
+        10
+      ],
+      "description": "Gain +1 Reflex against traps and +1 dodge Defense against trap attacks. Both become +2 at level 7 and +3 at 10.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "save.reflex.total",
+          "value": {
+            "op": "if",
+            "args": [
+              {
+                "op": "gte",
+                "args": [
+                  {
+                    "ref": "class.explorer.level"
+                  },
+                  10
+                ]
+              },
+              3,
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "gte",
+                    "args": [
+                      {
+                        "ref": "class.explorer.level"
+                      },
+                      7
+                    ]
+                  },
+                  2,
+                  1
+                ]
+              }
+            ]
+          },
+          "when": {
+            "ref": "save.resistsTrap"
+          }
+        },
+        {
+          "op": "add",
+          "target": "defense.total",
+          "value": {
+            "op": "if",
+            "args": [
+              {
+                "op": "gte",
+                "args": [
+                  {
+                    "ref": "class.explorer.level"
+                  },
+                  10
+                ]
+              },
+              3,
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "gte",
+                    "args": [
+                      {
+                        "ref": "class.explorer.level"
+                      },
+                      7
+                    ]
+                  },
+                  2,
+                  1
+                ]
+              }
+            ]
+          },
+          "bonusType": "dodge",
+          "when": {
+            "ref": "attack.isTrap"
+          }
+        }
+      ]
+    },
+    {
+      "id": "future.rule.explorer-extra-step",
+      "kind": "rule",
+      "name": "Extra Step",
+      "source": {
+        "section": "Explorer / Extra Step",
+        "pdfPages": [
+          25,
+          26
+        ],
+        "printedPages": [
+          24,
+          25
+        ]
+      },
+      "classId": "future.class.explorer",
+      "levels": [
+        5,
+        10
+      ],
+      "description": "Spend one action point for an extra five-foot step as a free action on the Explorer’s turn. It does not provoke. At class level 10 the extra step no longer costs a point.",
+      "effects": [],
+      "distanceFeet": 5,
+      "actionPointCostByClassLevel": {
+        "5": 1,
+        "10": 0
+      },
+      "provokes": false
+    },
+    {
+      "id": "future.rule.explorer-evasion",
+      "kind": "rule",
+      "name": "Explorer’s Evasion",
+      "source": {
+        "section": "Explorer / Explorer’s Evasion",
+        "pdfPages": [
+          26
+        ],
+        "printedPages": [
+          25
+        ]
+      },
+      "classId": "future.class.explorer",
+      "levels": [
+        8
+      ],
+      "description": "When a successful Reflex save would halve damage, it instead negates damage. If already possessing evasion, gain improved evasion and take only half on failure.",
+      "effects": [],
+      "successDamageMultiplier": 0,
+      "improvedFailureDamageMultiplier": 0.5
+    },
+    {
+      "id": "future.table.diplomatic-immunity",
+      "kind": "table",
+      "name": "Table 1-3: Diplomatic Immunity",
+      "source": {
+        "section": "Table 1-3: Diplomatic Immunity",
+        "pdfPages": [
+          18
+        ],
+        "printedPages": [
+          17
+        ]
+      },
+      "columns": [
+        "crimeClass",
+        "examples",
+        "dc",
+        "successEffect"
+      ],
+      "rows": [
+        {
+          "crimeClass": 5,
+          "examples": "Disturbing the peace, public intoxication, noninjurious traffic violation",
+          "dc": 15,
+          "successEffect": "−2 on subsequent Diplomacy checks in that area"
+        },
+        {
+          "crimeClass": 4,
+          "examples": "Possession of a controlled substance, injurious traffic violation, unlicensed business or vehicle/starship operation, assault without a deadly weapon",
+          "dc": 20,
+          "successEffect": "−5 on subsequent Diplomacy checks in that area"
+        },
+        {
+          "crimeClass": 3,
+          "examples": "Attempted bribery of a public official, robbery or grand theft, aiding a known felon, assault with a deadly weapon, concealed weapon possession",
+          "dc": 25,
+          "successEffect": "−10 on subsequent Diplomacy checks in that area"
+        },
+        {
+          "crimeClass": 2,
+          "examples": "Murder or manslaughter, fraud, smuggling, assault on a public official, controlled substance trafficking",
+          "dc": 30,
+          "successEffect": "Deportation within 2d6 hours"
+        },
+        {
+          "crimeClass": 1,
+          "examples": "Conspiracy against the government, murder of a public official, public utility sabotage",
+          "dc": 35,
+          "successEffect": "Detention pending diplomatic action by affiliated government"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.table.superior-repair",
+      "kind": "table",
+      "name": "Table 1-7: Superior Repair",
+      "source": {
+        "section": "Table 1-7: Superior Repair",
+        "pdfPages": [
+          23
+        ],
+        "printedPages": [
+          22
+        ]
+      },
+      "columns": [
+        "checkMin",
+        "checkMax",
+        "damageRepaired"
+      ],
+      "rows": [
+        {
+          "checkMin": null,
+          "checkMax": 19,
+          "damageRepaired": "None"
+        },
+        {
+          "checkMin": 20,
+          "checkMax": 29,
+          "damageRepaired": "2d6 + Engineer class level"
+        },
+        {
+          "checkMin": 30,
+          "checkMax": 39,
+          "damageRepaired": "3d6 + Engineer class level"
+        },
+        {
+          "checkMin": 40,
+          "checkMax": null,
+          "damageRepaired": "4d6 + Engineer class level"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.table.engineer-weapon-upgrade",
+      "kind": "table",
+      "name": "Table 1-8: Weapon Upgrade",
+      "source": {
+        "section": "Table 1-8: Weapon Upgrade",
+        "pdfPages": [
+          24
+        ],
+        "printedPages": [
+          23
+        ]
+      },
+      "columns": [
+        "category",
+        "gameEffect",
+        "dc"
+      ],
+      "rows": [
+        {
+          "category": "Handheld or robot",
+          "gameEffect": "Daze for 1 round",
+          "dc": 25
+        },
+        {
+          "category": "Handheld or robot",
+          "gameEffect": "Knock prone",
+          "dc": 30
+        },
+        {
+          "category": "Handheld or robot",
+          "gameEffect": "Shaken for 1d4 rounds",
+          "dc": 35
+        },
+        {
+          "category": "Handheld or robot",
+          "gameEffect": "Stun for 1d4 rounds",
+          "dc": 40
+        },
+        {
+          "category": "Vehicle, mecha or starship",
+          "gameEffect": "Two additional damage dice",
+          "dc": 25
+        },
+        {
+          "category": "Vehicle, mecha or starship",
+          "gameEffect": "Ignore 5 hardness or DR",
+          "dc": 30
+        },
+        {
+          "category": "Vehicle, mecha or starship",
+          "gameEffect": "Critical multiplier +1",
+          "dc": 35
+        },
+        {
+          "category": "Vehicle, mecha or starship",
+          "gameEffect": "Ignore 10 hardness or DR",
+          "dc": 40
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.table.explorer-lore",
+      "kind": "table",
+      "name": "Table 1-10: Explorer Lore",
+      "source": {
+        "section": "Table 1-10: Explorer Lore",
+        "pdfPages": [
+          25
+        ],
+        "printedPages": [
+          24
+        ]
+      },
+      "columns": [
+        "dc",
+        "knowledgeRarity",
+        "examples"
+      ],
+      "rows": [
+        {
+          "dc": 10,
+          "knowledgeRarity": "Common and known to a substantial local minority",
+          "examples": "Local official’s interests, common legends about a mysterious place"
+        },
+        {
+          "dc": 20,
+          "knowledgeRarity": "Uncommon and known by few in the area",
+          "examples": "Known but uncharted world’s coordinates, rumors of a psionic artifact"
+        },
+        {
+          "dc": 25,
+          "knowledgeRarity": "Obscure and hard to discover",
+          "examples": "Documented alien customs, the true homeworld of a dynasty"
+        },
+        {
+          "dc": 30,
+          "knowledgeRarity": "Extremely obscure or nearly forgotten",
+          "examples": "Lost tomb location, artifact history and creator, or probable coordinates of a fabled uncharted planet"
+        }
+      ],
+      "notes": []
+    }
+  ]
+}

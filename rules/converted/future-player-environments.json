@@ -1,0 +1,1123 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Future.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Environments, physical PDF 81–86 (printed 80–85), player-facing hazards and their context."
+  },
+  "records": [
+    {
+      "id": "future.rule.radiation-sickness",
+      "name": "Radiation Sickness",
+      "kind": "rule",
+      "source": {
+        "section": "Radiation Sickness",
+        "pdfPages": [
+          81,
+          82
+        ],
+        "printedPages": [
+          80,
+          81
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "radiation.exposureAccumulationHours",
+          "value": 24
+        },
+        {
+          "op": "set",
+          "target": "radiation.exposureTimeColumnRounding",
+          "value": "up"
+        }
+      ],
+      "notes": [
+        "Use the Core disease procedure. Distinguish time spent in an irradiated area from exposure to a particular radioactive source. Add time exposed within a 24-hour period and round up to the next time column. Four exposures of three rounds total 12 rounds and use the 10-minute column. Use the resulting degree to look up the Fortitude DC, incubation, and Constitution damage.",
+        "The Future tables below preserve their printed values. Apply the [Core web enhancement’s radiation rules](core-player-web-enhancement-radiation.md) where their overlapping entries differ. Future also gives an incubation schedule and a moderately radioactive source row, which the [Future Tech Core Containment sidebar](future-tech-player-starship-design.md) uses for a breached core."
+      ],
+      "tables": [
+        "future.table.radiation-exposure",
+        "future.table.radiation-sickness"
+      ],
+      "coreRuleRef": "core.rule.web-enhancement-player-radiation"
+    },
+    {
+      "id": "future.table.radiation-exposure",
+      "name": "Table 4-1 — Radiation Exposure",
+      "kind": "table",
+      "source": {
+        "section": "Table 4-1 — Radiation Exposure",
+        "pdfPages": [
+          82
+        ],
+        "printedPages": [
+          81
+        ]
+      },
+      "columns": [
+        "exposureType",
+        "intensity",
+        "oneRound",
+        "oneMinute",
+        "tenMinutes",
+        "oneHour",
+        "oneDay"
+      ],
+      "rows": [
+        {
+          "exposureType": "Area",
+          "intensity": "Lightly irradiated",
+          "oneRound": "mild",
+          "oneMinute": "mild",
+          "tenMinutes": "mild",
+          "oneHour": "mild",
+          "oneDay": "low"
+        },
+        {
+          "exposureType": "Area",
+          "intensity": "Moderately irradiated",
+          "oneRound": "mild",
+          "oneMinute": "mild",
+          "tenMinutes": "low",
+          "oneHour": "low",
+          "oneDay": "moderate"
+        },
+        {
+          "exposureType": "Area",
+          "intensity": "Highly irradiated",
+          "oneRound": "low",
+          "oneMinute": "low",
+          "tenMinutes": "moderate",
+          "oneHour": "moderate",
+          "oneDay": "high"
+        },
+        {
+          "exposureType": "Area",
+          "intensity": "Severely irradiated",
+          "oneRound": "moderate",
+          "oneMinute": "moderate",
+          "tenMinutes": "high",
+          "oneHour": "high",
+          "oneDay": "severe"
+        },
+        {
+          "exposureType": "Source",
+          "intensity": "Lightly radioactive materials",
+          "oneRound": "mild",
+          "oneMinute": "mild",
+          "tenMinutes": "low",
+          "oneHour": "low",
+          "oneDay": "low"
+        },
+        {
+          "exposureType": "Source",
+          "intensity": "Moderately radioactive materials",
+          "oneRound": "low",
+          "oneMinute": "low",
+          "tenMinutes": "moderate",
+          "oneHour": "moderate",
+          "oneDay": "moderate"
+        },
+        {
+          "exposureType": "Source",
+          "intensity": "Highly radioactive materials",
+          "oneRound": "moderate",
+          "oneMinute": "moderate",
+          "tenMinutes": "high",
+          "oneHour": "high",
+          "oneDay": "high"
+        },
+        {
+          "exposureType": "Source",
+          "intensity": "Severely radioactive materials",
+          "oneRound": "high",
+          "oneMinute": "high",
+          "tenMinutes": "severe",
+          "oneHour": "severe",
+          "oneDay": "severe"
+        }
+      ],
+      "notes": [
+        "The duration header reads “Time of Exposure (Minimum).” The accompanying worked example uses the round-up procedure in the text. The Core enhancement assigns different values for the first three area intensities at one day, highly radioactive sources at one day, and severely radioactive sources at one round."
+      ]
+    },
+    {
+      "id": "future.table.radiation-sickness",
+      "name": "Table 4-2 — Radiation Sickness",
+      "kind": "table",
+      "source": {
+        "section": "Table 4-2 — Radiation Sickness",
+        "pdfPages": [
+          82
+        ],
+        "printedPages": [
+          81
+        ]
+      },
+      "columns": [
+        "severity",
+        "fortitudeDC",
+        "incubationDuration",
+        "incubationUnit",
+        "constitutionDamageDice",
+        "damageModifier",
+        "minimumDamage"
+      ],
+      "rows": [
+        {
+          "severity": "mild",
+          "fortitudeDC": 12,
+          "incubationDuration": 1,
+          "incubationUnit": "days",
+          "constitutionDamageDice": "1d4",
+          "damageModifier": -2,
+          "minimumDamage": 0
+        },
+        {
+          "severity": "low",
+          "fortitudeDC": 15,
+          "incubationDuration": "4d6",
+          "incubationUnit": "hours",
+          "constitutionDamageDice": "1d6",
+          "damageModifier": -2,
+          "minimumDamage": 0
+        },
+        {
+          "severity": "moderate",
+          "fortitudeDC": 18,
+          "incubationDuration": "3d6",
+          "incubationUnit": "hours",
+          "constitutionDamageDice": "1d6",
+          "damageModifier": -1,
+          "minimumDamage": 0
+        },
+        {
+          "severity": "high",
+          "fortitudeDC": 21,
+          "incubationDuration": "2d6",
+          "incubationUnit": "hours",
+          "constitutionDamageDice": "1d6",
+          "damageModifier": 0,
+          "minimumDamage": null
+        },
+        {
+          "severity": "severe",
+          "fortitudeDC": 24,
+          "incubationDuration": "1d6",
+          "incubationUnit": "hours",
+          "constitutionDamageDice": "2d6",
+          "damageModifier": 0,
+          "minimumDamage": null
+        }
+      ],
+      "notes": [
+        "* Minimum damage 0 Constitution. The source marks the first three rows."
+      ]
+    },
+    {
+      "id": "future.rule.treat-radiation-sickness",
+      "name": "Treating Radiation Sickness",
+      "kind": "rule",
+      "source": {
+        "section": "Treating Radiation Sickness",
+        "pdfPages": [
+          82
+        ],
+        "printedPages": [
+          81
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "radiation.treatDisease.requiredEquipment",
+          "value": "medical kit"
+        }
+      ],
+      "notes": [
+        "Treat Injury’s treat disease option applies and requires a medical kit. Specific advanced medicine such as neutrad, and technologies such as nanites or cybernetic implants, can cure radiation sickness or counter its effects under their individual rules."
+      ]
+    },
+    {
+      "id": "future.rule.normal-gravity",
+      "name": "Normal Gravity",
+      "kind": "rule",
+      "source": {
+        "section": "Normal Gravity",
+        "pdfPages": [
+          82
+        ],
+        "printedPages": [
+          81
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "environment.gravityG",
+          "value": 1
+        }
+      ],
+      "notes": [
+        "Normal gravity is Earth gravity (1.0 g). Apply the standard rules to ability scores, attacks, skill checks, movement, carrying capacity and falling damage."
+      ]
+    },
+    {
+      "id": "future.rule.low-gravity",
+      "name": "Low-Gravity Environments",
+      "kind": "rule",
+      "source": {
+        "section": "Low-Gravity Environments",
+        "pdfPages": [
+          82
+        ],
+        "printedPages": [
+          81
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "speed.allModesFeet",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "target": "character.carryingCapacity.multiplier",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.str.check",
+          "value": 10,
+          "when": "lifting or moving a heavy unsecured object"
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 10,
+          "when": "Strength-based skill"
+        },
+        {
+          "op": "add",
+          "target": "attack.all",
+          "value": -2,
+          "when": "not native to low gravity and no Zero-G Training"
+        },
+        {
+          "op": "set",
+          "target": "falling.damagePerTenFeet",
+          "value": "1d4"
+        },
+        {
+          "op": "add",
+          "target": "ability.str.damage",
+          "value": {
+            "op": "roll",
+            "args": [
+              "1d6"
+            ]
+          },
+          "when": "return to normal gravity after at least 120 hours in low gravity"
+        }
+      ],
+      "notes": [
+        "In gravity below 1.0 g and above zero, add 5 feet to every movement mode. Double carrying capacity. Add +10 to Strength checks made to lift or move heavy unsecured objects, and +10 to Strength-based skill checks such as Climb, Jump and Swim.",
+        "Attack rolls take −2. Natives and characters with the Zero-G Training feat are exempt. Falling damage is 1d4 per 10 feet. After at least 120 hours in low gravity, returning to normal gravity deals 1d6 temporary Strength damage.",
+        "See the [Core falling rule](core-player-hazards.md) for saves and Tumble. Future changes the damage die but does not restate the cap or say how to translate it to the new die size."
+      ],
+      "manualResolution": [
+        {
+          "condition": "apply falling damage cap",
+          "reason": "Future gives 1d4 per 10 feet. Core caps normal falls at 20d6, and the modified-gravity text does not specify the cap in different dice."
+        }
+      ]
+    },
+    {
+      "id": "future.rule.high-gravity",
+      "name": "High-Gravity Environments",
+      "kind": "rule",
+      "source": {
+        "section": "High-Gravity Environments",
+        "pdfPages": [
+          82,
+          83
+        ],
+        "printedPages": [
+          81,
+          82
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "speed.allModesFeet",
+          "value": {
+            "op": "max",
+            "args": [
+              0,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "ref": "speed.preGravityModeFeet"
+                  },
+                  -5
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "character.carryingCapacity.multiplier",
+          "value": 0.5
+        },
+        {
+          "op": "add",
+          "target": "ability.str.check",
+          "value": -10,
+          "when": "lifting or moving a heavy unsecured object"
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -10,
+          "when": "Strength-based skill"
+        },
+        {
+          "op": "add",
+          "target": "attack.all",
+          "value": -2,
+          "when": "not native to high gravity"
+        },
+        {
+          "op": "set",
+          "target": "falling.damagePerTenFeet",
+          "value": "1d8"
+        },
+        {
+          "op": "add",
+          "target": "ability.dex.damage",
+          "value": {
+            "op": "roll",
+            "args": [
+              "1d6"
+            ]
+          },
+          "when": "return to normal gravity after at least 120 hours in high gravity"
+        }
+      ],
+      "notes": [
+        "In gravity above 1.0 g, reduce every movement mode by 5 feet to a minimum of 0. Halve carrying capacity. Apply −10 to Strength checks for lifting or moving heavy unsecured objects and −10 to Strength-based skill checks such as Climb, Jump and Swim.",
+        "Attack rolls take −2 for characters who are not native to high gravity. Falling damage is 1d8 per 10 feet. After at least 120 hours in high gravity, returning to normal gravity deals 1d6 temporary Dexterity damage."
+      ],
+      "manualResolution": [
+        {
+          "condition": "apply falling damage cap",
+          "reason": "Future gives 1d8 per 10 feet. Core caps normal falls at 20d6, and the modified-gravity text does not specify the cap in different dice."
+        }
+      ]
+    },
+    {
+      "id": "future.rule.weight-versus-mass",
+      "name": "Sidebar — Weight vs. Mass",
+      "kind": "rule",
+      "source": {
+        "section": "Sidebar — Weight vs. Mass",
+        "pdfPages": [
+          83
+        ],
+        "printedPages": [
+          82
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "A weightless object keeps its mass and momentum. A moving object can still cause crushing damage if it pins someone against a solid surface. Apply the zero-gravity +20 circumstance bonus to Strength checks for lifting or moving an object. Use the normal Strength check when stopping one already moving."
+      ]
+    },
+    {
+      "id": "future.rule.zero-gravity",
+      "name": "Zero-Gravity Environments",
+      "kind": "rule",
+      "source": {
+        "section": "Zero-Gravity Environments",
+        "pdfPages": [
+          83
+        ],
+        "printedPages": [
+          82
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "speed.flyFeet",
+          "value": {
+            "op": "max",
+            "args": [
+              {
+                "ref": "speed.baseLandFeet"
+              },
+              {
+                "ref": "speed.naturalFlyFeet"
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "character.carryingCapacity.multiplier",
+          "value": 10
+        },
+        {
+          "op": "add",
+          "target": "ability.str.check",
+          "value": 20,
+          "when": "lifting or moving a heavy unsecured object, excluding stopping an object already in motion",
+          "bonusType": "circumstance"
+        },
+        {
+          "op": "add",
+          "target": "attack.all",
+          "value": -4,
+          "when": "not native to zero gravity and no Zero-G Training"
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -4,
+          "when": "not native to zero gravity and no Zero-G Training"
+        },
+        {
+          "op": "set",
+          "target": "bullRush.pushFeet",
+          "value": {
+            "op": "sum",
+            "args": [
+              10,
+              {
+                "op": "multiply",
+                "args": [
+                  10,
+                  {
+                    "op": "floor",
+                    "args": [
+                      {
+                        "op": "divide",
+                        "args": [
+                          {
+                            "ref": "bullRush.strengthCheckMargin"
+                          },
+                          5
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "when": "successful bull rush"
+        },
+        {
+          "op": "add",
+          "target": "ability.str.damage",
+          "value": {
+            "op": "roll",
+            "args": [
+              "2d6"
+            ]
+          },
+          "when": "return to normal gravity after at least 120 hours in zero gravity"
+        }
+      ],
+      "notes": [
+        "At 0 g, Climb and Jump checks no longer apply. Fly speed is the greater of base land speed and natural fly speed. Movement proceeds in a straight line. Change course by pushing off a larger object, such as a bulkhead.",
+        "Multiply normal carrying capacity by 10. Apply +20 circumstance to Strength checks to lift or move heavy unsecured objects. Apply −4 to attacks and skill checks unless the character is native to zero gravity or has Zero-G Training.",
+        "On a successful bull rush, push the target 10 feet, plus 10 more feet for every 5 points by which the attacker’s Strength check exceeds the target’s. A return to normal gravity after at least 120 hours deals 2d6 temporary Strength damage.",
+        "The environmental section explicitly exempts feat holders from the skill check penalty. The [Zero-G Training feat](d20-future-pdf-page-016.md) lists the attack exemption and space-sickness immunity and does not mention skill checks. Use the environmental wording for this record."
+      ],
+      "manualResolution": [
+        {
+          "condition": "apply Zero-G Training to skill checks",
+          "reason": "PDF 83 expressly exempts feat holders. The feat on PDF 16 only lists attack penalties and space sickness."
+        }
+      ],
+      "featRef": "future.feat.zero-g-training"
+    },
+    {
+      "id": "future.condition.space-adaptation-syndrome",
+      "name": "Space Adaptation Syndrome",
+      "kind": "condition",
+      "source": {
+        "section": "Space Adaptation Syndrome",
+        "pdfPages": [
+          83
+        ],
+        "printedPages": [
+          82
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "spaceAdaptation.fortitudeDC",
+          "value": 15,
+          "when": "no Zero-G Training"
+        },
+        {
+          "op": "set",
+          "target": "spaceAdaptation.durationHours",
+          "value": 8
+        },
+        {
+          "op": "grant",
+          "target": "condition.shaken",
+          "value": true,
+          "when": "failed space adaptation save"
+        },
+        {
+          "op": "grant",
+          "target": "condition.nauseated",
+          "value": true,
+          "when": "failed space adaptation save by at least 5"
+        }
+      ],
+      "notes": [
+        "On exposure to weightlessness, make a DC 15 Fortitude save. Failure causes the shaken condition. Failure by 5 or more also causes the nauseated condition. The effects last eight hours. Save again after each eight hours of continued exposure. Zero-G Training prevents space sickness."
+      ]
+    },
+    {
+      "id": "future.rule.corrosive-atmosphere",
+      "name": "Corrosive Atmosphere",
+      "kind": "rule",
+      "source": {
+        "section": "Corrosive Atmosphere",
+        "pdfPages": [
+          83,
+          84
+        ],
+        "printedPages": [
+          82,
+          83
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "corrosiveAtmosphere.creatureAcidDamagePerRound",
+          "value": "1d4",
+          "when": "no protective gear"
+        },
+        {
+          "op": "set",
+          "target": "corrosiveAtmosphere.itemAcidDamagePerHour",
+          "value": "1d4",
+          "when": "unprotected equipment"
+        },
+        {
+          "op": "set",
+          "target": "corrosiveAtmosphere.itemDamageBypassesHardness",
+          "value": true
+        }
+      ],
+      "notes": [
+        "An unprotected creature takes 1d4 acid damage per round. Unprotected equipment takes 1d4 acid damage per hour, applied to its hit points without reduction by hardness. A breach makes an environmental suit ineffective as protection."
+      ]
+    },
+    {
+      "id": "future.rule.thin-atmosphere",
+      "name": "Thin Atmosphere",
+      "kind": "rule",
+      "source": {
+        "section": "Thin Atmosphere",
+        "pdfPages": [
+          84
+        ],
+        "printedPages": [
+          83
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "Reduced oxygen per breath can cause disorientation and sluggishness. Make a Fortitude save to determine effects. The text references an atmospheres table, which does not appear in the chapter."
+      ],
+      "manualResolution": [
+        {
+          "condition": "resolve Fortitude save and penalties",
+          "reason": "The referenced atmospheres table is absent from this chapter. The prose gives no DC, frequency, or quantified effects."
+        }
+      ]
+    },
+    {
+      "id": "future.rule.thick-atmosphere",
+      "name": "Thick Atmosphere",
+      "kind": "rule",
+      "source": {
+        "section": "Thick Atmosphere",
+        "pdfPages": [
+          84
+        ],
+        "printedPages": [
+          83
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "Slightly thick air is described as less immediately significant than slightly thin air, but extended exposure can produce comparable strain. The text refers to an atmospheres table for ability modifiers and special conditions, which does not appear in the chapter."
+      ],
+      "manualResolution": [
+        {
+          "condition": "resolve extended exposure",
+          "reason": "The referenced atmospheres table is absent from this chapter. The prose gives no exposure intervals, DC, or quantified effects."
+        }
+      ]
+    },
+    {
+      "id": "future.rule.toxic-atmosphere",
+      "name": "Toxic Atmosphere",
+      "kind": "rule",
+      "source": {
+        "section": "Toxic Atmosphere",
+        "pdfPages": [
+          84
+        ],
+        "printedPages": [
+          83
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "Choose an inhaled poison from Core’s poison rules for the atmosphere. Treat exposed characters as continuously in an atmosphere that contains that poison. A toxic atmosphere can also be breathable."
+      ]
+    },
+    {
+      "id": "future.rule.vacuum",
+      "name": "Vacuum",
+      "kind": "rule",
+      "source": {
+        "section": "Vacuum",
+        "pdfPages": [
+          84,
+          85
+        ],
+        "printedPages": [
+          83,
+          84
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "vacuum.aeroembolism.startRound",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "target": "vacuum.aeroembolism.constitutionDC",
+          "value": 20
+        },
+        {
+          "op": "grant",
+          "target": "condition.stunned",
+          "value": true,
+          "when": "failed aeroembolism check until return to normal atmospheric pressure"
+        },
+        {
+          "op": "grant",
+          "target": "condition.unconscious",
+          "value": true,
+          "when": "failed aeroembolism check by at least 5"
+        },
+        {
+          "op": "set",
+          "target": "vacuum.breathHolding.initialConstitutionDC",
+          "value": 15
+        },
+        {
+          "op": "set",
+          "target": "vacuum.breathHolding.dcIncreasePerRound",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "target": "ability.con.damage",
+          "value": 1,
+          "when": "successful vacuum breath-holding check"
+        },
+        {
+          "op": "set",
+          "target": "hitPoints.current",
+          "value": 0,
+          "when": "first round after vacuum suffocation starts"
+        },
+        {
+          "op": "set",
+          "target": "hitPoints.current",
+          "value": -1,
+          "when": "second round after vacuum suffocation starts"
+        },
+        {
+          "op": "set",
+          "target": "hitPoints.current",
+          "value": -10,
+          "when": "third round after vacuum suffocation starts"
+        }
+      ],
+      "notes": [
+        "Starting on the third round of exposure, make a DC 20 Constitution check every round to avoid aeroembolism. Failure stuns the character until normal atmospheric pressure returns. Failure by 5 or more causes unconsciousness.",
+        "A character holding their breath in vacuum makes a Constitution check every round, starting at DC 15 and increasing by 1 each round. Every success deals 1 Constitution damage. On failure, or if the character stops holding their breath, suffocation starts. The next round brings unconsciousness at 0 HP, the following round brings −1 HP, and the third round brings −10 HP and death.",
+        "Without protection, exposure to space also causes severe sunburn and radiation exposure. Use the nearest star’s classification and the Star Systems rules. The source supplies no separate numerical severe sunburn effect here.",
+        "The [Core suffocation rule](core-player-hazards.md) allows Constitution-score rounds of breath-holding before checks that start at DC 10. Future describes the vacuum case separately and supplies a first-round DC 15. Both procedures are documented for adjudication of their overlap."
+      ],
+      "manualResolution": [
+        {
+          "condition": "choose breath-holding procedure in vacuum",
+          "reason": "Core gives a grace period and DC 10 for general suffocation. Future gives immediate DC 15 checks and Constitution damage on successes specifically for vacuum."
+        }
+      ],
+      "coreRuleRef": "core.rule.environment-suffocation-drowning"
+    },
+    {
+      "id": "future.rule.decompression",
+      "name": "Decompression",
+      "kind": "rule",
+      "source": {
+        "section": "Decompression",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          84
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "decompression.reflexDC",
+          "value": 15,
+          "when": "character is fewer than three size categories larger than breach"
+        },
+        {
+          "op": "set",
+          "target": "decompression.pullFeetPerRound",
+          "value": 60,
+          "when": "failed decompression save"
+        },
+        {
+          "op": "set",
+          "target": "decompression.equalSizeEjectionDamage",
+          "value": "1d6"
+        },
+        {
+          "op": "set",
+          "target": "decompression.smallerBreachImpactDamage",
+          "value": "2d6"
+        },
+        {
+          "op": "set",
+          "target": "decompression.smallerBreachOngoingDamagePerRound",
+          "value": "2d6"
+        },
+        {
+          "op": "set",
+          "target": "decompression.escapeStrengthDC",
+          "value": 20
+        }
+      ],
+      "notes": [
+        "When a sealed compartment in vacuum is breached, characters make a DC 15 Reflex save or move 60 feet per round toward the opening. A character three or more size categories larger than the breach is unaffected and does not roll.",
+        "A breach larger than the character ejects them into vacuum. A breach of equal size also ejects them and deals 1d6 damage. If the breach is one or two size categories smaller, the character instead hits its surroundings for 2d6 damage. They take another 2d6 per round until the pressure equalizes or they pull free with a DC 20 Strength check.",
+        "Use the breach size and compartment volume to determine the duration. At the end of decompression the compartment is in vacuum."
+      ],
+      "tables": [
+        "future.table.decompression-times"
+      ]
+    },
+    {
+      "id": "future.table.decompression-times",
+      "name": "Table 4-3 — Decompression Times",
+      "kind": "table",
+      "source": {
+        "section": "Table 4-3 — Decompression Times",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          84
+        ]
+      },
+      "columns": [
+        "breachSize",
+        "width",
+        "widthUnit",
+        "roundsPerVolume",
+        "volumeCubeEdgeFeet"
+      ],
+      "rows": [
+        {
+          "breachSize": "Fine",
+          "width": 1,
+          "widthUnit": "inches",
+          "roundsPerVolume": 3,
+          "volumeCubeEdgeFeet": 10
+        },
+        {
+          "breachSize": "Diminutive",
+          "width": 3,
+          "widthUnit": "inches",
+          "roundsPerVolume": 3,
+          "volumeCubeEdgeFeet": 10
+        },
+        {
+          "breachSize": "Tiny",
+          "width": 6,
+          "widthUnit": "inches",
+          "roundsPerVolume": 2,
+          "volumeCubeEdgeFeet": 10
+        },
+        {
+          "breachSize": "Small",
+          "width": 1,
+          "widthUnit": "feet",
+          "roundsPerVolume": 2,
+          "volumeCubeEdgeFeet": 10
+        },
+        {
+          "breachSize": "Medium",
+          "width": 2.5,
+          "widthUnit": "feet",
+          "roundsPerVolume": 1,
+          "volumeCubeEdgeFeet": 10
+        },
+        {
+          "breachSize": "Large",
+          "width": 5,
+          "widthUnit": "feet",
+          "roundsPerVolume": 1,
+          "volumeCubeEdgeFeet": 10
+        },
+        {
+          "breachSize": "Huge",
+          "width": 10,
+          "widthUnit": "feet",
+          "roundsPerVolume": 1,
+          "volumeCubeEdgeFeet": 20
+        },
+        {
+          "breachSize": "Gargantuan",
+          "width": 15,
+          "widthUnit": "feet",
+          "roundsPerVolume": 1,
+          "volumeCubeEdgeFeet": 30
+        },
+        {
+          "breachSize": "Colossal",
+          "width": 20,
+          "widthUnit": "feet",
+          "roundsPerVolume": 1,
+          "volumeCubeEdgeFeet": 40
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "future.rule.star-system-radiation",
+      "name": "Star Systems and Ionizing Radiation",
+      "kind": "rule",
+      "source": {
+        "section": "Star Systems and Ionizing Radiation",
+        "pdfPages": [
+          85,
+          86
+        ],
+        "printedPages": [
+          84,
+          85
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "radiation.exposureType",
+          "value": "area"
+        },
+        {
+          "op": "add",
+          "target": "radiation.stellarAreaIntensityStep",
+          "value": 1,
+          "when": "system has at least two stars"
+        }
+      ],
+      "notes": [
+        "Treat a star system as an irradiated area for exposure, especially in vacuum. Planetary atmospheres and environmental suits can protect characters. Use the closest star’s classification in Table 4-4. Two or more stars raise the system’s area intensity by one step, from lightly to moderately, moderately to highly, or highly to severely irradiated.",
+        "Classes F, G and K are likeliest to have naturally hospitable planets, while O, B, A and M are listed as inhospitable. Non-main-sequence stars rarely have hospitable planets. The table includes planet-count dice. For multiple-star systems, use the class allowing the fewest planets."
+      ],
+      "tables": [
+        "future.table.star-systems"
+      ]
+    },
+    {
+      "id": "future.table.star-systems",
+      "name": "Table 4-4 — Star Systems",
+      "kind": "table",
+      "source": {
+        "section": "Table 4-4 — Star Systems",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "columns": [
+        "sequence",
+        "classification",
+        "color",
+        "areaIntensity",
+        "planetCount"
+      ],
+      "rows": [
+        {
+          "sequence": "Main",
+          "classification": "O",
+          "color": "Blue-white",
+          "areaIntensity": "highly irradiated",
+          "planetCount": "1d4+1"
+        },
+        {
+          "sequence": "Main",
+          "classification": "B",
+          "color": "Blue-white",
+          "areaIntensity": "moderately irradiated",
+          "planetCount": "1d4+2"
+        },
+        {
+          "sequence": "Main",
+          "classification": "A",
+          "color": "Blue",
+          "areaIntensity": "moderately irradiated",
+          "planetCount": "1d6+2"
+        },
+        {
+          "sequence": "Main",
+          "classification": "F",
+          "color": "Green",
+          "areaIntensity": "lightly irradiated",
+          "planetCount": "1d6+3"
+        },
+        {
+          "sequence": "Main",
+          "classification": "G",
+          "color": "Yellow",
+          "areaIntensity": "lightly irradiated",
+          "planetCount": "1d6+4"
+        },
+        {
+          "sequence": "Main",
+          "classification": "K",
+          "color": "Orange",
+          "areaIntensity": "moderately irradiated",
+          "planetCount": "1d6+5"
+        },
+        {
+          "sequence": "Main",
+          "classification": "M",
+          "color": "Red",
+          "areaIntensity": "highly irradiated",
+          "planetCount": "1d8+2"
+        },
+        {
+          "sequence": "Non-main",
+          "classification": "Black hole",
+          "color": null,
+          "areaIntensity": "highly irradiated",
+          "planetCount": null
+        },
+        {
+          "sequence": "Non-main",
+          "classification": "Neutron star",
+          "color": null,
+          "areaIntensity": "severely irradiated",
+          "planetCount": "1d4−1"
+        },
+        {
+          "sequence": "Non-main",
+          "classification": "White dwarf",
+          "color": null,
+          "areaIntensity": "moderately irradiated",
+          "planetCount": "1d4+1"
+        },
+        {
+          "sequence": "Non-main",
+          "classification": "Black dwarf",
+          "color": null,
+          "areaIntensity": "lightly irradiated",
+          "planetCount": "1d4+2"
+        },
+        {
+          "sequence": "Non-main",
+          "classification": "Brown dwarf",
+          "color": null,
+          "areaIntensity": "lightly irradiated",
+          "planetCount": "1d4+1"
+        },
+        {
+          "sequence": "Non-main",
+          "classification": "Red supergiant",
+          "color": null,
+          "areaIntensity": "highly irradiated",
+          "planetCount": "1d4−1"
+        }
+      ],
+      "notes": [
+        "¹ Use Table 4-1 to determine the exposure degree. Star colors and planet dice are preserved as game source values."
+      ]
+    },
+    {
+      "id": "future.rule.stellar-hazards",
+      "name": "Stellar Hazards",
+      "kind": "rule",
+      "source": {
+        "section": "Stellar Hazards",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "radiation.areaIntensity",
+          "value": "severely irradiated",
+          "when": "unprotected in a solar flare"
+        },
+        {
+          "op": "set",
+          "target": "radiation.areaIntensity",
+          "value": "highly irradiated",
+          "when": "unprotected in a cosmic ray shower"
+        }
+      ],
+      "notes": [
+        "Unprotected characters exposed to solar flare radiation count as severely irradiated under the area rules in Table 4-1. Solar flares are described as predictable. An unprotected character in a cosmic ray shower counts as highly irradiated. Cosmic ray showers are described as unpredictable."
+      ],
+      "tables": [
+        "future.table.radiation-exposure"
+      ]
+    }
+  ]
+}
