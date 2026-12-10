@@ -1,0 +1,410 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "Fallout d20 Rules.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Bestiary PDF pages 80–90, player-facing radiation bites, special counterplay, checks, incoming disease and poison, shock footnote and radiation severity. NPC profiles and template construction outside scope."
+  },
+  "records": [
+    {
+      "id": "fallout.table.bestiary-bite-radiation",
+      "kind": "table",
+      "name": "Radiation exposure from incoming bites",
+      "source": {
+        "section": "Radiation exposure from incoming bites",
+        "pdfPages": [
+          80,
+          81,
+          82,
+          86
+        ],
+        "printedPages": [
+          1,
+          2,
+          3,
+          7
+        ]
+      },
+      "columns": [
+        "incomingSource",
+        "severity",
+        "physicalPdfPage"
+      ],
+      "rows": [
+        {
+          "incomingSource": "centaur",
+          "severity": "moderate",
+          "physicalPdfPage": 80
+        },
+        {
+          "incomingSource": "floater",
+          "severity": "moderate",
+          "physicalPdfPage": 81
+        },
+        {
+          "incomingSource": "gecko",
+          "severity": "low",
+          "physicalPdfPage": 82
+        },
+        {
+          "incomingSource": "golden gecko",
+          "severity": "moderate",
+          "physicalPdfPage": 82
+        },
+        {
+          "incomingSource": "rad rat",
+          "severity": "low",
+          "physicalPdfPage": 86
+        },
+        {
+          "incomingSource": "mole rat",
+          "severity": "low",
+          "physicalPdfPage": 86
+        },
+        {
+          "incomingSource": "pig rat",
+          "severity": "moderate",
+          "physicalPdfPage": 86
+        }
+      ],
+      "notes": [
+        "Apply the campaign radiation exposure subsystem. The fire gecko's area fire attack replaces its bite radiation."
+      ]
+    },
+    {
+      "id": "fallout.table.bestiary-irradiate-severity",
+      "kind": "table",
+      "name": "Irradiate exposure severity",
+      "source": {
+        "section": "Irradiate exposure severity",
+        "pdfPages": [
+          90
+        ],
+        "printedPages": [
+          11
+        ]
+      },
+      "columns": [
+        "minRoll",
+        "maxRoll",
+        "severity"
+      ],
+      "rows": [
+        {
+          "minRoll": 1,
+          "maxRoll": 2,
+          "severity": "mild"
+        },
+        {
+          "minRoll": 3,
+          "maxRoll": 4,
+          "severity": "low"
+        },
+        {
+          "minRoll": 5,
+          "maxRoll": 6,
+          "severity": "moderate"
+        },
+        {
+          "minRoll": 7,
+          "maxRoll": 8,
+          "severity": "high"
+        },
+        {
+          "minRoll": 9,
+          "maxRoll": 10,
+          "severity": "severe"
+        }
+      ]
+    },
+    {
+      "id": "fallout.rule.bestiary-wolf-trip-counterplay",
+      "kind": "rule",
+      "name": "Defend against a wolf bite trip",
+      "source": {
+        "section": "Defend against a wolf bite trip",
+        "pdfPages": [
+          81
+        ],
+        "printedPages": [
+          2
+        ]
+      },
+      "effects": [],
+      "incomingSources": [
+        "wolf",
+        "gray wolf"
+      ],
+      "trigger": "hit by bite",
+      "counterplay": "Apply Core opposed trip check. No opportunity attack or separate touch attack. Defender cannot counter-trip if the attempt fails."
+    },
+    {
+      "id": "fallout.rule.bestiary-floating-robot-detection",
+      "kind": "rule",
+      "name": "Hear a floating robot",
+      "source": {
+        "section": "Hear a floating robot",
+        "pdfPages": [
+          84
+        ],
+        "printedPages": [
+          5
+        ]
+      },
+      "effects": [],
+      "checks": [
+        {
+          "skill": "listen",
+          "dc": 25
+        }
+      ]
+    },
+    {
+      "id": "fallout.rule.bestiary-scurrybot-detection",
+      "kind": "rule",
+      "name": "Spot a buried Scurrybot",
+      "source": {
+        "section": "Spot a buried Scurrybot",
+        "pdfPages": [
+          84
+        ],
+        "printedPages": [
+          5
+        ]
+      },
+      "effects": [],
+      "checks": [
+        {
+          "skill": "spot",
+          "dc": 20
+        }
+      ],
+      "onFailure": "The robot may surprise the player character if it remains undetected."
+    },
+    {
+      "id": "fallout.rule.bestiary-electro-shock-gun-paralysis",
+      "kind": "rule",
+      "name": "Resist shock gun paralysis",
+      "source": {
+        "section": "Resist shock gun paralysis",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          6
+        ]
+      },
+      "effects": [],
+      "sourceNote": "Footnote under the Electro Shock Gun table",
+      "save": {
+        "kind": "fortitude",
+        "dc": 15
+      },
+      "onFailure": {
+        "condition": "paralyzed",
+        "duration": {
+          "dice": "2d6",
+          "unit": "rounds"
+        }
+      }
+    },
+    {
+      "id": "fallout.rule.bestiary-rat-filth-fever",
+      "kind": "rule",
+      "name": "Resist filth fever",
+      "source": {
+        "section": "Resist filth fever",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          6
+        ]
+      },
+      "effects": [],
+      "trigger": "rat bite",
+      "save": {
+        "kind": "fortitude",
+        "dc": 12
+      },
+      "incubation": {
+        "dice": "1d3",
+        "unit": "days"
+      },
+      "abilityDamage": [
+        {
+          "ability": "dexterity",
+          "dice": "1d3"
+        },
+        {
+          "ability": "constitution",
+          "dice": "1d3"
+        }
+      ],
+      "notes": [
+        "The source refers to the Core disease rules for resolution."
+      ]
+    },
+    {
+      "id": "fallout.rule.bestiary-cockroach-trample-counterplay",
+      "kind": "rule",
+      "name": "Defend against a cockroach trample",
+      "source": {
+        "section": "Defend against a cockroach trample",
+        "pdfPages": [
+          86,
+          87
+        ],
+        "printedPages": [
+          7,
+          8
+        ]
+      },
+      "effects": [],
+      "incomingSources": [
+        "giant cockroach",
+        "huge cockroach"
+      ],
+      "affectedTargetSizeMaximum": "medium",
+      "damage": "2d8+3",
+      "choices": [
+        {
+          "id": "trample-response",
+          "count": 1,
+          "options": [
+            "make attack of opportunity",
+            "attempt Reflex DC 19 for half damage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fallout.rule.bestiary-cockroach-spit",
+      "kind": "rule",
+      "name": "Damage from cockroach spit",
+      "source": {
+        "section": "Damage from cockroach spit",
+        "pdfPages": [
+          86,
+          87
+        ],
+        "printedPages": [
+          7,
+          8
+        ]
+      },
+      "effects": [],
+      "incomingSources": [
+        "giant cockroach",
+        "huge cockroach"
+      ],
+      "damage": "2d6",
+      "rangeFeet": 20,
+      "notes": [
+        "No additional saving throw or ability damage is supplied for this effect."
+      ]
+    },
+    {
+      "id": "fallout.table.bestiary-rad-scorpion-stings",
+      "kind": "table",
+      "name": "Rad scorpion sting poison",
+      "source": {
+        "section": "Rad scorpion sting poison",
+        "pdfPages": [
+          88
+        ],
+        "printedPages": [
+          9
+        ]
+      },
+      "columns": [
+        "incomingSource",
+        "fortitudeDC",
+        "initialStrengthDamage",
+        "secondaryStrengthDamage"
+      ],
+      "rows": [
+        {
+          "incomingSource": "lesser rad scorpion",
+          "fortitudeDC": 18,
+          "initialStrengthDamage": "1d6",
+          "secondaryStrengthDamage": "1d6"
+        },
+        {
+          "incomingSource": "greater rad scorpion",
+          "fortitudeDC": 26,
+          "initialStrengthDamage": "1d8",
+          "secondaryStrengthDamage": "1d8"
+        }
+      ]
+    },
+    {
+      "id": "fallout.rule.bestiary-soldier-ant-grapple-sting",
+      "kind": "rule",
+      "name": "Soldier ant sting during a hold",
+      "source": {
+        "section": "Soldier ant sting during a hold",
+        "pdfPages": [
+          87
+        ],
+        "printedPages": [
+          8
+        ]
+      },
+      "effects": [],
+      "trigger": "Held after a bite",
+      "incomingFollowup": "The attacker can attempt a sting each round at its full attack bonus.",
+      "damage": {
+        "piercing": "1d4+1",
+        "acid": "1d4"
+      }
+    },
+    {
+      "id": "fallout.rule.bestiary-mantis-squeeze",
+      "kind": "rule",
+      "name": "Giant praying mantis squeeze",
+      "source": {
+        "section": "Giant praying mantis squeeze",
+        "pdfPages": [
+          88
+        ],
+        "printedPages": [
+          9
+        ]
+      },
+      "effects": [],
+      "trigger": "Medium or smaller defender held after a claw hit",
+      "automaticClawDamage": "1d8+4",
+      "followupBiteAttackBonus": 6,
+      "notes": [
+        "The bite can follow in each round the hold continues."
+      ]
+    },
+    {
+      "id": "fallout.rule.bestiary-rad-scorpion-squeeze",
+      "kind": "rule",
+      "name": "Rad scorpion squeeze",
+      "source": {
+        "section": "Rad scorpion squeeze",
+        "pdfPages": [
+          88
+        ],
+        "printedPages": [
+          9
+        ]
+      },
+      "effects": [],
+      "trigger": "Defender no larger than the attacker held after a claw hit",
+      "notes": [
+        "The squeeze paragraph describes both claws, biting and stinging. The attack lines list only claws and sting. Use the source with adjudication for an unsupported bite."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1129 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "Fallout d20 Rules.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "PDF 3–14, player setting summary and character creation. Four playable species, six human backgrounds, skill/feat/occupation and equipment restrictions, one Intelligence d100 table, and Deathclaw language sidebar."
+  },
+  "records": [
+    {
+      "id": "fallout.rule.character-creation",
+      "name": "Fallout character creation",
+      "kind": "rule",
+      "source": {
+        "section": "Core Rule Additions/Changes",
+        "pdfPages": [
+          6
+        ],
+        "printedPages": [
+          1
+        ]
+      },
+      "relatedSources": [
+        {
+          "section": "Character Creation",
+          "pdfPages": [
+            7
+          ],
+          "printedPages": [
+            1
+          ]
+        }
+      ],
+      "effects": [],
+      "basicClasses": [
+        "strong-hero",
+        "fast-hero",
+        "tough-hero",
+        "smart-hero",
+        "dedicated-hero",
+        "charismatic-hero"
+      ],
+      "characterCreation": {
+        "species": [
+          "human",
+          "super-mutant",
+          "ghoul",
+          "deathclaw"
+        ],
+        "abilityGenerationDice": "3d6",
+        "startingGeneralFeats": 2,
+        "traitChoices": {
+          "minimum": 0,
+          "maximum": 2
+        },
+        "startingHitPointsComponents": [
+          "maximum basic class Hit Die",
+          "Constitution modifier",
+          "Constitution score"
+        ],
+        "backgroundForHuman": true
+      },
+      "notes": [
+        "Preserve the printed 3d6 and extra Constitution score as Fallout alternatives. The Core-precedence decision applies when campaigns do not explicitly select these Fallout variants. PDF 7 calls Smart Hero Intelligent.",
+        "PDF 6 discusses later access to barred skills and feats after encountering equipment. Starting at character level 2 or later generally opens up technological choices, except Drive/Pilot-based feats. Apply the more specific background or species restrictions when supplied."
+      ]
+    },
+    {
+      "id": "fallout.trait.species-human",
+      "kind": "trait",
+      "name": "Human",
+      "source": {
+        "section": "Human",
+        "pdfPages": [
+          7,
+          8,
+          11
+        ],
+        "printedPages": [
+          1,
+          2,
+          5
+        ]
+      },
+      "effects": [],
+      "effectiveCharacterLevelAdjustment": 0,
+      "backgrounds": [
+        "paramilitary",
+        "outsider",
+        "vault-dweller",
+        "reaver",
+        "beastlord",
+        "tribal"
+      ],
+      "relatedSources": [
+        {
+          "section": "Core Rule Additions/Changes (Chapter 0)",
+          "pdfPages": [
+            6
+          ],
+          "printedPages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fallout.trait.species-deathclaw",
+      "kind": "trait",
+      "name": "Deathclaw",
+      "source": {
+        "section": "Deathclaw",
+        "pdfPages": [
+          8,
+          9
+        ],
+        "printedPages": [
+          2,
+          3
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": 4
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": 3
+        },
+        {
+          "op": "add",
+          "target": "ability.constitution.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": -3
+        },
+        {
+          "op": "add",
+          "target": "ability.charisma.score",
+          "value": -3
+        },
+        {
+          "op": "add",
+          "target": "defense.natural-armor",
+          "value": 3
+        },
+        {
+          "op": "add",
+          "target": "save.fortitude.roll",
+          "value": 3,
+          "scope": {
+            "condition": "radiation"
+          }
+        },
+        {
+          "op": "add",
+          "target": "damage.received",
+          "value": {
+            "op": "roll",
+            "args": [
+              "1d6"
+            ]
+          },
+          "scope": {
+            "condition": "fire"
+          }
+        }
+      ],
+      "effectiveCharacterLevelAdjustment": 3,
+      "size": "large",
+      "speedFeet": 30,
+      "spaceFeet": [
+        10,
+        10
+      ],
+      "reachFeet": 10,
+      "hitDieOverride": "1d10",
+      "bonusFeats": [
+        "toughness"
+      ],
+      "startingExtraFeats": 1,
+      "ordinaryFeatLevels": "every third level",
+      "nativeLanguage": "deathclaw",
+      "literacy": false,
+      "weaponsAllowed": false,
+      "naturalAttacks": [
+        {
+          "form": "claw or bite",
+          "damage": "1d10",
+          "threatRange": [
+            18,
+            20
+          ]
+        },
+        {
+          "form": "gore",
+          "damage": "2d6",
+          "threatRange": [
+            18,
+            20
+          ]
+        },
+        {
+          "form": "slam",
+          "damage": "1d8",
+          "threatRange": [
+            19,
+            20
+          ]
+        }
+      ],
+      "sizeConsequences": {
+        "defense": -1,
+        "attack": -1,
+        "grapple": 4,
+        "hide": -4
+      },
+      "creation": {
+        "firstLevelBarredSkills": [
+          "computer-use",
+          "craft.*",
+          "demolitions",
+          "drive",
+          "forgery",
+          "gamble",
+          "investigate",
+          "knowledge.*",
+          "perform",
+          "pilot",
+          "profession",
+          "repair",
+          "research",
+          "ride"
+        ],
+        "firstLevelBarredFeats": [
+          "aircraft-operation",
+          "archaic-weapons-proficiency",
+          "armor-proficiency.*",
+          "builder",
+          "combat-martial-arts and related",
+          "drive-by-attack",
+          "educated",
+          "exotic-melee-weapon-proficiency",
+          "far-shot and related",
+          "gearhead",
+          "medical-expert",
+          "personal-firearms-proficiency and related",
+          "point-blank-shot and related",
+          "quick-reload",
+          "studious",
+          "surface-vehicle-operation",
+          "surgery",
+          "vehicle-expert and related",
+          "windfall"
+        ],
+        "barredOccupations": [],
+        "startingEquipment": [],
+        "noOccupations": true,
+        "permanentlyBarredSkills": [
+          "drive",
+          "pilot",
+          "profession",
+          "research",
+          "ride"
+        ],
+        "laterFeatsExplicitlyAllowed": [
+          "educated",
+          "studious"
+        ]
+      },
+      "relatedSources": [
+        {
+          "section": "Core Rule Additions/Changes (Chapter 0)",
+          "pdfPages": [
+            6
+          ],
+          "printedPages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fallout.trait.species-ghoul",
+      "kind": "trait",
+      "name": "Ghoul",
+      "source": {
+        "section": "Ghoul",
+        "pdfPages": [
+          8,
+          10
+        ],
+        "printedPages": [
+          2,
+          4
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.wisdom.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "save.fortitude.roll",
+          "value": 10,
+          "scope": {
+            "condition": "radiation"
+          }
+        },
+        {
+          "op": "add",
+          "target": "save.fortitude.roll",
+          "value": 5,
+          "scope": {
+            "condition": "electrical damage"
+          }
+        }
+      ],
+      "effectiveCharacterLevelAdjustment": 0,
+      "size": "medium",
+      "speedFeet": 30,
+      "immuneRadiationDegrees": [
+        "mild",
+        "low",
+        "moderate"
+      ],
+      "bonusFeats": [
+        "toughness"
+      ],
+      "creation": {
+        "firstLevelBarredSkills": [
+          "knowledge.arcane-lore"
+        ],
+        "firstLevelBarredFeats": [],
+        "barredOccupations": [],
+        "startingEquipment": [
+          {
+            "item": "worn outfit",
+            "quantity": 1
+          },
+          {
+            "item": "conventional nonautomatic firearm excluding machine guns",
+            "quantity": 1
+          },
+          {
+            "item": "reload",
+            "quantity": 2
+          },
+          {
+            "item": "canteen of water",
+            "quantity": 1
+          },
+          {
+            "item": "week of scavenged food",
+            "quantity": 1
+          },
+          {
+            "item": "utility knife",
+            "quantity": 1
+          }
+        ]
+      },
+      "notes": [
+        "The paragraph barring Knowledge (arcane lore) precedes a statement that ghouls can have any skill or feat. Keep both in view for adjudication."
+      ],
+      "relatedSources": [
+        {
+          "section": "Core Rule Additions/Changes (Chapter 0)",
+          "pdfPages": [
+            6
+          ],
+          "printedPages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fallout.trait.species-super-mutant",
+      "kind": "trait",
+      "name": "Super Mutant",
+      "source": {
+        "section": "Super Mutant",
+        "pdfPages": [
+          13,
+          14
+        ],
+        "printedPages": [
+          7,
+          8
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": 3
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.constitution.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.charisma.score",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "save.fortitude.roll",
+          "value": 2,
+          "scope": {
+            "condition": "radiation or poison"
+          }
+        }
+      ],
+      "effectiveCharacterLevelAdjustment": 2,
+      "size": "large",
+      "spaceFeet": [
+        10,
+        10
+      ],
+      "reachFeet": 10,
+      "sizeConsequences": {
+        "defense": -1,
+        "attack": -1,
+        "grapple": 4,
+        "hide": -4
+      },
+      "ordinaryFeatLevels": "every third level",
+      "intelligenceRollTable": "fallout.table.super-mutant-intelligence",
+      "weaponsAllowed": {
+        "minimumRangedSize": "large",
+        "minimumMeleeSize": "medium",
+        "rangedExamples": [
+          "heavy weapon",
+          "laser rifle",
+          "plasma rifle",
+          "pulse rifle"
+        ]
+      },
+      "creation": {
+        "firstLevelBarredSkills": [
+          "drive",
+          "pilot"
+        ],
+        "firstLevelBarredFeats": [
+          "aircraft-operation",
+          "drive-by-attack",
+          "surface-vehicle-operation",
+          "vehicle-expert",
+          "windfall"
+        ],
+        "barredOccupations": [
+          "athlete",
+          "celebrity",
+          "creative",
+          "dilettante",
+          "student"
+        ],
+        "startingEquipment": [],
+        "equipmentAlternatives": [
+          {
+            "sourcePdfPage": 13,
+            "items": [
+              {
+                "item": "heavy weapon",
+                "quantity": 1
+              },
+              {
+                "item": "reload",
+                "quantity": 3
+              },
+              {
+                "item": "canteen of water",
+                "quantity": 2
+              },
+              {
+                "item": "week of food",
+                "quantity": 1
+              },
+              {
+                "item": "worn clothing",
+                "quantity": 1
+              }
+            ]
+          },
+          {
+            "sourcePdfPage": 14,
+            "items": [
+              {
+                "item": "heavy weapon or energy rifle",
+                "quantity": 1
+              },
+              {
+                "item": "reload",
+                "quantity": 1
+              },
+              {
+                "item": "canteen of water",
+                "quantity": 1
+              },
+              {
+                "item": "week of rations",
+                "quantity": 1
+              },
+              {
+                "item": "stim pack",
+                "quantity": 1
+              }
+            ]
+          }
+        ],
+        "laterVehicleSkillsRequireSufficientlyLargeVehicle": true,
+        "permanentlyBarredFeats": [
+          "windfall"
+        ]
+      },
+      "relatedSources": [
+        {
+          "section": "Core Rule Additions/Changes (Chapter 0)",
+          "pdfPages": [
+            6
+          ],
+          "printedPages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fallout.trait.background-paramilitary",
+      "kind": "trait",
+      "name": "Paramilitary",
+      "source": {
+        "section": "Paramilitary",
+        "pdfPages": [
+          11
+        ],
+        "printedPages": [
+          5
+        ]
+      },
+      "effects": [],
+      "species": "human",
+      "creation": {
+        "firstLevelBarredSkills": [
+          "knowledge.arcane-lore",
+          "pilot",
+          "ride"
+        ],
+        "firstLevelBarredFeats": [
+          "aircraft-operation",
+          "drive-by-attack",
+          "surface-vehicle-operation",
+          "vehicle-expert",
+          "windfall"
+        ],
+        "barredOccupations": [
+          "celebrity",
+          "creative",
+          "dilettante",
+          "entrepreneur",
+          "investigative",
+          "rural"
+        ],
+        "startingEquipment": [
+          {
+            "item": "fatigues",
+            "quantity": 1
+          },
+          {
+            "item": "body armor, usually tanned leather",
+            "quantity": 1
+          },
+          {
+            "item": "utility knife",
+            "quantity": 1
+          },
+          {
+            "item": "sidearm",
+            "quantity": 1
+          },
+          {
+            "item": "longarm",
+            "quantity": 1
+          },
+          {
+            "item": "reloads per weapon",
+            "quantity": 3
+          },
+          {
+            "item": "canteen of water",
+            "quantity": 1
+          },
+          {
+            "item": "week of food",
+            "quantity": 1
+          }
+        ],
+        "bonusFeats": [
+          "personal-firearms-proficiency"
+        ],
+        "permanentlyBarredSkills": [
+          "knowledge.arcane-lore"
+        ],
+        "permanentlyBarredFeats": [
+          "windfall"
+        ],
+        "longarmOptions": [
+          {
+            "percent": 70,
+            "type": "rifle or shotgun"
+          },
+          {
+            "percent": 30,
+            "type": "submachine gun or assault rifle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fallout.trait.background-outsider",
+      "kind": "trait",
+      "name": "Outsider",
+      "source": {
+        "section": "Outsider",
+        "pdfPages": [
+          11
+        ],
+        "printedPages": [
+          5
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.survival.ranks",
+          "value": 3
+        }
+      ],
+      "species": "human",
+      "creation": {
+        "firstLevelBarredSkills": [
+          "computer-use",
+          "drive",
+          "knowledge.arcane-lore",
+          "pilot",
+          "swim"
+        ],
+        "firstLevelBarredFeats": [
+          "aircraft-operation",
+          "drive-by-attack",
+          "surface-vehicle-operation",
+          "vehicle-expert",
+          "windfall"
+        ],
+        "barredOccupations": [
+          "emergency-services"
+        ],
+        "startingEquipment": [
+          {
+            "item": "worn clothes",
+            "quantity": "1–2 changes"
+          },
+          {
+            "item": "utility knife",
+            "quantity": 1
+          },
+          {
+            "item": "one conventional firearm",
+            "quantity": 1
+          },
+          {
+            "item": "reload",
+            "quantity": 2
+          },
+          {
+            "item": "water flask or canteen",
+            "quantity": 1
+          },
+          {
+            "item": "week of food",
+            "quantity": 1
+          }
+        ],
+        "permanentlyBarredSkills": [
+          "knowledge.arcane-lore"
+        ],
+        "permanentlyBarredFeats": [
+          "windfall"
+        ]
+      }
+    },
+    {
+      "id": "fallout.trait.background-vault-dweller",
+      "kind": "trait",
+      "name": "Vault Dweller",
+      "source": {
+        "section": "Vault Dweller",
+        "pdfPages": [
+          11,
+          12
+        ],
+        "printedPages": [
+          5,
+          6
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.computer-use.ranks",
+          "value": 3
+        }
+      ],
+      "species": "human",
+      "creation": {
+        "firstLevelBarredSkills": [
+          "demolitions",
+          "drive",
+          "handle-animal",
+          "knowledge.arcane-lore",
+          "knowledge.current-events",
+          "knowledge.streetwise",
+          "pilot",
+          "ride",
+          "swim"
+        ],
+        "firstLevelBarredFeats": [
+          "aircraft-operation",
+          "animal-affinity",
+          "archaic-weapons-proficiency",
+          "drive-by-attack",
+          "renown",
+          "surface-vehicle-operation",
+          "track",
+          "vehicle-expert",
+          "windfall"
+        ],
+        "barredOccupations": [
+          "adventurer",
+          "athlete",
+          "celebrity",
+          "criminal",
+          "dilettante",
+          "entrepreneur",
+          "investigative",
+          "rural"
+        ],
+        "startingEquipment": [
+          {
+            "item": "vault suit",
+            "quantity": 1
+          },
+          {
+            "item": "Pipboy",
+            "quantity": 1
+          },
+          {
+            "item": "conventional nonautomatic ranged weapon",
+            "quantity": 1
+          },
+          {
+            "item": "reload",
+            "quantity": 3
+          },
+          {
+            "item": "flare",
+            "quantity": 2
+          },
+          {
+            "item": "stimpak",
+            "quantity": 2
+          },
+          {
+            "item": "canteen of water",
+            "quantity": 1
+          },
+          {
+            "item": "week of rations",
+            "quantity": 1
+          }
+        ],
+        "permanentlyBarredSkills": [
+          "knowledge.arcane-lore"
+        ]
+      }
+    },
+    {
+      "id": "fallout.trait.background-reaver",
+      "kind": "trait",
+      "name": "Reaver",
+      "source": {
+        "section": "Reaver",
+        "pdfPages": [
+          12
+        ],
+        "printedPages": [
+          6
+        ]
+      },
+      "effects": [],
+      "species": "human",
+      "choices": [
+        {
+          "id": "bonus-intelligence-skill",
+          "count": 1,
+          "filter": {
+            "keyAbility": "intelligence"
+          },
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.ranks",
+              "value": 3,
+              "scope": {
+                "skill": {
+                  "ref": "choice.skill"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "creation": {
+        "firstLevelBarredSkills": [
+          "drive",
+          "handle-animal",
+          "knowledge.arcane-lore",
+          "pilot",
+          "ride",
+          "swim"
+        ],
+        "firstLevelBarredFeats": [
+          "aircraft-operation",
+          "animal-affinity",
+          "archaic-weapons-proficiency",
+          "drive-by-attack",
+          "surface-vehicle-operation",
+          "vehicle-expert"
+        ],
+        "barredOccupations": [
+          "athlete",
+          "celebrity",
+          "dilettante",
+          "investigative"
+        ],
+        "startingEquipment": [
+          {
+            "item": "clothing with electronics",
+            "quantity": "1–2 changes"
+          },
+          {
+            "item": "stimpak",
+            "quantity": 2
+          },
+          {
+            "item": "canteen of water",
+            "quantity": 1
+          },
+          {
+            "item": "week of food",
+            "quantity": 1
+          },
+          {
+            "item": "one weapon",
+            "quantity": 1
+          }
+        ],
+        "permanentlyBarredSkills": [
+          "knowledge.arcane-lore"
+        ],
+        "alwaysCrossClass": [
+          "handle-animal"
+        ],
+        "animalAffinityBonusMultiplier": 0.5,
+        "startingWeapon": {
+          "energyChance": 45,
+          "energyPistolConditionalChance": 75,
+          "energyRifleConditionalChance": 25,
+          "energyReloads": 2,
+          "otherwise": "pistol, revolver, nonassault rifle or shotgun with three reloads"
+        }
+      }
+    },
+    {
+      "id": "fallout.trait.background-beastlord",
+      "kind": "trait",
+      "name": "Beastlord",
+      "source": {
+        "section": "Beastlord",
+        "pdfPages": [
+          12,
+          13
+        ],
+        "printedPages": [
+          6,
+          7
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.handle-animal.ranks",
+          "value": 3
+        }
+      ],
+      "species": "human",
+      "creation": {
+        "firstLevelBarredSkills": [
+          "computer-use",
+          "craft.*",
+          "decipher-script",
+          "demolitions",
+          "drive",
+          "forgery",
+          "knowledge.behavioral-sciences",
+          "knowledge.business",
+          "knowledge.civics",
+          "knowledge.current-events",
+          "knowledge.physical-sciences",
+          "knowledge.popular-culture",
+          "knowledge.streetwise",
+          "knowledge.technology",
+          "pilot"
+        ],
+        "firstLevelBarredFeats": [
+          "aircraft-operation",
+          "drive-by-attack",
+          "surface-vehicle-operation",
+          "vehicle-expert",
+          "windfall",
+          "gearhead"
+        ],
+        "barredOccupations": [],
+        "startingEquipment": [
+          {
+            "item": "scraps of clothing",
+            "quantity": "1–2"
+          },
+          {
+            "item": "skin of water or milk",
+            "quantity": 1
+          },
+          {
+            "item": "week of scavenged food",
+            "quantity": 1
+          },
+          {
+            "item": "weapon",
+            "quantity": 1
+          }
+        ],
+        "requiredOccupations": [
+          "religious",
+          "rural"
+        ],
+        "permanentlyBarredFeats": [
+          "windfall"
+        ],
+        "alwaysCrossClass": "technology-related skills",
+        "startingWeapon": {
+          "firearmChance": 40,
+          "firearmOptions": [
+            "pistol",
+            "revolver",
+            "rifle other than assault rifle",
+            "shotgun"
+          ],
+          "firearmReloads": 2,
+          "otherwise": "melee weapon"
+        },
+        "animalAffinityBonusMultiplier": 2
+      },
+      "companion": {
+        "maxTotalHitDice": {
+          "op": "multiply",
+          "args": [
+            2,
+            {
+              "ref": "character.level"
+            }
+          ]
+        },
+        "tricksPerIntelligencePoint": 3,
+        "canDismiss": true,
+        "treatCompanionsHumanely": true
+      }
+    },
+    {
+      "id": "fallout.trait.background-tribal",
+      "kind": "trait",
+      "name": "Tribal",
+      "source": {
+        "section": "Tribal",
+        "pdfPages": [
+          13
+        ],
+        "printedPages": [
+          7
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.survival.ranks",
+          "value": 3
+        }
+      ],
+      "species": "human",
+      "inherits": "fallout.trait.background-beastlord",
+      "companionOverride": "none",
+      "alwaysFindsWayAroundHomeTerritory": true,
+      "notes": [
+        "The source says start like Beastlords with the companion exception, then lists the Survival bonus. Whether this replaces inherited free Handle Animal ranks needs adjudication. Do not assume both."
+      ]
+    },
+    {
+      "id": "fallout.table.super-mutant-intelligence",
+      "kind": "table",
+      "name": "Super Mutant creation Intelligence roll",
+      "source": {
+        "section": "Super Mutant Racial Traits",
+        "pdfPages": [
+          14
+        ],
+        "printedPages": [
+          8
+        ]
+      },
+      "columns": [
+        "rollMin",
+        "rollMax",
+        "change"
+      ],
+      "rows": [
+        {
+          "rollMin": 1,
+          "rollMax": 10,
+          "change": "Replace Intelligence with 1d6"
+        },
+        {
+          "rollMin": 11,
+          "rollMax": 20,
+          "change": "Subtract 1d4 Intelligence"
+        },
+        {
+          "rollMin": 20,
+          "rollMax": 85,
+          "change": "Subtract 2 Intelligence"
+        },
+        {
+          "rollMin": 86,
+          "rollMax": 100,
+          "change": "Add 1d4 Intelligence"
+        }
+      ],
+      "notes": [
+        "The two ranges overlap at 20. Do not select a result for exactly 20 pending adjudication."
+      ]
+    },
+    {
+      "id": "fallout.rule.deathclaw-language-options",
+      "kind": "rule",
+      "name": "Talking Deathclaws sidebar",
+      "source": {
+        "section": "Talking Deathclaws?",
+        "pdfPages": [
+          9
+        ],
+        "printedPages": [
+          3
+        ]
+      },
+      "effects": [],
+      "variants": [
+        {
+          "mode": "Enclave lineage",
+          "eligibility": "product or descendant of Enclave program",
+          "speakPointsPerLanguage": 2,
+          "readAdditionalPointsPerLanguage": 2
+        },
+        {
+          "mode": "Tactics",
+          "base": "broken human speech",
+          "improvedCommonSpokenSkillPointCost": 1,
+          "otherSpokenLanguagesSkillPointCost": 2,
+          "readAdditionalPointsPerLanguage": 2
+        }
+      ]
+    }
+  ]
+}

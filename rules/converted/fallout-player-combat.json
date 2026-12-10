@@ -1,0 +1,591 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "Fallout d20 Rules.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Physical PDF pp46–47 and 91. Player-facing combat and radiation, source discrepancies, and combat reference card. NPC traits and stat blocks are outside this scope."
+  },
+  "records": [
+    {
+      "id": "fallout.table.defense-modifiers",
+      "name": "Table 4-1 · Defense Modifiers",
+      "kind": "table",
+      "source": {
+        "section": "Table 4-1 · Defense Modifiers",
+        "pdfPages": [
+          46
+        ],
+        "printedPages": [
+          1
+        ]
+      },
+      "columns": [
+        "circumstance",
+        "melee",
+        "ranged",
+        "meleeNotes",
+        "rangedNotes"
+      ],
+      "rows": [
+        {
+          "circumstance": "Sitting or kneeling",
+          "melee": -2,
+          "ranged": 2,
+          "meleeNotes": [],
+          "rangedNotes": [
+            1
+          ]
+        },
+        {
+          "circumstance": "Prone",
+          "melee": -4,
+          "ranged": 4,
+          "meleeNotes": [],
+          "rangedNotes": [
+            1
+          ]
+        },
+        {
+          "circumstance": "Stunned or cowering",
+          "melee": -2,
+          "ranged": -2,
+          "meleeNotes": [
+            2
+          ],
+          "rangedNotes": [
+            2
+          ]
+        },
+        {
+          "circumstance": "Climbing",
+          "melee": -2,
+          "ranged": -2,
+          "meleeNotes": [
+            2
+          ],
+          "rangedNotes": [
+            2
+          ]
+        },
+        {
+          "circumstance": "Flat-footed",
+          "melee": 0,
+          "ranged": 0,
+          "meleeNotes": [
+            2
+          ],
+          "rangedNotes": [
+            2
+          ]
+        },
+        {
+          "circumstance": "Running",
+          "melee": 0,
+          "ranged": 2,
+          "meleeNotes": [
+            2
+          ],
+          "rangedNotes": [
+            2
+          ]
+        },
+        {
+          "circumstance": "Grappling (attacker not)",
+          "melee": 0,
+          "ranged": 0,
+          "meleeNotes": [
+            2
+          ],
+          "rangedNotes": [
+            3
+          ]
+        },
+        {
+          "circumstance": "Pinned",
+          "melee": -4,
+          "ranged": 0,
+          "meleeNotes": [
+            4
+          ],
+          "rangedNotes": [
+            3
+          ]
+        },
+        {
+          "circumstance": "Helpless",
+          "melee": 0,
+          "ranged": 0,
+          "meleeNotes": [
+            2
+          ],
+          "rangedNotes": [
+            4
+          ]
+        },
+        {
+          "circumstance": "Cover",
+          "melee": "See cover",
+          "ranged": "See cover",
+          "meleeNotes": [],
+          "rangedNotes": []
+        },
+        {
+          "circumstance": "Concealed or invisible",
+          "melee": "See concealment",
+          "ranged": "See concealment",
+          "meleeNotes": [],
+          "rangedNotes": []
+        }
+      ],
+      "notes": [
+        "1. May improve the Defense bonus granted by cover instead.",
+        "2. Lose Dexterity bonus to Defense.",
+        "3. Randomly determine which grappler is struck. Defender loses Dexterity bonus to Defense.",
+        "4. Use Dexterity 0 (modifier −5)."
+      ]
+    },
+    {
+      "id": "fallout.table.attack-roll-modifiers",
+      "name": "Table 4-2 · Attack Roll Modifiers",
+      "kind": "table",
+      "source": {
+        "section": "Table 4-2 · Attack Roll Modifiers",
+        "pdfPages": [
+          46
+        ],
+        "printedPages": [
+          1
+        ]
+      },
+      "columns": [
+        "circumstance",
+        "melee",
+        "ranged",
+        "note"
+      ],
+      "rows": [
+        {
+          "circumstance": "Flanking",
+          "melee": 2,
+          "ranged": null,
+          "note": 1
+        },
+        {
+          "circumstance": "Higher ground",
+          "melee": 1,
+          "ranged": 0,
+          "note": null
+        },
+        {
+          "circumstance": "Kneeling",
+          "melee": -2,
+          "ranged": 2,
+          "note": null
+        },
+        {
+          "circumstance": "Prone",
+          "melee": -4,
+          "ranged": 4,
+          "note": 2
+        },
+        {
+          "circumstance": "Firing into melee",
+          "melee": null,
+          "ranged": -4,
+          "note": null
+        },
+        {
+          "circumstance": "Firing a longarm at >10 ft.",
+          "melee": null,
+          "ranged": -4,
+          "note": null
+        }
+      ],
+      "notes": [
+        "1. A threatening ally stands on the defender’s opposite side. The flanking row is misaligned in Table 4-2. The combat summary on PDF 91 confirms melee +2 and no ranged modifier.",
+        "2. Some ranged weapons, such as bows, cannot be used prone.",
+        "The +4 ranged prone entry and −4 longarm beyond 10 ft. are supplemental discrepancies. Use Core for conflicts unless adjudicated otherwise."
+      ]
+    },
+    {
+      "id": "fallout.table.cover",
+      "name": "Table 4-3 · Cover",
+      "kind": "table",
+      "source": {
+        "section": "Table 4-3 · Cover",
+        "pdfPages": [
+          46
+        ],
+        "printedPages": [
+          1
+        ]
+      },
+      "columns": [
+        "degree",
+        "defenseBonus",
+        "reflexBonus",
+        "note"
+      ],
+      "rows": [
+        {
+          "degree": "one-quarter",
+          "defenseBonus": 2,
+          "reflexBonus": 1,
+          "note": null
+        },
+        {
+          "degree": "one-half",
+          "defenseBonus": 4,
+          "reflexBonus": 2,
+          "note": null
+        },
+        {
+          "degree": "three-quarters",
+          "defenseBonus": 7,
+          "reflexBonus": 3,
+          "note": null
+        },
+        {
+          "degree": "nine-tenths",
+          "defenseBonus": 10,
+          "reflexBonus": 4,
+          "note": 1
+        },
+        {
+          "degree": "total",
+          "defenseBonus": null,
+          "reflexBonus": null,
+          "note": null
+        }
+      ],
+      "notes": [
+        "1. At nine-tenths cover, a failed Reflex save means half damage and a successful save means no damage."
+      ]
+    },
+    {
+      "id": "fallout.table.concealment",
+      "name": "Table 4-4 · Concealment",
+      "kind": "table",
+      "source": {
+        "section": "Table 4-4 · Concealment",
+        "pdfPages": [
+          46
+        ],
+        "printedPages": [
+          1
+        ]
+      },
+      "columns": [
+        "degree",
+        "missPercent",
+        "guessTargetLocation"
+      ],
+      "rows": [
+        {
+          "degree": "one-quarter",
+          "missPercent": 10,
+          "guessTargetLocation": false
+        },
+        {
+          "degree": "one-half",
+          "missPercent": 20,
+          "guessTargetLocation": false
+        },
+        {
+          "degree": "three-quarters",
+          "missPercent": 30,
+          "guessTargetLocation": false
+        },
+        {
+          "degree": "nine-tenths",
+          "missPercent": 40,
+          "guessTargetLocation": false
+        },
+        {
+          "degree": "total",
+          "missPercent": 50,
+          "guessTargetLocation": true
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "fallout.table.radiation-exposure",
+      "name": "Table 4-5 · Radiation Exposure",
+      "kind": "table",
+      "source": {
+        "section": "Table 4-5 · Radiation Exposure",
+        "pdfPages": [
+          47
+        ],
+        "printedPages": [
+          2
+        ]
+      },
+      "columns": [
+        "sourceType",
+        "intensity",
+        "oneRound",
+        "oneMinute",
+        "tenMinutes",
+        "oneHour",
+        "oneDay"
+      ],
+      "rows": [
+        {
+          "sourceType": "area",
+          "intensity": "lightly",
+          "oneRound": "mild",
+          "oneMinute": "mild",
+          "tenMinutes": "mild",
+          "oneHour": "mild",
+          "oneDay": "mild"
+        },
+        {
+          "sourceType": "area",
+          "intensity": "moderately",
+          "oneRound": "mild",
+          "oneMinute": "mild",
+          "tenMinutes": "low",
+          "oneHour": "low",
+          "oneDay": "low"
+        },
+        {
+          "sourceType": "area",
+          "intensity": "highly",
+          "oneRound": "low",
+          "oneMinute": "low",
+          "tenMinutes": "moderate",
+          "oneHour": "moderate",
+          "oneDay": "moderate"
+        },
+        {
+          "sourceType": "area",
+          "intensity": "severely",
+          "oneRound": "moderate",
+          "oneMinute": "moderate",
+          "tenMinutes": "high",
+          "oneHour": "high",
+          "oneDay": "severe"
+        },
+        {
+          "sourceType": "material",
+          "intensity": "mildly",
+          "oneRound": "mild",
+          "oneMinute": "mild",
+          "tenMinutes": "low",
+          "oneHour": "low",
+          "oneDay": "low"
+        },
+        {
+          "sourceType": "material",
+          "intensity": "highly",
+          "oneRound": "moderate",
+          "oneMinute": "moderate",
+          "tenMinutes": "high",
+          "oneHour": "high",
+          "oneDay": "severe"
+        },
+        {
+          "sourceType": "material",
+          "intensity": "severely",
+          "oneRound": "moderate",
+          "oneMinute": "high",
+          "tenMinutes": "severe",
+          "oneHour": "severe",
+          "oneDay": "severe"
+        }
+      ],
+      "notes": [
+        "Sum exposure over 24 hours and round up to the next time column."
+      ]
+    },
+    {
+      "id": "fallout.table.radiation-sickness",
+      "name": "Table 4-6 · Radiation Sickness",
+      "kind": "table",
+      "source": {
+        "section": "Table 4-6 · Radiation Sickness",
+        "pdfPages": [
+          47
+        ],
+        "printedPages": [
+          2
+        ]
+      },
+      "columns": [
+        "severity",
+        "fortitudeSaveDC",
+        "constitutionDamage"
+      ],
+      "rows": [
+        {
+          "severity": "mild",
+          "fortitudeSaveDC": 12,
+          "constitutionDamage": "1d4−2"
+        },
+        {
+          "severity": "low",
+          "fortitudeSaveDC": 15,
+          "constitutionDamage": "1d6−2"
+        },
+        {
+          "severity": "moderate",
+          "fortitudeSaveDC": 18,
+          "constitutionDamage": "1d6−1"
+        },
+        {
+          "severity": "high",
+          "fortitudeSaveDC": 21,
+          "constitutionDamage": "1d6"
+        },
+        {
+          "severity": "severe",
+          "fortitudeSaveDC": 24,
+          "constitutionDamage": "2d6"
+        }
+      ],
+      "notes": [
+        "The printed asterisk marks mild and low. Minimum Constitution damage is 0."
+      ]
+    },
+    {
+      "id": "fallout.table.cover-summary",
+      "name": "Combat Summary · Cover",
+      "kind": "table",
+      "source": {
+        "section": "Combat Summary · Cover",
+        "pdfPages": [
+          91
+        ],
+        "printedPages": []
+      },
+      "columns": [
+        "degree",
+        "defenseBonus",
+        "reflexBonus",
+        "missPercent"
+      ],
+      "rows": [
+        {
+          "degree": "one-quarter",
+          "defenseBonus": 2,
+          "reflexBonus": 1,
+          "missPercent": 10
+        },
+        {
+          "degree": "one-half",
+          "defenseBonus": 4,
+          "reflexBonus": 2,
+          "missPercent": 20
+        },
+        {
+          "degree": "three-quarters",
+          "defenseBonus": 7,
+          "reflexBonus": 3,
+          "missPercent": 30
+        },
+        {
+          "degree": "nine-tenths",
+          "defenseBonus": 10,
+          "reflexBonus": 4,
+          "missPercent": 40
+        },
+        {
+          "degree": "total",
+          "defenseBonus": null,
+          "reflexBonus": null,
+          "missPercent": 50
+        }
+      ],
+      "notes": [
+        "The summary combines the separate Cover and Concealment columns and omits the label distinguishing the miss chance. Keep Chapter 4’s distinction. The summary footnote says a miss that would have hit without cover strikes the cover. At total concealment, guess the target’s location."
+      ]
+    },
+    {
+      "id": "fallout.rule.radiation-sickness",
+      "kind": "rule",
+      "name": "Radiation",
+      "source": {
+        "section": "Radiation",
+        "pdfPages": [
+          47
+        ],
+        "printedPages": [
+          2
+        ]
+      },
+      "effects": [],
+      "tables": [
+        "fallout.table.radiation-exposure",
+        "fallout.table.radiation-sickness"
+      ],
+      "notes": [
+        "Use the disease rules. Aggregate exposure in 24 hours. Raise current sickness severity only if subsequent exposure is higher."
+      ]
+    },
+    {
+      "id": "fallout.action.covering-fire",
+      "kind": "action",
+      "name": "Suppressing or Covering Fire",
+      "source": {
+        "section": "Suppressing or Covering Fire",
+        "pdfPages": [
+          47
+        ],
+        "printedPages": [
+          2
+        ]
+      },
+      "action": "full-round",
+      "rangeIncrementsMaximum": 2,
+      "modes": [
+        {
+          "fireMode": "semiautomatic",
+          "ammunition": 5,
+          "targets": "one",
+          "willDC": 15
+        },
+        {
+          "fireMode": "fully automatic",
+          "ammunition": 10,
+          "targets": "targets in the autofire area",
+          "willDC": 20
+        }
+      ],
+      "onFailedSave": {
+        "cannotMoveFromCurrentLocation": true,
+        "duration": "target’s next round"
+      },
+      "immunity": [
+        "beasts with Intelligence 3 or less",
+        "robots"
+      ],
+      "notes": [
+        "This is an in-game combat action. It is distinct from Core autofire damage."
+      ]
+    },
+    {
+      "id": "fallout.reference.combat-reference",
+      "kind": "reference",
+      "name": "Combat Summary",
+      "source": {
+        "section": "Combat Summary",
+        "pdfPages": [
+          91
+        ],
+        "printedPages": []
+      },
+      "notes": [
+        "Basic attack, Defense and saving throw formulas use Core. Attack and move actions, 5-ft. step, total defense, charge, full attack, fighting defensively, run and withdraw are summarized. Check their specific Core entries before using the summary when they disagree."
+      ]
+    }
+  ]
+}

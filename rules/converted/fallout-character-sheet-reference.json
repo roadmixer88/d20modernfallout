@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "Fallout d20 Rules.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Player sheet field references viewed on physical pp92–93. A layout reference with source markings."
+  },
+  "records": [
+    {
+      "id": "fallout.reference.character-sheet-fields",
+      "name": "Fallout character sheet field reference",
+      "kind": "reference",
+      "source": {
+        "section": "Fallout d20 character sheet",
+        "pdfPages": [
+          92,
+          93
+        ],
+        "printedPages": []
+      },
+      "groups": [
+        {
+          "label": "Identity",
+          "fields": "Character name, player, origin, race, class, character level, starting occupation and appearance"
+        },
+        {
+          "label": "Abilities",
+          "fields": "Six scores, base modifiers, temporary scores and temporary modifiers"
+        },
+        {
+          "label": "Vitals",
+          "fields": "Initiative, BAB, speed, total and current HP, radiation exposure, Reputation and action points"
+        },
+        {
+          "label": "Defense",
+          "fields": "Base 10, class, equipment, Dexterity, size and miscellaneous modifiers, and armor penalty"
+        },
+        {
+          "label": "Saves",
+          "fields": "Fortitude, Reflex, Will, base save, ability modifier and miscellaneous modifier"
+        },
+        {
+          "label": "Attacks",
+          "fields": "Separate melee and ranged totals, base attack, key ability, size and miscellaneous modifiers"
+        },
+        {
+          "label": "Weapons",
+          "fields": "Four entries for total attack, damage, critical, range, weight, type, size and special properties"
+        },
+        {
+          "label": "Armor",
+          "fields": "Two entries for type, equipment bonus, proficiency, armor penalty, weight, speed, size, maximum Dexterity, DR and special properties"
+        },
+        {
+          "label": "Skills",
+          "fields": "Class-skill checkboxes, key ability, rank caps, ranks, modifier components, and space for specialties and languages"
+        },
+        {
+          "label": "Campaign and advancement",
+          "fields": "Campaign and XP"
+        },
+        {
+          "label": "Gear",
+          "fields": "Item and weight columns with total carried weight"
+        },
+        {
+          "label": "Feats and talents",
+          "fields": "Feats, talents and special abilities"
+        },
+        {
+          "label": "Notes",
+          "fields": "Unlabeled writing area on reverse"
+        }
+      ],
+      "notes": [
+        "Barter appears with Charisma as key ability.",
+        "Solid squares indicate trained-only skills. Asterisks indicate armor penalty applies if any. Source skill descriptions govern detailed exceptions."
+      ]
+    }
+  ]
+}

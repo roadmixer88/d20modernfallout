@@ -1,0 +1,461 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "Fallout d20 Rules.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Equipment prose and additional usable rule lookups from PDF pages 72–79. The equipment bundle retains Tables 5-17 through 5-22 and item prices."
+  },
+  "records": [
+    {
+      "id": "fallout.table.armor-resizing",
+      "name": "Armor Adjustment",
+      "kind": "table",
+      "source": {
+        "section": "Armor Adjustment",
+        "pdfPages": [
+          75
+        ],
+        "printedPages": [
+          28
+        ]
+      },
+      "columns": [
+        "wearer",
+        "armorCategory",
+        "additionalCostFraction",
+        "readyMadeCostMultiplier",
+        "extraArmorPenalty"
+      ],
+      "rows": [
+        {
+          "wearer": "super-mutant",
+          "armorCategory": "light",
+          "additionalCostFraction": 0.5,
+          "readyMadeCostMultiplier": 2,
+          "extraArmorPenalty": 0
+        },
+        {
+          "wearer": "super-mutant",
+          "armorCategory": "medium",
+          "additionalCostFraction": 0.65,
+          "readyMadeCostMultiplier": 2,
+          "extraArmorPenalty": 0
+        },
+        {
+          "wearer": "super-mutant",
+          "armorCategory": "heavy",
+          "additionalCostFraction": 0.75,
+          "readyMadeCostMultiplier": 2,
+          "extraArmorPenalty": 0
+        },
+        {
+          "wearer": "deathclaw",
+          "armorCategory": "light",
+          "additionalCostFraction": 0.5,
+          "readyMadeCostMultiplier": 2,
+          "extraArmorPenalty": -2
+        }
+      ]
+    },
+    {
+      "id": "fallout.table.scratch-armor-quality",
+      "name": "Scratch-built armor quality",
+      "kind": "table",
+      "source": {
+        "section": "Scratch-built armor quality",
+        "pdfPages": [
+          76,
+          77
+        ],
+        "printedPages": [
+          29,
+          30
+        ]
+      },
+      "columns": [
+        "quality",
+        "craftMechanicalDC",
+        "ordinaryLifeWithoutCare",
+        "minimumWeeklyCareHours",
+        "extraPenaltyStartsAfterPieces",
+        "extraPenaltyPerExtraPiece",
+        "speedReductionFeet"
+      ],
+      "rows": [
+        {
+          "quality": "poor",
+          "craftMechanicalDC": 10,
+          "ordinaryLifeWithoutCare": "about two weeks",
+          "minimumWeeklyCareHours": null,
+          "extraPenaltyStartsAfterPieces": 2,
+          "extraPenaltyPerExtraPiece": -2,
+          "speedReductionFeet": 10
+        },
+        {
+          "quality": "average",
+          "craftMechanicalDC": 15,
+          "ordinaryLifeWithoutCare": "about one month",
+          "minimumWeeklyCareHours": 3,
+          "extraPenaltyStartsAfterPieces": 3,
+          "extraPenaltyPerExtraPiece": -2,
+          "speedReductionFeet": 5
+        },
+        {
+          "quality": "excellent",
+          "craftMechanicalDC": 20,
+          "ordinaryLifeWithoutCare": "about two months",
+          "minimumWeeklyCareHours": 2,
+          "extraPenaltyStartsAfterPieces": 4,
+          "extraPenaltyPerExtraPiece": -2,
+          "speedReductionFeet": 0
+        }
+      ]
+    },
+    {
+      "id": "fallout.table.fallout-vehicle-cover",
+      "name": "Occupant cover by vehicle",
+      "kind": "table",
+      "source": {
+        "section": "Occupant cover by vehicle",
+        "pdfPages": [
+          78,
+          79
+        ],
+        "printedPages": [
+          31,
+          32
+        ]
+      },
+      "columns": [
+        "vehicle",
+        "crewCover",
+        "passengerCover"
+      ],
+      "rows": [
+        {
+          "vehicle": "APC",
+          "crewCover": "full",
+          "passengerCover": "full"
+        },
+        {
+          "vehicle": "Buggy",
+          "crewCover": "one-half",
+          "passengerCover": "one-half"
+        },
+        {
+          "vehicle": "Highwayman",
+          "crewCover": "three-quarters",
+          "passengerCover": "three-quarters"
+        },
+        {
+          "vehicle": "Hummer",
+          "crewCover": "three-quarters",
+          "passengerCover": "three-quarters"
+        },
+        {
+          "vehicle": "Scouter",
+          "crewCover": "three-quarters",
+          "passengerCover": "three-quarters"
+        },
+        {
+          "vehicle": "Tank",
+          "crewCover": "full",
+          "passengerCover": "full"
+        },
+        {
+          "vehicle": "Vertibird",
+          "crewCover": "three-quarters",
+          "passengerCover": "nine-tenths"
+        }
+      ]
+    },
+    {
+      "id": "fallout.rule.environmental-armor-helmet",
+      "name": "Environmental Armor and Helmet",
+      "kind": "rule",
+      "source": {
+        "section": "Environmental Armor and Helmet",
+        "pdfPages": [
+          73,
+          74
+        ],
+        "printedPages": [
+          26,
+          27
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "Apply environmental avoidance and Fortitude benefits only with the helmet worn alongside the suit. Regular has 60% avoidance and +6 Fortitude. MkII has 90% avoidance and +7 Fortitude. Both have DR 3 and −5 Move Silently."
+      ]
+    },
+    {
+      "id": "fallout.rule.powered-armor-operation",
+      "name": "Powered Armor Operation",
+      "kind": "rule",
+      "source": {
+        "section": "Powered Armor Operation",
+        "pdfPages": [
+          74,
+          75
+        ],
+        "printedPages": [
+          27,
+          28
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": -4,
+          "scope": {
+            "condition": "worn without Powered Armor Proficiency"
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -4,
+          "scope": {
+            "condition": "worn without Powered Armor Proficiency"
+          }
+        }
+      ],
+      "notes": [
+        "Proficient operators use the model’s Strength augmentation. The helmet is required for environmental protection. Suits have a voice-only link with a 5-mile range.",
+        "The model naming differs between prose and Table 5-19. Match by position provisionally and adjudicate before relying on the model link."
+      ]
+    },
+    {
+      "id": "fallout.rule.armor-spikes",
+      "name": "Armor Spikes",
+      "kind": "rule",
+      "source": {
+        "section": "Armor Spikes",
+        "pdfPages": [
+          75
+        ],
+        "printedPages": [
+          28
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "grapple.check",
+          "value": -4,
+          "scope": {
+            "condition": "attempting spike use without simple weapon proficiency"
+          }
+        }
+      ],
+      "gameStats": {
+        "damage": "1d6 piercing",
+        "criticalMultiplier": 2,
+        "category": "simple",
+        "priceMin": 50,
+        "priceMax": 70,
+        "weightPounds": 5
+      },
+      "notes": [
+        "Deal damage on a successful grapple attack. Can also be used as a light melee or off-hand weapon."
+      ]
+    },
+    {
+      "id": "fallout.rule.armor-defensive-increase",
+      "name": "Armor Defensive Increase",
+      "kind": "rule",
+      "source": {
+        "section": "Armor Defensive Increase",
+        "pdfPages": [
+          75
+        ],
+        "printedPages": [
+          28
+        ]
+      },
+      "effects": [],
+      "options": [
+        {
+          "defenseIncrease": 1,
+          "additionalPriceFraction": 0.25,
+          "maxSpeedReductionFeet": 5
+        },
+        {
+          "defenseIncrease": 2,
+          "additionalPriceFraction": 0.35,
+          "extraArmorPenalty": -2,
+          "maxSpeedReductionFeet": 5
+        }
+      ]
+    },
+    {
+      "id": "fallout.rule.armor-adjustment",
+      "name": "Armor Adjustment",
+      "kind": "rule",
+      "source": {
+        "section": "Armor Adjustment",
+        "pdfPages": [
+          75
+        ],
+        "printedPages": [
+          28
+        ]
+      },
+      "effects": [],
+      "table": "fallout.table.armor-resizing",
+      "notes": [
+        "Super Mutant resizing can remove powered armor’s strength and filtration features. Deathclaw use requires GM permission and is limited to light armor."
+      ]
+    },
+    {
+      "id": "fallout.rule.scratch-armor-assembly",
+      "name": "Scratch-built Armor",
+      "kind": "rule",
+      "source": {
+        "section": "Scratch-built Armor",
+        "pdfPages": [
+          72,
+          75,
+          76,
+          77
+        ],
+        "printedPages": [
+          25,
+          28,
+          29,
+          30
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.total",
+          "value": -2,
+          "scope": {
+            "condition": "when attacked by conventional firearms or energy weapons"
+          }
+        }
+      ],
+      "proficiency": "use the heaviest piece",
+      "partSlots": [
+        "left arm",
+        "right arm",
+        "left leg",
+        "right leg",
+        "torso",
+        "head"
+      ],
+      "materialGroups": {
+        "light": {
+          "penaltyOnCompleteSuit": -1
+        },
+        "medium": {
+          "twoPiecesPenalty": -1,
+          "eachAdditionalPiecePenalty": -1,
+          "speedCapAtThreePiecesFeet": 25
+        },
+        "heavy": {
+          "twoPiecesPenalty": -2,
+          "eachAdditionalPiecePenalty": -2,
+          "speedCapAtThreePiecesFeet": 20
+        }
+      },
+      "notes": [
+        "All scratch-built armor is archaic. PDF 77 only repeats the penalty against firearms. PDF 72 includes energy weapons.",
+        "The source does not state how to combine totals for mixed material groups and quality penalties."
+      ]
+    },
+    {
+      "id": "fallout.rule.scratch-armor-material-effects",
+      "name": "Scratch-built Material Effects",
+      "kind": "rule",
+      "source": {
+        "section": "Scratch-built Material Effects",
+        "pdfPages": [
+          76
+        ],
+        "printedPages": [
+          29
+        ]
+      },
+      "effects": [],
+      "materials": [
+        {
+          "material": "soft wood",
+          "trigger": "fire hit",
+          "breakOnD20AtMost": 5
+        },
+        {
+          "material": "bone",
+          "trigger": "critical hit",
+          "breakOnD20AtMost": 5
+        },
+        {
+          "material": "rubber",
+          "damageReduction": 2,
+          "against": "bludgeoning"
+        },
+        {
+          "material": "hard wood",
+          "trigger": "fire hit",
+          "breakOnD20AtMost": 2
+        },
+        {
+          "material": "thick bone",
+          "trigger": "critical hit",
+          "breakOnD20AtMost": 2
+        },
+        {
+          "material": "thick rubber",
+          "damageReduction": 4,
+          "against": "bludgeoning"
+        },
+        {
+          "material": "heavy metal",
+          "extraArmorPenalty": -1
+        },
+        {
+          "material": "polymer metal",
+          "movementPenaltyReductionFeet": 5,
+          "minimumMovementPenaltyFeet": 5
+        },
+        {
+          "material": "ceramic plate",
+          "damageReduction": 4,
+          "against": "fire",
+          "extraArmorPenalty": -2
+        }
+      ]
+    },
+    {
+      "id": "fallout.rule.wasteland-vehicle-condition",
+      "name": "Vehicle Conditions",
+      "kind": "rule",
+      "source": {
+        "section": "Vehicle Conditions",
+        "pdfPages": [
+          78,
+          79
+        ],
+        "printedPages": [
+          31,
+          32
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "An adapted fusion vehicle can travel twice its unmodified range and at least 1.5 times its prior gasoline range. Heavily improvised gasoline vehicles may use twice the fuel and reach about 75% original top speed. Treat this as setting guidance where a specific vehicle stat block applies.",
+        "The Buggy’s 45 mph prose and speed 80 (8) table entry, and the Scouter’s described passenger space and table value 0, need adjudication."
+      ]
+    }
+  ]
+}

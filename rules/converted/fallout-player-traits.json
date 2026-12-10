@@ -1,0 +1,568 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "Fallout d20 Rules.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Player traits, physical PDF pages 15–16. The preceding Fallout traits bundle supplies Fast Metabolism, Small Frame and Kamikaze."
+  },
+  "records": [
+    {
+      "id": "fallout.trait.bruiser",
+      "kind": "trait",
+      "name": "Bruiser",
+      "source": {
+        "section": "Traits",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          1
+        ]
+      },
+      "description": "Strength +1 for combat. Act last in a combat round.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": 1,
+          "scope": {
+            "condition": "combat only"
+          }
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "Adjudicate the source wording when applying the trait",
+          "reason": "If several combatants act last, the source gives no tie procedure."
+        }
+      ]
+    },
+    {
+      "id": "fallout.trait.one-hander",
+      "kind": "trait",
+      "name": "One Hander",
+      "source": {
+        "section": "Traits",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          1
+        ]
+      },
+      "description": "+1 to hit with one-handed weapons and −1 with weapons requiring two hands.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": 1,
+          "scope": {
+            "condition": "one-handed weapon"
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -1,
+          "scope": {
+            "condition": "weapon requires two hands"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fallout.trait.finesse",
+      "kind": "trait",
+      "name": "Finesse",
+      "source": {
+        "section": "Traits",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          1
+        ]
+      },
+      "description": "Expand threat range by one natural result. When rolling critical damage, roll twice the needed dice and use the lowest rolls.",
+      "effects": [],
+      "manualResolution": [
+        {
+          "condition": "Adjudicate the source wording when applying the trait",
+          "reason": "Confirm how many dice to keep and how the effect interacts with other range expansions."
+        }
+      ]
+    },
+    {
+      "id": "fallout.trait.heavy-handed",
+      "kind": "trait",
+      "name": "Heavy Handed",
+      "source": {
+        "section": "Traits",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          1
+        ]
+      },
+      "description": "+2 melee damage. Check a critical one extra time.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "damage.melee",
+          "value": 2
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "Adjudicate the source wording when applying the trait",
+          "reason": "The source does not define the extra check procedure or its failure outcome."
+        }
+      ]
+    },
+    {
+      "id": "fallout.trait.fast-shot",
+      "kind": "trait",
+      "name": "Fast Shot",
+      "source": {
+        "section": "Traits",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          1
+        ]
+      },
+      "description": "Gain one extra attack of opportunity when using a firearm. A firearm attack cannot target an item or weapon held by the target.",
+      "effects": []
+    },
+    {
+      "id": "fallout.trait.jinxed",
+      "kind": "trait",
+      "name": "Jinxed",
+      "source": {
+        "section": "Traits",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          1
+        ]
+      },
+      "description": "The character and everyone within 30 feet botch attack and skill rolls on natural 1 or 2.",
+      "effects": [],
+      "manualResolution": [
+        {
+          "condition": "Adjudicate the source wording when applying the trait",
+          "reason": "Core distinguishes automatic misses from skill checks and gives no general botch effect. Do not assume an outcome for a botch."
+        }
+      ]
+    },
+    {
+      "id": "fallout.trait.good-natured",
+      "kind": "trait",
+      "name": "Good Natured",
+      "source": {
+        "section": "Traits",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          1
+        ]
+      },
+      "description": "May trade Simple Weapons Proficiency for Builder, Creative, Deceptive, Educated, Gearhead, Medical Expert, or Trustworthy.",
+      "effects": [],
+      "choices": [
+        {
+          "id": "replacement-feat",
+          "count": 1,
+          "options": [
+            "builder",
+            "creative",
+            "deceptive",
+            "educated",
+            "gearhead",
+            "medical-expert",
+            "trustworthy"
+          ]
+        }
+      ],
+      "replaces": "simple-weapons-proficiency"
+    },
+    {
+      "id": "fallout.trait.chemical-reliant",
+      "kind": "trait",
+      "name": "Chemical Reliant",
+      "source": {
+        "section": "Traits",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          1
+        ]
+      },
+      "description": "Double addiction rate and halve duration of ill effects.",
+      "effects": [],
+      "manualResolution": [
+        {
+          "condition": "Adjudicate the source wording when applying the trait",
+          "reason": "Clarify whether ill effects include a drug’s withdrawal and how addiction chances above 100% are handled."
+        }
+      ],
+      "addictionChanceMultiplier": 2,
+      "illEffectDurationMultiplier": 0.5
+    },
+    {
+      "id": "fallout.trait.chemical-resistance",
+      "kind": "trait",
+      "name": "Chemical Resistance",
+      "source": {
+        "section": "Traits",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          1
+        ]
+      },
+      "description": "Halve the duration of chemical effects and halve addiction rate.",
+      "effects": [],
+      "addictionChanceMultiplier": 0.5,
+      "chemicalDurationMultiplier": 0.5
+    },
+    {
+      "id": "fallout.trait.night-person",
+      "kind": "trait",
+      "name": "Night Person",
+      "source": {
+        "section": "Traits",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          1
+        ]
+      },
+      "description": "+1 circumstance on attack and skill rolls at night. −1 during daytime.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": 1,
+          "scope": {
+            "condition": "night"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 1,
+          "scope": {
+            "condition": "night"
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -1,
+          "scope": {
+            "condition": "daytime"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -1,
+          "scope": {
+            "condition": "daytime"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fallout.trait.glowing-one",
+      "kind": "trait",
+      "name": "Glowing One",
+      "source": {
+        "section": "Traits",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          1
+        ]
+      },
+      "description": "Ghoul only. +2 against radiation. Others around the character are continuously exposed to mild radiation.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "radiation.resistance",
+          "value": 2
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "Adjudicate the source wording when applying the trait",
+          "reason": "The scan gives no radius or procedure for continuous exposure."
+        }
+      ],
+      "prerequisites": {
+        "op": "eq",
+        "args": [
+          {
+            "ref": "character.race"
+          },
+          "ghoul"
+        ]
+      }
+    },
+    {
+      "id": "fallout.trait.tech-wizard",
+      "kind": "trait",
+      "name": "Tech Wizard",
+      "source": {
+        "section": "Traits",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          2
+        ]
+      },
+      "description": "+2 to one of Computer Use, Craft (chemical), Craft (electronic), Craft (mechanical), or Disable Device. DC 15 Intelligence check to distinguish details beyond 30 feet.",
+      "effects": [],
+      "choices": [
+        {
+          "id": "improved-skill",
+          "count": 1,
+          "options": [
+            "computer-use",
+            "craft.chemical",
+            "craft.electronic",
+            "craft.mechanical",
+            "disable-device"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 2,
+              "scope": {
+                "skill": {
+                  "ref": "choice.skill"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "sightCheck": {
+        "ability": "intelligence",
+        "dc": 15,
+        "whenBeyondFeet": 30
+      }
+    },
+    {
+      "id": "fallout.trait.fear-the-reaper",
+      "kind": "trait",
+      "name": "Fear the Reaper",
+      "source": {
+        "section": "Traits",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          2
+        ]
+      },
+      "description": "Ghoul only. Gain one additional starting perk. The GM and player agree on a future complication.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "choices.feat.available",
+          "value": 1,
+          "scope": {
+            "condition": "character creation"
+          }
+        }
+      ],
+      "prerequisites": {
+        "op": "eq",
+        "args": [
+          {
+            "ref": "character.race"
+          },
+          "ghoul"
+        ]
+      }
+    },
+    {
+      "id": "fallout.trait.vat-skin",
+      "kind": "trait",
+      "name": "Vat Skin",
+      "source": {
+        "section": "Traits",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          2
+        ]
+      },
+      "description": "Super Mutant only. +5 Defense and −2 Charisma. Each round, everyone within 30 feet makes a Constitution check. Failure imposes −2 on all rolls until the next check.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.total",
+          "value": 5
+        },
+        {
+          "op": "add",
+          "target": "ability.charisma.score",
+          "value": -2
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "Adjudicate the source wording when applying the trait",
+          "reason": "The Constitution DC and whether the wearer is subject to the check are unspecified."
+        }
+      ],
+      "prerequisites": {
+        "op": "eq",
+        "args": [
+          {
+            "ref": "character.race"
+          },
+          "super-mutant"
+        ]
+      }
+    },
+    {
+      "id": "fallout.trait.ham-fisted",
+      "kind": "trait",
+      "name": "Ham Fisted",
+      "source": {
+        "section": "Traits",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          2
+        ]
+      },
+      "description": "Gain Brawl. Take −4 on Computer Use, all Craft specialties, and Disable Device.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -4,
+          "scope": {
+            "condition": "computer-use, craft.*, disable-device"
+          }
+        },
+        {
+          "op": "grant",
+          "target": "character.feats",
+          "value": "brawl"
+        }
+      ]
+    },
+    {
+      "id": "fallout.trait.domesticated",
+      "kind": "trait",
+      "name": "Domesticated",
+      "source": {
+        "section": "Traits",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          2
+        ]
+      },
+      "description": "Deathclaw only. +1 Intelligence and −4 unarmed damage.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "target": "damage.unarmed",
+          "value": -4
+        }
+      ],
+      "prerequisites": {
+        "op": "eq",
+        "args": [
+          {
+            "ref": "character.race"
+          },
+          "deathclaw"
+        ]
+      }
+    },
+    {
+      "id": "fallout.trait.rabid",
+      "kind": "trait",
+      "name": "Rabid",
+      "source": {
+        "section": "Traits",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          2
+        ]
+      },
+      "description": "Deathclaw only. After killing a foe, take another attack at highest modifier against a foe already in reach. Chemicals, including chemical healing items, are ineffective.",
+      "effects": [],
+      "manualResolution": [
+        {
+          "condition": "Adjudicate the source wording when applying the trait",
+          "reason": "Clarify whether repeated kills extend the chain and whether it overlaps with Cleave."
+        }
+      ],
+      "prerequisites": {
+        "op": "eq",
+        "args": [
+          {
+            "ref": "character.race"
+          },
+          "deathclaw"
+        ]
+      }
+    },
+    {
+      "id": "fallout.rule.trait-selection",
+      "kind": "rule",
+      "name": "Trait selection",
+      "source": {
+        "section": "Traits",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          1
+        ]
+      },
+      "effects": [],
+      "minimumSelections": 0,
+      "maximumSelections": 2,
+      "notes": [
+        "The GM decides which traits are available."
+      ]
+    }
+  ]
+}

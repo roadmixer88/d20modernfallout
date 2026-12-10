@@ -1,0 +1,3671 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "Fallout d20 Rules.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Chapter 5 player equipment, physical PDF 48–79. Includes item and drug rules, acquisition, optional abstract combat modes, and all printed equipment, ammunition, armor, and vehicle tables. Armor modification and vehicle prose have a companion extract."
+  },
+  "records": [
+    {
+      "id": "fallout.rule.equipment-availability-and-currency",
+      "kind": "rule",
+      "name": "Equipment availability and currency",
+      "source": {
+        "section": "Equipment availability and currency",
+        "pdfPages": [
+          48
+        ],
+        "printedPages": [
+          1
+        ]
+      },
+      "description": "Equipment has a basic value. GM sets currency or barter and local exchange value. Usable goods vary by settlement and durability. Look to Core as well for ordinary gear.",
+      "effects": []
+    },
+    {
+      "id": "fallout.rule.weapon-availability-and-prices",
+      "kind": "rule",
+      "name": "Weapon availability and prices",
+      "source": {
+        "section": "Weapon availability and prices",
+        "pdfPages": [
+          54,
+          70
+        ],
+        "printedPages": [
+          7,
+          23
+        ]
+      },
+      "description": "Simple melee items are generally available. Firearms and ammunition are scarcer, with energy weapons, special ammunition and power cells hardest to find. The source gives generic ammunition prices 2½–5×, common rifle/handgun ammunition 2–3× and guns 4–8× the referenced Core prices. Base equipment values and Core purchase DCs use different scales that need a campaign conversion.",
+      "effects": []
+    },
+    {
+      "id": "fallout.rule.wasteland-addiction",
+      "kind": "rule",
+      "name": "Wasteland addiction",
+      "source": {
+        "section": "Wasteland addiction",
+        "pdfPages": [
+          52
+        ],
+        "printedPages": [
+          5
+        ]
+      },
+      "description": "Addiction requires another dose every 24 hours to avoid withdrawal until reuse. Breaking addiction takes a daily DC 30 Fortitude save for one week. In the drug’s presence, a cured addict uses Will DC 25 and a current addict Will DC 30 to refrain.",
+      "effects": [],
+      "doseIntervalHours": 24,
+      "withdrawalRecoveryDays": 7,
+      "dailyRecoveryFortitudeDC": 30,
+      "temptationWillDC": {
+        "cured": 25,
+        "current": 30
+      }
+    },
+    {
+      "id": "fallout.rule.minigun-modes",
+      "kind": "rule",
+      "name": "Minigun modes",
+      "source": {
+        "section": "Minigun modes",
+        "pdfPages": [
+          62,
+          67
+        ],
+        "printedPages": [
+          15,
+          20
+        ]
+      },
+      "description": "Optional minigun rules support mounted and handheld modes. Mounted allows use of Burst Fire and Strafe and multiplies the range increment by 1.5. Handheld requires Large size or Strength 18 or more, reduces range to 0.75, and allows only Burst Fire or Strafe for attacks. A natural 1 or 2 when firing handheld causes loss of control, with the item’s damage in an area equal to half the modified range.",
+      "effects": [],
+      "mountedRangeMultiplier": 1.5,
+      "handheldRangeMultiplier": 0.75,
+      "handheldMinStrength": 18,
+      "handheldMinSize": "large",
+      "handheldLossOfControlNaturalRolls": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "fallout.rule.special-ammunition-effects",
+      "kind": "rule",
+      "name": "Special ammunition effects",
+      "source": {
+        "section": "Special ammunition effects",
+        "pdfPages": [
+          67,
+          68
+        ],
+        "printedPages": [
+          20,
+          21
+        ]
+      },
+      "description": "Depleted uranium .50 ignores 7 armor DR. In-game shotgun EMP against electronics expands threat to 18–20 and adds one damage die, and does not affect living targets. Flechette adds 2 damage against no or light armor. Against other armor it instead gives −1 attacks. Improved flamer fuel ignores 3 DR. AP needles ignore 2 Defense. EMP rockets add one damage die against electronics. AP rockets ignore 15 armor DR and have a 5-ft. splash radius.",
+      "effects": [],
+      "variants": {
+        "depletedUranium": {
+          "armorDRIgnored": 7
+        },
+        "shotgunEMP": {
+          "target": "electronics",
+          "threatLow": 18,
+          "bonusDamageDice": 1
+        },
+        "flechette": {
+          "lightOrUnarmoredDamageBonus": 2,
+          "otherArmorAttackPenalty": -1
+        },
+        "improvedFlamerFuel": {
+          "drIgnored": 3
+        },
+        "APNeedles": {
+          "defenseIgnored": 2
+        },
+        "EMPRockets": {
+          "electronicsDamageDiceBonus": 1
+        },
+        "APRockets": {
+          "armorDRIgnored": 15,
+          "splashFeet": 5
+        }
+      }
+    },
+    {
+      "id": "fallout.rule.game-ammunition-reliability",
+      "kind": "rule",
+      "name": "Game ammunition reliability",
+      "source": {
+        "section": "Game ammunition reliability",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          24
+        ]
+      },
+      "description": "Defects cause a misfire. Identify defective game rounds with Spot DC 25. Hot-loaded variants can add +1 or +2 damage and jam on natural 1 or 2. The +2 option has a 25% in-game failure effect specified in the source. Cold-loaded variants impose −1 or −2 damage per range increment and change listening DCs to 25 or 35. The −2 cold-loading paragraph ends at an unexplained 25% chance.",
+      "effects": [],
+      "identifyDefectsSpotDC": 25,
+      "hotLoadedNaturalJamRolls": [
+        1,
+        2
+      ],
+      "hotLoadedPlusTwoFailurePercent": 25,
+      "coldLoadedHearingDCs": [
+        25,
+        35
+      ]
+    },
+    {
+      "id": "fallout.rule.expanded-wattz-capacity",
+      "kind": "rule",
+      "name": "Expanded Wattz capacity",
+      "source": {
+        "section": "Expanded Wattz capacity",
+        "pdfPages": [
+          59
+        ],
+        "printedPages": [
+          12
+        ]
+      },
+      "description": "In this item’s game description, charge spent from the source gives twice as many charges to the rifle, and transferring back halves the charge, rounded down. The magazine type differs between prose and table.",
+      "effects": [],
+      "incomingChargeMultiplier": 2,
+      "outgoingChargeMultiplier": 0.5,
+      "roundOutgoingDown": true
+    },
+    {
+      "id": "fallout.equipment.3-d-camera",
+      "kind": "equipment",
+      "name": "3-D Camera",
+      "source": {
+        "section": "3-D Camera",
+        "pdfPages": [
+          48
+        ],
+        "printedPages": [
+          1
+        ]
+      },
+      "price": null,
+      "description": "Records three-dimensional scenes to holotapes. The scan prints a question mark for price.",
+      "effects": []
+    },
+    {
+      "id": "fallout.equipment.electric-lock-picks",
+      "kind": "equipment",
+      "name": "Electric Lock Picks",
+      "source": {
+        "section": "Electric Lock Picks",
+        "pdfPages": [
+          48
+        ],
+        "printedPages": [
+          1
+        ]
+      },
+      "price": 750,
+      "description": "Automatically defeats cheap and average electronic locks and grants +2 Disable Device.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.disable-device.check",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "fallout.equipment.electric-lock-picks-mk-ii",
+      "kind": "equipment",
+      "name": "Electric Lock Picks Mk II",
+      "source": {
+        "section": "Electric Lock Picks Mk II",
+        "pdfPages": [
+          48
+        ],
+        "printedPages": [
+          1
+        ]
+      },
+      "price": 1000,
+      "description": "Grants +4 Disable Device against electronic locks.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.disable-device.check",
+          "value": 4,
+          "scope": {
+            "electronicLocksOnly": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fallout.equipment.geiger-counter",
+      "kind": "equipment",
+      "name": "Geiger Counter",
+      "source": {
+        "section": "Geiger Counter",
+        "pdfPages": [
+          48,
+          49
+        ],
+        "printedPages": [
+          1,
+          2
+        ]
+      },
+      "price": 750,
+      "description": "Measures radiation in a target or area. Some models have a detachable sensor.",
+      "effects": []
+    },
+    {
+      "id": "fallout.equipment.learning-kit",
+      "kind": "equipment",
+      "name": "Learning Kit",
+      "source": {
+        "section": "Learning Kit",
+        "pdfPages": [
+          49
+        ],
+        "printedPages": [
+          2
+        ]
+      },
+      "price": 1500,
+      "description": "PIPBoy add-on. Grants one rank up to the maximum, once per skill.",
+      "effects": []
+    },
+    {
+      "id": "fallout.equipment.motion-tracker",
+      "kind": "equipment",
+      "name": "Motion Tracker",
+      "source": {
+        "section": "Motion Tracker",
+        "pdfPages": [
+          49
+        ],
+        "printedPages": [
+          2
+        ]
+      },
+      "price": 1000,
+      "description": "PIPBoy add-on. Detects motion within a cone 50 ft. long and 40 ft. wide. On a PIPBoy map reported locations can shift 5–10 ft. in dense construction.",
+      "effects": []
+    },
+    {
+      "id": "fallout.equipment.robco-pipboy-2000",
+      "kind": "equipment",
+      "name": "RobCo PIPBoy 2000",
+      "source": {
+        "section": "RobCo PIPBoy 2000",
+        "pdfPages": [
+          49
+        ],
+        "printedPages": [
+          2
+        ]
+      },
+      "price": 2000,
+      "description": "Reads and writes 64k, 128k and 256k holotapes, stores text and maps, has a clock and alarm, and supports the Stealth Boy, Motion Tracker, and Learning Kit.",
+      "effects": []
+    },
+    {
+      "id": "fallout.equipment.stealth-boy",
+      "kind": "equipment",
+      "name": "Stealth Boy",
+      "source": {
+        "section": "Stealth Boy",
+        "pdfPages": [
+          49
+        ],
+        "printedPages": [
+          2
+        ]
+      },
+      "price": 1000,
+      "description": "PIPBoy add-on. +4 Hide and 20% concealment while active. One Small Energy Cell powers 3 hours.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.hide.check",
+          "value": 4,
+          "scope": {
+            "whileActive": true
+          }
+        },
+        {
+          "op": "set",
+          "target": "defense.concealmentMissChance",
+          "value": 20,
+          "scope": {
+            "whileActive": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fallout.equipment.tht-tapes-holotapes",
+      "kind": "equipment",
+      "name": "THT Tapes (Holotapes)",
+      "source": {
+        "section": "THT Tapes (Holotapes)",
+        "pdfPages": [
+          49
+        ],
+        "printedPages": [
+          2
+        ]
+      },
+      "price": null,
+      "description": "Rewritable media from 64k to 256k, read by compatible devices.",
+      "effects": []
+    },
+    {
+      "id": "fallout.equipment.vault-jumpsuit",
+      "kind": "equipment",
+      "name": "Vault Jumpsuit",
+      "source": {
+        "section": "Vault Jumpsuit",
+        "pdfPages": [
+          49
+        ],
+        "printedPages": [
+          2
+        ]
+      },
+      "price": null,
+      "description": "Vault clothing, usually with a PIPBoy. Little or no weather protection.",
+      "effects": []
+    },
+    {
+      "id": "fallout.equipment.reaver-clothing",
+      "kind": "equipment",
+      "name": "Reaver Clothing",
+      "source": {
+        "section": "Reaver Clothing",
+        "pdfPages": [
+          49
+        ],
+        "printedPages": [
+          2
+        ]
+      },
+      "price": null,
+      "description": "Can incorporate technology similar in function to a PIPBoy.",
+      "effects": []
+    },
+    {
+      "id": "fallout.equipment.nbc-suit",
+      "kind": "equipment",
+      "name": "NBC Suit",
+      "source": {
+        "section": "NBC Suit",
+        "pdfPages": [
+          49,
+          50
+        ],
+        "printedPages": [
+          2,
+          3
+        ]
+      },
+      "price": null,
+      "description": "Sealed complete suit protects against radiation, airborne contagion, and chemical gas in-game. After the wearer takes five points of damage, protection stops until repaired.",
+      "effects": []
+    },
+    {
+      "id": "fallout.equipment.autodoc",
+      "kind": "equipment",
+      "name": "Autodoc",
+      "source": {
+        "section": "Autodoc",
+        "pdfPages": [
+          50
+        ],
+        "printedPages": [
+          3
+        ]
+      },
+      "price": null,
+      "description": "Requires a trained operator. Treats up to twice the operator’s Treat Injury skill (the source is unclear about ranks versus modifier). Treating each patient takes 15 minutes. Halve check DCs and round up. Restore Hit Points heals 2d4, and Surgery heals 1d6 extra. Halve surgery time for patients below 0 HP and round down. Postoperative fatigue is 20 hours minus 2 hours per point above the DC, minimum 6 hours. A character cannot obtain the full effects while operating it alone on themself.",
+      "effects": []
+    },
+    {
+      "id": "fallout.equipment.attribute-enhancement",
+      "kind": "equipment",
+      "name": "Attribute Enhancement",
+      "source": {
+        "section": "Attribute Enhancement",
+        "pdfPages": [
+          50
+        ],
+        "printedPages": [
+          3
+        ]
+      },
+      "price": null,
+      "description": "One-time +1 to the enhanced ability. Price 3,000–7,000, recovery 2–8 weeks. Facilities and availability depend on GM.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.selected.score",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "fallout.equipment.dermal-impact-armor",
+      "kind": "equipment",
+      "name": "Dermal Impact Armor",
+      "source": {
+        "section": "Dermal Impact Armor",
+        "pdfPages": [
+          51
+        ],
+        "printedPages": [
+          4
+        ]
+      },
+      "price": null,
+      "description": "DR 2 against ballistic attacks. +2 Reflex against the printed explosive and flame weapon categories.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "damage.reduction",
+          "value": 2,
+          "scope": {
+            "damageType": "ballistic"
+          }
+        },
+        {
+          "op": "add",
+          "target": "save.reflex.roll",
+          "value": 2,
+          "scope": {
+            "against": [
+              "explosive",
+              "flame"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fallout.equipment.dermal-impact-assault-enhancements",
+      "kind": "equipment",
+      "name": "Dermal Impact Assault Enhancements",
+      "source": {
+        "section": "Dermal Impact Assault Enhancements",
+        "pdfPages": [
+          51
+        ],
+        "printedPages": [
+          4
+        ]
+      },
+      "price": null,
+      "description": "Requires Dermal Impact Armor. Additional DR 2 against ballistic attacks and additional +2 Reflex against the printed categories. Charisma −1.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "damage.reduction",
+          "value": 2,
+          "scope": {
+            "damageType": "ballistic"
+          }
+        },
+        {
+          "op": "add",
+          "target": "save.reflex.roll",
+          "value": 2,
+          "scope": {
+            "against": [
+              "explosive",
+              "flame"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.charisma.score",
+          "value": -1
+        }
+      ]
+    },
+    {
+      "id": "fallout.equipment.phoenix-armor-implants",
+      "kind": "equipment",
+      "name": "Phoenix Armor Implants",
+      "source": {
+        "section": "Phoenix Armor Implants",
+        "pdfPages": [
+          51
+        ],
+        "printedPages": [
+          4
+        ]
+      },
+      "price": null,
+      "description": "DR 2 against lasers, plasma, electrical, and other energy damage.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "damage.reduction",
+          "value": 2,
+          "scope": {
+            "damageType": "energy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fallout.equipment.phoenix-assault-enhancement",
+      "kind": "equipment",
+      "name": "Phoenix Assault Enhancement",
+      "source": {
+        "section": "Phoenix Assault Enhancement",
+        "pdfPages": [
+          51
+        ],
+        "printedPages": [
+          4
+        ]
+      },
+      "price": null,
+      "description": "Requires Phoenix Armor Implants. Additional DR 2 against energy damage and Charisma −1.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "damage.reduction",
+          "value": 2,
+          "scope": {
+            "damageType": "energy"
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.charisma.score",
+          "value": -1
+        }
+      ]
+    },
+    {
+      "id": "fallout.drug.after-burner-gum",
+      "kind": "drug",
+      "name": "After Burner Gum",
+      "source": {
+        "section": "After Burner Gum",
+        "pdfPages": [
+          52
+        ],
+        "printedPages": [
+          5
+        ]
+      },
+      "price": 350,
+      "addictionChancePercent": 30,
+      "description": "Strength +1 and Dexterity +1 for one hour. Then Strength −1 and Dexterity −1 for one hour.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": 1
+        }
+      ],
+      "activeHours": 1,
+      "afterEffectHours": 1,
+      "afterEffects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": -1
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -1
+        }
+      ]
+    },
+    {
+      "id": "fallout.drug.buffout",
+      "kind": "drug",
+      "name": "Buffout",
+      "source": {
+        "section": "Buffout",
+        "pdfPages": [
+          52
+        ],
+        "printedPages": [
+          5
+        ]
+      },
+      "price": 200,
+      "addictionChancePercent": 25,
+      "description": "Strength +2, Agility +2 as printed, and Constitution +3 for 24 hours. The Constitution increase raises HP. Then Strength −2, Dexterity −2 and Constitution −3 for 48 hours. Sleep does not shorten the penalty.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.constitution.score",
+          "value": 3
+        }
+      ],
+      "activeHours": 24,
+      "afterEffectHours": 48,
+      "afterEffects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.constitution.score",
+          "value": -3
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "Resolve the affected ability before applying the effect",
+          "reason": "Agility is printed for the initial bonus; the after-effect uses Dexterity."
+        }
+      ]
+    },
+    {
+      "id": "fallout.drug.healing-powder",
+      "kind": "drug",
+      "name": "Healing Powder",
+      "source": {
+        "section": "Healing Powder",
+        "pdfPages": [
+          52
+        ],
+        "printedPages": [
+          5
+        ]
+      },
+      "price": 100,
+      "addictionChancePercent": null,
+      "description": "Restore 1d8−1 HP. Actions take −1 for one hour.",
+      "effects": [],
+      "healingDice": "1d8-1",
+      "afterEffectHours": 1,
+      "afterEffects": [
+        {
+          "op": "add",
+          "target": "actions.roll",
+          "value": -1
+        }
+      ]
+    },
+    {
+      "id": "fallout.drug.jet",
+      "kind": "drug",
+      "name": "Jet",
+      "source": {
+        "section": "Jet",
+        "pdfPages": [
+          52
+        ],
+        "printedPages": [
+          5
+        ]
+      },
+      "price": 100,
+      "addictionChancePercent": 90,
+      "description": "Strength +1, Dexterity +1, and movement +10 feet per round for about five hours. Then Strength −1, Dexterity −1 and movement −10 feet per round for about one hour.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "target": "movement.feetPerRound",
+          "value": 10
+        }
+      ],
+      "activeHours": 5,
+      "afterEffectHours": 1,
+      "afterEffects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": -1
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -1
+        },
+        {
+          "op": "add",
+          "target": "movement.feetPerRound",
+          "value": -10
+        }
+      ]
+    },
+    {
+      "id": "fallout.drug.mentats",
+      "kind": "drug",
+      "name": "Mentats",
+      "source": {
+        "section": "Mentats",
+        "pdfPages": [
+          52
+        ],
+        "printedPages": [
+          5
+        ]
+      },
+      "price": 280,
+      "addictionChancePercent": 20,
+      "description": "Intelligence +2, Spot, Listen and Search +2, and Charisma-related skills +1 for 24 hours. The after-effect is Intelligence −2, with the printed 12 hours awake or 8 hours of sleep language.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "scope": {
+            "skills": [
+              "spot",
+              "listen",
+              "search"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 1,
+          "scope": {
+            "ability": "charisma"
+          }
+        }
+      ],
+      "activeHours": 24,
+      "afterEffects": [
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": -2
+        }
+      ],
+      "afterEffectAwakeHours": 12,
+      "afterEffectSleepHours": 8
+    },
+    {
+      "id": "fallout.drug.mutagenic-serum",
+      "kind": "drug",
+      "name": "Mutagenic Serum",
+      "source": {
+        "section": "Mutagenic Serum",
+        "pdfPages": [
+          52
+        ],
+        "printedPages": [
+          5
+        ]
+      },
+      "price": null,
+      "addictionChancePercent": null,
+      "description": "Kills a mutant target in the game.",
+      "effects": []
+    },
+    {
+      "id": "fallout.drug.mutie",
+      "kind": "drug",
+      "name": "Mutie",
+      "source": {
+        "section": "Mutie",
+        "pdfPages": [
+          52,
+          53
+        ],
+        "printedPages": [
+          5,
+          6
+        ]
+      },
+      "price": 2000,
+      "addictionChancePercent": null,
+      "description": "Strength and Constitution +4, Charisma and Intelligence −4 for about 12 hours. At expiry, Endurance DC 15 or take 2d6 damage.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": 4
+        },
+        {
+          "op": "add",
+          "target": "ability.constitution.score",
+          "value": 4
+        },
+        {
+          "op": "add",
+          "target": "ability.charisma.score",
+          "value": -4
+        },
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": -4
+        }
+      ],
+      "activeHours": 12,
+      "onExpiry": {
+        "check": "Endurance",
+        "dc": 15,
+        "onFailureDamage": "2d6"
+      }
+    },
+    {
+      "id": "fallout.drug.psycho",
+      "kind": "drug",
+      "name": "Psycho",
+      "source": {
+        "section": "Psycho",
+        "pdfPages": [
+          53
+        ],
+        "printedPages": [
+          6
+        ]
+      },
+      "price": 400,
+      "addictionChancePercent": 30,
+      "description": "For six hours, Strength and Dexterity +3, DR 5 and Intelligence −3. Then Strength and Dexterity −3 for 12 hours or until eight hours of sleep.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": 3
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": 3
+        },
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": -3
+        },
+        {
+          "op": "set",
+          "target": "damage.reduction",
+          "value": 5
+        }
+      ],
+      "activeHours": 6,
+      "afterEffects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": -3
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -3
+        }
+      ],
+      "afterEffectAwakeHours": 12,
+      "afterEffectSleepHours": 8
+    },
+    {
+      "id": "fallout.drug.rad-away",
+      "kind": "drug",
+      "name": "Rad Away",
+      "source": {
+        "section": "Rad Away",
+        "pdfPages": [
+          53
+        ],
+        "printedPages": [
+          6
+        ]
+      },
+      "price": 1500,
+      "addictionChancePercent": 10,
+      "description": "Administration takes about one in-game hour. Treats radiation with no amount specified. Actions −2 for 2d6 hours afterward. The text links addiction with −5 Fortitude against radiation.",
+      "effects": [],
+      "administrationHours": 1,
+      "afterEffectDurationDice": "2d6 hours",
+      "afterEffects": [
+        {
+          "op": "add",
+          "target": "actions.roll",
+          "value": -2
+        }
+      ],
+      "addictionEffects": [
+        {
+          "op": "add",
+          "target": "save.fortitude.roll",
+          "value": -5,
+          "scope": {
+            "against": "radiation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fallout.drug.rad-x",
+      "kind": "drug",
+      "name": "Rad X",
+      "source": {
+        "section": "Rad X",
+        "pdfPages": [
+          53
+        ],
+        "printedPages": [
+          6
+        ]
+      },
+      "price": 300,
+      "addictionChancePercent": null,
+      "description": "Each pill gives +2 Fortitude against radiation, to a maximum of +10. No duration is supplied.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "save.fortitude.roll",
+          "value": 2,
+          "scope": {
+            "against": "radiation"
+          }
+        },
+        {
+          "op": "cap",
+          "target": "radiation.saveBonus.radX",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "fallout.drug.stim-pack",
+      "kind": "drug",
+      "name": "Stim Pack",
+      "source": {
+        "section": "Stim Pack",
+        "pdfPages": [
+          53
+        ],
+        "printedPages": [
+          6
+        ]
+      },
+      "price": 150,
+      "addictionChancePercent": null,
+      "description": "Heal 1d8+1 HP.",
+      "effects": [],
+      "healingDice": "1d8+1"
+    },
+    {
+      "id": "fallout.drug.super-stim-pack",
+      "kind": "drug",
+      "name": "Super Stim Pack",
+      "source": {
+        "section": "Super Stim Pack",
+        "pdfPages": [
+          53
+        ],
+        "printedPages": [
+          6
+        ]
+      },
+      "price": 500,
+      "addictionChancePercent": null,
+      "description": "Heal 2d8+1 HP. Lose 1d4−1 HP after an hour.",
+      "effects": [],
+      "healingDice": "2d8+1",
+      "afterEffectHours": 1,
+      "lossDice": "1d4-1"
+    },
+    {
+      "id": "fallout.drug.trauma-pack",
+      "kind": "drug",
+      "name": "Trauma Pack",
+      "source": {
+        "section": "Trauma Pack",
+        "pdfPages": [
+          53
+        ],
+        "printedPages": [
+          6
+        ]
+      },
+      "price": 600,
+      "addictionChancePercent": null,
+      "description": "Heal 3d8+1 HP. Lose 2d4−1 HP after an hour.",
+      "effects": [],
+      "healingDice": "3d8+1",
+      "afterEffectHours": 1,
+      "lossDice": "2d4-1"
+    },
+    {
+      "id": "fallout.drug.ultra-stim-pack",
+      "kind": "drug",
+      "name": "Ultra Stim Pack",
+      "source": {
+        "section": "Ultra Stim Pack",
+        "pdfPages": [
+          53
+        ],
+        "printedPages": [
+          6
+        ]
+      },
+      "price": 1000,
+      "addictionChancePercent": null,
+      "description": "Heal all sustained damage. After 1d6 hours, Fortitude DC 15. Lose the amount originally healed on failure, half on success.",
+      "effects": [],
+      "healing": "all sustained damage",
+      "expiryDelayDice": "1d6 hours",
+      "expirySave": {
+        "ability": "Fortitude",
+        "dc": 15,
+        "successLossMultiplier": 0.5,
+        "failureLossMultiplier": 1
+      }
+    },
+    {
+      "id": "fallout.drug.voodoo",
+      "kind": "drug",
+      "name": "Voodoo",
+      "source": {
+        "section": "Voodoo",
+        "pdfPages": [
+          53
+        ],
+        "printedPages": [
+          6
+        ]
+      },
+      "price": 400,
+      "addictionChancePercent": null,
+      "description": "Dexterity +2, all rolls +2, and 1d8 temporary HP for half an hour. Then lose those temporary HP and take −2 Dexterity and −2 on all rolls for about an hour.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "all.rolls",
+          "value": 2
+        }
+      ],
+      "activeHours": 0.5,
+      "temporaryHpDice": "1d8",
+      "afterEffectHours": 1,
+      "afterEffects": [
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "all.rolls",
+          "value": -2
+        }
+      ]
+    },
+    {
+      "id": "fallout.table.5-1",
+      "kind": "table",
+      "name": "Table 5-1 · Conventional Handguns",
+      "source": {
+        "section": "Table 5-1 Conventional Handguns",
+        "pdfPages": [
+          62
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "columns": [
+        "weapon",
+        "damage",
+        "critical",
+        "damageType",
+        "rangeFeet",
+        "rate",
+        "magazine",
+        "size",
+        "weightLb",
+        "price"
+      ],
+      "rows": [
+        {
+          "weapon": "223 Pistol",
+          "damage": "2d8",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 40,
+          "rate": "S",
+          "magazine": "5 int (.223)",
+          "size": "Medium",
+          "weightLb": 7,
+          "price": 3500
+        },
+        {
+          "weapon": "Needler",
+          "damage": "1d4",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 40,
+          "rate": "S",
+          "magazine": "8 needles",
+          "size": "Small",
+          "weightLb": 4,
+          "price": 2200
+        },
+        {
+          "weapon": "Browning HP",
+          "damage": "2d6",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 40,
+          "rate": "S",
+          "magazine": "13 box (9mm)",
+          "size": "Medium",
+          "weightLb": 2,
+          "price": 2300
+        },
+        {
+          "weapon": "Calico M950",
+          "damage": "2d6",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 50,
+          "rate": "S",
+          "magazine": "50 box (9mm)",
+          "size": "Medium",
+          "weightLb": 3,
+          "price": 1800
+        },
+        {
+          "weapon": "Casull",
+          "damage": "2d8",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 40,
+          "rate": "S",
+          "magazine": "6 cyl (.44)",
+          "size": "Medium",
+          "weightLb": 4,
+          "price": 1200
+        },
+        {
+          "weapon": "Colt 6250",
+          "damage": "2d6",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 30,
+          "rate": "S",
+          "magazine": "12 box (10mm)",
+          "size": "Small",
+          "weightLb": 4,
+          "price": 250
+        },
+        {
+          "weapon": "Desert Eagle",
+          "damage": "2d8",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 40,
+          "rate": "S",
+          "magazine": "9 box (.44)",
+          "size": "Medium",
+          "weightLb": 4,
+          "price": 2750
+        },
+        {
+          "weapon": "HSI Mauser",
+          "damage": "2d6",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 30,
+          "rate": "S",
+          "magazine": "7 box (9mm)",
+          "size": "Medium",
+          "weightLb": 3,
+          "price": 1000
+        },
+        {
+          "weapon": "Sig Sauer 14mm",
+          "damage": "2d8-1",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 40,
+          "rate": "S",
+          "magazine": "6 box (14mm)",
+          "size": "Medium",
+          "weightLb": 5,
+          "price": 1100
+        },
+        {
+          "weapon": "Sig Sauer P220",
+          "damage": "2d6",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 30,
+          "rate": "S",
+          "magazine": "9 box (9mm)",
+          "size": "Medium",
+          "weightLb": 2,
+          "price": 900
+        },
+        {
+          "weapon": "S&W M29",
+          "damage": "2d8",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 30,
+          "rate": "S",
+          "magazine": "6 cyl (.44)",
+          "size": "Medium",
+          "weightLb": 4,
+          "price": 1300
+        }
+      ],
+      "notes": [
+        "Needler: applies an existing game poison effect as its payload.",
+        "SIG Sauer 14mm ignores 2 points of Defense and DR with the printed AP round.",
+        "Description on PDF 55 calls the Colt 6520, while table calls it 6250."
+      ],
+      "proficiency": "Personal Firearms Proficiency",
+      "priceSource": "Item entries on physical pages 54–62 where given."
+    },
+    {
+      "id": "fallout.table.5-2",
+      "kind": "table",
+      "name": "Table 5-2 · Conventional Longarms",
+      "source": {
+        "section": "Table 5-2 Conventional Longarms",
+        "pdfPages": [
+          63
+        ],
+        "printedPages": [
+          16
+        ]
+      },
+      "columns": [
+        "weapon",
+        "damage",
+        "critical",
+        "damageType",
+        "rangeFeet",
+        "rate",
+        "magazine",
+        "size",
+        "weightLb",
+        "price"
+      ],
+      "rows": [
+        {
+          "weapon": "AK112",
+          "damage": "2d8",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 70,
+          "rate": "S,A",
+          "magazine": "24 box (5mm)",
+          "size": "Large",
+          "weightLb": 9,
+          "price": 1300
+        },
+        {
+          "weapon": "BB Gun",
+          "damage": "1",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 60,
+          "rate": "Single",
+          "magazine": "100 int (BBs)",
+          "size": "Medium",
+          "weightLb": 3,
+          "price": 300
+        },
+        {
+          "weapon": "Calico Liberty",
+          "damage": "2d6",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 50,
+          "rate": "S,A",
+          "magazine": "50/100 box (9mm)",
+          "size": "Large",
+          "weightLb": 7,
+          "price": 3000
+        },
+        {
+          "weapon": "DKS-501",
+          "damage": "2d8",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 110,
+          "rate": "S",
+          "magazine": "6 box (.223)",
+          "size": "Large",
+          "weightLb": 8,
+          "price": 5000
+        },
+        {
+          "weapon": "XL70E3",
+          "damage": "2d8",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 80,
+          "rate": "S,A",
+          "magazine": "30 box (5.56mm)",
+          "size": "Large",
+          "weightLb": 11,
+          "price": 4000
+        },
+        {
+          "weapon": "FN FAL",
+          "damage": "2d10",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 90,
+          "rate": "S,A",
+          "magazine": "20 box (7.62mm)",
+          "size": "Large",
+          "weightLb": 11,
+          "price": 3500
+        },
+        {
+          "weapon": "FN P90c",
+          "damage": "2d8",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 70,
+          "rate": "S,A",
+          "magazine": "50 box (5.7mm)",
+          "size": "Large",
+          "weightLb": 8,
+          "price": 5000
+        },
+        {
+          "weapon": "HK CAWS",
+          "damage": "2d8",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 50,
+          "rate": "S,A",
+          "magazine": "10 box (12 ga.)",
+          "size": "Large",
+          "weightLb": 11,
+          "price": 3200
+        },
+        {
+          "weapon": "HK G11",
+          "damage": "2d8",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 80,
+          "rate": "S,A",
+          "magazine": "50 box (4.73 CL)",
+          "size": "Large",
+          "weightLb": 9,
+          "price": 6400
+        },
+        {
+          "weapon": "H&K MP9 SMG",
+          "damage": "2d6",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 40,
+          "rate": "S,A",
+          "magazine": "30 box (10mm)",
+          "size": "Medium",
+          "weightLb": 7,
+          "price": 1200
+        },
+        {
+          "weapon": "M1 Garand",
+          "damage": "2d8",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 90,
+          "rate": "S",
+          "magazine": "8 box (.30)",
+          "size": "Large",
+          "weightLb": 10,
+          "price": 1600
+        },
+        {
+          "weapon": "M14",
+          "damage": "2d8",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 80,
+          "rate": "S,A",
+          "magazine": "20 box (7.62mm)",
+          "size": "Large",
+          "weightLb": 11,
+          "price": 1100
+        },
+        {
+          "weapon": "M3A1",
+          "damage": "2d6",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 30,
+          "rate": "A",
+          "magazine": "30 box (.45)",
+          "size": "Medium",
+          "weightLb": 8,
+          "price": 1200
+        },
+        {
+          "weapon": "MP-38",
+          "damage": "2d6",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 40,
+          "rate": "S,A",
+          "magazine": "32 box (9mm)",
+          "size": "Large",
+          "weightLb": 9,
+          "price": 2200
+        },
+        {
+          "weapon": "Pancor Jackhammer",
+          "damage": "2d8",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 50,
+          "rate": "S,A",
+          "magazine": "10 box (12 ga.)",
+          "size": "Large",
+          "weightLb": 11,
+          "price": 3400
+        },
+        {
+          "weapon": "Pipe Rifle",
+          "damage": "2d6",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 60,
+          "rate": "Single",
+          "magazine": "1 int (10mm)",
+          "size": "Medium",
+          "weightLb": 7,
+          "price": null
+        },
+        {
+          "weapon": "Ruger ACF",
+          "damage": "2d8",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 40,
+          "rate": "S,A",
+          "magazine": "40 box (5.56mm)",
+          "size": "Large",
+          "weightLb": 8,
+          "price": 2500
+        },
+        {
+          "weapon": "Spear Gun",
+          "damage": "1d10",
+          "critical": "19-20",
+          "damageType": "Pierce",
+          "rangeFeet": 40,
+          "rate": "Single",
+          "magazine": "1 int (spear)",
+          "size": "Large",
+          "weightLb": 3,
+          "price": 1000
+        },
+        {
+          "weapon": "Sten Gun",
+          "damage": "2d6",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 40,
+          "rate": "S,A",
+          "magazine": "32 box (9mm)",
+          "size": "Medium",
+          "weightLb": 6,
+          "price": 1200
+        },
+        {
+          "weapon": "Thompson M1928",
+          "damage": "2d6",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 20,
+          "rate": "S,A",
+          "magazine": "50 box (.45)",
+          "size": "Large",
+          "weightLb": 10,
+          "price": 1800
+        },
+        {
+          "weapon": "Walther MPL",
+          "damage": "2d6",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 50,
+          "rate": "S,A",
+          "magazine": "32 box (9mm)",
+          "size": "Large",
+          "weightLb": 7,
+          "price": 2100
+        },
+        {
+          "weapon": "Winchester City Killer",
+          "damage": "2d8",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 40,
+          "rate": "S,A",
+          "magazine": "10 int (12 ga.)",
+          "size": "Medium",
+          "weightLb": 11,
+          "price": 3000
+        }
+      ],
+      "notes": [
+        "AK112 uses 5mm in the table and 5.56mm in prose on PDF 55."
+      ],
+      "proficiency": "Personal Firearms Proficiency",
+      "priceSource": "Item entries on physical pages 54–62 where given."
+    },
+    {
+      "id": "fallout.table.5-3",
+      "kind": "table",
+      "name": "Table 5-3 · Miniguns",
+      "source": {
+        "section": "Table 5-3 Miniguns",
+        "pdfPages": [
+          63
+        ],
+        "printedPages": [
+          16
+        ]
+      },
+      "columns": [
+        "weapon",
+        "damage",
+        "critical",
+        "damageType",
+        "rangeFeet",
+        "rate",
+        "magazine",
+        "size",
+        "weightLb",
+        "price"
+      ],
+      "rows": [
+        {
+          "weapon": "Vindicator",
+          "damage": "2d10",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 110,
+          "rate": "A",
+          "magazine": "100 box (4.73 CL)",
+          "size": "Huge",
+          "weightLb": 30,
+          "price": 16000
+        },
+        {
+          "weapon": "HK L30",
+          "damage": "3d8",
+          "critical": "20",
+          "damageType": "Las",
+          "rangeFeet": 100,
+          "rate": "A",
+          "magazine": "30 MFC",
+          "size": "Huge",
+          "weightLb": 29,
+          "price": 8000
+        },
+        {
+          "weapon": "MEC Gatling",
+          "damage": "3d10+5",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 100,
+          "rate": "A",
+          "magazine": "120 box (2mm EC)",
+          "size": "Huge",
+          "weightLb": 35,
+          "price": 30000
+        },
+        {
+          "weapon": "Avenger",
+          "damage": "2d8",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 110,
+          "rate": "A",
+          "magazine": "120 box (5mm)",
+          "size": "Huge",
+          "weightLb": 30,
+          "price": 6000
+        },
+        {
+          "weapon": "Rockwell CZ 53",
+          "damage": "2d8",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 90,
+          "rate": "A",
+          "magazine": "120 box (5mm)",
+          "size": "Huge",
+          "weightLb": 28,
+          "price": 4000
+        }
+      ],
+      "notes": [
+        "Gauss footnote: +1 attacks against natural, medium, heavy or powered armor, and ignore 7 DR."
+      ],
+      "proficiency": "Exotic Weapon Proficiency (minigun or energy weapon)",
+      "priceSource": "Item entries on physical pages 54–62 where given."
+    },
+    {
+      "id": "fallout.table.5-4",
+      "kind": "table",
+      "name": "Table 5-4 · Machine Guns",
+      "source": {
+        "section": "Table 5-4 Machine Guns",
+        "pdfPages": [
+          64
+        ],
+        "printedPages": [
+          17
+        ]
+      },
+      "columns": [
+        "weapon",
+        "damage",
+        "critical",
+        "damageType",
+        "rangeFeet",
+        "rate",
+        "magazine",
+        "size",
+        "weightLb",
+        "price"
+      ],
+      "rows": [
+        {
+          "weapon": "Bozar (LMG)",
+          "damage": "2d8",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 80,
+          "rate": "A",
+          "magazine": "30 box (.223)",
+          "size": "Huge",
+          "weightLb": 20,
+          "price": 5000
+        },
+        {
+          "weapon": "Bren Gun (MMG)",
+          "damage": "2d8",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 70,
+          "rate": "A",
+          "magazine": "30 box (.303)",
+          "size": "Huge",
+          "weightLb": 22,
+          "price": 3000
+        },
+        {
+          "weapon": "B.A.R. (MMG)",
+          "damage": "2d8",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 80,
+          "rate": "A",
+          "magazine": "20 box (.30cal)",
+          "size": "Large",
+          "weightLb": 20,
+          "price": 2750
+        },
+        {
+          "weapon": "M249 SAW (LMG)",
+          "damage": "2d8",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 100,
+          "rate": "A",
+          "magazine": "200 box (5.56mm)",
+          "size": "Large",
+          "weightLb": 15,
+          "price": 2300
+        }
+      ],
+      "notes": [],
+      "proficiency": "Exotic Firearms Proficiency",
+      "priceSource": "Item entries on physical pages 54–62 where given."
+    },
+    {
+      "id": "fallout.table.5-5",
+      "kind": "table",
+      "name": "Table 5-5 · Energy Handguns",
+      "source": {
+        "section": "Table 5-5 Energy Handguns",
+        "pdfPages": [
+          64
+        ],
+        "printedPages": [
+          17
+        ]
+      },
+      "columns": [
+        "weapon",
+        "damage",
+        "critical",
+        "damageType",
+        "rangeFeet",
+        "rate",
+        "magazine",
+        "size",
+        "weightLb",
+        "price"
+      ],
+      "rows": [
+        {
+          "weapon": "Wattz 1000",
+          "damage": "3d6+1",
+          "critical": "20",
+          "damageType": "Las",
+          "rangeFeet": 60,
+          "rate": "S",
+          "magazine": "12 SEC",
+          "size": "Small",
+          "weightLb": 5,
+          "price": 2000
+        },
+        {
+          "weapon": "Magneto",
+          "damage": "3d6+1",
+          "critical": "20",
+          "damageType": "Las",
+          "rangeFeet": 60,
+          "rate": "S",
+          "magazine": "12 SEC",
+          "size": "Small",
+          "weightLb": 4,
+          "price": 2000
+        },
+        {
+          "weapon": "Glock 86",
+          "damage": "3d6+2",
+          "critical": "20",
+          "damageType": "En",
+          "rangeFeet": 30,
+          "rate": "S",
+          "magazine": "16 SEC",
+          "size": "Small",
+          "weightLb": 4,
+          "price": 3000
+        },
+        {
+          "weapon": "Glock 86 Expanded Capacity",
+          "damage": "3d6+2",
+          "critical": "20",
+          "damageType": "En",
+          "rangeFeet": 30,
+          "rate": "S",
+          "magazine": "32 SEC",
+          "size": "Small",
+          "weightLb": 5,
+          "price": 3500
+        },
+        {
+          "weapon": "YK32",
+          "damage": "3d8",
+          "critical": "(18) 20",
+          "damageType": "En",
+          "rangeFeet": 50,
+          "rate": "S",
+          "magazine": "5 SEC",
+          "size": "Small",
+          "weightLb": 5,
+          "price": 5000
+        },
+        {
+          "weapon": "PPK 12",
+          "damage": "3d6+5",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 60,
+          "rate": "S",
+          "magazine": "12 (EC 2mm)",
+          "size": "Small",
+          "weightLb": 5,
+          "price": 6000
+        },
+        {
+          "weapon": "Alien Blaster",
+          "damage": "3d10+3",
+          "critical": "20",
+          "damageType": "En",
+          "rangeFeet": 30,
+          "rate": "S",
+          "magazine": "30 SEC",
+          "size": "Small",
+          "weightLb": 5,
+          "price": null
+        },
+        {
+          "weapon": "Solar Scorcher",
+          "damage": "3d8",
+          "critical": "20",
+          "damageType": "En",
+          "rangeFeet": 30,
+          "rate": "S",
+          "magazine": "6 (solar)",
+          "size": "Small",
+          "weightLb": 10,
+          "price": null
+        },
+        {
+          "weapon": "Spasm Gun",
+          "damage": "2d6",
+          "critical": "20",
+          "damageType": "Elec",
+          "rangeFeet": 20,
+          "rate": "Single",
+          "magazine": "20 SEC",
+          "size": "Small",
+          "weightLb": 5,
+          "price": null
+        }
+      ],
+      "notes": [
+        "Laser: ignore 3 DR. Magneto ignores 5 instead. Plasma: ignore 6 DR. Pulse: against electronics threat 18–20 and +1 damage die. Gauss: +1 versus natural, medium, heavy or powered armor and ignores 7 DR. Spasm Gun: Fort DC 15 on hit or paralysis for 1d6 rounds. Its prose says knocked out for 1d6 rounds. Solar Scorcher recharges in 30 seconds of game sunlight."
+      ],
+      "proficiency": "Exotic Weapons Proficiency (energy weapon)",
+      "priceSource": "Item entries on physical pages 54–62 where given."
+    },
+    {
+      "id": "fallout.table.5-6",
+      "kind": "table",
+      "name": "Table 5-6 · Energy Longarms",
+      "source": {
+        "section": "Table 5-6 Energy Longarms",
+        "pdfPages": [
+          65
+        ],
+        "printedPages": [
+          18
+        ]
+      },
+      "columns": [
+        "weapon",
+        "damage",
+        "critical",
+        "damageType",
+        "rangeFeet",
+        "rate",
+        "magazine",
+        "size",
+        "weightLb",
+        "price"
+      ],
+      "rows": [
+        {
+          "weapon": "Wattz 2000",
+          "damage": "3d8+2",
+          "critical": "20",
+          "damageType": "Las",
+          "rangeFeet": 100,
+          "rate": "S",
+          "magazine": "12 MFC",
+          "size": "Large",
+          "weightLb": 17,
+          "price": 6000
+        },
+        {
+          "weapon": "Wattz 2000 Expanded Capacity",
+          "damage": "3d8+2",
+          "critical": "20",
+          "damageType": "Las",
+          "rangeFeet": 100,
+          "rate": "S",
+          "magazine": "12 SEC*",
+          "size": "Large",
+          "weightLb": 17,
+          "price": 6500
+        },
+        {
+          "weapon": "P94",
+          "damage": "3d10+2",
+          "critical": "20",
+          "damageType": "En",
+          "rangeFeet": 60,
+          "rate": "S",
+          "magazine": "10 MFC",
+          "size": "Large",
+          "weightLb": 12,
+          "price": 10000
+        },
+        {
+          "weapon": "Turbo",
+          "damage": "3d10+4",
+          "critical": "20",
+          "damageType": "En",
+          "rangeFeet": 60,
+          "rate": "S",
+          "magazine": "10 MFC",
+          "size": "Large",
+          "weightLb": 19,
+          "price": 11000
+        },
+        {
+          "weapon": "YK42B",
+          "damage": "3d12",
+          "critical": "(18) 20",
+          "damageType": "En",
+          "rangeFeet": 70,
+          "rate": "S",
+          "magazine": "12 MFC",
+          "size": "Large",
+          "weightLb": 9,
+          "price": 10000
+        },
+        {
+          "weapon": "M72",
+          "damage": "3d10+5",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 130,
+          "rate": "S",
+          "magazine": "20 (EC 2mm)",
+          "size": "Large",
+          "weightLb": 9,
+          "price": 12000
+        }
+      ],
+      "notes": [
+        "Laser ignores 3 DR. Plasma ignores 6 DR. Pulse against electronics threatens 18–20 and adds one damage die. Gauss gets +1 against natural, medium, heavy or powered armor and ignores 7 DR.",
+        "Expanded Wattz has a maximum 24 shots per full charge. Prose mentions MFC; its table shows SEC."
+      ],
+      "proficiency": "Exotic Weapons Proficiency (energy weapon)",
+      "priceSource": "Item entries on physical pages 54–62 where given."
+    },
+    {
+      "id": "fallout.table.5-7",
+      "kind": "table",
+      "name": "Table 5-7 · Other Ranged Weapons",
+      "source": {
+        "section": "Table 5-7 Other Ranged Weapons",
+        "pdfPages": [
+          65
+        ],
+        "printedPages": [
+          18
+        ]
+      },
+      "columns": [
+        "weapon",
+        "damage",
+        "critical",
+        "damageType",
+        "rangeFeet",
+        "rate",
+        "magazine",
+        "size",
+        "weightLb",
+        "price"
+      ],
+      "rows": [
+        {
+          "weapon": "Acid Sprayer",
+          "damage": null,
+          "critical": "20",
+          "damageType": "Acid",
+          "rangeFeet": 10,
+          "rate": "S",
+          "magazine": "15 Acid",
+          "size": "Medium",
+          "weightLb": 15,
+          "price": 1900
+        },
+        {
+          "weapon": "Flambe 450",
+          "damage": "3d6+2",
+          "critical": null,
+          "damageType": "Fire",
+          "rangeFeet": null,
+          "rate": "Single",
+          "magazine": "10 int (fuel)",
+          "size": "Large",
+          "weightLb": 28,
+          "price": 2000
+        },
+        {
+          "weapon": "Improved Flamer",
+          "damage": "3d6",
+          "critical": null,
+          "damageType": "Fire",
+          "rangeFeet": null,
+          "rate": "Single",
+          "magazine": "10 int (fuel)",
+          "size": "Large",
+          "weightLb": 29,
+          "price": 2500
+        },
+        {
+          "weapon": "Hand-held Flamer",
+          "damage": "2d6",
+          "critical": null,
+          "damageType": "Fire",
+          "rangeFeet": null,
+          "rate": "Single",
+          "magazine": "3 int (fuel)",
+          "size": "Medium",
+          "weightLb": 10,
+          "price": 3000
+        }
+      ],
+      "notes": [
+        "Acid Sprayer: 1d6 on hit, 1d6+2 against robots, and 1 to other targets in the 5-foot area. Flamer entries reference printed Player’s Guide page 102. Improved Flamer treats target Defense as 3 lower. Hand-held Flamer’s detailed game effect uses 1d6 per damage event, Reflex DC 15 half, and a separate item-container rule (hardness 2, HP 2, 4d6 bearer/2d6 adjacent at 0 HP)."
+      ],
+      "proficiency": "None",
+      "priceSource": "Item entries on physical pages 54–62 where given."
+    },
+    {
+      "id": "fallout.table.5-8",
+      "kind": "table",
+      "name": "Table 5-8 · Unarmed Melee Weapons",
+      "source": {
+        "section": "Table 5-8 Unarmed Melee Weapons",
+        "pdfPages": [
+          65
+        ],
+        "printedPages": [
+          18
+        ]
+      },
+      "columns": [
+        "weapon",
+        "damage",
+        "critical",
+        "damageType",
+        "rangeFeet",
+        "rate",
+        "magazine",
+        "size",
+        "weightLb",
+        "price"
+      ],
+      "rows": [
+        {
+          "weapon": "Clawed Glove",
+          "damage": "+1d8-1",
+          "critical": "20",
+          "damageType": "Slash",
+          "rangeFeet": null,
+          "rate": null,
+          "magazine": null,
+          "size": "Small",
+          "weightLb": 3,
+          "price": 1000
+        },
+        {
+          "weapon": "Lacerators",
+          "damage": "+1d6",
+          "critical": "20",
+          "damageType": "Slash",
+          "rangeFeet": null,
+          "rate": null,
+          "magazine": null,
+          "size": "Small",
+          "weightLb": 2,
+          "price": 100
+        },
+        {
+          "weapon": "Mace Glove",
+          "damage": "+1d6",
+          "critical": "20",
+          "damageType": "Bludg",
+          "rangeFeet": null,
+          "rate": null,
+          "magazine": null,
+          "size": "Small",
+          "weightLb": 5,
+          "price": 150
+        },
+        {
+          "weapon": "Sapper",
+          "damage": "+1d3",
+          "critical": "20",
+          "damageType": "Bludg",
+          "rangeFeet": null,
+          "rate": null,
+          "magazine": null,
+          "size": "Small",
+          "weightLb": 4,
+          "price": 80
+        },
+        {
+          "weapon": "Shredders",
+          "damage": "+1d4",
+          "critical": "20",
+          "damageType": "Slash",
+          "rangeFeet": null,
+          "rate": null,
+          "magazine": null,
+          "size": "Small",
+          "weightLb": 2,
+          "price": 90
+        },
+        {
+          "weapon": "Tiger Claw",
+          "damage": "+1d2",
+          "critical": "20",
+          "damageType": "Slash",
+          "rangeFeet": null,
+          "rate": null,
+          "magazine": null,
+          "size": "Small",
+          "weightLb": 1,
+          "price": 75
+        }
+      ],
+      "notes": [
+        "All count as unarmed and add their damage to normal unarmed damage. The Sapper does nonlethal damage. Others can deal lethal damage. Tiger Claw also gives +1 circumstance to climbing walls."
+      ],
+      "proficiency": "Simple Weapons Proficiency",
+      "priceSource": "Item entries on physical pages 54–62 where given."
+    },
+    {
+      "id": "fallout.table.5-9",
+      "kind": "table",
+      "name": "Table 5-9 · Melee Weapons",
+      "source": {
+        "section": "Table 5-9 Melee Weapons",
+        "pdfPages": [
+          66
+        ],
+        "printedPages": [
+          19
+        ]
+      },
+      "columns": [
+        "weapon",
+        "damage",
+        "critical",
+        "damageType",
+        "rangeFeet",
+        "rate",
+        "magazine",
+        "size",
+        "weightLb",
+        "price"
+      ],
+      "rows": [
+        {
+          "weapon": "Deco Filament",
+          "damage": "2d4+1",
+          "critical": "19-20",
+          "damageType": "Slash",
+          "rangeFeet": null,
+          "rate": null,
+          "magazine": null,
+          "size": "Small",
+          "weightLb": 1,
+          "price": 2000
+        },
+        {
+          "weapon": "Micro Sledge",
+          "damage": "2d4",
+          "critical": "20",
+          "damageType": "Bludg",
+          "rangeFeet": null,
+          "rate": null,
+          "magazine": null,
+          "size": "Medium",
+          "weightLb": 8,
+          "price": 500
+        },
+        {
+          "weapon": "Super Sledge",
+          "damage": "3d6",
+          "critical": "20",
+          "damageType": "Bludg",
+          "rangeFeet": null,
+          "rate": null,
+          "magazine": null,
+          "size": "Large",
+          "weightLb": 15,
+          "price": 2000
+        }
+      ],
+      "notes": [
+        "Deco Filament is masterwork and grants +1 on attacks."
+      ],
+      "proficiency": "Simple Weapons Proficiency",
+      "priceSource": "Item entries on physical pages 54–62 where given."
+    },
+    {
+      "id": "fallout.table.5-10",
+      "kind": "table",
+      "name": "Table 5-10 · Powered Melee Weapons",
+      "source": {
+        "section": "Table 5-10 Powered Melee Weapons",
+        "pdfPages": [
+          66
+        ],
+        "printedPages": [
+          19
+        ]
+      },
+      "columns": [
+        "weapon",
+        "damage",
+        "critical",
+        "damageType",
+        "rangeFeet",
+        "rate",
+        "magazine",
+        "size",
+        "weightLb",
+        "price"
+      ],
+      "rows": [
+        {
+          "weapon": "Cattle Prod",
+          "damage": "2d6",
+          "critical": "20",
+          "damageType": "Elec",
+          "rangeFeet": null,
+          "rate": null,
+          "magazine": "20 SEC",
+          "size": "Medium",
+          "weightLb": 3,
+          "price": 250
+        },
+        {
+          "weapon": "Super Cattle Prod",
+          "damage": "2d6+3",
+          "critical": "20",
+          "damageType": "Elec",
+          "rangeFeet": null,
+          "rate": null,
+          "magazine": "20 SEC",
+          "size": "Medium",
+          "weightLb": 3,
+          "price": 350
+        },
+        {
+          "weapon": "Impact Glove",
+          "damage": "+1d6+2",
+          "critical": "20",
+          "damageType": "Bludg",
+          "rangeFeet": null,
+          "rate": null,
+          "magazine": null,
+          "size": "Small",
+          "weightLb": 9,
+          "price": 900
+        },
+        {
+          "weapon": "Power Fist",
+          "damage": "+3d6",
+          "critical": "20",
+          "damageType": "Bludg",
+          "rangeFeet": null,
+          "rate": null,
+          "magazine": "30 SEC",
+          "size": "Small",
+          "weightLb": 4,
+          "price": 2500
+        },
+        {
+          "weapon": "Enhanced Power Fist",
+          "damage": "+3d6+2",
+          "critical": "20",
+          "damageType": "Bludg",
+          "rangeFeet": null,
+          "rate": null,
+          "magazine": "20 SEC",
+          "size": "Small",
+          "weightLb": 4,
+          "price": 3000
+        },
+        {
+          "weapon": "Punch Gun",
+          "damage": "+2d8",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": null,
+          "rate": "Single",
+          "magazine": "1 int (12 ga.)",
+          "size": "Small",
+          "weightLb": 7,
+          "price": 600
+        },
+        {
+          "weapon": "Ripper",
+          "damage": "3d6",
+          "critical": "20",
+          "damageType": "Slash",
+          "rangeFeet": null,
+          "rate": null,
+          "magazine": "25 SEC",
+          "size": "Small",
+          "weightLb": 3,
+          "price": 1750
+        }
+      ],
+      "notes": [
+        "Impact Glove, both Power Fists and Punch Gun are unarmed adds, normally allowing lethal damage. Punch Gun’s game range is melee only. Ripper uses one charge per swing."
+      ],
+      "proficiency": "Powered Melee Weapon Proficiency",
+      "priceSource": "Item entries on physical pages 54–62 where given."
+    },
+    {
+      "id": "fallout.table.5-11",
+      "kind": "table",
+      "name": "Table 5-11 · Explosives",
+      "source": {
+        "section": "Table 5-11 Explosives",
+        "pdfPages": [
+          66
+        ],
+        "printedPages": [
+          19
+        ]
+      },
+      "columns": [
+        "weapon",
+        "damage",
+        "damageType",
+        "areaFeet",
+        "reflexDC",
+        "rangeFeet",
+        "size",
+        "weightLb",
+        "price"
+      ],
+      "rows": [
+        {
+          "weapon": "40mm Grenade",
+          "damage": "3d6",
+          "damageType": "Slash",
+          "areaFeet": 10,
+          "reflexDC": 15,
+          "rangeFeet": null,
+          "size": "Small",
+          "weightLb": 1,
+          "price": null
+        },
+        {
+          "weapon": "Acid",
+          "damage": "2d6",
+          "damageType": "Acid",
+          "areaFeet": 10,
+          "reflexDC": 15,
+          "rangeFeet": 10,
+          "size": "Small",
+          "weightLb": 3,
+          "price": 300
+        },
+        {
+          "weapon": "Boom Bugs",
+          "damage": "2d6",
+          "damageType": "Fire",
+          "areaFeet": 5,
+          "reflexDC": 10,
+          "rangeFeet": 10,
+          "size": "Small",
+          "weightLb": 2,
+          "price": 100
+        },
+        {
+          "weapon": "Incendiary",
+          "damage": "3d6",
+          "damageType": "Fire",
+          "areaFeet": 20,
+          "reflexDC": 15,
+          "rangeFeet": 10,
+          "size": "Small",
+          "weightLb": 3,
+          "price": 350
+        },
+        {
+          "weapon": "Powder Bag",
+          "damage": "1d6",
+          "damageType": null,
+          "areaFeet": 5,
+          "reflexDC": 15,
+          "rangeFeet": 10,
+          "size": "Small",
+          "weightLb": 1,
+          "price": 30
+        },
+        {
+          "weapon": "Plasma",
+          "damage": "5d6",
+          "damageType": "En",
+          "areaFeet": 20,
+          "reflexDC": 15,
+          "rangeFeet": 10,
+          "size": "Small",
+          "weightLb": 1,
+          "price": 300
+        },
+        {
+          "weapon": "Pulse",
+          "damage": "5d6",
+          "damageType": "En",
+          "areaFeet": 20,
+          "reflexDC": 18,
+          "rangeFeet": 10,
+          "size": "Small",
+          "weightLb": 1,
+          "price": 250
+        }
+      ],
+      "notes": [
+        "Acid adds 1d6 per round for 1d6 rounds or until removed in-game. Incendiary note says initial 2d6 then 1d6 until Reflex DC 15 succeeds, conflicting with 3d6 table value. Powder Bag requires Fort DC 15 or stun 1d4 rounds. Pulse harms electronics only."
+      ]
+    },
+    {
+      "id": "fallout.table.5-12",
+      "kind": "table",
+      "name": "Table 5-12 · Traps and Landmines",
+      "source": {
+        "section": "Table 5-12 Traps and Landmines",
+        "pdfPages": [
+          67
+        ],
+        "printedPages": [
+          20
+        ]
+      },
+      "columns": [
+        "weapon",
+        "damage",
+        "damageType",
+        "areaFeet",
+        "reflexDC",
+        "rangeFeet",
+        "size",
+        "weightLb",
+        "price"
+      ],
+      "rows": [
+        {
+          "weapon": "Claymore",
+          "damage": "6d6",
+          "damageType": null,
+          "areaFeet": 100,
+          "reflexDC": 25,
+          "rangeFeet": null,
+          "size": "Small",
+          "weightLb": 2,
+          "price": 1000
+        },
+        {
+          "weapon": "Explosive Trap",
+          "damage": "4d6",
+          "damageType": "Slash",
+          "areaFeet": 20,
+          "reflexDC": 15,
+          "rangeFeet": null,
+          "size": "Small",
+          "weightLb": 2,
+          "price": 600
+        },
+        {
+          "weapon": "EMP Trap",
+          "damage": "6d6",
+          "damageType": "Elec",
+          "areaFeet": 10,
+          "reflexDC": 20,
+          "rangeFeet": null,
+          "size": "Small",
+          "weightLb": 3,
+          "price": 1500
+        },
+        {
+          "weapon": "Gas Trap",
+          "damage": null,
+          "damageType": null,
+          "areaFeet": 10,
+          "reflexDC": null,
+          "rangeFeet": null,
+          "size": "Small",
+          "weightLb": 1,
+          "price": 300
+        },
+        {
+          "weapon": "T06 Acid",
+          "damage": "4d6",
+          "damageType": "Acid",
+          "areaFeet": 10,
+          "reflexDC": 20,
+          "rangeFeet": null,
+          "size": "Small",
+          "weightLb": 1,
+          "price": 1500
+        },
+        {
+          "weapon": "T45SE",
+          "damage": "6d6",
+          "damageType": "Conc",
+          "areaFeet": 10,
+          "reflexDC": 20,
+          "rangeFeet": null,
+          "size": "Small",
+          "weightLb": 3,
+          "price": 1250
+        }
+      ],
+      "notes": [
+        "Claymore abstract game damage: 6d6 in the cone, 2d6 outside the cone but inside the burst, Reflex halves. EMP deals 1d6 to living targets. Gas Trap uses the selected Core game poison. T06 Acid adds 1d6 for 1d6 rounds or until removed in-game. Footnote 4 gives 10 ignored hardness/DR without a table row marker. T45SE ignores 5 hardness/DR. T45LE is described on PDF 62 (price 1500) without its own table row."
+      ]
+    },
+    {
+      "id": "fallout.table.5-13",
+      "kind": "table",
+      "name": "Table 5-13 · Ammunition Types",
+      "source": {
+        "section": "Table 5-13 Ammunition Types",
+        "pdfPages": [
+          69,
+          70
+        ],
+        "printedPages": [
+          22,
+          23
+        ]
+      },
+      "columns": [
+        "ammunition",
+        "variant",
+        "quantity",
+        "price",
+        "weightLb",
+        "damage"
+      ],
+      "rows": [
+        {
+          "ammunition": ".223",
+          "variant": "FMJ",
+          "quantity": 20,
+          "price": 110,
+          "weightLb": 2,
+          "damage": "2d8"
+        },
+        {
+          "ammunition": ".30 cal",
+          "variant": null,
+          "quantity": 20,
+          "price": 230,
+          "weightLb": 1,
+          "damage": "2d8"
+        },
+        {
+          "ammunition": ".303 cal",
+          "variant": null,
+          "quantity": 20,
+          "price": 220,
+          "weightLb": 1,
+          "damage": "2d8"
+        },
+        {
+          "ammunition": ".44 Magnum",
+          "variant": "FMJ",
+          "quantity": 20,
+          "price": 200,
+          "weightLb": 1,
+          "damage": "2d8"
+        },
+        {
+          "ammunition": ".44 Magnum",
+          "variant": "JHP",
+          "quantity": 20,
+          "price": 200,
+          "weightLb": 1,
+          "damage": "2d8+1"
+        },
+        {
+          "ammunition": ".45",
+          "variant": null,
+          "quantity": 20,
+          "price": 110,
+          "weightLb": 1,
+          "damage": "2d6"
+        },
+        {
+          "ammunition": ".50",
+          "variant": null,
+          "quantity": 20,
+          "price": 900,
+          "weightLb": 4,
+          "damage": "2d12"
+        },
+        {
+          "ammunition": ".50 Depleted Uranium",
+          "variant": null,
+          "quantity": 20,
+          "price": 1200,
+          "weightLb": 4,
+          "damage": "2d12+2"
+        },
+        {
+          "ammunition": "2mm EC",
+          "variant": null,
+          "quantity": 20,
+          "price": 800,
+          "weightLb": 1,
+          "damage": "3d6/10+5"
+        },
+        {
+          "ammunition": "4.73mm Caseless",
+          "variant": null,
+          "quantity": 20,
+          "price": 650,
+          "weightLb": 1,
+          "damage": "2d8"
+        },
+        {
+          "ammunition": "5mm",
+          "variant": "AP",
+          "quantity": 20,
+          "price": 110,
+          "weightLb": 1,
+          "damage": "2d4-1"
+        },
+        {
+          "ammunition": "5mm",
+          "variant": "JHP",
+          "quantity": 20,
+          "price": 110,
+          "weightLb": 1,
+          "damage": "2d4+1"
+        },
+        {
+          "ammunition": "5.56mm",
+          "variant": null,
+          "quantity": 20,
+          "price": 110,
+          "weightLb": 1,
+          "damage": "2d8"
+        },
+        {
+          "ammunition": "5.7mm",
+          "variant": null,
+          "quantity": 20,
+          "price": 200,
+          "weightLb": 1,
+          "damage": "2d8"
+        },
+        {
+          "ammunition": "7.62mm",
+          "variant": null,
+          "quantity": 20,
+          "price": 200,
+          "weightLb": 1,
+          "damage": "2d8"
+        },
+        {
+          "ammunition": "9mm",
+          "variant": "Ball",
+          "quantity": 20,
+          "price": 100,
+          "weightLb": 2,
+          "damage": "2d6"
+        },
+        {
+          "ammunition": "10mm",
+          "variant": "JHP",
+          "quantity": 20,
+          "price": 100,
+          "weightLb": 2,
+          "damage": "2d6+1"
+        },
+        {
+          "ammunition": "12 ga.",
+          "variant": null,
+          "quantity": 20,
+          "price": 200,
+          "weightLb": 1,
+          "damage": "2d8"
+        },
+        {
+          "ammunition": "12 ga.",
+          "variant": "Slug",
+          "quantity": 20,
+          "price": 300,
+          "weightLb": 1,
+          "damage": "2d8"
+        },
+        {
+          "ammunition": "12 ga.",
+          "variant": "EM",
+          "quantity": 20,
+          "price": 770,
+          "weightLb": 1,
+          "damage": "2d8"
+        },
+        {
+          "ammunition": "12 ga.",
+          "variant": "Flechette",
+          "quantity": 20,
+          "price": 360,
+          "weightLb": 1,
+          "damage": "2d8 (+2)"
+        },
+        {
+          "ammunition": "14mm",
+          "variant": "AP",
+          "quantity": 20,
+          "price": 370,
+          "weightLb": 1,
+          "damage": "2d10-1"
+        },
+        {
+          "ammunition": "30.06 cal",
+          "variant": null,
+          "quantity": 20,
+          "price": 440,
+          "weightLb": 1,
+          "damage": "2d8"
+        },
+        {
+          "ammunition": "40mm grenade",
+          "variant": null,
+          "quantity": 1,
+          "price": 700,
+          "weightLb": 1,
+          "damage": "3d6"
+        },
+        {
+          "ammunition": "BBs",
+          "variant": null,
+          "quantity": 100,
+          "price": 20,
+          "weightLb": 2,
+          "damage": "1"
+        },
+        {
+          "ammunition": "Flamer Fuel (1 tank)",
+          "variant": null,
+          "quantity": 5,
+          "price": 340,
+          "weightLb": 10,
+          "damage": "3d6"
+        },
+        {
+          "ammunition": "Flamer Fuel MkII (1 tank)",
+          "variant": null,
+          "quantity": 5,
+          "price": 540,
+          "weightLb": 10,
+          "damage": "3d6"
+        },
+        {
+          "ammunition": "HCL (1 tank)",
+          "variant": null,
+          "quantity": 20,
+          "price": 660,
+          "weightLb": 1,
+          "damage": "1d6"
+        },
+        {
+          "ammunition": "Micro Fusion Cell (1 cell)",
+          "variant": null,
+          "quantity": 50,
+          "price": 1140,
+          "weightLb": 5,
+          "damage": "Per weapon"
+        },
+        {
+          "ammunition": "Needler cartridge",
+          "variant": null,
+          "quantity": 20,
+          "price": 340,
+          "weightLb": 1,
+          "damage": "1d4+payload"
+        },
+        {
+          "ammunition": "Needler cartridge",
+          "variant": "AP",
+          "quantity": 20,
+          "price": 400,
+          "weightLb": 1,
+          "damage": "1d4+payload"
+        },
+        {
+          "ammunition": "Rocket",
+          "variant": "Explosive",
+          "quantity": 1,
+          "price": 1200,
+          "weightLb": 3,
+          "damage": "10d6"
+        },
+        {
+          "ammunition": "Rocket",
+          "variant": "AP",
+          "quantity": 1,
+          "price": 1300,
+          "weightLb": 3,
+          "damage": "10d6"
+        },
+        {
+          "ammunition": "Rocket",
+          "variant": "EM",
+          "quantity": 1,
+          "price": 2000,
+          "weightLb": 3,
+          "damage": "10d6"
+        },
+        {
+          "ammunition": "Small Energy Cell (1 cell)",
+          "variant": null,
+          "quantity": 40,
+          "price": 800,
+          "weightLb": 3,
+          "damage": "Per weapon"
+        }
+      ],
+      "notes": [
+        "The 2mm EC damage expression is printed as 3d6/10+5. Resolve per weapon. 14mm damage conflicts with the handgun table. No generic precedence inferred."
+      ]
+    },
+    {
+      "id": "fallout.table.5-14",
+      "kind": "table",
+      "name": "Table 5-14 · Firearm Modification",
+      "source": {
+        "section": "Table 5-14 Firearm Modification",
+        "pdfPages": [
+          70
+        ],
+        "printedPages": [
+          23
+        ]
+      },
+      "columns": [
+        "category",
+        "cost",
+        "weeks",
+        "dc"
+      ],
+      "rows": [
+        {
+          "category": "Handgun",
+          "cost": "Weapon cost",
+          "weeks": 1,
+          "dc": 25
+        },
+        {
+          "category": "Long arm",
+          "cost": "Weapon cost",
+          "weeks": 1,
+          "dc": 20
+        }
+      ],
+      "notes": [
+        "This is a game check for adapting item size to a super mutant. Longarm prose quotes 75% of weapon cost instead."
+      ]
+    },
+    {
+      "id": "fallout.table.5-16",
+      "kind": "table",
+      "name": "Table 5-16 · Reloading game Craft checks",
+      "source": {
+        "section": "Table 5-16 Reloading game Craft checks",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          24
+        ]
+      },
+      "columns": [
+        "component",
+        "gameSkill",
+        "dc",
+        "hours",
+        "quantity",
+        "failurePercent"
+      ],
+      "rows": [
+        {
+          "component": "Cartridge",
+          "gameSkill": "Craft (mechanical)",
+          "dc": 20,
+          "hours": 1,
+          "quantity": "50 rounds",
+          "failurePercent": 5
+        },
+        {
+          "component": "Shotgun Shell",
+          "gameSkill": "Craft (mechanical)",
+          "dc": 20,
+          "hours": 1,
+          "quantity": "30 rounds",
+          "failurePercent": 5
+        },
+        {
+          "component": "Rim-fire Cartridge",
+          "gameSkill": "Craft (mechanical)",
+          "dc": 25,
+          "hours": 1,
+          "quantity": "50 rounds",
+          "failurePercent": 25
+        },
+        {
+          "component": "Bullet",
+          "gameSkill": "Craft (mechanical)",
+          "dc": 25,
+          "hours": 1,
+          "quantity": "10 bullets",
+          "failurePercent": 10
+        },
+        {
+          "component": "Shot/Slug/Flechette",
+          "gameSkill": "Craft (mechanical)",
+          "dc": 20,
+          "hours": 1,
+          "quantity": "20 loads",
+          "failurePercent": 5
+        },
+        {
+          "component": "EM shot",
+          "gameSkill": "Craft (electronic)",
+          "dc": 25,
+          "hours": 1,
+          "quantity": "5 loads",
+          "failurePercent": 10
+        },
+        {
+          "component": "Casing: Cartridge",
+          "gameSkill": "Craft (mechanical)",
+          "dc": 25,
+          "hours": 1,
+          "quantity": "25 cases",
+          "failurePercent": 5
+        },
+        {
+          "component": "Casing: Shotgun",
+          "gameSkill": "Craft (mechanical)",
+          "dc": 25,
+          "hours": 1,
+          "quantity": "20 cases",
+          "failurePercent": 5
+        },
+        {
+          "component": "Casing: Needler",
+          "gameSkill": "Craft (mechanical)",
+          "dc": 25,
+          "hours": 1,
+          "quantity": "10 needler rounds",
+          "failurePercent": 5
+        },
+        {
+          "component": "Primer: Cartridge",
+          "gameSkill": "Craft (chemical)",
+          "dc": 25,
+          "hours": 1,
+          "quantity": "20 loads",
+          "failurePercent": 5
+        },
+        {
+          "component": "Primer: Shotgun",
+          "gameSkill": "Craft (chemical)",
+          "dc": 25,
+          "hours": 1,
+          "quantity": "20 loads",
+          "failurePercent": 5
+        },
+        {
+          "component": "Primer: Rimfire",
+          "gameSkill": "Craft (chemical)",
+          "dc": 30,
+          "hours": 1,
+          "quantity": "20 loads",
+          "failurePercent": 25
+        },
+        {
+          "component": "Powder",
+          "gameSkill": "Craft (chemical)",
+          "dc": 25,
+          "hours": 1,
+          "quantity": "20 cartridge/30 shotgun",
+          "failurePercent": 5
+        },
+        {
+          "component": "Wad",
+          "gameSkill": "Craft (mechanical)",
+          "dc": 10,
+          "hours": 1,
+          "quantity": "50 wads",
+          "failurePercent": 5
+        }
+      ],
+      "notes": [
+        "The GM checks failure and defective game ammunition needs Spot DC 25 to identify. Caseless rounds are excluded. One paragraph repeats across PDF 71–72. The cut-off paragraph describing −2 damage cold-loaded rounds ends with an unresolved 25% chance."
+      ]
+    },
+    {
+      "id": "fallout.table.5-17",
+      "kind": "table",
+      "name": "Table 5-17 · Light Armor",
+      "source": {
+        "section": "Table 5-17 Light Armor",
+        "pdfPages": [
+          74
+        ],
+        "printedPages": [
+          27
+        ]
+      },
+      "columns": [
+        "armor",
+        "type",
+        "equipmentBonus",
+        "nonproficientBonus",
+        "maxDexBonus",
+        "armorPenalty",
+        "speedFeet",
+        "weightLb",
+        "dr",
+        "price"
+      ],
+      "rows": [
+        {
+          "armor": "Leather Jacket",
+          "type": "Impromptu",
+          "equipmentBonus": 1,
+          "nonproficientBonus": 1,
+          "maxDexBonus": 8,
+          "armorPenalty": 0,
+          "speedFeet": 30,
+          "weightLb": 4,
+          "dr": 1,
+          "price": 250
+        },
+        {
+          "armor": "Leather Armor",
+          "type": "Archaic",
+          "equipmentBonus": 2,
+          "nonproficientBonus": 1,
+          "maxDexBonus": 6,
+          "armorPenalty": 0,
+          "speedFeet": 30,
+          "weightLb": 8,
+          "dr": 1,
+          "price": 700
+        },
+        {
+          "armor": "Leather Armor MkII",
+          "type": "Tactical",
+          "equipmentBonus": 3,
+          "nonproficientBonus": 1,
+          "maxDexBonus": 5,
+          "armorPenalty": -2,
+          "speedFeet": 30,
+          "weightLb": 10,
+          "dr": 2,
+          "price": 1000
+        }
+      ],
+      "notes": [
+        "Requires Light Armor Proficiency. Both ordinary leather models have DR 1, MkII has DR 2."
+      ]
+    },
+    {
+      "id": "fallout.table.5-18",
+      "kind": "table",
+      "name": "Table 5-18 · Medium Armor",
+      "source": {
+        "section": "Table 5-18 Medium Armor",
+        "pdfPages": [
+          74
+        ],
+        "printedPages": [
+          27
+        ]
+      },
+      "columns": [
+        "armor",
+        "type",
+        "equipmentBonus",
+        "nonproficientBonus",
+        "maxDexBonus",
+        "armorPenalty",
+        "speedFeet",
+        "weightLb",
+        "dr",
+        "price"
+      ],
+      "rows": [
+        {
+          "armor": "Combat Armor",
+          "type": "Tactical",
+          "equipmentBonus": 6,
+          "nonproficientBonus": 2,
+          "maxDexBonus": 3,
+          "armorPenalty": -2,
+          "speedFeet": 25,
+          "weightLb": 20,
+          "dr": 3,
+          "price": 7000
+        },
+        {
+          "armor": "Combat Armor MkII",
+          "type": "Tactical",
+          "equipmentBonus": 7,
+          "nonproficientBonus": 3,
+          "maxDexBonus": 2,
+          "armorPenalty": -2,
+          "speedFeet": 30,
+          "weightLb": 25,
+          "dr": 3,
+          "price": 9000
+        },
+        {
+          "armor": "Brotherhood Armor",
+          "type": "Tactical",
+          "equipmentBonus": 7,
+          "nonproficientBonus": 2,
+          "maxDexBonus": 3,
+          "armorPenalty": -1,
+          "speedFeet": 25,
+          "weightLb": 25,
+          "dr": 4,
+          "price": 12000
+        },
+        {
+          "armor": "Environmental Armor",
+          "type": "Tactical",
+          "equipmentBonus": 5,
+          "nonproficientBonus": 2,
+          "maxDexBonus": 4,
+          "armorPenalty": -3,
+          "speedFeet": 25,
+          "weightLb": 20,
+          "dr": 3,
+          "price": 6000
+        },
+        {
+          "armor": "Environmental Armor MkII",
+          "type": "Tactical",
+          "equipmentBonus": 5,
+          "nonproficientBonus": 2,
+          "maxDexBonus": 4,
+          "armorPenalty": -4,
+          "speedFeet": 25,
+          "weightLb": 20,
+          "dr": 3,
+          "price": 7500
+        },
+        {
+          "armor": "Metal Armor",
+          "type": "Archaic",
+          "equipmentBonus": 5,
+          "nonproficientBonus": 1,
+          "maxDexBonus": 2,
+          "armorPenalty": -5,
+          "speedFeet": 20,
+          "weightLb": 35,
+          "dr": 2,
+          "price": 1500
+        },
+        {
+          "armor": "Metal Armor MkII",
+          "type": "Tactical",
+          "equipmentBonus": 5,
+          "nonproficientBonus": 2,
+          "maxDexBonus": 1,
+          "armorPenalty": -5,
+          "speedFeet": 20,
+          "weightLb": 35,
+          "dr": 3,
+          "price": 2000
+        },
+        {
+          "armor": "Tesla Armor",
+          "type": "Tactical",
+          "equipmentBonus": 5,
+          "nonproficientBonus": 1,
+          "maxDexBonus": 5,
+          "armorPenalty": -2,
+          "speedFeet": 30,
+          "weightLb": 35,
+          "dr": 3,
+          "price": 5000
+        }
+      ],
+      "notes": [
+        "Requires Medium Armor Proficiency. Environmental suits grant 60% or 90% avoidance respectively plus Fort +6 or +7 against radiation and airborne pathogens with helmet, and −5 Move Silently. Tesla DR 10 against Energy, Electrical, and Laser, otherwise DR 3. Tesla also gives Fort +10 when taking electrical damage and Move Silently −5."
+      ]
+    },
+    {
+      "id": "fallout.table.5-19",
+      "kind": "table",
+      "name": "Table 5-19 · Powered Armor",
+      "source": {
+        "section": "Table 5-19 Powered Armor",
+        "pdfPages": [
+          75
+        ],
+        "printedPages": [
+          28
+        ]
+      },
+      "columns": [
+        "armor",
+        "type",
+        "equipmentBonus",
+        "nonproficientBonus",
+        "maxDexBonus",
+        "armorPenalty",
+        "speedFeet",
+        "weightLb",
+        "dr",
+        "price"
+      ],
+      "rows": [
+        {
+          "armor": "Power Armor",
+          "type": "Tactical",
+          "equipmentBonus": 12,
+          "nonproficientBonus": 2,
+          "maxDexBonus": 0,
+          "armorPenalty": -6,
+          "speedFeet": 25,
+          "weightLb": 35,
+          "dr": 7,
+          "price": 12500
+        },
+        {
+          "armor": "Hardened Power Armor",
+          "type": "Tactical",
+          "equipmentBonus": 13,
+          "nonproficientBonus": 3,
+          "maxDexBonus": 0,
+          "armorPenalty": -7,
+          "speedFeet": 20,
+          "weightLb": 50,
+          "dr": 12,
+          "price": 15000
+        },
+        {
+          "armor": "Advanced Power Armor",
+          "type": "Tactical",
+          "equipmentBonus": 14,
+          "nonproficientBonus": 3,
+          "maxDexBonus": 0,
+          "armorPenalty": -6,
+          "speedFeet": 25,
+          "weightLb": 30,
+          "dr": 10,
+          "price": 20000
+        },
+        {
+          "armor": "Advanced Power Armor MkII",
+          "type": "Tactical",
+          "equipmentBonus": 16,
+          "nonproficientBonus": 3,
+          "maxDexBonus": 0,
+          "armorPenalty": -6,
+          "speedFeet": 25,
+          "weightLb": 50,
+          "dr": 10,
+          "price": 25000
+        }
+      ],
+      "notes": [
+        "Requires Powered Armor Proficiency. Regular and Hardened grant Strength +4, both advanced grant Strength +6. Fort +5 against airborne pathogens and radiation only when helmet accompanies suit. Without proficiency, no Strength enhancement and −4 Strength and Dexterity. PDF 74 describes filtration as indefinite, whereas table footnote specifies a saving throw bonus. Communications are voice only to 5 miles."
+      ]
+    },
+    {
+      "id": "fallout.table.5-20",
+      "kind": "table",
+      "name": "Table 5-20 · Scratch Built Armor",
+      "source": {
+        "section": "Table 5-20 Scratch Built Armor",
+        "pdfPages": [
+          77
+        ],
+        "printedPages": [
+          30
+        ]
+      },
+      "columns": [
+        "category",
+        "material",
+        "arms",
+        "legs",
+        "torso",
+        "head"
+      ],
+      "rows": [
+        {
+          "category": "Light",
+          "material": "Soft Wood",
+          "arms": "1(1)",
+          "legs": "1(1)",
+          "torso": "1",
+          "head": "1"
+        },
+        {
+          "category": "Light",
+          "material": "Soft Plastic",
+          "arms": "1(1)",
+          "legs": "1(1)",
+          "torso": "1",
+          "head": "1"
+        },
+        {
+          "category": "Light",
+          "material": "Bone",
+          "arms": "1(1)",
+          "legs": "1(1)",
+          "torso": "1",
+          "head": "1"
+        },
+        {
+          "category": "Light",
+          "material": "Rubber",
+          "arms": "1(1)",
+          "legs": "1(1)",
+          "torso": "1",
+          "head": "1"
+        },
+        {
+          "category": "Light",
+          "material": "Soft Metal",
+          "arms": "1(1)",
+          "legs": "1(1)",
+          "torso": "2",
+          "head": "1"
+        },
+        {
+          "category": "Medium",
+          "material": "Hard Wood",
+          "arms": "1(2)",
+          "legs": "1(2)",
+          "torso": "2",
+          "head": "1"
+        },
+        {
+          "category": "Medium",
+          "material": "Hard Plastic",
+          "arms": "1(2)",
+          "legs": "1(2)",
+          "torso": "2",
+          "head": "1"
+        },
+        {
+          "category": "Medium",
+          "material": "Metal",
+          "arms": "1(2)",
+          "legs": "1(2)",
+          "torso": "3",
+          "head": "1"
+        },
+        {
+          "category": "Medium",
+          "material": "Thick Rubber",
+          "arms": "1(2)",
+          "legs": "1(2)",
+          "torso": "2",
+          "head": "1"
+        },
+        {
+          "category": "Medium",
+          "material": "Thick Bone",
+          "arms": "1(2)",
+          "legs": "1(2)",
+          "torso": "2",
+          "head": "1"
+        },
+        {
+          "category": "Heavy",
+          "material": "Heavy Metal",
+          "arms": "1(3)",
+          "legs": "2(3)",
+          "torso": "3",
+          "head": "1"
+        },
+        {
+          "category": "Heavy",
+          "material": "Polymer Metal",
+          "arms": "1(3)",
+          "legs": "1(3)",
+          "torso": "4",
+          "head": "1"
+        },
+        {
+          "category": "Heavy",
+          "material": "Ceramic Plate",
+          "arms": "2(3)",
+          "legs": "2(4)",
+          "torso": "4",
+          "head": "1"
+        }
+      ],
+      "notes": [
+        "Highest weight class determines proficiency. Parenthetical arm and leg values are preserved. Source does not explicitly define the parenthetical convention."
+      ]
+    },
+    {
+      "id": "fallout.table.5-21",
+      "kind": "table",
+      "name": "Table 5-21 · Vehicles",
+      "source": {
+        "section": "Table 5-21 Vehicles",
+        "pdfPages": [
+          79
+        ],
+        "printedPages": [
+          32
+        ]
+      },
+      "columns": [
+        "name",
+        "crew",
+        "passengers",
+        "cargo",
+        "initiative",
+        "maneuver",
+        "topSpeed",
+        "defense",
+        "dr",
+        "hp",
+        "size",
+        "cover"
+      ],
+      "rows": [
+        {
+          "name": "APC",
+          "crew": 1,
+          "passengers": 8,
+          "cargo": 900,
+          "initiative": -4,
+          "maneuver": -4,
+          "topSpeed": "34(3)",
+          "defense": 6,
+          "dr": 15,
+          "hp": 58,
+          "size": "G",
+          "cover": "full"
+        },
+        {
+          "name": "Buggy",
+          "crew": 1,
+          "passengers": 0,
+          "cargo": 75,
+          "initiative": -1,
+          "maneuver": 1,
+          "topSpeed": "80(8)",
+          "defense": 8,
+          "dr": 5,
+          "hp": 18,
+          "size": "L",
+          "cover": "half"
+        },
+        {
+          "name": "Highwayman",
+          "crew": 1,
+          "passengers": 4,
+          "cargo": 500,
+          "initiative": -2,
+          "maneuver": -1,
+          "topSpeed": "185(18)",
+          "defense": 8,
+          "dr": 5,
+          "hp": 34,
+          "size": "H",
+          "cover": "three-quarters"
+        },
+        {
+          "name": "Hummer",
+          "crew": 1,
+          "passengers": 5,
+          "cargo": 750,
+          "initiative": -2,
+          "maneuver": -2,
+          "topSpeed": "61(6)",
+          "defense": 8,
+          "dr": 10,
+          "hp": 38,
+          "size": "H",
+          "cover": "three-quarters"
+        },
+        {
+          "name": "Scouter",
+          "crew": 1,
+          "passengers": 0,
+          "cargo": 250,
+          "initiative": -2,
+          "maneuver": 1,
+          "topSpeed": "63(6)",
+          "defense": 8,
+          "dr": 5,
+          "hp": 28,
+          "size": "L",
+          "cover": "three-quarters"
+        },
+        {
+          "name": "Tank",
+          "crew": 2,
+          "passengers": 0,
+          "cargo": 300,
+          "initiative": -4,
+          "maneuver": -4,
+          "topSpeed": "26(2)",
+          "defense": 6,
+          "dr": 20,
+          "hp": 64,
+          "size": "G",
+          "cover": "full"
+        },
+        {
+          "name": "Vertibird",
+          "crew": 2,
+          "passengers": 9,
+          "cargo": 5000,
+          "initiative": -4,
+          "maneuver": -4,
+          "topSpeed": "484(48)",
+          "defense": 6,
+          "dr": 5,
+          "hp": 52,
+          "size": "G",
+          "cover": "three-quarters crew, nine-tenths passengers"
+        }
+      ],
+      "notes": [
+        "Cover values from the descriptions on PDF 78–79. Buggy prose says 45 mph, while table gives game top speed 80(8). Scouter table gives zero passengers while its prose allows a passenger instead of cargo."
+      ]
+    },
+    {
+      "id": "fallout.table.5-22",
+      "kind": "table",
+      "name": "Table 5-22 · Vehicle Weapons",
+      "source": {
+        "section": "Table 5-22 Vehicle Weapons",
+        "pdfPages": [
+          79
+        ],
+        "printedPages": [
+          32
+        ]
+      },
+      "columns": [
+        "weapon",
+        "damage",
+        "critical",
+        "damageType",
+        "rangeFeet",
+        "rate",
+        "magazine",
+        "size"
+      ],
+      "rows": [
+        {
+          "weapon": "Sherman M3 75mm cannon",
+          "damage": "7d12",
+          "critical": "20",
+          "damageType": "Bal",
+          "rangeFeet": 300,
+          "rate": "Single",
+          "magazine": "1 (75mm)",
+          "size": "Huge"
+        }
+      ],
+      "notes": []
+    }
+  ]
+}

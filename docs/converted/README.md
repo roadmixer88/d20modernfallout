@@ -13,7 +13,7 @@ Use physical PDF page numbers to find the source. Reviewed extracts also give pr
 | D20 Modern - D20 Future Tech.pdf | 98 | [OCR draft](drafts/d20-future-tech.md) | [Progress-level armor tables and item effects](future-tech-armor.md) |
 | D20 Modern - Past.pdf | 101 | [OCR draft](drafts/d20-modern-past.md) | [Armor Table 2-11](past-armor.md) |
 | d20_Apocalypse.pdf | 96 | [Text-layer draft](drafts/d20-apocalypse.md) | Four class progression tables on PDF pages 61, 62, 84 and 95 |
-| Fallout d20 Rules.pdf | 93 | [OCR draft](drafts/fallout-d20-rules.md) | Three traits on PDF page 15 and [drug conflicts](fallout-rules-conflicts.md) on pages 52–53 |
+| Fallout d20 Rules.pdf | 93 | [OCR draft](drafts/fallout-d20-rules.md) | [Player traits](fallout-player-traits.md) on PDF pages 15–16 and [drug conflicts](fallout-rules-conflicts.md) on pages 52–53 |
 | drugs.pdf | 3 | [Reviewed transcription](drugs.md) | Drug effects and crafting tables on PDF pages 1–3 |
 
 A page heading confirms that the extraction visited that physical page. Drafts still need source comparison for reading order, tables, footnotes, sidebars, and OCR errors such as lost minus signs and misread dice. Some draft map pages use a title and source locator, and selected setting equipment passages use game statistics or source references.
@@ -77,6 +77,23 @@ This pass covers rules that apply to player characters, including player choices
 
 The [adjudication questions](../rules-adjudication-questions.md) are collected for the session after conversion. Source review proceeds with Fallout after Core, then Future.
 
+## Fallout player-facing review
+
+The following extracts follow the physical pages of *Fallout d20 Rules*. They preserve the supplement’s reported mechanics and identify conflicts with Core for the adjudication session.
+
+| PDF pages | Reviewed Markdown | Rules JSON |
+| --- | --- | --- |
+| 1–14 | [Setting, character creation, playable species and origins](fallout-character-creation.md) | [JSON](../../rules/converted/fallout-character-creation.json) |
+| 15–16 | [Player traits](fallout-player-traits.md) | [Earlier traits](../../rules/converted/fallout-traits.json), [remaining traits](../../rules/converted/fallout-player-traits.json) |
+| 17–45 | [Perks, talents, skills and classes](fallout-player-perks-classes.md) | [JSON](../../rules/converted/fallout-player-perks-classes.json) |
+| 46–47, 91 | [Combat, radiation and the combat summary](fallout-player-combat.md) | [JSON](../../rules/converted/fallout-player-combat.json) |
+| 48–79 | [Equipment catalogue, drugs and printed tables](fallout-player-equipment.md) | [JSON](../../rules/converted/fallout-player-equipment.json) |
+| 72–79 | [Armor modification and vehicle rules](fallout-armor-vehicle-rules.md) | [JSON](../../rules/converted/fallout-armor-vehicle-rules.json) |
+| 80–90 | [Player hazards and counterplay from the Bestiary](fallout-bestiary-player-effects.md) | [JSON](../../rules/converted/fallout-bestiary-player-effects.json) |
+| 92–93 | [Character sheet field reference](fallout-character-sheet-reference.md) | [JSON](../../rules/converted/fallout-character-sheet-reference.json) |
+
+The Bestiary review covers outcomes that directly affect heroes. See the [adjudication questions](../rules-adjudication-questions.md) for unclear or conflicting values.
+
 ## Validated rules
 
 The [JSON Schema](../../rules/converted/rules.schema.json) applies to the new files below. The pilot retains its own schema version. A file can pass schema validation and still cover only part of its PDF. Each new bundle declares its scope in `coverage`.
@@ -88,7 +105,7 @@ The [JSON Schema](../../rules/converted/rules.schema.json) applies to the new fi
 | Future Tech | [Armor tables and item effects](../../rules/converted/future-tech-armor.json) |
 | Past | [Armor](../../rules/converted/past-armor.json) |
 | Apocalypse | [Class progression tables](../../rules/converted/apocalypse-class-tables.json) |
-| Fallout | [Traits](../../rules/converted/fallout-traits.json) |
+| Fallout | [Earlier traits](../../rules/converted/fallout-traits.json), [player traits](../../rules/converted/fallout-player-traits.json) |
 | Drugs | [Drug effects, crafting and laboratory conditions](../../rules/converted/drugs.json) |
 
 Table rows retain source values, including the Fast Hero’s printed +5 Defense at 7th level and the skills table’s Dedicated Hero Knowledge (art) entry. The Dedicated Hero class description on PDF page 28 also lists Knowledge (art). Effect records express signed contributions and keep contextual decisions visible. The app’s character sheet has no dependency on these files.
