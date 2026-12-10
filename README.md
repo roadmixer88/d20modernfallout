@@ -1,0 +1,25 @@
+# d20 Modern Fallout
+
+Local development foundation for a d20 Modern character sheet and a structured Fallout rules compendium. Feature PRDs will define character editing, multiclass progression, compendium schemas, and persistence.
+
+## Local development
+
+Requires Node.js 24 or newer and npm. Run `npm ci` from this directory. Start the processes in separate terminals.
+
+| Command | Serves |
+| --- | --- |
+| `npm run dev` | React app at the local URL Vite prints |
+| `npm run dev:api` | Node API at http://127.0.0.1:3001 |
+
+Vite forwards `/api` to the Node server during development. Request `/api/health` through either service to check connectivity. Run `npm run build` to compile the frontend into `dist/`.
+
+## Project layout
+
+| Directory | Responsibility |
+| --- | --- |
+| `apps/web/` | React user interface |
+| `apps/api/` | Node HTTP API |
+| `packages/rules/` | Shared character calculations and validation |
+| `packages/compendium/` | Core and setting-specific rules data |
+
+The standard character sheet PDF in the repository root is a reference for upcoming PRDs.
