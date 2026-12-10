@@ -22,4 +22,10 @@ Vite forwards `/api` to the Node server during development. Request `/api/health
 | `packages/rules/` | Shared character calculations and validation |
 | `packages/compendium/` | Core and setting-specific rules data |
 
-The standard character sheet PDF in the repository root is a reference for upcoming PRDs.
+The standard character sheet PDF in `raw/` is a reference for upcoming PRDs.
+
+## Build team
+
+See the [agent workflow](docs/agent-workflow.md) for roles, handoffs, and review expectations.
+
+See [PDF conversion on Windows](docs/pdf-conversion.md) for Docling setup, OCR, and source review.

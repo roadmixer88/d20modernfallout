@@ -1,0 +1,37 @@
+# Agent workflow
+
+The main Codex conversation is the **build coordinator**. It translates approved requirements into assignments, identifies dependencies, assigns one owner per file or work area, and reconciles findings. The user owns scope and decisions about ambiguous game rules. Feature PRDs will supply acceptance criteria when feature work begins.
+
+| Codex agent | Owns | Hands back |
+| --- | --- | --- |
+| `designer` | Player flows, sheet layout, interaction states, accessibility, and responsive behavior | Design notes or mockups, interaction details, and open decisions for the developer and reviewers |
+| `developer` | Implementation across React, Node, shared rules, and compendium data in the assigned area | Changed files, run commands, checks, fixture or seed instructions, and known gaps for QA and end-user testing |
+| `qa_reviewer` | Independent verification of acceptance criteria, correctness, and regressions | Findings with severity, reproduction, expected and actual behavior, evidence, and unverified criteria |
+| `end_user_tester` | Task-based playtesting of the running application from a player or GM perspective | Task outcomes, observed friction, recovery attempts, evidence, and scenarios that could not be exercised |
+| `d20_modern_rules_specialist` | Source-backed rules checks, Fallout overrides, and multiclass examples | Page-level citations, expected results, and interpretation questions for the coordinator, developer, and QA reviewer |
+| `pdf_conversion` | Local PDF extraction, OCR, and comparison against the source | Reviewed Markdown, source and page references, and flagged passages for rules review |
+
+## Source intake
+
+1. **Coordinator → PDF conversion.** Provide the source file, page scope, and output destination. The agent extracts text or runs OCR, checks the draft against the source pages, and returns Markdown with provenance and flagged passages. See [the Windows conversion guide](pdf-conversion.md).
+2. **Coordinator → rules specialist.** Provide the original PDF, reviewed extract when available, and the specific rules questions. The specialist checks the source, records applicable core rules and setting overrides, and returns cited worked examples and unresolved interpretations.
+3. **Coordinator → designer, developer, and QA reviewer.** Share verified interpretations and expected values with the relevant assignments. Route interpretations that affect scope or mechanics to the user for a decision before dependent work begins.
+
+## Handoffs
+
+1. **Coordinator → designer and QA reviewer.** Share the approved requirements, acceptance criteria, rule sources, relevant files, and scope. Assign design for player-facing changes. QA can identify verification cases while design is under way.
+2. **Coordinator → developer.** Share the design when applicable, the implementation boundaries, and known verification cases. Resolve decisions that would change requirements before the dependent work starts.
+3. **Developer → QA reviewer and end-user tester.** Provide the same build or revision, local setup and fixture instructions, completed criteria, checks run, and limitations. QA checks correctness. The end-user tester exercises the running interface by following player goals. Run these reviews in parallel when they can use isolated data or browser sessions.
+4. **Reviewers → coordinator → developer.** Return reproducible findings with evidence. The coordinator assigns fixes and routes the affected scenarios back to the reviewer who found them. If a fix changes the design or exposes an ambiguous rule, involve the designer or rules specialist and route decisions to the user as appropriate.
+5. **Coordinator → user.** Summarize delivered criteria, review evidence, unresolved findings, and anything unverified. Identify simulated playtesting as such and distinguish it from feedback collected from human players.
+
+Each assignment records its goal, inputs, write scope, and expected evidence. Each handoff records the build or revision if applicable, the outcome, supporting evidence, and open decisions or blockers. Use the main conversation to pass these along. Keep dedicated project notes when a decision must outlast the conversation.
+
+## Additional roles worth adding
+
+| Role | When to use it |
+| --- | --- |
+| **Compendium curator** | Add when importing or authoring entries at scale. Own source provenance, stable identifiers, duplicates, cross-references, and validation of core and setting-specific entries. |
+| **Release and infrastructure engineer** | Add when CI, deployment, or saved-character migrations become a distinct workstream. Own reproducible builds, environment setup, and release verification. |
+
+Project agent definitions use [Codex custom agents](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agents). Ask the coordinator to use the agent names from the role table when assigning work.
