@@ -1,0 +1,318 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Core PDF pages 153–156. Trip, disarm, grappling, and vehicle roles/scales. Includes Tables 5-11 and 5-12. Facing diagrams and additional vehicle mechanics continue after PDF page 156."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.table.grapple-size-modifiers",
+      "kind": "table",
+      "name": "Table 5-11: Grapple Modifiers",
+      "source": {
+        "section": "Table 5-11: Grapple Modifiers",
+        "pdfPages": [
+          154
+        ],
+        "printedPages": [
+          153
+        ]
+      },
+      "columns": [
+        "size",
+        "example",
+        "grappleModifier"
+      ],
+      "rows": [
+        {
+          "size": "Colossal",
+          "example": "Blue whale (90 ft. long)",
+          "grappleModifier": 16
+        },
+        {
+          "size": "Gargantuan",
+          "example": "Gray whale (40 ft. long)",
+          "grappleModifier": 12
+        },
+        {
+          "size": "Huge",
+          "example": "Elephant",
+          "grappleModifier": 8
+        },
+        {
+          "size": "Large",
+          "example": "Lion",
+          "grappleModifier": 4
+        },
+        {
+          "size": "Medium-size",
+          "example": "Human",
+          "grappleModifier": 0
+        },
+        {
+          "size": "Small",
+          "example": "German shepherd",
+          "grappleModifier": -4
+        },
+        {
+          "size": "Tiny",
+          "example": "Housecat",
+          "grappleModifier": -8
+        },
+        {
+          "size": "Diminutive",
+          "example": "Rat",
+          "grappleModifier": -12
+        },
+        {
+          "size": "Fine",
+          "example": "Horsefly",
+          "grappleModifier": -16
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.table.vehicle-sizes",
+      "kind": "table",
+      "name": "Table 5-12: Vehicle Sizes",
+      "source": {
+        "section": "Table 5-12: Vehicle Sizes",
+        "pdfPages": [
+          156
+        ],
+        "printedPages": [
+          155
+        ]
+      },
+      "columns": [
+        "size",
+        "modifier",
+        "examples"
+      ],
+      "rows": [
+        {
+          "size": "Colossal",
+          "modifier": -8,
+          "examples": "Yacht, semi with trailer"
+        },
+        {
+          "size": "Gargantuan",
+          "modifier": -4,
+          "examples": "Tank, limousine"
+        },
+        {
+          "size": "Huge",
+          "modifier": -2,
+          "examples": "Luxury car, SUV, armored car"
+        },
+        {
+          "size": "Large",
+          "modifier": -1,
+          "examples": "Economy car, Harley"
+        },
+        {
+          "size": "Medium-size",
+          "modifier": 0,
+          "examples": "Racing bike, dirt bike"
+        }
+      ],
+      "notes": [
+        "Apply to initiative modifier, maneuver modifier and Defense. Published vehicle statistics already include size."
+      ]
+    },
+    {
+      "id": "core.rule.trip-opposed",
+      "kind": "rule",
+      "name": "Trip",
+      "source": {
+        "section": "Trip",
+        "pdfPages": [
+          153
+        ],
+        "printedPages": [
+          152
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "trip.target.opposedCheck",
+          "value": 4,
+          "when": {
+            "ref": "target.exceptionallyStable"
+          }
+        }
+      ],
+      "targetMaxSizeCategoriesLarger": 1,
+      "attack": "melee touch",
+      "opposed": {
+        "attacker": "strength",
+        "defender": "higher of Dexterity and Strength modifiers",
+        "sizeDifferenceBonusPerCategory": 4,
+        "largeCombatantReceivesBonus": true
+      },
+      "notes": [
+        "Successful opposed trip knocks the target prone. A loss can allow an immediate opposed counter-trip. Certain weapons allow the trip without provoking and may be dropped to avoid a counter-trip."
+      ]
+    },
+    {
+      "id": "core.rule.disarm-opposed",
+      "kind": "rule",
+      "name": "Disarm",
+      "source": {
+        "section": "Disarm",
+        "pdfPages": [
+          153
+        ],
+        "printedPages": [
+          152
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "disarm.target.opposedAttack",
+          "value": 4,
+          "when": {
+            "ref": "target.usesMeleeWeaponTwoHanded"
+          }
+        },
+        {
+          "op": "add",
+          "target": "disarm.rangedWeapon.defense",
+          "value": 2,
+          "when": {
+            "ref": "target.holdsRangedWeaponTwoHanded"
+          }
+        }
+      ],
+      "sameCombatantSizeDifferenceBonusPerCategory": 4,
+      "weaponSizeDifferenceBonusPerCategory": 4,
+      "notes": [
+        "Melee disarm uses opposed attack rolls. Disarming a ranged weapon instead attacks the weapon as an object. An unsuccessful melee disarm may invite a counter-disarm. A failed ranged or worn-object attempt does not."
+      ]
+    },
+    {
+      "id": "core.rule.grapple-check",
+      "kind": "rule",
+      "name": "Grapple Checks",
+      "source": {
+        "section": "Grapple Checks",
+        "pdfPages": [
+          154
+        ],
+        "printedPages": [
+          153
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "grapple.check.total",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "ref": "roll.d20"
+              },
+              {
+                "ref": "attack.base"
+              },
+              {
+                "ref": "ability.strength.modifier"
+              },
+              {
+                "ref": "grapple.size.modifier"
+              }
+            ]
+          }
+        }
+      ],
+      "holdAutoFailureAtTargetSizeCategoriesLarger": 2,
+      "notes": [
+        "Use Table 5-11 in place of ordinary combat size. The detailed Hold step on PDF 154 says two or more categories larger. The general Holding paragraph on PDF 153 says more than two. Use the specific Hold step for the initial hold."
+      ]
+    },
+    {
+      "id": "core.rule.grapple-pin",
+      "kind": "rule",
+      "name": "Pinning and Grappling Consequences",
+      "source": {
+        "section": "Pinning and Grappling Consequences",
+        "pdfPages": [
+          154,
+          155
+        ],
+        "printedPages": [
+          153,
+          154
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.total",
+          "value": -4,
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "ref": "target.isPinned"
+              },
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "ref": "attacker.isPinningTarget"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "pinDurationRounds": 1,
+      "canThreatenWhileGrappling": false,
+      "canMoveWhileHeld": false,
+      "notes": [
+        "Lose Dexterity bonus against outsiders while grappling. A pinned character is immobilized, can only try to escape and is not helpless. Escaping a pin leaves the grapple in place."
+      ]
+    },
+    {
+      "id": "core.rule.vehicle-encounter-scale",
+      "kind": "rule",
+      "name": "Vehicle Movement Scale",
+      "source": {
+        "section": "Vehicle Movement Scale",
+        "pdfPages": [
+          156
+        ],
+        "printedPages": [
+          155
+        ]
+      },
+      "effects": [],
+      "characterScale": {
+        "feetPerSquare": 5,
+        "vehicleOccupancy": "by vehicle description"
+      },
+      "chaseScale": {
+        "feetPerSquare": 50,
+        "ordinaryVehicleSquares": 1,
+        "sameSquareRangeFeet": 20
+      },
+      "notes": [
+        "Use character scale when vehicles and characters on foot interact and chase scale for fast vehicle-only scenes. One ground vehicle per square on character scale. Chase scale permits shared squares."
+      ]
+    }
+  ]
+}

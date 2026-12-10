@@ -1,0 +1,1867 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Later Chapter Ten player spells, Lesser Restoration through Zone of Truth, physical PDF 351–361, plus class-list-only Shatter on PDF 339."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.spell.lesser-restoration",
+      "kind": "spell",
+      "name": "Lesser Restoration",
+      "source": {
+        "section": "FX Abilities / Lesser Restoration",
+        "pdfPages": [
+          351
+        ],
+        "printedPages": [
+          350
+        ]
+      },
+      "school": "Conjuration (Healing)",
+      "levels": {
+        "acolyte": 2
+      },
+      "components": [
+        "V",
+        "S"
+      ],
+      "castingTime": "3 rounds",
+      "range": "Touch",
+      "targetOrArea": "Creature touched",
+      "duration": "Instantaneous",
+      "savingThrow": "Will negates (harmless)",
+      "spellResistance": "Yes (harmless)",
+      "effects": [],
+      "description": "Remove magical reduction to one ability score or cure 1d4 temporary damage to one ability. Permanent drain is unaffected."
+    },
+    {
+      "id": "core.spell.levitate",
+      "kind": "spell",
+      "name": "Levitate",
+      "source": {
+        "section": "FX Abilities / Levitate",
+        "pdfPages": [
+          351
+        ],
+        "printedPages": [
+          350
+        ]
+      },
+      "school": "Transmutation",
+      "levels": {
+        "mage": 2
+      },
+      "components": [
+        "V",
+        "S",
+        "F"
+      ],
+      "castingTime": "Attack action",
+      "range": "Personal or close",
+      "targetOrArea": "Self, willing creature, or unattended or willing-held object, up to 100 lb. per level",
+      "duration": "1 round per level (dismissible)",
+      "savingThrow": "None",
+      "spellResistance": "No",
+      "effects": [],
+      "description": "Move the subject vertically up to 20 feet per round as a move-equivalent action. Horizontal progress requires a surface and is usually half speed. Attacks accrue penalties from −1 to −5. Stabilizing for a full round resets the penalty. Focus is a leather loop or gold wire."
+    },
+    {
+      "id": "core.spell.light",
+      "kind": "spell",
+      "name": "Light",
+      "source": {
+        "section": "FX Abilities / Light",
+        "pdfPages": [
+          351
+        ],
+        "printedPages": [
+          350
+        ]
+      },
+      "school": "Evocation [Light]",
+      "levels": {
+        "acolyte": 0,
+        "mage": 0
+      },
+      "components": [
+        "V",
+        "M/DF"
+      ],
+      "castingTime": "Attack action",
+      "range": "Touch",
+      "targetOrArea": "Object touched",
+      "duration": "10 minutes per level (dismissible)",
+      "savingThrow": "None",
+      "spellResistance": "No",
+      "effects": [],
+      "description": "The touched site or item sheds torchlight in a 20-foot radius. Magical darkness suppresses it. Arcane material is a firefly or luminous moss."
+    },
+    {
+      "id": "core.spell.lightning-bolt",
+      "kind": "spell",
+      "name": "Lightning Bolt",
+      "source": {
+        "section": "FX Abilities / Lightning Bolt",
+        "pdfPages": [
+          351
+        ],
+        "printedPages": [
+          350
+        ]
+      },
+      "school": "Evocation [Electricity]",
+      "levels": {
+        "mage": 3
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "castingTime": "Attack action",
+      "range": "100 ft. + 10 ft. per level or 50 ft. + 5 ft. per level",
+      "targetOrArea": "Longer option is 5 feet wide, shorter option 10 feet wide",
+      "duration": "Instantaneous",
+      "savingThrow": "Reflex half",
+      "spellResistance": "Yes",
+      "effects": [],
+      "description": "Deal electricity damage of 1d6 per caster level, capped at 10d6. Damage can ignite or damage objects. A barrier stops the bolt unless breached and range remains. Materials are fur and an amber, crystal or glass rod."
+    },
+    {
+      "id": "core.spell.locate-object",
+      "kind": "spell",
+      "name": "Locate Object",
+      "source": {
+        "section": "FX Abilities / Locate Object",
+        "pdfPages": [
+          351
+        ],
+        "printedPages": [
+          350
+        ]
+      },
+      "school": "Divination",
+      "levels": {
+        "acolyte": 3
+      },
+      "components": [
+        "V",
+        "S",
+        "DF"
+      ],
+      "castingTime": "Attack action",
+      "range": "Long",
+      "targetOrArea": "Circle centered on caster within long range",
+      "duration": "1 minute per level",
+      "savingThrow": "None",
+      "spellResistance": "No",
+      "effects": [],
+      "description": "Sense direction to the nearest instance of a type, or to a correctly visualized specific item seen firsthand. Lead blocks it. Creatures are ineligible."
+    },
+    {
+      "id": "core.spell.mage-armor",
+      "kind": "spell",
+      "name": "Mage Armor",
+      "source": {
+        "section": "FX Abilities / Mage Armor",
+        "pdfPages": [
+          351
+        ],
+        "printedPages": [
+          350
+        ]
+      },
+      "school": "Conjuration (Creation) [Force]",
+      "levels": {
+        "mage": 1
+      },
+      "components": [
+        "V",
+        "S",
+        "F"
+      ],
+      "castingTime": "Attack action",
+      "range": "Touch",
+      "targetOrArea": "Creature touched",
+      "duration": "1 hour per level (dismissible)",
+      "savingThrow": "Will negates (harmless)",
+      "spellResistance": "Yes (harmless)",
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.equipment",
+          "value": 4,
+          "bonusType": "equipment"
+        }
+      ],
+      "description": "Grant +4 equipment Defense, without armor penalty, Dexterity cap, casting failure or speed reduction. Focus is a strip of leather."
+    },
+    {
+      "id": "core.spell.mage-hand",
+      "kind": "spell",
+      "name": "Mage Hand",
+      "source": {
+        "section": "FX Abilities / Mage Hand",
+        "pdfPages": [
+          352
+        ],
+        "printedPages": [
+          351
+        ]
+      },
+      "school": "Transmutation",
+      "levels": {
+        "mage": 0
+      },
+      "components": [
+        "V",
+        "S"
+      ],
+      "castingTime": "Attack action",
+      "range": "Close",
+      "targetOrArea": "Unattended nonmagical object weighing at most 5 lb.",
+      "duration": "Concentration",
+      "savingThrow": "None",
+      "spellResistance": "No",
+      "effects": [],
+      "description": "Move the object up to 15 feet in any direction with a move action. Moving the object beyond spell range ends the spell."
+    },
+    {
+      "id": "core.spell.magic-missile",
+      "kind": "spell",
+      "name": "Magic Missile",
+      "source": {
+        "section": "FX Abilities / Magic Missile",
+        "pdfPages": [
+          352
+        ],
+        "printedPages": [
+          351
+        ]
+      },
+      "school": "Evocation [Force]",
+      "levels": {
+        "mage": 1
+      },
+      "components": [
+        "V",
+        "S"
+      ],
+      "castingTime": "Attack action",
+      "range": "Medium",
+      "targetOrArea": "Up to five creatures, clustered within 15 feet of each other",
+      "duration": "Instantaneous",
+      "savingThrow": "None",
+      "spellResistance": "Yes",
+      "effects": [],
+      "description": "Each missile automatically deals 1d4+1 force damage, subject to applicable total cover or total concealment. Gain one missile at 1st and another at 3rd, 5th, 7th and 9th caster level. Designate targets before resolving damage and resistance. No damage to inanimate objects."
+    },
+    {
+      "id": "core.spell.magic-mouth",
+      "kind": "spell",
+      "name": "Magic Mouth",
+      "source": {
+        "section": "FX Abilities / Magic Mouth",
+        "pdfPages": [
+          352
+        ],
+        "printedPages": [
+          351
+        ]
+      },
+      "school": "Illusion",
+      "levels": {
+        "mage": 2
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "castingTime": "Attack action",
+      "range": "Close",
+      "targetOrArea": "One creature or object",
+      "duration": "Permanent until discharged",
+      "savingThrow": "Will negates (object)",
+      "spellResistance": "Yes (object)",
+      "effects": [],
+      "description": "Record a message of at most 25 words for a designated audible or visible trigger. Trigger range is 15 feet per caster level. The speech cannot produce a verbal spell component or magic activation. Material purchase DC 12."
+    },
+    {
+      "id": "core.spell.magic-weapon",
+      "kind": "spell",
+      "name": "Magic Weapon",
+      "source": {
+        "section": "FX Abilities / Magic Weapon",
+        "pdfPages": [
+          352
+        ],
+        "printedPages": [
+          351
+        ]
+      },
+      "school": "Transmutation",
+      "levels": {
+        "acolyte": 1,
+        "mage": 1
+      },
+      "components": [
+        "V",
+        "S",
+        "DF"
+      ],
+      "castingTime": "Attack action",
+      "range": "Touch",
+      "targetOrArea": "Weapon touched",
+      "duration": "1 minute per level",
+      "savingThrow": "Will negates (harmless, object)",
+      "spellResistance": "Yes (harmless, object)",
+      "effects": [
+        {
+          "op": "add",
+          "target": "weapon.attack",
+          "value": 1,
+          "bonusType": "enhancement"
+        },
+        {
+          "op": "add",
+          "target": "weapon.damage",
+          "value": 1,
+          "bonusType": "enhancement"
+        }
+      ],
+      "description": "Grant +1 enhancement to attack and damage with the affected weapon. Natural weapons are ineligible."
+    },
+    {
+      "id": "core.spell.mass-cure-light-wounds",
+      "kind": "spell",
+      "name": "Mass Cure Light Wounds",
+      "source": {
+        "section": "FX Abilities / Mass Cure Light Wounds",
+        "pdfPages": [
+          352
+        ],
+        "printedPages": [
+          351
+        ]
+      },
+      "school": "Conjuration (Healing)",
+      "levels": {
+        "acolyte": 5
+      },
+      "components": [
+        "V",
+        "S"
+      ],
+      "castingTime": "Attack action",
+      "range": "Close",
+      "targetOrArea": "One creature per level, each within 30 feet of every other",
+      "duration": "Instantaneous",
+      "savingThrow": "Will half (harmless)",
+      "spellResistance": "Yes (harmless)",
+      "effects": [],
+      "description": "Positive energy heals living allies or harms undead for 1d8 + caster level."
+    },
+    {
+      "id": "core.spell.mass-inflict-light-wounds",
+      "kind": "spell",
+      "name": "Mass Inflict Light Wounds",
+      "source": {
+        "section": "FX Abilities / Mass Inflict Light Wounds",
+        "pdfPages": [
+          352,
+          353
+        ],
+        "printedPages": [
+          351,
+          352
+        ]
+      },
+      "school": "Necromancy",
+      "levels": {
+        "acolyte": 5
+      },
+      "components": [
+        "V",
+        "S"
+      ],
+      "castingTime": "Attack action",
+      "range": "Close",
+      "targetOrArea": "One creature per level, each within 30 feet of every other",
+      "duration": "Instantaneous",
+      "savingThrow": "Will half (harmless)",
+      "spellResistance": "Yes (harmless)",
+      "effects": [],
+      "description": "Negative energy damages living targets or heals undead for 1d8 + caster level. The printed harmless qualifiers are retained."
+    },
+    {
+      "id": "core.spell.message",
+      "kind": "spell",
+      "name": "Message",
+      "source": {
+        "section": "FX Abilities / Message",
+        "pdfPages": [
+          353
+        ],
+        "printedPages": [
+          352
+        ]
+      },
+      "school": "Transmutation [Language-Dependent]",
+      "levels": {
+        "mage": 0
+      },
+      "components": [
+        "V",
+        "S",
+        "F"
+      ],
+      "castingTime": "Attack action",
+      "range": "Medium",
+      "targetOrArea": "One creature per level",
+      "duration": "10 minutes per level",
+      "savingThrow": "None",
+      "spellResistance": "No",
+      "effects": [],
+      "description": "Permit a two-way whispered exchange over range, with a shared language. Magical silence, 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt block transmission unless an open path of sufficient range leads around. Focus is copper wire."
+    },
+    {
+      "id": "core.spell.minor-globe-of-invulnerability",
+      "kind": "spell",
+      "name": "Minor Globe of Invulnerability",
+      "source": {
+        "section": "FX Abilities / Minor Globe of Invulnerability",
+        "pdfPages": [
+          353
+        ],
+        "printedPages": [
+          352
+        ]
+      },
+      "school": "Abjuration",
+      "levels": {
+        "mage": 4
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "castingTime": "Attack action",
+      "range": "10 feet",
+      "targetOrArea": "10-foot-radius sphere centered on caster",
+      "duration": "1 round per level",
+      "savingThrow": "None",
+      "spellResistance": "No",
+      "effects": [],
+      "description": "A stationary globe excludes level 0–3 spell effects from outside. Low-level spell effects are suppressed where they enter, not dispelled. Effects can be cast through or out of the globe. Use the original caster’s class-specific spell level. The globe may be removed by targeted dispelling. Material is a glass or crystal bead."
+    },
+    {
+      "id": "core.spell.neutralize-poison",
+      "kind": "spell",
+      "name": "Neutralize Poison",
+      "source": {
+        "section": "FX Abilities / Neutralize Poison",
+        "pdfPages": [
+          353
+        ],
+        "printedPages": [
+          352
+        ]
+      },
+      "school": "Conjuration (Healing)",
+      "levels": {
+        "acolyte": 4
+      },
+      "components": [
+        "V",
+        "S",
+        "M/DF"
+      ],
+      "castingTime": "Attack action",
+      "range": "Touch",
+      "targetOrArea": "One creature or object of up to 1 cubic foot per level",
+      "duration": "10 minutes per level",
+      "savingThrow": "Will negates (harmless, object)",
+      "spellResistance": "Yes (harmless, object)",
+      "effects": [],
+      "description": "Neutralize poison, halt delayed damage, remove temporary ongoing effects and grant immunity to further poison for the duration. Previously incurred instantaneous damage remains. Arcane material listed is charcoal."
+    },
+    {
+      "id": "core.spell.passwall",
+      "kind": "spell",
+      "name": "Passwall",
+      "source": {
+        "section": "FX Abilities / Passwall",
+        "pdfPages": [
+          353
+        ],
+        "printedPages": [
+          352
+        ]
+      },
+      "school": "Transmutation",
+      "levels": {
+        "mage": 5
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "castingTime": "Attack action",
+      "range": "Close",
+      "targetOrArea": "Opening 5 feet by 8 feet, 1 foot deep per level",
+      "duration": "1 hour per level (dismissible)",
+      "savingThrow": "None",
+      "spellResistance": "No",
+      "effects": [],
+      "description": "Create a passage through wood, plaster or stone. Metal and harder barriers are ineligible. A too-thick wall leaves a niche. If the duration ends normally, eject occupants through the nearest exit. Dismissing or dispelling ejects them through the far exit if there is one. Material is sesame seeds."
+    },
+    {
+      "id": "core.spell.phantom-watchdog",
+      "kind": "spell",
+      "name": "Phantom Watchdog",
+      "source": {
+        "section": "FX Abilities / Phantom Watchdog",
+        "pdfPages": [
+          353,
+          354
+        ],
+        "printedPages": [
+          352,
+          353
+        ]
+      },
+      "school": "Conjuration (Creation)",
+      "levels": {
+        "mage": 5
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "castingTime": "Attack action",
+      "range": "Close",
+      "targetOrArea": "Phantom watchdog",
+      "duration": "1 hour per level before trigger, then 1 round per level",
+      "savingThrow": "None",
+      "spellResistance": "No",
+      "effects": [],
+      "description": "The stationary watchdog is invisible to everyone except the caster. A Small or larger creature approaching within 30 feet triggers barking, except creatures already there when created until they leave and return. It sees invisible creatures and cannot perceive illusions. If an intruder reaches 5 feet, it stops barking and bites once per round at +10 for 2d6+3 piercing, with invisible attacker modifiers. Its first bite is readied. Treat its bite as +3 for damage reduction. It cannot be attacked, but can be dispelled. If the caster goes more than 100 feet away the spell ends. Material purchase DC 3."
+    },
+    {
+      "id": "core.spell.power-device",
+      "kind": "spell",
+      "name": "Power Device",
+      "source": {
+        "section": "FX Abilities / Power Device",
+        "pdfPages": [
+          354
+        ],
+        "printedPages": [
+          353
+        ]
+      },
+      "school": "Transmutation",
+      "levels": {
+        "mage": 1
+      },
+      "components": [
+        "V",
+        "S"
+      ],
+      "castingTime": "Attack action",
+      "range": "Touch",
+      "targetOrArea": "One electrical or mechanical device",
+      "duration": "10 minutes per level",
+      "savingThrow": "None",
+      "spellResistance": "No",
+      "effects": [],
+      "description": "Power an otherwise functional household or handheld device, scratch-built robot, or general-purpose vehicle with no available power source. Larger or more intricate devices are ineligible."
+    },
+    {
+      "id": "core.spell.prayer",
+      "kind": "spell",
+      "name": "Prayer",
+      "source": {
+        "section": "FX Abilities / Prayer",
+        "pdfPages": [
+          354
+        ],
+        "printedPages": [
+          353
+        ]
+      },
+      "school": "Conjuration (Creation)",
+      "levels": {
+        "acolyte": 3
+      },
+      "components": [
+        "V",
+        "S",
+        "DF"
+      ],
+      "castingTime": "Attack action",
+      "range": "30 feet",
+      "targetOrArea": "Allies and foes within a 30-foot-radius burst centered on caster",
+      "duration": "1 round per level",
+      "savingThrow": "None",
+      "spellResistance": "Yes",
+      "effects": [],
+      "description": "Grant allies +1 luck on attack, weapon damage, saves and skill checks. Foes take −1 on those rolls."
+    },
+    {
+      "id": "core.spell.prestidigitation",
+      "kind": "spell",
+      "name": "Prestidigitation",
+      "source": {
+        "section": "FX Abilities / Prestidigitation",
+        "pdfPages": [
+          354
+        ],
+        "printedPages": [
+          353
+        ]
+      },
+      "school": "Universal",
+      "levels": {
+        "mage": 0
+      },
+      "components": [
+        "V",
+        "S"
+      ],
+      "castingTime": "Attack action",
+      "range": "10 feet",
+      "targetOrArea": "See effect",
+      "duration": "1 hour",
+      "savingThrow": "See text",
+      "spellResistance": "No",
+      "effects": [],
+      "description": "Lift at most 1 lb. slowly. Color, clean or soil up to a 1-foot cube per round, or chill, warm or flavor 1 lb. of nonliving material. Fragile created objects cannot act as tools, weapons or components. No damage, interruption of concentration or duplication of other spells. Changes beyond movement, cleaning or soiling last one hour."
+    },
+    {
+      "id": "core.spell.protection-from-arrows-bullets",
+      "kind": "spell",
+      "name": "Protection from Arrows/Bullets",
+      "source": {
+        "section": "FX Abilities / Protection from Arrows/Bullets",
+        "pdfPages": [
+          354,
+          355
+        ],
+        "printedPages": [
+          353,
+          354
+        ]
+      },
+      "school": "Abjuration",
+      "levels": {
+        "mage": 2
+      },
+      "components": [
+        "V",
+        "S",
+        "F"
+      ],
+      "castingTime": "Attack action",
+      "range": "Touch",
+      "targetOrArea": "Creature touched",
+      "duration": "10 minutes per level or discharged",
+      "savingThrow": "Will negates (harmless)",
+      "spellResistance": "Yes (harmless)",
+      "effects": [],
+      "description": "DR 10/+1 against arrows, bullets and bolts, increasing to 10/+2 at caster level 5 and 10/+3 at 10. Discharge after 10 prevented HP per level, maximum 100. Focus is turtle or tortoise shell."
+    },
+    {
+      "id": "core.spell.raise-dead",
+      "kind": "spell",
+      "name": "Raise Dead",
+      "source": {
+        "section": "FX Abilities / Raise Dead",
+        "pdfPages": [
+          355
+        ],
+        "printedPages": [
+          354
+        ]
+      },
+      "school": "Conjuration (Healing)",
+      "levels": {
+        "acolyte": 5
+      },
+      "components": [
+        "V",
+        "S",
+        "M",
+        "DF"
+      ],
+      "castingTime": "1 minute",
+      "range": "Touch",
+      "targetOrArea": "Dead creature touched",
+      "duration": "Instantaneous",
+      "savingThrow": "None (see text)",
+      "spellResistance": "Yes (harmless)",
+      "effects": [],
+      "description": "Restore eligible dead subjects within one day per level. HP returns to 1 per HD and zero ability scores to 1. Normal poison and diseases are cured. The subject loses a level, or 1 Constitution at first level, permanently. Prepared and unspent spells have a 50% loss chance according to caster type. Constructs, elementals, outsiders, undead, those made undead, and old age deaths are excluded. Material is a diamond, DC 26."
+    },
+    {
+      "id": "core.spell.ray-of-fatigue",
+      "kind": "spell",
+      "name": "Ray of Fatigue",
+      "source": {
+        "section": "FX Abilities / Ray of Fatigue",
+        "pdfPages": [
+          355
+        ],
+        "printedPages": [
+          354
+        ]
+      },
+      "school": "Necromancy",
+      "levels": {
+        "mage": 1
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "castingTime": "Attack action",
+      "range": "Close",
+      "targetOrArea": "Ray",
+      "duration": "1 minute per level",
+      "savingThrow": "No",
+      "spellResistance": "Yes",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -2
+        }
+      ],
+      "description": "Ranged touch attack fatigues an eligible target. This gives −2 Strength and Dexterity and bars running or charging. Already fatigued targets are unaffected. Material is sweat."
+    },
+    {
+      "id": "core.spell.read-magic",
+      "kind": "spell",
+      "name": "Read Magic",
+      "source": {
+        "section": "FX Abilities / Read Magic",
+        "pdfPages": [
+          355
+        ],
+        "printedPages": [
+          354
+        ]
+      },
+      "school": "Universal",
+      "levels": {
+        "acolyte": 0,
+        "mage": 0
+      },
+      "components": [
+        "V",
+        "S",
+        "F"
+      ],
+      "castingTime": "Attack action",
+      "range": "Personal",
+      "targetOrArea": "Self",
+      "duration": "10 minutes per level",
+      "savingThrow": "Unspecified",
+      "spellResistance": "Unspecified",
+      "effects": [],
+      "description": "Read magical inscriptions at about 250 words per minute without activating their magic. After deciphering, that inscription remains readable. Focus is a clear crystal prism or geode."
+    },
+    {
+      "id": "core.spell.remove-curse",
+      "kind": "spell",
+      "name": "Remove Curse",
+      "source": {
+        "section": "FX Abilities / Remove Curse",
+        "pdfPages": [
+          355
+        ],
+        "printedPages": [
+          354
+        ]
+      },
+      "school": "Abjuration",
+      "levels": {
+        "acolyte": 3,
+        "mage": 4
+      },
+      "components": [
+        "V",
+        "S"
+      ],
+      "castingTime": "Attack action",
+      "range": "Touch",
+      "targetOrArea": "Creature or item touched",
+      "duration": "Instantaneous",
+      "savingThrow": "Will negates (harmless)",
+      "spellResistance": "Yes (harmless)",
+      "effects": [],
+      "description": "Remove curses such as lycanthropy, subject to special exceptions and minimum caster levels. Counters bestow curse."
+    },
+    {
+      "id": "core.spell.remove-disease",
+      "kind": "spell",
+      "name": "Remove Disease",
+      "source": {
+        "section": "FX Abilities / Remove Disease",
+        "pdfPages": [
+          355
+        ],
+        "printedPages": [
+          354
+        ]
+      },
+      "school": "Conjuration (Healing)",
+      "levels": {
+        "acolyte": 3
+      },
+      "components": [
+        "V",
+        "S"
+      ],
+      "castingTime": "Attack action",
+      "range": "Touch",
+      "targetOrArea": "Creature touched",
+      "duration": "Instantaneous",
+      "savingThrow": "Fortitude negates (harmless)",
+      "spellResistance": "Yes (harmless)",
+      "effects": [],
+      "description": "Cure all treatable diseases on the subject. Later exposure can reinfect."
+    },
+    {
+      "id": "core.spell.remove-fear",
+      "kind": "spell",
+      "name": "Remove Fear",
+      "source": {
+        "section": "FX Abilities / Remove Fear",
+        "pdfPages": [
+          355
+        ],
+        "printedPages": [
+          354
+        ]
+      },
+      "school": "Abjuration",
+      "levels": {
+        "acolyte": 1
+      },
+      "components": [
+        "V",
+        "S"
+      ],
+      "castingTime": "Attack action",
+      "range": "Close",
+      "targetOrArea": "One creature plus one per four levels, within 30 feet of each other",
+      "duration": "10 minutes",
+      "savingThrow": "Will negates (harmless)",
+      "spellResistance": "Yes (harmless)",
+      "effects": [
+        {
+          "op": "add",
+          "target": "save.fear",
+          "value": 4,
+          "bonusType": "morale"
+        }
+      ],
+      "description": "Grant +4 morale against fear, including a rerolled save for existing fear. Counters and dispels cause fear."
+    },
+    {
+      "id": "core.spell.remove-paralysis",
+      "kind": "spell",
+      "name": "Remove Paralysis",
+      "source": {
+        "section": "FX Abilities / Remove Paralysis",
+        "pdfPages": [
+          356
+        ],
+        "printedPages": [
+          355
+        ]
+      },
+      "school": "Conjuration (Healing)",
+      "levels": {
+        "acolyte": 2
+      },
+      "components": [
+        "V",
+        "S"
+      ],
+      "castingTime": "Attack action",
+      "range": "Close",
+      "targetOrArea": "Up to four creatures within 30 feet of each other",
+      "duration": "Instantaneous",
+      "savingThrow": "Will negates (harmless)",
+      "spellResistance": "Yes (harmless)",
+      "effects": [],
+      "description": "Remove paralysis or slow on a single target. For two, grant a new save at +4 resistance to each, or +2 for three or four. Ability damage, penalties and drain are unaffected."
+    },
+    {
+      "id": "core.spell.resist-energy",
+      "kind": "spell",
+      "name": "Resist Energy",
+      "source": {
+        "section": "FX Abilities / Resist Energy",
+        "pdfPages": [
+          356
+        ],
+        "printedPages": [
+          355
+        ]
+      },
+      "school": "Abjuration",
+      "levels": {
+        "acolyte": 2,
+        "mage": 2
+      },
+      "components": [
+        "V",
+        "S",
+        "DF"
+      ],
+      "castingTime": "Attack action",
+      "range": "Touch",
+      "targetOrArea": "Creature touched",
+      "duration": "10 minutes per level",
+      "savingThrow": "Fortitude negates (harmless)",
+      "spellResistance": "Yes (harmless)",
+      "effects": [],
+      "description": "Choose acid, cold, electricity, fire, or sonic/concussion. Reduce each damage instance by 10 plus 5 per three caster levels above 3rd, protecting the caster's subject and equipment. Nondamage side effects remain."
+    },
+    {
+      "id": "core.spell.resistance",
+      "kind": "spell",
+      "name": "Resistance",
+      "source": {
+        "section": "FX Abilities / Resistance",
+        "pdfPages": [
+          356
+        ],
+        "printedPages": [
+          355
+        ]
+      },
+      "school": "Abjuration",
+      "levels": {
+        "acolyte": 0,
+        "mage": 0
+      },
+      "components": [
+        "V",
+        "S",
+        "M/DF"
+      ],
+      "castingTime": "Attack action",
+      "range": "Touch",
+      "targetOrArea": "Creature touched",
+      "duration": "1 minute",
+      "savingThrow": "Will negates (harmless)",
+      "spellResistance": "Yes (harmless)",
+      "effects": [
+        {
+          "op": "add",
+          "target": "save.total",
+          "value": 1,
+          "bonusType": "resistance"
+        }
+      ],
+      "description": "Grant +1 resistance on saving throws. Arcane material is a multivitamin."
+    },
+    {
+      "id": "core.spell.restoration",
+      "kind": "spell",
+      "name": "Restoration",
+      "source": {
+        "section": "FX Abilities / Restoration",
+        "pdfPages": [
+          356
+        ],
+        "printedPages": [
+          355
+        ]
+      },
+      "school": "Conjuration (Healing)",
+      "levels": {
+        "acolyte": 4
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "castingTime": "3 rounds",
+      "range": "Touch",
+      "targetOrArea": "Creature touched",
+      "duration": "Instantaneous",
+      "savingThrow": "Will negates (harmless)",
+      "spellResistance": "Yes (harmless)",
+      "effects": [],
+      "description": "Cure temporary ability damage and one ability's permanent drain, remove negative levels, and restore one drained level if lost within one day per level. Raise Dead losses remain. Diamond dust purchase DC 20."
+    },
+    {
+      "id": "core.spell.searing-light",
+      "kind": "spell",
+      "name": "Searing Light",
+      "source": {
+        "section": "FX Abilities / Searing Light",
+        "pdfPages": [
+          356
+        ],
+        "printedPages": [
+          355
+        ]
+      },
+      "school": "Evocation",
+      "levels": {
+        "acolyte": 3
+      },
+      "components": [
+        "V",
+        "S"
+      ],
+      "castingTime": "Attack action",
+      "range": "Medium",
+      "targetOrArea": "Ray",
+      "duration": "Instantaneous",
+      "savingThrow": "None",
+      "spellResistance": "Yes",
+      "effects": [],
+      "description": "Ranged touch attack for 1d8 per two caster levels, maximum 5d8. Undead instead take 1d6 per level up to 10d6, or 1d8 per level up to 10d8 if sunlight-vulnerable. Constructs and objects take 1d6 per two levels up to 5d6."
+    },
+    {
+      "id": "core.spell.see-invisibility",
+      "kind": "spell",
+      "name": "See Invisibility",
+      "source": {
+        "section": "FX Abilities / See Invisibility",
+        "pdfPages": [
+          356
+        ],
+        "printedPages": [
+          355
+        ]
+      },
+      "school": "Divination",
+      "levels": {
+        "mage": 2
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "castingTime": "Attack action",
+      "range": "Medium",
+      "targetOrArea": "Cone",
+      "duration": "10 minutes per level (dismissible)",
+      "savingThrow": "None",
+      "spellResistance": "No",
+      "effects": [],
+      "description": "See invisible creatures and objects within the cone. Ordinary concealment, mundane hiding, opaque barriers and illusions remain. Materials purchase DC 7."
+    },
+    {
+      "id": "core.spell.shield",
+      "kind": "spell",
+      "name": "Shield",
+      "source": {
+        "section": "FX Abilities / Shield",
+        "pdfPages": [
+          356
+        ],
+        "printedPages": [
+          355
+        ]
+      },
+      "school": "Abjuration [Force]",
+      "levels": {
+        "mage": 1
+      },
+      "components": [
+        "V",
+        "S"
+      ],
+      "castingTime": "Attack action",
+      "range": "Personal",
+      "targetOrArea": "Self",
+      "duration": "1 minute per level (dismissible)",
+      "savingThrow": "Unspecified",
+      "spellResistance": "Unspecified",
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.total",
+          "value": 4
+        }
+      ],
+      "description": "Mobile disk negates Magic Missile against the caster and adds +4 Defense, without armor penalty or arcane spell failure chance. The printed description does not name a bonus type."
+    },
+    {
+      "id": "core.spell.shield-of-faith",
+      "kind": "spell",
+      "name": "Shield of Faith",
+      "source": {
+        "section": "FX Abilities / Shield of Faith",
+        "pdfPages": [
+          357
+        ],
+        "printedPages": [
+          356
+        ]
+      },
+      "school": "Abjuration",
+      "levels": {
+        "acolyte": 1
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "castingTime": "Attack action",
+      "range": "Touch",
+      "targetOrArea": "Creature touched",
+      "duration": "1 minute per level",
+      "savingThrow": "Will negates (harmless)",
+      "spellResistance": "Yes (harmless)",
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.deflection",
+          "value": {
+            "op": "if",
+            "args": [
+              {
+                "op": "gte",
+                "args": [
+                  {
+                    "ref": "spell.casterLevel"
+                  },
+                  6
+                ]
+              },
+              3,
+              2
+            ]
+          },
+          "bonusType": "deflection"
+        }
+      ],
+      "description": "Give +2 deflection Defense, or +3 from caster level 6. Material is paper or parchment bearing religious text."
+    },
+    {
+      "id": "core.spell.shout",
+      "kind": "spell",
+      "name": "Shout",
+      "source": {
+        "section": "FX Abilities / Shout",
+        "pdfPages": [
+          357
+        ],
+        "printedPages": [
+          356
+        ]
+      },
+      "school": "Evocation [Sonic]",
+      "levels": {
+        "mage": 4
+      },
+      "components": [
+        "V"
+      ],
+      "castingTime": "Attack action",
+      "range": "Close",
+      "targetOrArea": "Cone",
+      "duration": "Instantaneous",
+      "savingThrow": "Fortitude partial (object)",
+      "spellResistance": "Yes (object)",
+      "effects": [],
+      "description": "Creatures take 2d6 sonic damage and are deafened for 2d6 rounds. Fortitude success halves damage and prevents deafness. Exposed brittle objects take 1d6 per caster level. A holder can protect a fragile object with Reflex. Deafened characters take −4 initiative, fail Listen, and have 20% verbal spell failure. Silence blocks the spell."
+    },
+    {
+      "id": "core.spell.silence",
+      "kind": "spell",
+      "name": "Silence",
+      "source": {
+        "section": "FX Abilities / Silence",
+        "pdfPages": [
+          357
+        ],
+        "printedPages": [
+          356
+        ]
+      },
+      "school": "Illusion",
+      "levels": {
+        "acolyte": 2
+      },
+      "components": [
+        "V",
+        "S"
+      ],
+      "castingTime": "Attack action",
+      "range": "Long",
+      "targetOrArea": "15-foot-radius emanation centered on a creature, object or point",
+      "duration": "1 minute per level",
+      "savingThrow": "Will negates or none (object)",
+      "spellResistance": "Yes or no (object)",
+      "effects": [],
+      "description": "Suppress all sound and verbal components in the area. The source follows a mobile target. Unwilling creatures, their possessions and sound-emitting magic items can have a save and resistance. Unattended objects and arbitrary points do not. Helps defend against sonic or language-based attacks."
+    },
+    {
+      "id": "core.spell.sleep",
+      "kind": "spell",
+      "name": "Sleep",
+      "source": {
+        "section": "FX Abilities / Sleep",
+        "pdfPages": [
+          357
+        ],
+        "printedPages": [
+          356
+        ]
+      },
+      "school": "Enchantment [Mind-Affecting]",
+      "levels": {
+        "mage": 1
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "castingTime": "Attack action",
+      "range": "Medium",
+      "targetOrArea": "Living creatures in a 15-foot-radius burst",
+      "duration": "1 minute per level",
+      "savingThrow": "Will negates",
+      "spellResistance": "Yes",
+      "effects": [],
+      "description": "Affect 2d4 total HD, lowest HD then closest first. Creatures of 5 or more HD, constructs, undead and unconscious creatures are unaffected. Slap or wound to wake. Waking an affected creature is a move action. Ordinary noise does not wake it."
+    },
+    {
+      "id": "core.spell.slow",
+      "kind": "spell",
+      "name": "Slow",
+      "source": {
+        "section": "FX Abilities / Slow",
+        "pdfPages": [
+          357
+        ],
+        "printedPages": [
+          356
+        ]
+      },
+      "school": "Transmutation",
+      "levels": {
+        "mage": 3
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "castingTime": "Attack action",
+      "range": "Close",
+      "targetOrArea": "One creature per level, pairwise within 30 feet",
+      "duration": "1 round per level",
+      "savingThrow": "Will negates",
+      "spellResistance": "Yes",
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.total",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "attack.melee",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "damage.melee",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "save.reflex",
+          "value": -2
+        }
+      ],
+      "description": "One move or attack action each turn with no full-round actions. −2 Defense, melee attack, melee damage and Reflex. Jump distance is halved. Counters and dispels Haste. Material is molasses."
+    },
+    {
+      "id": "core.spell.spider-climb",
+      "kind": "spell",
+      "name": "Spider Climb",
+      "source": {
+        "section": "FX Abilities / Spider Climb",
+        "pdfPages": [
+          357,
+          358
+        ],
+        "printedPages": [
+          356,
+          357
+        ]
+      },
+      "school": "Transmutation",
+      "levels": {
+        "acolyte": 2,
+        "mage": 2
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "castingTime": "Attack action",
+      "range": "Touch",
+      "targetOrArea": "Creature touched",
+      "duration": "10 minutes per level",
+      "savingThrow": "Will negates (harmless)",
+      "spellResistance": "Yes (harmless)",
+      "effects": [
+        {
+          "op": "set",
+          "target": "movement.climb.speedFt",
+          "value": 20,
+          "when": {
+            "ref": "character.hasHandsFree"
+          }
+        }
+      ],
+      "description": "With hands free, climb walls and ceilings at 20 feet without Climb checks. Material is a live spider eaten by the subject."
+    },
+    {
+      "id": "core.spell.status",
+      "kind": "spell",
+      "name": "Status",
+      "source": {
+        "section": "FX Abilities / Status",
+        "pdfPages": [
+          358
+        ],
+        "printedPages": [
+          357
+        ]
+      },
+      "school": "Divination",
+      "levels": {
+        "acolyte": 3
+      },
+      "components": [
+        "V",
+        "S"
+      ],
+      "castingTime": "Attack action",
+      "range": "Touch",
+      "targetOrArea": "One creature touched per three levels",
+      "duration": "1 hour per level",
+      "savingThrow": "Will negates (harmless)",
+      "spellResistance": "Yes (harmless)",
+      "effects": [],
+      "description": "Know direction, distance and general condition of each recipient. Distance no longer limits the effect after casting."
+    },
+    {
+      "id": "core.spell.stoneskin",
+      "kind": "spell",
+      "name": "Stoneskin",
+      "source": {
+        "section": "FX Abilities / Stoneskin",
+        "pdfPages": [
+          358
+        ],
+        "printedPages": [
+          357
+        ]
+      },
+      "school": "Abjuration",
+      "levels": {
+        "mage": 4
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "castingTime": "Attack action",
+      "range": "Touch",
+      "targetOrArea": "Creature touched",
+      "duration": "10 minutes per level or discharged",
+      "savingThrow": "Will negates (harmless)",
+      "spellResistance": "Yes (harmless)",
+      "effects": [],
+      "description": "DR 10/— against physical attacks. Discharge after preventing 10 damage per level. Materials purchase DC 23."
+    },
+    {
+      "id": "core.spell.telekinesis",
+      "kind": "spell",
+      "name": "Telekinesis",
+      "source": {
+        "section": "FX Abilities / Telekinesis",
+        "pdfPages": [
+          358
+        ],
+        "printedPages": [
+          357
+        ]
+      },
+      "school": "Transmutation",
+      "levels": {
+        "mage": 5
+      },
+      "components": [
+        "V",
+        "S"
+      ],
+      "castingTime": "Attack action",
+      "range": "Long",
+      "targetOrArea": "One or more creatures or objects as appropriate",
+      "duration": "Concentration up to 1 round per level or instantaneous",
+      "savingThrow": "Will negates where applicable (object)",
+      "spellResistance": "Yes where applicable (object)",
+      "effects": [],
+      "description": "Both modes move up to 25 lb. per level. Sustained force moves up to 20 feet per round and can manipulate like one hand, with delicate tasks using Intelligence checks. Violent thrust throws objects clustered within 10 feet, at a target within 10 feet per level of every object. Roll one attack per thrown subject at BAB + Intelligence. Weapons do normal damage without Strength. Other objects cause 1 to 1d6 per 25 lb. A creature hitting a solid surface takes 10-foot fall damage."
+    },
+    {
+      "id": "core.spell.tongues",
+      "kind": "spell",
+      "name": "Tongues",
+      "source": {
+        "section": "FX Abilities / Tongues",
+        "pdfPages": [
+          359
+        ],
+        "printedPages": [
+          358
+        ]
+      },
+      "school": "Divination",
+      "levels": {
+        "acolyte": 4,
+        "mage": 3
+      },
+      "components": [
+        "V",
+        "M/DF"
+      ],
+      "castingTime": "Attack action",
+      "range": "Touch",
+      "targetOrArea": "Creature touched",
+      "duration": "10 minutes per level",
+      "savingThrow": "Will negates (harmless)",
+      "spellResistance": "No",
+      "effects": [],
+      "description": "Speak and understand languages of intelligent creatures. One spoken language at a time. It does not change reactions of listeners. Arcane material is a pocket dictionary."
+    },
+    {
+      "id": "core.spell.true-seeing",
+      "kind": "spell",
+      "name": "True Seeing",
+      "source": {
+        "section": "FX Abilities / True Seeing",
+        "pdfPages": [
+          359
+        ],
+        "printedPages": [
+          358
+        ]
+      },
+      "school": "Divination",
+      "levels": {
+        "acolyte": 5
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "castingTime": "Attack action",
+      "range": "Touch",
+      "targetOrArea": "Creature touched",
+      "duration": "1 minute per level",
+      "savingThrow": "Will negates (harmless)",
+      "spellResistance": "Yes (harmless)",
+      "effects": [],
+      "description": "Perceive true forms, invisible things, magical darkness and certain magical or illusory effects within 120 feet. It does not see through solid objects or remove mundane concealment. It does not combine with other vision enhancement. Material purchase DC 16."
+    },
+    {
+      "id": "core.spell.true-strike",
+      "kind": "spell",
+      "name": "True Strike",
+      "source": {
+        "section": "FX Abilities / True Strike",
+        "pdfPages": [
+          359
+        ],
+        "printedPages": [
+          358
+        ]
+      },
+      "school": "Divination",
+      "levels": {
+        "mage": 1
+      },
+      "components": [
+        "V",
+        "F"
+      ],
+      "castingTime": "Attack action",
+      "range": "Personal",
+      "targetOrArea": "Self",
+      "duration": "Next attack before end of the next round",
+      "savingThrow": "Unspecified",
+      "spellResistance": "Unspecified",
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.total",
+          "value": 20,
+          "bonusType": "insight",
+          "when": {
+            "ref": "attack.isNextQualifyingAttack"
+          }
+        }
+      ],
+      "description": "Grant +20 insight on the next qualifying attack and ignore its concealment miss chance. Focus displays a bullseye."
+    },
+    {
+      "id": "core.spell.virtue",
+      "kind": "spell",
+      "name": "Virtue",
+      "source": {
+        "section": "FX Abilities / Virtue",
+        "pdfPages": [
+          359
+        ],
+        "printedPages": [
+          358
+        ]
+      },
+      "school": "Transmutation",
+      "levels": {
+        "acolyte": 0
+      },
+      "components": [
+        "V",
+        "S",
+        "DF"
+      ],
+      "castingTime": "Attack action",
+      "range": "Touch",
+      "targetOrArea": "Creature touched",
+      "duration": "1 minute",
+      "savingThrow": "Yes (harmless)",
+      "spellResistance": "Yes (harmless)",
+      "effects": [
+        {
+          "op": "add",
+          "target": "hit-points.temporary",
+          "value": 1
+        }
+      ],
+      "description": "Grant one temporary hit point."
+    },
+    {
+      "id": "core.spell.wall-of-fire",
+      "kind": "spell",
+      "name": "Wall of Fire",
+      "source": {
+        "section": "FX Abilities / Wall of Fire",
+        "pdfPages": [
+          359
+        ],
+        "printedPages": [
+          358
+        ]
+      },
+      "school": "Evocation [Fire]",
+      "levels": {
+        "mage": 4
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "castingTime": "Attack action",
+      "range": "Medium",
+      "targetOrArea": "Opaque sheet 20 feet long per level or ring with 5-foot radius per two levels, either 20 feet high",
+      "duration": "Concentration plus 1 round per level",
+      "savingThrow": "See effect",
+      "spellResistance": "Yes",
+      "effects": [],
+      "description": "Hot side deals 2d4 within 10 feet and 1d4 from 11 to 20 feet. Passing through deals 2d6 plus caster level. Double damage to undead. Creatures where it appears can use Reflex to avoid crossing damage. At least 20 cold damage in one round extinguishes a 5-foot segment, without the ordinary object cold reduction."
+    },
+    {
+      "id": "core.spell.wall-of-force",
+      "kind": "spell",
+      "name": "Wall of Force",
+      "source": {
+        "section": "FX Abilities / Wall of Force",
+        "pdfPages": [
+          359
+        ],
+        "printedPages": [
+          358
+        ]
+      },
+      "school": "Evocation [Force]",
+      "levels": {
+        "mage": 5
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "castingTime": "Attack action",
+      "range": "Close",
+      "targetOrArea": "One 10-foot square per level or sphere or hemisphere with radius 1 foot per level",
+      "duration": "1 minute per level (dismissible)",
+      "savingThrow": "None",
+      "spellResistance": "No",
+      "effects": [],
+      "description": "Invisible stationary barrier immune to ordinary damage and dispelling. Spell fails if the barrier intersects a creature or object. Dimension Door can bypass it and gaze attacks can operate through it. The Core entry does not list a damage or destruction exception. Material is powder from a clear gem."
+    },
+    {
+      "id": "core.spell.wall-of-ice",
+      "kind": "spell",
+      "name": "Wall of Ice",
+      "source": {
+        "section": "FX Abilities / Wall of Ice",
+        "pdfPages": [
+          360
+        ],
+        "printedPages": [
+          359
+        ]
+      },
+      "school": "Evocation [Cold]",
+      "levels": {
+        "mage": 4
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "castingTime": "Attack action",
+      "range": "Medium",
+      "targetOrArea": "Anchored 10-foot squares, one per level, or hemisphere radius 3 feet plus 1 foot per level",
+      "duration": "1 minute per level",
+      "savingThrow": "See effect",
+      "spellResistance": "Yes",
+      "effects": [],
+      "description": "Ice plane thickness one inch per level, 3 HP per inch per square. Strength break DC 15 + level. Crossing a breach deals 1d6 plus level cold. Hemisphere has no breach damage and Reflex avoids entrapment. Fire deals full damage, and sudden melting creates a 10-foot fog radius for 10 minutes with 20% miss chance."
+    },
+    {
+      "id": "core.spell.wall-of-iron",
+      "kind": "spell",
+      "name": "Wall of Iron",
+      "source": {
+        "section": "FX Abilities / Wall of Iron",
+        "pdfPages": [
+          360
+        ],
+        "printedPages": [
+          359
+        ]
+      },
+      "school": "Conjuration (Creation)",
+      "levels": {
+        "mage": 5
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "castingTime": "Attack action",
+      "range": "Medium",
+      "targetOrArea": "Wall of up to one 5-foot square per level",
+      "duration": "Instantaneous",
+      "savingThrow": "See effect",
+      "spellResistance": "No",
+      "effects": [],
+      "description": "Flat vertical iron. One inch thick per four levels, or double area at half thickness. Each square has 30 HP per inch and hardness 10. Break DC 25 + twice thickness in inches. A freestanding wall can tip, with Strength DC 40 to push. Reflex avoids crush where escape is possible; otherwise Large or smaller creatures take 10d6. Material purchase DC 18."
+    },
+    {
+      "id": "core.spell.wall-of-stone",
+      "kind": "spell",
+      "name": "Wall of Stone",
+      "source": {
+        "section": "FX Abilities / Wall of Stone",
+        "pdfPages": [
+          360,
+          361
+        ],
+        "printedPages": [
+          359,
+          360
+        ]
+      },
+      "school": "Conjuration (Creation)",
+      "levels": {
+        "acolyte": 5,
+        "mage": 5
+      },
+      "components": [
+        "V",
+        "S",
+        "M/DF"
+      ],
+      "castingTime": "Attack action",
+      "range": "Medium",
+      "targetOrArea": "Shapeable wall up to one 5-foot square per level",
+      "duration": "Instantaneous",
+      "savingThrow": "See effect",
+      "spellResistance": "No",
+      "effects": [],
+      "description": "One inch thick per four levels or double area at half thickness. Merge with supporting stone and avoid occupied space. Bridging more than 20 feet halves area. Each square has 15 HP per inch and hardness 8. Break DC 20 + twice thickness in inches. Reflex avoids entrapment."
+    },
+    {
+      "id": "core.spell.water-breathing",
+      "kind": "spell",
+      "name": "Water Breathing",
+      "source": {
+        "section": "FX Abilities / Water Breathing",
+        "pdfPages": [
+          361
+        ],
+        "printedPages": [
+          360
+        ]
+      },
+      "school": "Transmutation",
+      "levels": {
+        "acolyte": 3,
+        "mage": 3
+      },
+      "components": [
+        "V",
+        "S",
+        "M/DF"
+      ],
+      "castingTime": "Attack action",
+      "range": "Touch",
+      "targetOrArea": "Living creatures touched",
+      "duration": "2 hours per level divided evenly among recipients",
+      "savingThrow": "Will negates (harmless)",
+      "spellResistance": "Yes (harmless)",
+      "effects": [],
+      "description": "Recipients breathe underwater while retaining ability to breathe air. Arcane material is a straw."
+    },
+    {
+      "id": "core.spell.web",
+      "kind": "spell",
+      "name": "Web",
+      "source": {
+        "section": "FX Abilities / Web",
+        "pdfPages": [
+          361
+        ],
+        "printedPages": [
+          360
+        ]
+      },
+      "school": "Conjuration (Creation)",
+      "levels": {
+        "mage": 2
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "castingTime": "Attack action",
+      "range": "Medium",
+      "targetOrArea": "20-foot-radius spread",
+      "duration": "10 minutes per level",
+      "savingThrow": "Reflex negates (see effect)",
+      "spellResistance": "Yes",
+      "effects": [],
+      "description": "Two opposed anchors required. Initial Reflex success avoids sticking. Stuck creatures are entangled, with −2 attack, −4 effective Dexterity and no movement. Casting entangled requires Concentration DC 15. Escape takes a round at Strength DC 20 or Escape Artist DC 25. Once loose, move 5 feet per full 5 above 10 on either check each round. Web gives one-quarter cover per 5 feet. Fire burns 5 square feet per round and deals 2d4 to creatures in the flames."
+    },
+    {
+      "id": "core.spell.zone-of-truth",
+      "kind": "spell",
+      "name": "Zone of Truth",
+      "source": {
+        "section": "FX Abilities / Zone of Truth",
+        "pdfPages": [
+          361
+        ],
+        "printedPages": [
+          360
+        ]
+      },
+      "school": "Enchantment [Mind-Affecting]",
+      "levels": {
+        "acolyte": 2
+      },
+      "components": [
+        "V",
+        "S",
+        "DF"
+      ],
+      "castingTime": "Attack action",
+      "range": "Close",
+      "targetOrArea": "5-foot-radius emanation per level",
+      "duration": "1 minute per level",
+      "savingThrow": "Will negates",
+      "spellResistance": "Yes",
+      "effects": [],
+      "description": "Creatures save when cast or on first entry. Affected creatures know the effect and cannot speak deliberate lies. Silence and evasive truth remain available. Leaving ends the restriction."
+    },
+    {
+      "id": "core.spell.shatter",
+      "kind": "spell",
+      "name": "Shatter",
+      "source": {
+        "section": "2nd-Level Acolyte Spells",
+        "pdfPages": [
+          339
+        ],
+        "printedPages": [
+          338
+        ]
+      },
+      "levels": {
+        "acolyte": 2
+      },
+      "detailStatus": "class-list-only",
+      "description": "Uses sonic vibration to damage objects or crystalline creatures.",
+      "effects": [],
+      "manualResolution": [
+        {
+          "condition": "Resolve casting and damage",
+          "reason": "The Core class list gives a summary but its alphabetical descriptions omit Shatter. No casting statistics or damage values are printed."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Player Craft (chemical) game rules in the appended Even More Modern, physical PDF pages 397–398."
+  },
+  "records": [
+    {
+      "id": "core.table.web-enhancement-poison-delivery",
+      "name": "Poison design: delivery DC",
+      "kind": "table",
+      "source": {
+        "section": "Poison design: delivery DC",
+        "pdfPages": [
+          397
+        ],
+        "printedPages": [
+          10
+        ]
+      },
+      "columns": [
+        "delivery",
+        "baseCraftDC"
+      ],
+      "rows": [
+        {
+          "delivery": "contact",
+          "baseCraftDC": 15
+        },
+        {
+          "delivery": "ingested",
+          "baseCraftDC": 10
+        },
+        {
+          "delivery": "inhaled",
+          "baseCraftDC": 10
+        },
+        {
+          "delivery": "injury",
+          "baseCraftDC": 5
+        }
+      ]
+    },
+    {
+      "id": "core.table.web-enhancement-poison-effects",
+      "name": "Poison design: effect DC modifiers",
+      "kind": "table",
+      "source": {
+        "section": "Poison design: effect DC modifiers",
+        "pdfPages": [
+          397
+        ],
+        "printedPages": [
+          10
+        ]
+      },
+      "columns": [
+        "effect",
+        "initial",
+        "secondary"
+      ],
+      "rows": [
+        {
+          "effect": "none",
+          "initial": 0,
+          "secondary": 0
+        },
+        {
+          "effect": "1 ability damage",
+          "initial": 1,
+          "secondary": 1
+        },
+        {
+          "effect": "1d2 ability damage",
+          "initial": 1,
+          "secondary": 1
+        },
+        {
+          "effect": "1d3 ability damage",
+          "initial": 2,
+          "secondary": 1
+        },
+        {
+          "effect": "1d4 ability damage",
+          "initial": 3,
+          "secondary": 2
+        },
+        {
+          "effect": "1d6 ability damage",
+          "initial": 4,
+          "secondary": 2
+        },
+        {
+          "effect": "2d4 ability damage",
+          "initial": 5,
+          "secondary": 3
+        },
+        {
+          "effect": "2d6 ability damage",
+          "initial": 6,
+          "secondary": 4
+        },
+        {
+          "effect": "3d6 ability damage",
+          "initial": 8,
+          "secondary": 5
+        },
+        {
+          "effect": "1 ability drain",
+          "initial": 4,
+          "secondary": 4
+        },
+        {
+          "effect": "1d2 ability drain",
+          "initial": 6,
+          "secondary": 6
+        },
+        {
+          "effect": "1d3 ability drain",
+          "initial": 8,
+          "secondary": 8
+        },
+        {
+          "effect": "1d3 hp",
+          "initial": 2,
+          "secondary": 2
+        },
+        {
+          "effect": "1d6 hp",
+          "initial": 4,
+          "secondary": 3
+        },
+        {
+          "effect": "2d6 hp",
+          "initial": 8,
+          "secondary": 6
+        },
+        {
+          "effect": "per additional d6 hp",
+          "initial": 4,
+          "secondary": 3
+        },
+        {
+          "effect": "blindness 1d6 rounds",
+          "initial": 6,
+          "secondary": 3
+        },
+        {
+          "effect": "paralysis 2d6 minutes",
+          "initial": 10,
+          "secondary": 5
+        },
+        {
+          "effect": "unconsciousness 1d3 hours",
+          "initial": 12,
+          "secondary": 6
+        }
+      ],
+      "notes": [
+        "The footnote doubles the DC modifier for Constitution damage."
+      ]
+    },
+    {
+      "id": "core.table.web-enhancement-poison-cost",
+      "name": "Poison design: creation cost and time",
+      "kind": "table",
+      "source": {
+        "section": "Poison design: creation cost and time",
+        "pdfPages": [
+          398
+        ],
+        "printedPages": [
+          11
+        ]
+      },
+      "columns": [
+        "creationDCMin",
+        "creationDCMax",
+        "purchaseDC",
+        "hours"
+      ],
+      "rows": [
+        {
+          "creationDCMin": 0,
+          "creationDCMax": 14,
+          "purchaseDC": 3,
+          "hours": 1
+        },
+        {
+          "creationDCMin": 15,
+          "creationDCMax": 19,
+          "purchaseDC": 6,
+          "hours": 2
+        },
+        {
+          "creationDCMin": 20,
+          "creationDCMax": 24,
+          "purchaseDC": 9,
+          "hours": 4
+        },
+        {
+          "creationDCMin": 25,
+          "creationDCMax": 29,
+          "purchaseDC": 12,
+          "hours": 8
+        },
+        {
+          "creationDCMin": 30,
+          "creationDCMax": 34,
+          "purchaseDC": 15,
+          "hours": 16
+        },
+        {
+          "creationDCMin": 35,
+          "creationDCMax": 39,
+          "purchaseDC": 18,
+          "hours": 24
+        },
+        {
+          "creationDCMin": 40,
+          "creationDCMax": 44,
+          "purchaseDC": 21,
+          "hours": 48
+        },
+        {
+          "creationDCMin": 45,
+          "creationDCMax": null,
+          "purchaseDC": 24,
+          "hours": 72
+        }
+      ]
+    },
+    {
+      "id": "core.rule.web-enhancement-poison-design",
+      "name": "Making Poisons (tabletop Craft check)",
+      "kind": "rule",
+      "source": {
+        "section": "Making Poisons",
+        "pdfPages": [
+          397,
+          398
+        ],
+        "printedPages": [
+          10,
+          11
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "The fictitious Craft (chemical) DC is the base delivery DC plus initial and secondary effect modifiers plus max(0, save DC − 10). Use the total to look up the fictitious component purchase DC and work time. Success produces 1d4 game doses."
+      ]
+    }
+  ]
+}

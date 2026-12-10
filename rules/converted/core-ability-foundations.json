@@ -1,0 +1,212 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Physical PDF pages 13–18. Ability score generation, summary skill and combat modifiers, and typical ability damage recovery. Planned generation cost and ability modifier tables use the existing Core character generation bundle."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.rule.random-ability-generation",
+      "kind": "rule",
+      "name": "Random Ability Generation",
+      "source": {
+        "section": "Random Ability Generation",
+        "pdfPages": [
+          15,
+          16
+        ],
+        "printedPages": [
+          14,
+          15
+        ]
+      },
+      "effects": [],
+      "generation": {
+        "count": 6,
+        "roll": {
+          "count": 4,
+          "sides": 6,
+          "keepHighest": 3
+        },
+        "assign": "each result to a different ability",
+        "reroll": {
+          "optional": true,
+          "replaceWholeSet": true,
+          "eligible": {
+            "op": "not",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "gte",
+                    "args": [
+                      {
+                        "ref": "generation.modifierSum"
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "op": "gte",
+                    "args": [
+                      {
+                        "ref": "generation.highestScore"
+                      },
+                      14
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "core.rule.standard-ability-package",
+      "kind": "rule",
+      "name": "Standard Score Package",
+      "source": {
+        "section": "Standard Score Package",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "effects": [],
+      "generation": {
+        "scores": [
+          15,
+          14,
+          13,
+          12,
+          10,
+          8
+        ],
+        "assign": "each result to a different ability"
+      }
+    },
+    {
+      "id": "core.rule.ability-derived-bonuses",
+      "kind": "rule",
+      "name": "Character Creation Summary and Ability Modifiers",
+      "source": {
+        "section": "Character Creation Summary and Ability Modifiers",
+        "pdfPages": [
+          13,
+          14,
+          16,
+          17,
+          18
+        ],
+        "printedPages": [
+          12,
+          13,
+          15,
+          16,
+          17
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.melee.ability",
+          "value": {
+            "ref": "ability.strength.modifier"
+          }
+        },
+        {
+          "op": "set",
+          "target": "attack.ranged.ability",
+          "value": {
+            "ref": "ability.dexterity.modifier"
+          }
+        },
+        {
+          "op": "set",
+          "target": "initiative.ability",
+          "value": {
+            "ref": "ability.dexterity.modifier"
+          }
+        },
+        {
+          "op": "set",
+          "target": "save.fortitude.ability",
+          "value": {
+            "ref": "ability.constitution.modifier"
+          }
+        },
+        {
+          "op": "set",
+          "target": "save.reflex.ability",
+          "value": {
+            "ref": "ability.dexterity.modifier"
+          }
+        },
+        {
+          "op": "set",
+          "target": "save.will.ability",
+          "value": {
+            "ref": "ability.wisdom.modifier"
+          }
+        }
+      ],
+      "notes": [
+        "These are baseline contributions. Attack and save totals also use their base bonuses, and specific rules can substitute an ability or add modifiers. Armor and other situational rules govern whether or how the Dexterity modifier contributes to Defense."
+      ]
+    },
+    {
+      "id": "core.rule.typical-ability-damage-recovery",
+      "kind": "rule",
+      "name": "Changing Ability Scores",
+      "source": {
+        "section": "Changing Ability Scores",
+        "pdfPages": [
+          17
+        ],
+        "printedPages": [
+          16
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "ability.damage.remaining",
+          "value": {
+            "op": "max",
+            "args": [
+              0,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "ref": "ability.damage.previous"
+                  },
+                  -1
+                ]
+              }
+            ]
+          },
+          "when": {
+            "ref": "recovery.standardDailyAbilityDamageHealingApplies"
+          }
+        }
+      ],
+      "trigger": "once per day per affected ability",
+      "notes": [
+        "The source calls one point per day typical. Apply specific recovery exceptions from the applicable rule."
+      ]
+    }
+  ]
+}

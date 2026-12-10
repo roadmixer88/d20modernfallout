@@ -1,0 +1,941 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Full listed class availability on PDF 338–339 and 364. Descriptive stat blocks and effects are a separate review."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.table.mage-fx-list",
+      "kind": "table",
+      "name": "Mage spells by level",
+      "source": {
+        "section": "Spell Lists",
+        "pdfPages": [
+          338
+        ],
+        "printedPages": [
+          337
+        ]
+      },
+      "columns": [
+        "level",
+        "name"
+      ],
+      "rows": [
+        {
+          "level": 0,
+          "name": "Daze"
+        },
+        {
+          "level": 0,
+          "name": "Detect Magical Aura"
+        },
+        {
+          "level": 0,
+          "name": "Light"
+        },
+        {
+          "level": 0,
+          "name": "Mage Hand"
+        },
+        {
+          "level": 0,
+          "name": "Message"
+        },
+        {
+          "level": 0,
+          "name": "Prestidigitation"
+        },
+        {
+          "level": 0,
+          "name": "Read Magic"
+        },
+        {
+          "level": 0,
+          "name": "Resistance"
+        },
+        {
+          "level": 1,
+          "name": "Burning Hands"
+        },
+        {
+          "level": 1,
+          "name": "Cause Fear"
+        },
+        {
+          "level": 1,
+          "name": "Change Self"
+        },
+        {
+          "level": 1,
+          "name": "Comprehend Languages"
+        },
+        {
+          "level": 1,
+          "name": "Feather Fall"
+        },
+        {
+          "level": 1,
+          "name": "Hold Portal"
+        },
+        {
+          "level": 1,
+          "name": "Jump"
+        },
+        {
+          "level": 1,
+          "name": "Mage Armor"
+        },
+        {
+          "level": 1,
+          "name": "Magic Missile"
+        },
+        {
+          "level": 1,
+          "name": "Magic Weapon"
+        },
+        {
+          "level": 1,
+          "name": "Power Device"
+        },
+        {
+          "level": 1,
+          "name": "Ray of Fatigue"
+        },
+        {
+          "level": 1,
+          "name": "Shield"
+        },
+        {
+          "level": 1,
+          "name": "Sleep"
+        },
+        {
+          "level": 1,
+          "name": "True Strike"
+        },
+        {
+          "level": 2,
+          "name": "Arcane Lock"
+        },
+        {
+          "level": 2,
+          "name": "Blur"
+        },
+        {
+          "level": 2,
+          "name": "Darkvision"
+        },
+        {
+          "level": 2,
+          "name": "Enhance Ability"
+        },
+        {
+          "level": 2,
+          "name": "Glitterdust"
+        },
+        {
+          "level": 2,
+          "name": "Invisibility"
+        },
+        {
+          "level": 2,
+          "name": "Knock"
+        },
+        {
+          "level": 2,
+          "name": "Levitate"
+        },
+        {
+          "level": 2,
+          "name": "Locate Object"
+        },
+        {
+          "level": 2,
+          "name": "Magic Mouth"
+        },
+        {
+          "level": 2,
+          "name": "Protection from Arrows/Bullets"
+        },
+        {
+          "level": 2,
+          "name": "Resist Energy"
+        },
+        {
+          "level": 2,
+          "name": "See Invisibility"
+        },
+        {
+          "level": 2,
+          "name": "Spider Climb"
+        },
+        {
+          "level": 2,
+          "name": "Web"
+        },
+        {
+          "level": 3,
+          "name": "Dispel Magic"
+        },
+        {
+          "level": 3,
+          "name": "Displacement"
+        },
+        {
+          "level": 3,
+          "name": "Fireball"
+        },
+        {
+          "level": 3,
+          "name": "Flaming Projectiles"
+        },
+        {
+          "level": 3,
+          "name": "Greater Magic Weapon"
+        },
+        {
+          "level": 3,
+          "name": "Halt Undead"
+        },
+        {
+          "level": 3,
+          "name": "Haste"
+        },
+        {
+          "level": 3,
+          "name": "Hold Person"
+        },
+        {
+          "level": 3,
+          "name": "Invisibility Sphere"
+        },
+        {
+          "level": 3,
+          "name": "Keen Edge"
+        },
+        {
+          "level": 3,
+          "name": "Lightning Bolt"
+        },
+        {
+          "level": 3,
+          "name": "Slow"
+        },
+        {
+          "level": 3,
+          "name": "Tongues"
+        },
+        {
+          "level": 3,
+          "name": "Water Breathing"
+        },
+        {
+          "level": 4,
+          "name": "Animate Dead"
+        },
+        {
+          "level": 4,
+          "name": "Arcane Eye"
+        },
+        {
+          "level": 4,
+          "name": "Bestow Curse"
+        },
+        {
+          "level": 4,
+          "name": "Confusion"
+        },
+        {
+          "level": 4,
+          "name": "Dimension Door"
+        },
+        {
+          "level": 4,
+          "name": "Energy Trap"
+        },
+        {
+          "level": 4,
+          "name": "Fear"
+        },
+        {
+          "level": 4,
+          "name": "Ice Storm"
+        },
+        {
+          "level": 4,
+          "name": "Minor Globe of Invulnerability"
+        },
+        {
+          "level": 4,
+          "name": "Remove Curse"
+        },
+        {
+          "level": 4,
+          "name": "Shout"
+        },
+        {
+          "level": 4,
+          "name": "Stoneskin"
+        },
+        {
+          "level": 4,
+          "name": "Wall of Fire"
+        },
+        {
+          "level": 4,
+          "name": "Wall of Ice"
+        },
+        {
+          "level": 5,
+          "name": "Cloudkill"
+        },
+        {
+          "level": 5,
+          "name": "Cone of Cold"
+        },
+        {
+          "level": 5,
+          "name": "Hold Monster"
+        },
+        {
+          "level": 5,
+          "name": "Passwall"
+        },
+        {
+          "level": 5,
+          "name": "Phantom Watchdog"
+        },
+        {
+          "level": 5,
+          "name": "Telekinesis"
+        },
+        {
+          "level": 5,
+          "name": "Wall of Force"
+        },
+        {
+          "level": 5,
+          "name": "Wall of Iron"
+        },
+        {
+          "level": 5,
+          "name": "Wall of Stone"
+        }
+      ]
+    },
+    {
+      "id": "core.table.acolyte-fx-list",
+      "kind": "table",
+      "name": "Acolyte spells by level",
+      "source": {
+        "section": "Spell Lists",
+        "pdfPages": [
+          339
+        ],
+        "printedPages": [
+          338
+        ]
+      },
+      "columns": [
+        "level",
+        "name"
+      ],
+      "rows": [
+        {
+          "level": 0,
+          "name": "Create Water"
+        },
+        {
+          "level": 0,
+          "name": "Cure Minor Wounds"
+        },
+        {
+          "level": 0,
+          "name": "Detect Magical Aura"
+        },
+        {
+          "level": 0,
+          "name": "Inflict Minor Wounds"
+        },
+        {
+          "level": 0,
+          "name": "Light"
+        },
+        {
+          "level": 0,
+          "name": "Read Magic"
+        },
+        {
+          "level": 0,
+          "name": "Resistance"
+        },
+        {
+          "level": 0,
+          "name": "Virtue"
+        },
+        {
+          "level": 1,
+          "name": "Bane"
+        },
+        {
+          "level": 1,
+          "name": "Bless"
+        },
+        {
+          "level": 1,
+          "name": "Cause Fear"
+        },
+        {
+          "level": 1,
+          "name": "Command"
+        },
+        {
+          "level": 1,
+          "name": "Comprehend Languages"
+        },
+        {
+          "level": 1,
+          "name": "Cure Light Wounds"
+        },
+        {
+          "level": 1,
+          "name": "Inflict Light Wounds"
+        },
+        {
+          "level": 1,
+          "name": "Magic Weapon"
+        },
+        {
+          "level": 1,
+          "name": "Remove Fear"
+        },
+        {
+          "level": 1,
+          "name": "Shield of Faith"
+        },
+        {
+          "level": 2,
+          "name": "Aid"
+        },
+        {
+          "level": 2,
+          "name": "Augury"
+        },
+        {
+          "level": 2,
+          "name": "Cure Moderate Wounds"
+        },
+        {
+          "level": 2,
+          "name": "Delay Poison"
+        },
+        {
+          "level": 2,
+          "name": "Enhance Ability"
+        },
+        {
+          "level": 2,
+          "name": "Hold Person"
+        },
+        {
+          "level": 2,
+          "name": "Inflict Moderate Wounds"
+        },
+        {
+          "level": 2,
+          "name": "Lesser Restoration"
+        },
+        {
+          "level": 2,
+          "name": "Remove Paralysis"
+        },
+        {
+          "level": 2,
+          "name": "Resist Energy"
+        },
+        {
+          "level": 2,
+          "name": "Shatter"
+        },
+        {
+          "level": 2,
+          "name": "Silence"
+        },
+        {
+          "level": 2,
+          "name": "Spider Climb"
+        },
+        {
+          "level": 2,
+          "name": "Zone of Truth"
+        },
+        {
+          "level": 3,
+          "name": "Animate Dead"
+        },
+        {
+          "level": 3,
+          "name": "Bestow Curse"
+        },
+        {
+          "level": 3,
+          "name": "Cure Serious Wounds"
+        },
+        {
+          "level": 3,
+          "name": "Dispel Magic"
+        },
+        {
+          "level": 3,
+          "name": "Glyph of Warding"
+        },
+        {
+          "level": 3,
+          "name": "Inflict Serious Wounds"
+        },
+        {
+          "level": 3,
+          "name": "Locate Object"
+        },
+        {
+          "level": 3,
+          "name": "Prayer"
+        },
+        {
+          "level": 3,
+          "name": "Remove Curse"
+        },
+        {
+          "level": 3,
+          "name": "Remove Disease"
+        },
+        {
+          "level": 3,
+          "name": "Searing Light"
+        },
+        {
+          "level": 3,
+          "name": "Status"
+        },
+        {
+          "level": 3,
+          "name": "Water Breathing"
+        },
+        {
+          "level": 4,
+          "name": "Cure Critical Wounds"
+        },
+        {
+          "level": 4,
+          "name": "Discern Lies"
+        },
+        {
+          "level": 4,
+          "name": "Faith’s Fury"
+        },
+        {
+          "level": 4,
+          "name": "Freedom of Movement"
+        },
+        {
+          "level": 4,
+          "name": "Greater Magic Weapon"
+        },
+        {
+          "level": 4,
+          "name": "Inflict Critical Wounds"
+        },
+        {
+          "level": 4,
+          "name": "Neutralize Poison"
+        },
+        {
+          "level": 4,
+          "name": "Restoration"
+        },
+        {
+          "level": 4,
+          "name": "Tongues"
+        },
+        {
+          "level": 5,
+          "name": "Break Enchantment"
+        },
+        {
+          "level": 5,
+          "name": "Flaming Wrath"
+        },
+        {
+          "level": 5,
+          "name": "Greater Command"
+        },
+        {
+          "level": 5,
+          "name": "Insect Plague"
+        },
+        {
+          "level": 5,
+          "name": "Mass Cure Light Wounds"
+        },
+        {
+          "level": 5,
+          "name": "Mass Inflict Light Wounds"
+        },
+        {
+          "level": 5,
+          "name": "Raise Dead"
+        },
+        {
+          "level": 5,
+          "name": "True Seeing"
+        },
+        {
+          "level": 5,
+          "name": "Wall of Stone"
+        }
+      ]
+    },
+    {
+      "id": "core.table.telepath-fx-list",
+      "kind": "table",
+      "name": "Telepath powers by level",
+      "source": {
+        "section": "Power Lists",
+        "pdfPages": [
+          364
+        ],
+        "printedPages": [
+          363
+        ]
+      },
+      "columns": [
+        "level",
+        "name",
+        "keyAbility"
+      ],
+      "rows": [
+        {
+          "level": 0,
+          "name": "Burst",
+          "keyAbility": "Dex"
+        },
+        {
+          "level": 0,
+          "name": "Daze",
+          "keyAbility": "Cha"
+        },
+        {
+          "level": 0,
+          "name": "Detect Psionics",
+          "keyAbility": "Wis"
+        },
+        {
+          "level": 0,
+          "name": "Distract",
+          "keyAbility": "Cha"
+        },
+        {
+          "level": 0,
+          "name": "Far Hand",
+          "keyAbility": "Con"
+        },
+        {
+          "level": 0,
+          "name": "Finger of Fire",
+          "keyAbility": "Int"
+        },
+        {
+          "level": 0,
+          "name": "Missive",
+          "keyAbility": "Cha"
+        },
+        {
+          "level": 0,
+          "name": "Verve",
+          "keyAbility": "Str"
+        },
+        {
+          "level": 1,
+          "name": "Attraction",
+          "keyAbility": "Cha"
+        },
+        {
+          "level": 1,
+          "name": "Charm Person",
+          "keyAbility": "Cha"
+        },
+        {
+          "level": 1,
+          "name": "Control Object",
+          "keyAbility": "Con"
+        },
+        {
+          "level": 1,
+          "name": "Lesser Body Adjustment",
+          "keyAbility": "Str"
+        },
+        {
+          "level": 1,
+          "name": "Lesser Mindlink",
+          "keyAbility": "Cha"
+        },
+        {
+          "level": 1,
+          "name": "Object Reading",
+          "keyAbility": "Wis"
+        },
+        {
+          "level": 2,
+          "name": "Brain Lock",
+          "keyAbility": "Cha"
+        },
+        {
+          "level": 2,
+          "name": "Clairaudience/Clairvoyance",
+          "keyAbility": "Wis"
+        },
+        {
+          "level": 2,
+          "name": "Detect Thoughts",
+          "keyAbility": "Cha"
+        },
+        {
+          "level": 2,
+          "name": "Inflict Pain",
+          "keyAbility": "Cha"
+        },
+        {
+          "level": 2,
+          "name": "Levitate",
+          "keyAbility": "Dex"
+        },
+        {
+          "level": 2,
+          "name": "Sensitivity to Psychic Impressions",
+          "keyAbility": "Wis"
+        },
+        {
+          "level": 2,
+          "name": "Suggestion",
+          "keyAbility": "Cha"
+        },
+        {
+          "level": 3,
+          "name": "False Sensory Input",
+          "keyAbility": "Cha"
+        },
+        {
+          "level": 3,
+          "name": "Lesser Domination",
+          "keyAbility": "Cha"
+        },
+        {
+          "level": 3,
+          "name": "Mental Blast",
+          "keyAbility": "Cha"
+        },
+        {
+          "level": 3,
+          "name": "Mindlink",
+          "keyAbility": "Cha"
+        },
+        {
+          "level": 3,
+          "name": "Negate Psionics",
+          "keyAbility": "Con"
+        },
+        {
+          "level": 4,
+          "name": "Domination",
+          "keyAbility": "Cha"
+        },
+        {
+          "level": 4,
+          "name": "Forced Mindlink",
+          "keyAbility": "Cha"
+        },
+        {
+          "level": 4,
+          "name": "Tailor Memory",
+          "keyAbility": "Cha"
+        },
+        {
+          "level": 4,
+          "name": "Telekinesis",
+          "keyAbility": "Con"
+        },
+        {
+          "level": 5,
+          "name": "Mindprobe",
+          "keyAbility": "Cha"
+        },
+        {
+          "level": 5,
+          "name": "Power Resistance",
+          "keyAbility": "Wis"
+        },
+        {
+          "level": 5,
+          "name": "Sending",
+          "keyAbility": "Dex"
+        }
+      ]
+    },
+    {
+      "id": "core.table.battle-mind-fx-list",
+      "kind": "table",
+      "name": "Battle Mind powers by level",
+      "source": {
+        "section": "Power Lists",
+        "pdfPages": [
+          364
+        ],
+        "printedPages": [
+          363
+        ]
+      },
+      "columns": [
+        "level",
+        "name",
+        "keyAbility"
+      ],
+      "rows": [
+        {
+          "level": 0,
+          "name": "Detect Psionics",
+          "keyAbility": "Wis"
+        },
+        {
+          "level": 0,
+          "name": "Far Punch",
+          "keyAbility": "Con"
+        },
+        {
+          "level": 0,
+          "name": "Finger of Fire",
+          "keyAbility": "Int"
+        },
+        {
+          "level": 0,
+          "name": "Valor",
+          "keyAbility": "Str"
+        },
+        {
+          "level": 0,
+          "name": "Verve",
+          "keyAbility": "Str"
+        },
+        {
+          "level": 1,
+          "name": "Combat Precognition",
+          "keyAbility": "Wis"
+        },
+        {
+          "level": 1,
+          "name": "Fire Bolt",
+          "keyAbility": "Int"
+        },
+        {
+          "level": 1,
+          "name": "Lesser Bioweapon",
+          "keyAbility": "Str"
+        },
+        {
+          "level": 1,
+          "name": "Lesser Concussion",
+          "keyAbility": "Con"
+        },
+        {
+          "level": 1,
+          "name": "Vigor",
+          "keyAbility": "Str"
+        },
+        {
+          "level": 2,
+          "name": "Claws of the Bear",
+          "keyAbility": "Str"
+        },
+        {
+          "level": 2,
+          "name": "Combat Focus",
+          "keyAbility": "Wis"
+        },
+        {
+          "level": 2,
+          "name": "Combat Prescience",
+          "keyAbility": "Wis"
+        },
+        {
+          "level": 2,
+          "name": "Concussion",
+          "keyAbility": "Con"
+        },
+        {
+          "level": 2,
+          "name": "Darkvision",
+          "keyAbility": "Wis"
+        },
+        {
+          "level": 2,
+          "name": "Electric Charge",
+          "keyAbility": "Int"
+        },
+        {
+          "level": 3,
+          "name": "Lightning Strike",
+          "keyAbility": "Int"
+        },
+        {
+          "level": 3,
+          "name": "Metaphysical Weapon",
+          "keyAbility": "Int"
+        },
+        {
+          "level": 3,
+          "name": "Mind Darts",
+          "keyAbility": "Int"
+        },
+        {
+          "level": 3,
+          "name": "Negate Psionics",
+          "keyAbility": "Con"
+        },
+        {
+          "level": 3,
+          "name": "Whitefire",
+          "keyAbility": "Int"
+        },
+        {
+          "level": 4,
+          "name": "Fire Storm",
+          "keyAbility": "Int"
+        },
+        {
+          "level": 4,
+          "name": "Greater Bioweapon",
+          "keyAbility": "Str"
+        },
+        {
+          "level": 4,
+          "name": "Natural Armor",
+          "keyAbility": "Str"
+        },
+        {
+          "level": 4,
+          "name": "Psychofeedback",
+          "keyAbility": "Str"
+        }
+      ]
+    }
+  ]
+}

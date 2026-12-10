@@ -1,0 +1,4120 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "PDF pages 165–172 from Advanced Classes introduction through Infiltrator. Restores recommended paths and all four class progression tables with structured features and entry requirements. Daredevil follows separately."
+  },
+  "records": [
+    {
+      "id": "core.table.basic-to-advanced-class-paths",
+      "kind": "table",
+      "name": "Recommended Basic Class Paths",
+      "source": {
+        "section": "Recommended Basic Class Paths",
+        "pdfPages": [
+          165
+        ],
+        "printedPages": [
+          164
+        ]
+      },
+      "columns": [
+        "basicClass",
+        "advancedClass1",
+        "advancedClass2"
+      ],
+      "rows": [
+        {
+          "basicClass": "Strong",
+          "advancedClass1": "Soldier",
+          "advancedClass2": "Martial Artist"
+        },
+        {
+          "basicClass": "Fast",
+          "advancedClass1": "Gunslinger",
+          "advancedClass2": "Infiltrator"
+        },
+        {
+          "basicClass": "Tough",
+          "advancedClass1": "Daredevil",
+          "advancedClass2": "Bodyguard"
+        },
+        {
+          "basicClass": "Smart",
+          "advancedClass1": "Field Scientist",
+          "advancedClass2": "Techie"
+        },
+        {
+          "basicClass": "Dedicated",
+          "advancedClass1": "Field Medic",
+          "advancedClass2": "Investigator"
+        },
+        {
+          "basicClass": "Charismatic",
+          "advancedClass1": "Personality",
+          "advancedClass2": "Negotiator"
+        }
+      ],
+      "notes": [
+        "The listed basic class is the quickest route to each pair, but it is not a prerequisite."
+      ]
+    },
+    {
+      "id": "core.rule.advanced-class-qualification",
+      "name": "Qualifying for an Advanced Class",
+      "kind": "rule",
+      "source": {
+        "section": "Qualifying for an Advanced Class",
+        "pdfPages": [
+          165,
+          166
+        ],
+        "printedPages": [
+          164,
+          165
+        ]
+      },
+      "effects": [],
+      "evaluatePrerequisites": "before-level-selection-benefits",
+      "gmCanRestrictAvailability": true,
+      "gmMayAddInGameRequirements": true,
+      "pathTableRef": "core.table.basic-to-advanced-class-paths"
+    },
+    {
+      "id": "core.table.soldier-progression",
+      "kind": "table",
+      "name": "Table 6-1 — The Soldier",
+      "source": {
+        "section": "Table 6-1 — The Soldier",
+        "pdfPages": [
+          167
+        ],
+        "printedPages": [
+          166
+        ]
+      },
+      "columns": [
+        "level",
+        "baseAttack",
+        "fortitude",
+        "reflex",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "baseAttack": 0,
+          "fortitude": 1,
+          "reflex": 1,
+          "will": 0,
+          "special": "Weapon Focus",
+          "defense": 1,
+          "reputation": 0
+        },
+        {
+          "level": 2,
+          "baseAttack": 1,
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 0,
+          "special": "Weapon specialization",
+          "defense": 1,
+          "reputation": 0
+        },
+        {
+          "level": 3,
+          "baseAttack": 2,
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 1,
+          "special": "Bonus feat",
+          "defense": 2,
+          "reputation": 0
+        },
+        {
+          "level": 4,
+          "baseAttack": 3,
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 1,
+          "special": "Tactical aid",
+          "defense": 2,
+          "reputation": 0
+        },
+        {
+          "level": 5,
+          "baseAttack": 3,
+          "fortitude": 3,
+          "reflex": 3,
+          "will": 1,
+          "special": "Improved critical",
+          "defense": 3,
+          "reputation": 1
+        },
+        {
+          "level": 6,
+          "baseAttack": 4,
+          "fortitude": 3,
+          "reflex": 3,
+          "will": 2,
+          "special": "Bonus feat",
+          "defense": 3,
+          "reputation": 1
+        },
+        {
+          "level": 7,
+          "baseAttack": 5,
+          "fortitude": 4,
+          "reflex": 4,
+          "will": 2,
+          "special": "Improved reaction",
+          "defense": 4,
+          "reputation": 1
+        },
+        {
+          "level": 8,
+          "baseAttack": 6,
+          "fortitude": 4,
+          "reflex": 4,
+          "will": 2,
+          "special": "Greater weapon specialization",
+          "defense": 4,
+          "reputation": 1
+        },
+        {
+          "level": 9,
+          "baseAttack": 6,
+          "fortitude": 4,
+          "reflex": 4,
+          "will": 3,
+          "special": "Bonus feat",
+          "defense": 5,
+          "reputation": 2
+        },
+        {
+          "level": 10,
+          "baseAttack": 7,
+          "fortitude": 5,
+          "reflex": 5,
+          "will": 3,
+          "special": "Critical strike",
+          "defense": 5,
+          "reputation": 2
+        }
+      ]
+    },
+    {
+      "id": "core.class.soldier",
+      "kind": "class",
+      "name": "Soldier",
+      "source": {
+        "section": "Soldier",
+        "pdfPages": [
+          166,
+          167
+        ],
+        "printedPages": [
+          165,
+          166
+        ]
+      },
+      "classification": "advanced",
+      "hitDie": "1d10",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              3
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.knowledge.tactics.ranks"
+              },
+              3
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "personal-firearms-proficiency"
+            ]
+          }
+        ]
+      },
+      "prerequisitesAt": "before-class-level-acquisition",
+      "classSkills": [
+        "demolitions",
+        "drive",
+        "intimidate",
+        "jump",
+        "knowledge.current-events",
+        "knowledge.history",
+        "knowledge.popular-culture",
+        "knowledge.tactics",
+        "listen",
+        "navigate",
+        "profession",
+        "read-write-language.*",
+        "speak-language.*",
+        "spot",
+        "survival",
+        "swim"
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.soldier-weapon-focus"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.soldier-weapon-specialization"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "grantsFeature": null
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.soldier-tactical-aid"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.soldier-improved-critical"
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "grantsFeature": null
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.soldier-improved-reaction"
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.soldier-greater-weapon-specialization"
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "grantsFeature": null
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              7
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.soldier-critical-strike"
+          }
+        ]
+      },
+      "progressionTable": "core.table.soldier-progression",
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d10"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  5,
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "bonus-feat": {
+          "count": 1,
+          "requiresPrerequisites": true,
+          "options": [
+            "advanced-firearms-proficiency",
+            "archaic-weapons-proficiency",
+            "armor-proficiency-light",
+            "armor-proficiency-medium",
+            "armor-proficiency-heavy",
+            "brawl",
+            "burst-fire",
+            "cleave",
+            "combat-reflexes",
+            "exotic-firearms-proficiency",
+            "exotic-melee-weapon-proficiency",
+            "far-shot",
+            "great-cleave",
+            "improved-brawl",
+            "improved-knockout-punch",
+            "knockout-punch",
+            "power-attack"
+          ]
+        }
+      }
+    },
+    {
+      "id": "core.rule.soldier-weapon-focus",
+      "kind": "rule",
+      "name": "Weapon Focus",
+      "source": {
+        "section": "Soldier / Weapon Focus",
+        "pdfPages": [
+          166
+        ],
+        "printedPages": [
+          165
+        ]
+      },
+      "requiresClassLevel": 1,
+      "description": "Choose one proficient weapon such as a specific firearm, unarmed strike or grapple. Add +1 to attack rolls made with that choice.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": 1,
+          "scope": {
+            "weapon": {
+              "ref": "soldier.focusedWeapon"
+            }
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "weapon",
+          "count": 1,
+          "optionsFrom": "proficient-weapons",
+          "accepts": [
+            "unarmed-strike",
+            "grapple"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.rule.soldier-weapon-specialization",
+      "kind": "rule",
+      "name": "Weapon Specialization",
+      "source": {
+        "section": "Soldier / Weapon Specialization",
+        "pdfPages": [
+          166
+        ],
+        "printedPages": [
+          165
+        ]
+      },
+      "requiresClassLevel": 2,
+      "description": "Choose a melee or ranged weapon with Weapon Focus from a feat or class feature. Add +2 on its damage rolls.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "damage.roll",
+          "value": 2,
+          "scope": {
+            "weapon": {
+              "ref": "soldier.specializedWeapon"
+            },
+            "maximumClassLevel": 7
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "weapon",
+          "count": 1,
+          "optionsFrom": "weapon-focus-choices"
+        }
+      ]
+    },
+    {
+      "id": "core.rule.soldier-tactical-aid",
+      "kind": "rule",
+      "name": "Tactical Aid",
+      "source": {
+        "section": "Soldier / Tactical Aid",
+        "pdfPages": [
+          167
+        ],
+        "printedPages": [
+          166
+        ]
+      },
+      "requiresClassLevel": 4,
+      "description": "Provide either a competence bonus to attack rolls or a dodge bonus to Defense, equal to Intelligence modifier with a minimum of +1. It lasts half Soldier level rounded down in rounds. An attack action aids one ally other than the hero in sight and voice range. A full-round action aids every ally within sight and voice range, including the hero.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "ref": "ability.intelligence.modifier"
+              }
+            ]
+          },
+          "bonusType": "competence",
+          "scope": {
+            "choice": "attack"
+          }
+        },
+        {
+          "op": "add",
+          "target": "defense.total",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "ref": "ability.intelligence.modifier"
+              }
+            ]
+          },
+          "bonusType": "dodge",
+          "scope": {
+            "choice": "defense"
+          }
+        }
+      ],
+      "activation": {
+        "durationRounds": {
+          "op": "floor",
+          "args": [
+            {
+              "op": "divide",
+              "args": [
+                {
+                  "ref": "class.soldier.level"
+                },
+                2
+              ]
+            }
+          ]
+        },
+        "singleAllyAction": "attack",
+        "groupAction": "full-round",
+        "requiresSightAndVoiceRange": true
+      }
+    },
+    {
+      "id": "core.rule.soldier-improved-critical",
+      "kind": "rule",
+      "name": "Improved Critical",
+      "source": {
+        "section": "Soldier / Improved Critical",
+        "pdfPages": [
+          167
+        ],
+        "printedPages": [
+          166
+        ]
+      },
+      "requiresClassLevel": 5,
+      "description": "Increase the threat range by one for the weapon chosen for specialization.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.criticalThreatMinimum",
+          "value": -1,
+          "scope": {
+            "weapon": {
+              "ref": "soldier.specializedWeapon"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.rule.soldier-improved-reaction",
+      "kind": "rule",
+      "name": "Improved Reaction",
+      "source": {
+        "section": "Soldier / Improved Reaction",
+        "pdfPages": [
+          167
+        ],
+        "printedPages": [
+          166
+        ]
+      },
+      "requiresClassLevel": 7,
+      "description": "Gain a +2 competence bonus on initiative checks.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "initiative.check",
+          "value": 2,
+          "bonusType": "competence"
+        }
+      ]
+    },
+    {
+      "id": "core.rule.soldier-greater-weapon-specialization",
+      "kind": "rule",
+      "name": "Greater Weapon Specialization",
+      "source": {
+        "section": "Soldier / Greater Weapon Specialization",
+        "pdfPages": [
+          167
+        ],
+        "printedPages": [
+          166
+        ]
+      },
+      "requiresClassLevel": 8,
+      "description": "The level-2 choice grants +4 damage at this level.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "damage.roll",
+          "value": 4,
+          "scope": {
+            "weapon": {
+              "ref": "soldier.specializedWeapon"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.rule.soldier-critical-strike",
+      "kind": "rule",
+      "name": "Critical Strike",
+      "source": {
+        "section": "Soldier / Critical Strike",
+        "pdfPages": [
+          167
+        ],
+        "printedPages": [
+          166
+        ]
+      },
+      "requiresClassLevel": 10,
+      "description": "Threats with the specialized weapon confirm automatically.",
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.criticalConfirmation.automatic",
+          "value": true,
+          "scope": {
+            "weapon": {
+              "ref": "soldier.specializedWeapon"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.table.martial-artist-progression",
+      "kind": "table",
+      "name": "Table 6-2 — The Martial Artist",
+      "source": {
+        "section": "Table 6-2 — The Martial Artist",
+        "pdfPages": [
+          168
+        ],
+        "printedPages": [
+          167
+        ]
+      },
+      "columns": [
+        "level",
+        "baseAttack",
+        "fortitude",
+        "reflex",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "baseAttack": 1,
+          "fortitude": 0,
+          "reflex": 2,
+          "will": 0,
+          "special": "Living weapon 1d6",
+          "defense": 1,
+          "reputation": 0
+        },
+        {
+          "level": 2,
+          "baseAttack": 2,
+          "fortitude": 0,
+          "reflex": 3,
+          "will": 0,
+          "special": "Flying kick",
+          "defense": 2,
+          "reputation": 0
+        },
+        {
+          "level": 3,
+          "baseAttack": 3,
+          "fortitude": 1,
+          "reflex": 3,
+          "will": 1,
+          "special": "Bonus feat",
+          "defense": 2,
+          "reputation": 0
+        },
+        {
+          "level": 4,
+          "baseAttack": 4,
+          "fortitude": 1,
+          "reflex": 4,
+          "will": 1,
+          "special": "Living weapon 1d8",
+          "defense": 3,
+          "reputation": 0
+        },
+        {
+          "level": 5,
+          "baseAttack": 5,
+          "fortitude": 1,
+          "reflex": 4,
+          "will": 1,
+          "special": "Iron fist (one attack)",
+          "defense": 4,
+          "reputation": 1
+        },
+        {
+          "level": 6,
+          "baseAttack": 6,
+          "fortitude": 2,
+          "reflex": 5,
+          "will": 2,
+          "special": "Bonus feat",
+          "defense": 4,
+          "reputation": 1
+        },
+        {
+          "level": 7,
+          "baseAttack": 7,
+          "fortitude": 2,
+          "reflex": 5,
+          "will": 2,
+          "special": "Flurry of blows",
+          "defense": 5,
+          "reputation": 1
+        },
+        {
+          "level": 8,
+          "baseAttack": 8,
+          "fortitude": 2,
+          "reflex": 6,
+          "will": 2,
+          "special": "Living weapon 1d10",
+          "defense": 6,
+          "reputation": 1
+        },
+        {
+          "level": 9,
+          "baseAttack": 9,
+          "fortitude": 3,
+          "reflex": 6,
+          "will": 3,
+          "special": "Bonus feat",
+          "defense": 6,
+          "reputation": 2
+        },
+        {
+          "level": 10,
+          "baseAttack": 10,
+          "fortitude": 3,
+          "reflex": 7,
+          "will": 3,
+          "special": "Iron fist (all attacks)",
+          "defense": 7,
+          "reputation": 2
+        }
+      ]
+    },
+    {
+      "id": "core.class.martial-artist",
+      "kind": "class",
+      "name": "Martial Artist",
+      "source": {
+        "section": "Martial Artist",
+        "pdfPages": [
+          167,
+          168,
+          169
+        ],
+        "printedPages": [
+          166,
+          167,
+          168
+        ]
+      },
+      "classification": "advanced",
+      "hitDie": "1d8",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              3
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.jump.ranks"
+              },
+              3
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "combat-martial-arts"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "defensive-martial-arts"
+            ]
+          }
+        ]
+      },
+      "prerequisitesAt": "before-class-level-acquisition",
+      "classSkills": [
+        "balance",
+        "climb",
+        "escape-artist",
+        "hide",
+        "intimidate",
+        "jump",
+        "knowledge.current-events",
+        "knowledge.popular-culture",
+        "knowledge.theology-and-philosophy",
+        "move-silently",
+        "perform.dance",
+        "profession",
+        "read-write-language.*",
+        "speak-language.*",
+        "spot",
+        "tumble"
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.martial-artist-living-weapon-1d6"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.martial-artist-flying-kick"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "grantsFeature": null
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.martial-artist-living-weapon-1d8"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.martial-artist-iron-fist-one-attack"
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "grantsFeature": null
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              7
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.martial-artist-flurry-of-blows"
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              8
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 8,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.martial-artist-living-weapon-1d10"
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              9
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 9,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "grantsFeature": null
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              10
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 10,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.martial-artist-iron-fist-all-attacks"
+          }
+        ]
+      },
+      "progressionTable": "core.table.martial-artist-progression",
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d8"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  3,
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "bonus-feat": {
+          "count": 1,
+          "requiresPrerequisites": true,
+          "options": [
+            "acrobatic",
+            "advanced-combat-martial-arts",
+            "archaic-weapons-proficiency",
+            "combat-reflexes",
+            "combat-throw",
+            "elusive-target",
+            "exotic-melee-weapon-proficiency",
+            "improved-combat-throw",
+            "unbalance-opponent"
+          ]
+        }
+      }
+    },
+    {
+      "id": "core.rule.martial-artist-living-weapon-1d6",
+      "kind": "rule",
+      "name": "Living Weapon",
+      "source": {
+        "section": "Martial Artist / Living Weapon",
+        "pdfPages": [
+          168
+        ],
+        "printedPages": [
+          167
+        ]
+      },
+      "requiresClassLevel": 1,
+      "description": "Unarmed strikes can use fists, elbows, knees, or feet, including when hands are full. They are never off-hand attacks. Use 1d6 base unarmed damage from levels 1–3, 1d8 at levels 4–7, and 1d10 at level 8 and later.",
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.unarmed.requiresFreeHand",
+          "value": false
+        },
+        {
+          "op": "set",
+          "target": "attack.unarmed.offHand",
+          "value": false
+        },
+        {
+          "op": "set",
+          "target": "attack.unarmed.damageDie",
+          "value": "1d6",
+          "scope": {
+            "maximumClassLevel": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.rule.martial-artist-living-weapon-1d8",
+      "name": "Living Weapon 1d8",
+      "kind": "rule",
+      "source": {
+        "section": "Martial Artist / Living Weapon",
+        "pdfPages": [
+          168
+        ],
+        "printedPages": [
+          167
+        ]
+      },
+      "requiresClassLevel": 4,
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.unarmed.damageDie",
+          "value": "1d8",
+          "scope": {
+            "maximumClassLevel": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.rule.martial-artist-living-weapon-1d10",
+      "name": "Living Weapon 1d10",
+      "kind": "rule",
+      "source": {
+        "section": "Martial Artist / Living Weapon",
+        "pdfPages": [
+          168
+        ],
+        "printedPages": [
+          167
+        ]
+      },
+      "requiresClassLevel": 8,
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.unarmed.damageDie",
+          "value": "1d10",
+          "scope": {}
+        }
+      ]
+    },
+    {
+      "id": "core.rule.martial-artist-flying-kick",
+      "kind": "rule",
+      "name": "Flying Kick",
+      "source": {
+        "section": "Martial Artist / Flying Kick",
+        "pdfPages": [
+          168
+        ],
+        "printedPages": [
+          167
+        ]
+      },
+      "requiresClassLevel": 2,
+      "description": "At the end of a charge, add Martial Artist level to damage from the unarmed strike.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.unarmed.damage",
+          "value": {
+            "ref": "class.martial-artist.level"
+          },
+          "scope": {
+            "atEndOfCharge": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.rule.martial-artist-iron-fist-one-attack",
+      "kind": "rule",
+      "name": "Iron Fist (one attack)",
+      "source": {
+        "section": "Martial Artist / Iron Fist (one attack)",
+        "pdfPages": [
+          169
+        ],
+        "printedPages": [
+          168
+        ]
+      },
+      "requiresClassLevel": 5,
+      "description": "After a successful unarmed strike, spend one action point and add its roll to the damage of a single unarmed strike against one opponent.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.unarmed.damage",
+          "value": {
+            "ref": "action-point.rollResult"
+          },
+          "scope": {
+            "maximumClassLevel": 9,
+            "singleSuccessfulUnarmedStrike": true
+          }
+        }
+      ],
+      "activation": {
+        "actionPointCost": 1,
+        "timing": "after-successful-unarmed-strike"
+      }
+    },
+    {
+      "id": "core.rule.martial-artist-flurry-of-blows",
+      "kind": "rule",
+      "name": "Flurry of Blows",
+      "source": {
+        "section": "Martial Artist / Flurry of Blows",
+        "pdfPages": [
+          169
+        ],
+        "printedPages": [
+          168
+        ]
+      },
+      "requiresClassLevel": 7,
+      "description": "While unarmored, use a full-round action and unarmed strikes to gain one extra attack at the highest base attack bonus. Every attack made in that round takes −2.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.count",
+          "value": 1,
+          "scope": {
+            "extraAttackBase": "highest-base-attack"
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -2,
+          "scope": {
+            "attacks": "all-this-round"
+          }
+        }
+      ],
+      "activation": {
+        "action": "full-round",
+        "unarmored": true,
+        "unarmedStrikes": true
+      }
+    },
+    {
+      "id": "core.rule.martial-artist-iron-fist-all-attacks",
+      "kind": "rule",
+      "name": "Iron Fist (all attacks)",
+      "source": {
+        "section": "Martial Artist / Iron Fist (all attacks)",
+        "pdfPages": [
+          169
+        ],
+        "printedPages": [
+          168
+        ]
+      },
+      "requiresClassLevel": 10,
+      "description": "The action-point roll applies to all successful attacks made that round. The paragraph says “all successful attacks” after defining the talent’s unarmed activation.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.damage",
+          "value": {
+            "ref": "action-point.rollResult"
+          },
+          "scope": {
+            "attacks": "all-successful-this-round"
+          }
+        }
+      ],
+      "activation": {
+        "actionPointCost": 1,
+        "timing": "after-successful-unarmed-strike"
+      },
+      "manualResolution": [
+        {
+          "condition": "Mixed armed and unarmed attacks during Iron Fist",
+          "reason": "The upgrade says all successful attacks within an otherwise unarmed feature. Preserve the wording and confirm its reach before applying it to other weapons."
+        }
+      ]
+    },
+    {
+      "id": "core.table.gunslinger-progression",
+      "kind": "table",
+      "name": "Table 6-3 — The Gunslinger",
+      "source": {
+        "section": "Table 6-3 — The Gunslinger",
+        "pdfPages": [
+          170
+        ],
+        "printedPages": [
+          169
+        ]
+      },
+      "columns": [
+        "level",
+        "baseAttack",
+        "fortitude",
+        "reflex",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "baseAttack": 0,
+          "fortitude": 0,
+          "reflex": 1,
+          "will": 1,
+          "special": "Close combat shot",
+          "defense": 1,
+          "reputation": 0
+        },
+        {
+          "level": 2,
+          "baseAttack": 1,
+          "fortitude": 0,
+          "reflex": 2,
+          "will": 2,
+          "special": "Weapon focus",
+          "defense": 1,
+          "reputation": 0
+        },
+        {
+          "level": 3,
+          "baseAttack": 2,
+          "fortitude": 1,
+          "reflex": 2,
+          "will": 2,
+          "special": "Bonus feat",
+          "defense": 2,
+          "reputation": 1
+        },
+        {
+          "level": 4,
+          "baseAttack": 3,
+          "fortitude": 1,
+          "reflex": 2,
+          "will": 2,
+          "special": "Defensive position",
+          "defense": 2,
+          "reputation": 1
+        },
+        {
+          "level": 5,
+          "baseAttack": 3,
+          "fortitude": 1,
+          "reflex": 3,
+          "will": 3,
+          "special": "Lightning shot",
+          "defense": 3,
+          "reputation": 1
+        },
+        {
+          "level": 6,
+          "baseAttack": 4,
+          "fortitude": 2,
+          "reflex": 3,
+          "will": 3,
+          "special": "Bonus feat",
+          "defense": 3,
+          "reputation": 2
+        },
+        {
+          "level": 7,
+          "baseAttack": 5,
+          "fortitude": 2,
+          "reflex": 4,
+          "will": 4,
+          "special": "Sharp-shooting",
+          "defense": 4,
+          "reputation": 2
+        },
+        {
+          "level": 8,
+          "baseAttack": 6,
+          "fortitude": 2,
+          "reflex": 4,
+          "will": 4,
+          "special": "Greater weapon focus",
+          "defense": 4,
+          "reputation": 2
+        },
+        {
+          "level": 9,
+          "baseAttack": 6,
+          "fortitude": 3,
+          "reflex": 4,
+          "will": 4,
+          "special": "Bonus feat",
+          "defense": 5,
+          "reputation": 3
+        },
+        {
+          "level": 10,
+          "baseAttack": 7,
+          "fortitude": 3,
+          "reflex": 5,
+          "will": 5,
+          "special": "Bullseye",
+          "defense": 5,
+          "reputation": 3
+        }
+      ]
+    },
+    {
+      "id": "core.class.gunslinger",
+      "kind": "class",
+      "name": "Gunslinger",
+      "source": {
+        "section": "Gunslinger",
+        "pdfPages": [
+          169,
+          170
+        ],
+        "printedPages": [
+          168,
+          169
+        ]
+      },
+      "classification": "advanced",
+      "hitDie": "1d10",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              2
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.sleight-of-hand.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.tumble.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "personal-firearms-proficiency"
+            ]
+          }
+        ]
+      },
+      "prerequisitesAt": "before-class-level-acquisition",
+      "classSkills": [
+        "bluff",
+        "demolitions",
+        "drive",
+        "escape-artist",
+        "gamble",
+        "intimidate",
+        "knowledge.current-events",
+        "knowledge.popular-culture",
+        "knowledge.streetwise",
+        "move-silently",
+        "profession",
+        "read-write-language.*",
+        "speak-language.*",
+        "ride",
+        "sleight-of-hand",
+        "spot",
+        "survival",
+        "tumble"
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.gunslinger-close-combat-shot"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.gunslinger-weapon-focus"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "grantsFeature": null
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.gunslinger-defensive-position"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.gunslinger-lightning-shot"
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "grantsFeature": null
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.gunslinger-sharp-shooting"
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.gunslinger-greater-weapon-focus"
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "grantsFeature": null
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              7
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.gunslinger-bullseye"
+          }
+        ]
+      },
+      "progressionTable": "core.table.gunslinger-progression",
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d10"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  5,
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "bonus-feat": {
+          "count": 1,
+          "requiresPrerequisites": true,
+          "options": [
+            "advanced-firearms-proficiency",
+            "advanced-two-weapon-fighting",
+            "burst-fire",
+            "dead-aim",
+            "double-tap",
+            "far-shot",
+            "improved-two-weapon-fighting",
+            "precise-shot",
+            "quick-draw",
+            "quick-reload",
+            "shot-on-the-run",
+            "skip-shot",
+            "strafe",
+            "two-weapon-fighting"
+          ]
+        }
+      }
+    },
+    {
+      "id": "core.rule.gunslinger-close-combat-shot",
+      "kind": "rule",
+      "name": "Close Combat Shot",
+      "source": {
+        "section": "Gunslinger / Close Combat Shot",
+        "pdfPages": [
+          170
+        ],
+        "printedPages": [
+          169
+        ]
+      },
+      "requiresClassLevel": 1,
+      "description": "A ranged shot with a Medium-size or smaller firearm in a threatened area does not provoke an attack of opportunity.",
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.provokesOpportunity",
+          "value": false,
+          "scope": {
+            "range": "ranged",
+            "itemType": "firearm",
+            "maxWeaponSize": "medium",
+            "threatenedArea": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.rule.gunslinger-weapon-focus",
+      "kind": "rule",
+      "name": "Weapon Focus",
+      "source": {
+        "section": "Gunslinger / Weapon Focus",
+        "pdfPages": [
+          170
+        ],
+        "printedPages": [
+          169
+        ]
+      },
+      "requiresClassLevel": 2,
+      "description": "Choose one specific personal firearm and gain +1 on attacks made with it.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": 1,
+          "scope": {
+            "weapon": {
+              "ref": "gunslinger.focusedFirearm"
+            }
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "firearm",
+          "count": 1,
+          "optionsFrom": "personal-firearms"
+        }
+      ]
+    },
+    {
+      "id": "core.rule.gunslinger-defensive-position",
+      "kind": "rule",
+      "name": "Defensive Position",
+      "source": {
+        "section": "Gunslinger / Defensive Position",
+        "pdfPages": [
+          170
+        ],
+        "printedPages": [
+          169
+        ]
+      },
+      "requiresClassLevel": 4,
+      "description": "With quarter, half, three-quarter, or nine-tenths cover, gain an additional +2 cover bonus to Defense and +2 cover bonus to Reflex saves.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.cover",
+          "value": 2,
+          "bonusType": "cover",
+          "stacking": "sum",
+          "scope": {
+            "coverFractions": [
+              0.25,
+              0.5,
+              0.75,
+              0.9
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "save.reflex.cover",
+          "value": 2,
+          "bonusType": "cover",
+          "stacking": "sum",
+          "scope": {
+            "coverFractions": [
+              0.25,
+              0.5,
+              0.75,
+              0.9
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.rule.gunslinger-lightning-shot",
+      "kind": "rule",
+      "name": "Lightning Shot",
+      "source": {
+        "section": "Gunslinger / Lightning Shot",
+        "pdfPages": [
+          170
+        ],
+        "printedPages": [
+          169
+        ]
+      },
+      "requiresClassLevel": 5,
+      "description": "As a full-round action, make one extra personal-firearm ranged attack at highest base attack bonus. Every attack that round takes −2. Movement that round cannot exceed a 5-foot step.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.count",
+          "value": 1,
+          "scope": {
+            "extraAttackBase": "highest-base-attack",
+            "weaponType": "personal-firearm"
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -2,
+          "scope": {
+            "attacks": "all-this-round"
+          }
+        }
+      ],
+      "activation": {
+        "action": "full-round",
+        "movementMaximumFeet": 5
+      }
+    },
+    {
+      "id": "core.rule.gunslinger-sharp-shooting",
+      "kind": "rule",
+      "name": "Sharp-Shooting",
+      "source": {
+        "section": "Gunslinger / Sharp-Shooting",
+        "pdfPages": [
+          170
+        ],
+        "printedPages": [
+          169
+        ]
+      },
+      "requiresClassLevel": 7,
+      "description": "A personal-firearm attack reduces the target’s cover bonus to Defense by 2 for quarter, half, three-quarter or nine-tenths cover.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "target.defense.cover",
+          "value": -2,
+          "scope": {
+            "coverFractions": [
+              0.25,
+              0.5,
+              0.75,
+              0.9
+            ],
+            "attackerWeaponType": "personal-firearm"
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.rule.gunslinger-greater-weapon-focus",
+      "kind": "rule",
+      "name": "Greater Weapon Focus",
+      "source": {
+        "section": "Gunslinger / Greater Weapon Focus",
+        "pdfPages": [
+          170
+        ],
+        "printedPages": [
+          169
+        ]
+      },
+      "requiresClassLevel": 8,
+      "description": "Add +1 competence to attacks with the level-2 firearm. It stacks with the earlier +1.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": 1,
+          "bonusType": "competence",
+          "scope": {
+            "weapon": {
+              "ref": "gunslinger.focusedFirearm"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.rule.gunslinger-bullseye",
+      "kind": "rule",
+      "name": "Bullseye",
+      "source": {
+        "section": "Gunslinger / Bullseye",
+        "pdfPages": [
+          170
+        ],
+        "printedPages": [
+          169
+        ]
+      },
+      "requiresClassLevel": 10,
+      "description": "After hitting with the firearm chosen for Weapon Focus and Greater Weapon Focus and before rolling damage, spend 1 action point to add 3d6 damage.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.damage",
+          "value": {
+            "op": "roll",
+            "args": [
+              "3d6"
+            ]
+          },
+          "scope": {
+            "weapon": {
+              "ref": "gunslinger.focusedFirearm"
+            }
+          }
+        }
+      ],
+      "activation": {
+        "actionPointCost": 1,
+        "timing": "after-hit-before-damage"
+      }
+    },
+    {
+      "id": "core.table.infiltrator-progression",
+      "kind": "table",
+      "name": "Table 6-4 — The Infiltrator",
+      "source": {
+        "section": "Table 6-4 — The Infiltrator",
+        "pdfPages": [
+          171
+        ],
+        "printedPages": [
+          170
+        ]
+      },
+      "columns": [
+        "level",
+        "baseAttack",
+        "fortitude",
+        "reflex",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "baseAttack": 0,
+          "fortitude": 0,
+          "reflex": 2,
+          "will": 0,
+          "special": "Sweep",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 2,
+          "baseAttack": 1,
+          "fortitude": 0,
+          "reflex": 3,
+          "will": 0,
+          "special": "Improvised implements",
+          "defense": 2,
+          "reputation": 1
+        },
+        {
+          "level": 3,
+          "baseAttack": 1,
+          "fortitude": 1,
+          "reflex": 3,
+          "will": 1,
+          "special": "Bonus feat",
+          "defense": 2,
+          "reputation": 1
+        },
+        {
+          "level": 4,
+          "baseAttack": 2,
+          "fortitude": 1,
+          "reflex": 4,
+          "will": 1,
+          "special": "Improved evasion",
+          "defense": 3,
+          "reputation": 2
+        },
+        {
+          "level": 5,
+          "baseAttack": 2,
+          "fortitude": 1,
+          "reflex": 4,
+          "will": 1,
+          "special": "Skill mastery",
+          "defense": 4,
+          "reputation": 2
+        },
+        {
+          "level": 6,
+          "baseAttack": 3,
+          "fortitude": 2,
+          "reflex": 5,
+          "will": 2,
+          "special": "Bonus feat",
+          "defense": 4,
+          "reputation": 2
+        },
+        {
+          "level": 7,
+          "baseAttack": 3,
+          "fortitude": 2,
+          "reflex": 5,
+          "will": 2,
+          "special": "Improvised weapon damage",
+          "defense": 5,
+          "reputation": 3
+        },
+        {
+          "level": 8,
+          "baseAttack": 4,
+          "fortitude": 2,
+          "reflex": 6,
+          "will": 2,
+          "special": "Improved sweep",
+          "defense": 6,
+          "reputation": 3
+        },
+        {
+          "level": 9,
+          "baseAttack": 4,
+          "fortitude": 3,
+          "reflex": 6,
+          "will": 3,
+          "special": "Bonus feat",
+          "defense": 6,
+          "reputation": 3
+        },
+        {
+          "level": 10,
+          "baseAttack": 5,
+          "fortitude": 3,
+          "reflex": 7,
+          "will": 3,
+          "special": "Without a trace",
+          "defense": 7,
+          "reputation": 4
+        }
+      ]
+    },
+    {
+      "id": "core.class.infiltrator",
+      "kind": "class",
+      "name": "Infiltrator",
+      "source": {
+        "section": "Infiltrator",
+        "pdfPages": [
+          171,
+          172
+        ],
+        "printedPages": [
+          170,
+          171
+        ]
+      },
+      "classification": "advanced",
+      "hitDie": "1d8",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              2
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.hide.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.move-silently.ranks"
+              },
+              6
+            ]
+          }
+        ]
+      },
+      "prerequisitesAt": "before-class-level-acquisition",
+      "classSkills": [
+        "balance",
+        "climb",
+        "disguise",
+        "disable-device",
+        "escape-artist",
+        "hide",
+        "investigate",
+        "jump",
+        "knowledge.art",
+        "knowledge.business",
+        "knowledge.current-events",
+        "knowledge.popular-culture",
+        "knowledge.streetwise",
+        "listen",
+        "move-silently",
+        "profession",
+        "read-write-language.*",
+        "speak-language.*",
+        "search",
+        "sleight-of-hand",
+        "tumble"
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.infiltrator-sweep"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.infiltrator-improvised-implements"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "grantsFeature": null
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.infiltrator-improved-evasion"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.infiltrator-skill-mastery"
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "grantsFeature": null
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.infiltrator-improvised-weapon-damage"
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.infiltrator-improved-sweep"
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "grantsFeature": null
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 4,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.infiltrator-without-a-trace"
+          }
+        ]
+      },
+      "progressionTable": "core.table.infiltrator-progression",
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d8"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  7,
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "bonus-feat": {
+          "count": 1,
+          "requiresPrerequisites": true,
+          "options": [
+            "acrobatic",
+            "alertness",
+            "armor-proficiency-light",
+            "athletic",
+            "attentive",
+            "brawl",
+            "cautious",
+            "defensive-martial-arts",
+            "dodge",
+            "elusive-target",
+            "meticulous",
+            "mobility",
+            "nimble",
+            "renown",
+            "run",
+            "stealthy"
+          ]
+        }
+      }
+    },
+    {
+      "id": "core.rule.infiltrator-sweep",
+      "kind": "rule",
+      "name": "Sweep",
+      "source": {
+        "section": "Infiltrator / Sweep",
+        "pdfPages": [
+          172
+        ],
+        "printedPages": [
+          171
+        ]
+      },
+      "requiresClassLevel": 1,
+      "description": "At encounter start gain +4 circumstance on Spot checks within 30 feet without checking behind the hero. Obvious subjects are DC 10 and concealed ones oppose Hide. The sweep can notice immediate threats, surveillance, traps, exits, or small valuable items.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.spot.check",
+          "value": 4,
+          "bonusType": "circumstance"
+        }
+      ],
+      "activation": {
+        "event": "encounter-start",
+        "rangeFeet": 30,
+        "excludeBehind": true,
+        "obviousDC": 10,
+        "concealedOpposedBy": "hide"
+      }
+    },
+    {
+      "id": "core.rule.infiltrator-improvised-implements",
+      "kind": "rule",
+      "name": "Improvised Implements",
+      "source": {
+        "section": "Infiltrator / Improvised Implements",
+        "pdfPages": [
+          172
+        ],
+        "printedPages": [
+          171
+        ]
+      },
+      "requiresClassLevel": 2,
+      "description": "Remove the −4 penalty for improvised weapons and the −4 missing-proper-tools penalty for Climb and Disable Device.",
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.improvised-weapon-penalty",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "skill.check.missing-tools-penalty",
+          "value": 0,
+          "scope": {
+            "skills": [
+              "climb",
+              "disable-device"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.rule.infiltrator-improved-evasion",
+      "kind": "rule",
+      "name": "Improved Evasion",
+      "source": {
+        "section": "Infiltrator / Improved Evasion",
+        "pdfPages": [
+          172
+        ],
+        "printedPages": [
+          171
+        ]
+      },
+      "requiresClassLevel": 4,
+      "description": "With light armor or none, against an effect that ordinarily allows a Reflex save for half damage, successful saves prevent damage and failed saves halve it. This feature counts as Evasion for Fast Hero Defensive talent prerequisites.",
+      "effects": [
+        {
+          "op": "set",
+          "target": "damage.reflex-save-success.multiplier",
+          "value": 0,
+          "scope": {
+            "normallyHalvesDamage": true,
+            "armorCategories": [
+              "light",
+              "none"
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "damage.reflex-save-failure.multiplier",
+          "value": 0.5,
+          "scope": {
+            "normallyHalvesDamage": true,
+            "armorCategories": [
+              "light",
+              "none"
+            ]
+          }
+        },
+        {
+          "op": "grant",
+          "target": "prerequisites.satisfied",
+          "value": "core.talent.evasion",
+          "scope": {
+            "purpose": "fast-hero-defensive-talent-tree"
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.rule.infiltrator-skill-mastery",
+      "kind": "rule",
+      "name": "Skill Mastery",
+      "source": {
+        "section": "Infiltrator / Skill Mastery",
+        "pdfPages": [
+          172
+        ],
+        "printedPages": [
+          171
+        ]
+      },
+      "requiresClassLevel": 5,
+      "description": "Select 3 + Intelligence modifier skills from the class list. With those skills, take 10 even under stress or distraction.",
+      "effects": [
+        {
+          "op": "grant",
+          "target": "skill.take-10-under-pressure",
+          "value": {
+            "ref": "infiltrator.masteredSkills"
+          }
+        }
+      ],
+      "selectionRule": {
+        "count": {
+          "op": "sum",
+          "args": [
+            3,
+            {
+              "ref": "ability.intelligence.modifier"
+            }
+          ]
+        },
+        "options": [
+          "balance",
+          "climb",
+          "disguise",
+          "disable-device",
+          "escape-artist",
+          "hide",
+          "investigate",
+          "jump",
+          "knowledge.art",
+          "knowledge.business",
+          "knowledge.current-events",
+          "knowledge.popular-culture",
+          "knowledge.streetwise",
+          "listen",
+          "move-silently",
+          "profession",
+          "read-write-language.*",
+          "speak-language.*",
+          "search",
+          "sleight-of-hand",
+          "tumble"
+        ],
+        "distinct": true
+      }
+    },
+    {
+      "id": "core.rule.infiltrator-improvised-weapon-damage",
+      "kind": "rule",
+      "name": "Improvised Weapon Damage",
+      "source": {
+        "section": "Infiltrator / Improvised Weapon Damage",
+        "pdfPages": [
+          172
+        ],
+        "printedPages": [
+          171
+        ]
+      },
+      "requiresClassLevel": 7,
+      "description": "Treat the improvised weapon as one size category larger for damage only.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.improvised-weapon-damage.size-category",
+          "value": 1,
+          "scope": {
+            "purpose": "determine-damage-only"
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.rule.infiltrator-improved-sweep",
+      "kind": "rule",
+      "name": "Improved Sweep",
+      "source": {
+        "section": "Infiltrator / Improved Sweep",
+        "pdfPages": [
+          172
+        ],
+        "printedPages": [
+          171
+        ]
+      },
+      "requiresClassLevel": 8,
+      "description": "A successful Sweep indicates whether the danger is stronger, equal, or weaker by level or Hit Dice.",
+      "effects": [
+        {
+          "op": "set",
+          "target": "sweep.reveals-relative-strength",
+          "value": true,
+          "scope": {
+            "on": "successful-sweep"
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.rule.infiltrator-without-a-trace",
+      "kind": "rule",
+      "name": "Without a Trace",
+      "source": {
+        "section": "Infiltrator / Without a Trace",
+        "pdfPages": [
+          172
+        ],
+        "printedPages": [
+          171
+        ]
+      },
+      "requiresClassLevel": 10,
+      "description": "When the hero uses Balance, Climb, Disable Device, Escape Artist, Hide, Move Silently, or Sleight of Hand, opposing detection with Investigate, Listen, Search, or Spot takes −4.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "observer.skill.check",
+          "value": -4,
+          "scope": {
+            "sourceSkills": [
+              "balance",
+              "climb",
+              "disable-device",
+              "escape-artist",
+              "hide",
+              "move-silently",
+              "sleight-of-hand"
+            ],
+            "observerSkills": [
+              "investigate",
+              "listen",
+              "search",
+              "spot"
+            ],
+            "purpose": "detect-infiltrator-activity"
+          }
+        }
+      ]
+    }
+  ]
+}

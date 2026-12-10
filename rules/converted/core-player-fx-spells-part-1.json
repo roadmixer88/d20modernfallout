@@ -1,0 +1,1124 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Spell headings physical PDF 339–345, Aid through Enhance Ability, including the last Enhance Ability component paragraph on 346. Three tables and 34 spell descriptions."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.spell.aid",
+      "kind": "spell",
+      "name": "Aid",
+      "source": {
+        "section": "Aid",
+        "pdfPages": [
+          339
+        ],
+        "printedPages": [
+          338
+        ]
+      },
+      "classLevels": {
+        "acolyte": 2
+      },
+      "school": "Enchantment [Mind-Affecting]",
+      "components": "V,S,DF",
+      "action": "attack",
+      "range": "touch",
+      "target": "living creature",
+      "duration": "1 minute/level",
+      "savingThrow": "none",
+      "resistance": "yes (harmless)",
+      "description": "+1 morale on attacks and fear saves, plus 1d8 + caster level temporary HP (bonus capped at +10).",
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.total",
+          "value": 1,
+          "bonusType": "morale"
+        },
+        {
+          "op": "add",
+          "target": "save.against-fear.total",
+          "value": 1,
+          "bonusType": "morale"
+        }
+      ]
+    },
+    {
+      "id": "core.spell.animate-dead",
+      "kind": "spell",
+      "name": "Animate Dead",
+      "source": {
+        "section": "Animate Dead",
+        "pdfPages": [
+          340
+        ],
+        "printedPages": [
+          339
+        ]
+      },
+      "classLevels": {
+        "mage": 4,
+        "acolyte": 3
+      },
+      "school": "Necromancy [Evil]",
+      "components": "V,S,M",
+      "action": "attack",
+      "range": "touch",
+      "target": "one or more corpses",
+      "duration": "instant",
+      "savingThrow": "none",
+      "resistance": "no",
+      "description": "Creates obedient undead. Per cast maximum 2 HD per caster level and overall maximum 4 HD/level controlled. At excess choose old creatures to release. Acolyte rebuked/commanded undead are separate. Skeleton requires mostly intact bony body, zombie mostly intact body with anatomy. Component per corpse black onyx, purchase DC 15 +1 per 2 HD.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.arcane-eye",
+      "kind": "spell",
+      "name": "Arcane Eye",
+      "source": {
+        "section": "Arcane Eye",
+        "pdfPages": [
+          340
+        ],
+        "printedPages": [
+          339
+        ]
+      },
+      "classLevels": {
+        "mage": 4
+      },
+      "school": "Divination",
+      "components": "V,S,M",
+      "action": "10 minutes",
+      "range": "unlimited",
+      "target": "magical sensor",
+      "duration": "1 minute/level (D)",
+      "savingThrow": "none",
+      "resistance": "no",
+      "description": "Starts at visible point, can travel where caster cannot see, works only while concentrating. Speed 30 feet/round for forward survey or 10 when examining surrounding surfaces. Blocks under one-inch opening. Bat fur.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.arcane-lock",
+      "kind": "spell",
+      "name": "Arcane Lock",
+      "source": {
+        "section": "Arcane Lock",
+        "pdfPages": [
+          340
+        ],
+        "printedPages": [
+          339
+        ]
+      },
+      "classLevels": {
+        "mage": 2
+      },
+      "school": "Abjuration",
+      "components": "V,S,M",
+      "action": "attack",
+      "range": "touch",
+      "target": "a portal, chest, cabinet or door, up to 30 square feet/level",
+      "duration": "permanent",
+      "savingThrow": "none",
+      "resistance": "no",
+      "description": "Caster passes freely. Adds 10 to break DC. Dispel magic can end it; knock suppresses for 10 minutes. Gold dust purchase DC 15.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "object.break.dc",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "core.spell.augury",
+      "kind": "spell",
+      "name": "Augury",
+      "source": {
+        "section": "Augury",
+        "pdfPages": [
+          340,
+          341
+        ],
+        "printedPages": [
+          339,
+          340
+        ]
+      },
+      "classLevels": {
+        "acolyte": 2
+      },
+      "school": "Divination",
+      "components": "V,S,F",
+      "action": "attack",
+      "range": "personal",
+      "target": "self",
+      "duration": "instant",
+      "savingThrow": "—",
+      "resistance": "—",
+      "description": "Predicts next half hour. Meaningful response chance 70% + caster level in percentage points, GM secret. Results benefit, harm, both or neither. Failure also reports neither. Repeat on same topic uses original result. Focus made from marked tokens.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.bane",
+      "kind": "spell",
+      "name": "Bane",
+      "source": {
+        "section": "Bane",
+        "pdfPages": [
+          341
+        ],
+        "printedPages": [
+          340
+        ]
+      },
+      "classLevels": {
+        "acolyte": 1
+      },
+      "school": "Enchantment [Mind-Affecting]",
+      "components": "V,S,DF",
+      "action": "attack",
+      "range": "50 feet",
+      "target": "enemies within 50 feet",
+      "duration": "1 minute/level",
+      "savingThrow": "Will negates",
+      "resistance": "yes",
+      "description": "−1 attack and fear saves. Counters and dispels Bless.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.total",
+          "value": -1
+        },
+        {
+          "op": "add",
+          "target": "save.against-fear.total",
+          "value": -1
+        }
+      ]
+    },
+    {
+      "id": "core.spell.bestow-curse",
+      "kind": "spell",
+      "name": "Bestow Curse",
+      "source": {
+        "section": "Bestow Curse",
+        "pdfPages": [
+          341
+        ],
+        "printedPages": [
+          340
+        ]
+      },
+      "classLevels": {
+        "mage": 4,
+        "acolyte": 3
+      },
+      "school": "Necromancy",
+      "components": "V,S",
+      "action": "attack",
+      "range": "touch",
+      "target": "creature",
+      "duration": "permanent",
+      "savingThrow": "Will negates",
+      "resistance": "yes",
+      "description": "Choose −6 to one ability (minimum 1), −4 to attack/save/ability/skill checks, or 50% chance each turn of no action. GM may allow comparable curse. Removed by break enchantment or remove curse, not dispel magic. Counters Remove Curse.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.bless",
+      "kind": "spell",
+      "name": "Bless",
+      "source": {
+        "section": "Bless",
+        "pdfPages": [
+          341
+        ],
+        "printedPages": [
+          340
+        ]
+      },
+      "classLevels": {
+        "acolyte": 1
+      },
+      "school": "Enchantment [Mind-Affecting]",
+      "components": "V,S,DF",
+      "action": "attack",
+      "range": "50 feet",
+      "target": "allies within 50 feet",
+      "duration": "1 minute/level",
+      "savingThrow": "none",
+      "resistance": "yes (harmless)",
+      "description": "+1 morale to attacks and fear saves. Counters and dispels Bane.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.total",
+          "value": 1,
+          "bonusType": "morale"
+        },
+        {
+          "op": "add",
+          "target": "save.against-fear.total",
+          "value": 1,
+          "bonusType": "morale"
+        }
+      ]
+    },
+    {
+      "id": "core.spell.blur",
+      "kind": "spell",
+      "name": "Blur",
+      "source": {
+        "section": "Blur",
+        "pdfPages": [
+          341
+        ],
+        "printedPages": [
+          340
+        ]
+      },
+      "classLevels": {
+        "mage": 2
+      },
+      "school": "Illusion",
+      "components": "V",
+      "action": "attack",
+      "range": "touch",
+      "target": "creature",
+      "duration": "1 minute/level (D)",
+      "savingThrow": "Will negates (harmless)",
+      "resistance": "yes (harmless)",
+      "description": "20% miss chance from one-half concealment. True Seeing defeats it. See Invisibility does not.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.break-enchantment",
+      "kind": "spell",
+      "name": "Break Enchantment",
+      "source": {
+        "section": "Break Enchantment",
+        "pdfPages": [
+          341
+        ],
+        "printedPages": [
+          340
+        ]
+      },
+      "classLevels": {
+        "acolyte": 5
+      },
+      "school": "Abjuration",
+      "components": "V,S",
+      "action": "1 minute",
+      "range": "close",
+      "target": "one creature/level, no more than 30 feet apart",
+      "duration": "instant",
+      "savingThrow": "see text",
+      "resistance": "no",
+      "description": "Frees targets from enchantment, transformation, curse or petrification, even certain instant effects. Each check 1d20 + caster level (max +10) vs 11 + effect caster level, or DC 25 for a cursed item. Free victim without cleansing item.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.burning-hands",
+      "kind": "spell",
+      "name": "Burning Hands",
+      "source": {
+        "section": "Burning Hands",
+        "pdfPages": [
+          341
+        ],
+        "printedPages": [
+          340
+        ]
+      },
+      "classLevels": {
+        "mage": 1
+      },
+      "school": "Transmutation [Fire]",
+      "components": "V,S",
+      "action": "attack",
+      "range": "10 feet",
+      "target": "semicircular 10-foot burst",
+      "duration": "instant",
+      "savingThrow": "Reflex half",
+      "resistance": "yes",
+      "description": "1d4 fire per caster level, maximum 5d4. Can ignite flammables. Extinguishing affected held items is a full-round action.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.cause-fear",
+      "kind": "spell",
+      "name": "Cause Fear",
+      "source": {
+        "section": "Cause Fear",
+        "pdfPages": [
+          342
+        ],
+        "printedPages": [
+          341
+        ]
+      },
+      "classLevels": {
+        "mage": 1,
+        "acolyte": 1
+      },
+      "school": "Necromancy [Fear, Mind-Affecting]",
+      "components": "V,S",
+      "action": "attack",
+      "range": "close",
+      "target": "one living creature below 6 HD",
+      "duration": "1d4 rounds",
+      "savingThrow": "Will negates",
+      "resistance": "yes",
+      "description": "Frightened target flees if possible and takes −2 morale attack, weapon damage, and saves. Counters Remove Fear.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.change-self",
+      "kind": "spell",
+      "name": "Change Self",
+      "source": {
+        "section": "Change Self",
+        "pdfPages": [
+          342
+        ],
+        "printedPages": [
+          341
+        ]
+      },
+      "classLevels": {
+        "mage": 1
+      },
+      "school": "Illusion",
+      "components": "V,S",
+      "action": "attack",
+      "range": "personal",
+      "target": "self",
+      "duration": "10 minutes/level (D)",
+      "savingThrow": "Will disbelief upon interaction",
+      "resistance": "—",
+      "description": "Visual change to self and gear within the same body type with up to one foot height change. Does not alter touch, sound or function. +10 Disguise check when used for disguise.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.disguise.check",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "core.spell.cloudkill",
+      "kind": "spell",
+      "name": "Cloudkill",
+      "source": {
+        "section": "Cloudkill",
+        "pdfPages": [
+          342
+        ],
+        "printedPages": [
+          341
+        ]
+      },
+      "classLevels": {
+        "mage": 5
+      },
+      "school": "Conjuration (Creation)",
+      "components": "V,S",
+      "action": "attack",
+      "range": "medium",
+      "target": "cloud 30 feet wide and 20 feet high",
+      "duration": "1 minute/level",
+      "savingThrow": "see text",
+      "resistance": "yes",
+      "description": "Living up to 3 HD killed, 4–6 HD Fortitude save or die, successful saves and higher HD take 1d10 each round. Cloud moves away 10 feet/round, seeks lower ground and cannot penetrate liquid or be cast underwater.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.command",
+      "kind": "spell",
+      "name": "Command",
+      "source": {
+        "section": "Command",
+        "pdfPages": [
+          342
+        ],
+        "printedPages": [
+          341
+        ]
+      },
+      "classLevels": {
+        "acolyte": 1
+      },
+      "school": "Enchantment [Language-Dependent, Mind-Affecting]",
+      "components": "V",
+      "action": "attack",
+      "range": "close",
+      "target": "one living creature",
+      "duration": "1 round",
+      "savingThrow": "Will negates",
+      "resistance": "yes",
+      "description": "Choose approach, drop held objects, fall prone, flee or halt. The spell fails if impossible on next turn. Fall allows normal prone actions; halt permits normal defense.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.comprehend-languages",
+      "kind": "spell",
+      "name": "Comprehend Languages",
+      "source": {
+        "section": "Comprehend Languages",
+        "pdfPages": [
+          342
+        ],
+        "printedPages": [
+          341
+        ]
+      },
+      "classLevels": {
+        "mage": 1,
+        "acolyte": 1
+      },
+      "school": "Divination",
+      "components": "V,S,M/DF",
+      "action": "attack",
+      "range": "personal",
+      "target": "self",
+      "duration": "10 minutes/level",
+      "savingThrow": "—",
+      "resistance": "—",
+      "description": "Read or understand literal meaning by touching text or speaker. No speaking/writing. Reads 250 words/minute. Does not decode, reveal concealed messages, or decipher magical writing. Arcane soot and salt.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.cone-of-cold",
+      "kind": "spell",
+      "name": "Cone of Cold",
+      "source": {
+        "section": "Cone of Cold",
+        "pdfPages": [
+          342,
+          343
+        ],
+        "printedPages": [
+          341,
+          342
+        ]
+      },
+      "classLevels": {
+        "mage": 5
+      },
+      "school": "Evocation [Cold]",
+      "components": "V,S,M",
+      "action": "attack",
+      "range": "close",
+      "target": "cone",
+      "duration": "instant",
+      "savingThrow": "Reflex half",
+      "resistance": "yes",
+      "description": "1d6 cold per caster level, maximum 10d6. Requires a small prism.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.confusion",
+      "kind": "spell",
+      "name": "Confusion",
+      "source": {
+        "section": "Confusion",
+        "pdfPages": [
+          343
+        ],
+        "printedPages": [
+          342
+        ]
+      },
+      "classLevels": {
+        "mage": 4
+      },
+      "school": "Enchantment [Mind-Affecting]",
+      "components": "V,S,M",
+      "action": "attack",
+      "range": "medium",
+      "target": "creatures in 15-foot radius",
+      "duration": "1 round/level",
+      "savingThrow": "Will negates",
+      "resistance": "yes",
+      "description": "Use the behavior table. Re-roll each turn except after wandering. An attacked confused creature attacks its attackers on its next turn. Arcane component three nutshells.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.create-water",
+      "kind": "spell",
+      "name": "Create Water",
+      "source": {
+        "section": "Create Water",
+        "pdfPages": [
+          343
+        ],
+        "printedPages": [
+          342
+        ]
+      },
+      "classLevels": {
+        "acolyte": 0
+      },
+      "school": "Conjuration (Creation)",
+      "components": "V,S",
+      "action": "attack",
+      "range": "close",
+      "target": "up to 2 gallons pure water per level",
+      "duration": "instant",
+      "savingThrow": "none",
+      "resistance": "no",
+      "description": "Can fill appropriate containers or distribute over up to three times the containing volume. Cannot create liquid inside a creature.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.cure-critical-wounds",
+      "kind": "spell",
+      "name": "Cure Critical Wounds",
+      "source": {
+        "section": "Cure Critical Wounds",
+        "pdfPages": [
+          343
+        ],
+        "printedPages": [
+          342
+        ]
+      },
+      "classLevels": {
+        "acolyte": 4
+      },
+      "school": "Conjuration (Healing)",
+      "components": "inherited",
+      "action": "inherited",
+      "range": "inherited",
+      "target": "inherited",
+      "duration": "inherited",
+      "savingThrow": "inherited",
+      "resistance": "inherited",
+      "description": "As Cure Light Wounds with 4d8 + caster level, maximum +10.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.cure-light-wounds",
+      "kind": "spell",
+      "name": "Cure Light Wounds",
+      "source": {
+        "section": "Cure Light Wounds",
+        "pdfPages": [
+          343
+        ],
+        "printedPages": [
+          342
+        ]
+      },
+      "classLevels": {
+        "acolyte": 1
+      },
+      "school": "Conjuration (Healing)",
+      "components": "V,S",
+      "action": "attack",
+      "range": "touch",
+      "target": "creature",
+      "duration": "instant",
+      "savingThrow": "Will half (harmless; see text)",
+      "resistance": "yes (harmless)",
+      "description": "Heals living targets 1d8 + caster level, maximum +5. Harms undead instead, Will half.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.cure-minor-wounds",
+      "kind": "spell",
+      "name": "Cure Minor Wounds",
+      "source": {
+        "section": "Cure Minor Wounds",
+        "pdfPages": [
+          343
+        ],
+        "printedPages": [
+          342
+        ]
+      },
+      "classLevels": {
+        "acolyte": 0
+      },
+      "school": "Conjuration (Healing)",
+      "components": "inherited",
+      "action": "inherited",
+      "range": "inherited",
+      "target": "inherited",
+      "duration": "inherited",
+      "savingThrow": "inherited",
+      "resistance": "inherited",
+      "description": "As Cure Light Wounds with 1 HP.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.cure-moderate-wounds",
+      "kind": "spell",
+      "name": "Cure Moderate Wounds",
+      "source": {
+        "section": "Cure Moderate Wounds",
+        "pdfPages": [
+          343
+        ],
+        "printedPages": [
+          342
+        ]
+      },
+      "classLevels": {
+        "acolyte": 2
+      },
+      "school": "Conjuration (Healing)",
+      "components": "inherited",
+      "action": "inherited",
+      "range": "inherited",
+      "target": "inherited",
+      "duration": "inherited",
+      "savingThrow": "inherited",
+      "resistance": "inherited",
+      "description": "As Cure Light Wounds with 2d8 + caster level, maximum +10.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.cure-serious-wounds",
+      "kind": "spell",
+      "name": "Cure Serious Wounds",
+      "source": {
+        "section": "Cure Serious Wounds",
+        "pdfPages": [
+          343
+        ],
+        "printedPages": [
+          342
+        ]
+      },
+      "classLevels": {
+        "acolyte": 3
+      },
+      "school": "Conjuration (Healing)",
+      "components": "inherited",
+      "action": "inherited",
+      "range": "inherited",
+      "target": "inherited",
+      "duration": "inherited",
+      "savingThrow": "inherited",
+      "resistance": "inherited",
+      "description": "As Cure Light Wounds with 3d8 + caster level, maximum +10.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.darkvision",
+      "kind": "spell",
+      "name": "Darkvision",
+      "source": {
+        "section": "Darkvision",
+        "pdfPages": [
+          343
+        ],
+        "printedPages": [
+          342
+        ]
+      },
+      "classLevels": {
+        "mage": 2
+      },
+      "school": "Transmutation",
+      "components": "V,S,M",
+      "action": "attack",
+      "range": "touch",
+      "target": "creature",
+      "duration": "1 hour/level",
+      "savingThrow": "both Will negates (harmless) and None printed",
+      "resistance": "yes (harmless)",
+      "description": "Grants 60-foot black-and-white vision in total but not magical darkness. Dried carrot.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.daze",
+      "kind": "spell",
+      "name": "Daze",
+      "source": {
+        "section": "Daze",
+        "pdfPages": [
+          343
+        ],
+        "printedPages": [
+          342
+        ]
+      },
+      "classLevels": {
+        "mage": 0
+      },
+      "school": "Enchantment [Mind-Affecting]",
+      "components": "V,S,M",
+      "action": "attack",
+      "range": "close",
+      "target": "one Medium or smaller humanoid under 5 HD",
+      "duration": "1 round",
+      "savingThrow": "Will negates",
+      "resistance": "yes",
+      "description": "Takes no actions, but is not stunned. Material wool.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.delay-poison",
+      "kind": "spell",
+      "name": "Delay Poison",
+      "source": {
+        "section": "Delay Poison",
+        "pdfPages": [
+          344
+        ],
+        "printedPages": [
+          343
+        ]
+      },
+      "classLevels": {
+        "acolyte": 2
+      },
+      "school": "Conjuration (Healing)",
+      "components": "V,S,DF",
+      "action": "attack",
+      "range": "touch",
+      "target": "creature",
+      "duration": "1 hour/level",
+      "savingThrow": "Fortitude negates (harmless)",
+      "resistance": "yes (harmless)",
+      "description": "Defer present and incoming poison until spell ends. Existing damage remains.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.detect-magical-aura",
+      "kind": "spell",
+      "name": "Detect Magical Aura",
+      "source": {
+        "section": "Detect Magical Aura",
+        "pdfPages": [
+          344
+        ],
+        "printedPages": [
+          343
+        ]
+      },
+      "classLevels": {
+        "mage": 0,
+        "acolyte": 0
+      },
+      "school": "Universal",
+      "components": "V,S",
+      "action": "attack",
+      "range": "60 feet",
+      "target": "quarter-circle",
+      "duration": "concentration up to 1 minute/level (D)",
+      "savingThrow": "none",
+      "resistance": "no",
+      "description": "First round presence, second count and strongest aura, third strength and locations. Turn to scan new area each round. Stone 1 foot, metal 1 inch, thin lead or wood/dirt 3 feet blocks it.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.dimension-door",
+      "kind": "spell",
+      "name": "Dimension Door",
+      "source": {
+        "section": "Dimension Door",
+        "pdfPages": [
+          344
+        ],
+        "printedPages": [
+          343
+        ]
+      },
+      "classLevels": {
+        "mage": 4
+      },
+      "school": "Conjuration (Teleporting)",
+      "components": "V",
+      "action": "attack",
+      "range": "long",
+      "target": "self and willing touched subjects up to 50 lb./level",
+      "duration": "instant",
+      "savingThrow": "none and Will negates (object)",
+      "resistance": "no and yes (object)",
+      "description": "Teleport to described point. No other action until next turn. If occupied, relocate within 100 feet, then 1,000 feet, or fail if no suitable open space.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.discern-lies",
+      "kind": "spell",
+      "name": "Discern Lies",
+      "source": {
+        "section": "Discern Lies",
+        "pdfPages": [
+          344
+        ],
+        "printedPages": [
+          343
+        ]
+      },
+      "classLevels": {
+        "acolyte": 4
+      },
+      "school": "Divination",
+      "components": "V,S,DF",
+      "action": "attack",
+      "range": "close",
+      "target": "one creature/level, no more than 30 feet apart",
+      "duration": "concentration up to 1 round/level",
+      "savingThrow": "Will negates",
+      "resistance": "no",
+      "description": "Concentrate on one in-range subject each round. Detects deliberate lies but not the actual truth, mistakes or necessarily evasions.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.dispel-magic",
+      "kind": "spell",
+      "name": "Dispel Magic",
+      "source": {
+        "section": "Dispel Magic",
+        "pdfPages": [
+          344,
+          345
+        ],
+        "printedPages": [
+          343,
+          344
+        ]
+      },
+      "classLevels": {
+        "mage": 3,
+        "acolyte": 3
+      },
+      "school": "Abjuration",
+      "components": "V,S",
+      "action": "attack",
+      "range": "medium",
+      "target": "target or 30-foot-radius burst",
+      "duration": "instant",
+      "savingThrow": "none",
+      "resistance": "no",
+      "description": "Check 1d20 + caster level (maximum +10) vs 11 + effect caster level. Target tests each spell, suppresses item magic 1d4 rounds and automatically succeeds on own spells. Area tests strongest first until one effect ends per subject, omits items and ends overlap of outside-origin spells. May opt to succeed against own area effects. Does not reverse instantaneous results.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.displacement",
+      "kind": "spell",
+      "name": "Displacement",
+      "source": {
+        "section": "Displacement",
+        "pdfPages": [
+          345
+        ],
+        "printedPages": [
+          344
+        ]
+      },
+      "classLevels": {
+        "mage": 3
+      },
+      "school": "Illusion",
+      "components": "V,M",
+      "action": "attack",
+      "range": "touch",
+      "target": "creature",
+      "duration": "1 round/level (D)",
+      "savingThrow": "Will negates (harmless)",
+      "resistance": "yes (harmless)",
+      "description": "50% miss without preventing targeting. True Seeing reveals location. Displacer-beast leather loop purchase DC 9.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.energy-trap",
+      "kind": "spell",
+      "name": "Energy Trap",
+      "source": {
+        "section": "Energy Trap",
+        "pdfPages": [
+          345
+        ],
+        "printedPages": [
+          344
+        ]
+      },
+      "classLevels": {
+        "mage": 4
+      },
+      "school": "Abjuration",
+      "components": "V,S,M",
+      "action": "10 minutes",
+      "range": "touch",
+      "target": "closeable object",
+      "duration": "permanent until discharged (D)",
+      "savingThrow": "Reflex half",
+      "resistance": "yes",
+      "description": "Opening bursts in five-foot radius, 1d4 + caster level chosen acid, cold, electricity, fire or sonic/concussion. Underwater acid/fire half. Owner and attuned users exempt. Search and Disable Device DC 29. Gold dust DC 10 and token from each additional attuned user. No second closure/ward. Knock and failed dispel do not discharge it.",
+      "effects": []
+    },
+    {
+      "id": "core.spell.enhance-ability",
+      "kind": "spell",
+      "name": "Enhance Ability",
+      "source": {
+        "section": "Enhance Ability",
+        "pdfPages": [
+          345,
+          346
+        ],
+        "printedPages": [
+          344,
+          345
+        ]
+      },
+      "classLevels": {
+        "mage": 2,
+        "acolyte": 2
+      },
+      "school": "Transmutation",
+      "components": "V,S,M/DF",
+      "action": "attack",
+      "range": "touch",
+      "target": "creature",
+      "duration": "1 minute/level",
+      "savingThrow": "Will negates (harmless)",
+      "resistance": "yes (harmless)",
+      "description": "+5 enhancement to a chosen ability. Temporary Int or Wis raises casting save DCs where applicable without adding slots. Temporary Int does not add skill points. Arcane origami bull, cat, bear, fox, owl or eagle maps to Str, Dex, Con, Int, Wis or Cha.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.selected.score",
+          "value": 5,
+          "bonusType": "enhancement"
+        }
+      ]
+    },
+    {
+      "id": "core.table.confusion-behavior",
+      "kind": "table",
+      "name": "Confusion Behavior",
+      "source": {
+        "section": "Confusion Behavior",
+        "pdfPages": [
+          343
+        ],
+        "printedPages": [
+          342
+        ]
+      },
+      "columns": [
+        "d10",
+        "behavior"
+      ],
+      "rows": [
+        {
+          "d10": "1",
+          "behavior": "Wander for 1 minute unless prevented"
+        },
+        {
+          "d10": "2–6",
+          "behavior": "Do nothing for 1 round"
+        },
+        {
+          "d10": "7–9",
+          "behavior": "Attack nearest creature for 1 round"
+        },
+        {
+          "d10": "10",
+          "behavior": "Act normally for 1 round"
+        }
+      ]
+    },
+    {
+      "id": "core.table.magical-aura-strength",
+      "kind": "table",
+      "name": "Detect Magical Aura Strength",
+      "source": {
+        "section": "Detect Magical Aura Strength",
+        "pdfPages": [
+          344
+        ],
+        "printedPages": [
+          343
+        ]
+      },
+      "columns": [
+        "functioningSpell",
+        "itemCasterLevel",
+        "aura"
+      ],
+      "rows": [
+        {
+          "functioningSpell": "0-level or lingering",
+          "itemCasterLevel": "lingering",
+          "aura": "dim"
+        },
+        {
+          "functioningSpell": "1st–2nd",
+          "itemCasterLevel": "1st–3rd",
+          "aura": "faint"
+        },
+        {
+          "functioningSpell": "3rd",
+          "itemCasterLevel": "4th–5th",
+          "aura": "moderate"
+        },
+        {
+          "functioningSpell": "4th",
+          "itemCasterLevel": "6th–7th",
+          "aura": "strong"
+        },
+        {
+          "functioningSpell": "5th",
+          "itemCasterLevel": "8th–10th",
+          "aura": "overwhelming"
+        }
+      ]
+    },
+    {
+      "id": "core.table.magical-aura-lingering",
+      "kind": "table",
+      "name": "Length Magical Aura Lingers",
+      "source": {
+        "section": "Length Magical Aura Lingers",
+        "pdfPages": [
+          344
+        ],
+        "printedPages": [
+          343
+        ]
+      },
+      "columns": [
+        "originalStrength",
+        "duration"
+      ],
+      "rows": [
+        {
+          "originalStrength": "faint",
+          "duration": "1d6 minutes"
+        },
+        {
+          "originalStrength": "moderate",
+          "duration": "1d6 × 10 minutes"
+        },
+        {
+          "originalStrength": "strong",
+          "duration": "1d6 hours"
+        },
+        {
+          "originalStrength": "overwhelming",
+          "duration": "1d6 days"
+        }
+      ]
+    }
+  ]
+}

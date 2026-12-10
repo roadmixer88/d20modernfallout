@@ -1,0 +1,1685 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Core combat PDF pages 139–148, including six tables, condition and grid sidebars, diagrams, injury rules and special initiative."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.rule.two-weapon-penalties",
+      "kind": "rule",
+      "name": "Attacking with Two Weapons",
+      "source": {
+        "section": "Attacking with Two Weapons",
+        "pdfPages": [
+          138,
+          139
+        ],
+        "printedPages": [
+          137,
+          138
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": {
+            "ref": "twoWeapon.selectedPenalty"
+          },
+          "scope": {
+            "attackMode": "two-weapon-fighting",
+            "hand": {
+              "ref": "attack.hand"
+            }
+          }
+        }
+      ],
+      "rulesText": "The second weapon grants an extra attack. Primary-hand attacks normally take −6 and the off hand −10. A light off-hand weapon reduces both penalties by 2. Unarmed strikes count as light. The Two-Weapon Fighting feat reduces the primary penalty by 2 and the off-hand penalty by 6. Treat the extra attack from a double weapon as having a light off-hand weapon.",
+      "tableRef": "core.table.two-weapon-fighting-penalties"
+    },
+    {
+      "id": "core.table.two-weapon-fighting-penalties",
+      "name": "Table 5-3: Two-Weapon Fighting Penalties",
+      "kind": "table",
+      "source": {
+        "section": "Table 5-3: Two-Weapon Fighting Penalties",
+        "pdfPages": [
+          139
+        ],
+        "printedPages": [
+          138
+        ]
+      },
+      "columns": [
+        "circumstance",
+        "primaryHand",
+        "offHand"
+      ],
+      "rows": [
+        {
+          "circumstance": "Normal penalties",
+          "primaryHand": -6,
+          "offHand": -10
+        },
+        {
+          "circumstance": "Light off-hand weapon",
+          "primaryHand": -4,
+          "offHand": -8
+        },
+        {
+          "circumstance": "Two-Weapon Fighting feat",
+          "primaryHand": -4,
+          "offHand": -4
+        },
+        {
+          "circumstance": "Light off-hand weapon and feat",
+          "primaryHand": -2,
+          "offHand": -2
+        }
+      ],
+      "footnotes": []
+    },
+    {
+      "id": "core.action.run",
+      "kind": "action",
+      "name": "Run",
+      "source": {
+        "section": "Run",
+        "pdfPages": [
+          139
+        ],
+        "printedPages": [
+          138
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "defense.dexterityBonusApplies",
+          "value": false,
+          "scope": {
+            "while": "running"
+          }
+        },
+        {
+          "op": "add",
+          "target": "defense",
+          "value": 2,
+          "scope": {
+            "while": "running",
+            "against": "ranged"
+          }
+        }
+      ],
+      "rulesText": "Run straight up to four times speed as a full-round action with no extra 5-foot step. Lose Dexterity Defense bonus and gain +2 Defense against ranged attacks. Run for rounds equal to Constitution, then make a Constitution check starting at DC 10 and increasing by 1 each round. Failure stops running. Rest one minute (10 rounds) after running to your limit. Ordinary movement is allowed during rest. An unencumbered human runs about 14 mph.",
+      "actionType": "full-round",
+      "speedMultiplier": 4,
+      "allowsFiveFootStep": false,
+      "initialRounds": {
+        "ref": "character.constitution.current"
+      },
+      "continuationCheck": {
+        "ability": "constitution",
+        "initialDC": 10,
+        "increasePerCheck": 1
+      },
+      "restRounds": 10
+    },
+    {
+      "id": "core.action.withdraw",
+      "kind": "action",
+      "name": "Withdraw",
+      "source": {
+        "section": "Withdraw",
+        "pdfPages": [
+          139
+        ],
+        "printedPages": [
+          138
+        ]
+      },
+      "effects": [],
+      "rulesText": "Full-round action to move up to double speed with no extra 5-foot step. Departure from the starting square does not provoke. Leaving subsequent threatened squares can provoke normally. A movement mode requiring a skill check cannot be used to withdraw.",
+      "actionType": "full-round",
+      "speedMultiplier": 2,
+      "allowsFiveFootStep": false,
+      "startingSquareDoesNotProvoke": true,
+      "requiresMovementWithoutSkillCheck": true
+    },
+    {
+      "id": "core.rule.attacks-of-opportunity",
+      "kind": "rule",
+      "name": "Attacks of Opportunity",
+      "source": {
+        "section": "Attacks of Opportunity",
+        "pdfPages": [
+          139,
+          140
+        ],
+        "printedPages": [
+          138,
+          139
+        ]
+      },
+      "effects": [],
+      "rulesText": "Squares in your melee reach are threatened even outside your action. Use a melee weapon or an unarmed attack that counts as armed. Leaving a threatened square or performing a distracting action there, such as a ranged attack, can provoke. A single 5-foot step and withdrawing from the starting square are exceptions. An attack of opportunity is optional, normally at most one per round, and uses the normal single melee attack bonus.",
+      "maxPerRound": 1,
+      "attackType": "single-melee",
+      "attackBonus": "normal",
+      "provocation": [
+        "leave-threatened-square",
+        "distracting-action-from-threatened-square"
+      ],
+      "exceptions": [
+        "only-a-five-foot-step",
+        "withdrawal-leaves-starting-square"
+      ]
+    },
+    {
+      "id": "core.condition.ability-damaged",
+      "kind": "condition",
+      "name": "Ability Damaged",
+      "source": {
+        "section": "Ability Damaged",
+        "pdfPages": [
+          141
+        ],
+        "printedPages": [
+          140
+        ]
+      },
+      "effects": [],
+      "rulesText": "Temporary loss of one or more ability points. Recover 1 per evening of rest. A condition-imposed effective loss instead ends with the condition.",
+      "minimumLoss": 1,
+      "restoresPerEvening": 1
+    },
+    {
+      "id": "core.condition.ability-drained",
+      "kind": "condition",
+      "name": "Ability Drained",
+      "source": {
+        "section": "Ability Drained",
+        "pdfPages": [
+          141
+        ],
+        "printedPages": [
+          140
+        ]
+      },
+      "effects": [],
+      "rulesText": "Permanently lose one or more ability points.",
+      "minimumLoss": 1,
+      "permanent": true
+    },
+    {
+      "id": "core.condition.blinded",
+      "kind": "condition",
+      "name": "Blinded",
+      "source": {
+        "section": "Blinded",
+        "pdfPages": [
+          141
+        ],
+        "printedPages": [
+          140
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "ability.dexterity.effectiveScore",
+          "value": 3
+        },
+        {
+          "op": "set",
+          "target": "attack.concealmentMissChance",
+          "value": 0.5
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -4,
+          "scope": {
+            "abilityBases": [
+              "strength",
+              "dexterity"
+            ],
+            "skills": [
+              "search"
+            ],
+            "other": "sight-dependent"
+          }
+        }
+      ],
+      "rulesText": "Everything has total concealment, with a 50% miss chance. Effective Dexterity 3. −4 on Strength- and Dexterity-based skills, Search, and other sight-dependent checks the GM identifies. Spot and activities requiring vision are unavailable. GM discretion applies to adaptation to long-term blindness.",
+      "prohibited": [
+        "spot-check",
+        "vision-required-activities"
+      ]
+    },
+    {
+      "id": "core.condition.cowering",
+      "kind": "condition",
+      "name": "Cowering",
+      "source": {
+        "section": "Cowering",
+        "pdfPages": [
+          141
+        ],
+        "printedPages": [
+          140
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "defense.dexterityBonusApplies",
+          "value": false
+        },
+        {
+          "op": "add",
+          "target": "defense",
+          "value": -2
+        }
+      ],
+      "rulesText": "Lose Dexterity Defense bonus, take −2 Defense and take no actions. Typically lasts 10 rounds.",
+      "actionsAllowed": [],
+      "typicalDurationRounds": 10
+    },
+    {
+      "id": "core.condition.dazed",
+      "kind": "condition",
+      "name": "Dazed",
+      "source": {
+        "section": "Dazed",
+        "pdfPages": [
+          141
+        ],
+        "printedPages": [
+          140
+        ]
+      },
+      "effects": [],
+      "rulesText": "Take no actions, but retain normal Defense. Typically lasts 1 round.",
+      "actionsAllowed": [],
+      "typicalDurationRounds": 1
+    },
+    {
+      "id": "core.condition.dead",
+      "kind": "condition",
+      "name": "Dead",
+      "source": {
+        "section": "Dead",
+        "pdfPages": [
+          141
+        ],
+        "printedPages": [
+          140
+        ]
+      },
+      "effects": [],
+      "rulesText": "HP −10 or lower, or Constitution 0.",
+      "hpAtMost": -10,
+      "constitutionEquals": 0
+    },
+    {
+      "id": "core.condition.deafened",
+      "kind": "condition",
+      "name": "Deafened",
+      "source": {
+        "section": "Deafened",
+        "pdfPages": [
+          141
+        ],
+        "printedPages": [
+          140
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "initiative.check",
+          "value": -4
+        }
+      ],
+      "rulesText": "Cannot hear or make Listen checks and take −4 initiative. The GM can allow adaptations for long-term deafness.",
+      "prohibited": [
+        "listen-check",
+        "hearing-required-activities"
+      ]
+    },
+    {
+      "id": "core.condition.disabled",
+      "kind": "condition",
+      "name": "Disabled",
+      "source": {
+        "section": "Disabled",
+        "pdfPages": [
+          141
+        ],
+        "printedPages": [
+          140
+        ]
+      },
+      "effects": [],
+      "rulesText": "At 0 HP, can take one move or one attack action. The sidebar summarizes HP loss after acting. The detailed rule specifies which actions impose a cost.",
+      "actions": [
+        "move",
+        "attack"
+      ],
+      "maxPerTurn": 1,
+      "detailRule": "core.rule.disabled-hp"
+    },
+    {
+      "id": "core.condition.dying",
+      "kind": "condition",
+      "name": "Dying",
+      "source": {
+        "section": "Dying",
+        "pdfPages": [
+          141
+        ],
+        "printedPages": [
+          140
+        ]
+      },
+      "effects": [],
+      "rulesText": "At −1 to −9 HP, unconscious and unable to act. Lose 1 HP per round until death or stabilization. See the detailed stabilization rule for saves.",
+      "hpRange": [
+        -9,
+        -1
+      ],
+      "implies": [
+        "unconscious"
+      ],
+      "detailRule": "core.rule.stabilization-and-recovery"
+    },
+    {
+      "id": "core.condition.entangled",
+      "kind": "condition",
+      "name": "Entangled",
+      "source": {
+        "section": "Entangled",
+        "pdfPages": [
+          141
+        ],
+        "printedPages": [
+          140
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -4
+        },
+        {
+          "op": "set",
+          "target": "speed.multiplier",
+          "value": {
+            "op": "if",
+            "args": [
+              {
+                "ref": "entanglement.anchored"
+              },
+              0,
+              0.5
+            ]
+          }
+        }
+      ],
+      "rulesText": "−2 attacks and −4 Dexterity. Cannot move if anchored to an immobile object. Otherwise half speed and no running or charging.",
+      "prohibited": [
+        "run",
+        "charge"
+      ]
+    },
+    {
+      "id": "core.condition.exhausted",
+      "kind": "condition",
+      "name": "Exhausted",
+      "source": {
+        "section": "Exhausted",
+        "pdfPages": [
+          141
+        ],
+        "printedPages": [
+          140
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "speed.multiplier",
+          "value": 0.5
+        },
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": -6
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -6
+        }
+      ],
+      "rulesText": "Half speed, no running or charging and −6 Strength and Dexterity. After one hour of uninterrupted rest, become fatigued.",
+      "prohibited": [
+        "run",
+        "charge"
+      ],
+      "restHours": 1,
+      "afterRest": "fatigued"
+    },
+    {
+      "id": "core.condition.fatigued",
+      "kind": "condition",
+      "name": "Fatigued",
+      "source": {
+        "section": "Fatigued",
+        "pdfPages": [
+          141
+        ],
+        "printedPages": [
+          140
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -2
+        }
+      ],
+      "rulesText": "No running or charging and −2 Strength and Dexterity. Eight uninterrupted hours of rest remove fatigue.",
+      "prohibited": [
+        "run",
+        "charge"
+      ],
+      "restHours": 8
+    },
+    {
+      "id": "core.condition.flat-footed",
+      "kind": "condition",
+      "name": "Flat-Footed",
+      "source": {
+        "section": "Flat-Footed",
+        "pdfPages": [
+          141
+        ],
+        "printedPages": [
+          140
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "defense.dexterityBonusApplies",
+          "value": false
+        }
+      ],
+      "rulesText": "Before acting in combat, lose the Dexterity bonus to Defense.",
+      "duration": "until-first-action"
+    },
+    {
+      "id": "core.condition.grappled",
+      "kind": "condition",
+      "name": "Grappled",
+      "source": {
+        "section": "Grappled",
+        "pdfPages": [
+          141
+        ],
+        "printedPages": [
+          140
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "defense.dexterityBonusApplies",
+          "value": false,
+          "scope": {
+            "attacker": "outside-grapple"
+          }
+        }
+      ],
+      "rulesText": "Only unarmed attacks, attacks with light weapons or attempted escape. Lose Dexterity Defense bonus against attackers outside the grapple.",
+      "allowed": [
+        "unarmed-attack",
+        "light-weapon-attack",
+        "break-free"
+      ]
+    },
+    {
+      "id": "core.condition.helpless",
+      "kind": "condition",
+      "name": "Helpless",
+      "source": {
+        "section": "Helpless",
+        "pdfPages": [
+          141
+        ],
+        "printedPages": [
+          140
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "defense.effective",
+          "value": {
+            "op": "sum",
+            "args": [
+              5,
+              {
+                "ref": "defense.sizeModifier"
+              }
+            ]
+          }
+        }
+      ],
+      "rulesText": "Sleeping, paralyzed or unconscious characters are helpless. Effective Defense 5 + size modifier, and a coup de grace is possible."
+    },
+    {
+      "id": "core.condition.nauseated",
+      "kind": "condition",
+      "name": "Nauseated",
+      "source": {
+        "section": "Nauseated",
+        "pdfPages": [
+          141
+        ],
+        "printedPages": [
+          140
+        ]
+      },
+      "effects": [],
+      "rulesText": "One move action per turn. No attacks or tasks needing attention or concentration.",
+      "allowed": [
+        "move"
+      ],
+      "maxPerTurn": 1
+    },
+    {
+      "id": "core.condition.panicked",
+      "kind": "condition",
+      "name": "Panicked",
+      "source": {
+        "section": "Panicked",
+        "pdfPages": [
+          141
+        ],
+        "printedPages": [
+          140
+        ]
+      },
+      "effects": [],
+      "rulesText": "Flee as fast as possible or cower if escape is impossible. Defend normally but cannot attack.",
+      "requiredWhenPossible": "flee",
+      "fallback": "cowering",
+      "prohibited": [
+        "attack"
+      ]
+    },
+    {
+      "id": "core.condition.paralyzed",
+      "kind": "condition",
+      "name": "Paralyzed",
+      "source": {
+        "section": "Paralyzed",
+        "pdfPages": [
+          141
+        ],
+        "printedPages": [
+          140
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "ability.strength.effectiveScore",
+          "value": 0
+        },
+        {
+          "op": "set",
+          "target": "ability.dexterity.effectiveScore",
+          "value": 0
+        }
+      ],
+      "rulesText": "Fall and cannot move. Effective Strength and Dexterity equal 0. Count as helpless.",
+      "implies": [
+        "helpless"
+      ],
+      "prohibited": [
+        "move"
+      ]
+    },
+    {
+      "id": "core.condition.pinned",
+      "kind": "condition",
+      "name": "Pinned",
+      "source": {
+        "section": "Pinned",
+        "pdfPages": [
+          141
+        ],
+        "printedPages": [
+          140
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "defense.dexterityBonusApplies",
+          "value": false
+        },
+        {
+          "op": "add",
+          "target": "defense",
+          "value": -4,
+          "scope": {
+            "against": "melee"
+          }
+        }
+      ],
+      "rulesText": "Immobile but not helpless in a grapple. −4 Defense against melee and lose Dexterity Defense bonus. Consult Table 5-4 for effective Dexterity.",
+      "helpless": false,
+      "immobile": true
+    },
+    {
+      "id": "core.condition.prone",
+      "kind": "condition",
+      "name": "Prone",
+      "source": {
+        "section": "Prone",
+        "pdfPages": [
+          141
+        ],
+        "printedPages": [
+          140
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -4,
+          "scope": {
+            "attack": "melee"
+          }
+        },
+        {
+          "op": "add",
+          "target": "defense",
+          "value": 4,
+          "scope": {
+            "against": "ranged"
+          }
+        },
+        {
+          "op": "add",
+          "target": "defense",
+          "value": -4,
+          "scope": {
+            "against": "melee"
+          }
+        }
+      ],
+      "rulesText": "−4 melee attacks and unable to use bows or thrown ranged weapons. +4 Defense against ranged and −4 against melee.",
+      "prohibitedWeapons": [
+        "bows",
+        "thrown-ranged-weapons"
+      ]
+    },
+    {
+      "id": "core.condition.shaken",
+      "kind": "condition",
+      "name": "Shaken",
+      "source": {
+        "section": "Shaken",
+        "pdfPages": [
+          141
+        ],
+        "printedPages": [
+          140
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "save.roll",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -2
+        }
+      ],
+      "rulesText": "−2 attack rolls, saves and skill checks."
+    },
+    {
+      "id": "core.condition.stable",
+      "kind": "condition",
+      "name": "Stable",
+      "source": {
+        "section": "Stable",
+        "pdfPages": [
+          141
+        ],
+        "printedPages": [
+          140
+        ]
+      },
+      "effects": [],
+      "rulesText": "No longer dying, but still unconscious.",
+      "implies": [
+        "unconscious"
+      ],
+      "ends": [
+        "dying"
+      ]
+    },
+    {
+      "id": "core.condition.stunned",
+      "kind": "condition",
+      "name": "Stunned",
+      "source": {
+        "section": "Stunned",
+        "pdfPages": [
+          141
+        ],
+        "printedPages": [
+          140
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "defense.dexterityBonusApplies",
+          "value": false
+        },
+        {
+          "op": "add",
+          "target": "defense",
+          "value": -2
+        }
+      ],
+      "rulesText": "Lose Dexterity Defense bonus, drop held items, no move or attack actions, and −2 Defense. Typically lasts 1 round.",
+      "prohibited": [
+        "move",
+        "attack"
+      ],
+      "dropsHeldItems": true,
+      "typicalDurationRounds": 1
+    },
+    {
+      "id": "core.condition.unconscious",
+      "kind": "condition",
+      "name": "Unconscious",
+      "source": {
+        "section": "Unconscious",
+        "pdfPages": [
+          141
+        ],
+        "printedPages": [
+          140
+        ]
+      },
+      "effects": [],
+      "rulesText": "Unable to defend, helpless and usually prone.",
+      "implies": [
+        "helpless"
+      ],
+      "usuallyAlso": [
+        "prone"
+      ]
+    },
+    {
+      "id": "core.rule.massive-damage",
+      "kind": "rule",
+      "name": "Massive Damage",
+      "source": {
+        "section": "Massive Damage",
+        "pdfPages": [
+          142
+        ],
+        "printedPages": [
+          141
+        ]
+      },
+      "effects": [],
+      "rulesText": "A single hit exceeding the current Constitution-based damage threshold is massive. The Improved Damage Threshold feat can increase the threshold. If the hit leaves the character above 0 HP and the character is not immune to critical hits, Fortitude DC 15 or immediately set HP to −1. A success leaves only the ordinary damage.",
+      "trigger": {
+        "singleHitGreaterThan": {
+          "ref": "character.massiveDamageThreshold"
+        },
+        "currentHPAfterDamageGreaterThan": 0,
+        "excludesCriticalHitImmune": true
+      },
+      "save": {
+        "kind": "fortitude",
+        "dc": 15
+      },
+      "onFailure": [
+        {
+          "op": "set",
+          "target": "hitPoints.current",
+          "value": -1
+        }
+      ]
+    },
+    {
+      "id": "core.rule.nonlethal-damage-conversion",
+      "kind": "rule",
+      "name": "Nonlethal Damage",
+      "source": {
+        "section": "Nonlethal Damage",
+        "pdfPages": [
+          142
+        ],
+        "printedPages": [
+          141
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -4,
+          "scope": {
+            "conversion": "lethal-to-nonlethal-melee"
+          }
+        }
+      ],
+      "rulesText": "A normally lethal melee weapon can deal nonlethal damage at −4 on the attack. A lethal ranged weapon cannot convert unless used in improvised melee. Check nonlethal damage from each attack against Constitution without deducting HP. At or above Constitution, Fortitude DC 15. Success dazes for 1 round. Failure knocks the character unconscious for 1d4 + 1 rounds.",
+      "nonlethalResolutionRef": "core.rule.nonlethal-hit"
+    },
+    {
+      "id": "core.rule.disabled-hp",
+      "kind": "rule",
+      "name": "Disabled at 0 Hit Points",
+      "source": {
+        "section": "Disabled at 0 Hit Points",
+        "pdfPages": [
+          142
+        ],
+        "printedPages": [
+          141
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "hitPoints.current",
+          "value": -1,
+          "when": {
+            "ref": "completedAction.isStrenuous"
+          }
+        }
+      ],
+      "rulesText": "Take either a single move or single attack action, without full-round actions. A nonstrenuous move costs no HP. An attack or any other strenuous action the GM identifies costs 1 HP after completion. Healing above 0 HP restores normal activity. A recovering character can remain disabled below 0 HP.",
+      "maxActionsPerTurn": 1,
+      "actionsAllowed": [
+        "move",
+        "attack"
+      ]
+    },
+    {
+      "id": "core.rule.stabilization-and-recovery",
+      "kind": "rule",
+      "name": "Stable Characters and Recovery",
+      "source": {
+        "section": "Stable Characters and Recovery",
+        "pdfPages": [
+          143
+        ],
+        "printedPages": [
+          142
+        ]
+      },
+      "effects": [],
+      "rulesText": "Each round an unaided dying character rolls Fortitude DC 20. Failure costs 1 HP and another save next turn. Success stabilizes, stops this loss, and leaves the character unconscious. One hour later an unattended stable character makes Fortitude DC 20 to wake and become disabled at the existing negative HP total. Failure leaves them unconscious. An unaided conscious stable character below 0 HP makes Fortitude DC 20 daily to start natural healing. Failure costs 1 HP. Once natural recovery starts, this extra risk ends. Treat Injury DC 15 stabilizes. A tended character attempts Fortitude DC 20 to wake one hour after stabilization and repeats hourly until conscious. The tended character can heal naturally while unconscious and returns to normal activity at 1 HP.",
+      "stabilization": {
+        "unaided": {
+          "save": "fortitude",
+          "dc": 20,
+          "interval": "round",
+          "failureHPLoss": 1
+        },
+        "tended": {
+          "check": "treat-injury",
+          "dc": 15
+        }
+      },
+      "consciousness": {
+        "firstSaveHours": 1,
+        "save": "fortitude",
+        "dc": 20,
+        "tendedRetryHours": 1,
+        "successCondition": "disabled"
+      },
+      "naturalHealing": {
+        "unaidedConsciousStable": {
+          "save": "fortitude",
+          "dc": 20,
+          "interval": "day",
+          "failureHPLoss": 1
+        },
+        "tendedEvenWhenUnconscious": true,
+        "normalActivityAtMinimumHP": 1
+      }
+    },
+    {
+      "id": "core.rule.natural-healing",
+      "kind": "rule",
+      "name": "Healing and Natural Healing",
+      "source": {
+        "section": "Healing and Natural Healing",
+        "pdfPages": [
+          143
+        ],
+        "printedPages": [
+          142
+        ]
+      },
+      "effects": [],
+      "rulesText": "Healing from rest, treatment, or campaign-dependent magic cannot raise HP above the normal total. Eight hours of sleep restores HP equal to character level and one ability point. Complete 24-hour bed rest restores twice character level in HP and two ability points. The printed 5th-level bed-rest example says 7 HP, conflicting with its stated twice-level rule.",
+      "healing": {
+        "eightHours": {
+          "hitPoints": {
+            "ref": "character.level"
+          },
+          "abilityPoints": 1
+        },
+        "bedRest24Hours": {
+          "hitPoints": {
+            "op": "multiply",
+            "args": [
+              2,
+              {
+                "ref": "character.level"
+              }
+            ]
+          },
+          "abilityPoints": 2
+        },
+        "maxHitPoints": {
+          "ref": "hitPoints.max"
+        }
+      }
+    },
+    {
+      "id": "core.rule.temporary-hit-points",
+      "kind": "rule",
+      "name": "Temporary Hit Points and Constitution Increases",
+      "source": {
+        "section": "Temporary Hit Points and Constitution Increases",
+        "pdfPages": [
+          143
+        ],
+        "printedPages": [
+          142
+        ]
+      },
+      "effects": [],
+      "rulesText": "Record your prior HP when gaining temporary HP. On expiration, reduce current HP to that prior number only if the current number is higher. Lost temporary HP cannot be restored by healing. Constitution increases instead raise normal healable HP, and your full normal HP falls accordingly when the increase ends.",
+      "expiryResult": {
+        "op": "if",
+        "args": [
+          {
+            "op": "lt",
+            "args": [
+              {
+                "ref": "hitPoints.current"
+              },
+              {
+                "ref": "temporaryHitPoints.previousHP"
+              }
+            ]
+          },
+          {
+            "ref": "hitPoints.current"
+          },
+          {
+            "ref": "temporaryHitPoints.previousHP"
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.table.standard-combat-scale",
+      "name": "Standard Scale",
+      "kind": "table",
+      "source": {
+        "section": "Standard Scale",
+        "pdfPages": [
+          143
+        ],
+        "printedPages": [
+          142
+        ]
+      },
+      "columns": [
+        "scale",
+        "meaning"
+      ],
+      "rows": [
+        {
+          "scale": "One inch or one square",
+          "meaning": "5 feet"
+        },
+        {
+          "scale": "Next to or adjacent",
+          "meaning": "1 inch / 5 feet, or adjacent square"
+        },
+        {
+          "scale": "30 mm figure",
+          "meaning": "Human-sized creature"
+        },
+        {
+          "scale": "Human-sized creature space",
+          "meaning": "One five-foot square"
+        },
+        {
+          "scale": "One round",
+          "meaning": "6 seconds"
+        }
+      ],
+      "footnotes": []
+    },
+    {
+      "id": "core.rule.tactical-movement",
+      "kind": "rule",
+      "name": "Tactical Movement and Passing Through",
+      "source": {
+        "section": "Tactical Movement and Passing Through",
+        "pdfPages": [
+          144,
+          145
+        ],
+        "printedPages": [
+          143,
+          144
+        ]
+      },
+      "effects": [],
+      "rulesText": "Human base speed is 30 feet before armor or encumbrance. Move up to speed per move action, or exchange an attack action for another move. A full-round action generally allows only a 5-foot step unless it specifically includes movement. Darkness or inability to see halves speed. Blind-Fight modifies this. Move through friendly or nonresisting creatures. Overrun or trained Tumble can get past a resisting foe. A creature can also pass through the space of another creature at least three size categories larger or smaller.",
+      "movement": {
+        "defaultHumanBaseFeet": 30,
+        "moveActionsPerTurnMax": 2,
+        "darknessMultiplier": 0.5,
+        "safePassing": [
+          "friendly",
+          "nonresisting",
+          "at-least-three-size-categories-apart"
+        ]
+      }
+    },
+    {
+      "id": "core.rule.combat-grid",
+      "kind": "rule",
+      "name": "Sidebar: Using a Grid",
+      "source": {
+        "section": "Sidebar: Using a Grid",
+        "pdfPages": [
+          144
+        ],
+        "printedPages": [
+          143
+        ]
+      },
+      "effects": [],
+      "rulesText": "Move orthogonally or diagonally to neighboring squares. Alternate 5 and 10 feet of cost on diagonals, also when calculating range. Two diagonals count as 15 feet. A charge needs the most direct unobstructed path, even if the path does not align with the grid.",
+      "squareFeet": 5,
+      "diagonalAlternatingFeet": [
+        5,
+        10
+      ],
+      "chargeRequiresDirectUnobstructedPath": true
+    },
+    {
+      "id": "core.rule.flanking",
+      "kind": "rule",
+      "name": "Flanking",
+      "source": {
+        "section": "Flanking",
+        "pdfPages": [
+          145
+        ],
+        "printedPages": [
+          144
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": 2,
+          "scope": {
+            "attack": "melee",
+            "when": "flanking"
+          }
+        }
+      ],
+      "rulesText": "A threatening ally directly opposite the attacker gives +2 to melee attack rolls against the intervening defender. Ranged attacks get no flanking bonus. Creatures smaller than Small or larger than Medium-size follow additional space and reach rules on printed page 225."
+    },
+    {
+      "id": "core.table.defense-modifiers",
+      "name": "Table 5-4: Defense Modifiers",
+      "kind": "table",
+      "source": {
+        "section": "Table 5-4: Defense Modifiers",
+        "pdfPages": [
+          145
+        ],
+        "printedPages": [
+          144
+        ]
+      },
+      "columns": [
+        "circumstance",
+        "melee",
+        "ranged",
+        "meleeFootnote",
+        "rangedFootnote"
+      ],
+      "rows": [
+        {
+          "circumstance": "Sitting or kneeling",
+          "melee": -2,
+          "ranged": 2,
+          "meleeFootnote": null,
+          "rangedFootnote": 1
+        },
+        {
+          "circumstance": "Prone",
+          "melee": -4,
+          "ranged": 4,
+          "meleeFootnote": null,
+          "rangedFootnote": 1
+        },
+        {
+          "circumstance": "Stunned or cowering",
+          "melee": -2,
+          "ranged": -2,
+          "meleeFootnote": 2,
+          "rangedFootnote": 2
+        },
+        {
+          "circumstance": "Climbing",
+          "melee": -2,
+          "ranged": -2,
+          "meleeFootnote": 2,
+          "rangedFootnote": 2
+        },
+        {
+          "circumstance": "Flat-footed",
+          "melee": 0,
+          "ranged": 0,
+          "meleeFootnote": 2,
+          "rangedFootnote": 2
+        },
+        {
+          "circumstance": "Running",
+          "melee": 0,
+          "ranged": 2,
+          "meleeFootnote": 2,
+          "rangedFootnote": 2
+        },
+        {
+          "circumstance": "Grappling, attacker not grappling",
+          "melee": 0,
+          "ranged": 0,
+          "meleeFootnote": 2,
+          "rangedFootnote": 3
+        },
+        {
+          "circumstance": "Pinned",
+          "melee": -4,
+          "ranged": 0,
+          "meleeFootnote": 4,
+          "rangedFootnote": 4
+        },
+        {
+          "circumstance": "Helpless",
+          "melee": 0,
+          "ranged": 0,
+          "meleeFootnote": 2,
+          "rangedFootnote": 2
+        },
+        {
+          "circumstance": "Has cover",
+          "melee": null,
+          "ranged": null,
+          "meleeFootnote": null,
+          "rangedFootnote": null
+        },
+        {
+          "circumstance": "Concealed or invisible",
+          "melee": null,
+          "ranged": null,
+          "meleeFootnote": null,
+          "rangedFootnote": null
+        }
+      ],
+      "footnotes": [
+        "May improve the Defense bonus from cover instead.",
+        "Defender loses any Dexterity bonus to Defense.",
+        "Randomly determine which grappling combatant is struck. That combatant loses any Dexterity bonus to Defense.",
+        "Treat Dexterity as 0 (−5 modifier)."
+      ]
+    },
+    {
+      "id": "core.table.attack-roll-modifiers",
+      "name": "Table 5-5: Attack Roll Modifiers",
+      "kind": "table",
+      "source": {
+        "section": "Table 5-5: Attack Roll Modifiers",
+        "pdfPages": [
+          145
+        ],
+        "printedPages": [
+          144
+        ]
+      },
+      "columns": [
+        "circumstance",
+        "melee",
+        "ranged",
+        "rowFootnote",
+        "meleeFootnote",
+        "rangedFootnote"
+      ],
+      "rows": [
+        {
+          "circumstance": "Flanking",
+          "melee": 2,
+          "ranged": null,
+          "rowFootnote": 1,
+          "meleeFootnote": null,
+          "rangedFootnote": null
+        },
+        {
+          "circumstance": "Higher ground",
+          "melee": 1,
+          "ranged": 0,
+          "rowFootnote": null,
+          "meleeFootnote": null,
+          "rangedFootnote": null
+        },
+        {
+          "circumstance": "Prone",
+          "melee": -4,
+          "ranged": null,
+          "rowFootnote": null,
+          "meleeFootnote": null,
+          "rangedFootnote": 2
+        },
+        {
+          "circumstance": "Invisible",
+          "melee": 2,
+          "ranged": 2,
+          "rowFootnote": null,
+          "meleeFootnote": 3,
+          "rangedFootnote": 3
+        }
+      ],
+      "footnotes": [
+        "An ally on the opposite side must threaten the defender.",
+        "Some ranged weapons cannot be used while prone.",
+        "Defender loses their Dexterity bonus to Defense."
+      ]
+    },
+    {
+      "id": "core.rule.cover",
+      "kind": "rule",
+      "name": "Cover",
+      "source": {
+        "section": "Cover",
+        "pdfPages": [
+          145,
+          146
+        ],
+        "printedPages": [
+          144,
+          145
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense",
+          "value": {
+            "ref": "cover.defenseBonus"
+          },
+          "bonusType": "cover"
+        },
+        {
+          "op": "add",
+          "target": "save.reflex.roll",
+          "value": {
+            "ref": "cover.reflexBonus"
+          },
+          "scope": {
+            "event": "area-attack-from-opposite-side-of-cover"
+          }
+        }
+      ],
+      "rulesText": "The GM judges cover based on protection, not literal body-area proportions. A wall covering the lower half might give one-quarter cover, while covering one side can give half. Cover may apply both ways in melee. If kneeling or another posture improves the degree of cover, do not stack its bonus on that improved cover. Reflex cover bonuses apply to area effects from the opposite side. An attack missing solely due to cover strikes the cover. If cover is a creature, the creature takes damage if the roll exceeds its Defense. If its Dexterity or dodge bonus prevents that hit, the original target is struck. The covering creature can forgo those bonuses to protect the target.",
+      "tableRef": "core.table.cover"
+    },
+    {
+      "id": "core.table.cover",
+      "name": "Table 5-6: Cover",
+      "kind": "table",
+      "source": {
+        "section": "Table 5-6: Cover",
+        "pdfPages": [
+          146
+        ],
+        "printedPages": [
+          145
+        ]
+      },
+      "columns": [
+        "degree",
+        "example",
+        "defenseBonus",
+        "reflexBonus",
+        "footnote"
+      ],
+      "rows": [
+        {
+          "degree": "One-quarter",
+          "example": "Behind a 3-foot wall",
+          "defenseBonus": 2,
+          "reflexBonus": 1,
+          "footnote": null
+        },
+        {
+          "degree": "One-half",
+          "example": "Corner, tree, open window or same-size creature",
+          "defenseBonus": 4,
+          "reflexBonus": 2,
+          "footnote": null
+        },
+        {
+          "degree": "Three-quarters",
+          "example": "Peering around a corner or large tree",
+          "defenseBonus": 7,
+          "reflexBonus": 3,
+          "footnote": null
+        },
+        {
+          "degree": "Nine-tenths",
+          "example": "Arrow slit or slightly ajar door",
+          "defenseBonus": 10,
+          "reflexBonus": 4,
+          "footnote": 1
+        },
+        {
+          "degree": "Total",
+          "example": "Other side of a solid wall",
+          "defenseBonus": null,
+          "reflexBonus": null,
+          "footnote": null
+        }
+      ],
+      "footnotes": [
+        "Half damage on a failed Reflex save and no damage on a success."
+      ]
+    },
+    {
+      "id": "core.rule.concealment",
+      "kind": "rule",
+      "name": "Concealment",
+      "source": {
+        "section": "Concealment",
+        "pdfPages": [
+          146,
+          147
+        ],
+        "printedPages": [
+          145,
+          146
+        ]
+      },
+      "effects": [],
+      "rulesText": "Concealment interferes with accuracy without physically blocking attacks. Judge it from the attacker’s viewpoint. Darkvision negates ordinary darkness. Low-light vision handles moderate darkness and treats near-total darkness as half concealment. A hit checks against the percentile miss chance. The rolls may come in either order. Multiple sources use the highest chance, without adding them. Total concealment requires guessing target location.",
+      "selectionStrategy": "highest-applicable-miss-chance",
+      "tableRef": "core.table.concealment"
+    },
+    {
+      "id": "core.table.concealment",
+      "name": "Table 5-7: Concealment",
+      "kind": "table",
+      "source": {
+        "section": "Table 5-7: Concealment",
+        "pdfPages": [
+          147
+        ],
+        "printedPages": [
+          146
+        ]
+      },
+      "columns": [
+        "degree",
+        "example",
+        "missChancePercent",
+        "guessLocation"
+      ],
+      "rows": [
+        {
+          "degree": "One-quarter",
+          "example": "Light fog or foliage",
+          "missChancePercent": 10,
+          "guessLocation": false
+        },
+        {
+          "degree": "One-half",
+          "example": "Shadows or dense fog at 5 feet",
+          "missChancePercent": 20,
+          "guessLocation": false
+        },
+        {
+          "degree": "Three-quarters",
+          "example": "Dense foliage",
+          "missChancePercent": 30,
+          "guessLocation": false
+        },
+        {
+          "degree": "Nine-tenths",
+          "example": "Near-total darkness",
+          "missChancePercent": 40,
+          "guessLocation": false
+        },
+        {
+          "degree": "Total",
+          "example": "Blinded attacker, total darkness, smoke grenade or dense fog at 10 feet",
+          "missChancePercent": 50,
+          "guessLocation": true
+        }
+      ],
+      "footnotes": []
+    },
+    {
+      "id": "core.rule.helpless-defense",
+      "kind": "rule",
+      "name": "Helpless Defenders and Regular Attacks",
+      "source": {
+        "section": "Helpless Defenders and Regular Attacks",
+        "pdfPages": [
+          147
+        ],
+        "printedPages": [
+          146
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "defense.effective",
+          "value": {
+            "op": "sum",
+            "args": [
+              5,
+              {
+                "ref": "defense.sizeModifier"
+              }
+            ]
+          },
+          "scope": {
+            "defender": "helpless"
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": 5,
+          "scope": {
+            "action": "full-round-ranged-not-adjacent",
+            "defender": "helpless"
+          }
+        }
+      ],
+      "rulesText": "Bound, sleeping and unconscious targets are helpless. A sufficiently unaware target may count as helpless if approached, but combat readiness, retaining Dexterity Defense or ordinary precautions prevent this. Effective Defense is 5 plus size modifier. A full-round nonadjacent ranged attack gains +5 against a helpless target."
+    },
+    {
+      "id": "core.action.coup-de-grace",
+      "kind": "action",
+      "name": "Coup de Grace",
+      "source": {
+        "section": "Coup de Grace",
+        "pdfPages": [
+          147
+        ],
+        "printedPages": [
+          146
+        ]
+      },
+      "effects": [],
+      "rulesText": "A game action against a helpless target using a full round. It automatically hits and critically hits. A ranged attack requires adjacency. It provokes and cannot be used against critical-hit-immune creatures. Surviving damage triggers a Fortitude save at DC 10 + damage dealt, with death on failure.",
+      "actionType": "full-round",
+      "provokes": true,
+      "requiresHelpless": true,
+      "rangedRequiresAdjacency": true,
+      "automaticHit": true,
+      "automaticCritical": true,
+      "excludesCriticalHitImmune": true,
+      "save": {
+        "kind": "fortitude",
+        "dc": {
+          "op": "sum",
+          "args": [
+            10,
+            {
+              "ref": "attack.damageDealt"
+            }
+          ]
+        },
+        "failureCondition": "dead"
+      }
+    },
+    {
+      "id": "core.action.knockout-blow",
+      "kind": "action",
+      "name": "Knockout Blow",
+      "source": {
+        "section": "Knockout Blow",
+        "pdfPages": [
+          148
+        ],
+        "printedPages": [
+          147
+        ]
+      },
+      "effects": [],
+      "rulesText": "Full-round action for an unarmed or nonlethal melee attack against a helpless target with Defense 5 plus size modifier. A normally lethal melee weapon takes the −4 conversion penalty. A hit is automatically critical. The action provokes and cannot be used against creatures immune to critical hits.",
+      "actionType": "full-round",
+      "provokes": true,
+      "requiresHelpless": true,
+      "requiresNonlethal": true,
+      "automaticCriticalOnHit": true,
+      "excludesCriticalHitImmune": true
+    },
+    {
+      "id": "core.action.delay",
+      "kind": "action",
+      "name": "Special Initiative Actions: Delay",
+      "source": {
+        "section": "Special Initiative Actions: Delay",
+        "pdfPages": [
+          148
+        ],
+        "printedPages": [
+          147
+        ]
+      },
+      "effects": [],
+      "rulesText": "Take no action on your original count and act normally at a chosen lower count, which becomes permanent for the encounter. Delaying cannot interrupt an action. Act once everyone else has acted or forfeit that round. Higher initiative modifier wins a dispute and Dexterity breaks modifier ties. If delaying characters choose the same count, the winner goes first. If each wants to act last, the winner can go last and the others act first or forfeit the round.",
+      "initiative": {
+        "onlyLowersCount": true,
+        "canInterrupt": false,
+        "deadline": "after-everyone-else-acts",
+        "then": "forfeit-round",
+        "tiebreakers": [
+          "initiative-modifier",
+          "dexterity"
+        ]
+      }
+    },
+    {
+      "id": "core.action.ready",
+      "kind": "action",
+      "name": "Special Initiative Actions: Ready",
+      "source": {
+        "section": "Special Initiative Actions: Ready",
+        "pdfPages": [
+          148
+        ],
+        "printedPages": [
+          147
+        ]
+      },
+      "effects": [],
+      "rulesText": "Declare an attack or move action and its trigger. Readying itself does not provoke. The declared action and other actions can provoke normally. Take the action before the trigger, interrupting another character who then resumes. Your initiative becomes the trigger count, directly ahead of the triggering character. Take a 5-foot step only if you otherwise moved no distance in that round. The ready expires when your next action comes. If triggered next round before your normal turn, you do not get the regular action that round.",
+      "provokes": false,
+      "readiedActionTypes": [
+        "attack",
+        "move"
+      ],
+      "triggerTiming": "immediately-before",
+      "newInitiative": "immediately-ahead-of-triggering-character",
+      "expiry": "next-action",
+      "allowsFiveFootStepOnlyWhenNoOtherMovement": true,
+      "consumesNextRoundRegularActionWhenTriggeredBeforeTurn": true
+    }
+  ]
+}

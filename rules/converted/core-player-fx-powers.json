@@ -1,0 +1,1724 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "All Core Chapter 10 psionic power descriptions (PDF 365–373) and both Detect Psionics tables. Some contextual outcomes are retained in prose."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.power.attraction",
+      "kind": "power",
+      "name": "Attraction",
+      "source": {
+        "section": "Attraction",
+        "pdfPages": [
+          365
+        ],
+        "printedPages": [
+          364
+        ]
+      },
+      "keyAbility": "charisma",
+      "classLevels": {
+        "telepath": 1
+      },
+      "display": "audible",
+      "action": "attack",
+      "range": "close",
+      "target": "one living creature",
+      "duration": "1 hour/level",
+      "savingThrow": "Will negates",
+      "resistance": "yes",
+      "pointCost": 1,
+      "description": "Compels reasonable pursuit of a person, item, action or event. +4 Charisma modifier when dealing with subject. Does not compel suicidal action.",
+      "effects": []
+    },
+    {
+      "id": "core.power.brain-lock",
+      "kind": "power",
+      "name": "Brain Lock",
+      "source": {
+        "section": "Brain Lock",
+        "pdfPages": [
+          365
+        ],
+        "printedPages": [
+          364
+        ]
+      },
+      "keyAbility": "charisma",
+      "classLevels": {
+        "telepath": 2
+      },
+      "display": "visual, material",
+      "action": "attack",
+      "range": "medium",
+      "target": "one Medium or smaller creature",
+      "duration": "1 round/level (D)",
+      "savingThrow": "Will negates",
+      "resistance": "yes",
+      "pointCost": 3,
+      "description": "Target cannot take actions, move, or manifest powers. It is not stunned and retains Dexterity Defense. Affected flyers fall and swimmers may drown.",
+      "effects": []
+    },
+    {
+      "id": "core.power.burst",
+      "kind": "power",
+      "name": "Burst",
+      "source": {
+        "section": "Burst",
+        "pdfPages": [
+          365
+        ],
+        "printedPages": [
+          364
+        ]
+      },
+      "keyAbility": "dexterity",
+      "classLevels": {
+        "telepath": 0
+      },
+      "display": "audible",
+      "action": "free on self, attack on another",
+      "range": "close",
+      "target": "one living creature",
+      "duration": "1 round",
+      "savingThrow": "—",
+      "resistance": "—",
+      "pointCost": 1,
+      "description": "+10 feet base speed. Immediate on self, next turn on another.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "movement.base-speed.feet",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "core.power.charm-person",
+      "kind": "power",
+      "name": "Charm Person",
+      "source": {
+        "section": "Charm Person",
+        "pdfPages": [
+          365
+        ],
+        "printedPages": [
+          364
+        ]
+      },
+      "keyAbility": "charisma",
+      "classLevels": {
+        "telepath": 1
+      },
+      "display": "mental",
+      "action": "attack",
+      "range": "close",
+      "target": "one Medium or smaller person",
+      "duration": "1 hour/level",
+      "savingThrow": "Will negates",
+      "resistance": "yes",
+      "pointCost": 1,
+      "description": "Target treats manifester as trusted ally. +5 to initial save if threatened by manifester or allies. Opposed Charisma for unusual requests, one attempt. Harmful orders refused. Threats break effect. Shared language needed for orders.",
+      "effects": []
+    },
+    {
+      "id": "core.power.clairaudience-clairvoyance",
+      "kind": "power",
+      "name": "Clairaudience/Clairvoyance",
+      "source": {
+        "section": "Clairaudience/Clairvoyance",
+        "pdfPages": [
+          365
+        ],
+        "printedPages": [
+          364
+        ]
+      },
+      "keyAbility": "wisdom",
+      "classLevels": {
+        "telepath": 2
+      },
+      "display": "visual, audible",
+      "action": "attack",
+      "range": "known or obvious location",
+      "target": "one locale",
+      "duration": "1 minute/level (D)",
+      "savingThrow": "none",
+      "resistance": "no",
+      "pointCost": 3,
+      "description": "See or hear a known or obvious locale irrespective of distance.",
+      "effects": []
+    },
+    {
+      "id": "core.power.claws-of-the-bear",
+      "kind": "power",
+      "name": "Claws of the Bear",
+      "source": {
+        "section": "Claws of the Bear",
+        "pdfPages": [
+          365
+        ],
+        "printedPages": [
+          364
+        ]
+      },
+      "keyAbility": "strength",
+      "classLevels": {
+        "battle-mind": 2
+      },
+      "display": "visual, material",
+      "action": "attack",
+      "range": "personal",
+      "target": "self",
+      "duration": "1 hour/level",
+      "savingThrow": "—",
+      "resistance": "—",
+      "pointCost": 3,
+      "description": "Armed claw attack, 1d12 + Strength slashing. Cannot manipulate objects. Compatible with extra attacks.",
+      "effects": []
+    },
+    {
+      "id": "core.power.combat-focus",
+      "kind": "power",
+      "name": "Combat Focus",
+      "source": {
+        "section": "Combat Focus",
+        "pdfPages": [
+          366
+        ],
+        "printedPages": [
+          365
+        ]
+      },
+      "keyAbility": "wisdom",
+      "classLevels": {
+        "battle-mind": 2
+      },
+      "display": "visual",
+      "action": "1 minute",
+      "range": "personal",
+      "target": "self",
+      "duration": "1 hour",
+      "savingThrow": "none",
+      "resistance": "no",
+      "pointCost": 3,
+      "description": "+4 insight to next initiative check during duration.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "initiative.check",
+          "value": 4,
+          "bonusType": "insight"
+        }
+      ]
+    },
+    {
+      "id": "core.power.combat-precognition",
+      "kind": "power",
+      "name": "Combat Precognition",
+      "source": {
+        "section": "Combat Precognition",
+        "pdfPages": [
+          366
+        ],
+        "printedPages": [
+          365
+        ]
+      },
+      "keyAbility": "wisdom",
+      "classLevels": {
+        "battle-mind": 1
+      },
+      "display": "visual, material",
+      "action": "attack",
+      "range": "personal",
+      "target": "self",
+      "duration": "1 hour/level (D)",
+      "savingThrow": "none",
+      "resistance": "no",
+      "pointCost": 1,
+      "description": "+1 insight Defense except when flat-footed.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.total",
+          "value": 1,
+          "bonusType": "insight",
+          "when": {
+            "op": "not",
+            "args": [
+              {
+                "ref": "condition.flat-footed"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.power.combat-prescience",
+      "kind": "power",
+      "name": "Combat Prescience",
+      "source": {
+        "section": "Combat Prescience",
+        "pdfPages": [
+          366
+        ],
+        "printedPages": [
+          365
+        ]
+      },
+      "keyAbility": "wisdom",
+      "classLevels": {
+        "battle-mind": 2
+      },
+      "display": "visual",
+      "action": "attack",
+      "range": "personal",
+      "target": "self",
+      "duration": "1 minute/level (D)",
+      "savingThrow": "none",
+      "resistance": "no",
+      "pointCost": 3,
+      "description": "+2 insight attack rolls.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.total",
+          "value": 2,
+          "bonusType": "insight"
+        }
+      ]
+    },
+    {
+      "id": "core.power.concussion",
+      "kind": "power",
+      "name": "Concussion",
+      "source": {
+        "section": "Concussion",
+        "pdfPages": [
+          366
+        ],
+        "printedPages": [
+          365
+        ]
+      },
+      "keyAbility": "constitution",
+      "classLevels": {
+        "battle-mind": 2
+      },
+      "display": "audible",
+      "action": "attack",
+      "range": "medium",
+      "target": "one creature",
+      "duration": "instant",
+      "savingThrow": "Fortitude half",
+      "resistance": "yes",
+      "pointCost": 3,
+      "description": "3d6 lethal or optionally nonlethal to visible target despite partial cover or concealment. Does not damage objects.",
+      "effects": []
+    },
+    {
+      "id": "core.power.control-object",
+      "kind": "power",
+      "name": "Control Object",
+      "source": {
+        "section": "Control Object",
+        "pdfPages": [
+          366
+        ],
+        "printedPages": [
+          365
+        ]
+      },
+      "keyAbility": "constitution",
+      "classLevels": {
+        "telepath": 1
+      },
+      "display": "material",
+      "action": "attack",
+      "range": "medium",
+      "target": "one unattended object up to 100 lb.",
+      "duration": "concentration up to 1 round/level",
+      "savingThrow": "none",
+      "resistance": "no",
+      "pointCost": 1,
+      "description": "Animate object. Speed 10 feet, slam attack +0 for 1d4 bludgeoning.",
+      "effects": []
+    },
+    {
+      "id": "core.power.darkvision",
+      "kind": "power",
+      "name": "Darkvision",
+      "source": {
+        "section": "Darkvision",
+        "pdfPages": [
+          366
+        ],
+        "printedPages": [
+          365
+        ]
+      },
+      "keyAbility": "wisdom",
+      "classLevels": {
+        "battle-mind": 2
+      },
+      "display": "visual",
+      "action": "attack",
+      "range": "touch",
+      "target": "one creature touched",
+      "duration": "1 hour/level",
+      "savingThrow": "none",
+      "resistance": "yes",
+      "pointCost": 3,
+      "description": "Monochrome vision 60 feet in natural darkness. Does not penetrate magical darkness.",
+      "effects": []
+    },
+    {
+      "id": "core.power.daze",
+      "kind": "power",
+      "name": "Daze",
+      "source": {
+        "section": "Daze",
+        "pdfPages": [
+          366
+        ],
+        "printedPages": [
+          365
+        ]
+      },
+      "keyAbility": "charisma",
+      "classLevels": {
+        "telepath": 0
+      },
+      "display": "mental, material",
+      "action": "attack",
+      "range": "close",
+      "target": "one Medium or smaller person under 5 HD/levels",
+      "duration": "1 round",
+      "savingThrow": "Will negates",
+      "resistance": "yes",
+      "pointCost": 1,
+      "description": "Target cannot act but is not stunned.",
+      "effects": []
+    },
+    {
+      "id": "core.power.detect-psionics",
+      "kind": "power",
+      "name": "Detect Psionics",
+      "source": {
+        "section": "Detect Psionics",
+        "pdfPages": [
+          366,
+          367
+        ],
+        "printedPages": [
+          365,
+          366
+        ]
+      },
+      "keyAbility": "wisdom",
+      "classLevels": {
+        "telepath": 0,
+        "battle-mind": 0
+      },
+      "display": "visual, audible",
+      "action": "attack",
+      "range": "60 ft.",
+      "target": "quarter-circle",
+      "duration": "concentration up to 1 minute/level (D)",
+      "savingThrow": "none",
+      "resistance": "no",
+      "pointCost": 1,
+      "description": "First round presence, second count and strongest aura, third location and strength. Psicraft per aura DC 15 + power level or 15 + half manifester level for a nonpower effect. Blocked by 1 foot stone, 1 inch common metal, thin lead or 3 feet wood/dirt.",
+      "effects": []
+    },
+    {
+      "id": "core.power.detect-thoughts",
+      "kind": "power",
+      "name": "Detect Thoughts",
+      "source": {
+        "section": "Detect Thoughts",
+        "pdfPages": [
+          367
+        ],
+        "printedPages": [
+          366
+        ]
+      },
+      "keyAbility": "charisma",
+      "classLevels": {
+        "telepath": 2
+      },
+      "display": "visual, mental",
+      "action": "attack",
+      "range": "60 ft.",
+      "target": "quarter-circle",
+      "duration": "concentration up to 1 minute/level (D)",
+      "savingThrow": "Will negates as described",
+      "resistance": "no",
+      "pointCost": 3,
+      "description": "First round conscious thoughts from Int 1+, second number and strengths, third surface thoughts. Successful Will save prevents reading until remanifestation. Same listed barriers as Detect Psionics.",
+      "effects": []
+    },
+    {
+      "id": "core.power.distract",
+      "kind": "power",
+      "name": "Distract",
+      "source": {
+        "section": "Distract",
+        "pdfPages": [
+          367
+        ],
+        "printedPages": [
+          366
+        ]
+      },
+      "keyAbility": "charisma",
+      "classLevels": {
+        "telepath": 0
+      },
+      "display": "audible",
+      "action": "attack",
+      "range": "close",
+      "target": "one living creature",
+      "duration": "concentration up to 1 minute/level (D)",
+      "savingThrow": "Will negates",
+      "resistance": "yes",
+      "pointCost": 1,
+      "description": "−1 Listen, Spot, Search and Sense Motive.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.listen.check",
+          "value": -1
+        },
+        {
+          "op": "add",
+          "target": "skill.spot.check",
+          "value": -1
+        },
+        {
+          "op": "add",
+          "target": "skill.search.check",
+          "value": -1
+        },
+        {
+          "op": "add",
+          "target": "skill.sense-motive.check",
+          "value": -1
+        }
+      ]
+    },
+    {
+      "id": "core.power.domination",
+      "kind": "power",
+      "name": "Domination",
+      "source": {
+        "section": "Domination",
+        "pdfPages": [
+          367
+        ],
+        "printedPages": [
+          366
+        ]
+      },
+      "keyAbility": "charisma",
+      "classLevels": {
+        "telepath": 4
+      },
+      "display": "mental",
+      "action": "attack",
+      "range": "medium",
+      "target": "one creature Medium or smaller",
+      "duration": "1 day/level",
+      "savingThrow": "Will negates",
+      "resistance": "yes",
+      "pointCost": 7,
+      "description": "Control via telepathy at unlimited distance once established. Basic commands without shared language. Against-nature commands permit new save at +1 to +4. Self-destructive orders ignored.",
+      "effects": []
+    },
+    {
+      "id": "core.power.electric-charge",
+      "kind": "power",
+      "name": "Electric Charge",
+      "source": {
+        "section": "Electric Charge",
+        "pdfPages": [
+          367
+        ],
+        "printedPages": [
+          366
+        ]
+      },
+      "keyAbility": "intelligence",
+      "classLevels": {
+        "battle-mind": 2
+      },
+      "display": "visual",
+      "action": "attack",
+      "range": "touch",
+      "target": "one target",
+      "duration": "instant",
+      "savingThrow": "none",
+      "resistance": "yes",
+      "pointCost": 3,
+      "description": "2d6 electrical damage with shocking touch.",
+      "effects": []
+    },
+    {
+      "id": "core.power.false-sensory-input",
+      "kind": "power",
+      "name": "False Sensory Input",
+      "source": {
+        "section": "False Sensory Input",
+        "pdfPages": [
+          367,
+          368
+        ],
+        "printedPages": [
+          366,
+          367
+        ]
+      },
+      "keyAbility": "charisma",
+      "classLevels": {
+        "telepath": 3
+      },
+      "display": "mental",
+      "action": "full-round",
+      "range": "long",
+      "target": "one living creature",
+      "duration": "concentration up to 1 minute/level (D)",
+      "savingThrow": "Will negates",
+      "resistance": "yes",
+      "pointCost": 5,
+      "description": "Falsify one existing sense and switch senses by round. Adjust intensity no more than 50%. Disrupting manifestation uses Concentration DC equal to this power's save DC +3.",
+      "effects": []
+    },
+    {
+      "id": "core.power.far-hand",
+      "kind": "power",
+      "name": "Far Hand",
+      "source": {
+        "section": "Far Hand",
+        "pdfPages": [
+          368
+        ],
+        "printedPages": [
+          367
+        ]
+      },
+      "keyAbility": "constitution",
+      "classLevels": {
+        "telepath": 0
+      },
+      "display": "visual",
+      "action": "attack",
+      "range": "close",
+      "target": "one unattended object at most 5 lb.",
+      "duration": "concentration",
+      "savingThrow": "none",
+      "resistance": "no",
+      "pointCost": 1,
+      "description": "Move up to 15 feet per move action. Ends if object exceeds range.",
+      "effects": []
+    },
+    {
+      "id": "core.power.far-punch",
+      "kind": "power",
+      "name": "Far Punch",
+      "source": {
+        "section": "Far Punch",
+        "pdfPages": [
+          368
+        ],
+        "printedPages": [
+          367
+        ]
+      },
+      "keyAbility": "constitution",
+      "classLevels": {
+        "battle-mind": 0
+      },
+      "display": "visual, mental",
+      "action": "attack",
+      "range": "close",
+      "target": "one creature",
+      "duration": "instant",
+      "savingThrow": "none",
+      "resistance": "yes",
+      "pointCost": 1,
+      "description": "1 damage. No effect on inanimate objects.",
+      "effects": []
+    },
+    {
+      "id": "core.power.finger-of-fire",
+      "kind": "power",
+      "name": "Finger of Fire",
+      "source": {
+        "section": "Finger of Fire",
+        "pdfPages": [
+          368
+        ],
+        "printedPages": [
+          367
+        ]
+      },
+      "keyAbility": "intelligence",
+      "classLevels": {
+        "telepath": 0,
+        "battle-mind": 0
+      },
+      "display": "visual",
+      "action": "attack",
+      "range": "close",
+      "target": "ray",
+      "duration": "instant",
+      "savingThrow": "none",
+      "resistance": "yes",
+      "pointCost": 1,
+      "description": "Ranged touch for 1d3 fire. Does not ignite.",
+      "effects": []
+    },
+    {
+      "id": "core.power.fire-bolt",
+      "kind": "power",
+      "name": "Fire Bolt",
+      "source": {
+        "section": "Fire Bolt",
+        "pdfPages": [
+          368
+        ],
+        "printedPages": [
+          367
+        ]
+      },
+      "keyAbility": "intelligence",
+      "classLevels": {
+        "battle-mind": 1
+      },
+      "display": "visual",
+      "action": "attack",
+      "range": "60 ft.",
+      "target": "bolt",
+      "duration": "instant",
+      "savingThrow": "none",
+      "resistance": "yes",
+      "pointCost": 1,
+      "description": "Ranged touch for 1d6+1 fire. Target may catch fire.",
+      "effects": []
+    },
+    {
+      "id": "core.power.fire-storm",
+      "kind": "power",
+      "name": "Fire Storm",
+      "source": {
+        "section": "Fire Storm",
+        "pdfPages": [
+          368
+        ],
+        "printedPages": [
+          367
+        ]
+      },
+      "keyAbility": "intelligence",
+      "classLevels": {
+        "battle-mind": 4
+      },
+      "display": "visual",
+      "action": "attack",
+      "range": "long",
+      "target": "30-foot-radius spread",
+      "duration": "instant",
+      "savingThrow": "Reflex half",
+      "resistance": "yes",
+      "pointCost": 7,
+      "description": "5d6 fire including unattended objects. See part of area. Ignites combustibles.",
+      "effects": []
+    },
+    {
+      "id": "core.power.forced-mindlink",
+      "kind": "power",
+      "name": "Forced Mindlink",
+      "source": {
+        "section": "Forced Mindlink",
+        "pdfPages": [
+          368
+        ],
+        "printedPages": [
+          367
+        ]
+      },
+      "keyAbility": "charisma",
+      "classLevels": {
+        "telepath": 4
+      },
+      "display": "material (inherited)",
+      "action": "attack (inherited)",
+      "range": "close (inherited)",
+      "target": "as lesser mindlink, willing or unwilling",
+      "duration": "10 minutes/level (inherited)",
+      "savingThrow": "Will negates",
+      "resistance": "yes",
+      "pointCost": 7,
+      "description": "As Lesser Mindlink, except that unwilling targets may be linked and choose whether to communicate.",
+      "effects": []
+    },
+    {
+      "id": "core.power.greater-bioweapon",
+      "kind": "power",
+      "name": "Greater Bioweapon",
+      "source": {
+        "section": "Greater Bioweapon",
+        "pdfPages": [
+          368
+        ],
+        "printedPages": [
+          367
+        ]
+      },
+      "keyAbility": "strength",
+      "classLevels": {
+        "battle-mind": 4
+      },
+      "display": "visual, material",
+      "action": "attack",
+      "range": "personal",
+      "target": "self",
+      "duration": "4 rounds + 1 round/level",
+      "savingThrow": "—",
+      "resistance": "—",
+      "pointCost": 7,
+      "description": "Creates 2d8 bludgeoning melee weapon. Dissipates if no hand touches it.",
+      "effects": []
+    },
+    {
+      "id": "core.power.inflict-pain",
+      "kind": "power",
+      "name": "Inflict Pain",
+      "source": {
+        "section": "Inflict Pain",
+        "pdfPages": [
+          368
+        ],
+        "printedPages": [
+          367
+        ]
+      },
+      "keyAbility": "charisma",
+      "classLevels": {
+        "telepath": 2
+      },
+      "display": "audible",
+      "action": "attack",
+      "range": "long",
+      "target": "one living creature",
+      "duration": "concentration up to 5 rounds",
+      "savingThrow": "Will negates",
+      "resistance": "yes",
+      "pointCost": 3,
+      "description": "Telepathic strike deals 3d6 damage.",
+      "effects": []
+    },
+    {
+      "id": "core.power.lesser-bioweapon",
+      "kind": "power",
+      "name": "Lesser Bioweapon",
+      "source": {
+        "section": "Lesser Bioweapon",
+        "pdfPages": [
+          368,
+          369
+        ],
+        "printedPages": [
+          367,
+          368
+        ]
+      },
+      "keyAbility": "strength",
+      "classLevels": {
+        "battle-mind": 1
+      },
+      "display": "visual, material",
+      "action": "attack",
+      "range": "personal",
+      "target": "self",
+      "duration": "4 rounds + 1 round/level",
+      "savingThrow": "—",
+      "resistance": "—",
+      "pointCost": 1,
+      "description": "Creates 1d4 bludgeoning melee weapon. Dissipates if no hand touches it.",
+      "effects": []
+    },
+    {
+      "id": "core.power.lesser-body-adjustment",
+      "kind": "power",
+      "name": "Lesser Body Adjustment",
+      "source": {
+        "section": "Lesser Body Adjustment",
+        "pdfPages": [
+          369
+        ],
+        "printedPages": [
+          368
+        ]
+      },
+      "keyAbility": "strength",
+      "classLevels": {
+        "telepath": 1
+      },
+      "display": "audible, material",
+      "action": "full-round",
+      "range": "personal",
+      "target": "self",
+      "duration": "instant",
+      "savingThrow": "—",
+      "resistance": "—",
+      "pointCost": 1,
+      "description": "Choose heal 1d8 HP, +1 next Fortitude against poison or disease, or heal 1 temporary ability damage.",
+      "effects": []
+    },
+    {
+      "id": "core.power.lesser-concussion",
+      "kind": "power",
+      "name": "Lesser Concussion",
+      "source": {
+        "section": "Lesser Concussion",
+        "pdfPages": [
+          369
+        ],
+        "printedPages": [
+          368
+        ]
+      },
+      "keyAbility": "constitution",
+      "classLevels": {
+        "battle-mind": 1
+      },
+      "display": "audible (inherited)",
+      "action": "attack (inherited)",
+      "range": "medium (inherited)",
+      "target": "one creature",
+      "duration": "instant",
+      "savingThrow": "Fortitude half",
+      "resistance": "yes",
+      "pointCost": 1,
+      "description": "As Concussion, with 1d6 damage.",
+      "effects": []
+    },
+    {
+      "id": "core.power.lesser-domination",
+      "kind": "power",
+      "name": "Lesser Domination",
+      "source": {
+        "section": "Lesser Domination",
+        "pdfPages": [
+          369
+        ],
+        "printedPages": [
+          368
+        ]
+      },
+      "keyAbility": "charisma",
+      "classLevels": {
+        "telepath": 3
+      },
+      "display": "mental (inherited)",
+      "action": "attack (inherited)",
+      "range": "medium (inherited)",
+      "target": "one creature Medium or smaller",
+      "duration": "1 day/level",
+      "savingThrow": "Will negates",
+      "resistance": "yes",
+      "pointCost": 5,
+      "description": "As Domination, but shared language mandatory.",
+      "effects": []
+    },
+    {
+      "id": "core.power.lesser-mindlink",
+      "kind": "power",
+      "name": "Lesser Mindlink",
+      "source": {
+        "section": "Lesser Mindlink",
+        "pdfPages": [
+          369
+        ],
+        "printedPages": [
+          368
+        ]
+      },
+      "keyAbility": "charisma",
+      "classLevels": {
+        "telepath": 1
+      },
+      "display": "material",
+      "action": "attack",
+      "range": "close",
+      "target": "self plus one willing creature initially within 30 feet",
+      "duration": "10 minutes/level",
+      "savingThrow": "none",
+      "resistance": "no",
+      "pointCost": 1,
+      "description": "Telepathic communication without shared language and at any distance thereafter. Target Int 6+. Grants no control.",
+      "effects": []
+    },
+    {
+      "id": "core.power.levitate",
+      "kind": "power",
+      "name": "Levitate",
+      "source": {
+        "section": "Levitate",
+        "pdfPages": [
+          369
+        ],
+        "printedPages": [
+          368
+        ]
+      },
+      "keyAbility": "dexterity",
+      "classLevels": {
+        "telepath": 2
+      },
+      "display": "olfactory",
+      "action": "attack",
+      "range": "personal or close",
+      "target": "self, willing creature, or eligible object at most 100 lb./level",
+      "duration": "10 minutes/level (D)",
+      "savingThrow": "none",
+      "resistance": "no",
+      "pointCost": 3,
+      "description": "Move up/down 20 feet each round as move action. No direct horizontal movement. Attack penalty starts −1 and increases per attack to −5. Full round stabilizing resets to −1.",
+      "effects": []
+    },
+    {
+      "id": "core.power.lightning-strike",
+      "kind": "power",
+      "name": "Lightning Strike",
+      "source": {
+        "section": "Lightning Strike",
+        "pdfPages": [
+          369,
+          370
+        ],
+        "printedPages": [
+          368,
+          369
+        ]
+      },
+      "keyAbility": "intelligence",
+      "classLevels": {
+        "battle-mind": 3
+      },
+      "display": "visual",
+      "action": "attack",
+      "range": "medium",
+      "target": "30-foot radius",
+      "duration": "instant",
+      "savingThrow": "Reflex half",
+      "resistance": "yes",
+      "pointCost": 5,
+      "description": "3d6 electricity. See at least part of the affected area.",
+      "effects": []
+    },
+    {
+      "id": "core.power.mental-blast",
+      "kind": "power",
+      "name": "Mental Blast",
+      "source": {
+        "section": "Mental Blast",
+        "pdfPages": [
+          370
+        ],
+        "printedPages": [
+          369
+        ]
+      },
+      "keyAbility": "charisma",
+      "classLevels": {
+        "telepath": 3
+      },
+      "display": "visual",
+      "action": "attack",
+      "range": "60 ft.",
+      "target": "one living creature",
+      "duration": "instant",
+      "savingThrow": "Will negates",
+      "resistance": "no",
+      "pointCost": 5,
+      "description": "Stuns for 3d4 rounds.",
+      "effects": []
+    },
+    {
+      "id": "core.power.metaphysical-weapon",
+      "kind": "power",
+      "name": "Metaphysical Weapon",
+      "source": {
+        "section": "Metaphysical Weapon",
+        "pdfPages": [
+          370
+        ],
+        "printedPages": [
+          369
+        ]
+      },
+      "keyAbility": "intelligence",
+      "classLevels": {
+        "battle-mind": 3
+      },
+      "display": "visual",
+      "action": "attack",
+      "range": "close",
+      "target": "one weapon or 50 contiguous projectiles",
+      "duration": "1 hour/level",
+      "savingThrow": "Will negates (harmless, object)",
+      "resistance": "yes (harmless, object)",
+      "pointCost": 5,
+      "description": "+3 enhancement to attacks and damage. Projectiles lose it on use.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.total",
+          "value": 3,
+          "bonusType": "enhancement"
+        },
+        {
+          "op": "add",
+          "target": "damage.total",
+          "value": 3,
+          "bonusType": "enhancement"
+        }
+      ]
+    },
+    {
+      "id": "core.power.mind-darts",
+      "kind": "power",
+      "name": "Mind Darts",
+      "source": {
+        "section": "Mind Darts",
+        "pdfPages": [
+          370
+        ],
+        "printedPages": [
+          369
+        ]
+      },
+      "keyAbility": "intelligence",
+      "classLevels": {
+        "battle-mind": 3
+      },
+      "display": "visual",
+      "action": "attack",
+      "range": "30 ft.",
+      "target": "one living creature",
+      "duration": "instant",
+      "savingThrow": "Reflex half",
+      "resistance": "yes",
+      "pointCost": 5,
+      "description": "2d6 damage.",
+      "effects": []
+    },
+    {
+      "id": "core.power.mindlink",
+      "kind": "power",
+      "name": "Mindlink",
+      "source": {
+        "section": "Mindlink",
+        "pdfPages": [
+          370
+        ],
+        "printedPages": [
+          369
+        ]
+      },
+      "keyAbility": "charisma",
+      "classLevels": {
+        "telepath": 3
+      },
+      "display": "material (inherited)",
+      "action": "attack (inherited)",
+      "range": "close (inherited)",
+      "target": "one creature/level, initially all within 30 feet of each other",
+      "duration": "10 minutes/level (inherited)",
+      "savingThrow": "none",
+      "resistance": "no",
+      "pointCost": 5,
+      "description": "As Lesser Mindlink with expanded recipient count.",
+      "effects": []
+    },
+    {
+      "id": "core.power.mind-probe",
+      "kind": "power",
+      "name": "Mind Probe",
+      "source": {
+        "section": "Mind Probe",
+        "pdfPages": [
+          370
+        ],
+        "printedPages": [
+          369
+        ]
+      },
+      "keyAbility": "charisma",
+      "classLevels": {
+        "telepath": 5
+      },
+      "display": "visual, material, audible",
+      "action": "1 minute",
+      "range": "close",
+      "target": "one living creature",
+      "duration": "1 minute/level",
+      "savingThrow": "Fortitude negates",
+      "resistance": "yes",
+      "pointCost": 9,
+      "description": "One mental answer per round. A sleeping target may roll Will after each question to awaken. Range still limits it, no shared language required.",
+      "effects": []
+    },
+    {
+      "id": "core.power.missive",
+      "kind": "power",
+      "name": "Missive",
+      "source": {
+        "section": "Missive",
+        "pdfPages": [
+          370
+        ],
+        "printedPages": [
+          369
+        ]
+      },
+      "keyAbility": "charisma",
+      "classLevels": {
+        "telepath": 0
+      },
+      "display": "visual",
+      "action": "attack",
+      "range": "close",
+      "target": "one living creature",
+      "duration": "instant",
+      "savingThrow": "Will negates",
+      "resistance": "yes",
+      "pointCost": 1,
+      "description": "One-way telepathy up to ten words, requiring shared language.",
+      "effects": []
+    },
+    {
+      "id": "core.power.natural-armor",
+      "kind": "power",
+      "name": "Natural Armor",
+      "source": {
+        "section": "Natural Armor",
+        "pdfPages": [
+          370
+        ],
+        "printedPages": [
+          369
+        ]
+      },
+      "keyAbility": "strength",
+      "classLevels": {
+        "battle-mind": 4
+      },
+      "display": "olfactory, material",
+      "action": "attack",
+      "range": "personal",
+      "target": "self",
+      "duration": "1 minute/level",
+      "savingThrow": "—",
+      "resistance": "—",
+      "pointCost": 7,
+      "description": "+4 natural armor Defense, no armor penalty or speed loss. Does not stack with natural armor.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.total",
+          "value": 4,
+          "bonusType": "natural armor"
+        }
+      ]
+    },
+    {
+      "id": "core.power.negate-psionics",
+      "kind": "power",
+      "name": "Negate Psionics",
+      "source": {
+        "section": "Negate Psionics",
+        "pdfPages": [
+          370,
+          371
+        ],
+        "printedPages": [
+          369,
+          370
+        ]
+      },
+      "keyAbility": "constitution",
+      "classLevels": {
+        "telepath": 3,
+        "battle-mind": 3
+      },
+      "display": "visual",
+      "action": "attack",
+      "range": "medium",
+      "target": "one creature, object, or power, or 30-foot-radius burst",
+      "duration": "instant",
+      "savingThrow": "none",
+      "resistance": "no",
+      "pointCost": 5,
+      "description": "Check 1d20 + manifester level against 11 + effect manifester level. Own powers automatically succeed. Target discharges all successful checks. A targeted item is suppressed 1d4 rounds. Area can remove strongest successfully checked effect per target, excludes items, and ends only the overlap of outside-centered effects. Cannot undo instantaneous effects.",
+      "effects": []
+    },
+    {
+      "id": "core.power.object-reading",
+      "kind": "power",
+      "name": "Object Reading",
+      "source": {
+        "section": "Object Reading",
+        "pdfPages": [
+          371
+        ],
+        "printedPages": [
+          370
+        ]
+      },
+      "keyAbility": "wisdom",
+      "classLevels": {
+        "telepath": 1
+      },
+      "display": "audible, material",
+      "action": "attack",
+      "range": "touch",
+      "target": "one object",
+      "duration": "concentration up to 10 minutes/level (D)",
+      "savingThrow": "none",
+      "resistance": "yes",
+      "pointCost": 1,
+      "description": "Per owner in five rounds reveal gender, age, appearance, primary allegiance, and how acquired/lost. Restarts at the last owner each manifestation.",
+      "effects": []
+    },
+    {
+      "id": "core.power.power-resistance",
+      "kind": "power",
+      "name": "Power Resistance",
+      "source": {
+        "section": "Power Resistance",
+        "pdfPages": [
+          371
+        ],
+        "printedPages": [
+          370
+        ]
+      },
+      "keyAbility": "wisdom",
+      "classLevels": {
+        "telepath": 5
+      },
+      "display": "visual, material",
+      "action": "attack",
+      "range": "touch",
+      "target": "creature touched",
+      "duration": "1 minute/level",
+      "savingThrow": "Will negates",
+      "resistance": "yes",
+      "pointCost": 9,
+      "description": "Power resistance 12 + Telepath level.",
+      "effects": [
+        {
+          "op": "set",
+          "target": "power.resistance",
+          "value": {
+            "op": "sum",
+            "args": [
+              12,
+              {
+                "ref": "class.telepath.level"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.power.psychofeedback",
+      "kind": "power",
+      "name": "Psychofeedback",
+      "source": {
+        "section": "Psychofeedback",
+        "pdfPages": [
+          371
+        ],
+        "printedPages": [
+          370
+        ]
+      },
+      "keyAbility": "strength",
+      "classLevels": {
+        "battle-mind": 4
+      },
+      "display": "visual",
+      "action": "attack",
+      "range": "personal",
+      "target": "self",
+      "duration": "1 minute (D)",
+      "savingThrow": "—",
+      "resistance": "—",
+      "pointCost": 7,
+      "description": "As free action each eligible round, spend points for one-round boosts to chosen Strength, Dex or Con modifiers. Each point of bonus costs 2 power points.",
+      "effects": []
+    },
+    {
+      "id": "core.power.sending",
+      "kind": "power",
+      "name": "Sending",
+      "source": {
+        "section": "Sending",
+        "pdfPages": [
+          371
+        ],
+        "printedPages": [
+          370
+        ]
+      },
+      "keyAbility": "dexterity",
+      "classLevels": {
+        "telepath": 5
+      },
+      "display": "mental",
+      "action": "full-round",
+      "range": "unlimited as described",
+      "target": "one familiar creature",
+      "duration": "1 round",
+      "savingThrow": "none",
+      "resistance": "no",
+      "pointCost": 9,
+      "description": "Send up to 25 words; target can answer immediately in kind and need not comply.",
+      "effects": []
+    },
+    {
+      "id": "core.power.sensitivity-to-psychic-impressions",
+      "kind": "power",
+      "name": "Sensitivity to Psychic Impressions",
+      "source": {
+        "section": "Sensitivity to Psychic Impressions",
+        "pdfPages": [
+          371,
+          372
+        ],
+        "printedPages": [
+          370,
+          371
+        ]
+      },
+      "keyAbility": "wisdom",
+      "classLevels": {
+        "telepath": 2
+      },
+      "display": "audible, material",
+      "action": "attack",
+      "range": "close",
+      "target": "caster-centered spread",
+      "duration": "concentration up to 10 minutes/level (D)",
+      "savingThrow": "none",
+      "resistance": "no",
+      "pointCost": 2,
+      "description": "Historical events of strong emotion only. Up to one event per round and 100 years per level back.",
+      "effects": []
+    },
+    {
+      "id": "core.power.suggestion",
+      "kind": "power",
+      "name": "Suggestion",
+      "source": {
+        "section": "Suggestion",
+        "pdfPages": [
+          372
+        ],
+        "printedPages": [
+          371
+        ]
+      },
+      "keyAbility": "charisma",
+      "classLevels": {
+        "telepath": 2
+      },
+      "display": "audible",
+      "action": "attack",
+      "range": "close",
+      "target": "one living creature",
+      "duration": "1 hour/level or completion",
+      "savingThrow": "Will negates",
+      "resistance": "yes",
+      "pointCost": 3,
+      "description": "Suggest one or two sentences of reasonable-appearing conduct or specify a trigger. Obviously harmful request fails. Reasonableness can penalize save at GM discretion.",
+      "effects": []
+    },
+    {
+      "id": "core.power.tailor-memory",
+      "kind": "power",
+      "name": "Tailor Memory",
+      "source": {
+        "section": "Tailor Memory",
+        "pdfPages": [
+          372
+        ],
+        "printedPages": [
+          371
+        ]
+      },
+      "keyAbility": "charisma",
+      "classLevels": {
+        "telepath": 4
+      },
+      "display": "audible",
+      "action": "attack",
+      "range": "medium",
+      "target": "one Medium or smaller target",
+      "duration": "instant",
+      "savingThrow": "Will negates",
+      "resistance": "yes",
+      "pointCost": 7,
+      "description": "Insert memory of last week for up to one round per four manifester levels. Out of character or out of context allows +1 to +4 save; impossibility fails.",
+      "effects": []
+    },
+    {
+      "id": "core.power.telekinesis",
+      "kind": "power",
+      "name": "Telekinesis",
+      "source": {
+        "section": "Telekinesis",
+        "pdfPages": [
+          372,
+          373
+        ],
+        "printedPages": [
+          371,
+          372
+        ]
+      },
+      "keyAbility": "constitution",
+      "classLevels": {
+        "telepath": 4
+      },
+      "display": "visual",
+      "action": "attack",
+      "range": "long",
+      "target": "creature or objects up to 25 lb./level",
+      "duration": "concentration up to 1 round/level or instant",
+      "savingThrow": "Will negates (object)",
+      "resistance": "yes (object)",
+      "pointCost": 7,
+      "description": "Sustained force moves up/down or sideways at 20 feet/round and manipulates as one hand. Violent thrust selects objects or creatures within 10 feet of each other and hurls them up to 10 feet/level, BAB + Intelligence check per projectile. Use normal weapon damage without Strength, or 1 to 1d6 per 25 lb. for other objects. Creatures hurled into solid surfaces take 1d6.",
+      "effects": []
+    },
+    {
+      "id": "core.power.valor",
+      "kind": "power",
+      "name": "Valor",
+      "source": {
+        "section": "Valor",
+        "pdfPages": [
+          373
+        ],
+        "printedPages": [
+          372
+        ]
+      },
+      "keyAbility": "strength",
+      "classLevels": {
+        "battle-mind": 0
+      },
+      "display": "audible",
+      "action": "free",
+      "range": "personal",
+      "target": "self",
+      "duration": "immediate",
+      "savingThrow": "—",
+      "resistance": "—",
+      "pointCost": 1,
+      "description": "+1 morale to one save in same round.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "save.total",
+          "value": 1,
+          "bonusType": "morale"
+        }
+      ]
+    },
+    {
+      "id": "core.power.verve",
+      "kind": "power",
+      "name": "Verve",
+      "source": {
+        "section": "Verve",
+        "pdfPages": [
+          373
+        ],
+        "printedPages": [
+          372
+        ]
+      },
+      "keyAbility": "strength",
+      "classLevels": {
+        "telepath": 0,
+        "battle-mind": 0
+      },
+      "display": "material, olfactory",
+      "action": "attack",
+      "range": "personal",
+      "target": "self",
+      "duration": "1 minute (D)",
+      "savingThrow": "—",
+      "resistance": "—",
+      "pointCost": 1,
+      "description": "1 temporary HP.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "hit-points.temporary",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "core.power.vigor",
+      "kind": "power",
+      "name": "Vigor",
+      "source": {
+        "section": "Vigor",
+        "pdfPages": [
+          373
+        ],
+        "printedPages": [
+          372
+        ]
+      },
+      "keyAbility": "strength",
+      "classLevels": {
+        "battle-mind": 1
+      },
+      "display": "material, olfactory",
+      "action": "attack",
+      "range": "personal",
+      "target": "self",
+      "duration": "1 minute/level (D)",
+      "savingThrow": "—",
+      "resistance": "—",
+      "pointCost": 1,
+      "description": "3 temporary HP.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "hit-points.temporary",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "core.power.whitefire",
+      "kind": "power",
+      "name": "Whitefire",
+      "source": {
+        "section": "Whitefire",
+        "pdfPages": [
+          373
+        ],
+        "printedPages": [
+          372
+        ]
+      },
+      "keyAbility": "intelligence",
+      "classLevels": {
+        "battle-mind": 3
+      },
+      "display": "visual",
+      "action": "attack",
+      "range": "long",
+      "target": "20-foot-radius spread",
+      "duration": "instant",
+      "savingThrow": "Reflex half",
+      "resistance": "yes",
+      "pointCost": 5,
+      "description": "5d4 fire including unattended objects. See part of area. Ignites combustibles.",
+      "effects": []
+    },
+    {
+      "id": "core.table.detect-psionics-aura-strength",
+      "kind": "table",
+      "name": "Detect Psionics Aura Strength",
+      "columns": [
+        "functioningPower",
+        "itemManifesterLevel",
+        "aura"
+      ],
+      "source": {
+        "section": "Detect Psionics",
+        "pdfPages": [
+          367
+        ],
+        "printedPages": [
+          366
+        ]
+      },
+      "rows": [
+        {
+          "functioningPower": "0-level or lingering",
+          "itemManifesterLevel": "lingering",
+          "aura": "dim"
+        },
+        {
+          "functioningPower": "1st–3rd",
+          "itemManifesterLevel": "1st–5th",
+          "aura": "faint"
+        },
+        {
+          "functioningPower": "4th–5th",
+          "itemManifesterLevel": "—",
+          "aura": "moderate"
+        }
+      ]
+    },
+    {
+      "id": "core.table.detect-psionics-aura-lingers",
+      "kind": "table",
+      "name": "Length Psionic Aura Lingers",
+      "columns": [
+        "originalStrength",
+        "duration"
+      ],
+      "source": {
+        "section": "Detect Psionics",
+        "pdfPages": [
+          367
+        ],
+        "printedPages": [
+          366
+        ]
+      },
+      "rows": [
+        {
+          "originalStrength": "dim",
+          "duration": "1 minute"
+        },
+        {
+          "originalStrength": "faint",
+          "duration": "1d6 minutes"
+        },
+        {
+          "originalStrength": "moderate",
+          "duration": "1d6 × 10 minutes"
+        }
+      ]
+    }
+  ]
+}

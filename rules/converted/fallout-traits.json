@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "Fallout d20 Rules.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Three traits from PDF page 15. Situational modifiers apply only to characters with the selected trait."
+  },
+  "records": [
+    {
+      "id": "fallout.rule.kamikaze",
+      "kind": "trait",
+      "name": "Kamikaze",
+      "source": {
+        "section": "Traits",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": []
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "initiative",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "defense.total",
+          "value": -2
+        }
+      ],
+      "notes": [],
+      "appliesWhen": {
+        "op": "has",
+        "args": [
+          {
+            "ref": "character.traits"
+          },
+          "fallout.rule.kamikaze"
+        ]
+      }
+    },
+    {
+      "id": "fallout.rule.small-frame",
+      "kind": "trait",
+      "name": "Small Frame",
+      "source": {
+        "section": "Traits",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": []
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": 1
+        },
+        {
+          "op": "set",
+          "target": "carryingCapacity",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "carryingCapacity.beforeTrait"
+              },
+              0.8
+            ]
+          }
+        }
+      ],
+      "notes": [
+        "The character carries 20% less weight for their Strength score."
+      ],
+      "appliesWhen": {
+        "op": "has",
+        "args": [
+          {
+            "ref": "character.traits"
+          },
+          "fallout.rule.small-frame"
+        ]
+      }
+    },
+    {
+      "id": "fallout.rule.fast-metabolism",
+      "kind": "trait",
+      "name": "Fast Metabolism",
+      "source": {
+        "section": "Traits",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": []
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "save.constitution",
+          "value": -4,
+          "scope": {
+            "against": [
+              "poison",
+              "radiation"
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "healing.natural",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "healing.natural.beforeTrait"
+              },
+              1.5
+            ]
+          }
+        }
+      ],
+      "notes": [
+        "Natural healing is multiplied by 1.5. The source calls the saving statistic Con."
+      ],
+      "appliesWhen": {
+        "op": "has",
+        "args": [
+          {
+            "ref": "character.traits"
+          },
+          "fallout.rule.fast-metabolism"
+        ]
+      }
+    }
+  ]
+}

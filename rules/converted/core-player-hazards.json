@@ -1,0 +1,2277 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "PC-affecting mechanics from physical PDF pages 189–216, including encounter reward inputs, institutional resources, environment, and ability damage. GM narration, NPC construction, and monster-specific mechanics are outside player scope."
+  },
+  "records": [
+    {
+      "id": "core.rule.gm-circumstance-adjustment",
+      "name": "The GM’s Best Friend",
+      "kind": "rule",
+      "source": {
+        "section": "The GM’s Best Friend",
+        "pdfPages": [
+          194
+        ],
+        "printedPages": [
+          193
+        ]
+      },
+      "description": "Apply a circumstance adjustment to the roll or DC. The GM determines which circumstances are distinct and relevant. Use a given adjustment only once.",
+      "effects": [
+        {
+          "target": "d20.check.total",
+          "op": "add",
+          "value": {
+            "ref": "circumstance.rollAdjustment"
+          },
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "choice.application"
+              },
+              "roll"
+            ]
+          },
+          "bonusType": "circumstance"
+        },
+        {
+          "target": "check.dc",
+          "op": "add",
+          "value": {
+            "op": "multiply",
+            "args": [
+              -1,
+              {
+                "ref": "circumstance.rollAdjustment"
+              }
+            ]
+          },
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "choice.application"
+              },
+              "dc"
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "application",
+          "count": 1,
+          "options": [
+            "roll",
+            "dc"
+          ]
+        }
+      ],
+      "typicalRollAdjustments": {
+        "favorable": 2,
+        "unfavorable": -2
+      }
+    },
+    {
+      "id": "core.table.campaign-reality-level",
+      "name": "Sidebar. Reality Level",
+      "kind": "table",
+      "source": {
+        "section": "Sidebar. Reality Level",
+        "pdfPages": [
+          197
+        ],
+        "printedPages": [
+          196
+        ]
+      },
+      "columns": [
+        "realityLevel",
+        "pointBuyBudget",
+        "massiveDamageThreshold"
+      ],
+      "rows": [
+        {
+          "realityLevel": "Realistic",
+          "pointBuyBudget": 15,
+          "massiveDamageThreshold": 10
+        },
+        {
+          "realityLevel": "Heroic",
+          "pointBuyBudget": 25,
+          "massiveDamageThreshold": "Current Constitution score"
+        },
+        {
+          "realityLevel": "Super heroic",
+          "pointBuyBudget": 32,
+          "massiveDamageThreshold": 50
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.rule.campaign-reality-level",
+      "name": "Reality Level",
+      "kind": "rule",
+      "source": {
+        "section": "Reality Level",
+        "pdfPages": [
+          197
+        ],
+        "printedPages": [
+          196
+        ]
+      },
+      "description": "Select one campaign mode for point-buy and baseline massive damage threshold. Apply separately any character-specific adjustment.",
+      "effects": [
+        {
+          "target": "characterCreation.pointBuy.budget",
+          "op": "set",
+          "value": {
+            "ref": "campaign.realityLevel.pointBuyBudget"
+          }
+        },
+        {
+          "target": "combat.massiveDamage.baseThreshold",
+          "op": "set",
+          "value": {
+            "ref": "campaign.realityLevel.massiveDamageThreshold"
+          }
+        }
+      ],
+      "defaultMode": "heroic",
+      "lookup": "core.table.campaign-reality-level"
+    },
+    {
+      "id": "core.table.encounter-terrain-examples",
+      "name": "Example terrain effects",
+      "kind": "table",
+      "source": {
+        "section": "Example terrain effects",
+        "pdfPages": [
+          201
+        ],
+        "printedPages": [
+          200
+        ]
+      },
+      "columns": [
+        "terrain",
+        "check",
+        "dc",
+        "effect"
+      ],
+      "rows": [
+        {
+          "terrain": "Fog",
+          "check": null,
+          "dc": null,
+          "effect": "One-half concealment"
+        },
+        {
+          "terrain": "Factory machinery",
+          "check": "Reflex each round",
+          "dc": 13,
+          "effect": "Take applicable hazard damage on failure"
+        },
+        {
+          "terrain": "Steam vents",
+          "check": "Reflex for one randomly determined hero",
+          "dc": 15,
+          "effect": "Take applicable hazard damage on failure"
+        },
+        {
+          "terrain": "Swamp or marsh",
+          "check": null,
+          "dc": null,
+          "effect": "Half speed. A dropped item can be lost."
+        },
+        {
+          "terrain": "Ice",
+          "check": "Dexterity each round",
+          "dc": 10,
+          "effect": "Fall on failure. Standing takes a move action."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.rule.influencing-attitudes",
+      "name": "Influencing GM Character Attitudes",
+      "kind": "rule",
+      "source": {
+        "section": "Influencing GM Character Attitudes",
+        "pdfPages": [
+          201
+        ],
+        "printedPages": [
+          200
+        ]
+      },
+      "description": "Use the Diplomacy attitude table. A low result can worsen the attitude. The normal restriction is one attempt. Players decide their heroes’ attitudes.",
+      "effects": [],
+      "check": "Diplomacy trained or Charisma if zero Diplomacy ranks",
+      "target": "GM character"
+    },
+    {
+      "id": "core.table.purchase-dc-by-item-cost",
+      "name": "Table 7-1. Purchase DCs",
+      "kind": "table",
+      "source": {
+        "section": "Table 7-1. Purchase DCs",
+        "pdfPages": [
+          205
+        ],
+        "printedPages": [
+          204
+        ]
+      },
+      "columns": [
+        "itemCostDollars",
+        "purchaseDC"
+      ],
+      "rows": [
+        {
+          "itemCostDollars": 5,
+          "purchaseDC": 2
+        },
+        {
+          "itemCostDollars": 12,
+          "purchaseDC": 3
+        },
+        {
+          "itemCostDollars": 20,
+          "purchaseDC": 4
+        },
+        {
+          "itemCostDollars": 30,
+          "purchaseDC": 5
+        },
+        {
+          "itemCostDollars": 40,
+          "purchaseDC": 6
+        },
+        {
+          "itemCostDollars": 55,
+          "purchaseDC": 7
+        },
+        {
+          "itemCostDollars": 70,
+          "purchaseDC": 8
+        },
+        {
+          "itemCostDollars": 90,
+          "purchaseDC": 9
+        },
+        {
+          "itemCostDollars": 120,
+          "purchaseDC": 10
+        },
+        {
+          "itemCostDollars": 150,
+          "purchaseDC": 11
+        },
+        {
+          "itemCostDollars": 200,
+          "purchaseDC": 12
+        },
+        {
+          "itemCostDollars": 275,
+          "purchaseDC": 13
+        },
+        {
+          "itemCostDollars": 350,
+          "purchaseDC": 14
+        },
+        {
+          "itemCostDollars": 500,
+          "purchaseDC": 15
+        },
+        {
+          "itemCostDollars": 650,
+          "purchaseDC": 16
+        },
+        {
+          "itemCostDollars": 900,
+          "purchaseDC": 17
+        },
+        {
+          "itemCostDollars": 1200,
+          "purchaseDC": 18
+        },
+        {
+          "itemCostDollars": 1500,
+          "purchaseDC": 19
+        },
+        {
+          "itemCostDollars": 2000,
+          "purchaseDC": 20
+        },
+        {
+          "itemCostDollars": 2750,
+          "purchaseDC": 21
+        },
+        {
+          "itemCostDollars": 3500,
+          "purchaseDC": 22
+        },
+        {
+          "itemCostDollars": 5000,
+          "purchaseDC": 23
+        },
+        {
+          "itemCostDollars": 6500,
+          "purchaseDC": 24
+        },
+        {
+          "itemCostDollars": 9000,
+          "purchaseDC": 25
+        },
+        {
+          "itemCostDollars": 12000,
+          "purchaseDC": 26
+        },
+        {
+          "itemCostDollars": 15000,
+          "purchaseDC": 27
+        },
+        {
+          "itemCostDollars": 20000,
+          "purchaseDC": 28
+        },
+        {
+          "itemCostDollars": 27500,
+          "purchaseDC": 29
+        },
+        {
+          "itemCostDollars": 35000,
+          "purchaseDC": 30
+        },
+        {
+          "itemCostDollars": 50000,
+          "purchaseDC": 31
+        },
+        {
+          "itemCostDollars": 65000,
+          "purchaseDC": 32
+        },
+        {
+          "itemCostDollars": 90000,
+          "purchaseDC": 33
+        },
+        {
+          "itemCostDollars": 120000,
+          "purchaseDC": 34
+        },
+        {
+          "itemCostDollars": 150000,
+          "purchaseDC": 35
+        },
+        {
+          "itemCostDollars": 200000,
+          "purchaseDC": 36
+        },
+        {
+          "itemCostDollars": 275000,
+          "purchaseDC": 37
+        },
+        {
+          "itemCostDollars": 350000,
+          "purchaseDC": 38
+        },
+        {
+          "itemCostDollars": 500000,
+          "purchaseDC": 39
+        },
+        {
+          "itemCostDollars": 650000,
+          "purchaseDC": 40
+        },
+        {
+          "itemCostDollars": 900000,
+          "purchaseDC": 41
+        },
+        {
+          "itemCostDollars": 1200000,
+          "purchaseDC": 42
+        },
+        {
+          "itemCostDollars": 1500000,
+          "purchaseDC": 43
+        },
+        {
+          "itemCostDollars": 2000000,
+          "purchaseDC": 44
+        },
+        {
+          "itemCostDollars": 2750000,
+          "purchaseDC": 45
+        },
+        {
+          "itemCostDollars": 3500000,
+          "purchaseDC": 46
+        },
+        {
+          "itemCostDollars": 5000000,
+          "purchaseDC": 47
+        },
+        {
+          "itemCostDollars": 6500000,
+          "purchaseDC": 48
+        },
+        {
+          "itemCostDollars": 9000000,
+          "purchaseDC": 49
+        },
+        {
+          "itemCostDollars": 12000000,
+          "purchaseDC": 50
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.table.typical-wealth-by-level",
+      "name": "Table 7-2. Wealth Bonus by Level",
+      "kind": "table",
+      "source": {
+        "section": "Table 7-2. Wealth Bonus by Level",
+        "pdfPages": [
+          205
+        ],
+        "printedPages": [
+          204
+        ]
+      },
+      "columns": [
+        "characterLevel",
+        "typicalCurrentWealth"
+      ],
+      "rows": [
+        {
+          "characterLevel": 1,
+          "typicalCurrentWealth": 7
+        },
+        {
+          "characterLevel": 2,
+          "typicalCurrentWealth": 5
+        },
+        {
+          "characterLevel": 3,
+          "typicalCurrentWealth": 6
+        },
+        {
+          "characterLevel": 4,
+          "typicalCurrentWealth": 7
+        },
+        {
+          "characterLevel": 5,
+          "typicalCurrentWealth": 8
+        },
+        {
+          "characterLevel": 6,
+          "typicalCurrentWealth": 8
+        },
+        {
+          "characterLevel": 7,
+          "typicalCurrentWealth": 9
+        },
+        {
+          "characterLevel": 8,
+          "typicalCurrentWealth": 9
+        },
+        {
+          "characterLevel": 9,
+          "typicalCurrentWealth": 10
+        },
+        {
+          "characterLevel": 10,
+          "typicalCurrentWealth": 10
+        },
+        {
+          "characterLevel": 11,
+          "typicalCurrentWealth": 11
+        },
+        {
+          "characterLevel": 12,
+          "typicalCurrentWealth": 11
+        },
+        {
+          "characterLevel": 13,
+          "typicalCurrentWealth": 12
+        },
+        {
+          "characterLevel": 14,
+          "typicalCurrentWealth": 12
+        },
+        {
+          "characterLevel": 15,
+          "typicalCurrentWealth": 13
+        },
+        {
+          "characterLevel": 16,
+          "typicalCurrentWealth": 13
+        },
+        {
+          "characterLevel": 17,
+          "typicalCurrentWealth": 14
+        },
+        {
+          "characterLevel": 18,
+          "typicalCurrentWealth": 14
+        },
+        {
+          "characterLevel": 19,
+          "typicalCurrentWealth": 15
+        },
+        {
+          "characterLevel": 20,
+          "typicalCurrentWealth": 16
+        }
+      ],
+      "notes": [
+        "These are reference values. The first level is +7 and the second is +5 in the printed table."
+      ]
+    },
+    {
+      "id": "core.table.wealth-award-by-encounter-level",
+      "name": "Table 7-3. Wealth Bonus Adventure Reward",
+      "kind": "table",
+      "source": {
+        "section": "Table 7-3. Wealth Bonus Adventure Reward",
+        "pdfPages": [
+          205
+        ],
+        "printedPages": [
+          204
+        ]
+      },
+      "columns": [
+        "encounterLevel",
+        "wealthAward"
+      ],
+      "rows": [
+        {
+          "encounterLevel": 1,
+          "wealthAward": 4
+        },
+        {
+          "encounterLevel": 2,
+          "wealthAward": 5
+        },
+        {
+          "encounterLevel": 3,
+          "wealthAward": 6
+        },
+        {
+          "encounterLevel": 4,
+          "wealthAward": 7
+        },
+        {
+          "encounterLevel": 5,
+          "wealthAward": 8
+        },
+        {
+          "encounterLevel": 6,
+          "wealthAward": 9
+        },
+        {
+          "encounterLevel": 7,
+          "wealthAward": 10
+        },
+        {
+          "encounterLevel": 8,
+          "wealthAward": 11
+        },
+        {
+          "encounterLevel": 9,
+          "wealthAward": 12
+        },
+        {
+          "encounterLevel": 10,
+          "wealthAward": 13
+        },
+        {
+          "encounterLevel": 11,
+          "wealthAward": 14
+        },
+        {
+          "encounterLevel": 12,
+          "wealthAward": 15
+        },
+        {
+          "encounterLevel": 13,
+          "wealthAward": 16
+        },
+        {
+          "encounterLevel": 14,
+          "wealthAward": 17
+        },
+        {
+          "encounterLevel": 15,
+          "wealthAward": 18
+        },
+        {
+          "encounterLevel": 16,
+          "wealthAward": 19
+        },
+        {
+          "encounterLevel": 17,
+          "wealthAward": 20
+        },
+        {
+          "encounterLevel": 18,
+          "wealthAward": 21
+        },
+        {
+          "encounterLevel": 19,
+          "wealthAward": 22
+        },
+        {
+          "encounterLevel": 20,
+          "wealthAward": 23
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.rule.wealth-encounter-award",
+      "name": "Wealth Bonuses for Adventuring Gains",
+      "kind": "rule",
+      "source": {
+        "section": "Wealth Bonuses for Adventuring Gains",
+        "pdfPages": [
+          205
+        ],
+        "printedPages": [
+          204
+        ]
+      },
+      "description": "A monetary award uses the acquisition encounter’s EL. A series of encounters uses half the combined EL calculated from their challenge ratings.",
+      "effects": [],
+      "tableRef": "core.table.wealth-award-by-encounter-level"
+    },
+    {
+      "id": "core.table.hazard-challenge-ratings",
+      "name": "Table 7-4. Hazard CRs",
+      "kind": "table",
+      "source": {
+        "section": "Table 7-4. Hazard CRs",
+        "pdfPages": [
+          207
+        ],
+        "printedPages": [
+          206
+        ]
+      },
+      "columns": [
+        "oneTimeDamage",
+        "ongoingDamage",
+        "challengeRating"
+      ],
+      "rows": [
+        {
+          "oneTimeDamage": "1d6",
+          "ongoingDamage": "1d6/minute",
+          "challengeRating": 1
+        },
+        {
+          "oneTimeDamage": "2d6",
+          "ongoingDamage": "1d6/5 rounds",
+          "challengeRating": 2
+        },
+        {
+          "oneTimeDamage": "3d6",
+          "ongoingDamage": "1d6/2 rounds",
+          "challengeRating": 3
+        },
+        {
+          "oneTimeDamage": "4d6",
+          "ongoingDamage": "1d6/round",
+          "challengeRating": 4
+        },
+        {
+          "oneTimeDamage": "5d6",
+          "ongoingDamage": "2d6/round",
+          "challengeRating": 5
+        },
+        {
+          "oneTimeDamage": "6d6",
+          "ongoingDamage": "3d6/round",
+          "challengeRating": 6
+        },
+        {
+          "oneTimeDamage": "Each additional d6",
+          "ongoingDamage": "Each additional d6/round",
+          "challengeRating": "+1"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.table.check-dc-challenge-ratings",
+      "name": "Table 7-5. CRs for Skill Checks",
+      "kind": "table",
+      "source": {
+        "section": "Table 7-5. CRs for Skill Checks",
+        "pdfPages": [
+          207
+        ],
+        "printedPages": [
+          206
+        ]
+      },
+      "columns": [
+        "checkDC",
+        "challengeRating"
+      ],
+      "rows": [
+        {
+          "checkDC": "Under 15",
+          "challengeRating": 0
+        },
+        {
+          "checkDC": "15–19",
+          "challengeRating": 1
+        },
+        {
+          "checkDC": "20–24",
+          "challengeRating": 2
+        },
+        {
+          "checkDC": "25–29",
+          "challengeRating": 3
+        },
+        {
+          "checkDC": "30–34",
+          "challengeRating": 4
+        },
+        {
+          "checkDC": "35–39",
+          "challengeRating": 5
+        },
+        {
+          "checkDC": "40+",
+          "challengeRating": 6
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.table.challenge-rating-count-adjustment",
+      "name": "Table 7-6. CR Adjustment",
+      "kind": "table",
+      "source": {
+        "section": "Table 7-6. CR Adjustment",
+        "pdfPages": [
+          207
+        ],
+        "printedPages": [
+          206
+        ]
+      },
+      "columns": [
+        "obstacleCount",
+        "crAdjustment"
+      ],
+      "rows": [
+        {
+          "obstacleCount": 2,
+          "crAdjustment": 2
+        },
+        {
+          "obstacleCount": 3,
+          "crAdjustment": 3
+        },
+        {
+          "obstacleCount": 4,
+          "crAdjustment": 4
+        },
+        {
+          "obstacleCount": 5,
+          "crAdjustment": 5
+        },
+        {
+          "obstacleCount": "6+",
+          "crAdjustment": 6
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.table.encounter-threat-multiplier",
+      "name": "Table 7-7. Encounter Types",
+      "kind": "table",
+      "source": {
+        "section": "Table 7-7. Encounter Types",
+        "pdfPages": [
+          208
+        ],
+        "printedPages": [
+          207
+        ]
+      },
+      "columns": [
+        "encounterForm",
+        "crMultiplier"
+      ],
+      "rows": [
+        {
+          "encounterForm": "High threat",
+          "crMultiplier": 1
+        },
+        {
+          "encounterForm": "Low threat",
+          "crMultiplier": 0.5
+        },
+        {
+          "encounterForm": "No threat",
+          "crMultiplier": 0.25
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.rule.encounter-level-for-pc-rewards",
+      "name": "Encounter Level for PC Rewards",
+      "kind": "rule",
+      "source": {
+        "section": "Encounter Level for PC Rewards",
+        "pdfPages": [
+          206,
+          207,
+          208
+        ],
+        "printedPages": [
+          205,
+          206,
+          207
+        ]
+      },
+      "description": "Determine CR for applicable obstacles, combine simultaneous CRs, multiply by threat level, adjust for a distinct situational advantage or disadvantage, and round down.",
+      "effects": [],
+      "tables": [
+        "core.table.hazard-challenge-ratings",
+        "core.table.check-dc-challenge-ratings",
+        "core.table.challenge-rating-count-adjustment",
+        "core.table.encounter-threat-multiplier"
+      ],
+      "circumstances": {
+        "oppositionAdvantageRatio": "4/3",
+        "oppositionDisadvantageRatio": "2/3"
+      }
+    },
+    {
+      "id": "core.table.xp-award-el-1-10",
+      "name": "Table 7-8. Experience Point Awards (EL 1–10)",
+      "kind": "table",
+      "source": {
+        "section": "Table 7-8. Experience Point Awards (EL 1–10)",
+        "pdfPages": [
+          209
+        ],
+        "printedPages": [
+          208
+        ]
+      },
+      "columns": [
+        "partyLevel",
+        "el1",
+        "el2",
+        "el3",
+        "el4",
+        "el5",
+        "el6",
+        "el7",
+        "el8",
+        "el9",
+        "el10"
+      ],
+      "rows": [
+        {
+          "partyLevel": "1–3",
+          "el1": 450,
+          "el2": 650,
+          "el3": 900,
+          "el4": 1275,
+          "el5": 1800,
+          "el6": 2550,
+          "el7": 3600,
+          "el8": 5100,
+          "el9": 7200,
+          "el10": 10200
+        },
+        {
+          "partyLevel": 4,
+          "el1": 425,
+          "el2": 600,
+          "el3": 850,
+          "el4": 1200,
+          "el5": 1700,
+          "el6": 2400,
+          "el7": 3400,
+          "el8": 4800,
+          "el9": 6800,
+          "el10": 9600
+        },
+        {
+          "partyLevel": 5,
+          "el1": 375,
+          "el2": 525,
+          "el3": 750,
+          "el4": 1050,
+          "el5": 1500,
+          "el6": 2100,
+          "el7": 3000,
+          "el8": 4200,
+          "el9": 6000,
+          "el10": 8400
+        },
+        {
+          "partyLevel": 6,
+          "el1": 325,
+          "el2": 450,
+          "el3": 625,
+          "el4": 900,
+          "el5": 1250,
+          "el6": 1800,
+          "el7": 2500,
+          "el8": 3600,
+          "el9": 5000,
+          "el10": 7200
+        },
+        {
+          "partyLevel": 7,
+          "el1": 275,
+          "el2": 375,
+          "el3": 525,
+          "el4": 750,
+          "el5": 1050,
+          "el6": 1500,
+          "el7": 2100,
+          "el8": 3000,
+          "el9": 4200,
+          "el10": 6000
+        },
+        {
+          "partyLevel": 8,
+          "el1": 225,
+          "el2": 300,
+          "el3": 425,
+          "el4": 600,
+          "el5": 850,
+          "el6": 1200,
+          "el7": 1700,
+          "el8": 2400,
+          "el9": 3400,
+          "el10": 4800
+        },
+        {
+          "partyLevel": 9,
+          "el1": null,
+          "el2": 250,
+          "el3": 350,
+          "el4": 475,
+          "el5": 675,
+          "el6": 950,
+          "el7": 1350,
+          "el8": 1900,
+          "el9": 2700,
+          "el10": 3800
+        },
+        {
+          "partyLevel": 10,
+          "el1": null,
+          "el2": null,
+          "el3": 275,
+          "el4": 375,
+          "el5": 525,
+          "el6": 750,
+          "el7": 1050,
+          "el8": 1500,
+          "el9": 2100,
+          "el10": 3000
+        },
+        {
+          "partyLevel": 11,
+          "el1": null,
+          "el2": null,
+          "el3": null,
+          "el4": 300,
+          "el5": 425,
+          "el6": 600,
+          "el7": 825,
+          "el8": 1175,
+          "el9": 1650,
+          "el10": 2350
+        },
+        {
+          "partyLevel": 12,
+          "el1": null,
+          "el2": null,
+          "el3": null,
+          "el4": null,
+          "el5": 325,
+          "el6": 450,
+          "el7": 650,
+          "el8": 900,
+          "el9": 1275,
+          "el10": 1800
+        },
+        {
+          "partyLevel": 13,
+          "el1": null,
+          "el2": null,
+          "el3": null,
+          "el4": null,
+          "el5": null,
+          "el6": 350,
+          "el7": 500,
+          "el8": 700,
+          "el9": 975,
+          "el10": 1375
+        },
+        {
+          "partyLevel": 14,
+          "el1": null,
+          "el2": null,
+          "el3": null,
+          "el4": null,
+          "el5": null,
+          "el6": null,
+          "el7": 375,
+          "el8": 525,
+          "el9": 750,
+          "el10": 1050
+        },
+        {
+          "partyLevel": 15,
+          "el1": null,
+          "el2": null,
+          "el3": null,
+          "el4": null,
+          "el5": null,
+          "el6": null,
+          "el7": null,
+          "el8": 400,
+          "el9": 550,
+          "el10": 800
+        },
+        {
+          "partyLevel": 16,
+          "el1": null,
+          "el2": null,
+          "el3": null,
+          "el4": null,
+          "el5": null,
+          "el6": null,
+          "el7": null,
+          "el8": null,
+          "el9": 425,
+          "el10": 600
+        },
+        {
+          "partyLevel": 17,
+          "el1": null,
+          "el2": null,
+          "el3": null,
+          "el4": null,
+          "el5": null,
+          "el6": null,
+          "el7": null,
+          "el8": null,
+          "el9": null,
+          "el10": 450
+        },
+        {
+          "partyLevel": 18,
+          "el1": null,
+          "el2": null,
+          "el3": null,
+          "el4": null,
+          "el5": null,
+          "el6": null,
+          "el7": null,
+          "el8": null,
+          "el9": null,
+          "el10": null
+        },
+        {
+          "partyLevel": 19,
+          "el1": null,
+          "el2": null,
+          "el3": null,
+          "el4": null,
+          "el5": null,
+          "el6": null,
+          "el7": null,
+          "el8": null,
+          "el9": null,
+          "el10": null
+        },
+        {
+          "partyLevel": 20,
+          "el1": null,
+          "el2": null,
+          "el3": null,
+          "el4": null,
+          "el5": null,
+          "el6": null,
+          "el7": null,
+          "el8": null,
+          "el9": null,
+          "el10": null
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.table.xp-award-el-11-20",
+      "name": "Table 7-8. Experience Point Awards (EL 11–20)",
+      "kind": "table",
+      "source": {
+        "section": "Table 7-8. Experience Point Awards (EL 11–20)",
+        "pdfPages": [
+          209
+        ],
+        "printedPages": [
+          208
+        ]
+      },
+      "columns": [
+        "partyLevel",
+        "el11",
+        "el12",
+        "el13",
+        "el14",
+        "el15",
+        "el16",
+        "el17",
+        "el18",
+        "el19",
+        "el20"
+      ],
+      "rows": [
+        {
+          "partyLevel": "1–3",
+          "el11": null,
+          "el12": null,
+          "el13": null,
+          "el14": null,
+          "el15": null,
+          "el16": null,
+          "el17": null,
+          "el18": null,
+          "el19": null,
+          "el20": null
+        },
+        {
+          "partyLevel": 4,
+          "el11": 13600,
+          "el12": null,
+          "el13": null,
+          "el14": null,
+          "el15": null,
+          "el16": null,
+          "el17": null,
+          "el18": null,
+          "el19": null,
+          "el20": null
+        },
+        {
+          "partyLevel": 5,
+          "el11": 12000,
+          "el12": 16800,
+          "el13": null,
+          "el14": null,
+          "el15": null,
+          "el16": null,
+          "el17": null,
+          "el18": null,
+          "el19": null,
+          "el20": null
+        },
+        {
+          "partyLevel": 6,
+          "el11": 10000,
+          "el12": 14400,
+          "el13": 20000,
+          "el14": null,
+          "el15": null,
+          "el16": null,
+          "el17": null,
+          "el18": null,
+          "el19": null,
+          "el20": null
+        },
+        {
+          "partyLevel": 7,
+          "el11": 8400,
+          "el12": 12000,
+          "el13": 16800,
+          "el14": 24000,
+          "el15": null,
+          "el16": null,
+          "el17": null,
+          "el18": null,
+          "el19": null,
+          "el20": null
+        },
+        {
+          "partyLevel": 8,
+          "el11": 6800,
+          "el12": 9600,
+          "el13": 13600,
+          "el14": 19200,
+          "el15": 27200,
+          "el16": null,
+          "el17": null,
+          "el18": null,
+          "el19": null,
+          "el20": null
+        },
+        {
+          "partyLevel": 9,
+          "el11": 5400,
+          "el12": 7600,
+          "el13": 10800,
+          "el14": 15200,
+          "el15": 21600,
+          "el16": 30400,
+          "el17": null,
+          "el18": null,
+          "el19": null,
+          "el20": null
+        },
+        {
+          "partyLevel": 10,
+          "el11": 4200,
+          "el12": 6000,
+          "el13": 8400,
+          "el14": 12000,
+          "el15": 16800,
+          "el16": 24000,
+          "el17": 33600,
+          "el18": null,
+          "el19": null,
+          "el20": null
+        },
+        {
+          "partyLevel": 11,
+          "el11": 3300,
+          "el12": 4700,
+          "el13": 6600,
+          "el14": 9400,
+          "el15": 13200,
+          "el16": 18800,
+          "el17": 26400,
+          "el18": 37600,
+          "el19": null,
+          "el20": null
+        },
+        {
+          "partyLevel": 12,
+          "el11": 2550,
+          "el12": 3600,
+          "el13": 5100,
+          "el14": 7200,
+          "el15": 10200,
+          "el16": 14400,
+          "el17": 20400,
+          "el18": 28800,
+          "el19": 40800,
+          "el20": null
+        },
+        {
+          "partyLevel": 13,
+          "el11": 1950,
+          "el12": 2750,
+          "el13": 3900,
+          "el14": 5500,
+          "el15": 7800,
+          "el16": 11000,
+          "el17": 15600,
+          "el18": 22000,
+          "el19": 31200,
+          "el20": 44000
+        },
+        {
+          "partyLevel": 14,
+          "el11": 1500,
+          "el12": 2100,
+          "el13": 3000,
+          "el14": 4200,
+          "el15": 6000,
+          "el16": 8400,
+          "el17": 12000,
+          "el18": 16800,
+          "el19": 24000,
+          "el20": 33600
+        },
+        {
+          "partyLevel": 15,
+          "el11": 1125,
+          "el12": 1600,
+          "el13": 2250,
+          "el14": 3200,
+          "el15": 4500,
+          "el16": 6400,
+          "el17": 9000,
+          "el18": 12800,
+          "el19": 18000,
+          "el20": 25600
+        },
+        {
+          "partyLevel": 16,
+          "el11": 850,
+          "el12": 1200,
+          "el13": 1700,
+          "el14": 2400,
+          "el15": 3400,
+          "el16": 4800,
+          "el17": 6800,
+          "el18": 9600,
+          "el19": 13600,
+          "el20": 19200
+        },
+        {
+          "partyLevel": 17,
+          "el11": 650,
+          "el12": 900,
+          "el13": 1275,
+          "el14": 1800,
+          "el15": 2550,
+          "el16": 3600,
+          "el17": 5100,
+          "el18": 7200,
+          "el19": 10200,
+          "el20": 14400
+        },
+        {
+          "partyLevel": 18,
+          "el11": 475,
+          "el12": 675,
+          "el13": 950,
+          "el14": 1350,
+          "el15": 1900,
+          "el16": 2700,
+          "el17": 3800,
+          "el18": 5400,
+          "el19": 7600,
+          "el20": 10800
+        },
+        {
+          "partyLevel": 19,
+          "el11": null,
+          "el12": 500,
+          "el13": 700,
+          "el14": 1000,
+          "el15": 1425,
+          "el16": 2000,
+          "el17": 2850,
+          "el18": 4000,
+          "el19": 5700,
+          "el20": 8000
+        },
+        {
+          "partyLevel": 20,
+          "el11": null,
+          "el12": null,
+          "el13": 525,
+          "el14": 750,
+          "el15": 1050,
+          "el16": 1500,
+          "el17": 2100,
+          "el18": 3000,
+          "el19": 4200,
+          "el20": 6000
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.rule.experience-per-participating-hero",
+      "name": "Awarding Experience Points",
+      "kind": "rule",
+      "source": {
+        "section": "Awarding Experience Points",
+        "pdfPages": [
+          205,
+          206,
+          209,
+          210
+        ],
+        "printedPages": [
+          204,
+          205,
+          208,
+          209
+        ]
+      },
+      "description": "Divide the recommended encounter award by participating heroes. Outside listed cases or for unusual encounters, the GM determines XP.",
+      "effects": [],
+      "awardPerHero": {
+        "op": "divide",
+        "args": [
+          {
+            "ref": "encounter.recommendedXP"
+          },
+          {
+            "ref": "encounter.participatingHeroes"
+          }
+        ]
+      },
+      "notes": [
+        "No rounding direction is given for fractional party levels or individual shares."
+      ]
+    },
+    {
+      "id": "core.table.favor-dc-guidelines",
+      "name": "Favor DC guidelines",
+      "kind": "table",
+      "source": {
+        "section": "Favor DC guidelines",
+        "pdfPages": [
+          212
+        ],
+        "printedPages": [
+          211
+        ]
+      },
+      "columns": [
+        "favor",
+        "dc",
+        "loanExample"
+      ],
+      "rows": [
+        {
+          "favor": "Easy",
+          "dc": 10,
+          "loanExample": "Up to half current Wealth bonus"
+        },
+        {
+          "favor": "Problematic",
+          "dc": 15,
+          "loanExample": "Up to current Wealth bonus"
+        },
+        {
+          "favor": "Difficult",
+          "dc": 20,
+          "loanExample": "Up to twice current Wealth bonus"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.rule.favor-guideline-check",
+      "name": "Favors",
+      "kind": "rule",
+      "source": {
+        "section": "Favors",
+        "pdfPages": [
+          212,
+          213
+        ],
+        "printedPages": [
+          211,
+          212
+        ]
+      },
+      "description": "A favor check compares d20 plus favor bonus against a DC set for risk and circumstances.",
+      "effects": [],
+      "total": {
+        "op": "sum",
+        "args": [
+          {
+            "ref": "roll.d20"
+          },
+          {
+            "ref": "favor.bonus"
+          }
+        ]
+      },
+      "guidelines": "core.table.favor-dc-guidelines"
+    },
+    {
+      "id": "core.table.institution-resource-access",
+      "name": "Resource access guidelines",
+      "kind": "table",
+      "source": {
+        "section": "Resource access guidelines",
+        "pdfPages": [
+          214
+        ],
+        "printedPages": [
+          213
+        ]
+      },
+      "columns": [
+        "facility",
+        "tier",
+        "heroSkillCheckBonus",
+        "resourceSkillModifier",
+        "time"
+      ],
+      "rows": [
+        {
+          "facility": "Crime lab",
+          "tier": "Local",
+          "heroSkillCheckBonus": 2,
+          "resourceSkillModifier": 4,
+          "time": "12 hours"
+        },
+        {
+          "facility": "Crime lab",
+          "tier": "State",
+          "heroSkillCheckBonus": 4,
+          "resourceSkillModifier": 8,
+          "time": "24 hours"
+        },
+        {
+          "facility": "Crime lab",
+          "tier": "National",
+          "heroSkillCheckBonus": 4,
+          "resourceSkillModifier": 12,
+          "time": "48 hours"
+        },
+        {
+          "facility": "Crime lab",
+          "tier": "Corporate",
+          "heroSkillCheckBonus": 4,
+          "resourceSkillModifier": 12,
+          "time": "24 hours"
+        },
+        {
+          "facility": "Crime lab",
+          "tier": "Private",
+          "heroSkillCheckBonus": 2,
+          "resourceSkillModifier": 8,
+          "time": "12 hours"
+        },
+        {
+          "facility": "Library",
+          "tier": "Rural",
+          "heroSkillCheckBonus": 1,
+          "resourceSkillModifier": 4,
+          "time": "2 hours"
+        },
+        {
+          "facility": "Library",
+          "tier": "Town",
+          "heroSkillCheckBonus": 2,
+          "resourceSkillModifier": 6,
+          "time": "6 hours"
+        },
+        {
+          "facility": "Library",
+          "tier": "City",
+          "heroSkillCheckBonus": 4,
+          "resourceSkillModifier": 12,
+          "time": "12 hours"
+        },
+        {
+          "facility": "Library",
+          "tier": "College",
+          "heroSkillCheckBonus": 2,
+          "resourceSkillModifier": 8,
+          "time": "8 hours"
+        },
+        {
+          "facility": "Library",
+          "tier": "University",
+          "heroSkillCheckBonus": 4,
+          "resourceSkillModifier": 10,
+          "time": "16 hours"
+        },
+        {
+          "facility": "Hospital",
+          "tier": "Rural",
+          "heroSkillCheckBonus": 2,
+          "resourceSkillModifier": 4,
+          "time": "As skill"
+        },
+        {
+          "facility": "Hospital",
+          "tier": "Town",
+          "heroSkillCheckBonus": 3,
+          "resourceSkillModifier": 6,
+          "time": "As skill"
+        },
+        {
+          "facility": "Hospital",
+          "tier": "City",
+          "heroSkillCheckBonus": 4,
+          "resourceSkillModifier": 8,
+          "time": "As skill"
+        },
+        {
+          "facility": "Hospital",
+          "tier": "Metropolis",
+          "heroSkillCheckBonus": 4,
+          "resourceSkillModifier": 12,
+          "time": "As skill"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.table.environment-light-sources",
+      "name": "Table 7-9. Light Sources",
+      "kind": "table",
+      "source": {
+        "section": "Table 7-9. Light Sources",
+        "pdfPages": [
+          214
+        ],
+        "printedPages": [
+          213
+        ]
+      },
+      "columns": [
+        "item",
+        "lightFeet",
+        "durationHours"
+      ],
+      "rows": [
+        {
+          "item": "Candle",
+          "lightFeet": 5,
+          "durationHours": 12
+        },
+        {
+          "item": "Torch",
+          "lightFeet": 20,
+          "durationHours": 2
+        },
+        {
+          "item": "Halogen lantern",
+          "lightFeet": 40,
+          "durationHours": 24
+        },
+        {
+          "item": "Flashlight*",
+          "lightFeet": 20,
+          "durationHours": 6
+        }
+      ],
+      "notes": [
+        "* The flashlight entry says 20 feet in the column. The footnote specifies a beam 30 feet long and 5 feet high. Preserve both figures pending interpretation."
+      ]
+    },
+    {
+      "id": "core.rule.heat-cold-exposure",
+      "name": "Heat and Cold",
+      "kind": "rule",
+      "source": {
+        "section": "Heat and Cold",
+        "pdfPages": [
+          214
+        ],
+        "printedPages": [
+          213
+        ]
+      },
+      "description": "Unprotected exposure requires repeating Fortitude saves. Damage causes fatigue and cannot heal until exposure is counteracted or escaped.",
+      "effects": [],
+      "baseDC": 15,
+      "perPriorSaveDC": 1,
+      "ordinary": {
+        "periodMinutes": 60,
+        "damage": "1d4"
+      },
+      "extreme": {
+        "periodMinutes": 10,
+        "damage": "1d6"
+      },
+      "heavyClothingHeatPenalty": -4,
+      "heavyClothingColdEquipmentBonus": 4,
+      "survival": {
+        "dc": 15,
+        "competenceBonus": 4
+      }
+    },
+    {
+      "id": "core.rule.environment-catch-fire",
+      "name": "Catching on Fire",
+      "kind": "rule",
+      "source": {
+        "section": "Catching on Fire",
+        "pdfPages": [
+          214
+        ],
+        "printedPages": [
+          213
+        ]
+      },
+      "description": "Reflex avoids ignition or ends burning. Water can extinguish immediately. Rolling or smothering grants another save with +4.",
+      "effects": [],
+      "reflexDC": 15,
+      "damageOnIgnition": "1d6",
+      "damageOnFailedRepeatSave": "1d6",
+      "repeatPeriodRounds": 1,
+      "smotherRollBonus": 4
+    },
+    {
+      "id": "core.rule.environment-starvation-thirst",
+      "name": "Starvation and Thirst",
+      "kind": "rule",
+      "source": {
+        "section": "Starvation and Thirst",
+        "pdfPages": [
+          214
+        ],
+        "printedPages": [
+          213
+        ]
+      },
+      "description": "In-game exposure damage cannot be healed until the character receives the needed food or water.",
+      "effects": [],
+      "abilityCheck": "constitution",
+      "initialDC": 10,
+      "increasePerPriorCheck": 1,
+      "failureDamage": "1d6",
+      "starvation": {
+        "graceDays": 3,
+        "checkPeriodHours": 24
+      },
+      "thirst": {
+        "graceHours": {
+          "op": "sum",
+          "args": [
+            24,
+            {
+              "ref": "ability.constitution.score"
+            }
+          ]
+        },
+        "checkPeriodHours": 1
+      }
+    },
+    {
+      "id": "core.rule.environment-suffocation-drowning",
+      "name": "Suffocation and Drowning",
+      "kind": "rule",
+      "source": {
+        "section": "Suffocation and Drowning",
+        "pdfPages": [
+          214
+        ],
+        "printedPages": [
+          213
+        ]
+      },
+      "description": "After holding breath, fail a Constitution check to begin the suffocation sequence.",
+      "effects": [],
+      "holdRounds": {
+        "ref": "ability.constitution.score"
+      },
+      "checkDC": 10,
+      "increasePerPriorCheck": 1,
+      "roundsAfterFailure": [
+        {
+          "round": 1,
+          "hitPoints": 0,
+          "condition": "unconscious"
+        },
+        {
+          "round": 2,
+          "hitPoints": -1,
+          "condition": "dying"
+        },
+        {
+          "round": 3,
+          "condition": "dead"
+        }
+      ]
+    },
+    {
+      "id": "core.table.falling-object-damage",
+      "name": "Table 7-10. Damage from Falling Objects",
+      "kind": "table",
+      "source": {
+        "section": "Table 7-10. Damage from Falling Objects",
+        "pdfPages": [
+          215
+        ],
+        "printedPages": [
+          214
+        ]
+      },
+      "columns": [
+        "objectSize",
+        "example",
+        "initialDamage",
+        "reflexDC",
+        "strengthDC"
+      ],
+      "rows": [
+        {
+          "objectSize": "Fine",
+          "example": "Penny",
+          "initialDamage": 0,
+          "reflexDC": null,
+          "strengthDC": null
+        },
+        {
+          "objectSize": "Diminutive",
+          "example": "Paperweight",
+          "initialDamage": 1,
+          "reflexDC": 0,
+          "strengthDC": null
+        },
+        {
+          "objectSize": "Tiny",
+          "example": "Wrench",
+          "initialDamage": "1d3",
+          "reflexDC": 5,
+          "strengthDC": null
+        },
+        {
+          "objectSize": "Small",
+          "example": "Vase",
+          "initialDamage": "1d4",
+          "reflexDC": 10,
+          "strengthDC": 5
+        },
+        {
+          "objectSize": "Medium-size",
+          "example": "Briefcase",
+          "initialDamage": "1d6",
+          "reflexDC": 15,
+          "strengthDC": 10
+        },
+        {
+          "objectSize": "Large",
+          "example": "Garbage can",
+          "initialDamage": "2d6",
+          "reflexDC": 20,
+          "strengthDC": 20
+        },
+        {
+          "objectSize": "Huge",
+          "example": "Oil barrel",
+          "initialDamage": "4d6",
+          "reflexDC": 25,
+          "strengthDC": 30
+        },
+        {
+          "objectSize": "Gargantuan",
+          "example": "Piano",
+          "initialDamage": "8d6",
+          "reflexDC": 30,
+          "strengthDC": 40
+        },
+        {
+          "objectSize": "Colossal",
+          "example": "Vehicle",
+          "initialDamage": "10d6",
+          "reflexDC": 35,
+          "strengthDC": 50
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.rule.smoke-hazard",
+      "name": "Smoke",
+      "kind": "rule",
+      "source": {
+        "section": "Smoke",
+        "pdfPages": [
+          215
+        ],
+        "printedPages": [
+          214
+        ]
+      },
+      "description": "Heavy smoke requires escalating Constitution checks. Failures cause coughing and choking for the round.",
+      "effects": [],
+      "checkDC": 10,
+      "perPriorCheckDC": 1,
+      "consecutiveChokingThreshold": 2,
+      "thresholdDamage": "1d6",
+      "missChancePercent": 20
+    },
+    {
+      "id": "core.rule.strangulation-grapple",
+      "name": "Strangulation",
+      "kind": "rule",
+      "source": {
+        "section": "Strangulation",
+        "pdfPages": [
+          215
+        ],
+        "printedPages": [
+          214
+        ]
+      },
+      "description": "Win a grapple against a target within one size category; use breath and suffocation timing until the grapple breaks.",
+      "effects": [],
+      "targetSizeDifferenceMaximum": 1,
+      "provokesAttackOfOpportunity": true,
+      "suffocationRuleRef": "core.rule.environment-suffocation-drowning"
+    },
+    {
+      "id": "core.rule.environment-fall",
+      "name": "Falling",
+      "kind": "rule",
+      "source": {
+        "section": "Falling",
+        "pdfPages": [
+          215
+        ],
+        "printedPages": [
+          214
+        ]
+      },
+      "description": "Tumble DC 15 treats a fall as 10 feet shorter. A Reflex save halves damage.",
+      "effects": [],
+      "damageDice": {
+        "die": "d6",
+        "feetPerDie": 10,
+        "maxDice": 20
+      },
+      "reflexBaseDC": 10,
+      "reflexIncreasePerTenFeet": 1,
+      "tumbleDC": 15,
+      "tumbleEffectiveFeetAdjustment": -10
+    },
+    {
+      "id": "core.rule.environment-falling-object",
+      "name": "Falling Objects",
+      "kind": "rule",
+      "source": {
+        "section": "Falling Objects",
+        "pdfPages": [
+          215
+        ],
+        "printedPages": [
+          214
+        ]
+      },
+      "description": "Size determines initial damage and save DC. Distance adds damage. Fine objects do not damage the target.",
+      "effects": [],
+      "modifierDiePerTenFeetPastFirst": "1d6",
+      "printedDamageCap": "20d6",
+      "pinFailureMargin": 10,
+      "pinSizeDifference": 3,
+      "escapeArtistDC": 20,
+      "tableRef": "core.table.falling-object-damage"
+    },
+    {
+      "id": "core.rule.poison-exposure-saves",
+      "name": "Poison Exposure and Accidental Exposure",
+      "kind": "rule",
+      "source": {
+        "section": "Poison Exposure and Accidental Exposure",
+        "pdfPages": [
+          215
+        ],
+        "printedPages": [
+          214
+        ]
+      },
+      "description": "Use the selected game poison’s Fortitude DC. Secondary effects typically call for a second save regardless of the first result.",
+      "effects": [],
+      "secondarySaveAfterMinutes": 1,
+      "readiedPoisonAccidentalExposurePercent": 5,
+      "weaponAttackNaturalOneReflexDC": 15
+    },
+    {
+      "id": "core.table.diseases",
+      "name": "Table 7-11. Diseases",
+      "kind": "table",
+      "source": {
+        "section": "Table 7-11. Diseases",
+        "pdfPages": [
+          216
+        ],
+        "printedPages": [
+          215
+        ]
+      },
+      "columns": [
+        "disease",
+        "exposureType",
+        "fortitudeDC",
+        "incubation",
+        "initialDamage",
+        "secondaryDamage"
+      ],
+      "rows": [
+        {
+          "disease": "Anthrax",
+          "exposureType": "Inhaled or injury",
+          "fortitudeDC": 16,
+          "incubation": "1d2 days",
+          "initialDamage": "1 Con",
+          "secondaryDamage": "1d4 Con*"
+        },
+        {
+          "disease": "Small pox",
+          "exposureType": "Inhaled or contact",
+          "fortitudeDC": 15,
+          "incubation": "2d4 days",
+          "initialDamage": "1 Str and 1 Con",
+          "secondaryDamage": "1d2 Str and 1d2 Con"
+        },
+        {
+          "disease": "Pneumonia",
+          "exposureType": "Inhaled",
+          "fortitudeDC": 12,
+          "incubation": "1d4 days",
+          "initialDamage": "1 Str",
+          "secondaryDamage": "1d3 Str and 1d3 Con"
+        },
+        {
+          "disease": "Hantavirus",
+          "exposureType": "Injury",
+          "fortitudeDC": 14,
+          "incubation": "1 day",
+          "initialDamage": "1d2 Str",
+          "secondaryDamage": "1d2 Str* and 1d2 Con*"
+        },
+        {
+          "disease": "Necrotizing fasciitis",
+          "exposureType": "Contact",
+          "fortitudeDC": 13,
+          "incubation": "1d6 days",
+          "initialDamage": "1 Con",
+          "secondaryDamage": "1d3 Con*"
+        },
+        {
+          "disease": "West Nile virus",
+          "exposureType": "Injury",
+          "fortitudeDC": 12,
+          "incubation": "1d4 days",
+          "initialDamage": "1 Dex and 1 Con",
+          "secondaryDamage": "1d2 Dex and 1d2 Con*"
+        },
+        {
+          "disease": "Salmonellosis",
+          "exposureType": "Ingested",
+          "fortitudeDC": 13,
+          "incubation": "1 day",
+          "initialDamage": "1 Str and 1 Dex",
+          "secondaryDamage": "1 Str and 1d3 Dex"
+        }
+      ],
+      "notes": [
+        "* On damage, use the additional save above for the marked ability."
+      ]
+    },
+    {
+      "id": "core.table.acid-damage",
+      "name": "Table 7-12. Acid Damage",
+      "kind": "table",
+      "source": {
+        "section": "Table 7-12. Acid Damage",
+        "pdfPages": [
+          216
+        ],
+        "printedPages": [
+          215
+        ]
+      },
+      "columns": [
+        "acidStrength",
+        "splashDamage",
+        "totalImmersionDamage"
+      ],
+      "rows": [
+        {
+          "acidStrength": "Mild",
+          "splashDamage": "1d6",
+          "totalImmersionDamage": "1d10"
+        },
+        {
+          "acidStrength": "Potent",
+          "splashDamage": "2d6",
+          "totalImmersionDamage": "2d10"
+        },
+        {
+          "acidStrength": "Concentrated",
+          "splashDamage": "3d6",
+          "totalImmersionDamage": "3d10"
+        }
+      ],
+      "notes": [
+        "* Listed damage is per round of exposure."
+      ]
+    },
+    {
+      "id": "core.table.electricity-damage",
+      "name": "Table 7-13. Electricity Damage",
+      "kind": "table",
+      "source": {
+        "section": "Table 7-13. Electricity Damage",
+        "pdfPages": [
+          216
+        ],
+        "printedPages": [
+          215
+        ]
+      },
+      "columns": [
+        "voltage",
+        "examples",
+        "damage",
+        "fortitudeDC"
+      ],
+      "rows": [
+        {
+          "voltage": "Jolt",
+          "examples": "Car battery, stun gun",
+          "damage": "1d3",
+          "fortitudeDC": 10
+        },
+        {
+          "voltage": "Low",
+          "examples": "Fuse box, electrical socket",
+          "damage": "2d6",
+          "fortitudeDC": 15
+        },
+        {
+          "voltage": "Medium",
+          "examples": "Industrial transformer, electric fence",
+          "damage": "4d6",
+          "fortitudeDC": 15
+        },
+        {
+          "voltage": "High",
+          "examples": "Power line, electric chair, lightning",
+          "damage": "8d6",
+          "fortitudeDC": 20
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.rule.disease-exposure-saves",
+      "name": "Disease",
+      "kind": "rule",
+      "source": {
+        "section": "Disease",
+        "pdfPages": [
+          216
+        ],
+        "printedPages": [
+          215
+        ]
+      },
+      "description": "On failed exposure save apply initial damage after incubation. After that make one save per day. Failure applies secondary damage. Two consecutive success days end the disease.",
+      "effects": [],
+      "saveType": "fortitude",
+      "repeatPeriodDays": 1,
+      "cureConsecutiveSuccessfulSaves": 2,
+      "additionalDrainCheckForStarredDamage": true
+    },
+    {
+      "id": "core.rule.ability-score-zero-and-constitution-loss",
+      "name": "Ability Score Loss",
+      "kind": "rule",
+      "source": {
+        "section": "Ability Score Loss",
+        "pdfPages": [
+          216
+        ],
+        "printedPages": [
+          215
+        ]
+      },
+      "description": "Zero Constitution is fatal. Any other zero ability leaves the character helpless.",
+      "effects": [
+        {
+          "target": "hit-points.current",
+          "op": "add",
+          "value": {
+            "op": "multiply",
+            "args": [
+              -1,
+              {
+                "op": "multiply",
+                "args": [
+                  {
+                    "ref": "character.level"
+                  },
+                  {
+                    "ref": "ability.constitution.modifierDrop"
+                  }
+                ]
+              }
+            ]
+          },
+          "when": {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.constitution.modifierDrop"
+              },
+              1
+            ]
+          }
+        }
+      ],
+      "zeroConstitutionCondition": "dead",
+      "zeroOtherAbilityCondition": "helpless"
+    },
+    {
+      "id": "core.rule.acid-fume-saves",
+      "name": "Acid Fumes",
+      "kind": "rule",
+      "source": {
+        "section": "Acid Fumes",
+        "pdfPages": [
+          216
+        ],
+        "printedPages": [
+          215
+        ]
+      },
+      "description": "The acid fumes game hazard uses initial and delayed Fortitude saves.",
+      "effects": [],
+      "fortitudeDC": 15,
+      "nearLargeAcidSourceFeet": 5,
+      "initialConstitutionDamage": 1,
+      "secondaryConstitutionDamage": "1d4",
+      "secondaryDelayMinutes": 1
+    },
+    {
+      "id": "core.rule.electricity-save-success",
+      "name": "Electricity",
+      "kind": "rule",
+      "source": {
+        "section": "Electricity",
+        "pdfPages": [
+          216
+        ],
+        "printedPages": [
+          215
+        ]
+      },
+      "description": "Use the voltage row to determine damage and DC.",
+      "effects": [],
+      "successDamageMultiplier": {
+        "op": "if",
+        "args": [
+          {
+            "ref": "character.insulatedOrNotGrounded"
+          },
+          0,
+          0.5
+        ]
+      }
+    }
+  ]
+}

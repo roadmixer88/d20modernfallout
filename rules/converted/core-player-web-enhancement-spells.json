@@ -1,0 +1,362 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Thirteen player spells from the Even More Modern web enhancement, physical PDF 393–395. Class availability and game traits."
+  },
+  "records": [
+    {
+      "id": "core.spell.web-enhancement-burglars-buddy",
+      "name": "Burglar’s Buddy",
+      "kind": "spell",
+      "source": {
+        "section": "Burglar’s Buddy",
+        "pdfPages": [
+          393
+        ],
+        "printedPages": [
+          6
+        ]
+      },
+      "school": "illusion (glamer)",
+      "classLevels": {
+        "mage": 2
+      },
+      "components": "V, S, M",
+      "range": "long",
+      "target": "15-ft. radius",
+      "duration": "1 minute/level",
+      "castingTime": "1 action",
+      "description": "Suppresses in-game intrusion alarms and sensors within the area. Video feeds hold their last image.",
+      "savingThrow": "None or Will negates (object)",
+      "spellResistance": "Yes and no (object), as printed"
+    },
+    {
+      "id": "core.spell.web-enhancement-caller-id",
+      "name": "Caller ID",
+      "kind": "spell",
+      "source": {
+        "section": "Caller ID",
+        "pdfPages": [
+          393
+        ],
+        "printedPages": [
+          6
+        ]
+      },
+      "school": "divination",
+      "classLevels": {
+        "acolyte": 0,
+        "mage": 0
+      },
+      "components": "V, S",
+      "range": "close",
+      "target": "one telephone or walkie-talkie",
+      "duration": "instantaneous",
+      "castingTime": "1 action",
+      "description": "Identify the caller on a visible or audible game device without touching it.",
+      "savingThrow": "None",
+      "spellResistance": "No"
+    },
+    {
+      "id": "core.spell.web-enhancement-camera-shy",
+      "name": "Camera-Shy",
+      "kind": "spell",
+      "source": {
+        "section": "Camera-Shy",
+        "pdfPages": [
+          393
+        ],
+        "printedPages": [
+          6
+        ]
+      },
+      "school": "illusion (glamer)",
+      "classLevels": {
+        "mage": 2
+      },
+      "components": "V, S, M",
+      "range": "personal or touch",
+      "target": "one recipient, up to 100 lb./level for a touched target",
+      "duration": "10 minutes/level (dismissible)",
+      "castingTime": "1 action",
+      "description": "Recipient and carried gear are absent from visible-spectrum photo and video. Other detection still works.",
+      "savingThrow": "None or Will negates (harmless, object)",
+      "spellResistance": "No or yes (harmless, object)"
+    },
+    {
+      "id": "core.spell.web-enhancement-dataread",
+      "name": "Dataread",
+      "kind": "spell",
+      "source": {
+        "section": "Dataread",
+        "pdfPages": [
+          393,
+          394
+        ],
+        "printedPages": [
+          6,
+          7
+        ]
+      },
+      "school": "divination",
+      "classLevels": {
+        "acolyte": 2,
+        "mage": 2
+      },
+      "components": "V, S, F/DF",
+      "range": "touch",
+      "target": "machine-readable data",
+      "duration": "1 minute/level",
+      "castingTime": "1 action",
+      "description": "Experience stored data at ordinary reading speed, normally two pages per minute. Encrypted data requires the key.",
+      "savingThrow": "None",
+      "spellResistance": "No"
+    },
+    {
+      "id": "core.spell.web-enhancement-degauss",
+      "name": "Degauss",
+      "kind": "spell",
+      "source": {
+        "section": "Degauss",
+        "pdfPages": [
+          394
+        ],
+        "printedPages": [
+          7
+        ]
+      },
+      "school": "transmutation",
+      "classLevels": {
+        "acolyte": 1,
+        "mage": 1
+      },
+      "components": "V, S",
+      "range": "touch",
+      "target": "one game data device",
+      "duration": "instantaneous",
+      "castingTime": "1 action",
+      "description": "Erase its stored data.",
+      "savingThrow": "None",
+      "spellResistance": "No"
+    },
+    {
+      "id": "core.spell.web-enhancement-divination",
+      "name": "Divination",
+      "kind": "spell",
+      "source": {
+        "section": "Divination",
+        "pdfPages": [
+          394
+        ],
+        "printedPages": [
+          7
+        ]
+      },
+      "school": "divination",
+      "classLevels": {
+        "acolyte": 4
+      },
+      "components": "V, S, M",
+      "range": "personal",
+      "target": "caster",
+      "duration": "instantaneous",
+      "castingTime": "10 minutes",
+      "description": "Seek advice on an event or goal within a week. Base chance 70% +1 percentage point per caster level. Repeats reuse the original result. Casting time 10 minutes.",
+      "materialPurchaseDCMinimum": 13
+    },
+    {
+      "id": "core.spell.web-enhancement-magic-drivers-license",
+      "name": "Magic Driver’s License",
+      "kind": "spell",
+      "source": {
+        "section": "Magic Driver’s License",
+        "pdfPages": [
+          394
+        ],
+        "printedPages": [
+          7
+        ]
+      },
+      "school": "illusion (glamer)",
+      "classLevels": {
+        "mage": 0
+      },
+      "components": "V, S",
+      "range": "touch",
+      "target": "card or slip",
+      "duration": "while held, up to five rounds",
+      "castingTime": "1 action",
+      "description": "Creates a visual illusion of an identification card. No valid machine-readable data.",
+      "savingThrow": "None",
+      "spellResistance": "No"
+    },
+    {
+      "id": "core.spell.web-enhancement-mask-metal",
+      "name": "Mask Metal",
+      "kind": "spell",
+      "source": {
+        "section": "Mask Metal",
+        "pdfPages": [
+          394
+        ],
+        "printedPages": [
+          7
+        ]
+      },
+      "school": "illusion (glamer)",
+      "classLevels": {
+        "mage": 1
+      },
+      "components": "V, S, M",
+      "range": "touch",
+      "target": "metal object up to 10 lb./level",
+      "duration": "10 minutes/level (dismissible)",
+      "castingTime": "1 action",
+      "description": "An observer gets no detection equipment bonus from a device used to detect the affected object’s metal.",
+      "savingThrow": "None or Will negates (harmless, object)",
+      "spellResistance": "No or yes (harmless, object)"
+    },
+    {
+      "id": "core.spell.web-enhancement-red-light-green-light",
+      "name": "Red Light, Green Light",
+      "kind": "spell",
+      "source": {
+        "section": "Red Light, Green Light",
+        "pdfPages": [
+          394,
+          395
+        ],
+        "printedPages": [
+          7,
+          8
+        ]
+      },
+      "school": "transmutation",
+      "classLevels": {
+        "mage": 2
+      },
+      "components": "V, S, M",
+      "range": "personal",
+      "target": "250-ft. radius",
+      "duration": "concentration +1 round/level (dismissible)",
+      "castingTime": "1 action",
+      "description": "In-game traffic lights favor the caster as the area moves.",
+      "savingThrow": "None",
+      "spellResistance": "No"
+    },
+    {
+      "id": "core.spell.web-enhancement-shutdown",
+      "name": "Shutdown",
+      "kind": "spell",
+      "source": {
+        "section": "Shutdown",
+        "pdfPages": [
+          395
+        ],
+        "printedPages": [
+          8
+        ]
+      },
+      "school": "transmutation",
+      "classLevels": {
+        "acolyte": 3,
+        "mage": 3
+      },
+      "components": "V, M",
+      "range": "close",
+      "target": "15-ft. radius",
+      "duration": "1 minute/level",
+      "castingTime": "1 action",
+      "description": "Electrical devices in the area cease functioning, then resume. Devices outside the area still operate.",
+      "savingThrow": "None",
+      "spellResistance": "No"
+    },
+    {
+      "id": "core.spell.web-enhancement-sure-page",
+      "name": "Sure Page",
+      "kind": "spell",
+      "source": {
+        "section": "Sure Page",
+        "pdfPages": [
+          395
+        ],
+        "printedPages": [
+          8
+        ]
+      },
+      "school": "transmutation",
+      "classLevels": {
+        "mage": 2
+      },
+      "components": "V, S",
+      "range": "unlimited",
+      "target": "one known recipient’s electronic device",
+      "duration": "instantaneous",
+      "castingTime": "1 action",
+      "description": "Send up to 25 words. The message appears on power-up if necessary, and disappears after reading.",
+      "savingThrow": "None",
+      "spellResistance": "No"
+    },
+    {
+      "id": "core.spell.web-enhancement-trace-purge",
+      "name": "Trace Purge",
+      "kind": "spell",
+      "source": {
+        "section": "Trace Purge",
+        "pdfPages": [
+          395
+        ],
+        "printedPages": [
+          8
+        ]
+      },
+      "school": "transmutation",
+      "classLevels": {
+        "acolyte": 1
+      },
+      "components": "V, S, M",
+      "range": "close",
+      "target": "15-ft. radius",
+      "duration": "instantaneous",
+      "castingTime": "1 action",
+      "description": "Remove minute physical traces and accidental deposits from one touched subject in the game area. Larger disturbances and deliberate objects remain.",
+      "savingThrow": "None",
+      "spellResistance": "No"
+    },
+    {
+      "id": "core.spell.web-enhancement-wirewalk",
+      "name": "Wirewalk",
+      "kind": "spell",
+      "source": {
+        "section": "Wirewalk",
+        "pdfPages": [
+          395
+        ],
+        "printedPages": [
+          8
+        ]
+      },
+      "school": "transmutation (teleportation)",
+      "classLevels": {
+        "mage": 4
+      },
+      "components": "V",
+      "range": "personal and touch",
+      "target": "caster and eligible touched passengers or objects",
+      "duration": "instantaneous",
+      "castingTime": "1 action",
+      "description": "Arrive within 5 ft. of an answered telephone call. Any distance, with a combined extra limit of 25 lb./caster level.",
+      "savingThrow": "None and Will negates (object)",
+      "spellResistance": "No and yes (object)"
+    }
+  ]
+}

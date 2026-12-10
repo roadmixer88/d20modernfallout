@@ -1,0 +1,815 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Chapter opening and PC procedures on physical PDF 329–337 and 361–363. Individual spell and power catalogues and equipment are separate."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.table.fx-actions-in-combat",
+      "kind": "table",
+      "name": "Table 10-1: FX Actions in Combat",
+      "source": {
+        "section": "Table 10-1: FX Actions in Combat",
+        "pdfPages": [
+          332
+        ],
+        "printedPages": [
+          331
+        ]
+      },
+      "columns": [
+        "actionType",
+        "action",
+        "provokes"
+      ],
+      "rows": [
+        {
+          "actionType": "attack",
+          "action": "Activate ring, rod, staff, wand, or wondrous item",
+          "provokes": false
+        },
+        {
+          "actionType": "attack",
+          "action": "Cast spell with attack action casting time",
+          "provokes": true
+        },
+        {
+          "actionType": "attack",
+          "action": "Concentrate to maintain spell or power",
+          "provokes": false
+        },
+        {
+          "actionType": "attack",
+          "action": "Dismiss spell or power",
+          "provokes": false
+        },
+        {
+          "actionType": "attack",
+          "action": "Drink potion",
+          "provokes": true
+        },
+        {
+          "actionType": "attack",
+          "action": "Manifest power with attack action manifestation time",
+          "provokes": true
+        },
+        {
+          "actionType": "attack",
+          "action": "Read scroll",
+          "provokes": true
+        },
+        {
+          "actionType": "attack",
+          "action": "Turn or rebuke undead",
+          "provokes": false
+        },
+        {
+          "actionType": "attack",
+          "action": "Use spell-like ability",
+          "provokes": true
+        },
+        {
+          "actionType": "attack",
+          "action": "Use supernatural ability",
+          "provokes": false
+        },
+        {
+          "actionType": "attack",
+          "action": "Use extraordinary ability",
+          "provokes": false
+        },
+        {
+          "actionType": "attack",
+          "action": "Use touch spell on self",
+          "provokes": false
+        },
+        {
+          "actionType": "move",
+          "action": "Direct or redirect active spell or power",
+          "provokes": false
+        },
+        {
+          "actionType": "full-round",
+          "action": "Cast full-round spell",
+          "provokes": true
+        },
+        {
+          "actionType": "full-round",
+          "action": "Manifest full-round power",
+          "provokes": true
+        },
+        {
+          "actionType": "full-round",
+          "action": "Use touch spell on up to six friends",
+          "provokes": true
+        },
+        {
+          "actionType": "free",
+          "action": "Cease concentration on a spell or power",
+          "provokes": false
+        },
+        {
+          "actionType": "free",
+          "action": "Prepare spell components",
+          "provokes": false
+        },
+        {
+          "actionType": "free",
+          "action": "Make a Spellcraft check to counterspell",
+          "provokes": false
+        }
+      ]
+    },
+    {
+      "id": "core.rule.fx-casting-components",
+      "kind": "rule",
+      "name": "Casting and components",
+      "source": {
+        "section": "Casting and components",
+        "pdfPages": [
+          330,
+          331,
+          335
+        ],
+        "printedPages": [
+          329,
+          330,
+          334
+        ]
+      },
+      "effects": [],
+      "description": "Choose a prepared and unused spell. Choose its mode at casting. Provide the listed components and maintain concentration.",
+      "componentRules": {
+        "verbal": {
+          "deafenedFailurePercent": 20,
+          "blockedBy": [
+            "gag",
+            "silence"
+          ]
+        },
+        "somatic": {
+          "freeHands": 1,
+          "blockedBy": [
+            "bound",
+            "grappled",
+            "both hands occupied"
+          ],
+          "arcaneArmorFailure": true
+        },
+        "material": {
+          "consumed": true,
+          "typicalPurchaseDC": 2,
+          "preparationAction": "free"
+        },
+        "focus": {
+          "consumed": false
+        },
+        "divineFocus": {
+          "default": "holy symbol"
+        },
+        "materialOrDivineFocus": {
+          "arcane": "material",
+          "divine": "divine focus"
+        }
+      },
+      "castingTimes": {
+        "oneAction": {
+          "actionType": "attack",
+          "completion": "immediate"
+        },
+        "fullRound": {
+          "actionType": "full-round",
+          "completion": "start of next turn",
+          "allowsFiveFootStep": true
+        },
+        "oneMinute": {
+          "totalRounds": 10,
+          "actionPerRound": "full-round",
+          "completion": "just before corresponding turn"
+        }
+      },
+      "notes": [
+        "Casting retains Dexterity bonus to Defense. An opportunity attack that deals damage can require a Concentration check. Failure to complete the spell or satisfy characteristics wastes it."
+      ]
+    },
+    {
+      "id": "core.rule.fx-defensive-casting",
+      "kind": "rule",
+      "name": "Casting on the Defensive",
+      "source": {
+        "section": "Casting on the Defensive",
+        "pdfPages": [
+          331
+        ],
+        "printedPages": [
+          330
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "fx.concentration.defensive.dc",
+          "value": {
+            "op": "sum",
+            "args": [
+              15,
+              {
+                "ref": "spell.level"
+              }
+            ]
+          }
+        }
+      ],
+      "description": "Avoid provocation by passing a Concentration check. Failure wastes the spell.",
+      "success": {
+        "provokes": false
+      }
+    },
+    {
+      "id": "core.rule.fx-spell-ranges",
+      "kind": "rule",
+      "name": "Spell Range and Targeting",
+      "source": {
+        "section": "Spell Range and Targeting",
+        "pdfPages": [
+          331,
+          332,
+          333
+        ],
+        "printedPages": [
+          330,
+          331,
+          332
+        ]
+      },
+      "effects": [],
+      "description": "Observe maximum range, line of effect and the selected target or point of origin. A targeted spell requires seeing or touching the selected valid target.",
+      "rangesFeet": {
+        "close": {
+          "op": "sum",
+          "args": [
+            25,
+            {
+              "op": "multiply",
+              "args": [
+                5,
+                {
+                  "op": "floor",
+                  "args": [
+                    {
+                      "op": "divide",
+                      "args": [
+                        {
+                          "ref": "spellcasting.classLevel"
+                        },
+                        2
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "medium": {
+          "op": "sum",
+          "args": [
+            100,
+            {
+              "op": "multiply",
+              "args": [
+                10,
+                {
+                  "ref": "spellcasting.classLevel"
+                }
+              ]
+            }
+          ]
+        },
+        "long": {
+          "op": "sum",
+          "args": [
+            400,
+            {
+              "op": "multiply",
+              "args": [
+                40,
+                {
+                  "ref": "spellcasting.classLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "lineOfEffect": {
+        "minimumOpeningSquareFeet": 1,
+        "qualifyingSegmentFeet": 5
+      },
+      "shapeableMinimumDimensionFeet": 10
+    },
+    {
+      "id": "core.rule.fx-touch-charge",
+      "kind": "rule",
+      "name": "Touch Spells and Holding the Charge",
+      "source": {
+        "section": "Touch Spells and Holding the Charge",
+        "pdfPages": [
+          332
+        ],
+        "printedPages": [
+          331
+        ]
+      },
+      "effects": [],
+      "description": "Touch may be delivered in the casting round or held. Touch attacks on opponents are armed attacks. Touching anything discharges a held charge, and casting another spell dissipates it.",
+      "allyTouchAction": "attack",
+      "maximumAlliesFullRound": 6,
+      "touchDefenseExcludes": [
+        "equipment",
+        "natural armor"
+      ]
+    },
+    {
+      "id": "core.rule.fx-spell-maintenance",
+      "kind": "rule",
+      "name": "Spell Durations and Dismissal",
+      "source": {
+        "section": "Spell Durations and Dismissal",
+        "pdfPages": [
+          333,
+          334
+        ],
+        "printedPages": [
+          332,
+          333
+        ]
+      },
+      "effects": [],
+      "description": "A timed effect expires at its listed time. Instantaneous consequences may last. Permanent effect energy persists and can be dispelled.",
+      "maintain": {
+        "action": "attack",
+        "provokes": false,
+        "preventsCastingAnotherSpell": true
+      },
+      "dismiss": {
+        "action": "attack",
+        "provokes": false,
+        "requiresWithinRange": true,
+        "onlyIfDismissible": true
+      },
+      "stopConcentration": {
+        "action": "free",
+        "provokes": false
+      },
+      "redirect": {
+        "action": "move",
+        "provokes": false,
+        "requiresConcentration": false
+      }
+    },
+    {
+      "id": "core.rule.fx-spell-save",
+      "kind": "rule",
+      "name": "Spell Saving Throw",
+      "source": {
+        "section": "Spell Saving Throw",
+        "pdfPages": [
+          330,
+          334
+        ],
+        "printedPages": [
+          329,
+          333
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "fx.save.dc",
+          "value": {
+            "op": "sum",
+            "args": [
+              10,
+              {
+                "ref": "spell.level"
+              },
+              {
+                "ref": "spellcasting.keyAbilityModifier"
+              }
+            ]
+          }
+        }
+      ],
+      "description": "A target may forgo a save. Disbelief normally requires interaction or careful study. A warning from a viewer who disbelieved gives +4 to the other viewers' saves.",
+      "classKeyAbilities": {
+        "mage": "intelligence",
+        "acolyte": "wisdom"
+      },
+      "halfDamageRoundsDown": true,
+      "communicatedDisbeliefBonus": 4
+    },
+    {
+      "id": "core.rule.fx-spell-resistance",
+      "kind": "rule",
+      "name": "Spell Resistance",
+      "source": {
+        "section": "Spell Resistance",
+        "pdfPages": [
+          334,
+          335
+        ],
+        "printedPages": [
+          333,
+          334
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "spell.resistance.check.total",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "ref": "roll.d20"
+              },
+              {
+                "ref": "spellcasting.casterLevel"
+              }
+            ]
+          }
+        }
+      ],
+      "description": "When listed, a spell or spell-like ability affects a resistant target only if caster level check meets resistance. Resistance does not stack with power resistance or apply to one's own effects.",
+      "lowerResistance": {
+        "action": "attack",
+        "provokes": false,
+        "ends": "start of next turn"
+      },
+      "excludedAbilities": [
+        "extraordinary",
+        "supernatural"
+      ]
+    },
+    {
+      "id": "core.rule.fx-counterspell",
+      "kind": "rule",
+      "name": "Interrupting FX Users",
+      "source": {
+        "section": "Interrupting FX Users",
+        "pdfPages": [
+          335
+        ],
+        "printedPages": [
+          334
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "counterspell.spellcraft.dc",
+          "value": {
+            "op": "sum",
+            "args": [
+              15,
+              {
+                "ref": "opposing.spell.level"
+              }
+            ]
+          }
+        }
+      ],
+      "description": "Ready an interruption or counterspell. Damage or distraction can force Concentration. Identify the opposing spell and use the same prepared spell to automatically counter, including across arcane and divine sources. Dispel magic can counter conditionally. Negate psionics ends ongoing powers."
+    },
+    {
+      "id": "core.rule.fx-mage-preparation",
+      "kind": "rule",
+      "name": "Mage Preparation",
+      "source": {
+        "section": "Mage Preparation",
+        "pdfPages": [
+          335,
+          336,
+          337
+        ],
+        "printedPages": [
+          334,
+          335,
+          336
+        ]
+      },
+      "effects": [],
+      "description": "After rest, study readable spellbook in sufficiently calm conditions. Read magic can be prepared without a spellbook. During later study fill only previously unused preparation slots. Cast slots or relinquished preparations cannot be refilled that day.",
+      "restHours": 8,
+      "hoursPerRestInterruption": 1,
+      "immediateUninterruptedRestHours": 1,
+      "recentCastingHours": 8,
+      "fullPreparationMinutes": 60,
+      "minimumPreparationMinutes": 15,
+      "spellsGainedPerMageLevel": 2,
+      "notes": [
+        "A spell can occupy a higher slot. Prior uncast preparations carry over until cast or abandoned."
+      ]
+    },
+    {
+      "id": "core.rule.fx-mage-spellbook",
+      "kind": "rule",
+      "name": "Learn and Decipher Mage Spells",
+      "source": {
+        "section": "Learn and Decipher Mage Spells",
+        "pdfPages": [
+          336,
+          337
+        ],
+        "printedPages": [
+          335,
+          336
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "magical-writing.decipher.dc",
+          "value": {
+            "op": "sum",
+            "args": [
+              20,
+              {
+                "ref": "spell.level"
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "spell.learning.dc",
+          "value": {
+            "op": "sum",
+            "args": [
+              15,
+              {
+                "ref": "spell.level"
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "spell.copyTimeDays",
+          "value": {
+            "op": "sum",
+            "args": [
+              1,
+              {
+                "ref": "spell.level"
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "borrowed-spell.prepare.dc",
+          "value": {
+            "op": "sum",
+            "args": [
+              15,
+              {
+                "ref": "spell.level"
+              }
+            ]
+          }
+        }
+      ],
+      "description": "Decipher first, then study one day before the learning check. Retry failed study only after gaining another Spellcraft rank. A copied spell vanishes from a scroll only on success. Borrowing a book requires an already-known spell and a fresh preparation check each time.",
+      "decipherFailureRetry": "next day",
+      "borrowedFailureRetry": "next day from same source",
+      "automaticDecipher": [
+        "read magic spell",
+        "writer assists"
+      ]
+    },
+    {
+      "id": "core.rule.fx-acolyte-preparation",
+      "kind": "rule",
+      "name": "Acolyte Preparation",
+      "source": {
+        "section": "Acolyte Preparation",
+        "pdfPages": [
+          337
+        ],
+        "printedPages": [
+          336
+        ]
+      },
+      "effects": [],
+      "description": "Choose daily meditation time in peaceful surroundings. If prevented, prepare at the first opportunity or wait another day. Acquired spell levels grant access to all applicable spells of that level.",
+      "requiresRest": false,
+      "fullPreparationMinutes": 60,
+      "recentCastingHours": 8,
+      "spontaneous": {
+        "good": "cure",
+        "evil": "inflict",
+        "slotMustBeAtLeastReplacementLevel": true
+      },
+      "divineScrollRequiresCapability": true
+    },
+    {
+      "id": "core.table.psionic-power-point-cost",
+      "kind": "table",
+      "name": "Power Point Costs",
+      "source": {
+        "section": "Power Point Costs",
+        "pdfPages": [
+          362
+        ],
+        "printedPages": [
+          361
+        ]
+      },
+      "columns": [
+        "level",
+        "usualCost",
+        "initialCost"
+      ],
+      "rows": [
+        {
+          "level": 0,
+          "usualCost": 1,
+          "initialCost": 0
+        },
+        {
+          "level": 1,
+          "usualCost": 1,
+          "initialCost": 1
+        },
+        {
+          "level": 2,
+          "usualCost": 3,
+          "initialCost": 3
+        },
+        {
+          "level": 3,
+          "usualCost": 5,
+          "initialCost": 5
+        },
+        {
+          "level": 4,
+          "usualCost": 7,
+          "initialCost": 7
+        },
+        {
+          "level": 5,
+          "usualCost": 9,
+          "initialCost": 9
+        }
+      ],
+      "notes": [
+        "The printed level-0 entry is 0/1*. Any known 0-level power may be manifested a number of times per day equal to 3 + psionic level before later manifestations cost 1 point each."
+      ]
+    },
+    {
+      "id": "core.rule.fx-psionic-manifestation",
+      "kind": "rule",
+      "name": "Manifesting and Recharging Powers",
+      "source": {
+        "section": "Manifesting and Recharging Powers",
+        "pdfPages": [
+          361,
+          362
+        ],
+        "printedPages": [
+          360,
+          361
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "power.requiredKeyAbilityScore",
+          "value": {
+            "op": "sum",
+            "args": [
+              10,
+              {
+                "ref": "power.level"
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "power.save.dc",
+          "value": {
+            "op": "sum",
+            "args": [
+              10,
+              {
+                "ref": "power.level"
+              },
+              {
+                "ref": "power.keyAbilityModifier"
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "power.resistance.check.total",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "ref": "roll.d20"
+              },
+              {
+                "ref": "power.classLevel"
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "power.levelZero.freeUses",
+          "value": {
+            "op": "sum",
+            "args": [
+              3,
+              {
+                "ref": "power.psionicLevel"
+              }
+            ]
+          }
+        }
+      ],
+      "description": "Know the power, meet the power’s key ability score and pay the point cost. No preparation or verbal, somatic or material component is required. Failures caused by impossible conditions or broken concentration waste the power.",
+      "recharge": {
+        "restHours": 8,
+        "meditationMinutes": 15,
+        "minimumIntervalHours": 24
+      },
+      "displayTypes": [
+        "auditory",
+        "material",
+        "mental",
+        "olfactory",
+        "visual"
+      ]
+    },
+    {
+      "id": "core.rule.fx-combining-effects",
+      "kind": "rule",
+      "name": "Combining FX Abilities",
+      "source": {
+        "section": "Combining FX Abilities",
+        "pdfPages": [
+          363
+        ],
+        "printedPages": [
+          362
+        ]
+      },
+      "effects": [],
+      "description": "Same-type bonuses generally do not stack. Unnamed and differing types normally stack, but a repeated ongoing effect grants no duplicate benefit. Opposite effects apply in order. Separate instantaneous effects add independently.",
+      "sameEffect": "strongest while overlapping, other instances can outlast it",
+      "conflictingMentalCommands": "opposed Charisma checks by controllers"
+    },
+    {
+      "id": "core.feat.wild-talent",
+      "kind": "feat",
+      "name": "Wild Talent",
+      "source": {
+        "section": "Wild Talent",
+        "pdfPages": [
+          363
+        ],
+        "printedPages": [
+          362
+        ]
+      },
+      "prerequisites": true,
+      "choices": [
+        {
+          "id": "wild-talent-power",
+          "count": 1,
+          "powerLevel": 0
+        }
+      ],
+      "effects": [],
+      "uses": {
+        "maximum": 3,
+        "windowHours": 24,
+        "powerPointCost": 0
+      }
+    }
+  ]
+}

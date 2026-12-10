@@ -1,0 +1,1712 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "drugs.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "drugs.drug.after-burner",
+      "kind": "drug",
+      "name": "After Burner",
+      "source": {
+        "section": "Drug effects",
+        "pdfPages": [
+          1
+        ],
+        "printedPages": []
+      },
+      "effectText": "+1 STR,DEX 1 HR",
+      "withdrawalText": "-1 STR,DEX 1 HR",
+      "addictionChanceAsPrinted": "30%",
+      "reuseCompulsionAsPrinted": "24 hours",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": 1,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": 1,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": -1,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -1,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        }
+      ],
+      "phaseDurations": {
+        "active": "1 hour",
+        "withdrawal": "1 hour"
+      },
+      "addictionChancePercent": 30
+    },
+    {
+      "id": "drugs.drug.buffout",
+      "kind": "drug",
+      "name": "Buffout",
+      "source": {
+        "section": "Drug effects",
+        "pdfPages": [
+          1
+        ],
+        "printedPages": []
+      },
+      "effectText": "+2 STR, DEX. +3 CON 24 HR",
+      "withdrawalText": "-2 STR, DEX -3 CON 48 HR",
+      "addictionChanceAsPrinted": "20%",
+      "reuseCompulsionAsPrinted": "1 WEEK",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": 2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": 2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.constitution.score",
+          "value": 3,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": -2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.constitution.score",
+          "value": -3,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        }
+      ],
+      "phaseDurations": {
+        "active": "24 hours",
+        "withdrawal": "48 hours"
+      },
+      "addictionChancePercent": 20
+    },
+    {
+      "id": "drugs.drug.healing-powder",
+      "kind": "drug",
+      "name": "Healing Powder",
+      "source": {
+        "section": "Drug effects",
+        "pdfPages": [
+          1
+        ],
+        "printedPages": []
+      },
+      "effectText": "1d8 HP",
+      "withdrawalText": "-1 to Attacks and Skill Checks for 1 HR",
+      "addictionChanceAsPrinted": "--",
+      "reuseCompulsionAsPrinted": "--",
+      "effects": [
+        {
+          "op": "add",
+          "target": "hp.current",
+          "value": {
+            "op": "roll",
+            "args": [
+              "1d8"
+            ]
+          },
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "on-use"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -1,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -1,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        }
+      ],
+      "phaseDurations": {
+        "withdrawal": "1 hour"
+      }
+    },
+    {
+      "id": "drugs.drug.jet",
+      "kind": "drug",
+      "name": "Jet",
+      "source": {
+        "section": "Drug effects",
+        "pdfPages": [
+          1
+        ],
+        "printedPages": []
+      },
+      "effectText": "+1 STR,DEX +10 movement 5 HR",
+      "withdrawalText": "-1 STR,DEX -10 movement 1 HR",
+      "addictionChanceAsPrinted": "90%",
+      "reuseCompulsionAsPrinted": "24 hours",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": 1,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": 1,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": -1,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -1,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "movement.speed",
+          "value": 10,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "movement.speed",
+          "value": -10,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        }
+      ],
+      "phaseDurations": {
+        "active": "5 hours",
+        "withdrawal": "1 hour"
+      },
+      "addictionChancePercent": 90
+    },
+    {
+      "id": "drugs.drug.mentats",
+      "kind": "drug",
+      "name": "Mentats",
+      "source": {
+        "section": "Drug effects",
+        "pdfPages": [
+          1
+        ],
+        "printedPages": []
+      },
+      "effectText": "+2 INT +1 CHA +2 Spot,Listen,Search 24 HR",
+      "withdrawalText": "-2 INT 12 HR awake or 8 HR of sleep",
+      "addictionChanceAsPrinted": "20",
+      "reuseCompulsionAsPrinted": "1 WEEK",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": 2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.charisma.score",
+          "value": 1,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": -2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          },
+          "scope": {
+            "skill": "spot"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          },
+          "scope": {
+            "skill": "listen"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          },
+          "scope": {
+            "skill": "search"
+          }
+        }
+      ],
+      "phaseDurations": {
+        "active": "24 hours",
+        "withdrawal": "12 hours awake or 8 hours asleep"
+      }
+    },
+    {
+      "id": "drugs.drug.orange-mentats",
+      "kind": "drug",
+      "name": "Orange Mentats",
+      "source": {
+        "section": "Drug effects",
+        "pdfPages": [
+          1
+        ],
+        "printedPages": []
+      },
+      "effectText": "+2 WIS +2 INT +1 CHA +2 Spot,Listen,Search 24 HR",
+      "withdrawalText": "-2 WIS -2 INT 12 HR awake or 8 HR of sleep",
+      "addictionChanceAsPrinted": "40",
+      "reuseCompulsionAsPrinted": "1 WEEK",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.wisdom.score",
+          "value": 2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": 2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.charisma.score",
+          "value": 1,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.wisdom.score",
+          "value": -2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": -2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          },
+          "scope": {
+            "skill": "spot"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          },
+          "scope": {
+            "skill": "listen"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          },
+          "scope": {
+            "skill": "search"
+          }
+        }
+      ],
+      "phaseDurations": {
+        "active": "24 hours",
+        "withdrawal": "12 hours awake or 8 hours asleep"
+      }
+    },
+    {
+      "id": "drugs.drug.mutie",
+      "kind": "drug",
+      "name": "Mutie",
+      "source": {
+        "section": "Drug effects",
+        "pdfPages": [
+          1
+        ],
+        "printedPages": []
+      },
+      "effectText": "+4 STR, CON -4 CHA, INT 12 HR",
+      "withdrawalText": "DC 15 Fort Save or take 2d6 bleeding damage",
+      "addictionChanceAsPrinted": "--",
+      "reuseCompulsionAsPrinted": "--",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": 4,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.constitution.score",
+          "value": 4,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.charisma.score",
+          "value": -4,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": -4,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "damage.bleeding",
+          "value": {
+            "op": "roll",
+            "args": [
+              "2d6"
+            ]
+          },
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal-save-failed"
+            ]
+          }
+        }
+      ],
+      "phaseDurations": {
+        "active": "12 hours"
+      },
+      "withdrawalSave": {
+        "save": "fortitude",
+        "dc": 15
+      }
+    },
+    {
+      "id": "drugs.drug.psycho",
+      "kind": "drug",
+      "name": "Psycho",
+      "source": {
+        "section": "Drug effects",
+        "pdfPages": [
+          1
+        ],
+        "printedPages": []
+      },
+      "effectText": "+3 STR, DEX 5/* DR -3 INT 6HR",
+      "withdrawalText": "-3 STR,DEX 12 HR awake or 8 HR of sleep",
+      "addictionChanceAsPrinted": "30%",
+      "reuseCompulsionAsPrinted": "24 hours",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": 3,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": 3,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": -3,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": -3,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -3,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "damageReduction",
+          "value": 5,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          },
+          "scope": {
+            "bypassAsPrinted": "*"
+          }
+        }
+      ],
+      "phaseDurations": {
+        "active": "6 hours",
+        "withdrawal": "12 hours awake or 8 hours asleep"
+      },
+      "addictionChancePercent": 30
+    },
+    {
+      "id": "drugs.drug.radaway",
+      "kind": "drug",
+      "name": "Radaway",
+      "source": {
+        "section": "Drug effects",
+        "pdfPages": [
+          2
+        ],
+        "printedPages": []
+      },
+      "effectText": "Removes all radiation damage, but not mutations",
+      "withdrawalText": "-2 all rolls for 2d6 hours, - 5 on Rad Fort Saves if addicted",
+      "addictionChanceAsPrinted": "10%",
+      "reuseCompulsionAsPrinted": "24 hours",
+      "effects": [
+        {
+          "op": "set",
+          "target": "damage.radiation",
+          "value": 0,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "on-use"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "roll.all",
+          "value": -2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          },
+          "scope": {
+            "durationHours": {
+              "op": "roll",
+              "args": [
+                "2d6"
+              ]
+            }
+          }
+        },
+        {
+          "op": "add",
+          "target": "save.fortitude",
+          "value": -5,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "addicted"
+            ]
+          },
+          "scope": {
+            "against": "radiation"
+          }
+        }
+      ],
+      "addictionChancePercent": 10
+    },
+    {
+      "id": "drugs.drug.rad-x",
+      "kind": "drug",
+      "name": "RAD-X",
+      "source": {
+        "section": "Drug effects",
+        "pdfPages": [
+          2
+        ],
+        "printedPages": []
+      },
+      "effectText": "+2 Fort Save vs Radiation (up to +10)",
+      "withdrawalText": "--",
+      "addictionChanceAsPrinted": "--",
+      "reuseCompulsionAsPrinted": "--",
+      "effects": [
+        {
+          "op": "add",
+          "target": "save.fortitude.bonusFromRadX",
+          "value": 2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          },
+          "scope": {
+            "against": "radiation",
+            "source": "RAD-X"
+          },
+          "stacking": "cumulative up to +10 from RAD-X"
+        },
+        {
+          "op": "cap",
+          "target": "save.fortitude.bonusFromRadX",
+          "value": 10,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          },
+          "scope": {
+            "against": "radiation",
+            "source": "RAD-X"
+          }
+        }
+      ]
+    },
+    {
+      "id": "drugs.drug.stimpack",
+      "kind": "drug",
+      "name": "Stimpack",
+      "source": {
+        "section": "Drug effects",
+        "pdfPages": [
+          2
+        ],
+        "printedPages": []
+      },
+      "effectText": "1d8+1 HP",
+      "withdrawalText": "Thirst 10 minutes",
+      "addictionChanceAsPrinted": "--",
+      "reuseCompulsionAsPrinted": "--",
+      "effects": [
+        {
+          "op": "add",
+          "target": "hp.current",
+          "value": {
+            "op": "roll",
+            "args": [
+              "1d8+1"
+            ]
+          },
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "on-use"
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "condition.thirst",
+          "value": true,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          },
+          "scope": {
+            "durationMinutes": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "drugs.drug.super-stimpack",
+      "kind": "drug",
+      "name": "Super Stimpack",
+      "source": {
+        "section": "Drug effects",
+        "pdfPages": [
+          2
+        ],
+        "printedPages": []
+      },
+      "effectText": "2d8+2 HP",
+      "withdrawalText": "Lose 1d4-1 HP after 1 HR",
+      "addictionChanceAsPrinted": "--",
+      "reuseCompulsionAsPrinted": "--",
+      "effects": [
+        {
+          "op": "add",
+          "target": "hp.current",
+          "value": {
+            "op": "roll",
+            "args": [
+              "2d8+2"
+            ]
+          },
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "on-use"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "hp.current",
+          "value": {
+            "op": "multiply",
+            "args": [
+              -1,
+              {
+                "op": "roll",
+                "args": [
+                  "1d4-1"
+                ]
+              }
+            ]
+          },
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "delayed"
+            ]
+          },
+          "scope": {
+            "delayHours": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "drugs.drug.trama-pack",
+      "kind": "drug",
+      "name": "Trama Pack",
+      "source": {
+        "section": "Drug effects",
+        "pdfPages": [
+          2
+        ],
+        "printedPages": []
+      },
+      "effectText": "3d8+3 HP",
+      "withdrawalText": "Lose 2d4-1 HP after 1 HR",
+      "addictionChanceAsPrinted": "--",
+      "reuseCompulsionAsPrinted": "--",
+      "effects": [
+        {
+          "op": "add",
+          "target": "hp.current",
+          "value": {
+            "op": "roll",
+            "args": [
+              "3d8+3"
+            ]
+          },
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "on-use"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "hp.current",
+          "value": {
+            "op": "multiply",
+            "args": [
+              -1,
+              {
+                "op": "roll",
+                "args": [
+                  "2d4-1"
+                ]
+              }
+            ]
+          },
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "delayed"
+            ]
+          },
+          "scope": {
+            "delayHours": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "drugs.drug.ultra-stimpack",
+      "kind": "drug",
+      "name": "Ultra Stimpack",
+      "source": {
+        "section": "Drug effects",
+        "pdfPages": [
+          2
+        ],
+        "printedPages": []
+      },
+      "effectText": "Full Heal",
+      "withdrawalText": "In 1d6 hours, DC 15 Fort, lose healed HP on fail, half on save.",
+      "addictionChanceAsPrinted": "--",
+      "reuseCompulsionAsPrinted": "--",
+      "effects": [
+        {
+          "op": "set",
+          "target": "hp.current",
+          "value": {
+            "ref": "hp.maximum"
+          },
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "on-use"
+            ]
+          }
+        }
+      ],
+      "delayedSave": {
+        "afterHours": {
+          "op": "roll",
+          "args": [
+            "1d6"
+          ]
+        },
+        "save": "fortitude",
+        "dc": 15,
+        "failureLoss": "all HP healed by this dose",
+        "successLoss": "half of HP healed by this dose"
+      }
+    },
+    {
+      "id": "drugs.drug.voodoo",
+      "kind": "drug",
+      "name": "Voodoo",
+      "source": {
+        "section": "Drug effects",
+        "pdfPages": [
+          2
+        ],
+        "printedPages": []
+      },
+      "effectText": "+2 DEX, +2 to all d20 rolls, 1d8 Temp HP 1 HR",
+      "withdrawalText": "Loss of all temp HP, -2 DEX, -2 d20 rolls 1 HR",
+      "addictionChanceAsPrinted": "--",
+      "reuseCompulsionAsPrinted": "--",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": 2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "roll.d20",
+          "value": 2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "roll.d20",
+          "value": -2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "hp.temporary",
+          "value": {
+            "op": "roll",
+            "args": [
+              "1d8"
+            ]
+          },
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "on-use"
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "hp.temporary",
+          "value": 0,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        }
+      ],
+      "phaseDurations": {
+        "active": "1 hour",
+        "withdrawal": "1 hour"
+      }
+    },
+    {
+      "id": "drugs.drug.voodoo-plus",
+      "kind": "drug",
+      "name": "Voodoo Plus",
+      "source": {
+        "section": "Drug effects",
+        "pdfPages": [
+          2
+        ],
+        "printedPages": []
+      },
+      "effectText": "+3 Dex, +2 to all d20, 2d8 temp HP 30 min",
+      "withdrawalText": "Loss of all temp HP, -3 DEX, -2 d20 rolls 1 HR",
+      "addictionChanceAsPrinted": "",
+      "reuseCompulsionAsPrinted": "",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": 3,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -3,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "roll.d20",
+          "value": 2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "roll.d20",
+          "value": -2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "hp.temporary",
+          "value": {
+            "op": "roll",
+            "args": [
+              "2d8"
+            ]
+          },
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "on-use"
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "hp.temporary",
+          "value": 0,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        }
+      ],
+      "phaseDurations": {
+        "active": "30 minutes",
+        "withdrawal": "1 hour"
+      }
+    },
+    {
+      "id": "drugs.craft.after-burner",
+      "kind": "crafting-recipe",
+      "name": "After Burner",
+      "source": {
+        "section": "Crafting",
+        "pdfPages": [
+          3
+        ],
+        "printedPages": []
+      },
+      "craftDc": 15,
+      "setup": "Lab"
+    },
+    {
+      "id": "drugs.craft.buffout",
+      "kind": "crafting-recipe",
+      "name": "Buffout",
+      "source": {
+        "section": "Crafting",
+        "pdfPages": [
+          3
+        ],
+        "printedPages": []
+      },
+      "craftDc": 20,
+      "setup": "Lab"
+    },
+    {
+      "id": "drugs.craft.healing-powder",
+      "kind": "crafting-recipe",
+      "name": "Healing Powder",
+      "source": {
+        "section": "Crafting",
+        "pdfPages": [
+          3
+        ],
+        "printedPages": []
+      },
+      "craftDc": 10,
+      "setup": "--"
+    },
+    {
+      "id": "drugs.craft.jet",
+      "kind": "crafting-recipe",
+      "name": "Jet",
+      "source": {
+        "section": "Crafting",
+        "pdfPages": [
+          3
+        ],
+        "printedPages": []
+      },
+      "craftDc": 15,
+      "setup": "Kit"
+    },
+    {
+      "id": "drugs.craft.mentats",
+      "kind": "crafting-recipe",
+      "name": "Mentats",
+      "source": {
+        "section": "Crafting",
+        "pdfPages": [
+          3
+        ],
+        "printedPages": []
+      },
+      "craftDc": 20,
+      "setup": "Lab"
+    },
+    {
+      "id": "drugs.craft.mutie",
+      "kind": "crafting-recipe",
+      "name": "Mutie",
+      "source": {
+        "section": "Crafting",
+        "pdfPages": [
+          3
+        ],
+        "printedPages": []
+      },
+      "craftDc": 20,
+      "setup": "Lab"
+    },
+    {
+      "id": "drugs.craft.psycho",
+      "kind": "crafting-recipe",
+      "name": "Psycho",
+      "source": {
+        "section": "Crafting",
+        "pdfPages": [
+          3
+        ],
+        "printedPages": []
+      },
+      "craftDc": 15,
+      "setup": "Kit"
+    },
+    {
+      "id": "drugs.craft.radaway",
+      "kind": "crafting-recipe",
+      "name": "Radaway",
+      "source": {
+        "section": "Crafting",
+        "pdfPages": [
+          3
+        ],
+        "printedPages": []
+      },
+      "craftDc": 15,
+      "setup": "Kit"
+    },
+    {
+      "id": "drugs.craft.rad-x",
+      "kind": "crafting-recipe",
+      "name": "RAD-X",
+      "source": {
+        "section": "Crafting",
+        "pdfPages": [
+          3
+        ],
+        "printedPages": []
+      },
+      "craftDc": 10,
+      "setup": "Lab"
+    },
+    {
+      "id": "drugs.craft.stimpack",
+      "kind": "crafting-recipe",
+      "name": "Stimpack",
+      "source": {
+        "section": "Crafting",
+        "pdfPages": [
+          3
+        ],
+        "printedPages": []
+      },
+      "craftDc": 15,
+      "setup": "Kit"
+    },
+    {
+      "id": "drugs.craft.super-stimpack",
+      "kind": "crafting-recipe",
+      "name": "Super Stimpack",
+      "source": {
+        "section": "Crafting",
+        "pdfPages": [
+          3
+        ],
+        "printedPages": []
+      },
+      "craftDc": 20,
+      "setup": "Lab"
+    },
+    {
+      "id": "drugs.craft.trama-pack",
+      "kind": "crafting-recipe",
+      "name": "Trama Pack",
+      "source": {
+        "section": "Crafting",
+        "pdfPages": [
+          3
+        ],
+        "printedPages": []
+      },
+      "craftDc": 20,
+      "setup": "Lab"
+    },
+    {
+      "id": "drugs.craft.voodoo",
+      "kind": "crafting-recipe",
+      "name": "Voodoo",
+      "source": {
+        "section": "Crafting",
+        "pdfPages": [
+          3
+        ],
+        "printedPages": []
+      },
+      "craftDc": 15,
+      "setup": "--"
+    },
+    {
+      "id": "drugs.craft.chamelion",
+      "kind": "crafting-recipe",
+      "name": "Chamelion",
+      "source": {
+        "section": "Crafting",
+        "pdfPages": [
+          3
+        ],
+        "printedPages": []
+      },
+      "craftDc": 20,
+      "setup": "Lab"
+    },
+    {
+      "id": "drugs.craft.cherry-mentates",
+      "kind": "crafting-recipe",
+      "name": "Cherry Mentates",
+      "source": {
+        "section": "Crafting",
+        "pdfPages": [
+          3
+        ],
+        "printedPages": []
+      },
+      "craftDc": 20,
+      "setup": "Lab"
+    },
+    {
+      "id": "drugs.craft.psychobuff",
+      "kind": "crafting-recipe",
+      "name": "Psychobuff",
+      "source": {
+        "section": "Crafting",
+        "pdfPages": [
+          3
+        ],
+        "printedPages": []
+      },
+      "craftDc": 25,
+      "setup": "Lab"
+    },
+    {
+      "id": "drugs.rule.crafting-tools",
+      "kind": "rule",
+      "name": "Chemistry lab and pharmaceutical kit",
+      "source": {
+        "section": "Crafting",
+        "pdfPages": [
+          3
+        ],
+        "printedPages": []
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "scope": {
+            "skill": "craft.pharmaceuticals"
+          },
+          "when": {
+            "ref": "craft.usesChemistryLab"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -4,
+          "scope": {
+            "skill": "craft.pharmaceuticals"
+          },
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "ref": "craft.usesChemistryLab"
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "ref": "craft.usesPharmaceuticalKit"
+                  }
+                ]
+              },
+              {
+                "op": "lt",
+                "args": [
+                  {
+                    "ref": "skill.craft.pharmaceuticals.ranks"
+                  },
+                  10
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "scope": "All 16 effect entries and 16 Craft DC/setup entries. Effect phase is supplied by the caller. Addiction checks and unresolved source readings remain explicit."
+  }
+}

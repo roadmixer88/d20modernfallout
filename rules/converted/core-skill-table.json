@@ -1,0 +1,850 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Table 2-4 skills reference and its notes. Individual skill check rules are outside this batch."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.table.skills",
+      "name": "Table 2-4: Skills",
+      "kind": "table",
+      "source": {
+        "section": "Table 2-4: Skills",
+        "pdfPages": [
+          47
+        ],
+        "printedPages": [
+          46
+        ]
+      },
+      "columns": [
+        "skill",
+        "ability",
+        "untrained",
+        "classSkills",
+        "action",
+        "armorPenaltyMarker",
+        "referToDescription"
+      ],
+      "rows": [
+        {
+          "skill": "Balance",
+          "ability": "Dex",
+          "untrained": true,
+          "classSkills": [
+            "fast-hero"
+          ],
+          "action": "Move",
+          "armorPenaltyMarker": true,
+          "referToDescription": false
+        },
+        {
+          "skill": "Bluff",
+          "ability": "Cha",
+          "untrained": true,
+          "classSkills": [
+            "charismatic-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Climb",
+          "ability": "Str",
+          "untrained": true,
+          "classSkills": [
+            "strong-hero",
+            "tough-hero"
+          ],
+          "action": "Full or move",
+          "armorPenaltyMarker": true,
+          "referToDescription": false
+        },
+        {
+          "skill": "Computer Use",
+          "ability": "Int",
+          "untrained": true,
+          "classSkills": [
+            "smart-hero"
+          ],
+          "action": "Full",
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Concentration",
+          "ability": "Con",
+          "untrained": true,
+          "classSkills": [
+            "tough-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Craft: Chemical",
+          "ability": "Int",
+          "untrained": false,
+          "classSkills": [
+            "smart-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Craft: Electronic",
+          "ability": "Int",
+          "untrained": false,
+          "classSkills": [
+            "smart-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Craft: Mechanical",
+          "ability": "Int",
+          "untrained": false,
+          "classSkills": [
+            "fast-hero",
+            "tough-hero",
+            "smart-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Craft: Pharmaceutical",
+          "ability": "Int",
+          "untrained": false,
+          "classSkills": [
+            "smart-hero",
+            "dedicated-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Craft: Structural",
+          "ability": "Int",
+          "untrained": true,
+          "classSkills": [
+            "strong-hero",
+            "tough-hero",
+            "smart-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Craft: Visual art",
+          "ability": "Int",
+          "untrained": true,
+          "classSkills": [
+            "smart-hero",
+            "dedicated-hero",
+            "charismatic-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Craft: Writing",
+          "ability": "Int",
+          "untrained": true,
+          "classSkills": [
+            "smart-hero",
+            "dedicated-hero",
+            "charismatic-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Decipher Script",
+          "ability": "Int",
+          "untrained": false,
+          "classSkills": [
+            "smart-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Demolitions",
+          "ability": "Int",
+          "untrained": false,
+          "classSkills": [
+            "smart-hero"
+          ],
+          "action": "Full",
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Diplomacy",
+          "ability": "Cha",
+          "untrained": true,
+          "classSkills": [
+            "charismatic-hero"
+          ],
+          "action": "Full",
+          "armorPenaltyMarker": false,
+          "referToDescription": false
+        },
+        {
+          "skill": "Disable Device",
+          "ability": "Int",
+          "untrained": false,
+          "classSkills": [
+            "smart-hero"
+          ],
+          "action": "Full",
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Disguise",
+          "ability": "Cha",
+          "untrained": true,
+          "classSkills": [
+            "charismatic-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Drive",
+          "ability": "Dex",
+          "untrained": true,
+          "classSkills": [
+            "fast-hero",
+            "tough-hero"
+          ],
+          "action": "Move",
+          "armorPenaltyMarker": false,
+          "referToDescription": false
+        },
+        {
+          "skill": "Escape Artist",
+          "ability": "Dex",
+          "untrained": true,
+          "classSkills": [
+            "fast-hero"
+          ],
+          "action": "Full",
+          "armorPenaltyMarker": true,
+          "referToDescription": true
+        },
+        {
+          "skill": "Forgery",
+          "ability": "Int",
+          "untrained": true,
+          "classSkills": [
+            "smart-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Gamble",
+          "ability": "Wis",
+          "untrained": true,
+          "classSkills": [
+            "dedicated-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Gather Information",
+          "ability": "Cha",
+          "untrained": true,
+          "classSkills": [
+            "charismatic-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Handle Animal",
+          "ability": "Cha",
+          "untrained": false,
+          "classSkills": [
+            "strong-hero",
+            "charismatic-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Hide",
+          "ability": "Dex",
+          "untrained": true,
+          "classSkills": [
+            "fast-hero"
+          ],
+          "action": "Attack",
+          "armorPenaltyMarker": true,
+          "referToDescription": false
+        },
+        {
+          "skill": "Intimidate",
+          "ability": "Cha",
+          "untrained": true,
+          "classSkills": [
+            "tough-hero",
+            "charismatic-hero"
+          ],
+          "action": "Full",
+          "armorPenaltyMarker": false,
+          "referToDescription": false
+        },
+        {
+          "skill": "Investigate",
+          "ability": "Int",
+          "untrained": false,
+          "classSkills": [
+            "smart-hero",
+            "dedicated-hero"
+          ],
+          "action": "Full",
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Jump",
+          "ability": "Str",
+          "untrained": true,
+          "classSkills": [
+            "strong-hero"
+          ],
+          "action": "Attack",
+          "armorPenaltyMarker": true,
+          "referToDescription": false
+        },
+        {
+          "skill": "Knowledge: Arcane lore",
+          "ability": "Int",
+          "untrained": false,
+          "classSkills": [
+            "smart-hero",
+            "dedicated-hero",
+            "charismatic-hero"
+          ],
+          "action": "React or full",
+          "armorPenaltyMarker": false,
+          "referToDescription": false
+        },
+        {
+          "skill": "Knowledge: Art",
+          "ability": "Int",
+          "untrained": false,
+          "classSkills": [
+            "smart-hero",
+            "dedicated-hero",
+            "charismatic-hero"
+          ],
+          "action": "React or full",
+          "armorPenaltyMarker": false,
+          "referToDescription": false
+        },
+        {
+          "skill": "Knowledge: Behavioral sciences",
+          "ability": "Int",
+          "untrained": false,
+          "classSkills": [
+            "smart-hero",
+            "dedicated-hero",
+            "charismatic-hero"
+          ],
+          "action": "React or full",
+          "armorPenaltyMarker": false,
+          "referToDescription": false
+        },
+        {
+          "skill": "Knowledge: Business",
+          "ability": "Int",
+          "untrained": false,
+          "classSkills": [
+            "smart-hero",
+            "dedicated-hero",
+            "charismatic-hero"
+          ],
+          "action": "React or full",
+          "armorPenaltyMarker": false,
+          "referToDescription": false
+        },
+        {
+          "skill": "Knowledge: Civics",
+          "ability": "Int",
+          "untrained": false,
+          "classSkills": [
+            "smart-hero",
+            "dedicated-hero",
+            "charismatic-hero"
+          ],
+          "action": "React or full",
+          "armorPenaltyMarker": false,
+          "referToDescription": false
+        },
+        {
+          "skill": "Knowledge: Current events",
+          "ability": "Int",
+          "untrained": false,
+          "classSkills": [
+            "strong-hero",
+            "fast-hero",
+            "tough-hero",
+            "smart-hero",
+            "dedicated-hero",
+            "charismatic-hero"
+          ],
+          "action": "React or full",
+          "armorPenaltyMarker": false,
+          "referToDescription": false
+        },
+        {
+          "skill": "Knowledge: Earth and life sciences",
+          "ability": "Int",
+          "untrained": false,
+          "classSkills": [
+            "smart-hero",
+            "dedicated-hero"
+          ],
+          "action": "React or full",
+          "armorPenaltyMarker": false,
+          "referToDescription": false
+        },
+        {
+          "skill": "Knowledge: History",
+          "ability": "Int",
+          "untrained": false,
+          "classSkills": [
+            "smart-hero",
+            "dedicated-hero"
+          ],
+          "action": "React or full",
+          "armorPenaltyMarker": false,
+          "referToDescription": false
+        },
+        {
+          "skill": "Knowledge: Physical sciences",
+          "ability": "Int",
+          "untrained": false,
+          "classSkills": [
+            "smart-hero",
+            "dedicated-hero"
+          ],
+          "action": "React or full",
+          "armorPenaltyMarker": false,
+          "referToDescription": false
+        },
+        {
+          "skill": "Knowledge: Popular culture",
+          "ability": "Int",
+          "untrained": false,
+          "classSkills": [
+            "strong-hero",
+            "fast-hero",
+            "tough-hero",
+            "smart-hero",
+            "dedicated-hero",
+            "charismatic-hero"
+          ],
+          "action": "React or full",
+          "armorPenaltyMarker": false,
+          "referToDescription": false
+        },
+        {
+          "skill": "Knowledge: Streetwise",
+          "ability": "Int",
+          "untrained": false,
+          "classSkills": [
+            "strong-hero",
+            "fast-hero",
+            "tough-hero",
+            "smart-hero",
+            "dedicated-hero",
+            "charismatic-hero"
+          ],
+          "action": "React or full",
+          "armorPenaltyMarker": false,
+          "referToDescription": false
+        },
+        {
+          "skill": "Knowledge: Tactics",
+          "ability": "Int",
+          "untrained": false,
+          "classSkills": [
+            "strong-hero",
+            "smart-hero",
+            "dedicated-hero"
+          ],
+          "action": "React or full",
+          "armorPenaltyMarker": false,
+          "referToDescription": false
+        },
+        {
+          "skill": "Knowledge: Technology",
+          "ability": "Int",
+          "untrained": false,
+          "classSkills": [
+            "smart-hero",
+            "dedicated-hero"
+          ],
+          "action": "React or full",
+          "armorPenaltyMarker": false,
+          "referToDescription": false
+        },
+        {
+          "skill": "Knowledge: Theology and philosophy",
+          "ability": "Int",
+          "untrained": false,
+          "classSkills": [
+            "smart-hero",
+            "dedicated-hero",
+            "charismatic-hero"
+          ],
+          "action": "React or full",
+          "armorPenaltyMarker": false,
+          "referToDescription": false
+        },
+        {
+          "skill": "Listen",
+          "ability": "Wis",
+          "untrained": true,
+          "classSkills": [
+            "dedicated-hero"
+          ],
+          "action": "React or move",
+          "armorPenaltyMarker": false,
+          "referToDescription": false
+        },
+        {
+          "skill": "Move Silently",
+          "ability": "Dex",
+          "untrained": true,
+          "classSkills": [
+            "fast-hero"
+          ],
+          "action": "Move",
+          "armorPenaltyMarker": true,
+          "referToDescription": false
+        },
+        {
+          "skill": "Navigate",
+          "ability": "Int",
+          "untrained": true,
+          "classSkills": [
+            "smart-hero"
+          ],
+          "action": "Full",
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Perform: Act",
+          "ability": "Cha",
+          "untrained": true,
+          "classSkills": [
+            "charismatic-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Perform: Dance",
+          "ability": "Cha",
+          "untrained": true,
+          "classSkills": [
+            "charismatic-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Perform: Keyboards",
+          "ability": "Cha",
+          "untrained": true,
+          "classSkills": [
+            "charismatic-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Perform: Percussion instruments",
+          "ability": "Cha",
+          "untrained": true,
+          "classSkills": [
+            "charismatic-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Perform: Sing",
+          "ability": "Cha",
+          "untrained": true,
+          "classSkills": [
+            "charismatic-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Perform: Stand-up",
+          "ability": "Cha",
+          "untrained": true,
+          "classSkills": [
+            "charismatic-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Perform: Stringed instruments",
+          "ability": "Cha",
+          "untrained": true,
+          "classSkills": [
+            "charismatic-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Perform: Wind instruments",
+          "ability": "Cha",
+          "untrained": true,
+          "classSkills": [
+            "charismatic-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Pilot",
+          "ability": "Dex",
+          "untrained": false,
+          "classSkills": [
+            "fast-hero"
+          ],
+          "action": "Move",
+          "armorPenaltyMarker": false,
+          "referToDescription": false
+        },
+        {
+          "skill": "Profession",
+          "ability": "Wis",
+          "untrained": true,
+          "classSkills": [
+            "strong-hero",
+            "fast-hero",
+            "tough-hero",
+            "smart-hero",
+            "dedicated-hero",
+            "charismatic-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Read/Write Language",
+          "ability": null,
+          "untrained": false,
+          "classSkills": [
+            "strong-hero",
+            "fast-hero",
+            "tough-hero",
+            "smart-hero",
+            "dedicated-hero",
+            "charismatic-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": false
+        },
+        {
+          "skill": "Repair",
+          "ability": "Int",
+          "untrained": false,
+          "classSkills": [
+            "strong-hero",
+            "smart-hero"
+          ],
+          "action": "Full",
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Research",
+          "ability": "Int",
+          "untrained": true,
+          "classSkills": [
+            "smart-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Ride",
+          "ability": "Dex",
+          "untrained": true,
+          "classSkills": [
+            "fast-hero",
+            "tough-hero"
+          ],
+          "action": "Move",
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Search",
+          "ability": "Int",
+          "untrained": true,
+          "classSkills": [
+            "smart-hero"
+          ],
+          "action": "Full",
+          "armorPenaltyMarker": false,
+          "referToDescription": false
+        },
+        {
+          "skill": "Sense Motive",
+          "ability": "Wis",
+          "untrained": true,
+          "classSkills": [
+            "dedicated-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Sleight of Hand",
+          "ability": "Dex",
+          "untrained": false,
+          "classSkills": [
+            "fast-hero"
+          ],
+          "action": "Attack",
+          "armorPenaltyMarker": false,
+          "referToDescription": false
+        },
+        {
+          "skill": "Speak Language",
+          "ability": null,
+          "untrained": false,
+          "classSkills": [
+            "strong-hero",
+            "fast-hero",
+            "tough-hero",
+            "smart-hero",
+            "dedicated-hero",
+            "charismatic-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": false
+        },
+        {
+          "skill": "Spot",
+          "ability": "Wis",
+          "untrained": true,
+          "classSkills": [
+            "tough-hero",
+            "dedicated-hero"
+          ],
+          "action": "React or full",
+          "armorPenaltyMarker": false,
+          "referToDescription": false
+        },
+        {
+          "skill": "Survival",
+          "ability": "Wis",
+          "untrained": true,
+          "classSkills": [
+            "tough-hero",
+            "dedicated-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Swim",
+          "ability": "Str",
+          "untrained": true,
+          "classSkills": [
+            "strong-hero"
+          ],
+          "action": "Move or full",
+          "armorPenaltyMarker": false,
+          "referToDescription": false
+        },
+        {
+          "skill": "Treat Injury",
+          "ability": "Wis",
+          "untrained": true,
+          "classSkills": [
+            "dedicated-hero"
+          ],
+          "action": null,
+          "armorPenaltyMarker": false,
+          "referToDescription": true
+        },
+        {
+          "skill": "Tumble",
+          "ability": "Dex",
+          "untrained": false,
+          "classSkills": [
+            "fast-hero"
+          ],
+          "action": "React or move",
+          "armorPenaltyMarker": true,
+          "referToDescription": false
+        }
+      ],
+      "notes": [
+        "C denotes class skill. X denotes cross-class skill. Armor penalty applies where marked. Some actions require consulting the skill entry.",
+        "Use specific skill text for an individual check when it differs from this summary table.",
+        "Table 2-4 and the Dedicated Hero class description both list Knowledge (art) as a class skill (PDF pages 47 and 28)."
+      ]
+    }
+  ]
+}

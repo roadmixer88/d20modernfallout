@@ -1,0 +1,1323 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Even More Modern web enhancement equipment and vehicle PC game rules, physical PDF pages 389–393 through the aircraft before Additional Spells."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.table.web-additional-ammunition",
+      "kind": "table",
+      "name": "Additional ammunition",
+      "source": {
+        "section": "Even More Modern / Additional ammunition",
+        "pdfPages": [
+          390
+        ],
+        "printedPages": [
+          3
+        ]
+      },
+      "columns": [
+        "ammunition",
+        "quantity",
+        "purchaseDc"
+      ],
+      "rows": [
+        {
+          "ammunition": "RPG-7",
+          "quantity": 4,
+          "purchaseDc": 17
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.table.web-additional-heavy-weapons",
+      "kind": "table",
+      "name": "Additional heavy weapons",
+      "source": {
+        "section": "Even More Modern / Additional heavy weapons",
+        "pdfPages": [
+          390
+        ],
+        "printedPages": [
+          3
+        ]
+      },
+      "columns": [
+        "weapon",
+        "damage",
+        "critical",
+        "damageType",
+        "rangeIncrementFt",
+        "rof",
+        "magazine",
+        "size",
+        "weightLb",
+        "purchaseDc",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "weapon": "RPG-7",
+          "damage": "6d6*",
+          "critical": null,
+          "damageType": null,
+          "rangeIncrementFt": 100,
+          "rof": 1,
+          "magazine": "1 internal",
+          "size": "Large",
+          "weightLb": 18,
+          "purchaseDc": 12,
+          "restriction": "Military (+3)"
+        }
+      ],
+      "notes": [
+        "* Special damage follows the item’s game rules."
+      ]
+    },
+    {
+      "id": "core.table.web-additional-explosives",
+      "kind": "table",
+      "name": "Additional explosives",
+      "source": {
+        "section": "Even More Modern / Additional explosives",
+        "pdfPages": [
+          390
+        ],
+        "printedPages": [
+          3
+        ]
+      },
+      "columns": [
+        "weapon",
+        "damage",
+        "burstRadiusFt",
+        "reflexDc",
+        "rangeIncrementFt",
+        "size",
+        "weightLb",
+        "purchaseDc",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "weapon": "Claymore Mine",
+          "damage": "6d6*",
+          "burstRadiusFt": 40,
+          "reflexDc": 16,
+          "rangeIncrementFt": null,
+          "size": "Small",
+          "weightLb": 2,
+          "purchaseDc": 15,
+          "restriction": "Military (+3)"
+        },
+        {
+          "weapon": "Flash-Bang Grenade",
+          "damage": "—*",
+          "burstRadiusFt": 15,
+          "reflexDc": "—*",
+          "rangeIncrementFt": 10,
+          "size": "Tiny",
+          "weightLb": 1,
+          "purchaseDc": 14,
+          "restriction": "Restricted (+3)"
+        }
+      ],
+      "notes": [
+        "* Special damage or effect follows the item’s game rules. The Flash-Bang lists Restricted (+3), whereas Core Table 4-1 gives +2 for Restricted. The appendix’s printed value is preserved."
+      ]
+    },
+    {
+      "id": "core.rule.web-rpg-7",
+      "kind": "rule",
+      "name": "RPG-7",
+      "source": {
+        "section": "Even More Modern / RPG-7",
+        "pdfPages": [
+          389,
+          390
+        ],
+        "printedPages": [
+          2,
+          3
+        ]
+      },
+      "effects": [],
+      "proficiency": {
+        "name": "Exotic Firearms Proficiency",
+        "selection": "rocket launchers"
+      },
+      "damage": "6d6",
+      "radiusFt": 10,
+      "minimumRangeFt": 30,
+      "save": {
+        "type": "reflex",
+        "dc": 16,
+        "success": "half"
+      },
+      "directObjectHardnessBypass": 10
+    },
+    {
+      "id": "core.rule.web-claymore",
+      "kind": "rule",
+      "name": "Claymore Mine",
+      "source": {
+        "section": "Even More Modern / Claymore Mine",
+        "pdfPages": [
+          390
+        ],
+        "printedPages": [
+          3
+        ]
+      },
+      "effects": [],
+      "damageByArea": {
+        "cone": "6d6",
+        "radiusOutsideCone": "2d6"
+      },
+      "radiusFt": 40,
+      "save": {
+        "type": "reflex",
+        "dc": 16,
+        "success": "half"
+      },
+      "purchaseQuantity": 2
+    },
+    {
+      "id": "core.rule.web-flash-bang",
+      "kind": "rule",
+      "name": "Flash-Bang Grenade",
+      "source": {
+        "section": "Even More Modern / Flash-Bang Grenade",
+        "pdfPages": [
+          390
+        ],
+        "printedPages": [
+          3
+        ]
+      },
+      "effects": [],
+      "radiusFt": 15,
+      "save": {
+        "type": "fortitude",
+        "dc": 16,
+        "failure": {
+          "condition": "dazed",
+          "rounds": "1d6"
+        }
+      },
+      "purchaseQuantity": 6,
+      "manualResolution": [
+        {
+          "condition": "Purchase restriction modifier",
+          "reason": "Appendix lists Restricted +3, and Core Table 4-1 lists Restricted +2."
+        }
+      ]
+    },
+    {
+      "id": "core.table.web-surveillance-gear",
+      "kind": "table",
+      "name": "Additional general equipment · Surveillance gear",
+      "source": {
+        "section": "Even More Modern / Additional general equipment · Surveillance gear",
+        "pdfPages": [
+          391
+        ],
+        "printedPages": [
+          4
+        ]
+      },
+      "columns": [
+        "item",
+        "size",
+        "weightLb",
+        "purchaseDc",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "item": "Concealable camera",
+          "size": "Diminutive",
+          "weightLb": 0.5,
+          "purchaseDc": 14,
+          "restriction": null
+        },
+        {
+          "item": "Concealable microphone",
+          "size": "Fine",
+          "weightLb": null,
+          "purchaseDc": 15,
+          "restriction": null
+        },
+        {
+          "item": "Concealable video camera",
+          "size": "Diminutive",
+          "weightLb": 0.5,
+          "purchaseDc": 13,
+          "restriction": null
+        },
+        {
+          "item": "Explosives detector",
+          "size": "Tiny",
+          "weightLb": 3,
+          "purchaseDc": 20,
+          "restriction": null
+        },
+        {
+          "item": "Laser microphone",
+          "size": "Tiny",
+          "weightLb": 2,
+          "purchaseDc": 21,
+          "restriction": null
+        },
+        {
+          "item": "Night-vision imager",
+          "size": "Tiny",
+          "weightLb": 2,
+          "purchaseDc": 22,
+          "restriction": null
+        },
+        {
+          "item": "Parabolic microphone",
+          "size": "Tiny",
+          "weightLb": 3,
+          "purchaseDc": 14,
+          "restriction": null
+        },
+        {
+          "item": "Snake-eye lens",
+          "size": "Diminutive",
+          "weightLb": 0.5,
+          "purchaseDc": 14,
+          "restriction": null
+        },
+        {
+          "item": "Transistor detector",
+          "size": "Tiny",
+          "weightLb": 2,
+          "purchaseDc": 21,
+          "restriction": null
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.rule.web-explosives-detector",
+      "kind": "rule",
+      "name": "Explosives Detector",
+      "source": {
+        "section": "Even More Modern / Explosives Detector",
+        "pdfPages": [
+          390,
+          391
+        ],
+        "printedPages": [
+          3,
+          4
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.search.check",
+          "value": 10,
+          "bonusType": "equipment",
+          "when": {
+            "ref": "search.targetIsExplosive"
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.rule.web-transistor-detector",
+      "kind": "rule",
+      "name": "Transistor Detector",
+      "source": {
+        "section": "Even More Modern / Transistor Detector",
+        "pdfPages": [
+          390,
+          391
+        ],
+        "printedPages": [
+          3,
+          4
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.search.check",
+          "value": 10,
+          "bonusType": "equipment",
+          "when": {
+            "ref": "search.targetHasElectronicTransmitter"
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.rule.web-parabolic-microphone",
+      "kind": "rule",
+      "name": "Parabolic Microphone",
+      "source": {
+        "section": "Even More Modern / Parabolic Microphone",
+        "pdfPages": [
+          390,
+          391
+        ],
+        "printedPages": [
+          3,
+          4
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "skill.listen.distanceIncrementFeet",
+          "value": 100,
+          "when": {
+            "ref": "microphone.hasClearLineOfSight"
+          }
+        }
+      ],
+      "penaltyPerIncrement": -1
+    },
+    {
+      "id": "core.rule.web-concealable-video-camera",
+      "kind": "rule",
+      "name": "Concealable Video Camera",
+      "source": {
+        "section": "Even More Modern / Concealable Video Camera",
+        "pdfPages": [
+          390,
+          391
+        ],
+        "printedPages": [
+          3,
+          4
+        ]
+      },
+      "effects": [],
+      "skillCheck": {
+        "skill": "craft.electronic",
+        "dc": 10
+      }
+    },
+    {
+      "id": "core.table.web-professional-equipment",
+      "kind": "table",
+      "name": "Additional general equipment · Professional equipment",
+      "source": {
+        "section": "Even More Modern / Additional general equipment · Professional equipment",
+        "pdfPages": [
+          391
+        ],
+        "printedPages": [
+          4
+        ]
+      },
+      "columns": [
+        "item",
+        "size",
+        "weightLb",
+        "purchaseDc",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "item": "Camouflage compact",
+          "size": "Diminutive",
+          "weightLb": null,
+          "purchaseDc": 3,
+          "restriction": null
+        },
+        {
+          "item": "Scuba diving gear",
+          "size": "Small",
+          "weightLb": 25,
+          "purchaseDc": 17,
+          "restriction": null
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.table.web-accessory",
+      "kind": "table",
+      "name": "Additional general equipment · Weapon accessory",
+      "source": {
+        "section": "Even More Modern / Additional general equipment · Weapon accessory",
+        "pdfPages": [
+          391
+        ],
+        "printedPages": [
+          4
+        ]
+      },
+      "columns": [
+        "item",
+        "size",
+        "weightLb",
+        "purchaseDc",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "item": "Booby trap kit",
+          "size": "Diminutive",
+          "weightLb": null,
+          "purchaseDc": 4,
+          "restriction": null
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.rule.web-camouflage-compact",
+      "kind": "rule",
+      "name": "Camouflage Compact",
+      "source": {
+        "section": "Even More Modern / Camouflage Compact",
+        "pdfPages": [
+          391
+        ],
+        "printedPages": [
+          4
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "skill.hide.matchingFatiguesBonus",
+          "value": 4,
+          "when": {
+            "ref": "character.wearsMatchingFatiguesAndCamouflage"
+          }
+        }
+      ],
+      "applications": 10
+    },
+    {
+      "id": "core.rule.web-scuba-diving-gear",
+      "kind": "rule",
+      "name": "Scuba Diving Gear",
+      "source": {
+        "section": "Even More Modern / Scuba Diving Gear",
+        "pdfPages": [
+          391
+        ],
+        "printedPages": [
+          4
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.dexterity.check",
+          "value": {
+            "op": "if",
+            "args": [
+              {
+                "ref": "character.isInWater"
+              },
+              -2,
+              -4
+            ]
+          },
+          "when": {
+            "ref": "character.wearsScubaGear"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": {
+            "op": "if",
+            "args": [
+              {
+                "ref": "character.isInWater"
+              },
+              -2,
+              -4
+            ]
+          },
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "ref": "character.wearsScubaGear"
+              },
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "ref": "skill.keyAbility"
+                  },
+                  "dexterity"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.total",
+          "value": {
+            "op": "if",
+            "args": [
+              {
+                "ref": "character.isInWater"
+              },
+              -2,
+              -4
+            ]
+          },
+          "when": {
+            "ref": "character.wearsScubaGear"
+          }
+        },
+        {
+          "op": "set",
+          "target": "movement.speed.multiplier",
+          "value": 0.25,
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "ref": "character.wearsScubaFins"
+              },
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "ref": "character.isInWater"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "donOrRemoveMinutes": 5,
+      "maximumMinutesByDepthFt": {
+        "30": 60,
+        "60": 30,
+        "90": 15
+      }
+    },
+    {
+      "id": "core.table.web-additional-vehicles-motorcycles",
+      "kind": "table",
+      "name": "Additional vehicles · Civilian motorcycles",
+      "source": {
+        "section": "Even More Modern / Additional vehicles · Civilian motorcycles",
+        "pdfPages": [
+          392
+        ],
+        "printedPages": [
+          5
+        ]
+      },
+      "columns": [
+        "name",
+        "crew",
+        "passengers",
+        "cargoLb",
+        "initiative",
+        "maneuver",
+        "topSpeed",
+        "topSpeedChase",
+        "defense",
+        "hardness",
+        "hp",
+        "size",
+        "purchaseDc",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Harley Davidson FLHTPI Electra Glide",
+          "crew": 1,
+          "passengers": 0,
+          "cargoLb": 40,
+          "initiative": -1,
+          "maneuver": 1,
+          "topSpeed": 176,
+          "topSpeedChase": 18,
+          "defense": 9,
+          "hardness": 5,
+          "hp": 20,
+          "size": "L",
+          "purchaseDc": 28,
+          "restriction": "Licensed (+1)"
+        },
+        {
+          "name": "Kawasaki Ninja ZX-9R",
+          "crew": 1,
+          "passengers": 1,
+          "cargoLb": 0,
+          "initiative": 0,
+          "maneuver": 3,
+          "topSpeed": 317,
+          "topSpeedChase": 32,
+          "defense": 10,
+          "hardness": 5,
+          "hp": 18,
+          "size": "M",
+          "purchaseDc": 26,
+          "restriction": "Licensed (+1)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.table.web-additional-vehicles-trucks",
+      "kind": "table",
+      "name": "Additional vehicles · Civilian trucks",
+      "source": {
+        "section": "Even More Modern / Additional vehicles · Civilian trucks",
+        "pdfPages": [
+          392
+        ],
+        "printedPages": [
+          5
+        ]
+      },
+      "columns": [
+        "name",
+        "crew",
+        "passengers",
+        "cargoLb",
+        "initiative",
+        "maneuver",
+        "topSpeed",
+        "topSpeedChase",
+        "defense",
+        "hardness",
+        "hp",
+        "size",
+        "purchaseDc",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Jeep Grand Cherokee Laredo",
+          "crew": 1,
+          "passengers": 4,
+          "cargoLb": 250,
+          "initiative": -2,
+          "maneuver": -2,
+          "topSpeed": 194,
+          "topSpeedChase": 19,
+          "defense": 8,
+          "hardness": 5,
+          "hp": 34,
+          "size": "H",
+          "purchaseDc": 30,
+          "restriction": "Licensed (+1)"
+        },
+        {
+          "name": "Jeep Wrangler Sport",
+          "crew": 1,
+          "passengers": 3,
+          "cargoLb": 200,
+          "initiative": -1,
+          "maneuver": -1,
+          "topSpeed": 176,
+          "topSpeedChase": 18,
+          "defense": 9,
+          "hardness": 5,
+          "hp": 32,
+          "size": "L",
+          "purchaseDc": 29,
+          "restriction": "Licensed (+1)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.table.web-additional-vehicles-water",
+      "kind": "table",
+      "name": "Additional vehicles · Civilian water vehicles",
+      "source": {
+        "section": "Even More Modern / Additional vehicles · Civilian water vehicles",
+        "pdfPages": [
+          392
+        ],
+        "printedPages": [
+          5
+        ]
+      },
+      "columns": [
+        "name",
+        "crew",
+        "passengers",
+        "cargoLb",
+        "initiative",
+        "maneuver",
+        "topSpeed",
+        "topSpeedChase",
+        "defense",
+        "hardness",
+        "hp",
+        "size",
+        "purchaseDc",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Wellcraft Scarab 38 AVS",
+          "crew": 1,
+          "passengers": 3,
+          "cargoLb": 1000,
+          "initiative": -4,
+          "maneuver": -4,
+          "topSpeed": 141,
+          "topSpeedChase": 14,
+          "defense": 6,
+          "hardness": 5,
+          "hp": 42,
+          "size": "G",
+          "purchaseDc": 45,
+          "restriction": "Licensed (+1)"
+        },
+        {
+          "name": "Zodiac Touring S Mk2",
+          "crew": 1,
+          "passengers": 6,
+          "cargoLb": 450,
+          "initiative": -1,
+          "maneuver": 0,
+          "topSpeed": 62,
+          "topSpeedChase": 6,
+          "defense": 9,
+          "hardness": 0,
+          "hp": 8,
+          "size": "L",
+          "purchaseDc": 23,
+          "restriction": "Licensed (+1)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.table.web-additional-vehicles-other-civilian",
+      "kind": "table",
+      "name": "Additional vehicles · Other civilian vehicles",
+      "source": {
+        "section": "Even More Modern / Additional vehicles · Other civilian vehicles",
+        "pdfPages": [
+          392
+        ],
+        "printedPages": [
+          5
+        ]
+      },
+      "columns": [
+        "name",
+        "crew",
+        "passengers",
+        "cargoLb",
+        "initiative",
+        "maneuver",
+        "topSpeed",
+        "topSpeedChase",
+        "defense",
+        "hardness",
+        "hp",
+        "size",
+        "purchaseDc",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Bluebird Conventional",
+          "crew": 1,
+          "passengers": 77,
+          "cargoLb": 0,
+          "initiative": -4,
+          "maneuver": -4,
+          "topSpeed": 120,
+          "topSpeedChase": 12,
+          "defense": 6,
+          "hardness": 5,
+          "hp": 52,
+          "size": "G",
+          "purchaseDc": 36,
+          "restriction": "Licensed (+1)"
+        },
+        {
+          "name": "MCI D4500 Motor Coach",
+          "crew": 1,
+          "passengers": 55,
+          "cargoLb": 1500,
+          "initiative": -4,
+          "maneuver": -4,
+          "topSpeed": 150,
+          "topSpeedChase": 15,
+          "defense": 6,
+          "hardness": 5,
+          "hp": 52,
+          "size": "G",
+          "purchaseDc": 38,
+          "restriction": "Licensed (+1)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.table.web-additional-vehicles-military-aircraft",
+      "kind": "table",
+      "name": "Additional vehicles · Military aircraft",
+      "source": {
+        "section": "Even More Modern / Additional vehicles · Military aircraft",
+        "pdfPages": [
+          393
+        ],
+        "printedPages": [
+          6
+        ]
+      },
+      "columns": [
+        "name",
+        "crew",
+        "passengers",
+        "cargoLb",
+        "initiative",
+        "maneuver",
+        "topSpeed",
+        "topSpeedChase",
+        "defense",
+        "hardness",
+        "hp",
+        "size",
+        "purchaseDc",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "Mi-8 Hip",
+          "crew": 3,
+          "passengers": 24,
+          "cargoLb": 6600,
+          "initiative": -4,
+          "maneuver": -4,
+          "topSpeed": 211,
+          "topSpeedChase": 21,
+          "defense": 6,
+          "hardness": 5,
+          "hp": 46,
+          "size": "G",
+          "purchaseDc": 42,
+          "restriction": "Licensed (+1)"
+        },
+        {
+          "name": "V22 Osprey",
+          "crew": 2,
+          "passengers": 24,
+          "cargoLb": 4000,
+          "initiative": -4,
+          "maneuver": -4,
+          "topSpeed": 484,
+          "topSpeedChase": 48,
+          "defense": 6,
+          "hardness": 5,
+          "hp": 52,
+          "size": "G",
+          "purchaseDc": 57,
+          "restriction": "Military (+3)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.vehicle.web-electra-glide",
+      "name": "Harley Davidson FLHTPI Electra Glide",
+      "kind": "vehicle",
+      "source": {
+        "section": "Even More Modern / Harley Davidson FLHTPI Electra Glide",
+        "pdfPages": [
+          391,
+          392
+        ],
+        "printedPages": [
+          4,
+          5
+        ]
+      },
+      "vehicleStatBlock": {
+        "Crew": 1,
+        "Passengers": 0,
+        "Cargo lb": 40,
+        "Initiative": -1,
+        "Maneuver": 1,
+        "Top speed": 176,
+        "Top speed chase": 18,
+        "Defense": 9,
+        "Hardness": 5,
+        "HP": 20,
+        "Size": "L",
+        "Purchase DC": 28,
+        "Restriction": "Licensed (+1)"
+      },
+      "grid": {
+        "width": 1,
+        "length": 2
+      },
+      "cover": {}
+    },
+    {
+      "id": "core.vehicle.web-ninja-zx-9r",
+      "name": "Kawasaki Ninja ZX-9R",
+      "kind": "vehicle",
+      "source": {
+        "section": "Even More Modern / Kawasaki Ninja ZX-9R",
+        "pdfPages": [
+          391,
+          392
+        ],
+        "printedPages": [
+          4,
+          5
+        ]
+      },
+      "vehicleStatBlock": {
+        "Crew": 1,
+        "Passengers": 1,
+        "Cargo lb": 0,
+        "Initiative": 0,
+        "Maneuver": 3,
+        "Top speed": 317,
+        "Top speed chase": 32,
+        "Defense": 10,
+        "Hardness": 5,
+        "HP": 18,
+        "Size": "M",
+        "Purchase DC": 26,
+        "Restriction": "Licensed (+1)"
+      },
+      "grid": {
+        "width": 1,
+        "length": 2
+      },
+      "cover": {}
+    },
+    {
+      "id": "core.vehicle.web-grand-cherokee",
+      "name": "Jeep Grand Cherokee Laredo",
+      "kind": "vehicle",
+      "source": {
+        "section": "Even More Modern / Jeep Grand Cherokee Laredo",
+        "pdfPages": [
+          391,
+          392
+        ],
+        "printedPages": [
+          4,
+          5
+        ]
+      },
+      "vehicleStatBlock": {
+        "Crew": 1,
+        "Passengers": 4,
+        "Cargo lb": 250,
+        "Initiative": -2,
+        "Maneuver": -2,
+        "Top speed": 194,
+        "Top speed chase": 19,
+        "Defense": 8,
+        "Hardness": 5,
+        "HP": 34,
+        "Size": "H",
+        "Purchase DC": 30,
+        "Restriction": "Licensed (+1)"
+      },
+      "grid": {
+        "width": 2,
+        "length": 4
+      },
+      "cover": {}
+    },
+    {
+      "id": "core.vehicle.web-wrangler-sport",
+      "name": "Jeep Wrangler Sport",
+      "kind": "vehicle",
+      "source": {
+        "section": "Even More Modern / Jeep Wrangler Sport",
+        "pdfPages": [
+          391,
+          392
+        ],
+        "printedPages": [
+          4,
+          5
+        ]
+      },
+      "vehicleStatBlock": {
+        "Crew": 1,
+        "Passengers": 3,
+        "Cargo lb": 200,
+        "Initiative": -1,
+        "Maneuver": -1,
+        "Top speed": 176,
+        "Top speed chase": 18,
+        "Defense": 9,
+        "Hardness": 5,
+        "HP": 32,
+        "Size": "L",
+        "Purchase DC": 29,
+        "Restriction": "Licensed (+1)"
+      },
+      "grid": {
+        "width": 2,
+        "length": 3
+      },
+      "cover": {
+        "crew": 0.25,
+        "passengers": 0.25
+      }
+    },
+    {
+      "id": "core.vehicle.web-wellcraft-scarab",
+      "name": "Wellcraft Scarab 38 AVS",
+      "kind": "vehicle",
+      "source": {
+        "section": "Even More Modern / Wellcraft Scarab 38 AVS",
+        "pdfPages": [
+          391,
+          392
+        ],
+        "printedPages": [
+          4,
+          5
+        ]
+      },
+      "vehicleStatBlock": {
+        "Crew": 1,
+        "Passengers": 3,
+        "Cargo lb": 1000,
+        "Initiative": -4,
+        "Maneuver": -4,
+        "Top speed": 141,
+        "Top speed chase": 14,
+        "Defense": 6,
+        "Hardness": 5,
+        "HP": 42,
+        "Size": "G",
+        "Purchase DC": 45,
+        "Restriction": "Licensed (+1)"
+      },
+      "grid": {
+        "width": 2,
+        "length": 8
+      },
+      "cover": {
+        "cockpit": 0.5,
+        "belowDecks": 1,
+        "deck": 0
+      }
+    },
+    {
+      "id": "core.vehicle.web-zodiac-mk2",
+      "name": "Zodiac Touring S Mk2",
+      "kind": "vehicle",
+      "source": {
+        "section": "Even More Modern / Zodiac Touring S Mk2",
+        "pdfPages": [
+          391,
+          392
+        ],
+        "printedPages": [
+          4,
+          5
+        ]
+      },
+      "vehicleStatBlock": {
+        "Crew": 1,
+        "Passengers": 6,
+        "Cargo lb": 450,
+        "Initiative": -1,
+        "Maneuver": 0,
+        "Top speed": 62,
+        "Top speed chase": 6,
+        "Defense": 9,
+        "Hardness": 0,
+        "HP": 8,
+        "Size": "L",
+        "Purchase DC": 23,
+        "Restriction": "Licensed (+1)"
+      },
+      "grid": {
+        "width": 2,
+        "length": 3
+      },
+      "cover": {
+        "crew": 0,
+        "passengers": 0
+      }
+    },
+    {
+      "id": "core.vehicle.web-bluebird-conventional",
+      "name": "Bluebird Conventional",
+      "kind": "vehicle",
+      "source": {
+        "section": "Even More Modern / Bluebird Conventional",
+        "pdfPages": [
+          392
+        ],
+        "printedPages": [
+          5
+        ]
+      },
+      "vehicleStatBlock": {
+        "Crew": 1,
+        "Passengers": 77,
+        "Cargo lb": 0,
+        "Initiative": -4,
+        "Maneuver": -4,
+        "Top speed": 120,
+        "Top speed chase": 12,
+        "Defense": 6,
+        "Hardness": 5,
+        "HP": 52,
+        "Size": "G",
+        "Purchase DC": 36,
+        "Restriction": "Licensed (+1)"
+      },
+      "grid": {
+        "width": 2,
+        "length": 8
+      },
+      "cover": {
+        "crew": 0.75,
+        "passengers": 0.75
+      }
+    },
+    {
+      "id": "core.vehicle.web-d4500-coach",
+      "name": "MCI D4500 Motor Coach",
+      "kind": "vehicle",
+      "source": {
+        "section": "Even More Modern / MCI D4500 Motor Coach",
+        "pdfPages": [
+          392
+        ],
+        "printedPages": [
+          5
+        ]
+      },
+      "vehicleStatBlock": {
+        "Crew": 1,
+        "Passengers": 55,
+        "Cargo lb": 1500,
+        "Initiative": -4,
+        "Maneuver": -4,
+        "Top speed": 150,
+        "Top speed chase": 15,
+        "Defense": 6,
+        "Hardness": 5,
+        "HP": 52,
+        "Size": "G",
+        "Purchase DC": 38,
+        "Restriction": "Licensed (+1)"
+      },
+      "grid": {
+        "width": 2,
+        "length": 8
+      },
+      "cover": {
+        "crew": 0.75,
+        "passengers": 0.75
+      }
+    },
+    {
+      "id": "core.vehicle.web-mi-8-hip",
+      "name": "Mi-8 Hip",
+      "kind": "vehicle",
+      "source": {
+        "section": "Even More Modern / Mi-8 Hip",
+        "pdfPages": [
+          392,
+          393
+        ],
+        "printedPages": [
+          5,
+          6
+        ]
+      },
+      "vehicleStatBlock": {
+        "Crew": 3,
+        "Passengers": 24,
+        "Cargo lb": 6600,
+        "Initiative": -4,
+        "Maneuver": -4,
+        "Top speed": 211,
+        "Top speed chase": 21,
+        "Defense": 6,
+        "Hardness": 5,
+        "HP": 46,
+        "Size": "G",
+        "Purchase DC": 42,
+        "Restriction": "Licensed (+1)"
+      },
+      "grid": {
+        "width": 2,
+        "length": 8
+      },
+      "cover": {
+        "crew": 0.75,
+        "passengers": 0.9
+      }
+    },
+    {
+      "id": "core.vehicle.web-v22-osprey",
+      "name": "V22 Osprey",
+      "kind": "vehicle",
+      "source": {
+        "section": "Even More Modern / V22 Osprey",
+        "pdfPages": [
+          392,
+          393
+        ],
+        "printedPages": [
+          5,
+          6
+        ]
+      },
+      "vehicleStatBlock": {
+        "Crew": 2,
+        "Passengers": 24,
+        "Cargo lb": 4000,
+        "Initiative": -4,
+        "Maneuver": -4,
+        "Top speed": 484,
+        "Top speed chase": 48,
+        "Defense": 6,
+        "Hardness": 5,
+        "HP": 52,
+        "Size": "G",
+        "Purchase DC": 57,
+        "Restriction": "Military (+3)"
+      },
+      "grid": {
+        "width": 8,
+        "length": 12
+      },
+      "cover": {
+        "crew": 0.75,
+        "gunner": 0.75,
+        "passengers": 0.9
+      }
+    }
+  ]
+}

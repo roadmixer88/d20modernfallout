@@ -1,0 +1,2286 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Core PDF pages 184–188, Personality heading through Chapter Six end. Two class progressions, both class features, the Unlimited Access table and illustration captions. Chapter Seven begins on PDF page 189."
+  },
+  "records": [
+    {
+      "id": "core.table.personality-progression",
+      "kind": "table",
+      "name": "Table 6-11 — The Personality",
+      "source": {
+        "section": "Table 6-11 — The Personality",
+        "pdfPages": [
+          186
+        ],
+        "printedPages": [
+          185
+        ]
+      },
+      "columns": [
+        "level",
+        "baseAttack",
+        "fortitude",
+        "reflex",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "baseAttack": 0,
+          "fortitude": 1,
+          "reflex": 1,
+          "will": 0,
+          "special": "Unlimited access",
+          "defense": 0,
+          "reputation": 2
+        },
+        {
+          "level": 2,
+          "baseAttack": 1,
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 0,
+          "special": "Bonus class skill",
+          "defense": 1,
+          "reputation": 2
+        },
+        {
+          "level": 3,
+          "baseAttack": 1,
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 1,
+          "special": "Bonus feat",
+          "defense": 1,
+          "reputation": 2
+        },
+        {
+          "level": 4,
+          "baseAttack": 2,
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 1,
+          "special": "Royalty",
+          "defense": 1,
+          "reputation": 3
+        },
+        {
+          "level": 5,
+          "baseAttack": 2,
+          "fortitude": 3,
+          "reflex": 3,
+          "will": 1,
+          "special": "Winning smile",
+          "defense": 2,
+          "reputation": 3
+        },
+        {
+          "level": 6,
+          "baseAttack": 3,
+          "fortitude": 3,
+          "reflex": 3,
+          "will": 2,
+          "special": "Bonus feat",
+          "defense": 2,
+          "reputation": 3
+        },
+        {
+          "level": 7,
+          "baseAttack": 3,
+          "fortitude": 4,
+          "reflex": 4,
+          "will": 2,
+          "special": "Bonus class skill",
+          "defense": 2,
+          "reputation": 4
+        },
+        {
+          "level": 8,
+          "baseAttack": 4,
+          "fortitude": 4,
+          "reflex": 4,
+          "will": 2,
+          "special": "Royalty",
+          "defense": 3,
+          "reputation": 4
+        },
+        {
+          "level": 9,
+          "baseAttack": 4,
+          "fortitude": 4,
+          "reflex": 4,
+          "will": 3,
+          "special": "Bonus feat",
+          "defense": 3,
+          "reputation": 4
+        },
+        {
+          "level": 10,
+          "baseAttack": 5,
+          "fortitude": 5,
+          "reflex": 5,
+          "will": 3,
+          "special": "Compelling performance",
+          "defense": 3,
+          "reputation": 5
+        }
+      ]
+    },
+    {
+      "id": "core.class.personality",
+      "kind": "class",
+      "name": "Personality",
+      "source": {
+        "section": "Personality",
+        "pdfPages": [
+          184,
+          185,
+          186
+        ],
+        "printedPages": [
+          183,
+          184,
+          185
+        ]
+      },
+      "classification": "advanced",
+      "hitDie": "1d6",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.diplomacy.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.perform.highest-specialty-ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "renown"
+            ]
+          }
+        ]
+      },
+      "prerequisitesAt": "before-class-level-acquisition",
+      "classSkills": [
+        "bluff",
+        "craft.visual-art",
+        "craft.writing",
+        "diplomacy",
+        "knowledge.art",
+        "knowledge.behavioral-sciences",
+        "knowledge.business",
+        "knowledge.civics",
+        "knowledge.current-events",
+        "knowledge.popular-culture",
+        "perform.act",
+        "perform.dance",
+        "perform.sing",
+        "perform.stand-up",
+        "profession",
+        "read-write-language.*",
+        "speak-language.*"
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.personality-unlimited-access"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.personality-bonus-class-skill"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "grantsFeature": null
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.personality-royalty"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.personality-winning-smile"
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "grantsFeature": null
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 4,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.personality-bonus-class-skill"
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 4,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.personality-royalty"
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 4,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "grantsFeature": null
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 5,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.personality-compelling-performance"
+          }
+        ]
+      },
+      "progressionTable": "core.table.personality-progression",
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d6"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  5,
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "bonus-feat": {
+          "count": 1,
+          "requiresPrerequisites": true,
+          "options": [
+            "alertness",
+            "animal-affinity",
+            "combat-expertise",
+            "confident",
+            "creative",
+            "deceptive",
+            "defensive-martial-arts",
+            "educated",
+            "trustworthy"
+          ]
+        }
+      }
+    },
+    {
+      "id": "core.table.personality-access-upgrades",
+      "kind": "table",
+      "name": "Unlimited Access Upgrade DCs",
+      "source": {
+        "section": "Unlimited Access Upgrade DCs",
+        "pdfPages": [
+          185
+        ],
+        "printedPages": [
+          184
+        ]
+      },
+      "columns": [
+        "upgrade",
+        "diplomacyDC"
+      ],
+      "rows": [
+        {
+          "upgrade": "Seat at sporting event to field pass",
+          "diplomacyDC": 10
+        },
+        {
+          "upgrade": "Hotel room to suite",
+          "diplomacyDC": 15
+        },
+        {
+          "upgrade": "Concert or theater ticket to backstage pass",
+          "diplomacyDC": 20
+        },
+        {
+          "upgrade": "Economy transportation to first-class",
+          "diplomacyDC": 25
+        }
+      ]
+    },
+    {
+      "id": "core.rule.personality-unlimited-access",
+      "kind": "rule",
+      "name": "Unlimited Access",
+      "source": {
+        "section": "Personality / Unlimited Access",
+        "pdfPages": [
+          185
+        ],
+        "printedPages": [
+          184
+        ]
+      },
+      "requiresClassLevel": 1,
+      "description": "Add Personality level to Diplomacy or Bluff checks to enter a private party or invitation-only event. The hero can also make a Diplomacy check to upgrade a purchased show or transportation ticket, or hotel room, using the DCs below.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": {
+            "ref": "class.personality.level"
+          },
+          "scope": {
+            "skills": [
+              "diplomacy",
+              "bluff"
+            ],
+            "purpose": "enter-private-or-invitation-only-event"
+          }
+        }
+      ],
+      "upgradeTable": "core.table.personality-access-upgrades"
+    },
+    {
+      "id": "core.rule.personality-bonus-class-skill",
+      "kind": "rule",
+      "name": "Bonus Class Skill",
+      "source": {
+        "section": "Personality / Bonus Class Skill",
+        "pdfPages": [
+          185
+        ],
+        "printedPages": [
+          184
+        ]
+      },
+      "requiresClassLevel": 2,
+      "description": "At class level 2 and again at 7, choose one of the Personality’s cross-class skills. Treat it as a class skill whenever the hero adds a Personality level.",
+      "effects": [
+        {
+          "op": "grant",
+          "target": "class.skill-list",
+          "value": {
+            "ref": "personality.selectedCrossClassSkill"
+          },
+          "scope": {
+            "forClass": "core.class.personality",
+            "persistsOnLaterLevels": true
+          }
+        }
+      ],
+      "repeatAtClassLevels": [
+        2,
+        7
+      ],
+      "choices": [
+        {
+          "id": "cross-class-skill",
+          "count": 1,
+          "optionsFrom": "personality-current-cross-class-skills"
+        }
+      ],
+      "activation": {
+        "trigger": "attain-class-level",
+        "atClassLevels": [
+          2,
+          7
+        ]
+      }
+    },
+    {
+      "id": "core.rule.personality-royalty",
+      "kind": "rule",
+      "name": "Royalty",
+      "source": {
+        "section": "Personality / Royalty",
+        "pdfPages": [
+          186
+        ],
+        "printedPages": [
+          185
+        ]
+      },
+      "requiresClassLevel": 4,
+      "description": "Raise Wealth bonus by 4 at class level 4 and again at 8.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 4,
+          "scope": {
+            "trigger": "attain-class-level",
+            "atClassLevels": [
+              4,
+              8
+            ]
+          }
+        }
+      ],
+      "repeatAtClassLevels": [
+        4,
+        8
+      ]
+    },
+    {
+      "id": "core.rule.personality-winning-smile",
+      "kind": "rule",
+      "name": "Winning Smile",
+      "source": {
+        "section": "Personality / Winning Smile",
+        "pdfPages": [
+          186
+        ],
+        "printedPages": [
+          185
+        ]
+      },
+      "requiresClassLevel": 5,
+      "description": "After a failed Will save, one target regards the Personality as a trusted friend for one minute per Personality level if the hero and allies are not already threatening or attacking the target. The hero must win an opposed Charisma check to persuade the target to do something it would not ordinarily do. The target refuses obviously harmful or suicidal orders. A threatening act by the hero or an ally ends the effect. The GM adjudicates the attitude afterward.",
+      "effects": [
+        {
+          "op": "set",
+          "target": "target.view-of-personality",
+          "value": "trusted-friend",
+          "scope": {
+            "on": "failed-save"
+          }
+        }
+      ],
+      "activation": {
+        "targets": 1,
+        "save": {
+          "type": "will",
+          "dc": {
+            "op": "sum",
+            "args": [
+              10,
+              {
+                "ref": "class.personality.level"
+              },
+              {
+                "ref": "ability.charisma.bonus"
+              }
+            ]
+          }
+        },
+        "durationMinutes": {
+          "ref": "class.personality.level"
+        },
+        "blockedBy": [
+          "hero-or-allies-threatening-target",
+          "hero-or-allies-attacking-target"
+        ],
+        "endsOn": [
+          "threatening-act-by-hero-or-allies"
+        ],
+        "opposesOutOfCharacterOrdersWith": "charisma"
+      }
+    },
+    {
+      "id": "core.rule.personality-compelling-performance",
+      "kind": "rule",
+      "name": "Compelling Performance",
+      "source": {
+        "section": "Personality / Compelling Performance",
+        "pdfPages": [
+          186
+        ],
+        "printedPages": [
+          185
+        ]
+      },
+      "requiresClassLevel": 10,
+      "description": "Spend 1 action point and use a full-round performance on one GM-controlled target within 15 feet of the hero or a television, radio, or telephone relaying it. A successful Will save grants immunity to this particular performance. A failure causes the chosen emotion for 1d4+1 rounds.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "target.save.roll",
+          "value": -2,
+          "bonusType": "morale",
+          "scope": {
+            "on": "failed-save",
+            "selectedEmotion": "despair"
+          }
+        },
+        {
+          "op": "add",
+          "target": "target.attack.roll",
+          "value": -2,
+          "bonusType": "morale",
+          "scope": {
+            "on": "failed-save",
+            "selectedEmotion": "despair"
+          }
+        },
+        {
+          "op": "add",
+          "target": "target.ability.check",
+          "value": -2,
+          "bonusType": "morale",
+          "scope": {
+            "on": "failed-save",
+            "selectedEmotion": "despair"
+          }
+        },
+        {
+          "op": "add",
+          "target": "target.skill.check",
+          "value": -2,
+          "bonusType": "morale",
+          "scope": {
+            "on": "failed-save",
+            "selectedEmotion": "despair"
+          }
+        },
+        {
+          "op": "add",
+          "target": "target.weapon.damage",
+          "value": -2,
+          "bonusType": "morale",
+          "scope": {
+            "on": "failed-save",
+            "selectedEmotion": "despair"
+          }
+        },
+        {
+          "op": "add",
+          "target": "target.save.roll",
+          "value": 2,
+          "bonusType": "morale",
+          "scope": {
+            "on": "failed-save",
+            "selectedEmotion": "hope"
+          }
+        },
+        {
+          "op": "add",
+          "target": "target.attack.roll",
+          "value": 2,
+          "bonusType": "morale",
+          "scope": {
+            "on": "failed-save",
+            "selectedEmotion": "hope"
+          }
+        },
+        {
+          "op": "add",
+          "target": "target.ability.check",
+          "value": 2,
+          "bonusType": "morale",
+          "scope": {
+            "on": "failed-save",
+            "selectedEmotion": "hope"
+          }
+        },
+        {
+          "op": "add",
+          "target": "target.skill.check",
+          "value": 2,
+          "bonusType": "morale",
+          "scope": {
+            "on": "failed-save",
+            "selectedEmotion": "hope"
+          }
+        },
+        {
+          "op": "add",
+          "target": "target.weapon.damage",
+          "value": 2,
+          "bonusType": "morale",
+          "scope": {
+            "on": "failed-save",
+            "selectedEmotion": "hope"
+          }
+        },
+        {
+          "op": "add",
+          "target": "target.ability.strength.score",
+          "value": 2,
+          "bonusType": "morale",
+          "scope": {
+            "on": "failed-save",
+            "selectedEmotion": "rage"
+          }
+        },
+        {
+          "op": "add",
+          "target": "target.ability.constitution.score",
+          "value": 2,
+          "bonusType": "morale",
+          "scope": {
+            "on": "failed-save",
+            "selectedEmotion": "rage"
+          }
+        },
+        {
+          "op": "add",
+          "target": "target.save.will",
+          "value": 1,
+          "bonusType": "morale",
+          "scope": {
+            "on": "failed-save",
+            "selectedEmotion": "rage"
+          }
+        },
+        {
+          "op": "add",
+          "target": "target.defense",
+          "value": -1,
+          "scope": {
+            "on": "failed-save",
+            "selectedEmotion": "rage"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "emotion",
+          "count": 1,
+          "options": [
+            "despair",
+            "hope",
+            "rage"
+          ]
+        }
+      ],
+      "activation": {
+        "action": "full-round",
+        "actionPointCost": 1,
+        "rangeFeet": 15,
+        "relayDevices": [
+          "television",
+          "radio",
+          "telephone"
+        ],
+        "maxGMTargets": 1,
+        "save": {
+          "type": "will",
+          "dc": {
+            "op": "sum",
+            "args": [
+              10,
+              {
+                "ref": "class.personality.level"
+              },
+              {
+                "ref": "ability.charisma.bonus"
+              }
+            ]
+          }
+        },
+        "durationRounds": "1d4+1",
+        "successfulSaveImmunity": "this-performance"
+      },
+      "manualResolution": [
+        {
+          "condition": "Rage in a dramatic situation",
+          "reason": "The GM decides when the target is compelled to fight despite the danger."
+        }
+      ]
+    },
+    {
+      "id": "core.table.negotiator-progression",
+      "kind": "table",
+      "name": "Table 6-12 — The Negotiator",
+      "source": {
+        "section": "Table 6-12 — The Negotiator",
+        "pdfPages": [
+          188
+        ],
+        "printedPages": [
+          187
+        ]
+      },
+      "columns": [
+        "level",
+        "baseAttack",
+        "fortitude",
+        "reflex",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "baseAttack": 0,
+          "fortitude": 1,
+          "reflex": 0,
+          "will": 2,
+          "special": "Conceal motive",
+          "defense": 0,
+          "reputation": 1
+        },
+        {
+          "level": 2,
+          "baseAttack": 1,
+          "fortitude": 2,
+          "reflex": 0,
+          "will": 3,
+          "special": "React first",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 3,
+          "baseAttack": 2,
+          "fortitude": 2,
+          "reflex": 1,
+          "will": 3,
+          "special": "Bonus feat",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 4,
+          "baseAttack": 3,
+          "fortitude": 2,
+          "reflex": 1,
+          "will": 4,
+          "special": "Talk down one opponent",
+          "defense": 1,
+          "reputation": 2
+        },
+        {
+          "level": 5,
+          "baseAttack": 3,
+          "fortitude": 3,
+          "reflex": 1,
+          "will": 4,
+          "special": "No sweat",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 6,
+          "baseAttack": 4,
+          "fortitude": 3,
+          "reflex": 2,
+          "will": 5,
+          "special": "Bonus feat",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 7,
+          "baseAttack": 5,
+          "fortitude": 4,
+          "reflex": 2,
+          "will": 5,
+          "special": "Talk down several opponents",
+          "defense": 2,
+          "reputation": 3
+        },
+        {
+          "level": 8,
+          "baseAttack": 6,
+          "fortitude": 4,
+          "reflex": 2,
+          "will": 6,
+          "special": "Sow distrust",
+          "defense": 3,
+          "reputation": 3
+        },
+        {
+          "level": 9,
+          "baseAttack": 6,
+          "fortitude": 4,
+          "reflex": 3,
+          "will": 6,
+          "special": "Bonus feat",
+          "defense": 3,
+          "reputation": 3
+        },
+        {
+          "level": 10,
+          "baseAttack": 7,
+          "fortitude": 5,
+          "reflex": 3,
+          "will": 7,
+          "special": "Talk down all opponents",
+          "defense": 3,
+          "reputation": 4
+        }
+      ]
+    },
+    {
+      "id": "core.class.negotiator",
+      "kind": "class",
+      "name": "Negotiator",
+      "source": {
+        "section": "Negotiator",
+        "pdfPages": [
+          186,
+          187,
+          188
+        ],
+        "printedPages": [
+          185,
+          186,
+          187
+        ]
+      },
+      "classification": "advanced",
+      "hitDie": "1d8",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.bluff.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.diplomacy.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "alertness"
+            ]
+          }
+        ]
+      },
+      "prerequisitesAt": "before-class-level-acquisition",
+      "classSkills": [
+        "bluff",
+        "computer-use",
+        "diplomacy",
+        "drive",
+        "gamble",
+        "gather-information",
+        "intimidate",
+        "investigate",
+        "knowledge.behavioral-sciences",
+        "knowledge.business",
+        "knowledge.civics",
+        "knowledge.current-events",
+        "knowledge.popular-culture",
+        "knowledge.streetwise",
+        "profession",
+        "read-write-language.*",
+        "speak-language.*",
+        "sense-motive",
+        "spot"
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.negotiator-conceal-motive"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.negotiator-react-first"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "grantsFeature": null
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.negotiator-talk-down-one-opponent"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.negotiator-no-sweat"
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "grantsFeature": null
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.negotiator-talk-down-several-opponents"
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.negotiator-sow-distrust"
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "grantsFeature": null
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              7
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 4,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.negotiator-talk-down-all-opponents"
+          }
+        ]
+      },
+      "progressionTable": "core.table.negotiator-progression",
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d8"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  5,
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "bonus-feat": {
+          "count": 1,
+          "requiresPrerequisites": true,
+          "options": [
+            "advanced-firearms-proficiency",
+            "armor-proficiency-light",
+            "armor-proficiency-medium",
+            "attentive",
+            "confident",
+            "dead-aim",
+            "deceptive",
+            "educated",
+            "far-shot",
+            "iron-will",
+            "personal-firearms-proficiency",
+            "trustworthy"
+          ]
+        }
+      }
+    },
+    {
+      "id": "core.rule.negotiator-conceal-motive",
+      "kind": "rule",
+      "name": "Conceal Motive",
+      "source": {
+        "section": "Negotiator / Conceal Motive",
+        "pdfPages": [
+          187
+        ],
+        "printedPages": [
+          186
+        ]
+      },
+      "requiresClassLevel": 1,
+      "description": "Add Negotiator level when opposing a Sense Motive check.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "opposed-check.roll",
+          "value": {
+            "ref": "class.negotiator.level"
+          },
+          "scope": {
+            "opposingSkill": "sense-motive"
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.rule.negotiator-react-first",
+      "kind": "rule",
+      "name": "React First",
+      "source": {
+        "section": "Negotiator / React First",
+        "pdfPages": [
+          187
+        ],
+        "printedPages": [
+          186
+        ]
+      },
+      "requiresClassLevel": 2,
+      "description": "Contact and speak to the participants before combat. If another participant starts hostilities, gain a free readied move or attack action before initiative, with the effect of surprise.",
+      "effects": [
+        {
+          "op": "set",
+          "target": "combat.readied-action.available",
+          "value": true,
+          "scope": {
+            "beforeInitiative": true
+          }
+        }
+      ],
+      "activation": {
+        "requiresSpeakingToParticipantsBeforeCombat": true,
+        "trigger": "another-negotiation-participant-starts-hostilities",
+        "actionsAllowed": [
+          "move",
+          "attack"
+        ]
+      }
+    },
+    {
+      "id": "core.rule.negotiator-talk-down-one-opponent",
+      "kind": "rule",
+      "name": "Talk Down One Opponent",
+      "source": {
+        "section": "Negotiator / Talk Down One Opponent",
+        "pdfPages": [
+          187,
+          188
+        ],
+        "printedPages": [
+          186,
+          187
+        ]
+      },
+      "requiresClassLevel": 4,
+      "description": "Before or during combat, spend a full-round action talking to one opponent within 15 feet or able to hear an amplified voice. The opponent must understand the hero. On a failed Will save it stops fighting and becomes indifferent toward the hero and situation. A hostile action against the target by the hero or an ally lets the target act as it chooses.",
+      "effects": [
+        {
+          "op": "set",
+          "target": "target.attitude-to-negotiator-and-situation",
+          "value": "indifferent",
+          "scope": {
+            "on": "failed-save"
+          }
+        },
+        {
+          "op": "set",
+          "target": "target.fighting",
+          "value": false,
+          "scope": {
+            "on": "failed-save"
+          }
+        }
+      ],
+      "activation": {
+        "action": "full-round",
+        "mustHearAndUnderstand": true,
+        "save": {
+          "type": "will",
+          "dc": {
+            "op": "sum",
+            "args": [
+              10,
+              {
+                "ref": "class.negotiator.level"
+              },
+              {
+                "ref": "ability.charisma.bonus"
+              }
+            ]
+          }
+        },
+        "endsOn": [
+          "negotiator-or-ally-hostile-action-directed-at-target"
+        ],
+        "maximumClassLevel": 6,
+        "maxOpponents": 1,
+        "rangeFeet": 15,
+        "audibleAmplificationMayExtendRange": true
+      }
+    },
+    {
+      "id": "core.rule.negotiator-no-sweat",
+      "kind": "rule",
+      "name": "No Sweat",
+      "source": {
+        "section": "Negotiator / No Sweat",
+        "pdfPages": [
+          188
+        ],
+        "printedPages": [
+          187
+        ]
+      },
+      "requiresClassLevel": 5,
+      "description": "When spending 1 action point to improve a die roll, roll another d6 and add the highest die to the d20 result.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "action-point.d6-count",
+          "value": 1,
+          "scope": {
+            "purpose": "improve-die-roll"
+          }
+        },
+        {
+          "op": "set",
+          "target": "action-point.select-dice",
+          "value": "highest-one",
+          "scope": {
+            "purpose": "improve-die-roll"
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.rule.negotiator-talk-down-several-opponents",
+      "kind": "rule",
+      "name": "Talk Down Several Opponents",
+      "source": {
+        "section": "Negotiator / Talk Down Several Opponents",
+        "pdfPages": [
+          188
+        ],
+        "printedPages": [
+          187
+        ]
+      },
+      "requiresClassLevel": 7,
+      "description": "The Talk Down procedure now applies to a number of opponents equal to Charisma bonus within 15 feet of the hero or a television, radio, or telephone relaying the message.",
+      "effects": [
+        {
+          "op": "set",
+          "target": "target.attitude-to-negotiator-and-situation",
+          "value": "indifferent",
+          "scope": {
+            "on": "failed-save"
+          }
+        },
+        {
+          "op": "set",
+          "target": "target.fighting",
+          "value": false,
+          "scope": {
+            "on": "failed-save"
+          }
+        }
+      ],
+      "activation": {
+        "action": "full-round",
+        "mustHearAndUnderstand": true,
+        "save": {
+          "type": "will",
+          "dc": {
+            "op": "sum",
+            "args": [
+              10,
+              {
+                "ref": "class.negotiator.level"
+              },
+              {
+                "ref": "ability.charisma.bonus"
+              }
+            ]
+          }
+        },
+        "endsOn": [
+          "negotiator-or-ally-hostile-action-directed-at-target"
+        ],
+        "rangeFeet": 15,
+        "maxOpponents": {
+          "ref": "ability.charisma.bonus"
+        },
+        "relayDevices": [
+          "television",
+          "radio",
+          "telephone"
+        ],
+        "maximumClassLevel": 9
+      }
+    },
+    {
+      "id": "core.rule.negotiator-sow-distrust",
+      "kind": "rule",
+      "name": "Sow Distrust",
+      "source": {
+        "section": "Negotiator / Sow Distrust",
+        "pdfPages": [
+          188
+        ],
+        "printedPages": [
+          187
+        ]
+      },
+      "requiresClassLevel": 8,
+      "description": "Use a full-round action and know both the target’s name and the name of the character the distrust is directed toward. The target must hear and understand the hero, and cannot be an ally. A failed Will save worsens its attitude toward the designated character by one step. Each use gives a new save. On reaching hostile, the target attacks the designated character. A successful save preserves existing shifts but makes the target immune to that Negotiator’s further attempts for 24 hours.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "target.attitude-to-designated-character.steps",
+          "value": -1,
+          "scope": {
+            "on": "failed-save"
+          }
+        },
+        {
+          "op": "set",
+          "target": "target.immunity-to-sow-distrust.hours",
+          "value": 24,
+          "scope": {
+            "on": "successful-save",
+            "sameNegotiator": true
+          }
+        }
+      ],
+      "activation": {
+        "action": "full-round",
+        "mustKnowBothNames": true,
+        "mustHearAndUnderstand": true,
+        "cannotTargetAlly": true,
+        "save": {
+          "type": "will",
+          "dc": {
+            "op": "sum",
+            "args": [
+              10,
+              {
+                "ref": "class.negotiator.level"
+              },
+              {
+                "ref": "ability.charisma.bonus"
+              }
+            ]
+          }
+        },
+        "attitudeOrder": [
+          "helpful",
+          "friendly",
+          "indifferent",
+          "unfriendly",
+          "hostile"
+        ],
+        "whenAttitudeBecomesHostile": "attack-designated-character"
+      }
+    },
+    {
+      "id": "core.rule.negotiator-talk-down-all-opponents",
+      "kind": "rule",
+      "name": "Talk Down All Opponents",
+      "source": {
+        "section": "Negotiator / Talk Down All Opponents",
+        "pdfPages": [
+          188
+        ],
+        "printedPages": [
+          187
+        ]
+      },
+      "requiresClassLevel": 10,
+      "description": "The range becomes 30 feet and the effect covers every opponent who can hear and understand the hero’s voice.",
+      "effects": [
+        {
+          "op": "set",
+          "target": "target.attitude-to-negotiator-and-situation",
+          "value": "indifferent",
+          "scope": {
+            "on": "failed-save"
+          }
+        },
+        {
+          "op": "set",
+          "target": "target.fighting",
+          "value": false,
+          "scope": {
+            "on": "failed-save"
+          }
+        }
+      ],
+      "activation": {
+        "action": "full-round",
+        "mustHearAndUnderstand": true,
+        "save": {
+          "type": "will",
+          "dc": {
+            "op": "sum",
+            "args": [
+              10,
+              {
+                "ref": "class.negotiator.level"
+              },
+              {
+                "ref": "ability.charisma.bonus"
+              }
+            ]
+          }
+        },
+        "endsOn": [
+          "negotiator-or-ally-hostile-action-directed-at-target"
+        ],
+        "rangeFeet": 30,
+        "maxOpponents": "all-eligible",
+        "relayDevices": [
+          "television",
+          "radio",
+          "telephone"
+        ]
+      },
+      "manualResolution": [
+        {
+          "condition": "Level-10 Talk Down via relay",
+          "reason": "The 10th-level sentence extends the range to 30 feet without repeating the relay options stated for level 7."
+        }
+      ]
+    }
+  ]
+}

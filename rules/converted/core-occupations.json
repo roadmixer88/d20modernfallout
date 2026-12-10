@@ -1,0 +1,1738 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.occupation.adventurer",
+      "name": "Adventurer",
+      "kind": "occupation",
+      "source": {
+        "section": "Starting Occupations / Adventurer",
+        "pdfPages": [
+          33
+        ],
+        "printedPages": [
+          32
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          15
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 2,
+          "distinct": true,
+          "options": [
+            "bluff",
+            "climb",
+            "demolitions",
+            "disable-device",
+            "drive",
+            "escape-artist",
+            "intimidate",
+            "jump",
+            "knowledge.arcane-lore",
+            "knowledge.streetwise",
+            "knowledge.tactics",
+            "knowledge.technology",
+            "move-silently",
+            "pilot",
+            "ride",
+            "spot",
+            "survival",
+            "swim",
+            "treat-injury"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bonus-feat",
+          "count": 1,
+          "options": [
+            "archaic-weapons-proficiency",
+            "brawl",
+            "personal-firearms-proficiency"
+          ],
+          "perChoice": [
+            {
+              "op": "grant",
+              "target": "character.feats",
+              "value": {
+                "ref": "choice.feat"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.occupation.athlete",
+      "name": "Athlete",
+      "kind": "occupation",
+      "source": {
+        "section": "Starting Occupations / Athlete",
+        "pdfPages": [
+          33
+        ],
+        "printedPages": [
+          32
+        ]
+      },
+      "prerequisites": {
+        "op": "not",
+        "args": [
+          {
+            "op": "all",
+            "args": [
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "op": "gte",
+                    "args": [
+                      {
+                        "ref": "ability.strength.score"
+                      },
+                      13
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "op": "gte",
+                    "args": [
+                      {
+                        "ref": "ability.dexterity.score"
+                      },
+                      13
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 3,
+          "distinct": true,
+          "options": [
+            "balance",
+            "climb",
+            "drive",
+            "jump",
+            "ride",
+            "swim",
+            "tumble"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bonus-feat",
+          "count": 1,
+          "options": [
+            "archaic-weapons-proficiency",
+            "brawl"
+          ],
+          "perChoice": [
+            {
+              "op": "grant",
+              "target": "character.feats",
+              "value": {
+                "ref": "choice.feat"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.occupation.blue-collar",
+      "name": "Blue Collar",
+      "kind": "occupation",
+      "source": {
+        "section": "Starting Occupations / Blue Collar",
+        "pdfPages": [
+          33
+        ],
+        "printedPages": [
+          32
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          18
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 2
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 3,
+          "distinct": true,
+          "options": [
+            "craft.electronic",
+            "craft.mechanical",
+            "craft.structural",
+            "climb",
+            "drive",
+            "handle-animal",
+            "intimidate",
+            "repair",
+            "ride"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.occupation.celebrity",
+      "name": "Celebrity",
+      "kind": "occupation",
+      "source": {
+        "section": "Starting Occupations / Celebrity",
+        "pdfPages": [
+          33
+        ],
+        "printedPages": [
+          32
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          15
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 4
+        },
+        {
+          "op": "add",
+          "target": "reputation.bonus",
+          "value": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 1,
+          "distinct": true,
+          "options": [
+            "bluff",
+            "craft.visual-art",
+            "craft.writing",
+            "diplomacy",
+            "disguise",
+            "perform.act",
+            "perform.dance",
+            "perform.keyboards",
+            "perform.percussion-instruments",
+            "perform.sing",
+            "perform.stand-up",
+            "perform.stringed-instruments",
+            "perform.wind-instruments"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.occupation.creative",
+      "name": "Creative",
+      "kind": "occupation",
+      "source": {
+        "section": "Starting Occupations / Creative",
+        "pdfPages": [
+          33,
+          34
+        ],
+        "printedPages": [
+          32,
+          33
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          15
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 2
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 3,
+          "distinct": true,
+          "options": [
+            "bluff",
+            "computer-use",
+            "craft.visual-art",
+            "craft.writing",
+            "disguise",
+            "forgery",
+            "knowledge.arcane-lore",
+            "knowledge.art",
+            "perform.act",
+            "perform.dance",
+            "perform.keyboards",
+            "perform.percussion-instruments",
+            "perform.sing",
+            "perform.stand-up",
+            "perform.stringed-instruments",
+            "perform.wind-instruments",
+            "spot"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.occupation.criminal",
+      "name": "Criminal",
+      "kind": "occupation",
+      "source": {
+        "section": "Starting Occupations / Criminal",
+        "pdfPages": [
+          34
+        ],
+        "printedPages": [
+          33
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          15
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 2,
+          "distinct": true,
+          "options": [
+            "disable-device",
+            "disguise",
+            "forgery",
+            "gamble",
+            "hide",
+            "knowledge.streetwise",
+            "move-silently",
+            "sleight-of-hand"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bonus-feat",
+          "count": 1,
+          "options": [
+            "brawl",
+            "personal-firearms-proficiency"
+          ],
+          "perChoice": [
+            {
+              "op": "grant",
+              "target": "character.feats",
+              "value": {
+                "ref": "choice.feat"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.occupation.dilettante",
+      "name": "Dilettante",
+      "kind": "occupation",
+      "source": {
+        "section": "Starting Occupations / Dilettante",
+        "pdfPages": [
+          34
+        ],
+        "printedPages": [
+          33
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          18
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 6
+        },
+        {
+          "op": "add",
+          "target": "reputation.bonus",
+          "value": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 1,
+          "distinct": true,
+          "options": [
+            "gamble",
+            "intimidate",
+            "knowledge.current-events",
+            "knowledge.popular-culture",
+            "ride",
+            {
+              "skill": "speak-language",
+              "parameter": "language",
+              "new": true
+            }
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.occupation.doctor",
+      "name": "Doctor",
+      "kind": "occupation",
+      "source": {
+        "section": "Starting Occupations / Doctor",
+        "pdfPages": [
+          34
+        ],
+        "printedPages": [
+          33
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          25
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 4
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 2,
+          "distinct": true,
+          "options": [
+            "craft.pharmaceutical",
+            "computer-use",
+            "knowledge.behavioral-sciences",
+            "knowledge.earth-and-life-sciences",
+            "knowledge.technology",
+            "search",
+            "treat-injury"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.occupation.emergency-services",
+      "name": "Emergency Services",
+      "kind": "occupation",
+      "source": {
+        "section": "Starting Occupations / Emergency Services",
+        "pdfPages": [
+          34
+        ],
+        "printedPages": [
+          33
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          18
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 2
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 2,
+          "distinct": true,
+          "options": [
+            "balance",
+            "climb",
+            "computer-use",
+            "drive",
+            "jump",
+            "knowledge.behavioral-sciences",
+            "knowledge.earth-and-life-sciences",
+            "knowledge.technology",
+            "search",
+            "treat-injury",
+            "swim"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.occupation.entrepreneur",
+      "name": "Entrepreneur",
+      "kind": "occupation",
+      "source": {
+        "section": "Starting Occupations / Entrepreneur",
+        "pdfPages": [
+          34
+        ],
+        "printedPages": [
+          33
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          18
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 4
+        },
+        {
+          "op": "add",
+          "target": "reputation.bonus",
+          "value": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 2,
+          "distinct": true,
+          "options": [
+            "bluff",
+            "diplomacy",
+            "gamble",
+            "knowledge.business",
+            "knowledge.current-events",
+            "knowledge.technology"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.occupation.investigative",
+      "name": "Investigative",
+      "kind": "occupation",
+      "source": {
+        "section": "Starting Occupations / Investigative",
+        "pdfPages": [
+          34,
+          35
+        ],
+        "printedPages": [
+          33,
+          34
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          23
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 2
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 2,
+          "distinct": true,
+          "options": [
+            "computer-use",
+            "craft.visual-art",
+            "craft.writing",
+            "decipher-script",
+            "forgery",
+            "gather-information",
+            "investigate",
+            "knowledge.behavioral-sciences",
+            "knowledge.civics",
+            "knowledge.earth-and-life-sciences",
+            "knowledge.streetwise",
+            "research",
+            "search",
+            "sense-motive"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bonus-feat",
+          "count": 1,
+          "options": [
+            "brawl",
+            "personal-firearms-proficiency"
+          ],
+          "perChoice": [
+            {
+              "op": "grant",
+              "target": "character.feats",
+              "value": {
+                "ref": "choice.feat"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.occupation.law-enforcement",
+      "name": "Law Enforcement",
+      "kind": "occupation",
+      "source": {
+        "section": "Starting Occupations / Law Enforcement",
+        "pdfPages": [
+          35
+        ],
+        "printedPages": [
+          34
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          20
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 2,
+          "distinct": true,
+          "options": [
+            "diplomacy",
+            "drive",
+            "gather-information",
+            "intimidate",
+            "knowledge.civics",
+            "knowledge.earth-and-life-sciences",
+            "knowledge.streetwise",
+            "knowledge.tactics",
+            "listen"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bonus-feat",
+          "count": 1,
+          "options": [
+            "combat-martial-arts",
+            "light-armor-proficiency",
+            "personal-firearms-proficiency"
+          ],
+          "perChoice": [
+            {
+              "op": "grant",
+              "target": "character.feats",
+              "value": {
+                "ref": "choice.feat"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.occupation.military",
+      "name": "Military",
+      "kind": "occupation",
+      "source": {
+        "section": "Starting Occupations / Military",
+        "pdfPages": [
+          35
+        ],
+        "printedPages": [
+          34
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          18
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 2,
+          "distinct": true,
+          "options": [
+            "climb",
+            "demolitions",
+            "drive",
+            "hide",
+            "knowledge.tactics",
+            "move-silently",
+            "navigate",
+            "pilot",
+            "survival",
+            "swim"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bonus-feat",
+          "count": 1,
+          "options": [
+            "brawl",
+            "combat-martial-arts",
+            "light-armor-proficiency",
+            "personal-firearms-proficiency"
+          ],
+          "perChoice": [
+            {
+              "op": "grant",
+              "target": "character.feats",
+              "value": {
+                "ref": "choice.feat"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.occupation.religious",
+      "name": "Religious",
+      "kind": "occupation",
+      "source": {
+        "section": "Starting Occupations / Religious",
+        "pdfPages": [
+          35
+        ],
+        "printedPages": [
+          34
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          23
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 2
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 3,
+          "distinct": true,
+          "options": [
+            "decipher-script",
+            "knowledge.arcane-lore",
+            "knowledge.art",
+            "knowledge.behavioral-sciences",
+            "knowledge.history",
+            "knowledge.streetwise",
+            "knowledge.theology-and-philosophy",
+            "listen",
+            "sense-motive"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.occupation.rural",
+      "name": "Rural",
+      "kind": "occupation",
+      "source": {
+        "section": "Starting Occupations / Rural",
+        "pdfPages": [
+          35
+        ],
+        "printedPages": [
+          34
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          15
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 2,
+          "distinct": true,
+          "options": [
+            "balance",
+            "climb",
+            "drive",
+            "handle-animal",
+            "repair",
+            "ride",
+            "survival",
+            "swim"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bonus-feat",
+          "count": 1,
+          "options": [
+            "brawl",
+            "personal-firearms-proficiency"
+          ],
+          "perChoice": [
+            {
+              "op": "grant",
+              "target": "character.feats",
+              "value": {
+                "ref": "choice.feat"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.occupation.student",
+      "name": "Student",
+      "kind": "occupation",
+      "source": {
+        "section": "Starting Occupations / Student",
+        "pdfPages": [
+          35
+        ],
+        "printedPages": [
+          34
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          15
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 3,
+          "distinct": true,
+          "options": [
+            "computer-use",
+            "knowledge.arcane-lore",
+            "knowledge.art",
+            "knowledge.behavioral-sciences",
+            "knowledge.business",
+            "knowledge.civics",
+            "knowledge.current-events",
+            "knowledge.earth-and-life-sciences",
+            "knowledge.history",
+            "knowledge.physical-sciences",
+            "knowledge.popular-culture",
+            "knowledge.technology",
+            "knowledge.theology-and-philosophy",
+            "perform.act",
+            "perform.dance",
+            "perform.keyboards",
+            "perform.percussion-instruments",
+            "perform.sing",
+            "perform.stand-up",
+            "perform.stringed-instruments",
+            "perform.wind-instruments",
+            "research"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.occupation.technician",
+      "name": "Technician",
+      "kind": "occupation",
+      "source": {
+        "section": "Starting Occupations / Technician",
+        "pdfPages": [
+          35
+        ],
+        "printedPages": [
+          34
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          23
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 3
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 3,
+          "distinct": true,
+          "options": [
+            "computer-use",
+            "craft.chemical",
+            "craft.electronic",
+            "craft.mechanical",
+            "craft.structural",
+            "knowledge.business",
+            "knowledge.earth-and-life-sciences",
+            "knowledge.physical-sciences",
+            "knowledge.technology",
+            "repair",
+            "research"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.occupation.white-collar",
+      "name": "White Collar",
+      "kind": "occupation",
+      "source": {
+        "section": "Starting Occupations / White Collar",
+        "pdfPages": [
+          35
+        ],
+        "printedPages": [
+          34
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          23
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 3
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 2,
+          "distinct": true,
+          "options": [
+            "computer-use",
+            "diplomacy",
+            "knowledge.art",
+            "knowledge.business",
+            "knowledge.civics",
+            "knowledge.earth-and-life-sciences",
+            "knowledge.history",
+            "knowledge.physical-sciences",
+            "knowledge.technology",
+            "research"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "scope": "Starting occupations except Academic; occupation mechanics on PDF pages 33–35 (printed 32–34). Introductory rules are transcribed separately. Feat eligibility and effects require the referenced feat rules."
+  }
+}

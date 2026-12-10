@@ -1,0 +1,2130 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "PDF pages 115–121 (printed pages 114–120). Equipment catalogue description rules, both sidebars, and the skill-kit lookup. Base item statistics are in existing Table 4-10."
+  },
+  "records": [
+    {
+      "id": "core.table.clothing-effects",
+      "name": "Clothing and carrying items",
+      "kind": "table",
+      "source": {
+        "section": "Clothing and carrying items",
+        "pdfPages": [
+          115
+        ],
+        "printedPages": [
+          114
+        ]
+      },
+      "columns": [
+        "item",
+        "inGameEffect"
+      ],
+      "rows": [
+        {
+          "item": "Fatigues",
+          "inGameEffect": "+2 Hide when coloration is appropriate to the setting."
+        },
+        {
+          "item": "Ghillie suit",
+          "inGameEffect": "+10 Hide with suitable coloration. A move action changes coloration. While worn, −4 Dexterity checks, Dexterity-based skills other than Hide, and melee attack rolls."
+        },
+        {
+          "item": "Parka",
+          "inGameEffect": "+2 equipment on Fortitude saves against cold weather."
+        },
+        {
+          "item": "Photojournalist’s vest",
+          "inGameEffect": "Counts as loose or bulky clothing for Small or smaller weapons and as specially modified clothing for Tiny or smaller objects. Use the two applicable modifiers from Table 4-3."
+        },
+        {
+          "item": "Tool belt",
+          "inGameEffect": "Holds about 10 pounds. Open pockets can spill contents if tipped."
+        }
+      ]
+    },
+    {
+      "id": "core.table.electronics-effects",
+      "name": "Computers and consumer electronics",
+      "kind": "table",
+      "source": {
+        "section": "Computers and consumer electronics",
+        "pdfPages": [
+          115,
+          116
+        ],
+        "printedPages": [
+          114,
+          115
+        ]
+      },
+      "columns": [
+        "item",
+        "inGameEffect"
+      ],
+      "rows": [
+        {
+          "item": "35mm camera",
+          "inGameEffect": "Allows the photography use of Craft (visual art). Film must be developed."
+        },
+        {
+          "item": "Digital camera",
+          "inGameEffect": "Stores image files, with no film-development step."
+        },
+        {
+          "item": "Disposable camera",
+          "inGameEffect": "Includes film and is turned in for development."
+        },
+        {
+          "item": "Film",
+          "inGameEffect": "Purchase entry represents 24 exposures."
+        },
+        {
+          "item": "Film developing",
+          "inGameEffect": "Usually 1 hour, sometimes 24 hours, or at least a week when sent away. Standard purchase covers two prints per exposure, or one per exposure plus two enlargements."
+        },
+        {
+          "item": "Cell phone",
+          "inGameEffect": "Operates within cellular coverage and lasts 24 hours per charge."
+        },
+        {
+          "item": "Desktop or notebook computer",
+          "inGameEffect": "Required for Computer Use and Internet-based Research checks. Includes dial-up modem."
+        },
+        {
+          "item": "Computer processor upgrade",
+          "inGameEffect": "+1 equipment to Computer Use. Purchase DC adjustment +1 for a desktop or +2 for a notebook."
+        },
+        {
+          "item": "Digital audio recorder",
+          "inGameEffect": "Records up to 8 hours and picks up sounds within 10 feet."
+        },
+        {
+          "item": "Dial-up modem",
+          "inGameEffect": "Included with computers. Requires an appropriate line and provides standard check time."
+        },
+        {
+          "item": "Broadband modem",
+          "inGameEffect": "Internet-based Computer Use and Research take half the normal time."
+        },
+        {
+          "item": "Cellular modem",
+          "inGameEffect": "Requires matching cellular access. Internet-based Computer Use and Research take 1.5 times normal."
+        },
+        {
+          "item": "PDA",
+          "inGameEffect": "Stores and transfers data. Cannot substitute for a computer for Computer Use or Research checks."
+        },
+        {
+          "item": "Portable satellite telephone",
+          "inGameEffect": "Outside regular cellular service, each call requires Wealth DC 6."
+        },
+        {
+          "item": "Portable video camera",
+          "inGameEffect": "Records footage for playback."
+        },
+        {
+          "item": "Printer and scanner",
+          "inGameEffect": "Translate between digital and physical records in the appropriate direction."
+        },
+        {
+          "item": "Basic walkie-talkie",
+          "inGameEffect": "2-mile range on a matching channel."
+        },
+        {
+          "item": "Professional walkie-talkie",
+          "inGameEffect": "15-mile range, 20 programmable frequencies, included hands-free headset."
+        }
+      ]
+    },
+    {
+      "id": "core.table.surveillance-effects",
+      "name": "Surveillance gear",
+      "kind": "table",
+      "source": {
+        "section": "Surveillance gear",
+        "pdfPages": [
+          116,
+          117
+        ],
+        "printedPages": [
+          115,
+          116
+        ]
+      },
+      "columns": [
+        "item",
+        "inGameEffect"
+      ],
+      "rows": [
+        {
+          "item": "Black box",
+          "inGameEffect": "Adds +5 DC to Computer Use checks to trace the call."
+        },
+        {
+          "item": "Caller ID defeater",
+          "inGameEffect": "Masks caller ID display. Tracing remains available under ordinary rules."
+        },
+        {
+          "item": "Cellular interceptor",
+          "inGameEffect": "Applies only to active cellular calls within 5 miles. Computer Use DC 35, or DC 10 when the target number is known."
+        },
+        {
+          "item": "Lineman’s buttset",
+          "inGameEffect": "The game lists Repair DC 10. Its use is not detected by a tap detector."
+        },
+        {
+          "item": "Metal detector",
+          "inGameEffect": "+10 equipment to Search checks involving metal objects."
+        },
+        {
+          "item": "Night vision goggles",
+          "inGameEffect": "Grant darkvision with sufficient ambient light or the included illuminator. Impose −4 on Spot and Search while worn."
+        },
+        {
+          "item": "Tap detector",
+          "inGameEffect": "Computer Use success reveals presence of a tap, without identifying its type or location."
+        },
+        {
+          "item": "Line tap",
+          "inGameEffect": "Repair DC 15 in the equipment entry, or Computer Use DC 25 to detect with a tap detector."
+        },
+        {
+          "item": "Receiver tap",
+          "inGameEffect": "Repair DC 5 in the equipment entry, or Computer Use DC 15 to detect with a tap detector."
+        },
+        {
+          "item": "Telephone line tracer",
+          "inGameEffect": "Full-round Computer Use DC 10. Each success yields one digit of the incoming number, in order. A caller ID defeater does not block it."
+        }
+      ]
+    },
+    {
+      "id": "core.table.professional-equipment-effects",
+      "name": "Professional equipment",
+      "kind": "table",
+      "source": {
+        "section": "Professional equipment",
+        "pdfPages": [
+          117,
+          118,
+          119
+        ],
+        "printedPages": [
+          116,
+          117,
+          118
+        ]
+      },
+      "columns": [
+        "item",
+        "inGameEffect"
+      ],
+      "rows": [
+        {
+          "item": "Bolt cutter",
+          "inGameEffect": "Strength DC 10 for its game use."
+        },
+        {
+          "item": "Caltrops",
+          "inGameEffect": "A bag of 25 covers one 5-foot square. Moving through above half speed or spending a round fighting there triggers a touch attack at BAB +0. A hit deals 1 damage and halves foot speed until Treat Injury DC 15 succeeds or after one day of rest. A running or charging creature that steps on one stops immediately. Vehicle effects use the avoid-hazard stunt."
+        },
+        {
+          "item": "Car opening kit",
+          "inGameEffect": "Associated with the vehicle-lock use of Disable Device, using the lock quality for its DC."
+        },
+        {
+          "item": "Chemical kit",
+          "inGameEffect": "Appropriate kit for Craft (chemical)."
+        },
+        {
+          "item": "Demolitions kit",
+          "inGameEffect": "Appropriate kit for Demolitions. Detonators are separate purchases in game."
+        },
+        {
+          "item": "Disguise kit",
+          "inGameEffect": "Appropriate kit for Disguise. Clothing is separate."
+        },
+        {
+          "item": "Duct tape",
+          "inGameEffect": "Supports up to 200 pounds indefinitely or up to 300 for 1d6 rounds under the game rules. Restraint removal uses Strength or Escape Artist DC 20. Each roll measures 70 feet."
+        },
+        {
+          "item": "Basic electrical tool kit",
+          "inGameEffect": "Prevents missing-tool penalty on Repair for electrical and electronic devices."
+        },
+        {
+          "item": "Deluxe electrical tool kit",
+          "inGameEffect": "As basic, plus +2 equipment to those Repair checks. Prevents missing-tool penalty for Craft (electronic)."
+        },
+        {
+          "item": "Basic evidence kit",
+          "inGameEffect": "Avoids −4 for collecting evidence with Investigate. It does not give crime-lab access."
+        },
+        {
+          "item": "Deluxe evidence kit",
+          "inGameEffect": "As basic, plus +2 equipment to Investigate when the GM deems the tools applicable. On-site chemical analysis is Craft (chemical) DC 15 without the +2."
+        },
+        {
+          "item": "Fake ID",
+          "inGameEffect": "Purchase DC 10 + forger’s Forgery ranks. The GM secretly rolls the forger’s check as the inspection difficulty. A typical forger has 1–4 ranks and a +1 ability modifier."
+        },
+        {
+          "item": "First aid kit",
+          "inGameEffect": "One use. Treat Injury DC 15 to help a dazed, unconscious, or stunned character. The related check takes −4 without an appropriate kit."
+        },
+        {
+          "item": "Forgery kit",
+          "inGameEffect": "Appropriate kit for Forgery, with any particular reference materials obtained separately."
+        },
+        {
+          "item": "Steel handcuffs",
+          "inGameEffect": "Hardness 10, 10 HP, break DC 30. Without a key, Disable Device DC 25 or Escape Artist DC 35. Fits Small or Medium-size creatures with suitable anatomy."
+        },
+        {
+          "item": "Zip-tie handcuffs",
+          "inGameEffect": "Single use. Hardness 0, 4 HP, break DC 25. Disable Device and Escape Artist automatically fail."
+        },
+        {
+          "item": "Keyboard, percussion, stringed or wind instrument",
+          "inGameEffect": "Required for the respective Perform specialty."
+        },
+        {
+          "item": "Lockpick set",
+          "inGameEffect": "Avoids the missing-tool penalty on Disable Device for mechanical locks."
+        },
+        {
+          "item": "Lock release gun",
+          "inGameEffect": "Automatically disables cheap and average keyed mechanical locks in game, without a Disable Device check."
+        },
+        {
+          "item": "Basic mechanical tool kit",
+          "inGameEffect": "Prevents missing-tool penalty for Repair of mechanical devices."
+        },
+        {
+          "item": "Deluxe mechanical tool kit",
+          "inGameEffect": "As basic, plus +2 equipment to mechanical Repair. Prevents missing-tool penalty for Craft (mechanical) and Craft (structural)."
+        },
+        {
+          "item": "Medical kit",
+          "inGameEffect": "Supports Treat Injury tasks for status effects, long-term care, restoring HP, disease, poison and stabilization. The related check takes −4 without an appropriate kit."
+        },
+        {
+          "item": "Multipurpose tool",
+          "inGameEffect": "With GM approval, replaces the −4 missing-tool penalty with −2 for Repair and Craft (mechanical, electronic, or structural)."
+        },
+        {
+          "item": "Pharmacist kit",
+          "inGameEffect": "Appropriate kit for Craft (pharmaceutical)."
+        },
+        {
+          "item": "Search-and-rescue kit",
+          "inGameEffect": "Includes a first aid kit, compass, emergency blanket, flashlight, 50 feet of rope, two smoke grenades, one flare, and waterproof matches."
+        },
+        {
+          "item": "Spike strip",
+          "inGameEffect": "An active strip makes a BAB +0 touch attack against a creature moving through above half speed or fighting there for a round. A hit deals 2 damage and halves foot speed until Treat Injury DC 15 succeeds or after a day’s rest. Wheeled vehicles are automatically hit, except those with puncture-resistant tires."
+        }
+      ]
+    },
+    {
+      "id": "core.table.right-tool-skill-items",
+      "name": "The Right Tool for the Job",
+      "kind": "table",
+      "source": {
+        "section": "The Right Tool for the Job",
+        "pdfPages": [
+          119
+        ],
+        "printedPages": [
+          118
+        ]
+      },
+      "columns": [
+        "skill",
+        "associatedItem"
+      ],
+      "rows": [
+        {
+          "skill": "Climb",
+          "associatedItem": "Climbing gear"
+        },
+        {
+          "skill": "Craft (chemical)",
+          "associatedItem": "Chemical kit"
+        },
+        {
+          "skill": "Craft (electronic)",
+          "associatedItem": "Electrical tool kit"
+        },
+        {
+          "skill": "Craft (mechanical)",
+          "associatedItem": "Mechanical tool kit"
+        },
+        {
+          "skill": "Craft (pharmaceutical)",
+          "associatedItem": "Pharmacist kit"
+        },
+        {
+          "skill": "Craft (structural)",
+          "associatedItem": "Mechanical tool kit"
+        },
+        {
+          "skill": "Demolitions",
+          "associatedItem": "Demolitions kit"
+        },
+        {
+          "skill": "Disable Device",
+          "associatedItem": "Car opening kit"
+        },
+        {
+          "skill": "Disable Device",
+          "associatedItem": "Electrical tool kit"
+        },
+        {
+          "skill": "Disable Device",
+          "associatedItem": "Lockpick set"
+        },
+        {
+          "skill": "Disable Device",
+          "associatedItem": "Lock release gun"
+        },
+        {
+          "skill": "Disguise",
+          "associatedItem": "Disguise kit"
+        },
+        {
+          "skill": "Forgery",
+          "associatedItem": "Forgery kit"
+        },
+        {
+          "skill": "Investigate",
+          "associatedItem": "Evidence kit"
+        },
+        {
+          "skill": "Perform (keyboards)",
+          "associatedItem": "Keyboard instrument"
+        },
+        {
+          "skill": "Perform (percussion)",
+          "associatedItem": "Percussion instrument"
+        },
+        {
+          "skill": "Perform (stringed)",
+          "associatedItem": "Stringed instrument"
+        },
+        {
+          "skill": "Perform (wind)",
+          "associatedItem": "Wind instrument"
+        },
+        {
+          "skill": "Repair",
+          "associatedItem": "Electrical tool kit"
+        },
+        {
+          "skill": "Repair",
+          "associatedItem": "Mechanical tool kit"
+        },
+        {
+          "skill": "Repair",
+          "associatedItem": "Multipurpose tool"
+        },
+        {
+          "skill": "Treat Injury",
+          "associatedItem": "First aid kit"
+        },
+        {
+          "skill": "Treat Injury",
+          "associatedItem": "Medical kit"
+        },
+        {
+          "skill": "Treat Injury",
+          "associatedItem": "Surgery kit"
+        }
+      ]
+    },
+    {
+      "id": "core.table.survival-gear-effects",
+      "name": "Survival gear",
+      "kind": "table",
+      "source": {
+        "section": "Survival gear",
+        "pdfPages": [
+          120,
+          121
+        ],
+        "printedPages": [
+          119,
+          120
+        ]
+      },
+      "columns": [
+        "item",
+        "inGameEffect"
+      ],
+      "rows": [
+        {
+          "item": "Backpack",
+          "inGameEffect": "Holds up to 60 pounds. +1 equipment to effective Strength only for carrying capacity."
+        },
+        {
+          "item": "Standard binoculars",
+          "inGameEffect": "Spot range penalty becomes −1 per 50 feet instead of −1 per 10. The check takes five times as long."
+        },
+        {
+          "item": "Rangefinding binoculars",
+          "inGameEffect": "Standard effects plus a distance reading."
+        },
+        {
+          "item": "Electro-optical binoculars",
+          "inGameEffect": "Standard effects in normal light, with the night-vision darkvision benefit in darkness."
+        },
+        {
+          "item": "Chemical light stick",
+          "inGameEffect": "5-foot light radius for 6 hours, single use. Five per purchase."
+        },
+        {
+          "item": "Climbing gear",
+          "inGameEffect": "Appropriate equipment for Climb. Preparation takes ten minutes."
+        },
+        {
+          "item": "Compass",
+          "inGameEffect": "+2 equipment to Navigate."
+        },
+        {
+          "item": "Fire extinguisher",
+          "inGameEffect": "Move action to extinguish a 10-by-10-foot area, two uses."
+        },
+        {
+          "item": "Flash goggles",
+          "inGameEffect": "Protect against blinding light."
+        },
+        {
+          "item": "Penlight",
+          "inGameEffect": "Light beam 10 feet long, 5 feet wide at its end."
+        },
+        {
+          "item": "Standard flashlight",
+          "inGameEffect": "Light beam 30 feet long, 15 feet wide at its end."
+        },
+        {
+          "item": "Battery flood",
+          "inGameEffect": "Light beam 100 feet long, 50 feet wide at its end."
+        },
+        {
+          "item": "Gas mask",
+          "inGameEffect": "Protects from eye and lung irritants. Filter lasts 12 hours of use. Changing it is a move action and an extra filter costs purchase DC 6."
+        },
+        {
+          "item": "GPS receiver",
+          "inGameEffect": "+4 equipment to Navigate outdoors."
+        },
+        {
+          "item": "Road atlas",
+          "inGameEffect": "Covers major roads or metropolitan streets, depending on the volume."
+        },
+        {
+          "item": "Tactical map",
+          "inGameEffect": "Detailed local map, generally takes at least a week to obtain."
+        },
+        {
+          "item": "Mesh vest",
+          "inGameEffect": "Holds up to 40 pounds. +2 equipment to effective Strength for carrying capacity only."
+        },
+        {
+          "item": "Portable stove",
+          "inGameEffect": "Portable camp cooking item."
+        },
+        {
+          "item": "Rope",
+          "inGameEffect": "Supports up to 1,000 pounds under the equipment rule."
+        },
+        {
+          "item": "Sleeping bag",
+          "inGameEffect": "Warm bedding, also usable as a stretcher."
+        },
+        {
+          "item": "Tent",
+          "inGameEffect": "+2 equipment on Fortitude saves against cold weather."
+        },
+        {
+          "item": "Trail rations",
+          "inGameEffect": "Purchase covers 12 meals."
+        }
+      ]
+    },
+    {
+      "id": "core.table.weapon-accessory-effects",
+      "name": "Weapon accessories",
+      "kind": "table",
+      "source": {
+        "section": "Weapon accessories",
+        "pdfPages": [
+          121
+        ],
+        "printedPages": [
+          120
+        ]
+      },
+      "columns": [
+        "item",
+        "inGameEffect"
+      ],
+      "rows": [
+        {
+          "item": "Box magazine",
+          "inGameEffect": "Can be bought as a spare for a matching weapon. Refer to the ranged reloading rules for action types."
+        },
+        {
+          "item": "Detonator",
+          "inGameEffect": "The accessory entry lists Demolitions DC 15. Failure by 10 or more triggers early detonation."
+        },
+        {
+          "item": "Blasting cap",
+          "inGameEffect": "The individual game option lists Demolitions DC 10 for setup."
+        },
+        {
+          "item": "Radio control detonator",
+          "inGameEffect": "Game range 500 feet."
+        },
+        {
+          "item": "Timed detonator",
+          "inGameEffect": "Triggers at the chosen in-game time."
+        },
+        {
+          "item": "Wired detonator",
+          "inGameEffect": "The item lists a 100-foot game reach and DC 10 for its longer-range option."
+        },
+        {
+          "item": "Hip holster",
+          "inGameEffect": "Supports Medium-size or smaller firearms and is visible unless covered."
+        },
+        {
+          "item": "Concealed carry holster",
+          "inGameEffect": "Applies the Table 4-3 adjustment for a suitable weapon size."
+        },
+        {
+          "item": "Illuminator",
+          "inGameEffect": "Standard flashlight effect while leaving the relevant hand free."
+        },
+        {
+          "item": "Laser sight",
+          "inGameEffect": "+1 equipment to attacks at 30 feet or less. Unavailable outdoors during daylight."
+        },
+        {
+          "item": "Standard scope",
+          "inGameEffect": "Range increment ×1.5 after targeting with an attack action. Reacquire when changing targets or losing sight."
+        },
+        {
+          "item": "Electro-optical scope",
+          "inGameEffect": "Standard scope effect in normal light, plus the night-vision darkvision benefit in darkness."
+        },
+        {
+          "item": "Speed loader",
+          "inGameEffect": "Uses the move-action reload rule for a compatible revolver."
+        },
+        {
+          "item": "Suppressor",
+          "inGameEffect": "Listen DC 15 to notice a suppressed handgun or locate suppressed longarm fire. The game’s compatibility check for an unprepared weapon is Repair DC 15. Attaching or removing is a move action once compatible. Excludes revolvers and shotguns and uses matching ammunition categories."
+        }
+      ]
+    },
+    {
+      "id": "core.equipment.fatigues",
+      "name": "Fatigues",
+      "kind": "equipment",
+      "source": {
+        "section": "Fatigues",
+        "pdfPages": [
+          115
+        ],
+        "printedPages": [
+          114
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.hide.check",
+          "value": 2,
+          "when": {
+            "ref": "equipment.fatiguesMatchSetting"
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.equipment.ghillie-suit",
+      "name": "Ghillie suit",
+      "kind": "equipment",
+      "source": {
+        "section": "Ghillie suit",
+        "pdfPages": [
+          115
+        ],
+        "printedPages": [
+          114
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.hide.check",
+          "value": 10,
+          "when": {
+            "ref": "equipment.ghillieSuitMatchesSetting"
+          }
+        },
+        {
+          "op": "add",
+          "target": "check.dexterity",
+          "value": -4,
+          "when": {
+            "ref": "equipment.wearingGhillieSuit"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.dexterityBasedExceptHide.check",
+          "value": -4,
+          "when": {
+            "ref": "equipment.wearingGhillieSuit"
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.melee.roll",
+          "value": -4,
+          "when": {
+            "ref": "equipment.wearingGhillieSuit"
+          }
+        }
+      ],
+      "changeColorationAction": "move"
+    },
+    {
+      "id": "core.equipment.parka",
+      "name": "Parka",
+      "kind": "equipment",
+      "source": {
+        "section": "Parka",
+        "pdfPages": [
+          115
+        ],
+        "printedPages": [
+          114
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "save.fortitude",
+          "value": 2,
+          "when": {
+            "ref": "save.againstColdWeatherAndWearingParka"
+          },
+          "bonusType": "equipment"
+        }
+      ]
+    },
+    {
+      "id": "core.equipment.photojournalist-vest",
+      "name": "Photojournalist’s vest",
+      "kind": "equipment",
+      "source": {
+        "section": "Photojournalist’s vest",
+        "pdfPages": [
+          115
+        ],
+        "printedPages": [
+          114
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "concealment.looseOrBulkyClothing",
+          "value": true,
+          "when": {
+            "ref": "equipment.vestConcealsWeaponAtMostSmall"
+          }
+        },
+        {
+          "op": "set",
+          "target": "concealment.speciallyModifiedClothing",
+          "value": true,
+          "when": {
+            "ref": "equipment.vestConcealsObjectAtMostTiny"
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.equipment.tool-belt",
+      "name": "Tool belt",
+      "kind": "equipment",
+      "source": {
+        "section": "Tool belt",
+        "pdfPages": [
+          115
+        ],
+        "printedPages": [
+          114
+        ]
+      },
+      "effects": [],
+      "contentsWeightLimitLb": 10,
+      "canSpillWhenTipped": true
+    },
+    {
+      "id": "core.rule.clothing-equipment",
+      "name": "Do Clothes Matter?",
+      "kind": "rule",
+      "source": {
+        "section": "Do Clothes Matter?",
+        "pdfPages": [
+          115
+        ],
+        "printedPages": [
+          114
+        ]
+      },
+      "effects": [],
+      "normalWardrobeAssumed": true,
+      "skillReferences": [
+        "disguise",
+        "sleight-of-hand"
+      ],
+      "tableRefs": [
+        "core.table.conceal-weapons-objects"
+      ]
+    },
+    {
+      "id": "core.rule.electronics-purchase",
+      "name": "Electronics purchase DC",
+      "kind": "rule",
+      "source": {
+        "section": "Electronics purchase DC",
+        "pdfPages": [
+          115
+        ],
+        "printedPages": [
+          114
+        ]
+      },
+      "effects": [],
+      "includesApplicableSubscriptionCosts": true
+    },
+    {
+      "id": "core.equipment.computer-upgrade",
+      "name": "Computer processor upgrade",
+      "kind": "equipment",
+      "source": {
+        "section": "Computer processor upgrade",
+        "pdfPages": [
+          116
+        ],
+        "printedPages": [
+          115
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.computer-use.check",
+          "value": 1,
+          "when": {
+            "ref": "check.usesUpgradedComputer"
+          },
+          "bonusType": "equipment"
+        }
+      ],
+      "purchaseDCAdjustment": {
+        "desktop": 1,
+        "notebook": 2
+      }
+    },
+    {
+      "id": "core.equipment.film",
+      "name": "Film",
+      "kind": "equipment",
+      "source": {
+        "section": "Film",
+        "pdfPages": [
+          115
+        ],
+        "printedPages": [
+          114
+        ]
+      },
+      "effects": [],
+      "exposuresPerPurchase": 24
+    },
+    {
+      "id": "core.equipment.film-developing",
+      "name": "Film developing",
+      "kind": "equipment",
+      "source": {
+        "section": "Film developing",
+        "pdfPages": [
+          116
+        ],
+        "printedPages": [
+          115
+        ]
+      },
+      "effects": [],
+      "typicalHours": 1,
+      "alternateHours": 24,
+      "minRemoteDays": 7,
+      "printOptions": [
+        "two prints each",
+        "one print each plus two enlargements"
+      ]
+    },
+    {
+      "id": "core.equipment.cell-phone",
+      "name": "Cell phone",
+      "kind": "equipment",
+      "source": {
+        "section": "Cell phone",
+        "pdfPages": [
+          116
+        ],
+        "printedPages": [
+          115
+        ]
+      },
+      "effects": [],
+      "batteryHours": 24,
+      "requiresCoverage": true
+    },
+    {
+      "id": "core.equipment.computer",
+      "name": "Desktop or notebook computer",
+      "kind": "equipment",
+      "source": {
+        "section": "Desktop or notebook computer",
+        "pdfPages": [
+          116
+        ],
+        "printedPages": [
+          115
+        ]
+      },
+      "effects": [],
+      "enables": [
+        "computer-use",
+        "internet-research"
+      ],
+      "includesDialUpModem": true
+    },
+    {
+      "id": "core.equipment.digital-audio-recorder",
+      "name": "Digital audio recorder",
+      "kind": "equipment",
+      "source": {
+        "section": "Digital audio recorder",
+        "pdfPages": [
+          116
+        ],
+        "printedPages": [
+          115
+        ]
+      },
+      "effects": [],
+      "recordHours": 8,
+      "pickupRangeFeet": 10
+    },
+    {
+      "id": "core.equipment.broadband-modem",
+      "name": "Broadband modem",
+      "kind": "equipment",
+      "source": {
+        "section": "Broadband modem",
+        "pdfPages": [
+          116
+        ],
+        "printedPages": [
+          115
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "check.durationMultiplier",
+          "value": 0.5,
+          "when": {
+            "ref": "check.internetComputerUseOrResearchViaBroadband"
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.equipment.cellular-modem",
+      "name": "Cellular modem",
+      "kind": "equipment",
+      "source": {
+        "section": "Cellular modem",
+        "pdfPages": [
+          116
+        ],
+        "printedPages": [
+          115
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "check.durationMultiplier",
+          "value": 1.5,
+          "when": {
+            "ref": "check.internetComputerUseOrResearchViaCellular"
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.equipment.pda",
+      "name": "PDA",
+      "kind": "equipment",
+      "source": {
+        "section": "PDA",
+        "pdfPages": [
+          116
+        ],
+        "printedPages": [
+          115
+        ]
+      },
+      "effects": [],
+      "cannotSubstituteForComputerFor": [
+        "computer-use",
+        "research"
+      ]
+    },
+    {
+      "id": "core.equipment.satellite-telephone",
+      "name": "Portable satellite telephone",
+      "kind": "equipment",
+      "source": {
+        "section": "Portable satellite telephone",
+        "pdfPages": [
+          116
+        ],
+        "printedPages": [
+          115
+        ]
+      },
+      "effects": [],
+      "wealthDCPerCallOutsideCellularCoverage": 6
+    },
+    {
+      "id": "core.equipment.walkie-talkie",
+      "name": "Walkie-talkie",
+      "kind": "equipment",
+      "source": {
+        "section": "Walkie-talkie",
+        "pdfPages": [
+          116
+        ],
+        "printedPages": [
+          115
+        ]
+      },
+      "effects": [],
+      "rangeMiles": {
+        "basic": 2,
+        "professional": 15
+      },
+      "professionalStoredFrequencies": 20
+    },
+    {
+      "id": "core.equipment.black-box",
+      "name": "Black box",
+      "kind": "equipment",
+      "source": {
+        "section": "Black box",
+        "pdfPages": [
+          116
+        ],
+        "printedPages": [
+          115
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "check.dc",
+          "value": 5,
+          "when": {
+            "ref": "check.tracesCallUsingBlackBox"
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.equipment.caller-id-defeater",
+      "name": "Caller ID defeater",
+      "kind": "equipment",
+      "source": {
+        "section": "Caller ID defeater",
+        "pdfPages": [
+          117
+        ],
+        "printedPages": [
+          116
+        ]
+      },
+      "effects": [],
+      "displaysAnonymous": true,
+      "preventsTracing": false
+    },
+    {
+      "id": "core.equipment.cellular-interceptor",
+      "name": "Cellular interceptor",
+      "kind": "equipment",
+      "source": {
+        "section": "Cellular interceptor",
+        "pdfPages": [
+          117
+        ],
+        "printedPages": [
+          116
+        ]
+      },
+      "effects": [],
+      "rangeMiles": 5,
+      "computerUseDCUnknownNumber": 35,
+      "equipmentEntryKnownNumberDC": 10,
+      "requiresActiveCellularCall": true,
+      "relatedSources": [
+        {
+          "section": "Computer Use",
+          "pdfPages": [
+            53
+          ],
+          "printedPages": [
+            52
+          ]
+        }
+      ],
+      "notes": [
+        "The general Computer Use entry gives known-number DC 25. The equipment description gives DC 10."
+      ]
+    },
+    {
+      "id": "core.equipment.linemans-buttset",
+      "name": "Lineman’s buttset",
+      "kind": "equipment",
+      "source": {
+        "section": "Lineman’s buttset",
+        "pdfPages": [
+          117
+        ],
+        "printedPages": [
+          116
+        ]
+      },
+      "effects": [],
+      "repairDC": 10,
+      "detectableByTapDetector": false
+    },
+    {
+      "id": "core.equipment.metal-detector",
+      "name": "Metal detector",
+      "kind": "equipment",
+      "source": {
+        "section": "Metal detector",
+        "pdfPages": [
+          117
+        ],
+        "printedPages": [
+          116
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.search.check",
+          "value": 10,
+          "when": {
+            "ref": "check.searchesForMetalWithMetalDetector"
+          },
+          "bonusType": "equipment"
+        }
+      ]
+    },
+    {
+      "id": "core.equipment.night-vision-goggles",
+      "name": "Night vision goggles",
+      "kind": "equipment",
+      "source": {
+        "section": "Night vision goggles",
+        "pdfPages": [
+          117
+        ],
+        "printedPages": [
+          116
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "vision.darkvision",
+          "value": true,
+          "when": {
+            "ref": "equipment.nightVisionHasLightOrIlluminator"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.spot.check",
+          "value": -4,
+          "when": {
+            "ref": "equipment.wearingNightVisionGoggles"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.search.check",
+          "value": -4,
+          "when": {
+            "ref": "equipment.wearingNightVisionGoggles"
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.equipment.tap-detector",
+      "name": "Tap detector",
+      "kind": "equipment",
+      "source": {
+        "section": "Tap detector",
+        "pdfPages": [
+          117
+        ],
+        "printedPages": [
+          116
+        ]
+      },
+      "effects": [],
+      "skill": "computer-use",
+      "dcByTap": {
+        "line": 25,
+        "receiver": 15
+      },
+      "detectsPresenceOnly": true,
+      "cannotDetect": [
+        "linemans-buttset"
+      ]
+    },
+    {
+      "id": "core.equipment.telephone-tap",
+      "name": "Telephone tap",
+      "kind": "equipment",
+      "source": {
+        "section": "Telephone tap",
+        "pdfPages": [
+          117
+        ],
+        "printedPages": [
+          116
+        ]
+      },
+      "effects": [],
+      "repairDCByType": {
+        "line": 15,
+        "receiver": 5
+      }
+    },
+    {
+      "id": "core.equipment.telephone-line-tracer",
+      "name": "Telephone line tracer",
+      "kind": "equipment",
+      "source": {
+        "section": "Telephone line tracer",
+        "pdfPages": [
+          117
+        ],
+        "printedPages": [
+          116
+        ]
+      },
+      "effects": [],
+      "computerUseDC": 10,
+      "action": "full-round",
+      "digitsPerSuccess": 1,
+      "callerIDDefeaterBlocks": false
+    },
+    {
+      "id": "core.equipment.bolt-cutter",
+      "name": "Bolt cutter",
+      "kind": "equipment",
+      "source": {
+        "section": "Bolt cutter",
+        "pdfPages": [
+          117
+        ],
+        "printedPages": [
+          116
+        ]
+      },
+      "effects": [],
+      "strengthDC": 10
+    },
+    {
+      "id": "core.equipment.caltrops",
+      "name": "Caltrops",
+      "kind": "equipment",
+      "source": {
+        "section": "Caltrops",
+        "pdfPages": [
+          117
+        ],
+        "printedPages": [
+          116
+        ]
+      },
+      "effects": [],
+      "perBag": 25,
+      "squareFeetPerSide": 5,
+      "damageOnHit": 1,
+      "haltsRunningOrChargingOnContact": true,
+      "trigger": [
+        "move-through-above-half-speed",
+        "fight-in-area-for-round"
+      ],
+      "touchAttackBonus": 0,
+      "footSpeedMultiplierOnHit": 0.5,
+      "treatInjuryRecoveryDC": 15,
+      "restRecoveryDays": 1
+    },
+    {
+      "id": "core.equipment.spike-strip",
+      "name": "Spike strip",
+      "kind": "equipment",
+      "source": {
+        "section": "Spike strip",
+        "pdfPages": [
+          119
+        ],
+        "printedPages": [
+          118
+        ]
+      },
+      "effects": [],
+      "requiresActiveStrip": true,
+      "damageOnHit": 2,
+      "wheeledVehiclesAutoHit": true,
+      "punctureResistantTiresImmune": true,
+      "trigger": [
+        "move-through-above-half-speed",
+        "fight-in-area-for-round"
+      ],
+      "touchAttackBonus": 0,
+      "footSpeedMultiplierOnHit": 0.5,
+      "treatInjuryRecoveryDC": 15,
+      "restRecoveryDays": 1
+    },
+    {
+      "id": "core.equipment.duct-tape",
+      "name": "Duct tape",
+      "kind": "equipment",
+      "source": {
+        "section": "Duct tape",
+        "pdfPages": [
+          118
+        ],
+        "printedPages": [
+          117
+        ]
+      },
+      "effects": [],
+      "normalLoadLb": 200,
+      "temporaryLoadLb": 300,
+      "temporaryLoadRounds": "1d6",
+      "restraintEscapeSkills": [
+        "strength",
+        "escape-artist"
+      ],
+      "restraintEscapeDC": 20,
+      "rollLengthFeet": 70
+    },
+    {
+      "id": "core.equipment.electrical-tool-kit",
+      "name": "Electrical tool kit",
+      "kind": "equipment",
+      "source": {
+        "section": "Electrical tool kit",
+        "pdfPages": [
+          118
+        ],
+        "printedPages": [
+          117
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.repair.check",
+          "value": 2,
+          "when": {
+            "ref": "check.electronicOrElectricalRepairUsesDeluxeKit"
+          },
+          "bonusType": "equipment"
+        }
+      ],
+      "basicAppropriateFor": [
+        "electrical-repair",
+        "electronic-repair"
+      ],
+      "deluxeAlsoAppropriateFor": [
+        "craft-electronic"
+      ]
+    },
+    {
+      "id": "core.equipment.evidence-kit",
+      "name": "Evidence kit",
+      "kind": "equipment",
+      "source": {
+        "section": "Evidence kit",
+        "pdfPages": [
+          118
+        ],
+        "printedPages": [
+          117
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.investigate.check",
+          "value": 2,
+          "when": {
+            "ref": "check.usesApplicableDeluxeEvidenceKit"
+          },
+          "bonusType": "equipment"
+        }
+      ],
+      "missingKitEvidenceCollectionPenalty": -4,
+      "deluxeChemicalCraftDC": 15,
+      "deluxeInvestigateBonusAppliesToChemicalCraft": false,
+      "grantsCrimeLabAccess": false
+    },
+    {
+      "id": "core.equipment.fake-id",
+      "name": "Fake ID",
+      "kind": "equipment",
+      "source": {
+        "section": "Fake ID",
+        "pdfPages": [
+          118
+        ],
+        "printedPages": [
+          117
+        ]
+      },
+      "effects": [],
+      "purchaseDCFormula": "10 + forgerForgeryRanks",
+      "opposition": "secret forger Forgery check",
+      "typicalForgerRanksRange": [
+        1,
+        4
+      ],
+      "typicalForgerAbilityModifier": 1
+    },
+    {
+      "id": "core.equipment.first-aid-kit",
+      "name": "First aid kit",
+      "kind": "equipment",
+      "source": {
+        "section": "First aid kit",
+        "pdfPages": [
+          118
+        ],
+        "printedPages": [
+          117
+        ]
+      },
+      "effects": [],
+      "uses": 1,
+      "treatInjuryDC": 15,
+      "conditionsHelped": [
+        "dazed",
+        "unconscious",
+        "stunned"
+      ],
+      "missingKitPenalty": -4
+    },
+    {
+      "id": "core.equipment.handcuffs",
+      "name": "Handcuffs",
+      "kind": "equipment",
+      "source": {
+        "section": "Handcuffs",
+        "pdfPages": [
+          118
+        ],
+        "printedPages": [
+          117
+        ]
+      },
+      "effects": [],
+      "steel": {
+        "hardness": 10,
+        "hp": 10,
+        "breakDC": 30,
+        "disableDeviceDC": 25,
+        "escapeArtistDC": 35
+      },
+      "zipTie": {
+        "hardness": 0,
+        "hp": 4,
+        "breakDC": 25,
+        "singleUse": true,
+        "disableDeviceAndEscapeArtistFail": true
+      }
+    },
+    {
+      "id": "core.equipment.lock-release-gun",
+      "name": "Lock release gun",
+      "kind": "equipment",
+      "source": {
+        "section": "Lock release gun",
+        "pdfPages": [
+          119
+        ],
+        "printedPages": [
+          118
+        ]
+      },
+      "effects": [],
+      "inGameAutoSuccessFor": [
+        "cheap-keyed-mechanical-lock",
+        "average-keyed-mechanical-lock"
+      ]
+    },
+    {
+      "id": "core.equipment.mechanical-tool-kit",
+      "name": "Mechanical tool kit",
+      "kind": "equipment",
+      "source": {
+        "section": "Mechanical tool kit",
+        "pdfPages": [
+          119
+        ],
+        "printedPages": [
+          118
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.repair.check",
+          "value": 2,
+          "when": {
+            "ref": "check.mechanicalRepairUsesDeluxeKit"
+          },
+          "bonusType": "equipment"
+        }
+      ],
+      "basicAppropriateFor": [
+        "mechanical-repair"
+      ],
+      "deluxeAlsoAppropriateFor": [
+        "craft-mechanical",
+        "craft-structural"
+      ]
+    },
+    {
+      "id": "core.equipment.medical-kit",
+      "name": "Medical kit",
+      "kind": "equipment",
+      "source": {
+        "section": "Medical kit",
+        "pdfPages": [
+          119
+        ],
+        "printedPages": [
+          118
+        ]
+      },
+      "effects": [],
+      "missingKitPenalty": -4,
+      "uses": [
+        "status-treatment",
+        "long-term-care",
+        "restore-hp",
+        "treat-disease",
+        "treat-poison",
+        "stabilize"
+      ]
+    },
+    {
+      "id": "core.equipment.multipurpose-tool",
+      "name": "Multipurpose tool",
+      "kind": "equipment",
+      "source": {
+        "section": "Multipurpose tool",
+        "pdfPages": [
+          119
+        ],
+        "printedPages": [
+          118
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "check.missingToolPenalty",
+          "value": -2,
+          "when": {
+            "ref": "check.gmApprovesMultipurposeToolSubstitution"
+          }
+        }
+      ],
+      "appliesTo": [
+        "repair",
+        "craft-mechanical",
+        "craft-electronic",
+        "craft-structural"
+      ]
+    },
+    {
+      "id": "core.equipment.search-and-rescue-kit",
+      "name": "Search-and-rescue kit",
+      "kind": "equipment",
+      "source": {
+        "section": "Search-and-rescue kit",
+        "pdfPages": [
+          119
+        ],
+        "printedPages": [
+          118
+        ]
+      },
+      "effects": [],
+      "contains": {
+        "first-aid-kit": 1,
+        "compass": 1,
+        "emergency-blanket": 1,
+        "flashlight": 1,
+        "rope-feet": 50,
+        "smoke-grenade": 2,
+        "signal-flare": 1,
+        "waterproof-matches": 1
+      }
+    },
+    {
+      "id": "core.rule.right-tool-for-job",
+      "name": "The Right Tool for the Job",
+      "kind": "rule",
+      "source": {
+        "section": "The Right Tool for the Job",
+        "pdfPages": [
+          119
+        ],
+        "printedPages": [
+          118
+        ]
+      },
+      "effects": [],
+      "defaultMissingKitPenalty": -4,
+      "restockPurchaseDCOffset": -5,
+      "tableRefs": [
+        "core.table.right-tool-skill-items"
+      ]
+    },
+    {
+      "id": "core.equipment.backpack",
+      "name": "Backpack",
+      "kind": "equipment",
+      "source": {
+        "section": "Backpack",
+        "pdfPages": [
+          120
+        ],
+        "printedPages": [
+          119
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "carryingCapacity.effectiveStrength",
+          "value": 1,
+          "when": {
+            "ref": "equipment.usesBackpack"
+          },
+          "bonusType": "equipment"
+        }
+      ],
+      "contentsWeightLimitLb": 60
+    },
+    {
+      "id": "core.equipment.binoculars",
+      "name": "Binoculars",
+      "kind": "equipment",
+      "source": {
+        "section": "Binoculars",
+        "pdfPages": [
+          120
+        ],
+        "printedPages": [
+          119
+        ]
+      },
+      "effects": [],
+      "spotRangePenalty": -1,
+      "spotRangePenaltyIntervalFeet": 50,
+      "spotDurationMultiplier": 5,
+      "rangefindingProvidesDistance": true,
+      "electroOpticalProvidesDarkvision": true
+    },
+    {
+      "id": "core.equipment.chemical-light-stick",
+      "name": "Chemical light stick",
+      "kind": "equipment",
+      "source": {
+        "section": "Chemical light stick",
+        "pdfPages": [
+          120
+        ],
+        "printedPages": [
+          119
+        ]
+      },
+      "effects": [],
+      "radiusFeet": 5,
+      "durationHours": 6,
+      "uses": 1,
+      "unitsPerPurchase": 5
+    },
+    {
+      "id": "core.equipment.climbing-gear",
+      "name": "Climbing gear",
+      "kind": "equipment",
+      "source": {
+        "section": "Climbing gear",
+        "pdfPages": [
+          120
+        ],
+        "printedPages": [
+          119
+        ]
+      },
+      "effects": [],
+      "prepareMinutes": 10,
+      "appropriateFor": [
+        "climb"
+      ]
+    },
+    {
+      "id": "core.equipment.compass",
+      "name": "Compass",
+      "kind": "equipment",
+      "source": {
+        "section": "Compass",
+        "pdfPages": [
+          120
+        ],
+        "printedPages": [
+          119
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.navigate.check",
+          "value": 2,
+          "when": {
+            "ref": "check.usesCompass"
+          },
+          "bonusType": "equipment"
+        }
+      ]
+    },
+    {
+      "id": "core.equipment.fire-extinguisher",
+      "name": "Fire extinguisher",
+      "kind": "equipment",
+      "source": {
+        "section": "Fire extinguisher",
+        "pdfPages": [
+          120
+        ],
+        "printedPages": [
+          119
+        ]
+      },
+      "effects": [],
+      "action": "move",
+      "areaFeet": [
+        10,
+        10
+      ],
+      "uses": 2
+    },
+    {
+      "id": "core.equipment.flash-goggles",
+      "name": "Flash goggles",
+      "kind": "equipment",
+      "source": {
+        "section": "Flash goggles",
+        "pdfPages": [
+          120
+        ],
+        "printedPages": [
+          119
+        ]
+      },
+      "effects": [],
+      "protectsFromBlindingLight": true
+    },
+    {
+      "id": "core.equipment.flashlight",
+      "name": "Flashlight",
+      "kind": "equipment",
+      "source": {
+        "section": "Flashlight",
+        "pdfPages": [
+          120
+        ],
+        "printedPages": [
+          119
+        ]
+      },
+      "effects": [],
+      "negatesIlluminatedDarknessPenalties": true,
+      "beamLengthAndEndWidthFeet": {
+        "penlight": [
+          10,
+          5
+        ],
+        "standard": [
+          30,
+          15
+        ],
+        "battery-flood": [
+          100,
+          50
+        ]
+      }
+    },
+    {
+      "id": "core.equipment.gas-mask",
+      "name": "Gas mask",
+      "kind": "equipment",
+      "source": {
+        "section": "Gas mask",
+        "pdfPages": [
+          120
+        ],
+        "printedPages": [
+          119
+        ]
+      },
+      "effects": [],
+      "protectsFrom": [
+        "eye-irritants",
+        "lung-irritants"
+      ],
+      "filterHours": 12,
+      "changeFilterAction": "move",
+      "extraFilterPurchaseDC": 6
+    },
+    {
+      "id": "core.equipment.gps-receiver",
+      "name": "GPS receiver",
+      "kind": "equipment",
+      "source": {
+        "section": "GPS receiver",
+        "pdfPages": [
+          120
+        ],
+        "printedPages": [
+          119
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.navigate.check",
+          "value": 4,
+          "when": {
+            "ref": "check.outdoorsWithGPSReceiver"
+          },
+          "bonusType": "equipment"
+        }
+      ]
+    },
+    {
+      "id": "core.equipment.mesh-vest",
+      "name": "Mesh vest",
+      "kind": "equipment",
+      "source": {
+        "section": "Mesh vest",
+        "pdfPages": [
+          120
+        ],
+        "printedPages": [
+          119
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "carryingCapacity.effectiveStrength",
+          "value": 2,
+          "when": {
+            "ref": "equipment.wearsMeshVest"
+          },
+          "bonusType": "equipment"
+        }
+      ],
+      "contentsWeightLimitLb": 40
+    },
+    {
+      "id": "core.equipment.tactical-map",
+      "name": "Tactical map",
+      "kind": "equipment",
+      "source": {
+        "section": "Tactical map",
+        "pdfPages": [
+          120
+        ],
+        "printedPages": [
+          119
+        ]
+      },
+      "effects": [],
+      "minimumTypicalDeliveryDays": 7
+    },
+    {
+      "id": "core.equipment.rope",
+      "name": "Rope",
+      "kind": "equipment",
+      "source": {
+        "section": "Rope",
+        "pdfPages": [
+          120
+        ],
+        "printedPages": [
+          119
+        ]
+      },
+      "effects": [],
+      "supportsWeightLb": 1000
+    },
+    {
+      "id": "core.equipment.tent",
+      "name": "Tent",
+      "kind": "equipment",
+      "source": {
+        "section": "Tent",
+        "pdfPages": [
+          121
+        ],
+        "printedPages": [
+          120
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "save.fortitude",
+          "value": 2,
+          "when": {
+            "ref": "save.againstColdWeatherUsingTent"
+          },
+          "bonusType": "equipment"
+        }
+      ]
+    },
+    {
+      "id": "core.equipment.trail-rations",
+      "name": "Trail rations",
+      "kind": "equipment",
+      "source": {
+        "section": "Trail rations",
+        "pdfPages": [
+          121
+        ],
+        "printedPages": [
+          120
+        ]
+      },
+      "effects": [],
+      "mealsPerPurchase": 12
+    },
+    {
+      "id": "core.equipment.detonator",
+      "name": "Detonator",
+      "kind": "equipment",
+      "source": {
+        "section": "Detonator",
+        "pdfPages": [
+          121
+        ],
+        "printedPages": [
+          120
+        ]
+      },
+      "effects": [],
+      "demolitionsDC": 15,
+      "earlyDetonationFailureMargin": 10,
+      "gameOptions": {
+        "blastingCapSetupDC": 10,
+        "radioControlFeet": 500,
+        "wiredFeet": 100,
+        "extendedWiredOptionDC": 10
+      },
+      "relatedSources": [
+        {
+          "section": "Demolitions: Set Detonator",
+          "pdfPages": [
+            57
+          ],
+          "printedPages": [
+            56
+          ]
+        }
+      ],
+      "notes": [
+        "The general Set Detonator rule gives default DC 10. This item entry gives DC 15."
+      ]
+    },
+    {
+      "id": "core.equipment.concealed-carry-holster",
+      "name": "Concealed carry holster",
+      "kind": "equipment",
+      "source": {
+        "section": "Concealed carry holster",
+        "pdfPages": [
+          121
+        ],
+        "printedPages": [
+          120
+        ]
+      },
+      "effects": [],
+      "tableRefs": [
+        "core.table.conceal-weapons-objects"
+      ]
+    },
+    {
+      "id": "core.equipment.illuminator",
+      "name": "Illuminator",
+      "kind": "equipment",
+      "source": {
+        "section": "Illuminator",
+        "pdfPages": [
+          121
+        ],
+        "printedPages": [
+          120
+        ]
+      },
+      "effects": [],
+      "usesStandardFlashlightEffect": true,
+      "handsFree": true
+    },
+    {
+      "id": "core.equipment.laser-sight",
+      "name": "Laser sight",
+      "kind": "equipment",
+      "source": {
+        "section": "Laser sight",
+        "pdfPages": [
+          121
+        ],
+        "printedPages": [
+          120
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": 1,
+          "when": {
+            "ref": "attack.laserSightTargetWithin30FeetAndUsableLighting"
+          },
+          "bonusType": "equipment"
+        }
+      ],
+      "maxRangeFeet": 30,
+      "outdoorDaytimeUsable": false
+    },
+    {
+      "id": "core.equipment.scope",
+      "name": "Scope",
+      "kind": "equipment",
+      "source": {
+        "section": "Scope",
+        "pdfPages": [
+          121
+        ],
+        "printedPages": [
+          120
+        ]
+      },
+      "effects": [],
+      "rangeIncrementFactorAfterTargetAcquisition": 1.5,
+      "acquireTargetAction": "attack",
+      "reacquireOnChangeOrLoss": true,
+      "electroOpticalDarkvision": true
+    },
+    {
+      "id": "core.equipment.speed-loader",
+      "name": "Speed loader",
+      "kind": "equipment",
+      "source": {
+        "section": "Speed loader",
+        "pdfPages": [
+          121
+        ],
+        "printedPages": [
+          120
+        ]
+      },
+      "effects": [],
+      "compatibleRevolverReloadAction": "move"
+    },
+    {
+      "id": "core.equipment.suppressor",
+      "name": "Suppressor",
+      "kind": "equipment",
+      "source": {
+        "section": "Suppressor",
+        "pdfPages": [
+          121
+        ],
+        "printedPages": [
+          120
+        ]
+      },
+      "effects": [],
+      "listenDCHandgunNotice": 15,
+      "listenDCLongarmLocate": 15,
+      "gameCompatibilityRepairDC": 15,
+      "attachDetachAction": "move",
+      "excluded": [
+        "revolver",
+        "shotgun"
+      ],
+      "requiresMatchingAmmunitionCategory": true
+    }
+  ]
+}

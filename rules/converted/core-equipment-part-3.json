@@ -1,0 +1,1237 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "PDF pages 102–110 (printed 101–109). First armor page cross-references the pilot. Rules data covers ranged continuation, ammunition, splash and area game mechanics, melee and improvised weapons."
+  },
+  "records": [
+    {
+      "id": "core.table.ammunition",
+      "name": "Table 4-5. Ammunition",
+      "kind": "table",
+      "source": {
+        "section": "Table 4-5. Ammunition",
+        "pdfPages": [
+          104
+        ],
+        "printedPages": [
+          103
+        ]
+      },
+      "columns": [
+        "name",
+        "quantity",
+        "purchaseDC"
+      ],
+      "rows": [
+        {
+          "name": "5.56mm",
+          "quantity": 20,
+          "purchaseDC": 4
+        },
+        {
+          "name": "7.62mm",
+          "quantity": 20,
+          "purchaseDC": 4
+        },
+        {
+          "name": "7.62mmR",
+          "quantity": 20,
+          "purchaseDC": 4
+        },
+        {
+          "name": ".444 caliber",
+          "quantity": 20,
+          "purchaseDC": 6
+        },
+        {
+          "name": ".50 caliber",
+          "quantity": 20,
+          "purchaseDC": 6
+        },
+        {
+          "name": "9mm",
+          "quantity": 50,
+          "purchaseDC": 5
+        },
+        {
+          "name": "10mm",
+          "quantity": 50,
+          "purchaseDC": 5
+        },
+        {
+          "name": ".22 caliber",
+          "quantity": 50,
+          "purchaseDC": 4
+        },
+        {
+          "name": ".32 caliber",
+          "quantity": 50,
+          "purchaseDC": 5
+        },
+        {
+          "name": ".38 special",
+          "quantity": 50,
+          "purchaseDC": 5
+        },
+        {
+          "name": ".357 caliber",
+          "quantity": 50,
+          "purchaseDC": 5
+        },
+        {
+          "name": ".44 caliber",
+          "quantity": 50,
+          "purchaseDC": 5
+        },
+        {
+          "name": ".45 caliber",
+          "quantity": 50,
+          "purchaseDC": 5
+        },
+        {
+          "name": ".50AE caliber",
+          "quantity": 50,
+          "purchaseDC": 6
+        },
+        {
+          "name": "10-gauge buckshot",
+          "quantity": 10,
+          "purchaseDC": 5
+        },
+        {
+          "name": "12-gauge buckshot",
+          "quantity": 10,
+          "purchaseDC": 4
+        },
+        {
+          "name": "Arrow",
+          "quantity": 12,
+          "purchaseDC": 8
+        },
+        {
+          "name": "Crossbow bolt",
+          "quantity": 12,
+          "purchaseDC": 7
+        }
+      ]
+    },
+    {
+      "id": "core.table.explosives",
+      "name": "Table 4-6. Grenades and explosives",
+      "kind": "table",
+      "source": {
+        "section": "Table 4-6. Grenades and explosives",
+        "pdfPages": [
+          105
+        ],
+        "printedPages": [
+          104
+        ]
+      },
+      "columns": [
+        "name",
+        "damage",
+        "critical",
+        "damageType",
+        "burstRadiusFeet",
+        "reflexDC",
+        "rangeIncrementFeet",
+        "size",
+        "weightLb",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "40mm fragmentation grenade",
+          "damage": "3d6",
+          "critical": null,
+          "damageType": "Slashing",
+          "burstRadiusFeet": 10,
+          "reflexDC": 15,
+          "rangeIncrementFeet": null,
+          "size": "Tiny",
+          "weightLb": 1,
+          "purchaseDC": 16,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "name": "C4/Semtex",
+          "damage": "4d6",
+          "critical": null,
+          "damageType": "Concussion",
+          "burstRadiusFeet": 10,
+          "reflexDC": 18,
+          "rangeIncrementFeet": null,
+          "size": "Small",
+          "weightLb": 1,
+          "purchaseDC": 12,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "name": "Det cord",
+          "damage": "2d6",
+          "critical": null,
+          "damageType": "Fire",
+          "burstRadiusFeet": "See text",
+          "reflexDC": 12,
+          "rangeIncrementFeet": null,
+          "size": "Medium",
+          "weightLb": 2,
+          "purchaseDC": 8,
+          "restriction": "Res (+2)"
+        },
+        {
+          "name": "Dynamite",
+          "damage": "2d6",
+          "critical": null,
+          "damageType": "Concussion",
+          "burstRadiusFeet": 5,
+          "reflexDC": 15,
+          "rangeIncrementFeet": 10,
+          "size": "Tiny",
+          "weightLb": 1,
+          "purchaseDC": 12,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "name": "Fragmentation grenade",
+          "damage": "4d6",
+          "critical": null,
+          "damageType": "Slashing",
+          "burstRadiusFeet": 20,
+          "reflexDC": 15,
+          "rangeIncrementFeet": 10,
+          "size": "Tiny",
+          "weightLb": 1,
+          "purchaseDC": 15,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "name": "Smoke grenade",
+          "damage": null,
+          "critical": null,
+          "damageType": null,
+          "burstRadiusFeet": "See text",
+          "reflexDC": null,
+          "rangeIncrementFeet": 10,
+          "size": "Small",
+          "weightLb": 2,
+          "purchaseDC": 10,
+          "restriction": null
+        },
+        {
+          "name": "Tear gas grenade",
+          "damage": "See text",
+          "critical": null,
+          "damageType": null,
+          "burstRadiusFeet": "See text",
+          "reflexDC": null,
+          "rangeIncrementFeet": 10,
+          "size": "Small",
+          "weightLb": 2,
+          "purchaseDC": 12,
+          "restriction": "Res (+2)"
+        },
+        {
+          "name": "Thermite grenade",
+          "damage": "6d6",
+          "critical": null,
+          "damageType": "Fire",
+          "burstRadiusFeet": 5,
+          "reflexDC": 12,
+          "rangeIncrementFeet": 10,
+          "size": "Small",
+          "weightLb": 2,
+          "purchaseDC": 17,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "name": "White phosphorus grenade",
+          "damage": "2d6",
+          "critical": null,
+          "damageType": "Fire",
+          "burstRadiusFeet": 20,
+          "reflexDC": 12,
+          "rangeIncrementFeet": 10,
+          "size": "Small",
+          "weightLb": 2,
+          "purchaseDC": 15,
+          "restriction": "Mil (+3)"
+        }
+      ]
+    },
+    {
+      "id": "core.table.splash-weapons",
+      "name": "Table 4-6. Splash weapons",
+      "kind": "table",
+      "source": {
+        "section": "Table 4-6. Splash weapons",
+        "pdfPages": [
+          105
+        ],
+        "printedPages": [
+          104
+        ]
+      },
+      "columns": [
+        "name",
+        "directDamage",
+        "splashDamage",
+        "critical",
+        "damageType",
+        "reflexDC",
+        "rangeIncrementFeet",
+        "size",
+        "weightLb",
+        "purchaseDC",
+        "restriction",
+        "footnotes"
+      ],
+      "rows": [
+        {
+          "name": "Acid, mild",
+          "directDamage": "1d6",
+          "splashDamage": 1,
+          "critical": 20,
+          "damageType": "Acid",
+          "reflexDC": null,
+          "rangeIncrementFeet": 10,
+          "size": "Tiny",
+          "weightLb": 1,
+          "purchaseDC": 6,
+          "restriction": null,
+          "footnotes": [
+            2
+          ]
+        },
+        {
+          "name": "Molotov cocktail",
+          "directDamage": "1d6",
+          "splashDamage": 1,
+          "critical": 20,
+          "damageType": "Fire",
+          "reflexDC": null,
+          "rangeIncrementFeet": 10,
+          "size": "Small",
+          "weightLb": 1,
+          "purchaseDC": 6,
+          "restriction": null,
+          "footnotes": [
+            1,
+            2
+          ]
+        }
+      ],
+      "notes": [
+        "Footnote 1: Purchase DC applies to components, not a finished item.",
+        "Footnote 2: Threat ranges apply only to direct hits."
+      ]
+    },
+    {
+      "id": "core.table.melee-weapons",
+      "name": "Table 4-7. Melee weapons",
+      "kind": "table",
+      "source": {
+        "section": "Table 4-7. Melee weapons",
+        "pdfPages": [
+          108
+        ],
+        "printedPages": [
+          107
+        ]
+      },
+      "columns": [
+        "group",
+        "name",
+        "damage",
+        "critical",
+        "damageType",
+        "rangeIncrementFeet",
+        "size",
+        "weightLb",
+        "purchaseDC",
+        "restriction",
+        "footnotes"
+      ],
+      "rows": [
+        {
+          "group": "Simple",
+          "name": "Brass knuckles",
+          "damage": 1,
+          "critical": 20,
+          "damageType": "Bludgeoning",
+          "rangeIncrementFeet": null,
+          "size": "Tiny",
+          "weightLb": 1,
+          "purchaseDC": 5,
+          "restriction": null,
+          "footnotes": []
+        },
+        {
+          "group": "Simple",
+          "name": "Cleaver",
+          "damage": "1d6",
+          "critical": "19–20",
+          "damageType": "Slashing",
+          "rangeIncrementFeet": null,
+          "size": "Small",
+          "weightLb": 2,
+          "purchaseDC": 5,
+          "restriction": null,
+          "footnotes": []
+        },
+        {
+          "group": "Simple",
+          "name": "Club",
+          "damage": "1d6",
+          "critical": 20,
+          "damageType": "Bludgeoning",
+          "rangeIncrementFeet": 10,
+          "size": "Medium",
+          "weightLb": 3,
+          "purchaseDC": 4,
+          "restriction": null,
+          "footnotes": []
+        },
+        {
+          "group": "Simple",
+          "name": "Knife",
+          "damage": "1d4",
+          "critical": "19–20",
+          "damageType": "Piercing",
+          "rangeIncrementFeet": 10,
+          "size": "Tiny",
+          "weightLb": 1,
+          "purchaseDC": 7,
+          "restriction": null,
+          "footnotes": []
+        },
+        {
+          "group": "Simple",
+          "name": "Metal baton",
+          "damage": "1d6",
+          "critical": "19–20",
+          "damageType": "Bludgeoning",
+          "rangeIncrementFeet": null,
+          "size": "Medium",
+          "weightLb": 2,
+          "purchaseDC": 8,
+          "restriction": null,
+          "footnotes": []
+        },
+        {
+          "group": "Simple",
+          "name": "Pistol whip",
+          "damage": "1d4",
+          "critical": 20,
+          "damageType": "Bludgeoning",
+          "rangeIncrementFeet": null,
+          "size": "Small",
+          "weightLb": null,
+          "purchaseDC": null,
+          "restriction": null,
+          "footnotes": []
+        },
+        {
+          "group": "Simple",
+          "name": "Rifle butt",
+          "damage": "1d6",
+          "critical": 20,
+          "damageType": "Bludgeoning",
+          "rangeIncrementFeet": null,
+          "size": "Large",
+          "weightLb": null,
+          "purchaseDC": null,
+          "restriction": null,
+          "footnotes": []
+        },
+        {
+          "group": "Simple",
+          "name": "Sap",
+          "damage": "1d6",
+          "critical": 20,
+          "damageType": "Bludgeoning",
+          "rangeIncrementFeet": null,
+          "size": "Small",
+          "weightLb": 3,
+          "purchaseDC": 2,
+          "restriction": null,
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "group": "Simple",
+          "name": "Stun gun",
+          "damage": "1d3",
+          "critical": 20,
+          "damageType": "Electricity",
+          "rangeIncrementFeet": null,
+          "size": "Tiny",
+          "weightLb": 1,
+          "purchaseDC": 5,
+          "restriction": null,
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "group": "Simple",
+          "name": "Tonfa",
+          "damage": "1d4",
+          "critical": 20,
+          "damageType": "Bludgeoning",
+          "rangeIncrementFeet": null,
+          "size": "Medium",
+          "weightLb": 2,
+          "purchaseDC": 6,
+          "restriction": null,
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "group": "Archaic",
+          "name": "Bayonet (fixed)",
+          "damage": "1d4/1d6",
+          "critical": 20,
+          "damageType": "Piercing",
+          "rangeIncrementFeet": null,
+          "size": "Large",
+          "weightLb": 1,
+          "purchaseDC": 7,
+          "restriction": null,
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "group": "Archaic",
+          "name": "Hatchet",
+          "damage": "1d6",
+          "critical": 20,
+          "damageType": "Slashing",
+          "rangeIncrementFeet": 10,
+          "size": "Small",
+          "weightLb": 4,
+          "purchaseDC": 4,
+          "restriction": null,
+          "footnotes": []
+        },
+        {
+          "group": "Archaic",
+          "name": "Longsword",
+          "damage": "1d8",
+          "critical": "19–20",
+          "damageType": "Slashing",
+          "rangeIncrementFeet": null,
+          "size": "Medium",
+          "weightLb": 4,
+          "purchaseDC": 11,
+          "restriction": null,
+          "footnotes": []
+        },
+        {
+          "group": "Archaic",
+          "name": "Machete",
+          "damage": "1d6",
+          "critical": "19–20",
+          "damageType": "Slashing",
+          "rangeIncrementFeet": null,
+          "size": "Small",
+          "weightLb": 2,
+          "purchaseDC": 5,
+          "restriction": null,
+          "footnotes": []
+        },
+        {
+          "group": "Archaic",
+          "name": "Rapier",
+          "damage": "1d6",
+          "critical": "18–20",
+          "damageType": "Piercing",
+          "rangeIncrementFeet": null,
+          "size": "Medium",
+          "weightLb": 3,
+          "purchaseDC": 10,
+          "restriction": null,
+          "footnotes": []
+        },
+        {
+          "group": "Archaic",
+          "name": "Spear",
+          "damage": "1d8",
+          "critical": 20,
+          "damageType": "Piercing",
+          "rangeIncrementFeet": null,
+          "size": "Large",
+          "weightLb": 9,
+          "purchaseDC": 6,
+          "restriction": null,
+          "footnotes": []
+        },
+        {
+          "group": "Archaic",
+          "name": "Straight razor",
+          "damage": "1d4",
+          "critical": "19–20",
+          "damageType": "Slashing",
+          "rangeIncrementFeet": null,
+          "size": "Tiny",
+          "weightLb": 0.5,
+          "purchaseDC": 4,
+          "restriction": null,
+          "footnotes": []
+        },
+        {
+          "group": "Archaic",
+          "name": "Sword cane",
+          "damage": "1d6",
+          "critical": "18–20",
+          "damageType": "Piercing",
+          "rangeIncrementFeet": null,
+          "size": "Medium",
+          "weightLb": 3,
+          "purchaseDC": 9,
+          "restriction": null,
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "group": "Exotic",
+          "name": "Chain",
+          "damage": "1d6/1d6",
+          "critical": 20,
+          "damageType": "Bludgeoning",
+          "rangeIncrementFeet": null,
+          "size": "Large",
+          "weightLb": 5,
+          "purchaseDC": 5,
+          "restriction": null,
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "group": "Exotic",
+          "name": "Chain saw",
+          "damage": "3d6",
+          "critical": 20,
+          "damageType": "Slashing",
+          "rangeIncrementFeet": null,
+          "size": "Large",
+          "weightLb": 10,
+          "purchaseDC": 9,
+          "restriction": null,
+          "footnotes": []
+        },
+        {
+          "group": "Exotic",
+          "name": "Kama",
+          "damage": "1d6",
+          "critical": 20,
+          "damageType": "Slashing",
+          "rangeIncrementFeet": null,
+          "size": "Small",
+          "weightLb": 2,
+          "purchaseDC": 5,
+          "restriction": null,
+          "footnotes": []
+        },
+        {
+          "group": "Exotic",
+          "name": "Katana",
+          "damage": "2d6",
+          "critical": "19–20",
+          "damageType": "Slashing",
+          "rangeIncrementFeet": null,
+          "size": "Large",
+          "weightLb": 6,
+          "purchaseDC": 12,
+          "restriction": null,
+          "footnotes": []
+        },
+        {
+          "group": "Exotic",
+          "name": "Kukri",
+          "damage": "1d4",
+          "critical": "18–20",
+          "damageType": "Slashing",
+          "rangeIncrementFeet": null,
+          "size": "Small",
+          "weightLb": 1,
+          "purchaseDC": 5,
+          "restriction": null,
+          "footnotes": []
+        },
+        {
+          "group": "Exotic",
+          "name": "Nunchaku",
+          "damage": "1d6",
+          "critical": 20,
+          "damageType": "Bludgeoning",
+          "rangeIncrementFeet": null,
+          "size": "Small",
+          "weightLb": 2,
+          "purchaseDC": 3,
+          "restriction": null,
+          "footnotes": []
+        },
+        {
+          "group": "Exotic",
+          "name": "Three-section staff",
+          "damage": "1d10/1d10",
+          "critical": 20,
+          "damageType": "Bludgeoning",
+          "rangeIncrementFeet": null,
+          "size": "Large",
+          "weightLb": 3,
+          "purchaseDC": 4,
+          "restriction": null,
+          "footnotes": [
+            1
+          ]
+        }
+      ],
+      "notes": [
+        "Footnote 1 refers readers to the specific item description."
+      ]
+    },
+    {
+      "id": "core.table.improvised-weapon-damage",
+      "name": "Table 4-8. Improvised weapon damage by size",
+      "kind": "table",
+      "source": {
+        "section": "Table 4-8. Improvised weapon damage by size",
+        "pdfPages": [
+          110
+        ],
+        "printedPages": [
+          109
+        ]
+      },
+      "columns": [
+        "size",
+        "examples",
+        "damage"
+      ],
+      "rows": [
+        {
+          "size": "Diminutive",
+          "examples": "Ashtray, CD case, crystal paperweight",
+          "damage": 1
+        },
+        {
+          "size": "Tiny",
+          "examples": "Fist-size rock, mug, screwdriver, softball, flashlight, wrench",
+          "damage": "1d2"
+        },
+        {
+          "size": "Small",
+          "examples": "Bottle, drill, fire extinguisher, flower pot, helmet, hubcap, vase",
+          "damage": "1d3"
+        },
+        {
+          "size": "Medium-size",
+          "examples": "Bar stool, brick, briefcase, bowling ball, garbage can lid, hockey stick, nail gun",
+          "damage": "1d4"
+        },
+        {
+          "size": "Large",
+          "examples": "Empty garbage can, guitar, computer monitor, office chair, tire iron",
+          "damage": "1d6"
+        },
+        {
+          "size": "Huge",
+          "examples": "Ten-foot ladder, mailbox, oil barrel, park bench, sawhorse",
+          "damage": "1d8"
+        },
+        {
+          "size": "Gargantuan",
+          "examples": "Desk, dumpster, file cabinet, large sofa, soda machine",
+          "damage": "2d6"
+        },
+        {
+          "size": "Colossal",
+          "examples": "Junked vehicle, stoplight, telephone pole",
+          "damage": "2d8"
+        }
+      ]
+    },
+    {
+      "id": "core.rule.ranged-burst-continuations",
+      "name": "M16A2 and Steyr AUG burst options",
+      "kind": "rule",
+      "source": {
+        "section": "M16A2 and Steyr AUG burst options",
+        "pdfPages": [
+          102
+        ],
+        "printedPages": [
+          101
+        ]
+      },
+      "effects": [],
+      "burstAmmunitionUnits": 3,
+      "usesFeat": "burst-fire",
+      "withoutFeat": "ordinary-attack-with-three-ammunition-units"
+    },
+    {
+      "id": "core.rule.launcher-item-rules",
+      "name": "Heavy launcher mechanics",
+      "kind": "rule",
+      "source": {
+        "section": "Heavy launcher mechanics",
+        "pdfPages": [
+          103
+        ],
+        "printedPages": [
+          102
+        ]
+      },
+      "effects": [],
+      "M72A3LAW": {
+        "proficiency": "exotic-firearms-rocket-launchers",
+        "readyAction": "move",
+        "minimumRangeFeet": 30,
+        "reflexForHalfDC": 18,
+        "burstRadiusFeet": 10,
+        "damage": "10d6",
+        "ignoreHardnessUpToOnDirectObjectHit": 10
+      },
+      "M79": {
+        "proficiency": "exotic-firearms-grenade-launchers",
+        "target": "five-foot-square",
+        "usesCompatibleGameAmmunition": true
+      }
+    },
+    {
+      "id": "core.rule.other-ranged-specials",
+      "name": "Other ranged weapons",
+      "kind": "rule",
+      "source": {
+        "section": "Other ranged weapons",
+        "pdfPages": [
+          103,
+          104
+        ],
+        "printedPages": [
+          102,
+          103
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -4,
+          "when": {
+            "ref": "attack.usesJavelinInMelee"
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.disarmOpposedRoll",
+          "value": 2,
+          "when": {
+            "ref": "attack.usesWhipToDisarmOrResistRetaliation"
+          }
+        }
+      ],
+      "weaponOptions": {
+        "compound-bow": {
+          "addStrengthModifierToDamage": true
+        },
+        "crossbow": {
+          "hands": 2,
+          "loadAction": "move",
+          "loadProvokes": true
+        },
+        "pepper-spray": {
+          "attack": "ranged-touch",
+          "save": "fortitude",
+          "dc": 15,
+          "failure": "blinded",
+          "rounds": "1d4"
+        },
+        "shuriken": {
+          "drawAction": "free"
+        },
+        "taser": {
+          "damage": "1d4 electricity",
+          "save": "fortitude",
+          "dc": 15,
+          "failure": "paralyzed",
+          "rounds": "1d6",
+          "reloadAction": "full-round",
+          "reloadProvokes": true
+        },
+        "whip": {
+          "rangeMaximumFeet": 15,
+          "rangePenalty": false,
+          "tripAttack": "ranged-touch",
+          "tripProvokes": false,
+          "canDropToAvoidCounterTrip": true
+        },
+        "flamethrower": {
+          "lineLengthFeet": 30,
+          "lineWidthFeet": 5,
+          "damage": "3d6 fire",
+          "reflexHalfDC": 15,
+          "attackRollRequired": false,
+          "ongoingFireDamage": "1d6",
+          "packHardness": 5,
+          "packHP": 5,
+          "packWornDefense": "9 + dexterityModifier + classDefenseBonus",
+          "packDestroyedWearerDamage": "6d6 fire",
+          "packDestroyedAdjacentDamage": "3d6 fire",
+          "packDestroyedAdjacentReflexHalfDC": 15,
+          "usesPerLoad": 10,
+          "refillPurchaseDC": 13
+        }
+      }
+    },
+    {
+      "id": "core.rule.burst-and-splash",
+      "name": "Explosives and splash weapons",
+      "kind": "rule",
+      "source": {
+        "section": "Explosives and splash weapons",
+        "pdfPages": [
+          104,
+          105
+        ],
+        "printedPages": [
+          103,
+          104
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -4,
+          "when": {
+            "ref": "attack.launchesExplosiveWithoutApplicableProficiency"
+          }
+        }
+      ],
+      "burstSave": "reflex-half",
+      "splashRadiusFeet": 5,
+      "splashCanThreatenCritical": false,
+      "directHitCriticalMultiplier": 2
+    },
+    {
+      "id": "core.rule.explosive-and-splash-item-effects",
+      "name": "Explosive and splash tabletop options",
+      "kind": "rule",
+      "source": {
+        "section": "Explosive and splash tabletop options",
+        "pdfPages": [
+          105,
+          106,
+          107
+        ],
+        "printedPages": [
+          104,
+          105,
+          106
+        ]
+      },
+      "effects": [],
+      "items": {
+        "40mm-fragmentation-grenade": {
+          "minimumRangeFeet": 40,
+          "unitsPerPurchase": 6
+        },
+        "c4-semtex": {
+          "unitsPerPurchase": 4,
+          "extraDamagePerGameUnit": "2d6",
+          "extraRadiusFeetPerGameUnit": 2,
+          "conditionalSkillDC": 15,
+          "craftTier": "moderate"
+        },
+        "det-cord": {
+          "maxAffectedSquares": 10,
+          "squareFeet": 5,
+          "bonusDicePerAdditionalGameIncrement": "1d6",
+          "maxBonusDice": "4d6",
+          "craftTier": "simple"
+        },
+        "dynamite": {
+          "unitsPerPurchase": 12,
+          "extraDamagePerGameUnit": "1d6",
+          "maxDamage": "10d6",
+          "extraRadiusFeetPerGameUnit": 5,
+          "maxRadiusFeet": 20,
+          "optionalImprovementCheck": "Demolitions DC 10 + units",
+          "optionalImprovementFactor": 1.5,
+          "optionalImprovementChoice": [
+            "damage",
+            "radius"
+          ],
+          "craftTier": "simple"
+        },
+        "fragmentation-grenade": {
+          "unitsPerPurchase": 6
+        },
+        "smoke-grenade": {
+          "unitsPerPurchase": 6,
+          "totalConcealment": true,
+          "missChance": 0.5
+        },
+        "tear-gas-grenade": {
+          "save": "fortitude",
+          "dc": 25,
+          "failure": [
+            "blinded",
+            "stunned"
+          ],
+          "rounds": "2d6",
+          "gasMaskImmune": true,
+          "partialProtectionSaveBonus": 2
+        },
+        "thermite-grenade": {
+          "unitsPerPurchase": 6
+        },
+        "white-phosphorus-grenade": {
+          "unitsPerPurchase": 6,
+          "followingRoundDamage": "1d6 fire",
+          "smokeRadiusFeet": 5,
+          "riskCatchingFire": true
+        },
+        "molotov-cocktail": {
+          "craftChemicalDC": 10,
+          "alternativeIntelligenceDC": 15,
+          "readyAction": "move",
+          "impactOrDelayRounds": 2,
+          "directHitNextRoundDamage": "1d6 fire",
+          "riskCatchingFire": true
+        }
+      },
+      "smokeAndTearGasRadiusFeetByRound": [
+        5,
+        10,
+        15
+      ],
+      "dispersalRounds": {
+        "normal": 10,
+        "moderateWind11Mph": 4,
+        "strongWind21Mph": 1
+      }
+    },
+    {
+      "id": "core.rule.melee-equipment-basics",
+      "name": "Melee weapons",
+      "kind": "rule",
+      "source": {
+        "section": "Melee weapons",
+        "pdfPages": [
+          107,
+          108,
+          109
+        ],
+        "printedPages": [
+          106,
+          107,
+          108
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -4,
+          "when": {
+            "ref": "attack.usesExoticMeleeWeaponWithoutItsProficiency"
+          }
+        }
+      ],
+      "defaultAttackAbility": "strength",
+      "defaultDamageAbility": "strength",
+      "criticalMultiplier": 2,
+      "thrownRangeCapIncrements": 5,
+      "thrownFullIncrementPenalty": -2
+    },
+    {
+      "id": "core.rule.melee-item-specials",
+      "name": "Melee weapon special rules",
+      "kind": "rule",
+      "source": {
+        "section": "Melee weapon special rules",
+        "pdfPages": [
+          107,
+          108,
+          109
+        ],
+        "printedPages": [
+          106,
+          107,
+          108
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.disarmOpposedRoll",
+          "value": 2,
+          "when": {
+            "ref": "attack.usesChainToDisarmOrResistRetaliation"
+          },
+          "bonusType": "equipment"
+        },
+        {
+          "op": "add",
+          "target": "attack.damage",
+          "value": 1,
+          "when": {
+            "ref": "attack.usesBrassKnucklesWithBrawl"
+          }
+        }
+      ],
+      "itemRules": {
+        "brass-knuckles": {
+          "treatedAsUnarmed": true,
+          "lethal": true
+        },
+        "metal-baton": {
+          "collapsedSize": "small",
+          "collapsedCanAttack": false,
+          "switchAction": "free"
+        },
+        "sap": {
+          "nonlethal": true
+        },
+        "stun-gun": {
+          "damage": "1d3 electricity",
+          "save": "fortitude",
+          "dc": 15,
+          "failure": "paralyzed",
+          "rounds": "1d6"
+        },
+        "tonfa": {
+          "nonlethalPenaltyWaived": true
+        },
+        "fixed-bayonet": {
+          "fittedWeaponBecomesDouble": true
+        },
+        "spear": {
+          "reachFeet": 10,
+          "adjacentAttackAllowed": false
+        },
+        "sword-cane": {
+          "bladeAlwaysConcealed": true,
+          "spotDC": 18
+        },
+        "chain": {
+          "adjacentDoubleWeapon": true,
+          "reachFeet": 10,
+          "adjacentReachAttackAllowed": true,
+          "canTripWithMeleeTouchAttack": true,
+          "dropAvoidsCounterTrip": true,
+          "finesseEligible": true
+        },
+        "katana": {
+          "handsWhenProficient": 1,
+          "handsWhenNotProficient": 2,
+          "nonproficiencyPenalty": -4
+        },
+        "three-section-staff": {
+          "hands": 2,
+          "doubleWeapon": true
+        },
+        "knife": {
+          "finesseEligible": true
+        },
+        "rapier": {
+          "finesseEligible": true
+        }
+      }
+    },
+    {
+      "id": "core.rule.improvised-weapon-use",
+      "name": "Improvised weapons",
+      "kind": "rule",
+      "source": {
+        "section": "Improvised weapons",
+        "pdfPages": [
+          110
+        ],
+        "printedPages": [
+          109
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -4,
+          "when": {
+            "ref": "attack.usesImprovisedWeapon"
+          }
+        }
+      ],
+      "proficiencyRemovesPenalty": false,
+      "strengthToDamageMinimumSize": "tiny",
+      "fineObjectDamage": 0,
+      "damageDefault": "lethal",
+      "criticalThreat": 20,
+      "breakChance": 0.5,
+      "oneHandMaximumRelativeSize": 0,
+      "twoHandMaximumRelativeSize": 1,
+      "throwIncrementFeetByWielderSize": {
+        "default": 10,
+        "large": 15,
+        "huge": 30,
+        "gargantuan": 60,
+        "colossal": 120
+      }
+    },
+    {
+      "id": "core.reference.right-feat-for-right-job",
+      "name": "The Right Feat for the Right Job",
+      "kind": "reference",
+      "source": {
+        "section": "The Right Feat for the Right Job",
+        "pdfPages": [
+          102
+        ],
+        "printedPages": [
+          101
+        ]
+      },
+      "notes": [
+        "Use detailed Chapter Three feats as authority. Dead Aim sidebar omits Wisdom 13."
+      ],
+      "featNames": [
+        "Advanced Firearms Proficiency",
+        "Archaic Weapons Proficiency",
+        "Burst Fire",
+        "Dead Aim",
+        "Double Tap",
+        "Exotic Firearms Proficiency",
+        "Far Shot",
+        "Personal Firearms Proficiency",
+        "Point Blank Shot",
+        "Precise Shot",
+        "Quick Draw",
+        "Quick Reload",
+        "Shot on the Run",
+        "Skip Shot",
+        "Strafe",
+        "Two-Weapon Fighting"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1598 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Complete FX item section PDF 373–380. Categories, activation, pricing, gear slot limits and 46 named item records."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.table.fx-armor-enhancement-price",
+      "kind": "table",
+      "name": "Armor enhancement purchase modifiers",
+      "source": {
+        "section": "Armor enhancement purchase modifiers",
+        "pdfPages": [
+          375
+        ],
+        "printedPages": [
+          374
+        ]
+      },
+      "columns": [
+        "enhancementBonus",
+        "purchaseDCModifier"
+      ],
+      "rows": [
+        {
+          "enhancementBonus": 1,
+          "purchaseDCModifier": 8
+        },
+        {
+          "enhancementBonus": 2,
+          "purchaseDCModifier": 13
+        },
+        {
+          "enhancementBonus": 3,
+          "purchaseDCModifier": 18
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.table.fx-weapon-enhancement-price",
+      "kind": "table",
+      "name": "Weapon enhancement purchase modifiers",
+      "source": {
+        "section": "Weapon enhancement purchase modifiers",
+        "pdfPages": [
+          376
+        ],
+        "printedPages": [
+          375
+        ]
+      },
+      "columns": [
+        "enhancementBonus",
+        "purchaseDCModifier"
+      ],
+      "rows": [
+        {
+          "enhancementBonus": 1,
+          "purchaseDCModifier": 10
+        },
+        {
+          "enhancementBonus": 2,
+          "purchaseDCModifier": 15
+        },
+        {
+          "enhancementBonus": 3,
+          "purchaseDCModifier": 20
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.table.fx-wondrous-price-modifiers",
+      "kind": "table",
+      "name": "Wondrous item price modifiers",
+      "source": {
+        "section": "Wondrous item price modifiers",
+        "pdfPages": [
+          379
+        ],
+        "printedPages": [
+          378
+        ]
+      },
+      "columns": [
+        "nature",
+        "fxModifier"
+      ],
+      "rows": [
+        {
+          "nature": "Single use",
+          "fxModifier": 0
+        },
+        {
+          "nature": "Continuous effect using a worn-item slot",
+          "fxModifier": 3
+        },
+        {
+          "nature": "Limited uses each day",
+          "fxModifier": 2
+        },
+        {
+          "nature": "Limited charges",
+          "fxModifier": 1
+        }
+      ],
+      "notes": [
+        "Footnote 1. A continuous effect that uses no worn-item slot has modifier +4 instead of +3."
+      ]
+    },
+    {
+      "id": "core.table.fx-worn-item-limits",
+      "kind": "table",
+      "name": "Limits on worn FX items",
+      "source": {
+        "section": "Limits on worn FX items",
+        "pdfPages": [
+          375
+        ],
+        "printedPages": [
+          374
+        ]
+      },
+      "columns": [
+        "group",
+        "maximum"
+      ],
+      "rows": [
+        {
+          "group": "headband, headset, hat, helmet",
+          "maximum": 1
+        },
+        {
+          "group": "eyeglasses, contact lenses, sunglasses, goggles",
+          "maximum": 1
+        },
+        {
+          "group": "amulet, brooch, medallion, necklace, necktie, scarab",
+          "maximum": 1
+        },
+        {
+          "group": "suit of armor",
+          "maximum": 1
+        },
+        {
+          "group": "robe, jacket, windbreaker, coat",
+          "maximum": 1
+        },
+        {
+          "group": "cloak, cape, poncho, sweater, mantle",
+          "maximum": 1
+        },
+        {
+          "group": "vest, shirt",
+          "maximum": 1
+        },
+        {
+          "group": "pair of bracers or bracelets, or watch",
+          "maximum": 1
+        },
+        {
+          "group": "pair of gloves or gauntlets",
+          "maximum": 1
+        },
+        {
+          "group": "pair of earrings",
+          "maximum": 1
+        },
+        {
+          "group": "rings",
+          "maximum": 2
+        },
+        {
+          "group": "belt",
+          "maximum": 1
+        },
+        {
+          "group": "pair of boots, shoes, or sandals",
+          "maximum": 1
+        },
+        {
+          "group": "tattoos",
+          "maximum": 6
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.rule.fx-item-activation",
+      "kind": "rule",
+      "name": "Using and Wearing FX Items",
+      "source": {
+        "section": "Using and Wearing FX Items",
+        "pdfPages": [
+          373,
+          374,
+          375
+        ],
+        "printedPages": [
+          372,
+          373,
+          374
+        ]
+      },
+      "effects": [],
+      "description": "Follow the listed activation method or use a command word. Extra worn items beyond the same slot limit grant no benefit.",
+      "activation": {
+        "commandWord": {
+          "action": "attack",
+          "provokes": false,
+          "identifyKnowledgeArcaneLoreDC": 30,
+          "failureThenClueDC": 25
+        },
+        "fxCompletion": {
+          "action": "attack",
+          "provokes": true
+        },
+        "useActivated": {
+          "defaultActions": [
+            "attack",
+            "free"
+          ],
+          "defaultProvokes": false,
+          "underlyingActionMayProvoke": true
+        }
+      },
+      "itemSavingThrow": {
+        "base": 2,
+        "halfCasterOrManifesterLevel": true
+      },
+      "saveAgainstItem": {
+        "base": 10,
+        "timesEffectLevel": 1.5
+      }
+    },
+    {
+      "id": "core.rule.fx-enhanced-armor",
+      "kind": "rule",
+      "name": "Enhanced Armor",
+      "source": {
+        "section": "Enhanced Armor",
+        "pdfPages": [
+          375
+        ],
+        "printedPages": [
+          374
+        ]
+      },
+      "effects": [],
+      "description": "Defense enhancement stacks with armor equipment. Reduce armor penalty by 1. A special quality requires +1 enhancement minimum.",
+      "armorPenaltyReduction": 1,
+      "specialQualityMinimumEnhancement": 1,
+      "resizes": true
+    },
+    {
+      "id": "core.rule.fx-enhanced-weapon",
+      "kind": "rule",
+      "name": "Enhanced Weapons",
+      "source": {
+        "section": "Enhanced Weapons",
+        "pdfPages": [
+          375,
+          376
+        ],
+        "printedPages": [
+          374,
+          375
+        ]
+      },
+      "effects": [],
+      "description": "Enhancement modifies attack and damage and does not stack with mastercraft. Special properties require +1 or higher.",
+      "glowingWeaponPercent": 30,
+      "glowRadiusFeet": 20,
+      "specialQualityMinimumEnhancement": 1
+    },
+    {
+      "id": "core.rule.fx-potion-and-ring",
+      "kind": "rule",
+      "name": "Potions and Rings",
+      "source": {
+        "section": "Potions and Rings",
+        "pdfPages": [
+          376,
+          377
+        ],
+        "printedPages": [
+          375,
+          376
+        ]
+      },
+      "effects": [],
+      "description": "Potions affect only the drinker, duplicate level 3 or lower, and are consumed. Rings may function when worn or require activation.",
+      "potion": {
+        "action": "attack",
+        "provokes": true,
+        "purchaseDCFormula": "17 + caster level + spell level",
+        "vial": {
+          "defense": 12,
+          "hardness": 1,
+          "hp": 1,
+          "breakDC": 12,
+          "fluidOunces": 1
+        }
+      },
+      "ring": {
+        "action": "attack",
+        "provokes": false,
+        "purchaseDCFormula": "25 + caster level",
+        "defense": 13,
+        "hardness": 10,
+        "hp": 2,
+        "breakDC": 25
+      }
+    },
+    {
+      "id": "core.rule.fx-scroll",
+      "kind": "rule",
+      "name": "Using Scrolls",
+      "source": {
+        "section": "Using Scrolls",
+        "pdfPages": [
+          377,
+          378
+        ],
+        "printedPages": [
+          376,
+          377
+        ]
+      },
+      "effects": [],
+      "description": "Read the contents, match arcane or divine type and meet the printed Intelligence requirement. Low-level casters roll against scroll caster level + 1. Failure wastes the scroll.",
+      "activation": {
+        "action": "attack",
+        "provokes": true,
+        "noPreparation": true
+      },
+      "decipherDCFormula": "15 + spell level per scroll section",
+      "readMagicAlternative": true,
+      "purchaseDCFormula": "15 + caster level + spell level",
+      "defense": 9,
+      "hardness": 0,
+      "hp": 1,
+      "breakDC": 8
+    },
+    {
+      "id": "core.rule.fx-staff-tattoo-wand",
+      "kind": "rule",
+      "name": "Staffs, Tattoos and Wands",
+      "source": {
+        "section": "Staffs, Tattoos and Wands",
+        "pdfPages": [
+          378,
+          379
+        ],
+        "printedPages": [
+          377,
+          378
+        ]
+      },
+      "effects": [],
+      "description": "Match casting type. Tattoo is a consumed effect on bearer and requires touch and command. Wand holds one spell of level 4 or lower.",
+      "staff": {
+        "action": "attack",
+        "provokes": false,
+        "charges": 50,
+        "purchaseDCFormula": "24 + caster or manifester level + sum of stored spell or power levels",
+        "discountAt25Charges": 2,
+        "defense": 7,
+        "hardness": 5,
+        "hp": 10,
+        "breakDC": 24
+      },
+      "tattoo": {
+        "action": "attack",
+        "provokes": false,
+        "purchaseDCFormula": "15 + caster or manifester level + spell or power level"
+      },
+      "wand": {
+        "action": "attack",
+        "provokes": false,
+        "charges": 50,
+        "rechargeable": false,
+        "purchaseDCFormula": "24 + caster level + spell level",
+        "discountAt25Charges": 2,
+        "defense": 7,
+        "hardness": 5,
+        "hp": 5,
+        "breakDC": 16
+      }
+    },
+    {
+      "id": "core.rule.fx-wondrous",
+      "kind": "rule",
+      "name": "Wondrous Items",
+      "source": {
+        "section": "Wondrous Items",
+        "pdfPages": [
+          379
+        ],
+        "printedPages": [
+          378
+        ]
+      },
+      "effects": [],
+      "description": "A command or use activation defaults to a nonprovoking attack action.",
+      "purchaseDCFormula": "25 + caster level + FX modifier"
+    },
+    {
+      "id": "core.equipment.fx-illusory-concealable-vest",
+      "kind": "equipment",
+      "name": "Illusory Concealable Vest",
+      "source": {
+        "section": "Illusory Concealable Vest",
+        "pdfPages": [
+          375
+        ],
+        "printedPages": [
+          374
+        ]
+      },
+      "itemType": "armor",
+      "effectLevel": 10,
+      "purchaseDC": [
+        31,
+        36,
+        41
+      ],
+      "weightPounds": 4,
+      "description": "Adds +1 to +3 Defense. A command changes its appearance without changing properties. True seeing identifies it.",
+      "effects": [],
+      "fxType": "magic"
+    },
+    {
+      "id": "core.equipment.fx-undercover-vest-of-landing",
+      "kind": "equipment",
+      "name": "Undercover Vest of Landing",
+      "source": {
+        "section": "Undercover Vest of Landing",
+        "pdfPages": [
+          375
+        ],
+        "printedPages": [
+          374
+        ]
+      },
+      "itemType": "armor",
+      "effectLevel": [
+        4,
+        7,
+        10
+      ],
+      "purchaseDC": [
+        30,
+        35,
+        40
+      ],
+      "weightPounds": 3,
+      "description": "Adds +1 to +3 enhancement Defense, ignores damage from first 20 feet of a fall and lands wearer upright.",
+      "effects": [],
+      "fxType": "psionic"
+    },
+    {
+      "id": "core.equipment.fx-charged-nunchaku",
+      "kind": "equipment",
+      "name": "Charged Nunchaku",
+      "source": {
+        "section": "Charged Nunchaku",
+        "pdfPages": [
+          376
+        ],
+        "printedPages": [
+          375
+        ]
+      },
+      "itemType": "weapon",
+      "effectLevel": 10,
+      "purchaseDC": [
+        23,
+        28,
+        33
+      ],
+      "weightPounds": 2,
+      "description": "Adds 1d4 damage on hit.",
+      "effects": [],
+      "fxType": "psionic"
+    },
+    {
+      "id": "core.equipment.fx-flaming-machete",
+      "kind": "equipment",
+      "name": "Flaming Machete",
+      "source": {
+        "section": "Flaming Machete",
+        "pdfPages": [
+          376
+        ],
+        "printedPages": [
+          375
+        ]
+      },
+      "itemType": "weapon",
+      "effectLevel": 10,
+      "purchaseDC": [
+        25,
+        30,
+        35
+      ],
+      "weightPounds": 3,
+      "description": "Command activates 1d6 extra fire damage on hit.",
+      "effects": [],
+      "fxType": "magic"
+    },
+    {
+      "id": "core.equipment.fx-fragmentation-grenade-of-distance",
+      "kind": "equipment",
+      "name": "Fragmentation Grenade of Distance",
+      "source": {
+        "section": "Fragmentation Grenade of Distance",
+        "pdfPages": [
+          376
+        ],
+        "printedPages": [
+          375
+        ]
+      },
+      "itemType": "weapon",
+      "effectLevel": [
+        7,
+        7,
+        10
+      ],
+      "purchaseDC": [
+        35,
+        40,
+        45
+      ],
+      "weightPounds": 3,
+      "description": "20-foot range increment. Listed DC for six.",
+      "effects": [],
+      "fxType": "magic"
+    },
+    {
+      "id": "core.equipment.fx-holy-crossbow",
+      "kind": "equipment",
+      "name": "Holy Crossbow",
+      "source": {
+        "section": "Holy Crossbow",
+        "pdfPages": [
+          376
+        ],
+        "printedPages": [
+          375
+        ]
+      },
+      "itemType": "weapon",
+      "effectLevel": [
+        7,
+        7,
+        10
+      ],
+      "purchaseDC": [
+        34,
+        39,
+        44
+      ],
+      "weightPounds": 7,
+      "description": "Adds 2d6 damage against evil targets. Evil wielders incur one negative level with no permanent loss.",
+      "effects": [],
+      "fxType": "magic"
+    },
+    {
+      "id": "core.equipment.fx-keen-chain-saw",
+      "kind": "equipment",
+      "name": "Keen Chain Saw",
+      "source": {
+        "section": "Keen Chain Saw",
+        "pdfPages": [
+          376
+        ],
+        "printedPages": [
+          375
+        ]
+      },
+      "itemType": "weapon",
+      "effectLevel": 10,
+      "purchaseDC": [
+        29,
+        34,
+        39
+      ],
+      "weightPounds": 10,
+      "description": "Threat range 19–20.",
+      "effects": [],
+      "fxType": "magic"
+    },
+    {
+      "id": "core.equipment.fx-wounding-handgun",
+      "kind": "equipment",
+      "name": "Wounding Handgun",
+      "source": {
+        "section": "Wounding Handgun",
+        "pdfPages": [
+          376
+        ],
+        "printedPages": [
+          375
+        ]
+      },
+      "itemType": "weapon",
+      "effectLevel": 10,
+      "purchaseDC": [
+        38,
+        43,
+        48
+      ],
+      "weightPounds": 2,
+      "description": "Each hit adds cumulative ongoing 1 damage per round. Treat Injury DC 15 or healing spell stops it.",
+      "effects": [],
+      "fxType": "magic"
+    },
+    {
+      "id": "core.equipment.fx-potion-of-charisma",
+      "kind": "equipment",
+      "name": "Potion of Charisma",
+      "source": {
+        "section": "Potion of Charisma",
+        "pdfPages": [
+          376
+        ],
+        "printedPages": [
+          375
+        ]
+      },
+      "itemType": "potion",
+      "effectLevel": 5,
+      "purchaseDC": 23,
+      "weightPounds": null,
+      "description": "+5 enhancement to Charisma for 5 minutes.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.charisma.score",
+          "value": 5,
+          "bonusType": "enhancement"
+        }
+      ],
+      "fxType": "magic",
+      "singleUse": true
+    },
+    {
+      "id": "core.equipment.fx-potion-of-constitution",
+      "kind": "equipment",
+      "name": "Potion of Constitution",
+      "source": {
+        "section": "Potion of Constitution",
+        "pdfPages": [
+          376
+        ],
+        "printedPages": [
+          375
+        ]
+      },
+      "itemType": "potion",
+      "effectLevel": 5,
+      "purchaseDC": 23,
+      "weightPounds": null,
+      "description": "+5 enhancement to Constitution for 5 minutes.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.constitution.score",
+          "value": 5,
+          "bonusType": "enhancement"
+        }
+      ],
+      "fxType": "magic",
+      "singleUse": true
+    },
+    {
+      "id": "core.equipment.fx-potion-of-cure-light-wounds",
+      "kind": "equipment",
+      "name": "Potion of Cure Light Wounds",
+      "source": {
+        "section": "Potion of Cure Light Wounds",
+        "pdfPages": [
+          376
+        ],
+        "printedPages": [
+          375
+        ]
+      },
+      "itemType": "potion",
+      "effectLevel": 1,
+      "purchaseDC": 19,
+      "weightPounds": null,
+      "description": "Heals 1d8+1 HP.",
+      "effects": [],
+      "fxType": "magic",
+      "singleUse": true
+    },
+    {
+      "id": "core.equipment.fx-potion-of-darkvision",
+      "kind": "equipment",
+      "name": "Potion of Darkvision",
+      "source": {
+        "section": "Potion of Darkvision",
+        "pdfPages": [
+          376
+        ],
+        "printedPages": [
+          375
+        ]
+      },
+      "itemType": "potion",
+      "effectLevel": 3,
+      "purchaseDC": 22,
+      "weightPounds": null,
+      "description": "Monochrome darkvision for 3 hours.",
+      "effects": [],
+      "fxType": "magic",
+      "singleUse": true
+    },
+    {
+      "id": "core.equipment.fx-potion-of-dexterity",
+      "kind": "equipment",
+      "name": "Potion of Dexterity",
+      "source": {
+        "section": "Potion of Dexterity",
+        "pdfPages": [
+          376
+        ],
+        "printedPages": [
+          375
+        ]
+      },
+      "itemType": "potion",
+      "effectLevel": 5,
+      "purchaseDC": 23,
+      "weightPounds": null,
+      "description": "+5 enhancement to Dexterity for 5 minutes.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": 5,
+          "bonusType": "enhancement"
+        }
+      ],
+      "fxType": "magic",
+      "singleUse": true
+    },
+    {
+      "id": "core.equipment.fx-potion-of-intelligence",
+      "kind": "equipment",
+      "name": "Potion of Intelligence",
+      "source": {
+        "section": "Potion of Intelligence",
+        "pdfPages": [
+          376
+        ],
+        "printedPages": [
+          375
+        ]
+      },
+      "itemType": "potion",
+      "effectLevel": 5,
+      "purchaseDC": 23,
+      "weightPounds": null,
+      "description": "+5 enhancement to Intelligence for 5 minutes.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": 5,
+          "bonusType": "enhancement"
+        }
+      ],
+      "fxType": "magic",
+      "singleUse": true
+    },
+    {
+      "id": "core.equipment.fx-potion-of-invisibility",
+      "kind": "equipment",
+      "name": "Potion of Invisibility",
+      "source": {
+        "section": "Potion of Invisibility",
+        "pdfPages": [
+          376,
+          377
+        ],
+        "printedPages": [
+          375,
+          376
+        ]
+      },
+      "itemType": "potion",
+      "effectLevel": 3,
+      "purchaseDC": 22,
+      "weightPounds": null,
+      "description": "Drinker and gear become invisible for 3 minutes or until attacking. New objects ordinarily remain visible unless tucked away. Dropped items become visible. Does not silence.",
+      "effects": [],
+      "fxType": "magic",
+      "singleUse": true
+    },
+    {
+      "id": "core.equipment.fx-potion-of-see-invisibility",
+      "kind": "equipment",
+      "name": "Potion of See Invisibility",
+      "source": {
+        "section": "Potion of See Invisibility",
+        "pdfPages": [
+          377
+        ],
+        "printedPages": [
+          376
+        ]
+      },
+      "itemType": "potion",
+      "effectLevel": 3,
+      "purchaseDC": 22,
+      "weightPounds": null,
+      "description": "Reveals invisible objects and creatures for 30 minutes. No effect on ordinary hiding, cover, or illusions.",
+      "effects": [],
+      "fxType": "magic",
+      "singleUse": true
+    },
+    {
+      "id": "core.equipment.fx-potion-of-stealth",
+      "kind": "equipment",
+      "name": "Potion of Stealth",
+      "source": {
+        "section": "Potion of Stealth",
+        "pdfPages": [
+          377
+        ],
+        "printedPages": [
+          376
+        ]
+      },
+      "itemType": "potion",
+      "effectLevel": 6,
+      "purchaseDC": 24,
+      "weightPounds": null,
+      "description": "+5 circumstance to Hide and Move Silently for 1 hour.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.hide.check",
+          "value": 5,
+          "bonusType": "circumstance"
+        },
+        {
+          "op": "add",
+          "target": "skill.move-silently.check",
+          "value": 5,
+          "bonusType": "circumstance"
+        }
+      ],
+      "fxType": "magic",
+      "singleUse": true
+    },
+    {
+      "id": "core.equipment.fx-potion-of-strength",
+      "kind": "equipment",
+      "name": "Potion of Strength",
+      "source": {
+        "section": "Potion of Strength",
+        "pdfPages": [
+          377
+        ],
+        "printedPages": [
+          376
+        ]
+      },
+      "itemType": "potion",
+      "effectLevel": 5,
+      "purchaseDC": 23,
+      "weightPounds": null,
+      "description": "+5 enhancement to Strength for 5 minutes.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": 5,
+          "bonusType": "enhancement"
+        }
+      ],
+      "fxType": "magic",
+      "singleUse": true
+    },
+    {
+      "id": "core.equipment.fx-potion-of-truth",
+      "kind": "equipment",
+      "name": "Potion of Truth",
+      "source": {
+        "section": "Potion of Truth",
+        "pdfPages": [
+          377
+        ],
+        "printedPages": [
+          376
+        ]
+      },
+      "itemType": "potion",
+      "effectLevel": 4,
+      "purchaseDC": 25,
+      "weightPounds": null,
+      "description": "Will DC 12 negates truthful speech for 10 minutes. Each question has another Will DC 12 to avoid responding, limited to one question per round.",
+      "effects": [],
+      "fxType": "magic",
+      "singleUse": true
+    },
+    {
+      "id": "core.equipment.fx-potion-of-wisdom",
+      "kind": "equipment",
+      "name": "Potion of Wisdom",
+      "source": {
+        "section": "Potion of Wisdom",
+        "pdfPages": [
+          377
+        ],
+        "printedPages": [
+          376
+        ]
+      },
+      "itemType": "potion",
+      "effectLevel": 5,
+      "purchaseDC": 23,
+      "weightPounds": null,
+      "description": "+5 enhancement to Wisdom for 5 minutes.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.wisdom.score",
+          "value": 5,
+          "bonusType": "enhancement"
+        }
+      ],
+      "fxType": "magic",
+      "singleUse": true
+    },
+    {
+      "id": "core.equipment.fx-ring-of-energy-resistance-15",
+      "kind": "equipment",
+      "name": "Ring of Energy Resistance 15",
+      "source": {
+        "section": "Ring of Energy Resistance 15",
+        "pdfPages": [
+          377
+        ],
+        "printedPages": [
+          376
+        ]
+      },
+      "itemType": "ring",
+      "effectLevel": 5,
+      "purchaseDC": 30,
+      "weightPounds": null,
+      "description": "Subtracts 15 from each instance of one assigned energy type, acid, cold, electricity, fire, or sonic/concussion.",
+      "effects": [],
+      "fxType": "magic"
+    },
+    {
+      "id": "core.equipment.fx-ring-of-jumping",
+      "kind": "equipment",
+      "name": "Ring of Jumping",
+      "source": {
+        "section": "Ring of Jumping",
+        "pdfPages": [
+          377
+        ],
+        "printedPages": [
+          376
+        ]
+      },
+      "itemType": "ring",
+      "effectLevel": 1,
+      "purchaseDC": 26,
+      "weightPounds": null,
+      "description": "+30 Jump and removes usual distance cap.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.jump.check",
+          "value": 30
+        }
+      ],
+      "fxType": "magic"
+    },
+    {
+      "id": "core.equipment.fx-ring-of-the-ram",
+      "kind": "equipment",
+      "name": "Ring of the Ram",
+      "source": {
+        "section": "Ring of the Ram",
+        "pdfPages": [
+          377
+        ],
+        "printedPages": [
+          376
+        ]
+      },
+      "itemType": "ring",
+      "effectLevel": 9,
+      "purchaseDC": 34,
+      "weightPounds": null,
+      "description": "50 charges. Spend 1–3 to deal that many d6 at up to 50 feet with no range penalty. Within 30 feet bull rush as Large Str 25 with charge bonus +0/+1/+2. Door opening uses Str 25/27/29.",
+      "effects": [],
+      "fxType": "magic"
+    },
+    {
+      "id": "core.equipment.fx-scroll-of-fireball",
+      "kind": "equipment",
+      "name": "Scroll of Fireball",
+      "source": {
+        "section": "Scroll of Fireball",
+        "pdfPages": [
+          378
+        ],
+        "printedPages": [
+          377
+        ]
+      },
+      "itemType": "scroll",
+      "effectLevel": 5,
+      "purchaseDC": 23,
+      "weightPounds": null,
+      "description": "Duplicates fireball without components.",
+      "effects": [],
+      "fxType": "magic",
+      "castingCategory": "arcane",
+      "singleUse": true
+    },
+    {
+      "id": "core.equipment.fx-scroll-of-neutralize-poison",
+      "kind": "equipment",
+      "name": "Scroll of Neutralize Poison",
+      "source": {
+        "section": "Scroll of Neutralize Poison",
+        "pdfPages": [
+          378
+        ],
+        "printedPages": [
+          377
+        ]
+      },
+      "itemType": "scroll",
+      "effectLevel": 7,
+      "purchaseDC": 26,
+      "weightPounds": null,
+      "description": "Duplicates neutralize poison without components.",
+      "effects": [],
+      "fxType": "magic",
+      "castingCategory": "divine",
+      "singleUse": true
+    },
+    {
+      "id": "core.equipment.fx-scroll-of-raise-dead",
+      "kind": "equipment",
+      "name": "Scroll of Raise Dead",
+      "source": {
+        "section": "Scroll of Raise Dead",
+        "pdfPages": [
+          378
+        ],
+        "printedPages": [
+          377
+        ]
+      },
+      "itemType": "scroll",
+      "effectLevel": 9,
+      "purchaseDC": 29,
+      "weightPounds": null,
+      "description": "Duplicates raise dead without components.",
+      "effects": [],
+      "fxType": "magic",
+      "castingCategory": "divine",
+      "singleUse": true
+    },
+    {
+      "id": "core.equipment.fx-staff-of-fire",
+      "kind": "equipment",
+      "name": "Staff of Fire",
+      "source": {
+        "section": "Staff of Fire",
+        "pdfPages": [
+          378
+        ],
+        "printedPages": [
+          377
+        ]
+      },
+      "itemType": "staff",
+      "effectLevel": 9,
+      "purchaseDC": 43,
+      "weightPounds": 5,
+      "description": "Arcane. Burning hands 5d4 DC 13 or fireball 9d6 DC 15 at 1 charge. Wall of fire DC 17 at 2 charges.",
+      "effects": [],
+      "fxType": "magic",
+      "castingCategory": "arcane",
+      "chargesWhenNew": 50
+    },
+    {
+      "id": "core.equipment.fx-staff-of-illumination",
+      "kind": "equipment",
+      "name": "Staff of Illumination",
+      "source": {
+        "section": "Staff of Illumination",
+        "pdfPages": [
+          378
+        ],
+        "printedPages": [
+          377
+        ]
+      },
+      "itemType": "staff",
+      "effectLevel": 9,
+      "purchaseDC": 41,
+      "weightPounds": 5,
+      "description": "Divine. Light costs 0 charges. Searing light 4d8 or 9d6 against undead, Reflex DC 15, costs 1. True seeing 9 minutes, Will DC 17, costs 2.",
+      "effects": [],
+      "fxType": "magic",
+      "castingCategory": "divine",
+      "chargesWhenNew": 50
+    },
+    {
+      "id": "core.equipment.fx-staff-of-the-minds-eye",
+      "kind": "equipment",
+      "name": "Staff of the Mind’s Eye",
+      "source": {
+        "section": "Staff of the Mind’s Eye",
+        "pdfPages": [
+          378
+        ],
+        "printedPages": [
+          377
+        ]
+      },
+      "itemType": "staff",
+      "effectLevel": 9,
+      "purchaseDC": 40,
+      "weightPounds": 5,
+      "description": "Psionic. Brain lock 5 rounds Will DC 13, inflict pain 3d6 psychic DC 15, whitefire 5d4 fire Reflex DC 17. Each costs 1 charge.",
+      "effects": [],
+      "fxType": "psionic",
+      "chargesWhenNew": 50
+    },
+    {
+      "id": "core.equipment.fx-tattoo-of-body-adjustment",
+      "kind": "equipment",
+      "name": "Tattoo of Body Adjustment",
+      "source": {
+        "section": "Tattoo of Body Adjustment",
+        "pdfPages": [
+          378,
+          379
+        ],
+        "printedPages": [
+          377,
+          378
+        ]
+      },
+      "itemType": "tattoo",
+      "effectLevel": 3,
+      "purchaseDC": 20,
+      "weightPounds": null,
+      "description": "Choose heal 3d6 HP, +7 on next Fortitude against an active poison or disease, or restore 2 temporary ability damage.",
+      "effects": [],
+      "fxType": "psionic",
+      "singleUse": true
+    },
+    {
+      "id": "core.equipment.fx-tattoo-of-natural-armor",
+      "kind": "equipment",
+      "name": "Tattoo of Natural Armor",
+      "source": {
+        "section": "Tattoo of Natural Armor",
+        "pdfPages": [
+          379
+        ],
+        "printedPages": [
+          378
+        ]
+      },
+      "itemType": "tattoo",
+      "effectLevel": 7,
+      "purchaseDC": 26,
+      "weightPounds": null,
+      "description": "+4 natural armor Defense for 7 minutes.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.total",
+          "value": 4,
+          "bonusType": "natural armor"
+        }
+      ],
+      "fxType": "psionic",
+      "singleUse": true
+    },
+    {
+      "id": "core.equipment.fx-tattoo-of-spider-climb",
+      "kind": "equipment",
+      "name": "Tattoo of Spider Climb",
+      "source": {
+        "section": "Tattoo of Spider Climb",
+        "pdfPages": [
+          379
+        ],
+        "printedPages": [
+          378
+        ]
+      },
+      "itemType": "tattoo",
+      "effectLevel": 3,
+      "purchaseDC": 19,
+      "weightPounds": null,
+      "description": "Climb speed 20 and scale walls/ceilings without checks for 30 minutes. No running.",
+      "effects": [],
+      "fxType": "magic",
+      "singleUse": true
+    },
+    {
+      "id": "core.equipment.fx-wand-of-animate-dead",
+      "kind": "equipment",
+      "name": "Wand of Animate Dead",
+      "source": {
+        "section": "Wand of Animate Dead",
+        "pdfPages": [
+          379
+        ],
+        "printedPages": [
+          378
+        ]
+      },
+      "itemType": "wand",
+      "effectLevel": 5,
+      "purchaseDC": 32,
+      "weightPounds": 1,
+      "description": "Divine. Cast animate dead.",
+      "effects": [],
+      "fxType": "magic",
+      "castingCategory": "divine",
+      "chargesWhenNew": 50,
+      "rechargeable": false
+    },
+    {
+      "id": "core.equipment.fx-wand-of-knock",
+      "kind": "equipment",
+      "name": "Wand of Knock",
+      "source": {
+        "section": "Wand of Knock",
+        "pdfPages": [
+          379
+        ],
+        "printedPages": [
+          378
+        ]
+      },
+      "itemType": "wand",
+      "effectLevel": 3,
+      "purchaseDC": 28,
+      "weightPounds": 1,
+      "description": "Arcane. Open up to 2 eligible mechanisms within 30 feet of each other.",
+      "effects": [],
+      "fxType": "magic",
+      "castingCategory": "arcane",
+      "chargesWhenNew": 50,
+      "rechargeable": false
+    },
+    {
+      "id": "core.equipment.fx-wand-of-web",
+      "kind": "equipment",
+      "name": "Wand of Web",
+      "source": {
+        "section": "Wand of Web",
+        "pdfPages": [
+          379
+        ],
+        "printedPages": [
+          378
+        ]
+      },
+      "itemType": "wand",
+      "effectLevel": 3,
+      "purchaseDC": 28,
+      "weightPounds": 1,
+      "description": "Arcane. Cast web.",
+      "effects": [],
+      "fxType": "magic",
+      "castingCategory": "arcane",
+      "chargesWhenNew": 50,
+      "rechargeable": false
+    },
+    {
+      "id": "core.equipment.fx-chemical-light-stick-of-revealing",
+      "kind": "equipment",
+      "name": "Chemical Light Stick of Revealing",
+      "source": {
+        "section": "Chemical Light Stick of Revealing",
+        "pdfPages": [
+          379
+        ],
+        "printedPages": [
+          378
+        ]
+      },
+      "itemType": "wondrous",
+      "effectLevel": 3,
+      "purchaseDC": 29,
+      "weightPounds": 1,
+      "description": "Reveals invisible objects and creatures within 5 feet for 6 hours per stick. Listed DC for five.",
+      "effects": [],
+      "fxType": "magic"
+    },
+    {
+      "id": "core.equipment.fx-crystal-pistol",
+      "kind": "equipment",
+      "name": "Crystal Pistol",
+      "source": {
+        "section": "Crystal Pistol",
+        "pdfPages": [
+          379
+        ],
+        "printedPages": [
+          378
+        ]
+      },
+      "itemType": "wondrous",
+      "effectLevel": 3,
+      "purchaseDC": 29,
+      "weightPounds": 2,
+      "description": "Psionic, 50 nonrenewable uses. Single target within 130 feet. 3d6 bludgeoning or nonlethal. Attack action does not provoke.",
+      "effects": [],
+      "fxType": "psionic"
+    },
+    {
+      "id": "core.equipment.fx-duct-tape-of-repair",
+      "kind": "equipment",
+      "name": "Duct Tape of Repair",
+      "source": {
+        "section": "Duct Tape of Repair",
+        "pdfPages": [
+          379
+        ],
+        "printedPages": [
+          378
+        ]
+      },
+      "itemType": "wondrous",
+      "effectLevel": 5,
+      "purchaseDC": 31,
+      "weightPounds": 1,
+      "description": "Repair object or vehicle 1d8+5 HP. 14 uses. Full-round action provokes.",
+      "effects": [],
+      "fxType": "magic"
+    },
+    {
+      "id": "core.equipment.fx-gauntlet-of-lightning",
+      "kind": "equipment",
+      "name": "Gauntlet of Lightning",
+      "source": {
+        "section": "Gauntlet of Lightning",
+        "pdfPages": [
+          379
+        ],
+        "printedPages": [
+          378
+        ]
+      },
+      "itemType": "wondrous",
+      "effectLevel": 5,
+      "purchaseDC": 32,
+      "weightPounds": 1,
+      "description": "3 uses per day. 5d6 electricity, Reflex DC 14 half. Attack action without provoking. Unconcealable when worn.",
+      "effects": [],
+      "fxType": "magic"
+    },
+    {
+      "id": "core.equipment.fx-icethrower",
+      "kind": "equipment",
+      "name": "Icethrower",
+      "source": {
+        "section": "Icethrower",
+        "pdfPages": [
+          379,
+          380
+        ],
+        "printedPages": [
+          378,
+          379
+        ]
+      },
+      "itemType": "wondrous",
+      "effectLevel": 9,
+      "purchaseDC": 35,
+      "weightPounds": 50,
+      "description": "45-foot cone, 9d6 cold, Reflex DC 17 half. Attack action provokes. 10 shots, refilled at purchase DC 35.",
+      "effects": [],
+      "fxType": "magic"
+    },
+    {
+      "id": "core.equipment.fx-jade-crocodile",
+      "kind": "equipment",
+      "name": "Jade Crocodile",
+      "source": {
+        "section": "Jade Crocodile",
+        "pdfPages": [
+          380
+        ],
+        "printedPages": [
+          379
+        ]
+      },
+      "itemType": "wondrous",
+      "effectLevel": 6,
+      "purchaseDC": 33,
+      "weightPounds": null,
+      "description": "Commands animate figurine for ten minutes or until HP 0. One use per day, attack action without provocation. Figurine Defense 8, hardness 5, HP 6, break DC 22.",
+      "effects": [],
+      "fxType": "magic"
+    },
+    {
+      "id": "core.equipment.fx-leather-jacket-of-damage-reduction",
+      "kind": "equipment",
+      "name": "Leather Jacket of Damage Reduction",
+      "source": {
+        "section": "Leather Jacket of Damage Reduction",
+        "pdfPages": [
+          380
+        ],
+        "printedPages": [
+          379
+        ]
+      },
+      "itemType": "wondrous",
+      "effectLevel": 3,
+      "purchaseDC": 31,
+      "weightPounds": 4,
+      "description": "+1 equipment Defense and stacking DR 1/— against weapon attacks.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "damage.reduction",
+          "value": 1,
+          "stacking": "sum"
+        }
+      ],
+      "fxType": "magic"
+    },
+    {
+      "id": "core.equipment.fx-running-shoes-of-striding-and-springing",
+      "kind": "equipment",
+      "name": "Running Shoes of Striding and Springing",
+      "source": {
+        "section": "Running Shoes of Striding and Springing",
+        "pdfPages": [
+          380
+        ],
+        "printedPages": [
+          379
+        ]
+      },
+      "itemType": "wondrous",
+      "effectLevel": 5,
+      "purchaseDC": 33,
+      "weightPounds": 1,
+      "description": "Doubles normal speed and gives +10 equipment Jump.",
+      "effects": [
+        {
+          "op": "set",
+          "target": "movement.speed",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "wearer.normalSpeed"
+              },
+              2
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.jump.check",
+          "value": 10,
+          "bonusType": "equipment"
+        }
+      ],
+      "fxType": "magic"
+    },
+    {
+      "id": "core.equipment.fx-screaming-amulet",
+      "kind": "equipment",
+      "name": "Screaming Amulet",
+      "source": {
+        "section": "Screaming Amulet",
+        "pdfPages": [
+          380
+        ],
+        "printedPages": [
+          379
+        ]
+      },
+      "itemType": "wondrous",
+      "effectLevel": 7,
+      "purchaseDC": 34,
+      "weightPounds": null,
+      "description": "Costs 10 power points. 15-foot burst around wearer, who is immune. 7d6, Will DC 17 half. Power resistance applies. Nonprovoking attack action.",
+      "effects": [],
+      "fxType": "psionic"
+    },
+    {
+      "id": "core.equipment.fx-six-demon-bag",
+      "kind": "equipment",
+      "name": "Six-Demon Bag",
+      "source": {
+        "section": "Six-Demon Bag",
+        "pdfPages": [
+          380
+        ],
+        "printedPages": [
+          379
+        ]
+      },
+      "itemType": "wondrous",
+      "effectLevel": 5,
+      "purchaseDC": 34,
+      "weightPounds": null,
+      "description": "+1 luck saves while tied and carried. Opening or sealing is a provoking move action. Six stones have range 60 feet and 15-foot bursts for 5d6, Reflex DC 15 half, with acid/slashing/fire/cold/electricity/sonic respectively.",
+      "effects": [],
+      "fxType": "magic"
+    },
+    {
+      "id": "core.equipment.fx-windbreaker-of-resistance",
+      "kind": "equipment",
+      "name": "Windbreaker of Resistance",
+      "source": {
+        "section": "Windbreaker of Resistance",
+        "pdfPages": [
+          380
+        ],
+        "printedPages": [
+          379
+        ]
+      },
+      "itemType": "wondrous",
+      "effectLevel": [
+        4,
+        7,
+        10
+      ],
+      "purchaseDC": [
+        22,
+        25,
+        28
+      ],
+      "weightPounds": 1,
+      "description": "+1 to +3 resistance to saves.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "save.fortitude.total",
+          "value": {
+            "ref": "item.variant.bonus"
+          },
+          "bonusType": "resistance"
+        },
+        {
+          "op": "add",
+          "target": "save.reflex.total",
+          "value": {
+            "ref": "item.variant.bonus"
+          },
+          "bonusType": "resistance"
+        },
+        {
+          "op": "add",
+          "target": "save.will.total",
+          "value": {
+            "ref": "item.variant.bonus"
+          },
+          "bonusType": "resistance"
+        }
+      ],
+      "fxType": "magic"
+    }
+  ]
+}

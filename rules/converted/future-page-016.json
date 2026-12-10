@@ -1,0 +1,500 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Future.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Five feat entries and two Urban Tracking tables, PDF page 16."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "future.feat.tough-plus",
+      "kind": "feat",
+      "name": "Tough Plus",
+      "source": {
+        "section": "Tough Plus",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "prerequisites": true,
+      "choices": [
+        {
+          "id": "talent-pair",
+          "count": 2,
+          "distinctBy": "talent-tree",
+          "requiresPrerequisites": true,
+          "options": [
+            {
+              "id": "damage-reduction-2",
+              "tree": "damage-reduction"
+            },
+            {
+              "id": "damage-reduction-3",
+              "tree": "damage-reduction"
+            },
+            {
+              "id": "energy-resistance",
+              "tree": "energy-resistance",
+              "parameter": "energy-type"
+            },
+            {
+              "id": "remain-conscious",
+              "tree": "unbreakable"
+            },
+            {
+              "id": "second-wind",
+              "tree": "unbreakable"
+            },
+            {
+              "id": "stamina",
+              "tree": "unbreakable"
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.talents",
+          "value": {
+            "ref": "choice.talent-pair"
+          }
+        }
+      ],
+      "selection": {
+        "repeatable": true,
+        "uniqueBy": "unordered-talent-pair"
+      },
+      "manualResolution": [
+        {
+          "condition": "Choose a talent under this feat",
+          "reason": "Use the Tough Hero’s individual talent prerequisites and effect rules."
+        }
+      ]
+    },
+    {
+      "id": "future.feat.ultra-immune-system",
+      "kind": "feat",
+      "name": "Ultra Immune System",
+      "source": {
+        "section": "Ultra Immune System",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "ability.constitution.score"
+          },
+          13
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "save.fortitude.roll",
+          "value": 2,
+          "scope": {
+            "against": [
+              "poison",
+              "disease",
+              "radiation-sickness"
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "incoming.ability-loss.kind",
+          "value": "temporary-ability-damage",
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "incoming.ability-loss.kind"
+              },
+              "permanent-ability-drain"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "future.feat.urban-tracking",
+      "kind": "feat",
+      "name": "Urban Tracking",
+      "source": {
+        "section": "Urban Tracking",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "prerequisites": true,
+      "choices": [
+        {
+          "id": "pace",
+          "count": 1,
+          "options": [
+            "standard",
+            "quick"
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.actions",
+          "value": "urban-tracking"
+        },
+        {
+          "op": "add",
+          "target": "skill.gather-information.check",
+          "value": -5,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "choice.pace"
+              },
+              "quick"
+            ]
+          },
+          "scope": {
+            "purpose": "urban-tracking"
+          }
+        },
+        {
+          "op": "set",
+          "target": "check.durationMinutes",
+          "value": {
+            "op": "if",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "ref": "choice.pace"
+                  },
+                  "quick"
+                ]
+              },
+              30,
+              60
+            ]
+          },
+          "scope": {
+            "purpose": "urban-tracking"
+          }
+        },
+        {
+          "op": "set",
+          "target": "check.dc",
+          "value": {
+            "ref": "urban-tracking.population-row.dc"
+          },
+          "scope": {
+            "purpose": "urban-tracking"
+          }
+        },
+        {
+          "op": "add",
+          "target": "check.dc",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "op": "multiply",
+                "args": [
+                  -1,
+                  {
+                    "op": "floor",
+                    "args": [
+                      {
+                        "op": "divide",
+                        "args": [
+                          {
+                            "ref": "quarry.groupSize"
+                          },
+                          3
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "quarry.hoursMissingOrSought"
+                      },
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "ref": "quarry.liesLow"
+                  },
+                  5,
+                  0
+                ]
+              }
+            ]
+          },
+          "scope": {
+            "purpose": "urban-tracking"
+          }
+        }
+      ],
+      "tableRefs": [
+        "future.table.urban-tracking-population",
+        "future.table.urban-tracking-conditions"
+      ],
+      "notes": [
+        "The GM rolls required checks privately using the population row. Check once per hour at standard pace and when the trail becomes difficult. Retry failed checks after one hour of questioning."
+      ]
+    },
+    {
+      "id": "future.feat.xenomedic",
+      "kind": "feat",
+      "name": "Xenomedic",
+      "source": {
+        "section": "Xenomedic",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.knowledge.earth-and-life-sciences.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.treat-injury.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "surgery"
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "skill.treat-injury.surgery.cross-type-penalty",
+          "value": 0,
+          "when": {
+            "ref": "target.isLiving"
+          },
+          "scope": {
+            "purpose": "cross-creature-type-surgery"
+          }
+        }
+      ]
+    },
+    {
+      "id": "future.feat.zero-g-training",
+      "kind": "feat",
+      "name": "Zero-G Training",
+      "source": {
+        "section": "Zero-G Training",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.dexterity.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.tumble.ranks"
+              },
+              4
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.roll.gravity-penalty",
+          "value": 0,
+          "scope": {
+            "gravity": [
+              "low",
+              "zero"
+            ]
+          }
+        },
+        {
+          "op": "grant",
+          "target": "character.immunities",
+          "value": "debilitating-space-adaptation-syndrome-effects"
+        }
+      ]
+    },
+    {
+      "id": "future.table.urban-tracking-population",
+      "kind": "table",
+      "name": "Urban Tracking Population",
+      "source": {
+        "section": "Urban Tracking Population",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "columns": [
+        "min",
+        "max",
+        "dc",
+        "checksDice",
+        "checksModifier"
+      ],
+      "rows": [
+        {
+          "min": 0,
+          "max": 1999,
+          "dc": 5,
+          "checksDice": "1d4",
+          "checksModifier": 0
+        },
+        {
+          "min": 2000,
+          "max": 9999,
+          "dc": 10,
+          "checksDice": "1d4",
+          "checksModifier": 1
+        },
+        {
+          "min": 10000,
+          "max": 49999,
+          "dc": 15,
+          "checksDice": "2d4",
+          "checksModifier": 0
+        },
+        {
+          "min": 50000,
+          "max": 99999,
+          "dc": 20,
+          "checksDice": "2d4",
+          "checksModifier": 1
+        },
+        {
+          "min": 100000,
+          "max": 499999,
+          "dc": 25,
+          "checksDice": "3d4",
+          "checksModifier": 0
+        },
+        {
+          "min": 500000,
+          "max": null,
+          "dc": 30,
+          "checksDice": "3d4",
+          "checksModifier": 1
+        }
+      ]
+    },
+    {
+      "id": "future.table.urban-tracking-conditions",
+      "kind": "table",
+      "name": "Urban Tracking Conditions",
+      "source": {
+        "section": "Urban Tracking Conditions",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "columns": [
+        "condition",
+        "increment",
+        "modifier"
+      ],
+      "rows": [
+        {
+          "condition": "Creatures in group",
+          "increment": 3,
+          "modifier": -1
+        },
+        {
+          "condition": "Hours missing or sought",
+          "increment": 24,
+          "modifier": 1
+        },
+        {
+          "condition": "Quarry lies low",
+          "increment": null,
+          "modifier": 5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3315 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Physical pages 122–128. Carrying capacity, lifestyle, services, vehicles and vehicle weapons. Tables, vehicle records, and selected context modifiers and procedures are modeled. Combat vehicle movement and action adjudication follow the combat chapter."
+  },
+  "records": [
+    {
+      "id": "core.table.carrying-capacity",
+      "kind": "table",
+      "name": "Table 4-11 — Carrying Capacity",
+      "source": {
+        "section": "Table 4-11 — Carrying Capacity",
+        "pdfPages": [
+          122
+        ],
+        "printedPages": [
+          121
+        ]
+      },
+      "columns": [
+        "strength",
+        "lightMaxPounds",
+        "mediumMinPounds",
+        "mediumMaxPounds",
+        "heavyMinPounds",
+        "heavyMaxPounds"
+      ],
+      "rows": [
+        {
+          "strength": 1,
+          "lightMaxPounds": 3,
+          "mediumMinPounds": 4,
+          "mediumMaxPounds": 6,
+          "heavyMinPounds": 7,
+          "heavyMaxPounds": 10
+        },
+        {
+          "strength": 2,
+          "lightMaxPounds": 6,
+          "mediumMinPounds": 7,
+          "mediumMaxPounds": 13,
+          "heavyMinPounds": 14,
+          "heavyMaxPounds": 20
+        },
+        {
+          "strength": 3,
+          "lightMaxPounds": 10,
+          "mediumMinPounds": 11,
+          "mediumMaxPounds": 20,
+          "heavyMinPounds": 21,
+          "heavyMaxPounds": 30
+        },
+        {
+          "strength": 4,
+          "lightMaxPounds": 13,
+          "mediumMinPounds": 14,
+          "mediumMaxPounds": 26,
+          "heavyMinPounds": 27,
+          "heavyMaxPounds": 40
+        },
+        {
+          "strength": 5,
+          "lightMaxPounds": 16,
+          "mediumMinPounds": 17,
+          "mediumMaxPounds": 33,
+          "heavyMinPounds": 34,
+          "heavyMaxPounds": 50
+        },
+        {
+          "strength": 6,
+          "lightMaxPounds": 20,
+          "mediumMinPounds": 21,
+          "mediumMaxPounds": 40,
+          "heavyMinPounds": 41,
+          "heavyMaxPounds": 60
+        },
+        {
+          "strength": 7,
+          "lightMaxPounds": 23,
+          "mediumMinPounds": 24,
+          "mediumMaxPounds": 46,
+          "heavyMinPounds": 47,
+          "heavyMaxPounds": 70
+        },
+        {
+          "strength": 8,
+          "lightMaxPounds": 26,
+          "mediumMinPounds": 27,
+          "mediumMaxPounds": 53,
+          "heavyMinPounds": 54,
+          "heavyMaxPounds": 80
+        },
+        {
+          "strength": 9,
+          "lightMaxPounds": 30,
+          "mediumMinPounds": 31,
+          "mediumMaxPounds": 60,
+          "heavyMinPounds": 61,
+          "heavyMaxPounds": 90
+        },
+        {
+          "strength": 10,
+          "lightMaxPounds": 33,
+          "mediumMinPounds": 34,
+          "mediumMaxPounds": 66,
+          "heavyMinPounds": 67,
+          "heavyMaxPounds": 100
+        },
+        {
+          "strength": 11,
+          "lightMaxPounds": 38,
+          "mediumMinPounds": 39,
+          "mediumMaxPounds": 76,
+          "heavyMinPounds": 77,
+          "heavyMaxPounds": 115
+        },
+        {
+          "strength": 12,
+          "lightMaxPounds": 43,
+          "mediumMinPounds": 44,
+          "mediumMaxPounds": 86,
+          "heavyMinPounds": 87,
+          "heavyMaxPounds": 130
+        },
+        {
+          "strength": 13,
+          "lightMaxPounds": 50,
+          "mediumMinPounds": 51,
+          "mediumMaxPounds": 100,
+          "heavyMinPounds": 101,
+          "heavyMaxPounds": 150
+        },
+        {
+          "strength": 14,
+          "lightMaxPounds": 58,
+          "mediumMinPounds": 59,
+          "mediumMaxPounds": 116,
+          "heavyMinPounds": 117,
+          "heavyMaxPounds": 175
+        },
+        {
+          "strength": 15,
+          "lightMaxPounds": 66,
+          "mediumMinPounds": 67,
+          "mediumMaxPounds": 133,
+          "heavyMinPounds": 134,
+          "heavyMaxPounds": 200
+        },
+        {
+          "strength": 16,
+          "lightMaxPounds": 76,
+          "mediumMinPounds": 77,
+          "mediumMaxPounds": 153,
+          "heavyMinPounds": 154,
+          "heavyMaxPounds": 230
+        },
+        {
+          "strength": 17,
+          "lightMaxPounds": 86,
+          "mediumMinPounds": 87,
+          "mediumMaxPounds": 173,
+          "heavyMinPounds": 174,
+          "heavyMaxPounds": 260
+        },
+        {
+          "strength": 18,
+          "lightMaxPounds": 100,
+          "mediumMinPounds": 101,
+          "mediumMaxPounds": 200,
+          "heavyMinPounds": 201,
+          "heavyMaxPounds": 300
+        },
+        {
+          "strength": 19,
+          "lightMaxPounds": 116,
+          "mediumMinPounds": 117,
+          "mediumMaxPounds": 233,
+          "heavyMinPounds": 234,
+          "heavyMaxPounds": 350
+        },
+        {
+          "strength": 20,
+          "lightMaxPounds": 133,
+          "mediumMinPounds": 134,
+          "mediumMaxPounds": 266,
+          "heavyMinPounds": 267,
+          "heavyMaxPounds": 400
+        },
+        {
+          "strength": 21,
+          "lightMaxPounds": 153,
+          "mediumMinPounds": 154,
+          "mediumMaxPounds": 306,
+          "heavyMinPounds": 307,
+          "heavyMaxPounds": 460
+        },
+        {
+          "strength": 22,
+          "lightMaxPounds": 173,
+          "mediumMinPounds": 174,
+          "mediumMaxPounds": 346,
+          "heavyMinPounds": 347,
+          "heavyMaxPounds": 520
+        },
+        {
+          "strength": 23,
+          "lightMaxPounds": 200,
+          "mediumMinPounds": 201,
+          "mediumMaxPounds": 400,
+          "heavyMinPounds": 401,
+          "heavyMaxPounds": 600
+        },
+        {
+          "strength": 24,
+          "lightMaxPounds": 233,
+          "mediumMinPounds": 234,
+          "mediumMaxPounds": 466,
+          "heavyMinPounds": 467,
+          "heavyMaxPounds": 700
+        },
+        {
+          "strength": 25,
+          "lightMaxPounds": 266,
+          "mediumMinPounds": 267,
+          "mediumMaxPounds": 533,
+          "heavyMinPounds": 534,
+          "heavyMaxPounds": 800
+        },
+        {
+          "strength": 26,
+          "lightMaxPounds": 306,
+          "mediumMinPounds": 307,
+          "mediumMaxPounds": 613,
+          "heavyMinPounds": 614,
+          "heavyMaxPounds": 920
+        },
+        {
+          "strength": 27,
+          "lightMaxPounds": 346,
+          "mediumMinPounds": 347,
+          "mediumMaxPounds": 693,
+          "heavyMinPounds": 694,
+          "heavyMaxPounds": 1040
+        },
+        {
+          "strength": 28,
+          "lightMaxPounds": 400,
+          "mediumMinPounds": 401,
+          "mediumMaxPounds": 800,
+          "heavyMinPounds": 801,
+          "heavyMaxPounds": 1200
+        },
+        {
+          "strength": 29,
+          "lightMaxPounds": 466,
+          "mediumMinPounds": 467,
+          "mediumMaxPounds": 933,
+          "heavyMinPounds": 934,
+          "heavyMaxPounds": 1400
+        }
+      ],
+      "notes": [
+        "The printed bottom row reads +10 Strength, ×4 all three load figures. For scores above 29, use the row from 20–29 with the same units digit. Multiply its figures by 4 for the 30s, 16 for the 40s, 64 for the 50s, and so on."
+      ]
+    },
+    {
+      "id": "core.table.medium-load-speed",
+      "kind": "table",
+      "name": "Medium Load Speed",
+      "source": {
+        "section": "Medium Load Speed",
+        "pdfPages": [
+          122
+        ],
+        "printedPages": [
+          121
+        ]
+      },
+      "columns": [
+        "previousFeet",
+        "currentFeet"
+      ],
+      "rows": [
+        {
+          "previousFeet": 20,
+          "currentFeet": 15
+        },
+        {
+          "previousFeet": 30,
+          "currentFeet": 20
+        },
+        {
+          "previousFeet": 40,
+          "currentFeet": 30
+        },
+        {
+          "previousFeet": 50,
+          "currentFeet": 40
+        },
+        {
+          "previousFeet": 60,
+          "currentFeet": 50
+        }
+      ]
+    },
+    {
+      "id": "core.table.heavy-load-speed",
+      "kind": "table",
+      "name": "Heavy Load Speed",
+      "source": {
+        "section": "Heavy Load Speed",
+        "pdfPages": [
+          122
+        ],
+        "printedPages": [
+          121
+        ]
+      },
+      "columns": [
+        "previousFeet",
+        "currentFeet"
+      ],
+      "rows": [
+        {
+          "previousFeet": 20,
+          "currentFeet": 10
+        },
+        {
+          "previousFeet": 30,
+          "currentFeet": 15
+        },
+        {
+          "previousFeet": 40,
+          "currentFeet": 20
+        },
+        {
+          "previousFeet": 50,
+          "currentFeet": 25
+        },
+        {
+          "previousFeet": 60,
+          "currentFeet": 30
+        }
+      ]
+    },
+    {
+      "id": "core.rule.carrying-capacity",
+      "kind": "rule",
+      "name": "Carrying and Encumbrance",
+      "source": {
+        "section": "Carrying and Encumbrance",
+        "pdfPages": [
+          122,
+          123
+        ],
+        "printedPages": [
+          121,
+          122
+        ]
+      },
+      "effects": [
+        {
+          "op": "cap",
+          "target": "ability.dexterity.action-modifier",
+          "value": 3,
+          "scope": {
+            "load": "medium"
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -3,
+          "stacking": "sum",
+          "scope": {
+            "load": "medium"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -3,
+          "stacking": "sum",
+          "scope": {
+            "load": "medium",
+            "skills": [
+              "balance",
+              "climb",
+              "escape-artist",
+              "hide",
+              "jump",
+              "move-silently",
+              "tumble"
+            ]
+          }
+        },
+        {
+          "op": "cap",
+          "target": "speed.feet",
+          "value": {
+            "ref": "capacity.mediumTableSpeedFeet"
+          },
+          "scope": {
+            "load": "medium"
+          }
+        },
+        {
+          "op": "cap",
+          "target": "ability.dexterity.action-modifier",
+          "value": 1,
+          "scope": {
+            "load": "heavy"
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -6,
+          "stacking": "sum",
+          "scope": {
+            "load": "heavy"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -6,
+          "stacking": "sum",
+          "scope": {
+            "load": "heavy",
+            "skills": [
+              "balance",
+              "climb",
+              "escape-artist",
+              "hide",
+              "jump",
+              "move-silently",
+              "tumble"
+            ]
+          }
+        },
+        {
+          "op": "cap",
+          "target": "speed.feet",
+          "value": {
+            "ref": "capacity.heavyTableSpeedFeet"
+          },
+          "scope": {
+            "load": "heavy"
+          }
+        },
+        {
+          "op": "cap",
+          "target": "running.maximum-speed-multiplier",
+          "value": 3,
+          "scope": {
+            "load": "heavy"
+          }
+        }
+      ],
+      "tableRefs": [
+        "core.table.carrying-capacity",
+        "core.table.medium-load-speed",
+        "core.table.heavy-load-speed"
+      ],
+      "strengthExtension": {
+        "baseRows": [
+          20,
+          29
+        ],
+        "multiplierPer10Strength": 4
+      },
+      "manualResolution": [
+        {
+          "condition": "Previous speed not listed",
+          "reason": "The source gives rows from 20 to 60 feet, with no interpolation rule on these pages."
+        }
+      ]
+    },
+    {
+      "id": "core.rule.carrying-size-and-body-plan",
+      "kind": "rule",
+      "name": "Carrying Multipliers by Size and Body Plan",
+      "source": {
+        "section": "Carrying Multipliers by Size and Body Plan",
+        "pdfPages": [
+          122
+        ],
+        "printedPages": [
+          121
+        ]
+      },
+      "effects": [],
+      "multipliers": {
+        "biped": {
+          "Fine": 0.125,
+          "Diminutive": 0.25,
+          "Tiny": 0.5,
+          "Small": 0.75,
+          "Medium-size": 1,
+          "Large": 2,
+          "Huge": 4,
+          "Gargantuan": 8,
+          "Colossal": 16
+        },
+        "quadruped": {
+          "Fine": 0.25,
+          "Diminutive": 0.5,
+          "Tiny": 0.75,
+          "Small": 1,
+          "Medium-size": 1.5,
+          "Large": 3,
+          "Huge": 6,
+          "Gargantuan": 12,
+          "Colossal": 24
+        }
+      }
+    },
+    {
+      "id": "core.rule.lifting-dragging",
+      "kind": "rule",
+      "name": "Lifting and Dragging",
+      "source": {
+        "section": "Lifting and Dragging",
+        "pdfPages": [
+          122
+        ],
+        "printedPages": [
+          121
+        ]
+      },
+      "effects": [
+        {
+          "op": "cap",
+          "target": "speed.feet",
+          "value": 5,
+          "scope": {
+            "liftingOverMaximumOffGround": true
+          }
+        },
+        {
+          "op": "cap",
+          "target": "defense.dexterity-bonus",
+          "value": 0,
+          "scope": {
+            "liftingOverMaximumOffGround": true
+          }
+        }
+      ],
+      "capacityMultipliers": {
+        "overheadLift": 1,
+        "offGroundLift": 2,
+        "pushOrDrag": 5
+      },
+      "overloadMoveAction": "full-round",
+      "dragConditionMultipliers": {
+        "favorable": 2,
+        "poorMaximum": 0.5
+      }
+    },
+    {
+      "id": "core.table.lifestyle-items",
+      "kind": "table",
+      "name": "Table 4-12 — Lifestyle Items",
+      "source": {
+        "section": "Table 4-12 — Lifestyle Items",
+        "pdfPages": [
+          123
+        ],
+        "printedPages": [
+          122
+        ]
+      },
+      "columns": [
+        "group",
+        "item",
+        "purchaseDC"
+      ],
+      "rows": [
+        {
+          "group": "Housing",
+          "item": "Small condo",
+          "purchaseDC": 28
+        },
+        {
+          "group": "Housing",
+          "item": "Large condo",
+          "purchaseDC": 30
+        },
+        {
+          "group": "Housing",
+          "item": "Small house",
+          "purchaseDC": 30
+        },
+        {
+          "group": "Housing",
+          "item": "Medium house",
+          "purchaseDC": 32
+        },
+        {
+          "group": "Housing",
+          "item": "Large house",
+          "purchaseDC": 34
+        },
+        {
+          "group": "Housing",
+          "item": "Mansion",
+          "purchaseDC": 36
+        },
+        {
+          "group": "Entertainment",
+          "item": "Movie ticket",
+          "purchaseDC": 3
+        },
+        {
+          "group": "Entertainment",
+          "item": "Theater ticket",
+          "purchaseDC": 7
+        },
+        {
+          "group": "Entertainment",
+          "item": "Sporting event ticket",
+          "purchaseDC": 7
+        },
+        {
+          "group": "Meals",
+          "item": "Fast food",
+          "purchaseDC": 2
+        },
+        {
+          "group": "Meals",
+          "item": "Family restaurant",
+          "purchaseDC": 4
+        },
+        {
+          "group": "Meals",
+          "item": "Upscale restaurant",
+          "purchaseDC": 7
+        },
+        {
+          "group": "Meals",
+          "item": "Fancy restaurant",
+          "purchaseDC": 9
+        },
+        {
+          "group": "Airfare",
+          "item": "Domestic coach",
+          "purchaseDC": 14
+        },
+        {
+          "group": "Airfare",
+          "item": "Domestic first class",
+          "purchaseDC": 17
+        },
+        {
+          "group": "Airfare",
+          "item": "International coach",
+          "purchaseDC": 18
+        },
+        {
+          "group": "Airfare",
+          "item": "International first class",
+          "purchaseDC": 22
+        },
+        {
+          "group": "Car rental",
+          "item": "Economy car",
+          "purchaseDC": 6
+        },
+        {
+          "group": "Car rental",
+          "item": "Mid-size or truck",
+          "purchaseDC": 8
+        },
+        {
+          "group": "Car rental",
+          "item": "Luxury",
+          "purchaseDC": 10
+        },
+        {
+          "group": "Lodging",
+          "item": "Budget motel",
+          "purchaseDC": 7
+        },
+        {
+          "group": "Lodging",
+          "item": "Average hotel",
+          "purchaseDC": 9
+        },
+        {
+          "group": "Lodging",
+          "item": "Upscale hotel",
+          "purchaseDC": 11
+        }
+      ]
+    },
+    {
+      "id": "core.rule.lifestyle-purchase-dc",
+      "kind": "rule",
+      "name": "Lifestyle Purchase DC Modifiers",
+      "source": {
+        "section": "Lifestyle Purchase DC Modifiers",
+        "pdfPages": [
+          123
+        ],
+        "printedPages": [
+          122
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2,
+          "scope": {
+            "group": "housing",
+            "luxuryConstruction": true
+          }
+        },
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -2,
+          "scope": {
+            "group": "housing",
+            "location": "undesirable"
+          }
+        },
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2,
+          "scope": {
+            "group": "housing",
+            "location": "especially-desirable"
+          }
+        },
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 2,
+          "scope": {
+            "group": "entertainment",
+            "tickets": 2
+          }
+        },
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": {
+            "op": "multiply",
+            "args": [
+              2,
+              {
+                "ref": "purchase.additionalDiners"
+              }
+            ]
+          },
+          "scope": {
+            "group": "meals"
+          }
+        },
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -2,
+          "scope": {
+            "group": "airfare",
+            "oneWay": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.table.services",
+      "kind": "table",
+      "name": "Table 4-13 — Services",
+      "source": {
+        "section": "Table 4-13 — Services",
+        "pdfPages": [
+          124
+        ],
+        "printedPages": [
+          123
+        ]
+      },
+      "columns": [
+        "group",
+        "item",
+        "basePurchaseDC",
+        "addRanks"
+      ],
+      "rows": [
+        {
+          "group": "Auto repair",
+          "item": "1 to 10 HP damage",
+          "basePurchaseDC": 15,
+          "addRanks": null
+        },
+        {
+          "group": "Auto repair",
+          "item": "11 to 20 HP damage",
+          "basePurchaseDC": 18,
+          "addRanks": null
+        },
+        {
+          "group": "Auto repair",
+          "item": "21 to 30 HP damage",
+          "basePurchaseDC": 21,
+          "addRanks": null
+        },
+        {
+          "group": "Auto repair",
+          "item": "30+ HP damage",
+          "basePurchaseDC": 24,
+          "addRanks": null
+        },
+        {
+          "group": "Auto repair",
+          "item": "Towing",
+          "basePurchaseDC": 8,
+          "addRanks": null
+        },
+        {
+          "group": "Bail bonds",
+          "item": "Property crime",
+          "basePurchaseDC": 13,
+          "addRanks": null
+        },
+        {
+          "group": "Bail bonds",
+          "item": "Assault crime",
+          "basePurchaseDC": 16,
+          "addRanks": null
+        },
+        {
+          "group": "Bail bonds",
+          "item": "Death crime",
+          "basePurchaseDC": 22,
+          "addRanks": null
+        },
+        {
+          "group": "Bribery",
+          "item": "Bouncer",
+          "basePurchaseDC": 6,
+          "addRanks": null
+        },
+        {
+          "group": "Bribery",
+          "item": "Bureaucrat",
+          "basePurchaseDC": 10,
+          "addRanks": null
+        },
+        {
+          "group": "Bribery",
+          "item": "Informant",
+          "basePurchaseDC": 7,
+          "addRanks": null
+        },
+        {
+          "group": "Bribery",
+          "item": "Police officer",
+          "basePurchaseDC": 10,
+          "addRanks": null
+        },
+        {
+          "group": "Legal services",
+          "item": "Legal services",
+          "basePurchaseDC": 10,
+          "addRanks": "Lawyer’s Knowledge (civics) ranks"
+        },
+        {
+          "group": "Medical services",
+          "item": "Long-term care",
+          "basePurchaseDC": 10,
+          "addRanks": "Doctor’s Treat Injury ranks"
+        },
+        {
+          "group": "Medical services",
+          "item": "Restore hit points",
+          "basePurchaseDC": 12,
+          "addRanks": "Doctor’s Treat Injury ranks"
+        },
+        {
+          "group": "Medical services",
+          "item": "Surgery",
+          "basePurchaseDC": 15,
+          "addRanks": "Doctor’s Treat Injury ranks"
+        },
+        {
+          "group": "Medical services",
+          "item": "Treat poison or disease",
+          "basePurchaseDC": 10,
+          "addRanks": "Doctor’s Treat Injury ranks"
+        }
+      ],
+      "notes": [
+        "The damage brackets “21 to 30” and “30+” overlap as printed. The source does not resolve which DC to use at exactly 30 HP."
+      ]
+    },
+    {
+      "id": "core.rule.service-purchase-dc",
+      "kind": "rule",
+      "name": "Service Purchase DC and Time",
+      "source": {
+        "section": "Service Purchase DC and Time",
+        "pdfPages": [
+          123,
+          124
+        ],
+        "printedPages": [
+          122,
+          123
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 3,
+          "scope": {
+            "service": "auto-repair",
+            "vehicleDisabled": true
+          }
+        },
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -2,
+          "scope": {
+            "service": "bail-bond",
+            "diplomacyDC15Succeeded": true
+          }
+        }
+      ],
+      "autoRepairDaysPer10Damage": 1,
+      "bailCourtIncreaseRange": [
+        0,
+        5
+      ],
+      "manualResolution": [
+        {
+          "condition": "Exactly 30 vehicle HP damage",
+          "reason": "Two adjacent service rows overlap at 30 as printed."
+        }
+      ]
+    },
+    {
+      "id": "core.rule.vehicle-operator-and-cargo",
+      "kind": "rule",
+      "name": "Vehicle Operator and Cargo Rules",
+      "source": {
+        "section": "Vehicle Operator and Cargo Rules",
+        "pdfPages": [
+          124,
+          125
+        ],
+        "printedPages": [
+          123,
+          124
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "initiative.check",
+          "value": {
+            "ref": "vehicle.initiativeModifier"
+          },
+          "scope": {
+            "operatingVehicle": true
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.drive.check",
+          "value": {
+            "ref": "vehicle.maneuverModifier"
+          },
+          "scope": {
+            "operatingVehicle": true
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.pilot.check",
+          "value": {
+            "ref": "vehicle.maneuverModifier"
+          },
+          "scope": {
+            "operatingVehicle": true
+          }
+        },
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": {
+            "ref": "vehicle.blackMarketDCModifier"
+          },
+          "scope": {
+            "blackMarket": true
+          }
+        }
+      ],
+      "unusedPassengerSlotExtraPounds": 100,
+      "unusedCargoPoundsPerExtraPassenger": 250
+    },
+    {
+      "id": "core.vehicle.bell-jet-ranger",
+      "kind": "vehicle",
+      "name": "Bell Jet Ranger (helicopter)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          125,
+          126
+        ],
+        "printedPages": [
+          124,
+          125
+        ]
+      },
+      "vehicleCategory": "Civilian aircraft",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 4,
+        "cargoPounds": 250,
+        "initiativeModifier": -4,
+        "maneuverModifier": -4,
+        "characterSpeed": 245,
+        "chaseSpeed": 25,
+        "defense": 6,
+        "hardness": 5,
+        "hitPoints": 28,
+        "size": "G",
+        "purchaseDC": 39,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 2,
+        "length": 7
+      },
+      "coverDescription": "crew and passengers 3/4",
+      "operatorSkill": "pilot"
+    },
+    {
+      "id": "core.vehicle.bell-model-212",
+      "kind": "vehicle",
+      "name": "Bell Model 212 (helicopter)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          125,
+          126
+        ],
+        "printedPages": [
+          124,
+          125
+        ]
+      },
+      "vehicleCategory": "Civilian aircraft",
+      "vehicleStats": {
+        "crew": 2,
+        "passengers": 13,
+        "cargoPounds": 5000,
+        "initiativeModifier": -4,
+        "maneuverModifier": -4,
+        "characterSpeed": 200,
+        "chaseSpeed": 20,
+        "defense": 6,
+        "hardness": 5,
+        "hitPoints": 36,
+        "size": "G",
+        "purchaseDC": 45,
+        "restriction": "Res",
+        "blackMarketDCModifier": 2
+      },
+      "dimensionsSquares": {
+        "width": 3,
+        "length": 7
+      },
+      "coverDescription": "crew and passengers 3/4, passengers 1/4 with cargo doors open",
+      "operatorSkill": "pilot"
+    },
+    {
+      "id": "core.vehicle.cessna-172-skyhawk",
+      "kind": "vehicle",
+      "name": "Cessna 172 Skyhawk (prop plane)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          125,
+          126
+        ],
+        "printedPages": [
+          124,
+          125
+        ]
+      },
+      "vehicleCategory": "Civilian aircraft",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 3,
+        "cargoPounds": 120,
+        "initiativeModifier": -4,
+        "maneuverModifier": -4,
+        "characterSpeed": 210,
+        "chaseSpeed": 21,
+        "defense": 6,
+        "hardness": 5,
+        "hitPoints": 30,
+        "size": "G",
+        "purchaseDC": 36,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 7,
+        "length": 6
+      },
+      "coverDescription": "crew and passengers 3/4, fuselage width 1",
+      "operatorSkill": "pilot"
+    },
+    {
+      "id": "core.vehicle.learjet-model-45",
+      "kind": "vehicle",
+      "name": "Learjet Model 45 (corporate jet)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          125,
+          126
+        ],
+        "printedPages": [
+          124,
+          125
+        ]
+      },
+      "vehicleCategory": "Civilian aircraft",
+      "vehicleStats": {
+        "crew": 2,
+        "passengers": 10,
+        "cargoPounds": 500,
+        "initiativeModifier": -4,
+        "maneuverModifier": -4,
+        "characterSpeed": 1100,
+        "chaseSpeed": 110,
+        "defense": 6,
+        "hardness": 5,
+        "hitPoints": 44,
+        "size": "G",
+        "purchaseDC": 40,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 10,
+        "length": 12
+      },
+      "coverDescription": "crew 3/4, passengers 9/10, fuselage width 2",
+      "operatorSkill": "pilot"
+    },
+    {
+      "id": "core.vehicle.acura-3-2-tl",
+      "kind": "vehicle",
+      "name": "Acura 3.2 TL (mid-size sedan)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          125,
+          126
+        ],
+        "printedPages": [
+          124,
+          125
+        ]
+      },
+      "vehicleCategory": "Civilian cars",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 4,
+        "cargoPounds": 300,
+        "initiativeModifier": -2,
+        "maneuverModifier": -1,
+        "characterSpeed": 265,
+        "chaseSpeed": 26,
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 34,
+        "size": "H",
+        "purchaseDC": 29,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 2,
+        "length": 4
+      },
+      "coverDescription": "default",
+      "operatorSkill": "drive",
+      "coverFraction": 0.75
+    },
+    {
+      "id": "core.vehicle.aston-martin-vanquish",
+      "kind": "vehicle",
+      "name": "Aston-Martin Vanquish (sports coupe)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          125,
+          126
+        ],
+        "printedPages": [
+          124,
+          125
+        ]
+      },
+      "vehicleCategory": "Civilian cars",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 1,
+        "cargoPounds": 175,
+        "initiativeModifier": -2,
+        "maneuverModifier": 0,
+        "characterSpeed": 335,
+        "chaseSpeed": 33,
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 34,
+        "size": "H",
+        "purchaseDC": 36,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 2,
+        "length": 4
+      },
+      "coverDescription": "default",
+      "operatorSkill": "drive",
+      "coverFraction": 0.75
+    },
+    {
+      "id": "core.vehicle.bmw-m3",
+      "kind": "vehicle",
+      "name": "BMW M3 (sports coupe)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          125,
+          126
+        ],
+        "printedPages": [
+          124,
+          125
+        ]
+      },
+      "vehicleCategory": "Civilian cars",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 4,
+        "cargoPounds": 200,
+        "initiativeModifier": -2,
+        "maneuverModifier": 1,
+        "characterSpeed": 275,
+        "chaseSpeed": 27,
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 32,
+        "size": "H",
+        "purchaseDC": 30,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 2,
+        "length": 3
+      },
+      "coverDescription": "default",
+      "operatorSkill": "drive",
+      "coverFraction": 0.75
+    },
+    {
+      "id": "core.vehicle.chevrolet-cavalier",
+      "kind": "vehicle",
+      "name": "Chevrolet Cavalier (economy coupe)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          125,
+          126
+        ],
+        "printedPages": [
+          124,
+          125
+        ]
+      },
+      "vehicleCategory": "Civilian cars",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 4,
+        "cargoPounds": 275,
+        "initiativeModifier": -1,
+        "maneuverModifier": -1,
+        "characterSpeed": 185,
+        "chaseSpeed": 18,
+        "defense": 9,
+        "hardness": 5,
+        "hitPoints": 30,
+        "size": "L",
+        "purchaseDC": 26,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 2,
+        "length": 4
+      },
+      "coverDescription": "default",
+      "operatorSkill": "drive",
+      "coverFraction": 0.75
+    },
+    {
+      "id": "core.vehicle.chevrolet-corvette",
+      "kind": "vehicle",
+      "name": "Chevrolet Corvette (sports coupe)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          125,
+          126
+        ],
+        "printedPages": [
+          124,
+          125
+        ]
+      },
+      "vehicleCategory": "Civilian cars",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 1,
+        "cargoPounds": 250,
+        "initiativeModifier": -2,
+        "maneuverModifier": 0,
+        "characterSpeed": 310,
+        "chaseSpeed": 31,
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 32,
+        "size": "H",
+        "purchaseDC": 30,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 2,
+        "length": 3
+      },
+      "coverDescription": "default",
+      "operatorSkill": "drive",
+      "coverFraction": 0.75
+    },
+    {
+      "id": "core.vehicle.dodge-neon",
+      "kind": "vehicle",
+      "name": "Dodge Neon (economy sedan)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          125,
+          126
+        ],
+        "printedPages": [
+          124,
+          125
+        ]
+      },
+      "vehicleCategory": "Civilian cars",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 4,
+        "cargoPounds": 275,
+        "initiativeModifier": -1,
+        "maneuverModifier": -1,
+        "characterSpeed": 220,
+        "chaseSpeed": 22,
+        "defense": 9,
+        "hardness": 5,
+        "hitPoints": 30,
+        "size": "L",
+        "purchaseDC": 26,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 2,
+        "length": 3
+      },
+      "coverDescription": "default",
+      "operatorSkill": "drive",
+      "coverFraction": 0.75
+    },
+    {
+      "id": "core.vehicle.ford-crown-victoria",
+      "kind": "vehicle",
+      "name": "Ford Crown Victoria (mid-size sedan)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          125,
+          126
+        ],
+        "printedPages": [
+          124,
+          125
+        ]
+      },
+      "vehicleCategory": "Civilian cars",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 5,
+        "cargoPounds": 425,
+        "initiativeModifier": -2,
+        "maneuverModifier": -1,
+        "characterSpeed": 185,
+        "chaseSpeed": 18,
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 34,
+        "size": "H",
+        "purchaseDC": 28,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 2,
+        "length": 4
+      },
+      "coverDescription": "default",
+      "operatorSkill": "drive",
+      "coverFraction": 0.75
+    },
+    {
+      "id": "core.vehicle.jaguar-xjs",
+      "kind": "vehicle",
+      "name": "Jaguar XJS (luxury sedan)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          125,
+          126
+        ],
+        "printedPages": [
+          124,
+          125
+        ]
+      },
+      "vehicleCategory": "Civilian cars",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 4,
+        "cargoPounds": 275,
+        "initiativeModifier": -2,
+        "maneuverModifier": -1,
+        "characterSpeed": 230,
+        "chaseSpeed": 23,
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 34,
+        "size": "H",
+        "purchaseDC": 32,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 2,
+        "length": 4
+      },
+      "coverDescription": "default",
+      "operatorSkill": "drive",
+      "coverFraction": 0.75
+    },
+    {
+      "id": "core.vehicle.lamborghini-diablo",
+      "kind": "vehicle",
+      "name": "Lamborghini Diablo (sports coupe)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          125,
+          126
+        ],
+        "printedPages": [
+          124,
+          125
+        ]
+      },
+      "vehicleCategory": "Civilian cars",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 1,
+        "cargoPounds": 100,
+        "initiativeModifier": -2,
+        "maneuverModifier": 1,
+        "characterSpeed": 360,
+        "chaseSpeed": 36,
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 34,
+        "size": "H",
+        "purchaseDC": 37,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 2,
+        "length": 3
+      },
+      "coverDescription": "default",
+      "operatorSkill": "drive",
+      "coverFraction": 0.75
+    },
+    {
+      "id": "core.vehicle.mercedes-e55-amg",
+      "kind": "vehicle",
+      "name": "Mercedes E55 AMG (luxury sedan)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          125,
+          126
+        ],
+        "printedPages": [
+          124,
+          125
+        ]
+      },
+      "vehicleCategory": "Civilian cars",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 4,
+        "cargoPounds": 325,
+        "initiativeModifier": -2,
+        "maneuverModifier": 0,
+        "characterSpeed": 280,
+        "chaseSpeed": 28,
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 34,
+        "size": "H",
+        "purchaseDC": 32,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 2,
+        "length": 4
+      },
+      "coverDescription": "default",
+      "operatorSkill": "drive",
+      "coverFraction": 0.75
+    },
+    {
+      "id": "core.vehicle.volkswagen-jetta",
+      "kind": "vehicle",
+      "name": "Volkswagen Jetta (mid-size wagon)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          125,
+          126
+        ],
+        "printedPages": [
+          124,
+          125
+        ]
+      },
+      "vehicleCategory": "Civilian cars",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 4,
+        "cargoPounds": 275,
+        "initiativeModifier": -2,
+        "maneuverModifier": 0,
+        "characterSpeed": 230,
+        "chaseSpeed": 23,
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 32,
+        "size": "H",
+        "purchaseDC": 28,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 2,
+        "length": 3
+      },
+      "coverDescription": "default",
+      "operatorSkill": "drive",
+      "coverFraction": 0.75
+    },
+    {
+      "id": "core.vehicle.ducati-998r",
+      "kind": "vehicle",
+      "name": "Ducati 998R (racing bike)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          125,
+          126
+        ],
+        "printedPages": [
+          124,
+          125
+        ]
+      },
+      "vehicleCategory": "Civilian motorcycles",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 0,
+        "cargoPounds": 0,
+        "initiativeModifier": 0,
+        "maneuverModifier": 3,
+        "characterSpeed": 370,
+        "chaseSpeed": 37,
+        "defense": 10,
+        "hardness": 5,
+        "hitPoints": 18,
+        "size": "M",
+        "purchaseDC": 27,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 1,
+        "length": 2
+      },
+      "coverDescription": "none",
+      "operatorSkill": "drive",
+      "coverFraction": 0,
+      "mountAction": "free"
+    },
+    {
+      "id": "core.vehicle.harley-davidson-flstf",
+      "kind": "vehicle",
+      "name": "Harley Davidson FLSTF (street bike)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          125,
+          126
+        ],
+        "printedPages": [
+          124,
+          125
+        ]
+      },
+      "vehicleCategory": "Civilian motorcycles",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 1,
+        "cargoPounds": 0,
+        "initiativeModifier": -1,
+        "maneuverModifier": 1,
+        "characterSpeed": 275,
+        "chaseSpeed": 27,
+        "defense": 9,
+        "hardness": 5,
+        "hitPoints": 22,
+        "size": "L",
+        "purchaseDC": 26,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 1,
+        "length": 2
+      },
+      "coverDescription": "none",
+      "operatorSkill": "drive",
+      "coverFraction": 0,
+      "mountAction": "free"
+    },
+    {
+      "id": "core.vehicle.yamaha-yz250f",
+      "kind": "vehicle",
+      "name": "Yamaha YZ250F (dirt bike)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          125,
+          126
+        ],
+        "printedPages": [
+          124,
+          125
+        ]
+      },
+      "vehicleCategory": "Civilian motorcycles",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 1,
+        "cargoPounds": 0,
+        "initiativeModifier": 0,
+        "maneuverModifier": 2,
+        "characterSpeed": 165,
+        "chaseSpeed": 16,
+        "defense": 10,
+        "hardness": 5,
+        "hitPoints": 18,
+        "size": "M",
+        "purchaseDC": 23,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 1,
+        "length": 2
+      },
+      "coverDescription": "none",
+      "operatorSkill": "drive",
+      "coverFraction": 0,
+      "mountAction": "free"
+    },
+    {
+      "id": "core.vehicle.am-general-hummer",
+      "kind": "vehicle",
+      "name": "AM General Hummer (SUV)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          126
+        ],
+        "printedPages": [
+          125
+        ]
+      },
+      "vehicleCategory": "Civilian trucks",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 3,
+        "cargoPounds": 1000,
+        "initiativeModifier": -2,
+        "maneuverModifier": -2,
+        "characterSpeed": 140,
+        "chaseSpeed": 14,
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 38,
+        "size": "H",
+        "purchaseDC": 34,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 2,
+        "length": 4
+      },
+      "coverDescription": "default, military configuration has puncture-resistant tires",
+      "operatorSkill": "drive"
+    },
+    {
+      "id": "core.vehicle.chevrolet-suburban",
+      "kind": "vehicle",
+      "name": "Chevrolet Suburban (SUV)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          126,
+          127
+        ],
+        "printedPages": [
+          125,
+          126
+        ]
+      },
+      "vehicleCategory": "Civilian trucks",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 8,
+        "cargoPounds": 500,
+        "initiativeModifier": -2,
+        "maneuverModifier": -2,
+        "characterSpeed": 175,
+        "chaseSpeed": 17,
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 38,
+        "size": "H",
+        "purchaseDC": 30,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 2,
+        "length": 4
+      },
+      "coverDescription": "default",
+      "operatorSkill": "drive",
+      "coverFraction": 0.75
+    },
+    {
+      "id": "core.vehicle.dodge-caravan",
+      "kind": "vehicle",
+      "name": "Dodge Caravan (minivan)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          126,
+          127
+        ],
+        "printedPages": [
+          125,
+          126
+        ]
+      },
+      "vehicleCategory": "Civilian trucks",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 4,
+        "cargoPounds": 325,
+        "initiativeModifier": -2,
+        "maneuverModifier": -2,
+        "characterSpeed": 195,
+        "chaseSpeed": 19,
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 34,
+        "size": "H",
+        "purchaseDC": 28,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 2,
+        "length": 4
+      },
+      "coverDescription": "default",
+      "operatorSkill": "drive",
+      "coverFraction": 0.75
+    },
+    {
+      "id": "core.vehicle.ford-escape-xlt",
+      "kind": "vehicle",
+      "name": "Ford Escape XLT (SUV)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          126,
+          127
+        ],
+        "printedPages": [
+          125,
+          126
+        ]
+      },
+      "vehicleCategory": "Civilian trucks",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 4,
+        "cargoPounds": 300,
+        "initiativeModifier": -2,
+        "maneuverModifier": -2,
+        "characterSpeed": 200,
+        "chaseSpeed": 20,
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 32,
+        "size": "H",
+        "purchaseDC": 29,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 2,
+        "length": 3
+      },
+      "coverDescription": "default",
+      "operatorSkill": "drive",
+      "coverFraction": 0.75
+    },
+    {
+      "id": "core.vehicle.ford-f-150-xl",
+      "kind": "vehicle",
+      "name": "Ford F-150 XL (pickup)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          126,
+          127
+        ],
+        "printedPages": [
+          125,
+          126
+        ]
+      },
+      "vehicleCategory": "Civilian trucks",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 2,
+        "cargoPounds": 1700,
+        "initiativeModifier": -2,
+        "maneuverModifier": -2,
+        "characterSpeed": 175,
+        "chaseSpeed": 17,
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 36,
+        "size": "H",
+        "purchaseDC": 28,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 2,
+        "length": 4
+      },
+      "coverDescription": "default, rear bed 1/2",
+      "operatorSkill": "drive"
+    },
+    {
+      "id": "core.vehicle.toyota-tacoma-xtracab",
+      "kind": "vehicle",
+      "name": "Toyota Tacoma Xtracab (pickup)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          126,
+          127
+        ],
+        "printedPages": [
+          125,
+          126
+        ]
+      },
+      "vehicleCategory": "Civilian trucks",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 3,
+        "cargoPounds": 1600,
+        "initiativeModifier": -2,
+        "maneuverModifier": -2,
+        "characterSpeed": 185,
+        "chaseSpeed": 18,
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 34,
+        "size": "H",
+        "purchaseDC": 27,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 2,
+        "length": 4
+      },
+      "coverDescription": "default, rear bed 1/2",
+      "operatorSkill": "drive"
+    },
+    {
+      "id": "core.vehicle.bayliner-1802-capri",
+      "kind": "vehicle",
+      "name": "Bayliner 1802 Capri (runabout)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          126,
+          127
+        ],
+        "printedPages": [
+          125,
+          126
+        ]
+      },
+      "vehicleCategory": "Civilian water vehicles",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 5,
+        "cargoPounds": 2100,
+        "initiativeModifier": -2,
+        "maneuverModifier": -2,
+        "characterSpeed": 55,
+        "chaseSpeed": 5,
+        "defense": 8,
+        "hardness": 5,
+        "hitPoints": 28,
+        "size": "H",
+        "purchaseDC": 28,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 2,
+        "length": 4
+      },
+      "coverDescription": "cockpit or stern 1/2, cabin full, forward of cockpit none",
+      "operatorSkill": "drive",
+      "trailer": {
+        "requiresPavedBoatRamp": true,
+        "loadingOrUnloadingMinutes": 10
+      }
+    },
+    {
+      "id": "core.vehicle.fairline-targa-30",
+      "kind": "vehicle",
+      "name": "Fairline Targa 30 (cabin cruiser)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          126,
+          127
+        ],
+        "printedPages": [
+          125,
+          126
+        ]
+      },
+      "vehicleCategory": "Civilian water vehicles",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 3,
+        "cargoPounds": 2100,
+        "initiativeModifier": -4,
+        "maneuverModifier": -4,
+        "characterSpeed": 80,
+        "chaseSpeed": 8,
+        "defense": 6,
+        "hardness": 5,
+        "hitPoints": 40,
+        "size": "G",
+        "purchaseDC": 32,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 3,
+        "length": 6
+      },
+      "coverDescription": "cockpit or stern 1/2, below deck full, forward of cockpit none",
+      "operatorSkill": "drive"
+    },
+    {
+      "id": "core.vehicle.sea-doo-xp",
+      "kind": "vehicle",
+      "name": "Sea-Doo XP (personal watercraft)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          126,
+          127
+        ],
+        "printedPages": [
+          125,
+          126
+        ]
+      },
+      "vehicleCategory": "Civilian water vehicles",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 1,
+        "cargoPounds": 60,
+        "initiativeModifier": -1,
+        "maneuverModifier": 1,
+        "characterSpeed": 105,
+        "chaseSpeed": 10,
+        "defense": 9,
+        "hardness": 5,
+        "hitPoints": 22,
+        "size": "L",
+        "purchaseDC": 24,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 1,
+        "length": 2
+      },
+      "coverDescription": "none",
+      "operatorSkill": "drive",
+      "coverFraction": 0
+    },
+    {
+      "id": "core.vehicle.armored-truck",
+      "kind": "vehicle",
+      "name": "Armored truck",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          126,
+          127
+        ],
+        "printedPages": [
+          125,
+          126
+        ]
+      },
+      "vehicleCategory": "Other civilian vehicles",
+      "vehicleStats": {
+        "crew": 2,
+        "passengers": 0,
+        "cargoPounds": 3600,
+        "initiativeModifier": -2,
+        "maneuverModifier": -2,
+        "characterSpeed": 175,
+        "chaseSpeed": 17,
+        "defense": 8,
+        "hardness": 10,
+        "hitPoints": 36,
+        "size": "H",
+        "purchaseDC": 34,
+        "restriction": "Res",
+        "blackMarketDCModifier": 2
+      },
+      "dimensionsSquares": {
+        "width": 2,
+        "length": 4
+      },
+      "coverDescription": "occupants 9/10",
+      "operatorSkill": "drive",
+      "features": [
+        "firing-ports",
+        "puncture-resistant-tires"
+      ]
+    },
+    {
+      "id": "core.vehicle.honda-trx400fw",
+      "kind": "vehicle",
+      "name": "Honda TRX400FW (4-wheel ATV)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          126,
+          127
+        ],
+        "printedPages": [
+          125,
+          126
+        ]
+      },
+      "vehicleCategory": "Other civilian vehicles",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 0,
+        "cargoPounds": 675,
+        "initiativeModifier": -1,
+        "maneuverModifier": 1,
+        "characterSpeed": 95,
+        "chaseSpeed": 9,
+        "defense": 9,
+        "hardness": 5,
+        "hitPoints": 22,
+        "size": "L",
+        "purchaseDC": 23,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 1,
+        "length": 2
+      },
+      "coverDescription": "none",
+      "operatorSkill": "drive",
+      "coverFraction": 0
+    },
+    {
+      "id": "core.vehicle.limousine",
+      "kind": "vehicle",
+      "name": "Limousine",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          126,
+          127
+        ],
+        "printedPages": [
+          125,
+          126
+        ]
+      },
+      "vehicleCategory": "Other civilian vehicles",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 7,
+        "cargoPounds": 425,
+        "initiativeModifier": -4,
+        "maneuverModifier": -4,
+        "characterSpeed": 195,
+        "chaseSpeed": 19,
+        "defense": 6,
+        "hardness": 5,
+        "hitPoints": 38,
+        "size": "G",
+        "purchaseDC": 36,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 2,
+        "length": 5
+      },
+      "coverDescription": "occupants 3/4",
+      "operatorSkill": "drive"
+    },
+    {
+      "id": "core.vehicle.moving-truck",
+      "kind": "vehicle",
+      "name": "Moving truck",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          126,
+          127
+        ],
+        "printedPages": [
+          125,
+          126
+        ]
+      },
+      "vehicleCategory": "Other civilian vehicles",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 2,
+        "cargoPounds": 33000,
+        "initiativeModifier": -4,
+        "maneuverModifier": -4,
+        "characterSpeed": 165,
+        "chaseSpeed": 16,
+        "defense": 6,
+        "hardness": 5,
+        "hitPoints": 44,
+        "size": "G",
+        "purchaseDC": 34,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 2,
+        "length": 5
+      },
+      "coverDescription": "cab 3/4, cargo area full",
+      "operatorSkill": "drive"
+    },
+    {
+      "id": "core.vehicle.nabi-model-40lfw",
+      "kind": "vehicle",
+      "name": "NABI Model 40LFW (city bus)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          126,
+          127
+        ],
+        "printedPages": [
+          125,
+          126
+        ]
+      },
+      "vehicleCategory": "Other civilian vehicles",
+      "vehicleStats": {
+        "crew": 1,
+        "passengers": 39,
+        "cargoPounds": 0,
+        "initiativeModifier": -4,
+        "maneuverModifier": -4,
+        "characterSpeed": 120,
+        "chaseSpeed": 12,
+        "defense": 6,
+        "hardness": 5,
+        "hitPoints": 48,
+        "size": "G",
+        "purchaseDC": 38,
+        "restriction": "Lic",
+        "blackMarketDCModifier": 1
+      },
+      "dimensionsSquares": {
+        "width": 2,
+        "length": 8
+      },
+      "coverDescription": "crew and passengers 3/4",
+      "operatorSkill": "drive"
+    },
+    {
+      "id": "core.vehicle.bmp-2",
+      "kind": "vehicle",
+      "name": "BMP-2 (tracked APC)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          126,
+          127,
+          128
+        ],
+        "printedPages": [
+          125,
+          126,
+          127
+        ]
+      },
+      "vehicleCategory": "Military vehicles",
+      "vehicleStats": {
+        "crew": 3,
+        "passengers": 7,
+        "cargoPounds": 250,
+        "initiativeModifier": -2,
+        "maneuverModifier": -2,
+        "characterSpeed": 70,
+        "chaseSpeed": 7,
+        "defense": 8,
+        "hardness": 10,
+        "hitPoints": 52,
+        "size": "H",
+        "purchaseDC": 40,
+        "restriction": "Mil",
+        "blackMarketDCModifier": 3
+      },
+      "dimensionsSquares": {
+        "width": 3,
+        "length": 4
+      },
+      "coverDescription": "occupants full",
+      "operatorSkill": "drive",
+      "coverFraction": 1,
+      "enterThroughHatchAction": "full-round",
+      "startMovingAction": "full-round"
+    },
+    {
+      "id": "core.vehicle.m1a2-abrams",
+      "kind": "vehicle",
+      "name": "M1A2 Abrams (tracked tank)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          126,
+          128
+        ],
+        "printedPages": [
+          125,
+          127
+        ]
+      },
+      "vehicleCategory": "Military vehicles",
+      "vehicleStats": {
+        "crew": 4,
+        "passengers": 0,
+        "cargoPounds": 425,
+        "initiativeModifier": -4,
+        "maneuverModifier": -4,
+        "characterSpeed": 80,
+        "chaseSpeed": 8,
+        "defense": 6,
+        "hardness": 20,
+        "hitPoints": 64,
+        "size": "G",
+        "purchaseDC": 47,
+        "restriction": "Mil",
+        "blackMarketDCModifier": 3
+      },
+      "dimensionsSquares": {
+        "width": 3,
+        "length": 6
+      },
+      "coverDescription": "occupants full",
+      "operatorSkill": "drive",
+      "coverFraction": 1,
+      "enterThroughHatchAction": "full-round",
+      "startMovingAction": "full-round"
+    },
+    {
+      "id": "core.vehicle.m2a2-bradley",
+      "kind": "vehicle",
+      "name": "M2A2 Bradley (tracked APC)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          126,
+          128
+        ],
+        "printedPages": [
+          125,
+          127
+        ]
+      },
+      "vehicleCategory": "Military vehicles",
+      "vehicleStats": {
+        "crew": 3,
+        "passengers": 7,
+        "cargoPounds": 425,
+        "initiativeModifier": -4,
+        "maneuverModifier": -4,
+        "characterSpeed": 70,
+        "chaseSpeed": 7,
+        "defense": 6,
+        "hardness": 15,
+        "hitPoints": 58,
+        "size": "G",
+        "purchaseDC": 45,
+        "restriction": "Mil",
+        "blackMarketDCModifier": 3
+      },
+      "dimensionsSquares": {
+        "width": 3,
+        "length": 4
+      },
+      "coverDescription": "occupants full",
+      "operatorSkill": "drive",
+      "coverFraction": 1,
+      "enterThroughHatchAction": "full-round",
+      "startMovingAction": "full-round"
+    },
+    {
+      "id": "core.vehicle.m113a1-gavin",
+      "kind": "vehicle",
+      "name": "M113A1 Gavin (tracked APC)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          126,
+          128
+        ],
+        "printedPages": [
+          125,
+          127
+        ]
+      },
+      "vehicleCategory": "Military vehicles",
+      "vehicleStats": {
+        "crew": 2,
+        "passengers": 11,
+        "cargoPounds": 200,
+        "initiativeModifier": -2,
+        "maneuverModifier": -2,
+        "characterSpeed": 62,
+        "chaseSpeed": 6,
+        "defense": 8,
+        "hardness": 10,
+        "hitPoints": 48,
+        "size": "H",
+        "purchaseDC": 39,
+        "restriction": "Mil",
+        "blackMarketDCModifier": 3
+      },
+      "dimensionsSquares": {
+        "width": 3,
+        "length": 4
+      },
+      "coverDescription": "occupants full",
+      "operatorSkill": "drive",
+      "coverFraction": 1,
+      "enterThroughHatchAction": "full-round",
+      "startMovingAction": "full-round"
+    },
+    {
+      "id": "core.vehicle.uh-60-black-hawk",
+      "kind": "vehicle",
+      "name": "UH-60 Black Hawk (helicopter)",
+      "source": {
+        "section": "Table 4-14 and vehicle description",
+        "pdfPages": [
+          126,
+          128
+        ],
+        "printedPages": [
+          125,
+          127
+        ]
+      },
+      "vehicleCategory": "Military vehicles",
+      "vehicleStats": {
+        "crew": 2,
+        "passengers": 14,
+        "cargoPounds": 9000,
+        "initiativeModifier": -4,
+        "maneuverModifier": -4,
+        "characterSpeed": 325,
+        "chaseSpeed": 32,
+        "defense": 6,
+        "hardness": 5,
+        "hitPoints": 46,
+        "size": "G",
+        "purchaseDC": 47,
+        "restriction": "Mil",
+        "blackMarketDCModifier": 3
+      },
+      "dimensionsSquares": {
+        "width": 3,
+        "length": 12
+      },
+      "coverDescription": "crew and passengers 3/4, passengers 1/4 with cargo doors open",
+      "operatorSkill": "pilot"
+    },
+    {
+      "id": "core.table.vehicles",
+      "kind": "table",
+      "name": "Table 4-14 — Vehicles",
+      "source": {
+        "section": "Table 4-14 — Vehicles",
+        "pdfPages": [
+          126
+        ],
+        "printedPages": [
+          125
+        ]
+      },
+      "columns": [
+        "category",
+        "name",
+        "crew",
+        "passengers",
+        "cargoPounds",
+        "initiativeModifier",
+        "maneuverModifier",
+        "characterSpeed",
+        "chaseSpeed",
+        "defense",
+        "hardness",
+        "hitPoints",
+        "size",
+        "purchaseDC",
+        "restriction",
+        "blackMarketDCModifier"
+      ],
+      "rows": [
+        {
+          "category": "Civilian aircraft",
+          "name": "Bell Jet Ranger (helicopter)",
+          "crew": 1,
+          "passengers": 4,
+          "cargoPounds": 250,
+          "initiativeModifier": -4,
+          "maneuverModifier": -4,
+          "characterSpeed": 245,
+          "chaseSpeed": 25,
+          "defense": 6,
+          "hardness": 5,
+          "hitPoints": 28,
+          "size": "G",
+          "purchaseDC": 39,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Civilian aircraft",
+          "name": "Bell Model 212 (helicopter)",
+          "crew": 2,
+          "passengers": 13,
+          "cargoPounds": 5000,
+          "initiativeModifier": -4,
+          "maneuverModifier": -4,
+          "characterSpeed": 200,
+          "chaseSpeed": 20,
+          "defense": 6,
+          "hardness": 5,
+          "hitPoints": 36,
+          "size": "G",
+          "purchaseDC": 45,
+          "restriction": "Res",
+          "blackMarketDCModifier": 2
+        },
+        {
+          "category": "Civilian aircraft",
+          "name": "Cessna 172 Skyhawk (prop plane)",
+          "crew": 1,
+          "passengers": 3,
+          "cargoPounds": 120,
+          "initiativeModifier": -4,
+          "maneuverModifier": -4,
+          "characterSpeed": 210,
+          "chaseSpeed": 21,
+          "defense": 6,
+          "hardness": 5,
+          "hitPoints": 30,
+          "size": "G",
+          "purchaseDC": 36,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Civilian aircraft",
+          "name": "Learjet Model 45 (corporate jet)",
+          "crew": 2,
+          "passengers": 10,
+          "cargoPounds": 500,
+          "initiativeModifier": -4,
+          "maneuverModifier": -4,
+          "characterSpeed": 1100,
+          "chaseSpeed": 110,
+          "defense": 6,
+          "hardness": 5,
+          "hitPoints": 44,
+          "size": "G",
+          "purchaseDC": 40,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Civilian cars",
+          "name": "Acura 3.2 TL (mid-size sedan)",
+          "crew": 1,
+          "passengers": 4,
+          "cargoPounds": 300,
+          "initiativeModifier": -2,
+          "maneuverModifier": -1,
+          "characterSpeed": 265,
+          "chaseSpeed": 26,
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 34,
+          "size": "H",
+          "purchaseDC": 29,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Civilian cars",
+          "name": "Aston-Martin Vanquish (sports coupe)",
+          "crew": 1,
+          "passengers": 1,
+          "cargoPounds": 175,
+          "initiativeModifier": -2,
+          "maneuverModifier": 0,
+          "characterSpeed": 335,
+          "chaseSpeed": 33,
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 34,
+          "size": "H",
+          "purchaseDC": 36,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Civilian cars",
+          "name": "BMW M3 (sports coupe)",
+          "crew": 1,
+          "passengers": 4,
+          "cargoPounds": 200,
+          "initiativeModifier": -2,
+          "maneuverModifier": 1,
+          "characterSpeed": 275,
+          "chaseSpeed": 27,
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 32,
+          "size": "H",
+          "purchaseDC": 30,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Civilian cars",
+          "name": "Chevrolet Cavalier (economy coupe)",
+          "crew": 1,
+          "passengers": 4,
+          "cargoPounds": 275,
+          "initiativeModifier": -1,
+          "maneuverModifier": -1,
+          "characterSpeed": 185,
+          "chaseSpeed": 18,
+          "defense": 9,
+          "hardness": 5,
+          "hitPoints": 30,
+          "size": "L",
+          "purchaseDC": 26,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Civilian cars",
+          "name": "Chevrolet Corvette (sports coupe)",
+          "crew": 1,
+          "passengers": 1,
+          "cargoPounds": 250,
+          "initiativeModifier": -2,
+          "maneuverModifier": 0,
+          "characterSpeed": 310,
+          "chaseSpeed": 31,
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 32,
+          "size": "H",
+          "purchaseDC": 30,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Civilian cars",
+          "name": "Dodge Neon (economy sedan)",
+          "crew": 1,
+          "passengers": 4,
+          "cargoPounds": 275,
+          "initiativeModifier": -1,
+          "maneuverModifier": -1,
+          "characterSpeed": 220,
+          "chaseSpeed": 22,
+          "defense": 9,
+          "hardness": 5,
+          "hitPoints": 30,
+          "size": "L",
+          "purchaseDC": 26,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Civilian cars",
+          "name": "Ford Crown Victoria (mid-size sedan)",
+          "crew": 1,
+          "passengers": 5,
+          "cargoPounds": 425,
+          "initiativeModifier": -2,
+          "maneuverModifier": -1,
+          "characterSpeed": 185,
+          "chaseSpeed": 18,
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 34,
+          "size": "H",
+          "purchaseDC": 28,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Civilian cars",
+          "name": "Jaguar XJS (luxury sedan)",
+          "crew": 1,
+          "passengers": 4,
+          "cargoPounds": 275,
+          "initiativeModifier": -2,
+          "maneuverModifier": -1,
+          "characterSpeed": 230,
+          "chaseSpeed": 23,
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 34,
+          "size": "H",
+          "purchaseDC": 32,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Civilian cars",
+          "name": "Lamborghini Diablo (sports coupe)",
+          "crew": 1,
+          "passengers": 1,
+          "cargoPounds": 100,
+          "initiativeModifier": -2,
+          "maneuverModifier": 1,
+          "characterSpeed": 360,
+          "chaseSpeed": 36,
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 34,
+          "size": "H",
+          "purchaseDC": 37,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Civilian cars",
+          "name": "Mercedes E55 AMG (luxury sedan)",
+          "crew": 1,
+          "passengers": 4,
+          "cargoPounds": 325,
+          "initiativeModifier": -2,
+          "maneuverModifier": 0,
+          "characterSpeed": 280,
+          "chaseSpeed": 28,
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 34,
+          "size": "H",
+          "purchaseDC": 32,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Civilian cars",
+          "name": "Volkswagen Jetta (mid-size wagon)",
+          "crew": 1,
+          "passengers": 4,
+          "cargoPounds": 275,
+          "initiativeModifier": -2,
+          "maneuverModifier": 0,
+          "characterSpeed": 230,
+          "chaseSpeed": 23,
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 32,
+          "size": "H",
+          "purchaseDC": 28,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Civilian motorcycles",
+          "name": "Ducati 998R (racing bike)",
+          "crew": 1,
+          "passengers": 0,
+          "cargoPounds": 0,
+          "initiativeModifier": 0,
+          "maneuverModifier": 3,
+          "characterSpeed": 370,
+          "chaseSpeed": 37,
+          "defense": 10,
+          "hardness": 5,
+          "hitPoints": 18,
+          "size": "M",
+          "purchaseDC": 27,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Civilian motorcycles",
+          "name": "Harley Davidson FLSTF (street bike)",
+          "crew": 1,
+          "passengers": 1,
+          "cargoPounds": 0,
+          "initiativeModifier": -1,
+          "maneuverModifier": 1,
+          "characterSpeed": 275,
+          "chaseSpeed": 27,
+          "defense": 9,
+          "hardness": 5,
+          "hitPoints": 22,
+          "size": "L",
+          "purchaseDC": 26,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Civilian motorcycles",
+          "name": "Yamaha YZ250F (dirt bike)",
+          "crew": 1,
+          "passengers": 1,
+          "cargoPounds": 0,
+          "initiativeModifier": 0,
+          "maneuverModifier": 2,
+          "characterSpeed": 165,
+          "chaseSpeed": 16,
+          "defense": 10,
+          "hardness": 5,
+          "hitPoints": 18,
+          "size": "M",
+          "purchaseDC": 23,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Civilian trucks",
+          "name": "AM General Hummer (SUV)",
+          "crew": 1,
+          "passengers": 3,
+          "cargoPounds": 1000,
+          "initiativeModifier": -2,
+          "maneuverModifier": -2,
+          "characterSpeed": 140,
+          "chaseSpeed": 14,
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 38,
+          "size": "H",
+          "purchaseDC": 34,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Civilian trucks",
+          "name": "Chevrolet Suburban (SUV)",
+          "crew": 1,
+          "passengers": 8,
+          "cargoPounds": 500,
+          "initiativeModifier": -2,
+          "maneuverModifier": -2,
+          "characterSpeed": 175,
+          "chaseSpeed": 17,
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 38,
+          "size": "H",
+          "purchaseDC": 30,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Civilian trucks",
+          "name": "Dodge Caravan (minivan)",
+          "crew": 1,
+          "passengers": 4,
+          "cargoPounds": 325,
+          "initiativeModifier": -2,
+          "maneuverModifier": -2,
+          "characterSpeed": 195,
+          "chaseSpeed": 19,
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 34,
+          "size": "H",
+          "purchaseDC": 28,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Civilian trucks",
+          "name": "Ford Escape XLT (SUV)",
+          "crew": 1,
+          "passengers": 4,
+          "cargoPounds": 300,
+          "initiativeModifier": -2,
+          "maneuverModifier": -2,
+          "characterSpeed": 200,
+          "chaseSpeed": 20,
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 32,
+          "size": "H",
+          "purchaseDC": 29,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Civilian trucks",
+          "name": "Ford F-150 XL (pickup)",
+          "crew": 1,
+          "passengers": 2,
+          "cargoPounds": 1700,
+          "initiativeModifier": -2,
+          "maneuverModifier": -2,
+          "characterSpeed": 175,
+          "chaseSpeed": 17,
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 36,
+          "size": "H",
+          "purchaseDC": 28,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Civilian trucks",
+          "name": "Toyota Tacoma Xtracab (pickup)",
+          "crew": 1,
+          "passengers": 3,
+          "cargoPounds": 1600,
+          "initiativeModifier": -2,
+          "maneuverModifier": -2,
+          "characterSpeed": 185,
+          "chaseSpeed": 18,
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 34,
+          "size": "H",
+          "purchaseDC": 27,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Civilian water vehicles",
+          "name": "Bayliner 1802 Capri (runabout)",
+          "crew": 1,
+          "passengers": 5,
+          "cargoPounds": 2100,
+          "initiativeModifier": -2,
+          "maneuverModifier": -2,
+          "characterSpeed": 55,
+          "chaseSpeed": 5,
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 28,
+          "size": "H",
+          "purchaseDC": 28,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Civilian water vehicles",
+          "name": "Fairline Targa 30 (cabin cruiser)",
+          "crew": 1,
+          "passengers": 3,
+          "cargoPounds": 2100,
+          "initiativeModifier": -4,
+          "maneuverModifier": -4,
+          "characterSpeed": 80,
+          "chaseSpeed": 8,
+          "defense": 6,
+          "hardness": 5,
+          "hitPoints": 40,
+          "size": "G",
+          "purchaseDC": 32,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Civilian water vehicles",
+          "name": "Sea-Doo XP (personal watercraft)",
+          "crew": 1,
+          "passengers": 1,
+          "cargoPounds": 60,
+          "initiativeModifier": -1,
+          "maneuverModifier": 1,
+          "characterSpeed": 105,
+          "chaseSpeed": 10,
+          "defense": 9,
+          "hardness": 5,
+          "hitPoints": 22,
+          "size": "L",
+          "purchaseDC": 24,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Other civilian vehicles",
+          "name": "Armored truck",
+          "crew": 2,
+          "passengers": 0,
+          "cargoPounds": 3600,
+          "initiativeModifier": -2,
+          "maneuverModifier": -2,
+          "characterSpeed": 175,
+          "chaseSpeed": 17,
+          "defense": 8,
+          "hardness": 10,
+          "hitPoints": 36,
+          "size": "H",
+          "purchaseDC": 34,
+          "restriction": "Res",
+          "blackMarketDCModifier": 2
+        },
+        {
+          "category": "Other civilian vehicles",
+          "name": "Honda TRX400FW (4-wheel ATV)",
+          "crew": 1,
+          "passengers": 0,
+          "cargoPounds": 675,
+          "initiativeModifier": -1,
+          "maneuverModifier": 1,
+          "characterSpeed": 95,
+          "chaseSpeed": 9,
+          "defense": 9,
+          "hardness": 5,
+          "hitPoints": 22,
+          "size": "L",
+          "purchaseDC": 23,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Other civilian vehicles",
+          "name": "Limousine",
+          "crew": 1,
+          "passengers": 7,
+          "cargoPounds": 425,
+          "initiativeModifier": -4,
+          "maneuverModifier": -4,
+          "characterSpeed": 195,
+          "chaseSpeed": 19,
+          "defense": 6,
+          "hardness": 5,
+          "hitPoints": 38,
+          "size": "G",
+          "purchaseDC": 36,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Other civilian vehicles",
+          "name": "Moving truck",
+          "crew": 1,
+          "passengers": 2,
+          "cargoPounds": 33000,
+          "initiativeModifier": -4,
+          "maneuverModifier": -4,
+          "characterSpeed": 165,
+          "chaseSpeed": 16,
+          "defense": 6,
+          "hardness": 5,
+          "hitPoints": 44,
+          "size": "G",
+          "purchaseDC": 34,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Other civilian vehicles",
+          "name": "NABI Model 40LFW (city bus)",
+          "crew": 1,
+          "passengers": 39,
+          "cargoPounds": 0,
+          "initiativeModifier": -4,
+          "maneuverModifier": -4,
+          "characterSpeed": 120,
+          "chaseSpeed": 12,
+          "defense": 6,
+          "hardness": 5,
+          "hitPoints": 48,
+          "size": "G",
+          "purchaseDC": 38,
+          "restriction": "Lic",
+          "blackMarketDCModifier": 1
+        },
+        {
+          "category": "Military vehicles",
+          "name": "BMP-2 (tracked APC)",
+          "crew": 3,
+          "passengers": 7,
+          "cargoPounds": 250,
+          "initiativeModifier": -2,
+          "maneuverModifier": -2,
+          "characterSpeed": 70,
+          "chaseSpeed": 7,
+          "defense": 8,
+          "hardness": 10,
+          "hitPoints": 52,
+          "size": "H",
+          "purchaseDC": 40,
+          "restriction": "Mil",
+          "blackMarketDCModifier": 3
+        },
+        {
+          "category": "Military vehicles",
+          "name": "M1A2 Abrams (tracked tank)",
+          "crew": 4,
+          "passengers": 0,
+          "cargoPounds": 425,
+          "initiativeModifier": -4,
+          "maneuverModifier": -4,
+          "characterSpeed": 80,
+          "chaseSpeed": 8,
+          "defense": 6,
+          "hardness": 20,
+          "hitPoints": 64,
+          "size": "G",
+          "purchaseDC": 47,
+          "restriction": "Mil",
+          "blackMarketDCModifier": 3
+        },
+        {
+          "category": "Military vehicles",
+          "name": "M2A2 Bradley (tracked APC)",
+          "crew": 3,
+          "passengers": 7,
+          "cargoPounds": 425,
+          "initiativeModifier": -4,
+          "maneuverModifier": -4,
+          "characterSpeed": 70,
+          "chaseSpeed": 7,
+          "defense": 6,
+          "hardness": 15,
+          "hitPoints": 58,
+          "size": "G",
+          "purchaseDC": 45,
+          "restriction": "Mil",
+          "blackMarketDCModifier": 3
+        },
+        {
+          "category": "Military vehicles",
+          "name": "M113A1 Gavin (tracked APC)",
+          "crew": 2,
+          "passengers": 11,
+          "cargoPounds": 200,
+          "initiativeModifier": -2,
+          "maneuverModifier": -2,
+          "characterSpeed": 62,
+          "chaseSpeed": 6,
+          "defense": 8,
+          "hardness": 10,
+          "hitPoints": 48,
+          "size": "H",
+          "purchaseDC": 39,
+          "restriction": "Mil",
+          "blackMarketDCModifier": 3
+        },
+        {
+          "category": "Military vehicles",
+          "name": "UH-60 Black Hawk (helicopter)",
+          "crew": 2,
+          "passengers": 14,
+          "cargoPounds": 9000,
+          "initiativeModifier": -4,
+          "maneuverModifier": -4,
+          "characterSpeed": 325,
+          "chaseSpeed": 32,
+          "defense": 6,
+          "hardness": 5,
+          "hitPoints": 46,
+          "size": "G",
+          "purchaseDC": 47,
+          "restriction": "Mil",
+          "blackMarketDCModifier": 3
+        }
+      ],
+      "notes": [
+        "The chase-scale speeds are the printed parenthetical values, including 245 (25) for Bell Jet Ranger. Jaguar is labeled XJS here and XJ Sedan in the description."
+      ]
+    },
+    {
+      "id": "core.rule.civilian-vehicle-cover-and-options",
+      "kind": "rule",
+      "name": "Civilian Vehicle Cover and Options",
+      "source": {
+        "section": "Civilian Vehicle Cover and Options",
+        "pdfPages": [
+          125,
+          126,
+          127
+        ],
+        "printedPages": [
+          124,
+          125,
+          126
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 1,
+          "scope": {
+            "vehicle": "nonluxury-civilian-car",
+            "addingLuxuryAmenities": true
+          }
+        }
+      ],
+      "defaultCarCover": 0.75,
+      "carExposedCoverOptions": [
+        0.5,
+        0.25
+      ],
+      "defaultTruckCover": 0.75,
+      "pickupBedCover": 0.5,
+      "motorcycleCover": 0,
+      "motorcycleMountAction": "free"
+    },
+    {
+      "id": "core.table.vehicle-weapons",
+      "kind": "table",
+      "name": "Table 4-15 — Vehicle Weapons",
+      "source": {
+        "section": "Table 4-15 — Vehicle Weapons",
+        "pdfPages": [
+          127
+        ],
+        "printedPages": [
+          126
+        ]
+      },
+      "columns": [
+        "name",
+        "damage",
+        "critical",
+        "damageType",
+        "rangeIncrementFeet",
+        "rateOfFire",
+        "magazine",
+        "size",
+        "weight",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "name": "BMP-2 30mm cannon",
+          "damage": "4d12",
+          "critical": 20,
+          "damageType": "Ballistic",
+          "rangeIncrementFeet": 150,
+          "rateOfFire": "A",
+          "magazine": "Linked",
+          "size": "Huge",
+          "weight": null,
+          "purchaseDC": null,
+          "restriction": null
+        },
+        {
+          "name": "M1A2 Abrams tank cannon",
+          "damage": "10d12",
+          "critical": 20,
+          "damageType": "Ballistic",
+          "rangeIncrementFeet": 150,
+          "rateOfFire": "Single",
+          "magazine": "1",
+          "size": "Huge",
+          "weight": null,
+          "purchaseDC": null,
+          "restriction": null
+        },
+        {
+          "name": "M2A2 Bradley 25mm cannon",
+          "damage": "4d12",
+          "critical": 20,
+          "damageType": "Ballistic",
+          "rangeIncrementFeet": 150,
+          "rateOfFire": "A",
+          "magazine": "Linked",
+          "size": "Huge",
+          "weight": null,
+          "purchaseDC": null,
+          "restriction": null
+        }
+      ],
+      "notes": [
+        "Cannons require Exotic Firearms Proficiency (cannons). The printed asterisks in weight, purchase DC, and restriction mean those fields do not apply because the weapons are part of their vehicles."
+      ]
+    }
+  ]
+}

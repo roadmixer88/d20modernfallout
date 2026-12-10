@@ -1,0 +1,864 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Future.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Eight starting occupations on PDF pages 9–10."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "future.occupation.astronaut-trainee",
+      "kind": "occupation",
+      "name": "Astronaut Trainee",
+      "source": {
+        "section": "Starting Occupations / Astronaut Trainee",
+        "pdfPages": [
+          9
+        ],
+        "printedPages": [
+          8
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          21
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 2,
+          "distinct": true,
+          "options": [
+            "computer-use",
+            "craft.electronic",
+            "craft.mechanical",
+            "craft.pharmaceutical",
+            "knowledge.earth-and-life-sciences",
+            "knowledge.physical-sciences",
+            "knowledge.technology",
+            "navigate",
+            "pilot",
+            "repair",
+            "survival"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bonus-feat",
+          "count": 1,
+          "options": [
+            {
+              "feat": "aircraft-operation",
+              "parameter": "spacecraft"
+            },
+            "future.feat.zero-g-training"
+          ],
+          "perChoice": [
+            {
+              "op": "grant",
+              "target": "character.feats",
+              "value": {
+                "ref": "choice.feat"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Load the selected feat record before applying its effects."
+      ]
+    },
+    {
+      "id": "future.occupation.colonist",
+      "kind": "occupation",
+      "name": "Colonist",
+      "source": {
+        "section": "Starting Occupations / Colonist",
+        "pdfPages": [
+          9,
+          10
+        ],
+        "printedPages": [
+          8,
+          9
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          15
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 2,
+          "distinct": true,
+          "options": [
+            "computer-use",
+            "craft.electronic",
+            "craft.mechanical",
+            "craft.structural",
+            "knowledge.earth-and-life-sciences",
+            "knowledge.physical-sciences",
+            "navigate",
+            "repair",
+            "survival"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bonus-feat",
+          "count": 1,
+          "options": [
+            "builder",
+            "guide",
+            "planetary-adaptation"
+          ],
+          "perChoice": [
+            {
+              "op": "grant",
+              "target": "character.feats",
+              "value": {
+                "ref": "choice.feat"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Load the selected feat record before applying its effects."
+      ]
+    },
+    {
+      "id": "future.occupation.drifter",
+      "kind": "occupation",
+      "name": "Drifter",
+      "source": {
+        "section": "Starting Occupations / Drifter",
+        "pdfPages": [
+          10
+        ],
+        "printedPages": [
+          9
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          15
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 2
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 3,
+          "distinct": true,
+          "options": [
+            "bluff",
+            "decipher-script",
+            "disable-device",
+            "disguise",
+            "forgery",
+            "gamble",
+            "gather-information",
+            "hide",
+            "knowledge.streetwise",
+            "navigate",
+            "sleight-of-hand"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "future.occupation.gladiator",
+      "kind": "occupation",
+      "name": "Gladiator",
+      "source": {
+        "section": "Starting Occupations / Gladiator",
+        "pdfPages": [
+          10
+        ],
+        "printedPages": [
+          9
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          18
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 1,
+          "distinct": true,
+          "options": [
+            "balance",
+            "intimidate",
+            "knowledge.streetwise",
+            "tumble"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bonus-feat",
+          "count": 1,
+          "options": [
+            "brawl",
+            "combat-martial-arts"
+          ],
+          "perChoice": [
+            {
+              "op": "grant",
+              "target": "character.feats",
+              "value": {
+                "ref": "choice.feat"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Load the selected feat record before applying its effects."
+      ]
+    },
+    {
+      "id": "future.occupation.heir",
+      "kind": "occupation",
+      "name": "Heir",
+      "source": {
+        "section": "Starting Occupations / Heir",
+        "pdfPages": [
+          10
+        ],
+        "printedPages": [
+          9
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          21
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 6
+        },
+        {
+          "op": "add",
+          "target": "reputation.current",
+          "value": 1
+        },
+        {
+          "op": "grant",
+          "target": "choices.feat.required-starting",
+          "value": "educated"
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 2,
+          "distinct": true,
+          "options": [
+            "craft.visual-art",
+            "craft.writing",
+            "knowledge.art",
+            "knowledge.business",
+            "knowledge.civics",
+            "knowledge.current-events",
+            "knowledge.history",
+            "perform.act",
+            "perform.dance",
+            "perform.keyboards",
+            "perform.percussion-instruments",
+            "perform.sing",
+            "perform.stringed-instruments",
+            "perform.wind-instruments",
+            "ride",
+            "sense-motive"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        },
+        {
+          "id": "trade-reputation",
+          "count": 1,
+          "options": [
+            "keep-reputation",
+            "trade-for-wealth"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "reputation.current",
+              "value": -1,
+              "when": {
+                "op": "eq",
+                "args": [
+                  {
+                    "ref": "choice.trade-reputation"
+                  },
+                  "trade-for-wealth"
+                ]
+              }
+            },
+            {
+              "op": "add",
+              "target": "wealth.current",
+              "value": {
+                "op": "roll",
+                "args": [
+                  "1d6"
+                ]
+              },
+              "when": {
+                "op": "eq",
+                "args": [
+                  {
+                    "ref": "choice.trade-reputation"
+                  },
+                  "trade-for-wealth"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "wealth.floor-on-decrease",
+          "value": 10,
+          "when": {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "reputation.current"
+              },
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "future.occupation.outcast",
+      "kind": "occupation",
+      "name": "Outcast",
+      "source": {
+        "section": "Starting Occupations / Outcast",
+        "pdfPages": [
+          10
+        ],
+        "printedPages": [
+          9
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          15
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 1,
+          "distinct": true,
+          "options": [
+            "disguise",
+            "hide",
+            "knowledge.streetwise",
+            "search",
+            "survival",
+            "treat-injury"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bonus-feat",
+          "count": 1,
+          "options": [
+            "toughness"
+          ],
+          "perChoice": [
+            {
+              "op": "grant",
+              "target": "character.feats",
+              "value": {
+                "ref": "choice.feat"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Load the selected feat record before applying its effects."
+      ]
+    },
+    {
+      "id": "future.occupation.scavenger",
+      "kind": "occupation",
+      "name": "Scavenger",
+      "source": {
+        "section": "Starting Occupations / Scavenger",
+        "pdfPages": [
+          10
+        ],
+        "printedPages": [
+          9
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          15
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 2
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 3,
+          "distinct": true,
+          "options": [
+            "decipher-script",
+            "disable-device",
+            "knowledge.technology",
+            "move-silently",
+            "repair",
+            "search",
+            "spot",
+            "survival"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "future.occupation.transporter",
+      "kind": "occupation",
+      "name": "Transporter",
+      "source": {
+        "section": "Starting Occupations / Transporter",
+        "pdfPages": [
+          10
+        ],
+        "printedPages": [
+          9
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          18
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 2,
+          "distinct": true,
+          "options": [
+            "craft.mechanical",
+            "drive",
+            "knowledge.current-events",
+            "knowledge.popular-culture",
+            "knowledge.streetwise",
+            "navigate",
+            "pilot",
+            "repair"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bonus-feat",
+          "count": 1,
+          "options": [
+            "spacer",
+            "vehicle-expert"
+          ],
+          "perChoice": [
+            {
+              "op": "grant",
+              "target": "character.feats",
+              "value": {
+                "ref": "choice.feat"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Load the selected feat record before applying its effects."
+      ]
+    }
+  ]
+}

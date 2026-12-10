@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Player radiation exposure and sickness from appended Even More Modern web enhancement, PDF pages 395–396 (enhancement pages 8–9)."
+  },
+  "records": [
+    {
+      "id": "core.table.web-enhancement-radiation-exposure",
+      "kind": "table",
+      "name": "Radiation Exposure",
+      "source": {
+        "section": "Radiation Exposure",
+        "pdfPages": [
+          396
+        ],
+        "printedPages": [
+          9
+        ]
+      },
+      "columns": [
+        "exposureType",
+        "intensity",
+        "oneRound",
+        "oneMinute",
+        "tenMinutes",
+        "oneHour",
+        "oneDay"
+      ],
+      "rows": [
+        {
+          "exposureType": "area",
+          "intensity": "lightly",
+          "oneRound": "mild",
+          "oneMinute": "mild",
+          "tenMinutes": "mild",
+          "oneHour": "mild",
+          "oneDay": "mild"
+        },
+        {
+          "exposureType": "area",
+          "intensity": "moderately",
+          "oneRound": "mild",
+          "oneMinute": "mild",
+          "tenMinutes": "low",
+          "oneHour": "low",
+          "oneDay": "low"
+        },
+        {
+          "exposureType": "area",
+          "intensity": "highly",
+          "oneRound": "low",
+          "oneMinute": "low",
+          "tenMinutes": "moderate",
+          "oneHour": "moderate",
+          "oneDay": "moderate"
+        },
+        {
+          "exposureType": "area",
+          "intensity": "severely",
+          "oneRound": "moderate",
+          "oneMinute": "moderate",
+          "tenMinutes": "high",
+          "oneHour": "high",
+          "oneDay": "severe"
+        },
+        {
+          "exposureType": "source",
+          "intensity": "mildly",
+          "oneRound": "mild",
+          "oneMinute": "mild",
+          "tenMinutes": "low",
+          "oneHour": "low",
+          "oneDay": "low"
+        },
+        {
+          "exposureType": "source",
+          "intensity": "highly",
+          "oneRound": "moderate",
+          "oneMinute": "moderate",
+          "tenMinutes": "high",
+          "oneHour": "high",
+          "oneDay": "severe"
+        },
+        {
+          "exposureType": "source",
+          "intensity": "severely",
+          "oneRound": "moderate",
+          "oneMinute": "high",
+          "tenMinutes": "severe",
+          "oneHour": "severe",
+          "oneDay": "severe"
+        }
+      ]
+    },
+    {
+      "id": "core.table.web-enhancement-radiation-sickness",
+      "kind": "table",
+      "name": "Radiation Sickness",
+      "source": {
+        "section": "Radiation Sickness",
+        "pdfPages": [
+          396
+        ],
+        "printedPages": [
+          9
+        ]
+      },
+      "columns": [
+        "severity",
+        "fortitudeDC",
+        "constitutionDamageDice",
+        "damageModifier",
+        "minimumDamage"
+      ],
+      "rows": [
+        {
+          "severity": "mild",
+          "fortitudeDC": 12,
+          "constitutionDamageDice": "1d4",
+          "damageModifier": -2,
+          "minimumDamage": 0
+        },
+        {
+          "severity": "low",
+          "fortitudeDC": 15,
+          "constitutionDamageDice": "1d6",
+          "damageModifier": -2,
+          "minimumDamage": 0
+        },
+        {
+          "severity": "moderate",
+          "fortitudeDC": 18,
+          "constitutionDamageDice": "1d6",
+          "damageModifier": -1,
+          "minimumDamage": 0
+        },
+        {
+          "severity": "high",
+          "fortitudeDC": 21,
+          "constitutionDamageDice": "1d6",
+          "damageModifier": 0,
+          "minimumDamage": 0
+        },
+        {
+          "severity": "severe",
+          "fortitudeDC": 24,
+          "constitutionDamageDice": "2d6",
+          "damageModifier": 0,
+          "minimumDamage": 0
+        }
+      ],
+      "notes": [
+        "Footnote: minimum damage is 0 Constitution."
+      ]
+    },
+    {
+      "id": "core.rule.web-enhancement-player-radiation",
+      "kind": "rule",
+      "name": "Radiation sickness on a player character",
+      "source": {
+        "section": "Radiation Sickness",
+        "pdfPages": [
+          395,
+          396
+        ],
+        "printedPages": [
+          8,
+          9
+        ]
+      },
+      "effects": [],
+      "tables": [
+        "core.table.web-enhancement-radiation-exposure",
+        "core.table.web-enhancement-radiation-sickness"
+      ],
+      "notes": [
+        "Use disease mechanics. Sum exposure in a 24-hour period and round up to the next time column. If a currently afflicted character receives a higher severity exposure, raise the sickness severity. An equal or lower exposure does not increase it."
+      ]
+    }
+  ]
+}

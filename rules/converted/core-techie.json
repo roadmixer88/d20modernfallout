@@ -1,0 +1,1107 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Techie class from PDF 178–180 after Field Scientist. Includes Table 6-8 and four unnumbered tables, plus all class features as structured game mechanics."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.class.techie",
+      "name": "Techie / Table 6-8",
+      "kind": "class",
+      "source": {
+        "section": "Techie / Table 6-8",
+        "pdfPages": [
+          178,
+          179,
+          180
+        ],
+        "printedPages": [
+          177,
+          178,
+          179
+        ]
+      },
+      "hitDie": "1d6",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.computer-use.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.disable-device.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "gte",
+                        "args": [
+                          {
+                            "ref": "skill.craft.electronic.ranks"
+                          },
+                          6
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "gte",
+                        "args": [
+                          {
+                            "ref": "skill.craft.mechanical.ranks"
+                          },
+                          6
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "classSkills": [
+        "computer-use",
+        "craft.electronic",
+        "craft.mechanical",
+        "demolitions",
+        "disable-device",
+        "drive",
+        "knowledge.behavioral-sciences",
+        "knowledge.earth-and-life-sciences",
+        "knowledge.physical-sciences",
+        "knowledge.popular-culture",
+        "knowledge.technology",
+        "navigate",
+        "profession",
+        "read-write-language.*",
+        "repair",
+        "research",
+        "speak-language.*",
+        "spot"
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "jury-rig-+2"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "extreme-machine"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "build-robot"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "mastercraft"
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "jury-rig-+4"
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "mastercraft"
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "mastercraft"
+          }
+        ]
+      },
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d6"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  7,
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "bonusFeat": {
+          "levels": [
+            3,
+            6,
+            9
+          ],
+          "options": [
+            "builder",
+            "cautious",
+            "combat-expertise",
+            "educated",
+            "gearhead",
+            "personal-firearms-proficiency",
+            "point-blank-shot",
+            "studious"
+          ],
+          "requiresFeatPrerequisites": true
+        }
+      },
+      "featureReferences": [
+        "core.rule.techie-jury-rig",
+        "core.rule.techie-extreme-machine",
+        "core.rule.techie-build-robot",
+        "core.rule.techie-mastercraft"
+      ]
+    },
+    {
+      "id": "core.table.techie-extreme-machine",
+      "name": "Extreme Machine improvements",
+      "kind": "table",
+      "source": {
+        "section": "Extreme Machine improvements",
+        "pdfPages": [
+          179
+        ],
+        "printedPages": [
+          178
+        ]
+      },
+      "columns": [
+        "category",
+        "improvement",
+        "craftDC",
+        "repairChancePercent"
+      ],
+      "rows": [
+        {
+          "category": "Ranged weapons",
+          "improvement": "+1 damage",
+          "craftDC": 15,
+          "repairChancePercent": 25
+        },
+        {
+          "category": "Ranged weapons",
+          "improvement": "+2 damage",
+          "craftDC": 20,
+          "repairChancePercent": 50
+        },
+        {
+          "category": "Ranged weapons",
+          "improvement": "+3 damage",
+          "craftDC": 25,
+          "repairChancePercent": 75
+        },
+        {
+          "category": "Ranged weapons",
+          "improvement": "+5 ft. range increment",
+          "craftDC": 15,
+          "repairChancePercent": 25
+        },
+        {
+          "category": "Ranged weapons",
+          "improvement": "+10 ft. range increment",
+          "craftDC": 25,
+          "repairChancePercent": 50
+        },
+        {
+          "category": "Electronic devices",
+          "improvement": "+1 equipment bonus",
+          "craftDC": 15,
+          "repairChancePercent": 25
+        },
+        {
+          "category": "Electronic devices",
+          "improvement": "+2 equipment bonus",
+          "craftDC": 20,
+          "repairChancePercent": 50
+        },
+        {
+          "category": "Electronic devices",
+          "improvement": "+3 equipment bonus",
+          "craftDC": 25,
+          "repairChancePercent": 75
+        },
+        {
+          "category": "Vehicles",
+          "improvement": "+1 initiative",
+          "craftDC": 20,
+          "repairChancePercent": 25
+        },
+        {
+          "category": "Vehicles",
+          "improvement": "+1 maneuver",
+          "craftDC": 25,
+          "repairChancePercent": 50
+        },
+        {
+          "category": "Vehicles",
+          "improvement": "+2 maneuver",
+          "craftDC": 30,
+          "repairChancePercent": 75
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.table.techie-robot-purchase",
+      "name": "Build Robot: component purchase DC",
+      "kind": "table",
+      "source": {
+        "section": "Build Robot: component purchase DC",
+        "pdfPages": [
+          179
+        ],
+        "printedPages": [
+          178
+        ]
+      },
+      "columns": [
+        "size",
+        "purchaseDC"
+      ],
+      "rows": [
+        {
+          "size": "Diminutive",
+          "purchaseDC": 18
+        },
+        {
+          "size": "Tiny",
+          "purchaseDC": 15
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.table.techie-robot-frame",
+      "name": "Build Robot: frame construction DC",
+      "kind": "table",
+      "source": {
+        "section": "Build Robot: frame construction DC",
+        "pdfPages": [
+          180
+        ],
+        "printedPages": [
+          179
+        ]
+      },
+      "columns": [
+        "size",
+        "baseCraftDC"
+      ],
+      "rows": [
+        {
+          "size": "Diminutive",
+          "baseCraftDC": 15
+        },
+        {
+          "size": "Tiny",
+          "baseCraftDC": 12
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.table.techie-robot-components",
+      "name": "Build Robot: components",
+      "kind": "table",
+      "source": {
+        "section": "Build Robot: components",
+        "pdfPages": [
+          180
+        ],
+        "printedPages": [
+          179
+        ]
+      },
+      "columns": [
+        "group",
+        "component",
+        "dcModifier",
+        "footnotes"
+      ],
+      "rows": [
+        {
+          "group": "Frame shape and locomotion",
+          "component": "Bipedal",
+          "dcModifier": 4,
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "group": "Frame shape and locomotion",
+          "component": "Quadruped",
+          "dcModifier": 3,
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "group": "Frame shape and locomotion",
+          "component": "Treads",
+          "dcModifier": 2,
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "group": "Frame shape and locomotion",
+          "component": "Wheels",
+          "dcModifier": 1,
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "group": "External components",
+          "component": "Manipulators",
+          "dcModifier": 3,
+          "footnotes": [
+            2,
+            3
+          ]
+        },
+        {
+          "group": "External components",
+          "component": "Audio/visual sensor",
+          "dcModifier": 2,
+          "footnotes": [
+            2
+          ]
+        },
+        {
+          "group": "Remote range",
+          "component": "100 ft.",
+          "dcModifier": 1,
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "group": "Remote range",
+          "component": "200 ft.",
+          "dcModifier": 3,
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "group": "Remote range",
+          "component": "300 ft.",
+          "dcModifier": 5,
+          "footnotes": [
+            1
+          ]
+        }
+      ],
+      "notes": [
+        "1. Select only one of the options in this category.",
+        "2. Select one or more of the options in this category.",
+        "3. Manipulators are necessary for any skill other than Listen or Spot."
+      ]
+    },
+    {
+      "id": "core.rule.techie-jury-rig",
+      "name": "Jury-Rig",
+      "kind": "rule",
+      "source": {
+        "section": "Jury-Rig",
+        "pdfPages": [
+          179
+        ],
+        "printedPages": [
+          178
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.repair.check",
+          "value": {
+            "op": "if",
+            "args": [
+              {
+                "op": "gte",
+                "args": [
+                  {
+                    "ref": "class.techie.level"
+                  },
+                  7
+                ]
+              },
+              4,
+              2
+            ]
+          },
+          "bonusType": "competence",
+          "when": {
+            "ref": "repair.isTemporaryOrJuryRigged"
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.rule.techie-extreme-machine",
+      "name": "Extreme Machine",
+      "kind": "rule",
+      "source": {
+        "section": "Extreme Machine",
+        "pdfPages": [
+          179
+        ],
+        "printedPages": [
+          178
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": -1
+        }
+      ],
+      "minimumClassLevel": 2,
+      "workHours": 1,
+      "check": "Craft (electronic) or Craft (mechanical), appropriate to the game item",
+      "canTake10Or20": false,
+      "durationMinutes": {
+        "ref": "class.techie.level"
+      },
+      "afterEffect": "Roll against repair chance from selected table row before using item again."
+    },
+    {
+      "id": "core.rule.techie-build-robot",
+      "name": "Build Robot",
+      "kind": "rule",
+      "source": {
+        "section": "Build Robot",
+        "pdfPages": [
+          179,
+          180
+        ],
+        "printedPages": [
+          178,
+          179
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "robot.programming.dc",
+          "value": {
+            "op": "sum",
+            "args": [
+              20,
+              {
+                "ref": "robot.programmedRanks"
+              }
+            ]
+          }
+        }
+      ],
+      "minimumClassLevel": 4,
+      "limits": {
+        "active": 1,
+        "controlled": 1,
+        "programmedSkills": 1
+      },
+      "constructor": {
+        "frameHours": {
+          "diminutive": 30,
+          "tiny": 12
+        },
+        "electronicsHours": {
+          "diminutive": 12,
+          "tiny": 6
+        },
+        "electronicsBaseDC": {
+          "diminutive": 20,
+          "tiny": 15
+        },
+        "electronicsEachExternalComponentDC": 1,
+        "electronicsRemoteLinkDC": 2,
+        "programmingHours": 1
+      },
+      "allowedSkills": [
+        "computer-use",
+        "demolitions",
+        "disable-device",
+        "listen",
+        "repair",
+        "spot"
+      ],
+      "notes": [
+        "At least one rank in the programmed skill is required. Program no more ranks than the Techie has. Reprogramming uses the same Computer Use DC and takes one hour."
+      ]
+    },
+    {
+      "id": "core.rule.techie-mastercraft",
+      "name": "Mastercraft",
+      "kind": "rule",
+      "source": {
+        "section": "Mastercraft",
+        "pdfPages": [
+          180
+        ],
+        "printedPages": [
+          179
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "craft.mastercraft.xpCost",
+          "value": {
+            "op": "multiply",
+            "args": [
+              25,
+              {
+                "op": "multiply",
+                "args": [
+                  {
+                    "ref": "class.techie.level"
+                  },
+                  {
+                    "ref": "item.mastercraftBonus"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "craft.mastercraft.componentPurchaseDC",
+          "value": {
+            "ref": "item.mastercraftBonus"
+          }
+        }
+      ],
+      "minimumClassLevel": 5,
+      "craftSkills": [
+        "craft.electronic",
+        "craft.mechanical"
+      ],
+      "craftDCByBonus": {
+        "1": 3,
+        "2": 5,
+        "3": 10
+      },
+      "timeMultiplier": 2,
+      "notes": [
+        "Pay XP before the Craft check. Do not spend XP that would drop the Techie below their current level. At 8th, add a second skill at +1 or improve the first to +2. At 10th raise one skill’s bonus by another point subject to the chosen branch."
+      ]
+    }
+  ]
+}
+

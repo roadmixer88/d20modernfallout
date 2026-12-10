@@ -1,0 +1,943 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Core PDF pages 91–95. Starting equipment Wealth, purchases, recovery, sales, on-hand objects, restricted objects and requisition. The concealment section continues on page 96."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.table.restricted-objects",
+      "name": "Table 4-1: Restricted Objects",
+      "kind": "table",
+      "source": {
+        "section": "Table 4-1: Restricted Objects",
+        "pdfPages": [
+          94
+        ],
+        "printedPages": [
+          93
+        ]
+      },
+      "columns": [
+        "restriction",
+        "licensePurchaseDC",
+        "blackMarketDCModifier",
+        "timeDays"
+      ],
+      "rows": [
+        {
+          "restriction": "licensed",
+          "licensePurchaseDC": 10,
+          "blackMarketDCModifier": 1,
+          "timeDays": 1
+        },
+        {
+          "restriction": "restricted",
+          "licensePurchaseDC": 15,
+          "blackMarketDCModifier": 2,
+          "timeDays": 2
+        },
+        {
+          "restriction": "military",
+          "licensePurchaseDC": 20,
+          "blackMarketDCModifier": 3,
+          "timeDays": 3
+        },
+        {
+          "restriction": "illegal",
+          "licensePurchaseDC": 25,
+          "blackMarketDCModifier": 4,
+          "timeDays": 4
+        }
+      ],
+      "notes": [
+        "Footnote 1 adds the listed modifier to the object's purchase DC when buying without a license on the black market."
+      ]
+    },
+    {
+      "id": "core.table.requisition-modifiers",
+      "name": "Table 4-2: Requisition Modifiers",
+      "kind": "table",
+      "source": {
+        "section": "Table 4-2: Requisition Modifiers",
+        "pdfPages": [
+          95
+        ],
+        "printedPages": [
+          94
+        ]
+      },
+      "columns": [
+        "situation",
+        "modifier"
+      ],
+      "rows": [
+        {
+          "situation": "Necessary for assignment",
+          "modifier": 6
+        },
+        {
+          "situation": "Obvious application",
+          "modifier": 4
+        },
+        {
+          "situation": "Peripheral application",
+          "modifier": 2
+        },
+        {
+          "situation": "No obvious application",
+          "modifier": -2
+        },
+        {
+          "situation": "Rare",
+          "modifier": -2
+        },
+        {
+          "situation": "Licensed",
+          "modifier": -2
+        },
+        {
+          "situation": "Restricted",
+          "modifier": -4
+        },
+        {
+          "situation": "Military",
+          "modifier": -6
+        },
+        {
+          "situation": "Illegal",
+          "modifier": -8
+        },
+        {
+          "situation": "Skilled or proficient",
+          "modifier": 2
+        },
+        {
+          "situation": "Returned all previous gear undamaged",
+          "modifier": 2
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.rule.starting-wealth-detailed",
+      "name": "Wealth and the Starting Hero",
+      "kind": "rule",
+      "source": {
+        "section": "Wealth and the Starting Hero",
+        "pdfPages": [
+          92
+        ],
+        "printedPages": [
+          91
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "wealth.bonus",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "op": "roll",
+                "args": [
+                  "2d4"
+                ]
+              },
+              {
+                "ref": "wealth.startingOccupationBonus"
+              },
+              {
+                "ref": "wealth.windfallBonus"
+              },
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "all",
+                    "args": [
+                      {
+                        "op": "gte",
+                        "args": [
+                          {
+                            "ref": "skill.profession.ranks"
+                          },
+                          1
+                        ]
+                      },
+                      {
+                        "op": "lt",
+                        "args": [
+                          {
+                            "ref": "skill.profession.ranks"
+                          },
+                          5
+                        ]
+                      }
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "notes": [
+        "Use this starting total once. Do not apply the occupation or Windfall contribution again."
+      ]
+    },
+    {
+      "id": "core.rule.buy-equipment",
+      "name": "Equipment Purchases",
+      "kind": "rule",
+      "source": {
+        "section": "Equipment Purchases",
+        "pdfPages": [
+          91,
+          92,
+          93
+        ],
+        "printedPages": [
+          90,
+          91,
+          92
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "wealth.bonus",
+          "value": {
+            "op": "max",
+            "args": [
+              0,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "ref": "wealth.before"
+                  },
+                  {
+                    "op": "multiply",
+                    "args": [
+                      -1,
+                      {
+                        "op": "sum",
+                        "args": [
+                          {
+                            "op": "if",
+                            "args": [
+                              {
+                                "op": "gte",
+                                "args": [
+                                  {
+                                    "ref": "purchase.dc"
+                                  },
+                                  15
+                                ]
+                              },
+                              1,
+                              0
+                            ]
+                          },
+                          {
+                            "op": "if",
+                            "args": [
+                              {
+                                "op": "gte",
+                                "args": [
+                                  {
+                                    "op": "sum",
+                                    "args": [
+                                      {
+                                        "ref": "purchase.dc"
+                                      },
+                                      {
+                                        "op": "multiply",
+                                        "args": [
+                                          -1,
+                                          {
+                                            "ref": "wealth.before"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  16
+                                ]
+                              },
+                              {
+                                "op": "roll",
+                                "args": [
+                                  "2d6"
+                                ]
+                              },
+                              {
+                                "op": "if",
+                                "args": [
+                                  {
+                                    "op": "gte",
+                                    "args": [
+                                      {
+                                        "op": "sum",
+                                        "args": [
+                                          {
+                                            "ref": "purchase.dc"
+                                          },
+                                          {
+                                            "op": "multiply",
+                                            "args": [
+                                              -1,
+                                              {
+                                                "ref": "wealth.before"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      11
+                                    ]
+                                  },
+                                  {
+                                    "op": "roll",
+                                    "args": [
+                                      "1d6"
+                                    ]
+                                  },
+                                  {
+                                    "op": "if",
+                                    "args": [
+                                      {
+                                        "op": "gte",
+                                        "args": [
+                                          {
+                                            "op": "sum",
+                                            "args": [
+                                              {
+                                                "ref": "purchase.dc"
+                                              },
+                                              {
+                                                "op": "multiply",
+                                                "args": [
+                                                  -1,
+                                                  {
+                                                    "ref": "wealth.before"
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          1
+                                        ]
+                                      },
+                                      1,
+                                      0
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "when": {
+            "ref": "purchase.succeeded"
+          }
+        }
+      ],
+      "notes": [
+        "Automatically succeed when Wealth is at least purchase DC, but the DC 15 surcharge still applies. At Wealth 0, DC 10 and higher are unavailable and taking 10 or 20 is disallowed. An unsuccessful check leaves Wealth unchanged."
+      ]
+    },
+    {
+      "id": "core.rule.regain-wealth",
+      "name": "Regaining Wealth at Level Advancement",
+      "kind": "rule",
+      "source": {
+        "section": "Regaining Wealth at Level Advancement",
+        "pdfPages": [
+          93
+        ],
+        "printedPages": [
+          92
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "wealth.bonus",
+          "value": {
+            "op": "sum",
+            "args": [
+              1,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "op": "sum",
+                        "args": [
+                          {
+                            "ref": "roll.profession.total"
+                          },
+                          {
+                            "op": "multiply",
+                            "args": [
+                              -1,
+                              {
+                                "ref": "wealth.before"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "when": {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "roll.profession.total"
+              },
+              {
+                "ref": "wealth.before"
+              }
+            ]
+          }
+        }
+      ],
+      "notes": [
+        "Make a Profession check against current Wealth, or a Wisdom check with no Profession ranks."
+      ]
+    },
+    {
+      "id": "core.rule.on-hand-objects",
+      "name": "On-Hand Objects",
+      "kind": "rule",
+      "source": {
+        "section": "On-Hand Objects",
+        "pdfPages": [
+          93
+        ],
+        "printedPages": [
+          92
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "wealth.check.total",
+          "value": -10
+        }
+      ],
+      "eligibility": {
+        "op": "all",
+        "args": [
+          {
+            "ref": "gm.allowsOnHandObject"
+          },
+          {
+            "ref": "campaign.duringPlay"
+          },
+          {
+            "op": "lt",
+            "args": [
+              {
+                "ref": "purchase.dc"
+              },
+              11
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "No taking 10 or 20. Genuine access to the item depends on location. Success does not change Wealth."
+      ]
+    },
+    {
+      "id": "core.rule.equipment-requisition",
+      "name": "Requisitioning Equipment",
+      "kind": "rule",
+      "source": {
+        "section": "Requisitioning Equipment",
+        "pdfPages": [
+          94,
+          95
+        ],
+        "printedPages": [
+          93,
+          94
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "requisition.check.total",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "ref": "roll.d20"
+              },
+              {
+                "ref": "character.level"
+              },
+              {
+                "ref": "ability.charisma.modifier"
+              },
+              {
+                "ref": "requisition.situationModifier"
+              }
+            ]
+          }
+        }
+      ],
+      "success": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "requisition.check.total"
+          },
+          {
+            "ref": "purchase.dc"
+          }
+        ]
+      },
+      "notes": [
+        "Generally available in 24 hours, or 1d4 hours for common items or success by 5 or more. Requisitions are loans, except used expendables need not be returned."
+      ]
+    },
+    {
+      "id": "core.rule.sell-equipment",
+      "name": "Selling Stuff",
+      "kind": "rule",
+      "source": {
+        "section": "Selling Stuff",
+        "pdfPages": [
+          95
+        ],
+        "printedPages": [
+          94
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "equipment.saleValue",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "ref": "equipment.newPurchaseDC"
+              },
+              -3,
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "ref": "sale.illegal"
+                  },
+                  -3,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "wealth.bonus",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "gte",
+                    "args": [
+                      {
+                        "ref": "equipment.saleValue"
+                      },
+                      15
+                    ]
+                  },
+                  1,
+                  0
+                ]
+              },
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "gte",
+                    "args": [
+                      {
+                        "op": "sum",
+                        "args": [
+                          {
+                            "ref": "equipment.saleValue"
+                          },
+                          {
+                            "op": "multiply",
+                            "args": [
+                              -1,
+                              {
+                                "ref": "wealth.before"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      16
+                    ]
+                  },
+                  {
+                    "op": "roll",
+                    "args": [
+                      "2d6"
+                    ]
+                  },
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "gte",
+                        "args": [
+                          {
+                            "op": "sum",
+                            "args": [
+                              {
+                                "ref": "equipment.saleValue"
+                              },
+                              {
+                                "op": "multiply",
+                                "args": [
+                                  -1,
+                                  {
+                                    "ref": "wealth.before"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          11
+                        ]
+                      },
+                      {
+                        "op": "roll",
+                        "args": [
+                          "1d6"
+                        ]
+                      },
+                      {
+                        "op": "if",
+                        "args": [
+                          {
+                            "op": "gte",
+                            "args": [
+                              {
+                                "op": "sum",
+                                "args": [
+                                  {
+                                    "ref": "equipment.saleValue"
+                                  },
+                                  {
+                                    "op": "multiply",
+                                    "args": [
+                                      -1,
+                                      {
+                                        "ref": "wealth.before"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              1
+                            ]
+                          },
+                          1,
+                          0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "when": {
+            "ref": "sale.completed"
+          }
+        }
+      ],
+      "notes": [
+        "The standard sale value assumes working, undamaged equipment. The Wealth gain is the equivalent purchase loss without applying the purchase Wealth floor."
+      ]
+    },
+    {
+      "id": "core.table.losing-wealth",
+      "kind": "table",
+      "name": "Losing Wealth",
+      "source": {
+        "section": "Losing Wealth",
+        "pdfPages": [
+          92,
+          93
+        ],
+        "printedPages": [
+          91,
+          92
+        ]
+      },
+      "columns": [
+        "condition",
+        "wealthDecrease"
+      ],
+      "rows": [
+        {
+          "condition": "Purchase DC at least 15",
+          "wealthDecrease": 1
+        },
+        {
+          "condition": "Purchase DC 1–10 above current Wealth",
+          "wealthDecrease": 1
+        },
+        {
+          "condition": "Purchase DC 11–15 above current Wealth",
+          "wealthDecrease": "1d6"
+        },
+        {
+          "condition": "Purchase DC 16 or more above current Wealth",
+          "wealthDecrease": "2d6"
+        }
+      ],
+      "notes": [
+        "The DC 15 surcharge and a cost relative to Wealth can both apply."
+      ]
+    },
+    {
+      "id": "core.rule.aid-wealth-check",
+      "name": "Aid Another on a Wealth Check",
+      "kind": "rule",
+      "source": {
+        "section": "Aid Another on a Wealth Check",
+        "pdfPages": [
+          92
+        ],
+        "printedPages": [
+          91
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "wealth.check.total",
+          "value": 2,
+          "when": {
+            "ref": "purchase.aidSucceeded"
+          }
+        },
+        {
+          "op": "set",
+          "target": "helper.wealth.bonus",
+          "value": {
+            "op": "max",
+            "args": [
+              0,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "ref": "helper.wealth.before"
+                  },
+                  -1
+                ]
+              }
+            ]
+          },
+          "when": {
+            "ref": "purchase.aidSucceeded"
+          }
+        }
+      ],
+      "maximumHelpers": 1
+    },
+    {
+      "id": "core.rule.license-purchase",
+      "name": "Purchasing a License",
+      "kind": "rule",
+      "source": {
+        "section": "Purchasing a License",
+        "pdfPages": [
+          94
+        ],
+        "printedPages": [
+          93
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "license.purchase.dc",
+          "value": {
+            "ref": "restrictionRow.licensePurchaseDC"
+          }
+        },
+        {
+          "op": "set",
+          "target": "license.issueTime.hours",
+          "value": {
+            "op": "if",
+            "args": [
+              {
+                "ref": "license.businessCheckSucceeded"
+              },
+              {
+                "op": "roll",
+                "args": [
+                  "1d6"
+                ]
+              },
+              {
+                "op": "multiply",
+                "args": [
+                  24,
+                  {
+                    "ref": "restrictionRow.timeDays"
+                  }
+                ]
+              }
+            ]
+          },
+          "when": {
+            "ref": "license.purchased"
+          }
+        }
+      ],
+      "notes": [
+        "The Knowledge (business) DC equals the license purchase DC. During character creation the time requirement occurs before play."
+      ]
+    },
+    {
+      "id": "core.rule.restricted-purchase-game-cost",
+      "name": "Black Market Purchase Cost",
+      "kind": "rule",
+      "source": {
+        "section": "Black Market Purchase Cost",
+        "pdfPages": [
+          94
+        ],
+        "printedPages": [
+          93
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "ref": "restrictionRow.blackMarketDCModifier"
+              },
+              {
+                "ref": "purchase.daysRemoved"
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "purchase.time.days",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "ref": "restrictionRow.timeDays"
+                  },
+                  {
+                    "op": "multiply",
+                    "args": [
+                      -1,
+                      {
+                        "ref": "purchase.daysRemoved"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "notes": [
+        "Days removed cannot exceed the standard time minus one. An armor purchase rule already applying the same restriction modifier must not charge it again."
+      ]
+    },
+    {
+      "id": "core.rule.mastercraft-custom-price",
+      "name": "Mastercraft Purchase DC",
+      "kind": "rule",
+      "source": {
+        "section": "Mastercraft Purchase DC",
+        "pdfPages": [
+          95
+        ],
+        "printedPages": [
+          94
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": {
+            "op": "multiply",
+            "args": [
+              3,
+              {
+                "ref": "item.mastercraftBonus"
+              }
+            ]
+          },
+          "when": {
+            "ref": "item.mastercraftCustomizationSoldSeparately"
+          }
+        }
+      ],
+      "notes": [
+        "Available ordinary custom +1 items cost +3 DC. If offered, +2 costs +6 and +3 costs +9. An inherent mastercraft bonus can already be priced in."
+      ]
+    }
+  ]
+}

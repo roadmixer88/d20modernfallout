@@ -1,0 +1,2051 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "PDF pages 77–82 and the Dead Aim continuation on PDF page 83. Full Table 3-1 with both footnotes. Individual effects through Dead Aim."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.rule.feat-acquisition-and-prerequisites",
+      "name": "Feat acquisition and prerequisites",
+      "kind": "rule",
+      "source": {
+        "section": "Acquiring Feats and Prerequisites",
+        "pdfPages": [
+          77,
+          78
+        ],
+        "printedPages": [
+          77
+        ]
+      },
+      "effects": [],
+      "generalFeatGrants": {
+        "1": 2,
+        "3": 1,
+        "6": 1,
+        "9": 1,
+        "12": 1,
+        "15": 1,
+        "18": 1
+      },
+      "levelBasis": "total-character-level",
+      "prerequisitePolicy": {
+        "requiredAtSelection": true,
+        "requiredAtUse": true,
+        "sameLevelQualificationAllowed": true,
+        "numericalThreshold": "minimum"
+      }
+    },
+    {
+      "id": "core.feat.acrobatic",
+      "name": "Acrobatic",
+      "kind": "feat",
+      "source": {
+        "section": "Acrobatic",
+        "pdfPages": [
+          78
+        ],
+        "printedPages": [
+          77
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.jump.check",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "skill.tumble.check",
+          "value": 2
+        }
+      ],
+      "rulesText": "Gain +2 on Jump and Tumble checks. Tumble still requires training."
+    },
+    {
+      "id": "core.feat.advanced-combat-martial-arts",
+      "name": "Advanced Combat Martial Arts",
+      "kind": "feat",
+      "source": {
+        "section": "Advanced Combat Martial Arts",
+        "pdfPages": [
+          78
+        ],
+        "printedPages": [
+          77
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.combat-martial-arts"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.improved-combat-martial-arts"
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              8
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.criticalMultiplier",
+          "value": 3,
+          "scope": {
+            "attack": "unarmed-strike"
+          }
+        }
+      ],
+      "rulesText": "Requires Combat Martial Arts, Improved Combat Martial Arts and base attack bonus +8. Unarmed critical hits deal triple damage instead of double."
+    },
+    {
+      "id": "core.feat.advanced-firearms-proficiency",
+      "name": "Advanced Firearms Proficiency",
+      "kind": "feat",
+      "source": {
+        "section": "Advanced Firearms Proficiency",
+        "pdfPages": [
+          78
+        ],
+        "printedPages": [
+          77
+        ]
+      },
+      "prerequisites": {
+        "op": "has",
+        "args": [
+          {
+            "ref": "character.feats"
+          },
+          "core.feat.personal-firearms-proficiency"
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.autofireNonproficiencyPenalty",
+          "value": 0,
+          "scope": {
+            "weapon": "personal-firearm",
+            "mode": "autofire"
+          }
+        }
+      ],
+      "rulesText": "Requires Personal Firearms Proficiency. Removes the −4 autofire attack penalty on personal firearms with an autofire setting."
+    },
+    {
+      "id": "core.feat.advanced-two-weapon-fighting",
+      "name": "Advanced Two-Weapon Fighting",
+      "kind": "feat",
+      "source": {
+        "section": "Advanced Two-Weapon Fighting",
+        "pdfPages": [
+          78
+        ],
+        "printedPages": [
+          77
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.dexterity.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.two-weapon-fighting"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.improved-two-weapon-fighting"
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              11
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "attack.twoWeapon.mixedMeleeAndRanged",
+          "value": true
+        },
+        {
+          "op": "set",
+          "target": "attack.offHand.third.iterativePenalty",
+          "value": -10,
+          "scope": {
+            "attackMode": "two-weapon-fighting"
+          }
+        }
+      ],
+      "rulesText": "Requires Dexterity 13, Two-Weapon Fighting, Improved Two-Weapon Fighting and base attack bonus +11. Grants a third off-hand attack at −10 and allows a melee weapon in one hand and a ranged weapon in the other."
+    },
+    {
+      "id": "core.feat.agile-riposte",
+      "name": "Agile Riposte",
+      "kind": "feat",
+      "source": {
+        "section": "Agile Riposte",
+        "pdfPages": [
+          78
+        ],
+        "printedPages": [
+          77
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.dexterity.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.dodge"
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "combat.reactions",
+          "value": "agile-riposte"
+        }
+      ],
+      "rulesText": "Requires Dexterity 13 and Dodge. Once per round, when your designated Dodge target misses a melee or melee touch attack against you, you may make a melee attack of opportunity against it. Resolve both attacks simultaneously. This uses your normal attack-of-opportunity allowance even with Combat Reflexes.",
+      "activation": {
+        "event": "designated-dodge-target-misses-with-melee-or-melee-touch",
+        "maxPerRound": 1,
+        "uses": "attack-of-opportunity",
+        "resolution": "simultaneous"
+      }
+    },
+    {
+      "id": "core.feat.aircraft-operation",
+      "name": "Aircraft Operation",
+      "kind": "feat",
+      "source": {
+        "section": "Aircraft Operation",
+        "pdfPages": [
+          78
+        ],
+        "printedPages": [
+          77
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "skill.pilot.ranks"
+          },
+          4
+        ]
+      },
+      "choices": [
+        {
+          "id": "aircraft-class",
+          "count": 1,
+          "options": [
+            "heavy-aircraft",
+            "helicopters",
+            "jet-fighters",
+            "spacecraft"
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.proficiencies.aircraft",
+          "value": {
+            "ref": "choice.aircraft-class"
+          }
+        }
+      ],
+      "rulesText": "Requires 4 Pilot ranks. Choose heavy aircraft, helicopters, jet fighters or spacecraft. Ignore the −4 penalty on Pilot checks and aircraft weapon attacks for that class. General-purpose aircraft already have no penalty. You can gain this feat again for a different class. Heavy aircraft include large passenger and cargo aircraft, heavy bombers and other aircraft with three or more engines. The other classes cover transport or combat helicopters, fighter and ground attack jets, and spacecraft such as shuttles or landers.",
+      "selection": {
+        "repeatable": true,
+        "uniqueBy": "aircraft-class"
+      }
+    },
+    {
+      "id": "core.table.feats",
+      "name": "Table 3-1: Feats",
+      "kind": "table",
+      "source": {
+        "section": "Table 3-1: Feats",
+        "pdfPages": [
+          79,
+          80
+        ],
+        "printedPages": [
+          78,
+          79
+        ]
+      },
+      "columns": [
+        "pdfPage",
+        "indent",
+        "feat",
+        "prerequisite",
+        "benefit",
+        "footnote"
+      ],
+      "rows": [
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Acrobatic",
+          "prerequisite": null,
+          "benefit": "+2 on Jump and Tumble checks",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Aircraft Operation",
+          "prerequisite": "Pilot 4 ranks",
+          "benefit": "No −4 on Pilot checks or attack rolls for selected aircraft class",
+          "footnote": 1
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Alertness",
+          "prerequisite": null,
+          "benefit": "+2 on Listen and Spot checks",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Animal Affinity",
+          "prerequisite": null,
+          "benefit": "+2 on Handle Animal and Ride checks",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Archaic Weapons Proficiency",
+          "prerequisite": null,
+          "benefit": "Proficient in swords, bows and similar weapons",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Armor Proficiency (light)",
+          "prerequisite": null,
+          "benefit": "Full equipment bonus to Defense, no armor penalty for skill checks",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 1,
+          "feat": "Armor Proficiency (medium)",
+          "prerequisite": "Armor Proficiency (light)",
+          "benefit": "Full equipment bonus to Defense, no armor penalty for skill checks",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 2,
+          "feat": "Armor Proficiency (heavy)",
+          "prerequisite": "Armor Proficiency (light, medium)",
+          "benefit": "Full equipment bonus to Defense, no armor penalty for skill checks",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Athletic",
+          "prerequisite": null,
+          "benefit": "+2 on Climb and Swim checks",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Attentive",
+          "prerequisite": null,
+          "benefit": "+2 on Investigate and Sense Motive checks",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Blind-Fight",
+          "prerequisite": null,
+          "benefit": "Reroll miss chance",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Brawl",
+          "prerequisite": null,
+          "benefit": "+1 on unarmed attacks, 1d6 + Str bonus nonlethal damage",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 1,
+          "feat": "Improved Brawl",
+          "prerequisite": "Brawl, base attack bonus +3",
+          "benefit": "+2 on unarmed attacks, 1d8 + Str bonus nonlethal damage",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 1,
+          "feat": "Knockout Punch",
+          "prerequisite": "Brawl, base attack bonus +3",
+          "benefit": "Nonlethal unarmed attack automatically critical",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 2,
+          "feat": "Improved Knockout Punch",
+          "prerequisite": "Brawl, Knockout Punch, base attack bonus +6",
+          "benefit": "Nonlethal unarmed critical deals triple damage",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 1,
+          "feat": "Streetfighting",
+          "prerequisite": "Brawl, base attack bonus +2",
+          "benefit": "+1d4 damage once per round with unarmed attack or light melee weapon",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 2,
+          "feat": "Improved Feint",
+          "prerequisite": "Int 13, Brawl, Streetfighting",
+          "benefit": "+2 on Bluff checks to feint, feint as move action",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Builder",
+          "prerequisite": null,
+          "benefit": "+2 on any two of Craft (chemical, electronic, mechanical, structural)",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Cautious",
+          "prerequisite": null,
+          "benefit": "+2 on Demolitions and Disable Device checks",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Combat Expertise",
+          "prerequisite": "Int 13",
+          "benefit": "Trade up to −5 attack for up to +5 Defense",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 1,
+          "feat": "Improved Disarm",
+          "prerequisite": "Int 13, Combat Expertise",
+          "benefit": "Disarm does not provoke an attack of opportunity",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 1,
+          "feat": "Improved Trip",
+          "prerequisite": "Int 13, Combat Expertise",
+          "benefit": "Trip opponent and immediately make a melee attack",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 1,
+          "feat": "Whirlwind Attack",
+          "prerequisite": "Dex 13, Int 13, Combat Expertise, Dodge, Mobility, Spring Attack, base attack bonus +4",
+          "benefit": "One melee attack against each opponent within 5 feet",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Combat Martial Arts",
+          "prerequisite": "Base attack bonus +1",
+          "benefit": "1d4 + Str lethal or nonlethal damage, considered armed",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 1,
+          "feat": "Improved Combat Martial Arts",
+          "prerequisite": "Combat Martial Arts, base attack bonus +4",
+          "benefit": "Unarmed threat on 19 or 20",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 2,
+          "feat": "Advanced Combat Martial Arts",
+          "prerequisite": "Combat Martial Arts, Improved Combat Martial Arts, base attack bonus +8",
+          "benefit": "Unarmed critical deals ×3 damage",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Combat Reflexes",
+          "prerequisite": null,
+          "benefit": "Additional attacks of opportunity",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Confident",
+          "prerequisite": null,
+          "benefit": "+2 on Gamble and Intimidate checks",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Creative",
+          "prerequisite": null,
+          "benefit": "+2 on any two of Craft (visual art, writing) or Perform checks",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Deceptive",
+          "prerequisite": null,
+          "benefit": "+2 on Bluff and Disguise checks",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Defensive Martial Arts",
+          "prerequisite": null,
+          "benefit": "+1 dodge Defense versus melee",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 1,
+          "feat": "Combat Throw",
+          "prerequisite": "Defensive Martial Arts",
+          "benefit": "+2 to Str and Dex on trips and grapples",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 2,
+          "feat": "Improved Combat Throw",
+          "prerequisite": "Defensive Martial Arts, Combat Throw, base attack bonus +3",
+          "benefit": "Free trip attack when opponent misses",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 1,
+          "feat": "Elusive Target",
+          "prerequisite": "Dex 13, Defensive Martial Arts",
+          "benefit": "−4 on incoming ranged attacks while engaged in melee",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 1,
+          "feat": "Unbalance Opponent",
+          "prerequisite": "Defensive Martial Arts, base attack bonus +6",
+          "benefit": "Opponent loses Str attack bonus but retains it for damage",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Dodge",
+          "prerequisite": "Dex 13",
+          "benefit": "+1 dodge against selected opponent",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 1,
+          "feat": "Agile Riposte",
+          "prerequisite": "Dex 13, Dodge",
+          "benefit": "Attack of opportunity when designated target misses melee attack",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 1,
+          "feat": "Mobility",
+          "prerequisite": "Dex 13, Dodge",
+          "benefit": "+4 dodge against attacks of opportunity",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 2,
+          "feat": "Spring Attack",
+          "prerequisite": "Dex 13, Dodge, Mobility, base attack bonus +4",
+          "benefit": "Move before and after melee attack",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Drive-By Attack",
+          "prerequisite": null,
+          "benefit": "No speed penalty when attacking from moving vehicle",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Educated",
+          "prerequisite": null,
+          "benefit": "+2 on any two Knowledge checks",
+          "footnote": 1
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Endurance",
+          "prerequisite": null,
+          "benefit": "+4 on certain Swim and Con checks and some Fort saves",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Exotic Melee Weapon Proficiency",
+          "prerequisite": "Base attack bonus +1",
+          "benefit": "Proficient in specific exotic melee weapon",
+          "footnote": 1
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Far Shot",
+          "prerequisite": null,
+          "benefit": "Multiply range increments by 1.5, or by 2 for thrown weapons",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 1,
+          "feat": "Dead Aim",
+          "prerequisite": "Wis 13, Far Shot",
+          "benefit": "+2 ranged attack after full round aiming",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Focused",
+          "prerequisite": null,
+          "benefit": "+2 on Balance and Concentration checks",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Frightful Presence",
+          "prerequisite": "Cha 15, Intimidate 9 ranks",
+          "benefit": "Lower-level foes shaken, Will negates",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Gearhead",
+          "prerequisite": null,
+          "benefit": "+2 on Computer Use and Repair checks",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Great Fortitude",
+          "prerequisite": null,
+          "benefit": "+2 Fort saves",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Guide",
+          "prerequisite": null,
+          "benefit": "+2 on Navigate and Survival checks",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Heroic Surge",
+          "prerequisite": null,
+          "benefit": "Extra move or attack action",
+          "footnote": null
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Improved Damage Threshold",
+          "prerequisite": null,
+          "benefit": "Massive damage threshold is Con +3 instead of Con",
+          "footnote": 2
+        },
+        {
+          "pdfPage": 79,
+          "indent": 0,
+          "feat": "Improved Initiative",
+          "prerequisite": null,
+          "benefit": "+4 initiative checks",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Iron Will",
+          "prerequisite": null,
+          "benefit": "+2 Will saves",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Lightning Reflexes",
+          "prerequisite": null,
+          "benefit": "+2 Reflex saves",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Low Profile",
+          "prerequisite": null,
+          "benefit": "Reduce Reputation by 3",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Medical Expert",
+          "prerequisite": null,
+          "benefit": "+2 on Craft (pharmaceutical) and Treat Injury checks",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Meticulous",
+          "prerequisite": null,
+          "benefit": "+2 on Forgery and Search checks",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Nimble",
+          "prerequisite": null,
+          "benefit": "+2 on Escape Artist and Sleight of Hand checks",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Personal Firearms Proficiency",
+          "prerequisite": null,
+          "benefit": "Proficient in personal firearms",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 1,
+          "feat": "Advanced Firearms Proficiency",
+          "prerequisite": "Personal Firearms Proficiency",
+          "benefit": "No −4 autofire penalty",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 2,
+          "feat": "Burst Fire",
+          "prerequisite": "Wis 13, Personal Firearms Proficiency, Advanced Firearms Proficiency",
+          "benefit": "−4 attack, +2 damage dice",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 2,
+          "feat": "Exotic Firearms Proficiency",
+          "prerequisite": "Personal Firearms Proficiency, Advanced Firearms Proficiency",
+          "benefit": "Proficient in a class of exotic firearms",
+          "footnote": 1
+        },
+        {
+          "pdfPage": 80,
+          "indent": 2,
+          "feat": "Strafe",
+          "prerequisite": "Personal Firearms Proficiency, Advanced Firearms Proficiency",
+          "benefit": "Autofire area 5 by 20 feet instead of 10 by 10",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Point Blank Shot",
+          "prerequisite": null,
+          "benefit": "+1 attack and damage up to 30 feet",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 1,
+          "feat": "Double Tap",
+          "prerequisite": "Dex 13, Point Blank Shot",
+          "benefit": "−2 attack, +1 damage die",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 1,
+          "feat": "Precise Shot",
+          "prerequisite": "Point Blank Shot",
+          "benefit": "No −4 for shooting into melee",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 1,
+          "feat": "Shot on the Run",
+          "prerequisite": "Dex 13, Point Blank Shot, Dodge, Mobility",
+          "benefit": "Move before and after ranged attack",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 1,
+          "feat": "Skip Shot",
+          "prerequisite": "Point Blank Shot, Precise Shot",
+          "benefit": "Ignore cover, −2 attack, −1 die damage",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Power Attack",
+          "prerequisite": "Str 13",
+          "benefit": "Trade melee attack bonus for melee damage",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 1,
+          "feat": "Cleave",
+          "prerequisite": "Str 13, Power Attack",
+          "benefit": "Extra attack after dropping target to 0 HP",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 2,
+          "feat": "Great Cleave",
+          "prerequisite": "Str 13, Power Attack, Cleave, base attack bonus +4",
+          "benefit": "No per-round Cleave limit",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 1,
+          "feat": "Improved Bull Rush",
+          "prerequisite": "Str 13, Power Attack",
+          "benefit": "No attack of opportunity for bull rush",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 1,
+          "feat": "Sunder",
+          "prerequisite": "Str 13, Power Attack",
+          "benefit": "+4 attack and no attack of opportunity when striking weapon",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Quick Draw",
+          "prerequisite": "Base attack bonus +1",
+          "benefit": "Draw weapon as free action",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Quick Reload",
+          "prerequisite": "Base attack bonus +1",
+          "benefit": "Reload as free or move action instead of move or full-round",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Renown",
+          "prerequisite": null,
+          "benefit": "+3 Reputation",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Run",
+          "prerequisite": null,
+          "benefit": "Move up to five times normal speed, +2 running Jump checks",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Simple Weapons Proficiency",
+          "prerequisite": null,
+          "benefit": "Proficient with clubs, knives and similar weapons",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Stealthy",
+          "prerequisite": null,
+          "benefit": "+2 on Hide and Move Silently checks",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Studious",
+          "prerequisite": null,
+          "benefit": "+2 on Decipher Script and Research checks",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Surface Vehicle Operation",
+          "prerequisite": "Drive 4 ranks",
+          "benefit": "No −4 on Drive or attacks with selected vehicle class",
+          "footnote": 1
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Surgery",
+          "prerequisite": "Treat Injury 4 ranks",
+          "benefit": "No −4 surgery penalty",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Toughness",
+          "prerequisite": null,
+          "benefit": "+3 hit points",
+          "footnote": 2
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Track",
+          "prerequisite": null,
+          "benefit": "Track using Survival",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Trustworthy",
+          "prerequisite": null,
+          "benefit": "+2 on Diplomacy and Gather Information checks",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Two-Weapon Fighting",
+          "prerequisite": "Dex 13",
+          "benefit": "Lessen two-weapon penalties by 2",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 1,
+          "feat": "Improved Two-Weapon Fighting",
+          "prerequisite": "Dex 13, Two-Weapon Fighting, base attack bonus +6",
+          "benefit": "Extra off-hand attack",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 2,
+          "feat": "Advanced Two-Weapon Fighting",
+          "prerequisite": "Dex 13, Two-Weapon Fighting, Improved Two-Weapon Fighting, base attack bonus +11",
+          "benefit": "Third off-hand attack",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Vehicle Expert",
+          "prerequisite": null,
+          "benefit": "+2 on Drive and Pilot checks",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 1,
+          "feat": "Force Stop",
+          "prerequisite": "Drive 4 ranks, Vehicle Expert",
+          "benefit": "Force a surface vehicle to stop",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 1,
+          "feat": "Vehicle Dodge",
+          "prerequisite": "Dex 13, Drive 6 ranks, Vehicle Expert",
+          "benefit": "+1 dodge bonus to Defense",
+          "footnote": null
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Weapon Finesse",
+          "prerequisite": "Proficient with weapon, base attack bonus +1",
+          "benefit": "Use Dex modifier instead of Str modifier with melee weapon",
+          "footnote": 1
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Weapon Focus",
+          "prerequisite": "Proficient with weapon, base attack bonus +1",
+          "benefit": "+1 attack with selected weapon",
+          "footnote": 1
+        },
+        {
+          "pdfPage": 80,
+          "indent": 0,
+          "feat": "Windfall",
+          "prerequisite": null,
+          "benefit": "+3 Wealth, +1 on Profession checks",
+          "footnote": 2
+        }
+      ],
+      "footnotes": [
+        "You can take this feat multiple times. Each time it applies to a different skill, type of equipment or weapon.",
+        "You can take this feat multiple times. Its effects stack."
+      ]
+    },
+    {
+      "id": "core.feat.alertness",
+      "name": "Alertness",
+      "kind": "feat",
+      "source": {
+        "section": "Alertness",
+        "pdfPages": [
+          80
+        ],
+        "printedPages": [
+          79
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.listen.check",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "skill.spot.check",
+          "value": 2
+        }
+      ],
+      "rulesText": "Gain +2 on Listen and Spot checks."
+    },
+    {
+      "id": "core.feat.animal-affinity",
+      "name": "Animal Affinity",
+      "kind": "feat",
+      "source": {
+        "section": "Animal Affinity",
+        "pdfPages": [
+          80
+        ],
+        "printedPages": [
+          79
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.handle-animal.check",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "skill.ride.check",
+          "value": 2
+        }
+      ],
+      "rulesText": "Gain +2 on Handle Animal and Ride checks. Handle Animal still requires training."
+    },
+    {
+      "id": "core.feat.archaic-weapons-proficiency",
+      "name": "Archaic Weapons Proficiency",
+      "kind": "feat",
+      "source": {
+        "section": "Archaic Weapons Proficiency",
+        "pdfPages": [
+          80
+        ],
+        "printedPages": [
+          79
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.proficiencies.weapons",
+          "value": "archaic"
+        }
+      ],
+      "rulesText": "Use archaic weapons such as swords, bows and axes without the usual −4 nonproficiency penalty."
+    },
+    {
+      "id": "core.feat.armor-proficiency-heavy",
+      "name": "Armor Proficiency (heavy)",
+      "kind": "feat",
+      "source": {
+        "section": "Armor Proficiency (heavy)",
+        "pdfPages": [
+          80,
+          81
+        ],
+        "printedPages": [
+          79,
+          80
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.armor-proficiency-light"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.armor-proficiency-medium"
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.proficiencies.armor",
+          "value": "heavy"
+        }
+      ],
+      "rulesText": "Requires light and medium armor proficiency. Use the full equipment bonus of heavy armor. A nonproficient wearer uses only the nonproficient equipment bonus and takes the armor penalty on Balance, Climb, Escape Artist, Hide, Jump, Move Silently and Tumble checks.",
+      "effectTemplate": "core.rule.armor-table-effects"
+    },
+    {
+      "id": "core.feat.armor-proficiency-light",
+      "name": "Armor Proficiency (light)",
+      "kind": "feat",
+      "source": {
+        "section": "Armor Proficiency (light)",
+        "pdfPages": [
+          81
+        ],
+        "printedPages": [
+          80
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.proficiencies.armor",
+          "value": "light"
+        }
+      ],
+      "rulesText": "Use the full equipment bonus of light armor. A nonproficient wearer uses only the nonproficient equipment bonus and takes the armor penalty on Balance, Climb, Escape Artist, Hide, Jump, Move Silently and Tumble checks.",
+      "effectTemplate": "core.rule.armor-table-effects"
+    },
+    {
+      "id": "core.feat.armor-proficiency-medium",
+      "name": "Armor Proficiency (medium)",
+      "kind": "feat",
+      "source": {
+        "section": "Armor Proficiency (medium)",
+        "pdfPages": [
+          81
+        ],
+        "printedPages": [
+          80
+        ]
+      },
+      "prerequisites": {
+        "op": "has",
+        "args": [
+          {
+            "ref": "character.feats"
+          },
+          "core.feat.armor-proficiency-light"
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.proficiencies.armor",
+          "value": "medium"
+        }
+      ],
+      "rulesText": "Requires light armor proficiency. Use the full equipment bonus of medium armor. A nonproficient wearer uses only the nonproficient equipment bonus and takes the armor penalty on Balance, Climb, Escape Artist, Hide, Jump, Move Silently and Tumble checks.",
+      "effectTemplate": "core.rule.armor-table-effects"
+    },
+    {
+      "id": "core.feat.athletic",
+      "name": "Athletic",
+      "kind": "feat",
+      "source": {
+        "section": "Athletic",
+        "pdfPages": [
+          81
+        ],
+        "printedPages": [
+          80
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.climb.check",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "skill.swim.check",
+          "value": 2
+        }
+      ],
+      "rulesText": "Gain +2 on Climb and Swim checks."
+    },
+    {
+      "id": "core.feat.attentive",
+      "name": "Attentive",
+      "kind": "feat",
+      "source": {
+        "section": "Attentive",
+        "pdfPages": [
+          81
+        ],
+        "printedPages": [
+          80
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.investigate.check",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "skill.sense-motive.check",
+          "value": 2
+        }
+      ],
+      "rulesText": "Gain +2 on Investigate and Sense Motive checks. Investigate still requires training."
+    },
+    {
+      "id": "core.feat.blind-fight",
+      "name": "Blind-Fight",
+      "kind": "feat",
+      "source": {
+        "section": "Blind-Fight",
+        "pdfPages": [
+          81
+        ],
+        "printedPages": [
+          80
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.concealmentMissChance.rerolls",
+          "value": 1,
+          "scope": {
+            "attack": "melee"
+          }
+        },
+        {
+          "op": "set",
+          "target": "speed.poorVisibilityMultiplier",
+          "value": 0.75
+        }
+      ],
+      "rulesText": "Reroll concealment miss chance once per applicable melee miss. Poor visibility reduces movement to three-quarters speed instead of one-half."
+    },
+    {
+      "id": "core.feat.brawl",
+      "name": "Brawl",
+      "kind": "feat",
+      "source": {
+        "section": "Brawl",
+        "pdfPages": [
+          81
+        ],
+        "printedPages": [
+          80
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": 1,
+          "scope": {
+            "attack": "unarmed-strike"
+          },
+          "bonusType": "competence",
+          "stacking": "highest"
+        },
+        {
+          "op": "set",
+          "target": "attack.damage.dice",
+          "value": "1d6",
+          "scope": {
+            "attack": "unarmed-strike"
+          }
+        },
+        {
+          "op": "set",
+          "target": "attack.damage.type",
+          "value": "nonlethal",
+          "scope": {
+            "attack": "unarmed-strike"
+          }
+        }
+      ],
+      "rulesText": "Gain a +1 competence bonus on unarmed attacks and deal nonlethal damage equal to 1d6 plus Strength modifier. Normal unarmed damage is 1d3 plus Strength modifier, nonlethal."
+    },
+    {
+      "id": "core.feat.builder",
+      "name": "Builder",
+      "kind": "feat",
+      "source": {
+        "section": "Builder",
+        "pdfPages": [
+          81
+        ],
+        "printedPages": [
+          80
+        ]
+      },
+      "prerequisites": true,
+      "choices": [
+        {
+          "id": "specialties",
+          "count": 2,
+          "options": [
+            "craft.chemical",
+            "craft.electronic",
+            "craft.mechanical",
+            "craft.structural"
+          ],
+          "distinct": true
+        }
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "scope": {
+            "skill": {
+              "ref": "choice.specialties"
+            }
+          }
+        }
+      ],
+      "rulesText": "Choose two Craft specialties (chemical, electronic, mechanical or structural) and gain +2 on their checks. You can take this feat twice and must choose the other pair the second time. Chemical, electronic and mechanical Craft still require training.",
+      "selection": {
+        "maxInstances": 2,
+        "uniqueBy": "individual-specialty"
+      }
+    },
+    {
+      "id": "core.feat.burst-fire",
+      "name": "Burst Fire",
+      "kind": "feat",
+      "source": {
+        "section": "Burst Fire",
+        "pdfPages": [
+          81,
+          82
+        ],
+        "printedPages": [
+          80,
+          81
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.wisdom.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.personal-firearms-proficiency"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.advanced-firearms-proficiency"
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.actions",
+          "value": "burst-fire"
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -4,
+          "scope": {
+            "action": "burst-fire"
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.damage.diceCount",
+          "value": 2,
+          "scope": {
+            "action": "burst-fire"
+          }
+        }
+      ],
+      "rulesText": "Requires Wisdom 13, Personal Firearms Proficiency and Advanced Firearms Proficiency. With an automatic firearm, make one attack against one target at −4 and add two damage dice. A burst requires and uses five loaded rounds, or three if the firearm has a three-round burst setting. Ordinary autofire uses ten rounds and targets a 10-by-10-foot area. Aiming autofire at one target without the feat counts as an ordinary attack and wastes the additional rounds.",
+      "activation": {
+        "weaponMode": "autofire",
+        "targets": 1,
+        "roundsRequiredAndConsumed": {
+          "op": "if",
+          "args": [
+            {
+              "ref": "weapon.hasThreeRoundBurst"
+            },
+            3,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "id": "core.feat.cautious",
+      "name": "Cautious",
+      "kind": "feat",
+      "source": {
+        "section": "Cautious",
+        "pdfPages": [
+          82
+        ],
+        "printedPages": [
+          81
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.demolitions.check",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "skill.disable-device.check",
+          "value": 2
+        }
+      ],
+      "rulesText": "Gain +2 on Demolitions and Disable Device checks. Both still require training."
+    },
+    {
+      "id": "core.feat.cleave",
+      "name": "Cleave",
+      "kind": "feat",
+      "source": {
+        "section": "Cleave",
+        "pdfPages": [
+          82
+        ],
+        "printedPages": [
+          81
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.strength.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.power-attack"
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "combat.reactions",
+          "value": "cleave"
+        }
+      ],
+      "rulesText": "Requires Strength 13 and Power Attack. If your damage drops an opponent below 0 HP or knocks them out through massive damage, make an immediate melee attack against another adjacent opponent. Use the same weapon and attack bonus. You cannot take a 5-foot step before this attack. Use once per round.",
+      "activation": {
+        "event": "opponent-drops-to-massive-damage-or-below-zero-hp",
+        "maxPerRound": 1,
+        "target": "another-adjacent-opponent",
+        "sameWeapon": true,
+        "sameAttackBonus": true,
+        "allowsFiveFootStep": false
+      }
+    },
+    {
+      "id": "core.feat.combat-expertise",
+      "name": "Combat Expertise",
+      "kind": "feat",
+      "source": {
+        "section": "Combat Expertise",
+        "pdfPages": [
+          82
+        ],
+        "printedPages": [
+          81
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "ability.intelligence.score"
+          },
+          13
+        ]
+      },
+      "choices": [
+        {
+          "id": "trade",
+          "count": 1,
+          "options": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "limit": {
+            "ref": "attack.base"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": {
+            "op": "multiply",
+            "args": [
+              -1,
+              {
+                "ref": "choice.trade"
+              }
+            ]
+          },
+          "scope": {
+            "action": "combat-expertise"
+          }
+        },
+        {
+          "op": "add",
+          "target": "defense.dodge",
+          "value": {
+            "ref": "choice.trade"
+          },
+          "scope": {
+            "action": "combat-expertise"
+          },
+          "bonusType": "dodge",
+          "stacking": "sum"
+        }
+      ],
+      "rulesText": "Requires Intelligence 13. On a melee attack action or full attack, trade up to 5 points of attack bonus for an equal dodge bonus to Defense. The trade cannot exceed base attack bonus. Lasts until your next action and stacks with other dodge bonuses. The normal defensive attack option gives −4 attack and +2 dodge Defense.",
+      "activation": {
+        "actions": [
+          "melee-attack",
+          "melee-full-attack"
+        ],
+        "duration": "until-next-action"
+      }
+    },
+    {
+      "id": "core.feat.combat-martial-arts",
+      "name": "Combat Martial Arts",
+      "kind": "feat",
+      "source": {
+        "section": "Combat Martial Arts",
+        "pdfPages": [
+          82
+        ],
+        "printedPages": [
+          81
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "attack.base"
+          },
+          1
+        ]
+      },
+      "choices": [
+        {
+          "id": "damage-type",
+          "count": 1,
+          "options": [
+            "lethal",
+            "nonlethal"
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.damage.dice",
+          "value": "1d4",
+          "scope": {
+            "attack": "unarmed-strike"
+          }
+        },
+        {
+          "op": "set",
+          "target": "attack.damage.type",
+          "value": {
+            "ref": "choice.damage-type"
+          },
+          "scope": {
+            "attack": "unarmed-strike"
+          }
+        },
+        {
+          "op": "set",
+          "target": "attack.countsAsArmed",
+          "value": true,
+          "scope": {
+            "attack": "unarmed-strike"
+          }
+        }
+      ],
+      "rulesText": "Requires base attack bonus +1. Choose lethal or nonlethal damage of 1d4 plus Strength modifier. Unarmed attacks count as armed, do not provoke attacks of opportunity for being unarmed and can be used to make attacks of opportunity."
+    },
+    {
+      "id": "core.feat.combat-reflexes",
+      "name": "Combat Reflexes",
+      "kind": "feat",
+      "source": {
+        "section": "Combat Reflexes",
+        "pdfPages": [
+          82
+        ],
+        "printedPages": [
+          81
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "combat.attacksOfOpportunity.maxPerRound",
+          "value": {
+            "op": "sum",
+            "args": [
+              1,
+              {
+                "ref": "ability.dexterity.modifier"
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "combat.attacksOfOpportunity.allowedFlatFooted",
+          "value": true
+        }
+      ],
+      "rulesText": "Make up to 1 + Dexterity modifier attacks of opportunity each round, including while flat-footed. The limit remains one against any single opponent. Opportunist remains limited to one use per round.",
+      "constraints": {
+        "perOpponent": 1,
+        "opportunistPerRound": 1
+      }
+    },
+    {
+      "id": "core.feat.combat-throw",
+      "name": "Combat Throw",
+      "kind": "feat",
+      "source": {
+        "section": "Combat Throw",
+        "pdfPages": [
+          82
+        ],
+        "printedPages": [
+          81
+        ]
+      },
+      "prerequisites": {
+        "op": "has",
+        "args": [
+          {
+            "ref": "character.feats"
+          },
+          "core.feat.defensive-martial-arts"
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "check.opposedAbility",
+          "value": 2,
+          "scope": {
+            "abilities": [
+              "strength",
+              "dexterity"
+            ],
+            "actions": [
+              "trip",
+              "grapple"
+            ],
+            "roles": [
+              "attacker",
+              "defender"
+            ]
+          }
+        }
+      ],
+      "rulesText": "Requires Defensive Martial Arts. Gain +2 on opposed Strength and Dexterity checks to attempt or resist a trip or grapple."
+    },
+    {
+      "id": "core.feat.confident",
+      "name": "Confident",
+      "kind": "feat",
+      "source": {
+        "section": "Confident",
+        "pdfPages": [
+          82
+        ],
+        "printedPages": [
+          81
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.gamble.check",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "skill.intimidate.check",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "check.level",
+          "value": 2,
+          "scope": {
+            "purpose": "resist-intimidation"
+          }
+        }
+      ],
+      "rulesText": "Gain +2 on Gamble and Intimidate checks, and +2 on level checks to resist intimidation."
+    },
+    {
+      "id": "core.feat.creative",
+      "name": "Creative",
+      "kind": "feat",
+      "source": {
+        "section": "Creative",
+        "pdfPages": [
+          82
+        ],
+        "printedPages": [
+          81
+        ]
+      },
+      "prerequisites": true,
+      "choices": [
+        {
+          "id": "skills",
+          "count": 2,
+          "options": [
+            "craft.visual-art",
+            "craft.writing",
+            "perform.act",
+            "perform.dance",
+            "perform.keyboards",
+            "perform.percussion-instruments",
+            "perform.sing",
+            "perform.stand-up",
+            "perform.string-instruments",
+            "perform.wind-instruments"
+          ],
+          "distinct": true
+        }
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "scope": {
+            "skill": {
+              "ref": "choice.skills"
+            }
+          }
+        }
+      ],
+      "rulesText": "Choose two of Craft (visual art), Craft (writing), or Perform (act, dance, keyboards, percussion instruments, sing, stand-up, string instruments or wind instruments). Gain +2 on those checks. You can take this feat up to five times, choosing two new skills each time.",
+      "selection": {
+        "maxInstances": 5,
+        "uniqueBy": "individual-specialty"
+      }
+    },
+    {
+      "id": "core.feat.dead-aim",
+      "name": "Dead Aim",
+      "kind": "feat",
+      "source": {
+        "section": "Dead Aim",
+        "pdfPages": [
+          82,
+          83
+        ],
+        "printedPages": [
+          81,
+          82
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.wisdom.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.far-shot"
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": 2,
+          "scope": {
+            "attack": "ranged",
+            "action": "dead-aim"
+          },
+          "bonusType": "circumstance"
+        }
+      ],
+      "rulesText": "Requires Wisdom 13 and Far Shot. Spend a full-round action aiming before a ranged attack for +2 circumstance to your next attack roll. Moving before the attack, even 5 feet, ends the benefit. Being attacked or having your concentration disrupted before your next action also ends it.",
+      "activation": {
+        "action": "full-round",
+        "duration": "next-attack",
+        "cancelOn": [
+          "movement",
+          "attack-received-before-next-action",
+          "concentration-disrupted-before-next-action"
+        ]
+      }
+    }
+  ]
+}

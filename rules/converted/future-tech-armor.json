@@ -1,0 +1,548 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - D20 Future Tech.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "All seven rows of the four progress-level armor tables and seven linked item effect records. Consult the item rules for edge cases and equipment outside these tables."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "future-tech.table.progress-level-6-armor",
+      "name": "Table 1-5: Progress Level 6 Armor",
+      "kind": "table",
+      "source": {
+        "section": "Table 1-5: Progress Level 6 Armor",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "columns": [
+        "armor",
+        "group",
+        "type",
+        "equipmentBonus",
+        "nonproficientBonus",
+        "maxDexBonus",
+        "armorPenalty",
+        "speed",
+        "weightPounds",
+        "purchaseDC",
+        "restriction",
+        "note"
+      ],
+      "rows": [
+        {
+          "armor": "Stun shield",
+          "group": null,
+          "type": "Shield",
+          "equipmentBonus": 2,
+          "nonproficientBonus": 1,
+          "maxDexBonus": null,
+          "armorPenalty": -2,
+          "speed": "30 ft./20 ft.",
+          "weightPounds": 15,
+          "purchaseDC": 9,
+          "restriction": "Res (+2)",
+          "note": null
+        }
+      ],
+      "progressLevel": 6
+    },
+    {
+      "id": "future-tech.table.progress-level-7-armor",
+      "name": "Table 1-11: Progress Level 7 Armor",
+      "kind": "table",
+      "source": {
+        "section": "Table 1-11: Progress Level 7 Armor",
+        "pdfPages": [
+          22
+        ],
+        "printedPages": [
+          21
+        ]
+      },
+      "columns": [
+        "armor",
+        "group",
+        "type",
+        "equipmentBonus",
+        "nonproficientBonus",
+        "maxDexBonus",
+        "armorPenalty",
+        "speed",
+        "weightPounds",
+        "purchaseDC",
+        "restriction",
+        "note"
+      ],
+      "rows": [
+        {
+          "armor": "PAT Series",
+          "group": "General Armor",
+          "type": "Tactical",
+          "equipmentBonus": 7,
+          "nonproficientBonus": 4,
+          "maxDexBonus": 0,
+          "armorPenalty": -4,
+          "speed": "15 ft.",
+          "weightPounds": 65,
+          "purchaseDC": 19,
+          "restriction": "Mil (+3)",
+          "note": 1
+        },
+        {
+          "armor": "Grav shield",
+          "group": "General Armor",
+          "type": "Concealable",
+          "equipmentBonus": null,
+          "nonproficientBonus": null,
+          "maxDexBonus": null,
+          "armorPenalty": null,
+          "speed": "30 ft.",
+          "weightPounds": 15,
+          "purchaseDC": 22,
+          "restriction": "Res (+2)",
+          "note": null
+        },
+        {
+          "armor": "Telekinetic shield",
+          "group": "Psitech Armor",
+          "type": "Special",
+          "equipmentBonus": 2,
+          "nonproficientBonus": 2,
+          "maxDexBonus": 6,
+          "armorPenalty": null,
+          "speed": "30 ft.",
+          "weightPounds": 4,
+          "purchaseDC": 21,
+          "restriction": null,
+          "note": 1
+        }
+      ],
+      "progressLevel": 7,
+      "notes": [
+        "Footnote 1 refers to the armor description under Gravity Age Psitech. PAT Series benefits are described separately on this page."
+      ]
+    },
+    {
+      "id": "future-tech.table.progress-level-8-armor",
+      "name": "Table 1-15: Progress Level 8 Armor",
+      "kind": "table",
+      "source": {
+        "section": "Table 1-15: Progress Level 8 Armor",
+        "pdfPages": [
+          24
+        ],
+        "printedPages": [
+          23
+        ]
+      },
+      "columns": [
+        "armor",
+        "group",
+        "type",
+        "equipmentBonus",
+        "nonproficientBonus",
+        "maxDexBonus",
+        "armorPenalty",
+        "speed",
+        "weightPounds",
+        "purchaseDC",
+        "restriction",
+        "note"
+      ],
+      "rows": [
+        {
+          "armor": "Tactical assault",
+          "group": null,
+          "type": "Tactical",
+          "equipmentBonus": 9,
+          "nonproficientBonus": 4,
+          "maxDexBonus": 1,
+          "armorPenalty": -6,
+          "speed": "30 ft.",
+          "weightPounds": 55,
+          "purchaseDC": 25,
+          "restriction": "Mil (+3)",
+          "note": null
+        }
+      ],
+      "progressLevel": 8
+    },
+    {
+      "id": "future-tech.table.progress-level-9-armor",
+      "name": "Table 1-18: Progress Level 9 Armor",
+      "kind": "table",
+      "source": {
+        "section": "Table 1-18: Progress Level 9 Armor",
+        "pdfPages": [
+          27
+        ],
+        "printedPages": [
+          26
+        ]
+      },
+      "columns": [
+        "armor",
+        "group",
+        "type",
+        "equipmentBonus",
+        "nonproficientBonus",
+        "maxDexBonus",
+        "armorPenalty",
+        "speed",
+        "weightPounds",
+        "purchaseDC",
+        "restriction",
+        "note"
+      ],
+      "rows": [
+        {
+          "armor": "Psychoactive armor",
+          "group": "Psitech Armor",
+          "type": "Concealable",
+          "equipmentBonus": 8,
+          "nonproficientBonus": 6,
+          "maxDexBonus": 6,
+          "armorPenalty": -1,
+          "speed": "30 ft./20 ft.",
+          "weightPounds": 5,
+          "purchaseDC": 20,
+          "restriction": null,
+          "note": 1
+        },
+        {
+          "armor": "Blackhole singularity shield",
+          "group": "Shield",
+          "type": "Concealable",
+          "equipmentBonus": 2,
+          "nonproficientBonus": 6,
+          "maxDexBonus": 6,
+          "armorPenalty": 0,
+          "speed": "30 ft./20 ft.",
+          "weightPounds": 15,
+          "purchaseDC": 26,
+          "restriction": "Res (+2)",
+          "note": null
+        }
+      ],
+      "progressLevel": 9,
+      "notes": [
+        "Footnote 1 refers to the item description under PL 9 Psitech. It appears on the item and its +8 cell. The blackhole shield prints equipment +2 and nonproficient +6. These values are retained as printed."
+      ]
+    },
+    {
+      "id": "future-tech.equipment.pat-series-1",
+      "name": "PAT Series 1 armor",
+      "kind": "equipment",
+      "source": {
+        "section": "PAT Series 1 armor",
+        "pdfPages": [
+          22
+        ],
+        "printedPages": [
+          21
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": 2,
+          "when": {
+            "ref": "item.equipped"
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": 1,
+          "when": {
+            "ref": "item.equipped"
+          },
+          "bonusType": "equipment",
+          "stacking": "highest"
+        },
+        {
+          "op": "add",
+          "target": "skill.computer-use.check",
+          "value": 1,
+          "when": {
+            "ref": "item.equipped"
+          },
+          "bonusType": "equipment",
+          "stacking": "highest"
+        }
+      ],
+      "includedEquipment": [
+        "modem",
+        "digital camera",
+        "portable satellite telephone"
+      ]
+    },
+    {
+      "id": "future-tech.equipment.grav-shield",
+      "name": "Grav shield",
+      "kind": "equipment",
+      "source": {
+        "section": "Grav shield",
+        "pdfPages": [
+          22
+        ],
+        "printedPages": [
+          21
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "damage.reduction",
+          "value": 5,
+          "when": {
+            "ref": "item.equipped"
+          },
+          "scope": {
+            "bypass": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.telekinetic-shield",
+      "name": "Telekinetic shield",
+      "kind": "equipment",
+      "source": {
+        "section": "Telekinetic shield",
+        "pdfPages": [
+          22,
+          23
+        ],
+        "printedPages": [
+          21,
+          22
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.deflection",
+          "value": 2,
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "ref": "item.equipped"
+              },
+              {
+                "ref": "item.active"
+              }
+            ]
+          },
+          "bonusType": "deflection",
+          "stacking": "highest",
+          "scope": {
+            "against": [
+              "ballistic-weapons",
+              "physical-melee-attacks"
+            ]
+          }
+        }
+      ],
+      "activation": {
+        "action": "free"
+      }
+    },
+    {
+      "id": "future-tech.equipment.tactical-assault-armor",
+      "name": "Tactical assault armor",
+      "kind": "equipment",
+      "source": {
+        "section": "Tactical assault armor",
+        "pdfPages": [
+          24
+        ],
+        "printedPages": [
+          23
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": 4,
+          "when": {
+            "ref": "item.equipped"
+          }
+        },
+        {
+          "op": "add",
+          "target": "speed.baseLandFeet",
+          "value": 10,
+          "when": {
+            "ref": "item.equipped"
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": 1,
+          "when": {
+            "ref": "item.equipped"
+          },
+          "bonusType": "equipment",
+          "stacking": "highest"
+        },
+        {
+          "op": "add",
+          "target": "skill.survival.check",
+          "value": 2,
+          "when": {
+            "ref": "item.equipped"
+          },
+          "bonusType": "equipment",
+          "stacking": "highest"
+        },
+        {
+          "op": "add",
+          "target": "skill.computer-use.check",
+          "value": 2,
+          "when": {
+            "ref": "item.equipped"
+          },
+          "bonusType": "equipment",
+          "stacking": "highest"
+        }
+      ],
+      "includedEquipment": [
+        "hologram recorder",
+        "modem",
+        "portable satellite telephone"
+      ]
+    },
+    {
+      "id": "future-tech.equipment.psychoactive-armor",
+      "name": "Psychoactive armor",
+      "kind": "equipment",
+      "source": {
+        "section": "Psychoactive armor",
+        "pdfPages": [
+          27,
+          29
+        ],
+        "printedPages": [
+          26,
+          28
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.dodge",
+          "value": 8,
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "ref": "item.equipped"
+              },
+              {
+                "ref": "item.attuned"
+              },
+              {
+                "ref": "incoming.attack"
+              }
+            ]
+          },
+          "bonusType": "dodge",
+          "stacking": "sum"
+        }
+      ],
+      "activation": {
+        "attunementRounds": 3
+      },
+      "manualResolution": [
+        {
+          "condition": "Determine its ordinary equipment contribution",
+          "reason": "The +8 cell directs readers to the special item description, which specifies a dodge bonus. Apply that typed bonus once."
+        }
+      ]
+    },
+    {
+      "id": "future-tech.equipment.stun-shield",
+      "name": "Stun shield",
+      "kind": "equipment",
+      "source": {
+        "section": "Stun Shield",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "activation": {
+        "event": "struck-in-melee-by-an-unarmed-attacker",
+        "when": {
+          "ref": "item.equipped"
+        }
+      },
+      "resolution": {
+        "target": "attacker",
+        "save": {
+          "kind": "fortitude",
+          "dc": 13
+        },
+        "onFailure": {
+          "condition": "stunned",
+          "duration": {
+            "dice": "1d4",
+            "unit": "rounds"
+          }
+        }
+      }
+    },
+    {
+      "id": "future-tech.equipment.blackhole-singularity-shield",
+      "name": "Blackhole singularity shield",
+      "kind": "equipment",
+      "source": {
+        "section": "Blackhole Singularity Shield",
+        "pdfPages": [
+          27,
+          28
+        ],
+        "printedPages": [
+          26,
+          27
+        ]
+      },
+      "activation": {
+        "action": "move",
+        "duration": "until-wearer-next-turn",
+        "rechargeRoundsAfterUse": 10,
+        "when": {
+          "ref": "item.equipped"
+        }
+      },
+      "resolution": {
+        "trigger": "incoming-weapon-attack",
+        "check": "opposed-attack-roll",
+        "onSuccess": {
+          "op": "set",
+          "target": "incoming.attack.damage",
+          "value": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2048 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "PDF pp. 43–56, Skill Basics through the first part of Craft structural. Table 2-4 remains in core-skill-table.json. Tables and selected condition, timing, modifier and resolution rules are modeled. Narrative examples and some individual cases remain in the reviewed Markdown."
+  },
+  "records": [
+    {
+      "id": "core.table.skill-points",
+      "kind": "table",
+      "name": "Skill points",
+      "source": {
+        "section": "Skill points",
+        "pdfPages": [
+          44
+        ],
+        "printedPages": [
+          43
+        ]
+      },
+      "columns": [
+        "basicClass",
+        "firstLevel",
+        "higherLevels"
+      ],
+      "rows": [
+        {
+          "basicClass": "Strong",
+          "firstLevel": "(3 + Int modifier) × 4",
+          "higherLevels": "3 + Int modifier"
+        },
+        {
+          "basicClass": "Fast",
+          "firstLevel": "(5 + Int modifier) × 4",
+          "higherLevels": "5 + Int modifier"
+        },
+        {
+          "basicClass": "Tough",
+          "firstLevel": "(3 + Int modifier) × 4",
+          "higherLevels": "3 + Int modifier"
+        },
+        {
+          "basicClass": "Smart",
+          "firstLevel": "(9 + Int modifier) × 4",
+          "higherLevels": "9 + Int modifier"
+        },
+        {
+          "basicClass": "Dedicated",
+          "firstLevel": "(5 + Int modifier) × 4",
+          "higherLevels": "5 + Int modifier"
+        },
+        {
+          "basicClass": "Charismatic",
+          "firstLevel": "(7 + Int modifier) × 4",
+          "higherLevels": "7 + Int modifier"
+        }
+      ]
+    },
+    {
+      "id": "core.table.check-difficulty-examples",
+      "kind": "table",
+      "name": "Check difficulty examples",
+      "source": {
+        "section": "Check difficulty examples",
+        "pdfPages": [
+          45
+        ],
+        "printedPages": [
+          44
+        ]
+      },
+      "columns": [
+        "difficulty",
+        "dc",
+        "example"
+      ],
+      "rows": [
+        {
+          "difficulty": "Very easy",
+          "dc": 0,
+          "example": "Spot something large in plain sight"
+        },
+        {
+          "difficulty": "Easy",
+          "dc": 5,
+          "example": "Climb a knotted rope"
+        },
+        {
+          "difficulty": "Average",
+          "dc": 10,
+          "example": "Listen for an approaching guard"
+        },
+        {
+          "difficulty": "Tough",
+          "dc": 15,
+          "example": "Disarm an explosive using Demolitions"
+        },
+        {
+          "difficulty": "Challenging",
+          "dc": 20,
+          "example": "Swim in a strong current"
+        },
+        {
+          "difficulty": "Formidable",
+          "dc": 25,
+          "example": "Use Computer Use to access a secure system"
+        },
+        {
+          "difficulty": "Heroic",
+          "dc": 30,
+          "example": "Jump across a 30-foot chasm"
+        },
+        {
+          "difficulty": "Superheroic",
+          "dc": 35,
+          "example": "Bluff guards into admitting you without a badge or listing"
+        },
+        {
+          "difficulty": "Nearly impossible",
+          "dc": 40,
+          "example": "Track a trained commando after prolonged rainfall on a moonless night using Survival"
+        }
+      ],
+      "notes": [
+        "These examples are illustrative. Use the specific skill description for the test."
+      ]
+    },
+    {
+      "id": "core.table.opposed-check-examples",
+      "kind": "table",
+      "name": "Opposed check examples",
+      "source": {
+        "section": "Opposed check examples",
+        "pdfPages": [
+          45
+        ],
+        "printedPages": [
+          44
+        ]
+      },
+      "columns": [
+        "task",
+        "skill",
+        "opposingSkill"
+      ],
+      "rows": [
+        {
+          "task": "Sneak up on someone",
+          "skill": "Move Silently",
+          "opposingSkill": "Listen"
+        },
+        {
+          "task": "Con someone",
+          "skill": "Bluff",
+          "opposingSkill": "Sense Motive"
+        },
+        {
+          "task": "Hide",
+          "skill": "Hide",
+          "opposingSkill": "Spot"
+        },
+        {
+          "task": "Win a car race",
+          "skill": "Drive",
+          "opposingSkill": "Drive"
+        },
+        {
+          "task": "Impersonate someone",
+          "skill": "Disguise",
+          "opposingSkill": "Spot"
+        },
+        {
+          "task": "Steal a key chain",
+          "skill": "Sleight of Hand",
+          "opposingSkill": "Spot"
+        },
+        {
+          "task": "Create a fake ID",
+          "skill": "Forgery",
+          "opposingSkill": "Forgery"
+        }
+      ]
+    },
+    {
+      "id": "core.table.ability-check-examples",
+      "kind": "table",
+      "name": "Ability check examples",
+      "source": {
+        "section": "Ability check examples",
+        "pdfPages": [
+          49
+        ],
+        "printedPages": [
+          48
+        ]
+      },
+      "columns": [
+        "task",
+        "ability"
+      ],
+      "rows": [
+        {
+          "task": "Force a jammed or locked door",
+          "ability": "Strength"
+        },
+        {
+          "task": "Tie a rope",
+          "ability": "Dexterity"
+        },
+        {
+          "task": "Hold breath",
+          "ability": "Constitution"
+        },
+        {
+          "task": "Navigate a maze",
+          "ability": "Intelligence"
+        },
+        {
+          "task": "Recognize a stranger seen before",
+          "ability": "Wisdom"
+        },
+        {
+          "task": "Get noticed in a crowd",
+          "ability": "Charisma"
+        }
+      ]
+    },
+    {
+      "id": "core.table.balance-narrow-surfaces",
+      "kind": "table",
+      "name": "Balance narrow surfaces",
+      "source": {
+        "section": "Balance narrow surfaces",
+        "pdfPages": [
+          50
+        ],
+        "printedPages": [
+          49
+        ]
+      },
+      "columns": [
+        "width",
+        "dc"
+      ],
+      "rows": [
+        {
+          "width": "7–12 in.",
+          "dc": 10
+        },
+        {
+          "width": "2–6 in.",
+          "dc": 15
+        },
+        {
+          "width": "Less than 2 in.",
+          "dc": 20
+        }
+      ],
+      "notes": [
+        "Add 5 to the DC when slippery or angled. Add 10 if both."
+      ]
+    },
+    {
+      "id": "core.table.balance-difficult-surfaces",
+      "kind": "table",
+      "name": "Balance difficult surfaces",
+      "source": {
+        "section": "Balance difficult surfaces",
+        "pdfPages": [
+          50
+        ],
+        "printedPages": [
+          49
+        ]
+      },
+      "columns": [
+        "surface",
+        "dc"
+      ],
+      "rows": [
+        {
+          "surface": "Uneven or angled",
+          "dc": 10
+        },
+        {
+          "surface": "Slippery",
+          "dc": 10
+        }
+      ]
+    },
+    {
+      "id": "core.table.bluff-circumstances",
+      "kind": "table",
+      "name": "Bluff circumstances",
+      "source": {
+        "section": "Bluff circumstances",
+        "pdfPages": [
+          50
+        ],
+        "printedPages": [
+          49
+        ]
+      },
+      "columns": [
+        "circumstance",
+        "senseMotiveModifier"
+      ],
+      "rows": [
+        {
+          "circumstance": "Target wants to believe it",
+          "senseMotiveModifier": -5
+        },
+        {
+          "circumstance": "Believable and largely inconsequential",
+          "senseMotiveModifier": 0
+        },
+        {
+          "circumstance": "Somewhat implausible or risky",
+          "senseMotiveModifier": 5
+        },
+        {
+          "circumstance": "Hard to believe or very risky",
+          "senseMotiveModifier": 10
+        },
+        {
+          "circumstance": "Nearly unbelievable",
+          "senseMotiveModifier": 20
+        }
+      ]
+    },
+    {
+      "id": "core.table.climb-surfaces",
+      "kind": "table",
+      "name": "Climb surfaces",
+      "source": {
+        "section": "Climb surfaces",
+        "pdfPages": [
+          52
+        ],
+        "printedPages": [
+          51
+        ]
+      },
+      "columns": [
+        "surface",
+        "dc"
+      ],
+      "rows": [
+        {
+          "surface": "Slope too steep to walk",
+          "dc": 0
+        },
+        {
+          "surface": "Knotted rope with a wall to brace against",
+          "dc": 5
+        },
+        {
+          "surface": "Rope with a wall to brace against, knotted rope, or sizable ledges",
+          "dc": 10
+        },
+        {
+          "surface": "Adequate handholds and footholds, unknotted rope, or pull oneself up by the hands",
+          "dc": 15
+        },
+        {
+          "surface": "Uneven surface with few narrow holds",
+          "dc": 20
+        },
+        {
+          "surface": "Rough surface with no real holds",
+          "dc": 25
+        },
+        {
+          "surface": "Overhang or ceiling with handholds and no footholds",
+          "dc": 25
+        },
+        {
+          "surface": "Perfectly smooth, flat, vertical surface",
+          "dc": "Impossible"
+        }
+      ]
+    },
+    {
+      "id": "core.table.climb-conditions",
+      "kind": "table",
+      "name": "Climb conditions",
+      "source": {
+        "section": "Climb conditions",
+        "pdfPages": [
+          52
+        ],
+        "printedPages": [
+          51
+        ]
+      },
+      "columns": [
+        "condition",
+        "dcModifier"
+      ],
+      "rows": [
+        {
+          "condition": "Brace against opposite walls",
+          "dcModifier": -10
+        },
+        {
+          "condition": "Brace against perpendicular walls",
+          "dcModifier": -5
+        },
+        {
+          "condition": "Slippery surface",
+          "dcModifier": 5
+        }
+      ],
+      "notes": [
+        "Cumulative: apply every relevant modifier."
+      ]
+    },
+    {
+      "id": "core.table.computer-find-file",
+      "kind": "table",
+      "name": "Computer find file",
+      "source": {
+        "section": "Computer find file",
+        "pdfPages": [
+          52
+        ],
+        "printedPages": [
+          51
+        ]
+      },
+      "columns": [
+        "site",
+        "dc",
+        "time"
+      ],
+      "rows": [
+        {
+          "site": "Personal computer",
+          "dc": 10,
+          "time": "1 round"
+        },
+        {
+          "site": "Small office network",
+          "dc": 15,
+          "time": "2 rounds"
+        },
+        {
+          "site": "Large office network",
+          "dc": 20,
+          "time": "1 minute"
+        },
+        {
+          "site": "Massive corporate network",
+          "dc": 25,
+          "time": "10 minutes"
+        }
+      ]
+    },
+    {
+      "id": "core.table.computer-security-levels",
+      "kind": "table",
+      "name": "Computer security levels",
+      "source": {
+        "section": "Computer security levels",
+        "pdfPages": [
+          52
+        ],
+        "printedPages": [
+          51
+        ]
+      },
+      "columns": [
+        "securityLevel",
+        "dc"
+      ],
+      "rows": [
+        {
+          "securityLevel": "Minimum",
+          "dc": 20
+        },
+        {
+          "securityLevel": "Average",
+          "dc": 25
+        },
+        {
+          "securityLevel": "Exceptional",
+          "dc": 35
+        },
+        {
+          "securityLevel": "Maximum",
+          "dc": 40
+        }
+      ]
+    },
+    {
+      "id": "core.table.computer-programming-alterations",
+      "kind": "table",
+      "name": "Computer programming alterations",
+      "source": {
+        "section": "Computer programming alterations",
+        "pdfPages": [
+          53
+        ],
+        "printedPages": [
+          52
+        ]
+      },
+      "columns": [
+        "inGameAlteration",
+        "dc",
+        "time"
+      ],
+      "rows": [
+        {
+          "inGameAlteration": "Crash",
+          "dc": 10,
+          "time": "1 minute"
+        },
+        {
+          "inGameAlteration": "Destroy",
+          "dc": 15,
+          "time": "10 minutes"
+        },
+        {
+          "inGameAlteration": "Damage",
+          "dc": 20,
+          "time": "10 minutes"
+        }
+      ]
+    },
+    {
+      "id": "core.table.computer-remote-operations",
+      "kind": "table",
+      "name": "Computer remote operations",
+      "source": {
+        "section": "Computer remote operations",
+        "pdfPages": [
+          54
+        ],
+        "printedPages": [
+          53
+        ]
+      },
+      "columns": [
+        "inGameOperation",
+        "baseDC",
+        "dcModifier",
+        "time"
+      ],
+      "rows": [
+        {
+          "inGameOperation": "Shut down passive remote",
+          "time": "1 round per remote",
+          "baseDC": 20,
+          "dcModifier": null
+        },
+        {
+          "inGameOperation": "Shut down active remote",
+          "time": "1 round per remote",
+          "baseDC": 25,
+          "dcModifier": null
+        },
+        {
+          "inGameOperation": "Reset parameters",
+          "time": "1 minute per remote",
+          "baseDC": 30,
+          "dcModifier": null
+        },
+        {
+          "inGameOperation": "Change passcodes",
+          "time": "1 minute",
+          "baseDC": 25,
+          "dcModifier": null
+        },
+        {
+          "inGameOperation": "Hide evidence of alteration",
+          "time": "1 minute",
+          "baseDC": null,
+          "dcModifier": 10
+        },
+        {
+          "inGameOperation": "Minimum security",
+          "time": null,
+          "baseDC": null,
+          "dcModifier": -5
+        },
+        {
+          "inGameOperation": "Exceptional security",
+          "time": null,
+          "baseDC": null,
+          "dcModifier": 10
+        },
+        {
+          "inGameOperation": "Maximum security",
+          "time": null,
+          "baseDC": null,
+          "dcModifier": 15
+        }
+      ],
+      "notes": [
+        "Add the concealment modifier and applicable security modifier to the operation DC."
+      ]
+    },
+    {
+      "id": "core.table.concentration-distractions",
+      "kind": "table",
+      "name": "Concentration distractions",
+      "source": {
+        "section": "Concentration distractions",
+        "pdfPages": [
+          54
+        ],
+        "printedPages": [
+          53
+        ]
+      },
+      "columns": [
+        "distraction",
+        "dc"
+      ],
+      "rows": [
+        {
+          "distraction": "Damage during the action¹",
+          "dc": "10 + damage dealt"
+        },
+        {
+          "distraction": "Continuous damage during the action²",
+          "dc": "10 + half the latest continuous damage"
+        },
+        {
+          "distraction": "Vigorous motion",
+          "dc": 10
+        },
+        {
+          "distraction": "Violent motion",
+          "dc": 15
+        },
+        {
+          "distraction": "Extraordinarily violent motion",
+          "dc": 20
+        },
+        {
+          "distraction": "Entangled",
+          "dc": 15
+        },
+        {
+          "distraction": "Grappling or pinned",
+          "dc": 20
+        },
+        {
+          "distraction": "High wind with blinding rain or sleet",
+          "dc": 5
+        },
+        {
+          "distraction": "Wind-driven hail, dust, or debris",
+          "dc": 10
+        }
+      ],
+      "notes": [
+        "Damage footnote: Applies to actions longer than a full round or a readied attack or attack of opportunity in response to a shorter action.",
+        "Catching fire is an example of continuous damage."
+      ]
+    },
+    {
+      "id": "core.table.craft-acids-bases",
+      "kind": "table",
+      "name": "Craft acids bases",
+      "source": {
+        "section": "Craft acids bases",
+        "pdfPages": [
+          55
+        ],
+        "printedPages": [
+          54
+        ]
+      },
+      "columns": [
+        "potency",
+        "splashDice",
+        "immersionDice",
+        "purchaseDC",
+        "acidCraftDC",
+        "baseCraftDC",
+        "time"
+      ],
+      "rows": [
+        {
+          "potency": "Mild",
+          "splashDice": "1d6",
+          "immersionDice": "1d10",
+          "purchaseDC": 8,
+          "acidCraftDC": 15,
+          "baseCraftDC": 10,
+          "time": "1 minute"
+        },
+        {
+          "potency": "Potent",
+          "splashDice": "2d6",
+          "immersionDice": "2d10",
+          "purchaseDC": 12,
+          "acidCraftDC": 20,
+          "baseCraftDC": 15,
+          "time": "30 minutes"
+        },
+        {
+          "potency": "Concentrated",
+          "splashDice": "3d6",
+          "immersionDice": "3d10",
+          "purchaseDC": 16,
+          "acidCraftDC": 30,
+          "baseCraftDC": 20,
+          "time": "1 hour"
+        }
+      ],
+      "notes": [
+        "The dice show typical per-round splash and immersion damage."
+      ]
+    },
+    {
+      "id": "core.table.craft-explosive-tiers",
+      "kind": "table",
+      "name": "Craft explosive tiers",
+      "source": {
+        "section": "Craft explosive tiers",
+        "pdfPages": [
+          55
+        ],
+        "printedPages": [
+          54
+        ]
+      },
+      "columns": [
+        "tier",
+        "damage",
+        "radiusFeet",
+        "purchaseDC",
+        "craftDC",
+        "time"
+      ],
+      "rows": [
+        {
+          "tier": "Improvised",
+          "damage": "1d6",
+          "radiusFeet": 5,
+          "purchaseDC": 6,
+          "craftDC": 10,
+          "time": "1 round"
+        },
+        {
+          "tier": "Simple",
+          "damage": "2d6",
+          "radiusFeet": 5,
+          "purchaseDC": 12,
+          "craftDC": 15,
+          "time": "10 minutes"
+        },
+        {
+          "tier": "Moderate",
+          "damage": "4d6",
+          "radiusFeet": 10,
+          "purchaseDC": 16,
+          "craftDC": 20,
+          "time": "1 hour"
+        },
+        {
+          "tier": "Complex",
+          "damage": "6d6",
+          "radiusFeet": 15,
+          "purchaseDC": 20,
+          "craftDC": 25,
+          "time": "3 hours"
+        },
+        {
+          "tier": "Powerful",
+          "damage": "8d6",
+          "radiusFeet": 20,
+          "purchaseDC": 25,
+          "craftDC": 30,
+          "time": "12 hours"
+        },
+        {
+          "tier": "Devastating",
+          "damage": "10d6",
+          "radiusFeet": 25,
+          "purchaseDC": 30,
+          "craftDC": 35,
+          "time": "24 hours"
+        }
+      ],
+      "notes": [
+        "The damage and burst radius are typical game values per tier."
+      ]
+    },
+    {
+      "id": "core.table.craft-poisons",
+      "kind": "table",
+      "name": "Craft poisons",
+      "source": {
+        "section": "Craft poisons",
+        "pdfPages": [
+          55
+        ],
+        "printedPages": [
+          54
+        ]
+      },
+      "columns": [
+        "poison",
+        "exposureType",
+        "saveDC",
+        "initial",
+        "secondary",
+        "purchaseDC",
+        "restriction",
+        "craftDC",
+        "hours"
+      ],
+      "rows": [
+        {
+          "poison": "Arsenic",
+          "exposureType": "Ingested",
+          "saveDC": 15,
+          "initial": "1d4 Str",
+          "secondary": "2d4 Con",
+          "purchaseDC": 9,
+          "restriction": "Res (+2)",
+          "craftDC": 24,
+          "hours": 4
+        },
+        {
+          "poison": "Atropine",
+          "exposureType": "Injury",
+          "saveDC": 13,
+          "initial": "1d6 Dex",
+          "secondary": "1d6 Str",
+          "purchaseDC": 3,
+          "restriction": "Res (+2)",
+          "craftDC": 14,
+          "hours": 1
+        },
+        {
+          "poison": "Belladonna (plant)",
+          "exposureType": "Injury",
+          "saveDC": 18,
+          "initial": "1d6 Str",
+          "secondary": "2d6 Str",
+          "purchaseDC": 14,
+          "restriction": "Lic (+1)",
+          "craftDC": null,
+          "hours": null
+        },
+        {
+          "poison": "Blue vitriol",
+          "exposureType": "Injury",
+          "saveDC": 12,
+          "initial": "1d2 Con",
+          "secondary": "1d2 Con",
+          "purchaseDC": 3,
+          "restriction": "Res (+2)",
+          "craftDC": 9,
+          "hours": 1
+        },
+        {
+          "poison": "Blue-ringed octopus venom",
+          "exposureType": "Injury",
+          "saveDC": 15,
+          "initial": "1d4 Con",
+          "secondary": "1d4 Con",
+          "purchaseDC": 14,
+          "restriction": "Lic (+1)",
+          "craftDC": null,
+          "hours": null
+        },
+        {
+          "poison": "Chloral hydrate",
+          "exposureType": "Ingested",
+          "saveDC": 18,
+          "initial": "1d6 Dex",
+          "secondary": "Unconscious 1d3 hr.",
+          "purchaseDC": 12,
+          "restriction": "Res (+2)",
+          "craftDC": 28,
+          "hours": 8
+        },
+        {
+          "poison": "Chloroform",
+          "exposureType": "Inhaled",
+          "saveDC": 17,
+          "initial": "Unconscious 1d3 hr.",
+          "secondary": null,
+          "purchaseDC": 9,
+          "restriction": "Res (+2)",
+          "craftDC": 24,
+          "hours": 4
+        },
+        {
+          "poison": "Curare (plant)",
+          "exposureType": "Injury",
+          "saveDC": 18,
+          "initial": "2d4 Dex",
+          "secondary": "2d4 Wis",
+          "purchaseDC": 15,
+          "restriction": "Res (+2)",
+          "craftDC": null,
+          "hours": null
+        },
+        {
+          "poison": "Cyanide",
+          "exposureType": "Injury",
+          "saveDC": 16,
+          "initial": "1d6 Con",
+          "secondary": "2d6 Con",
+          "purchaseDC": 15,
+          "restriction": "Mil (+3)",
+          "craftDC": 31,
+          "hours": 15
+        },
+        {
+          "poison": "Cyanogen",
+          "exposureType": "Inhaled",
+          "saveDC": 19,
+          "initial": "1d4 Dex",
+          "secondary": "2d4 Con",
+          "purchaseDC": 12,
+          "restriction": "Mil (+3)",
+          "craftDC": 28,
+          "hours": 8
+        },
+        {
+          "poison": "DDT",
+          "exposureType": "Inhaled",
+          "saveDC": 17,
+          "initial": "1d2 Str",
+          "secondary": "1d4 Str",
+          "purchaseDC": 9,
+          "restriction": "Lic (+1)",
+          "craftDC": 20,
+          "hours": 4
+        },
+        {
+          "poison": "Knockout gas",
+          "exposureType": "Inhaled",
+          "saveDC": 18,
+          "initial": "1d3 Dex",
+          "secondary": "Unconscious 1d3 hr.",
+          "purchaseDC": 12,
+          "restriction": "Res (+2)",
+          "craftDC": 26,
+          "hours": 8
+        },
+        {
+          "poison": "Lead arsenate (gas)",
+          "exposureType": "Inhaled",
+          "saveDC": 12,
+          "initial": "1d2 Str",
+          "secondary": "1d4 Con",
+          "purchaseDC": 6,
+          "restriction": "Res (+2)",
+          "craftDC": 17,
+          "hours": 2
+        },
+        {
+          "poison": "Lead arsenate (solid)",
+          "exposureType": "Ingested",
+          "saveDC": 12,
+          "initial": "1d2 Con",
+          "secondary": "1d4 Con",
+          "purchaseDC": 6,
+          "restriction": "Res (+2)",
+          "craftDC": 18,
+          "hours": 2
+        },
+        {
+          "poison": "Mustard gas",
+          "exposureType": "Inhaled",
+          "saveDC": 17,
+          "initial": "1d4 Con",
+          "secondary": "2d4 Con",
+          "purchaseDC": 12,
+          "restriction": "Mil (+3)",
+          "craftDC": 26,
+          "hours": 8
+        },
+        {
+          "poison": "Paris green (gas)",
+          "exposureType": "Inhaled",
+          "saveDC": 14,
+          "initial": "1d2 Con",
+          "secondary": "1d4 Con",
+          "purchaseDC": 9,
+          "restriction": "Res (+2)",
+          "craftDC": 20,
+          "hours": 4
+        },
+        {
+          "poison": "Paris green (solid)",
+          "exposureType": "Ingested",
+          "saveDC": 14,
+          "initial": "1d4 Con",
+          "secondary": "1d4 Con",
+          "purchaseDC": 9,
+          "restriction": "Res (+2)",
+          "craftDC": 24,
+          "hours": 4
+        },
+        {
+          "poison": "Puffer poison (fish)",
+          "exposureType": "Injury",
+          "saveDC": 13,
+          "initial": "1d6 Str",
+          "secondary": "Paralysis 2d6 min.",
+          "purchaseDC": 13,
+          "restriction": "Lic (+1)",
+          "craftDC": null,
+          "hours": null
+        },
+        {
+          "poison": "Rattlesnake venom",
+          "exposureType": "Injury",
+          "saveDC": 12,
+          "initial": "1d6 Con",
+          "secondary": "1d6 Con",
+          "purchaseDC": 12,
+          "restriction": "Lic (+1)",
+          "craftDC": null,
+          "hours": null
+        },
+        {
+          "poison": "Sarin nerve gas",
+          "exposureType": "Inhaled",
+          "saveDC": 18,
+          "initial": "1d4 Con",
+          "secondary": "2d4 Con",
+          "purchaseDC": 15,
+          "restriction": "Illegal (+4)",
+          "craftDC": 30,
+          "hours": 15
+        },
+        {
+          "poison": "Scorpion/tarantula venom",
+          "exposureType": "Injury",
+          "saveDC": 11,
+          "initial": "1d2 Str",
+          "secondary": "1d2 Str",
+          "purchaseDC": 12,
+          "restriction": "Lic (+1)",
+          "craftDC": null,
+          "hours": null
+        },
+        {
+          "poison": "Strychnine",
+          "exposureType": "Injury",
+          "saveDC": 19,
+          "initial": "1d3 Dex",
+          "secondary": "2d4 Con",
+          "purchaseDC": 9,
+          "restriction": "Res (+2)",
+          "craftDC": 23,
+          "hours": 4
+        },
+        {
+          "poison": "Tear gas",
+          "exposureType": "Inhaled",
+          "saveDC": 15,
+          "initial": "Blindness 1d6 rounds",
+          "secondary": null,
+          "purchaseDC": 9,
+          "restriction": "Res (+2)",
+          "craftDC": 21,
+          "hours": 4
+        },
+        {
+          "poison": "VX nerve gas",
+          "exposureType": "Inhaled",
+          "saveDC": 22,
+          "initial": "1d6 Con",
+          "secondary": "2d6 Con",
+          "purchaseDC": 21,
+          "restriction": "Illegal (+4)",
+          "craftDC": 42,
+          "hours": 48
+        }
+      ],
+      "notes": [
+        "Chloroform requires a successful grapple and pin against an unwilling target in game. Null Craft DC and time represent an uncraftable entry. Initial and secondary effects require separate Fortitude saves."
+      ]
+    },
+    {
+      "id": "core.table.craft-project-tiers",
+      "kind": "table",
+      "name": "Craft project tiers",
+      "source": {
+        "section": "Craft project tiers",
+        "pdfPages": [
+          56
+        ],
+        "printedPages": [
+          55
+        ]
+      },
+      "columns": [
+        "craftCategory",
+        "tierOrDiseaseSaveDC",
+        "purchaseDC",
+        "craftDC",
+        "hours"
+      ],
+      "rows": [
+        {
+          "craftCategory": "Electronic",
+          "tierOrDiseaseSaveDC": "Simple",
+          "purchaseDC": 8,
+          "craftDC": 15,
+          "hours": 1
+        },
+        {
+          "craftCategory": "Electronic",
+          "tierOrDiseaseSaveDC": "Moderate",
+          "purchaseDC": 12,
+          "craftDC": 20,
+          "hours": 12
+        },
+        {
+          "craftCategory": "Electronic",
+          "tierOrDiseaseSaveDC": "Complex",
+          "purchaseDC": 16,
+          "craftDC": 25,
+          "hours": 24
+        },
+        {
+          "craftCategory": "Electronic",
+          "tierOrDiseaseSaveDC": "Advanced",
+          "purchaseDC": 22,
+          "craftDC": 30,
+          "hours": 60
+        },
+        {
+          "craftCategory": "Mechanical",
+          "tierOrDiseaseSaveDC": "Simple",
+          "purchaseDC": 5,
+          "craftDC": 15,
+          "hours": 1
+        },
+        {
+          "craftCategory": "Mechanical",
+          "tierOrDiseaseSaveDC": "Moderate",
+          "purchaseDC": 12,
+          "craftDC": 20,
+          "hours": 12
+        },
+        {
+          "craftCategory": "Mechanical",
+          "tierOrDiseaseSaveDC": "Complex",
+          "purchaseDC": 16,
+          "craftDC": 25,
+          "hours": 24
+        },
+        {
+          "craftCategory": "Mechanical",
+          "tierOrDiseaseSaveDC": "Advanced",
+          "purchaseDC": 20,
+          "craftDC": 30,
+          "hours": 60
+        },
+        {
+          "craftCategory": "Pharmaceutical",
+          "tierOrDiseaseSaveDC": "≤14",
+          "purchaseDC": 5,
+          "craftDC": 15,
+          "hours": 1
+        },
+        {
+          "craftCategory": "Pharmaceutical",
+          "tierOrDiseaseSaveDC": "15–18",
+          "purchaseDC": 10,
+          "craftDC": 20,
+          "hours": 3
+        },
+        {
+          "craftCategory": "Pharmaceutical",
+          "tierOrDiseaseSaveDC": "19–22",
+          "purchaseDC": 15,
+          "craftDC": 25,
+          "hours": 6
+        },
+        {
+          "craftCategory": "Pharmaceutical",
+          "tierOrDiseaseSaveDC": "≥23",
+          "purchaseDC": 20,
+          "craftDC": 30,
+          "hours": 12
+        },
+        {
+          "craftCategory": "Structural",
+          "tierOrDiseaseSaveDC": "Simple",
+          "purchaseDC": 5,
+          "craftDC": 15,
+          "hours": 12
+        },
+        {
+          "craftCategory": "Structural",
+          "tierOrDiseaseSaveDC": "Moderate",
+          "purchaseDC": 10,
+          "craftDC": 20,
+          "hours": 24
+        },
+        {
+          "craftCategory": "Structural",
+          "tierOrDiseaseSaveDC": "Complex",
+          "purchaseDC": 15,
+          "craftDC": 25,
+          "hours": 60
+        },
+        {
+          "craftCategory": "Structural",
+          "tierOrDiseaseSaveDC": "Advanced",
+          "purchaseDC": 20,
+          "craftDC": 30,
+          "hours": 600
+        }
+      ]
+    },
+    {
+      "id": "core.rule.skill-check-basics",
+      "kind": "rule",
+      "name": "Skill check basics",
+      "source": {
+        "section": "Skill check basics",
+        "pdfPages": [
+          43,
+          44,
+          45
+        ],
+        "printedPages": [
+          42,
+          43,
+          44
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "check.naturalOneAutomaticFailure",
+          "value": false
+        },
+        {
+          "op": "set",
+          "target": "check.naturalTwentyAutomaticSuccess",
+          "value": false
+        }
+      ],
+      "die": "1d20",
+      "ranksContribution": "whole-ranks",
+      "fixedDCInclusive": true,
+      "opposedTieBreak": [
+        "higher-key-ability-score",
+        "reroll"
+      ]
+    },
+    {
+      "id": "core.rule.skill-rank-purchases",
+      "kind": "rule",
+      "name": "Skill rank purchases",
+      "source": {
+        "section": "Skill rank purchases",
+        "pdfPages": [
+          43,
+          44,
+          45
+        ],
+        "printedPages": [
+          42,
+          43,
+          44
+        ]
+      },
+      "effects": [],
+      "ranksPerPoint": {
+        "class": 1,
+        "crossClass": 0.5
+      },
+      "maximumRankFormulas": {
+        "class": "characterLevel + 3",
+        "crossClass": "(characterLevel + 3) / 2"
+      },
+      "costUsesClassGainingLevel": true,
+      "capUsesAnyClass": true,
+      "pointCarryover": false,
+      "higherLevelMinimumSkillPoints": 1
+    },
+    {
+      "id": "core.rule.skill-check-circumstances",
+      "kind": "rule",
+      "name": "Skill check circumstances and tools",
+      "source": {
+        "section": "Skill check circumstances and tools",
+        "pdfPages": [
+          46
+        ],
+        "printedPages": [
+          45
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "check.exceptionallyFavorablePerformance"
+          },
+          "bonusType": "circumstance"
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -2,
+          "when": {
+            "ref": "check.exceptionallyUnfavorablePerformance"
+          },
+          "bonusType": "circumstance"
+        },
+        {
+          "op": "add",
+          "target": "check.dc",
+          "value": -2,
+          "when": {
+            "ref": "check.exceptionallyEasierTask"
+          }
+        },
+        {
+          "op": "add",
+          "target": "check.dc",
+          "value": 2,
+          "when": {
+            "ref": "check.exceptionallyHarderTask"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -4,
+          "when": {
+            "ref": "check.requiredToolsMissingWithoutApprovedSubstitute"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -2,
+          "when": {
+            "ref": "check.approvedImprovisedTools"
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.rule.take-10",
+      "kind": "rule",
+      "name": "Take 10",
+      "source": {
+        "section": "Take 10",
+        "pdfPages": [
+          48
+        ],
+        "printedPages": [
+          47
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "check.dieResult",
+          "value": 10,
+          "when": {
+            "ref": "check.canTake10"
+          }
+        }
+      ],
+      "requires": [
+        "unthreatened",
+        "undistracted",
+        "trained-or-gm-routine-exception"
+      ]
+    },
+    {
+      "id": "core.rule.take-20",
+      "kind": "rule",
+      "name": "Take 20",
+      "source": {
+        "section": "Take 20",
+        "pdfPages": [
+          48
+        ],
+        "printedPages": [
+          47
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "check.dieResult",
+          "value": 20,
+          "when": {
+            "ref": "check.canTake20"
+          }
+        },
+        {
+          "op": "set",
+          "target": "check.normalTimeMultiplier",
+          "value": 20,
+          "when": {
+            "ref": "check.canTake20"
+          }
+        }
+      ],
+      "requires": [
+        "enough-time",
+        "unthreatened",
+        "undistracted",
+        "no-failure-penalty"
+      ]
+    },
+    {
+      "id": "core.rule.aid-another-skill-check",
+      "kind": "rule",
+      "name": "Aid another on a skill check",
+      "source": {
+        "section": "Aid another on a skill check",
+        "pdfPages": [
+          48,
+          49
+        ],
+        "printedPages": [
+          47,
+          48
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "check.successfulEligibleAid"
+          },
+          "bonusType": "circumstance"
+        }
+      ],
+      "aidDC": 10,
+      "action": "attack",
+      "take10Allowed": false,
+      "gmLimitsHelpers": true
+    },
+    {
+      "id": "core.rule.skill-synergy",
+      "kind": "rule",
+      "name": "Skill synergy",
+      "source": {
+        "section": "Skill synergy",
+        "pdfPages": [
+          49
+        ],
+        "printedPages": [
+          48
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "check.gmApprovedSynergy"
+          },
+          "bonusType": "synergy"
+        }
+      ],
+      "minimumRelatedRanks": 5
+    },
+    {
+      "id": "core.rule.ability-check-basics",
+      "kind": "rule",
+      "name": "Ability check basics",
+      "source": {
+        "section": "Ability check basics",
+        "pdfPages": [
+          49
+        ],
+        "printedPages": [
+          48
+        ]
+      },
+      "effects": [],
+      "die": "1d20",
+      "formula": "dieResult + keyAbilityModifier",
+      "deterministicTest": "compare scores, roll opposed checks if tied"
+    },
+    {
+      "id": "core.rule.skill-modifier-stacking",
+      "kind": "rule",
+      "name": "Modifier Types and Stacking",
+      "source": {
+        "section": "Modifier Types and Stacking",
+        "pdfPages": [
+          49
+        ],
+        "printedPages": [
+          48
+        ]
+      },
+      "effects": [],
+      "bonusRules": {
+        "sameTypedDefault": "highest",
+        "dodge": "sum",
+        "synergy": "sum",
+        "circumstance": "sum only across different circumstances",
+        "untyped": "sum"
+      },
+      "penaltyRules": "sum all"
+    },
+    {
+      "id": "core.skill.balance",
+      "kind": "skill",
+      "name": "Balance",
+      "source": {
+        "section": "Balance",
+        "pdfPages": [
+          50
+        ],
+        "printedPages": [
+          49
+        ]
+      },
+      "keyAbility": "dexterity",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -5,
+          "when": {
+            "ref": "check.acceleratedBalance"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasFocused"
+          }
+        },
+        {
+          "op": "set",
+          "target": "actor.flatFooted",
+          "value": true,
+          "when": {
+            "ref": "check.balancingWithFewerThanFiveRanks"
+          }
+        }
+      ],
+      "armorPenalty": true,
+      "action": "move",
+      "speedMultipliers": {
+        "normal": 0.5,
+        "accelerated": 1
+      },
+      "fallOnFailureMargin": 5,
+      "damageForcesNewCheck": true,
+      "take20Allowed": false
+    },
+    {
+      "id": "core.skill.bluff",
+      "kind": "skill",
+      "name": "Bluff",
+      "source": {
+        "section": "Bluff",
+        "pdfPages": [
+          50,
+          51
+        ],
+        "printedPages": [
+          49,
+          50
+        ]
+      },
+      "keyAbility": "charisma",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -8,
+          "when": {
+            "ref": "check.feintVsAnimalIntelligence"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasDeceptive"
+          }
+        },
+        {
+          "op": "set",
+          "target": "attack.ignoreTargetDexterityDefenseBonus",
+          "value": true,
+          "when": {
+            "ref": "attack.nextVsSuccessfulFeintTarget"
+          }
+        }
+      ],
+      "opposedBy": "sense-motive",
+      "basicMessageDC": 10,
+      "complexMessageDCs": [
+        15,
+        20
+      ],
+      "messageMisinterpretFailureMargin": 5,
+      "eavesdropUnderstandMargin": 5,
+      "take20Allowed": false
+    },
+    {
+      "id": "core.skill.climb",
+      "kind": "skill",
+      "name": "Climb",
+      "source": {
+        "section": "Climb",
+        "pdfPages": [
+          51,
+          52
+        ],
+        "printedPages": [
+          50,
+          51
+        ]
+      },
+      "keyAbility": "strength",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -5,
+          "when": {
+            "ref": "check.acceleratedClimb"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasAthletic"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -4,
+          "when": {
+            "ref": "check.requiresClimbingGearAndMissing"
+          }
+        },
+        {
+          "op": "add",
+          "target": "check.dc",
+          "value": -5,
+          "when": {
+            "ref": "check.climbLengthUnder10Feet"
+          }
+        },
+        {
+          "op": "add",
+          "target": "check.dc",
+          "value": 20,
+          "when": {
+            "ref": "check.catchFallOnWall"
+          }
+        },
+        {
+          "op": "add",
+          "target": "check.dc",
+          "value": 10,
+          "when": {
+            "ref": "check.catchFallOnSlope"
+          }
+        },
+        {
+          "op": "set",
+          "target": "actor.flatFooted",
+          "value": true,
+          "when": {
+            "ref": "actor.climbing"
+          }
+        }
+      ],
+      "armorPenalty": true,
+      "slopeAngleUpperExclusive": 60,
+      "ropeHaulCapacityMultiplier": 2,
+      "fallOnFailureMargin": 5,
+      "take20Allowed": false,
+      "speedMultipliers": {
+        "fullRoundNormal": 0.5,
+        "moveNormal": 0.25,
+        "fullRoundAccelerated": 1,
+        "moveAccelerated": 0.5
+      }
+    },
+    {
+      "id": "core.skill.computer-use",
+      "kind": "skill",
+      "name": "Computer Use",
+      "source": {
+        "section": "Computer Use",
+        "pdfPages": [
+          52,
+          53,
+          54
+        ],
+        "printedPages": [
+          51,
+          52,
+          53
+        ]
+      },
+      "keyAbility": "intelligence",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasGearhead"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "check.usesMatchingProgram"
+          },
+          "bonusType": "circumstance"
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -4,
+          "when": {
+            "ref": "check.usesDamagedProgramming"
+          }
+        }
+      ],
+      "defaultMinimumAction": "full-round",
+      "securityApplicationTrainedOnly": true,
+      "securityAlertFailureMargin": 5,
+      "subsequentSameSessionSecurityAutoSuccessMargin": 10,
+      "writeProgramDC": 20,
+      "writeProgramMinutes": 60
+    },
+    {
+      "id": "core.skill.concentration",
+      "kind": "skill",
+      "name": "Concentration",
+      "source": {
+        "section": "Concentration",
+        "pdfPages": [
+          54
+        ],
+        "printedPages": [
+          53
+        ]
+      },
+      "keyAbility": "constitution",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasFocused"
+          }
+        },
+        {
+          "op": "set",
+          "target": "action.provokesOpportunity",
+          "value": false,
+          "when": {
+            "ref": "check.successfulDefensiveConcentration"
+          }
+        }
+      ],
+      "defensiveDC": 15,
+      "checkFailureWastesAction": true,
+      "take10Allowed": false,
+      "take20Allowed": false,
+      "separateAction": false
+    },
+    {
+      "id": "core.skill.craft",
+      "kind": "skill",
+      "name": "Craft",
+      "source": {
+        "section": "Craft",
+        "pdfPages": [
+          54,
+          55,
+          56
+        ],
+        "printedPages": [
+          53,
+          54,
+          55
+        ]
+      },
+      "keyAbility": "intelligence",
+      "effects": [],
+      "requiresWealthCheckForMaterials": true,
+      "materialsWastedOnFailure": true,
+      "take20Exception": "writing",
+      "noMaterialsException": "writing",
+      "craftSkills": [
+        "chemical",
+        "electronic",
+        "mechanical",
+        "pharmaceutical",
+        "structural",
+        "visual-arts",
+        "writing"
+      ]
+    },
+    {
+      "id": "core.skill.craft-chemical",
+      "kind": "skill",
+      "name": "Craft (chemical)",
+      "source": {
+        "section": "Craft (chemical)",
+        "pdfPages": [
+          55,
+          56
+        ],
+        "printedPages": [
+          54,
+          55
+        ]
+      },
+      "keyAbility": "intelligence",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -4,
+          "when": {
+            "ref": "check.missingApplicableCraftKit"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasBuilderForCraftSpecialty"
+          }
+        }
+      ],
+      "trainedOnly": true
+    },
+    {
+      "id": "core.skill.craft-electronic",
+      "kind": "skill",
+      "name": "Craft (electronic)",
+      "source": {
+        "section": "Craft (electronic)",
+        "pdfPages": [
+          56
+        ],
+        "printedPages": [
+          55
+        ]
+      },
+      "keyAbility": "intelligence",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -4,
+          "when": {
+            "ref": "check.missingApplicableCraftKit"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasBuilderForCraftSpecialty"
+          }
+        }
+      ],
+      "trainedOnly": true
+    },
+    {
+      "id": "core.skill.craft-mechanical",
+      "kind": "skill",
+      "name": "Craft (mechanical)",
+      "source": {
+        "section": "Craft (mechanical)",
+        "pdfPages": [
+          56
+        ],
+        "printedPages": [
+          55
+        ]
+      },
+      "keyAbility": "intelligence",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -4,
+          "when": {
+            "ref": "check.missingApplicableCraftKit"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasBuilderForCraftSpecialty"
+          }
+        }
+      ],
+      "trainedOnly": true
+    },
+    {
+      "id": "core.skill.craft-pharmaceutical",
+      "kind": "skill",
+      "name": "Craft (pharmaceutical)",
+      "source": {
+        "section": "Craft (pharmaceutical)",
+        "pdfPages": [
+          56
+        ],
+        "printedPages": [
+          55
+        ]
+      },
+      "keyAbility": "intelligence",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -4,
+          "when": {
+            "ref": "check.missingApplicableCraftKit"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasMedicalExpert"
+          }
+        },
+        {
+          "op": "add",
+          "target": "save.fortitude",
+          "value": 2,
+          "when": {
+            "ref": "save.resistingDiseaseWithMatchingMedicine"
+          },
+          "bonusType": "circumstance"
+        }
+      ],
+      "trainedOnly": true
+    },
+    {
+      "id": "core.rule.craft-poison-saving-throws",
+      "kind": "rule",
+      "name": "Craft chemical, poison saving throws",
+      "source": {
+        "section": "Craft chemical, poison saving throws",
+        "pdfPages": [
+          55,
+          56
+        ],
+        "printedPages": [
+          54,
+          55
+        ]
+      },
+      "effects": [],
+      "save": "fortitude",
+      "secondarySaveDelaySeconds": 60,
+      "liquidOrSolidDoses": 4,
+      "gameGasRadiusFeet": 10,
+      "gameGasFillRounds": 1
+    },
+    {
+      "id": "core.rule.craft-project-fatigue",
+      "kind": "rule",
+      "name": "Time on Long Projects",
+      "source": {
+        "section": "Time on Long Projects",
+        "pdfPages": [
+          56
+        ],
+        "printedPages": [
+          55
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "actor.fatigued",
+          "value": true,
+          "when": {
+            "ref": "actor.workedOver18HoursToday"
+          }
+        },
+        {
+          "op": "set",
+          "target": "actor.fatigued",
+          "value": true,
+          "when": {
+            "ref": "actor.failedLongProjectFortitudeSave"
+          }
+        }
+      ],
+      "save": "fortitude",
+      "saveDC": 15,
+      "saveRequiredOverHours": 12,
+      "automaticFatigueOverHours": 18,
+      "recoverySleepHours": 8
+    }
+  ]
+}

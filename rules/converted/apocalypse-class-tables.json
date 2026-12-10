@@ -1,0 +1,535 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "d20_Apocalypse.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Tables 3\u20131, 3\u20132, 5\u20131 and 6\u20131, all 35 printed levels. Feature names are preserved. Detailed feature effects and class acquisition are outside this extract."
+  },
+  "records": [
+    {
+      "id": "apocalypse.table.road-warrior",
+      "kind": "table",
+      "name": "Road Warrior class progression",
+      "source": {
+        "section": "Table 3\u20131",
+        "pdfPages": [
+          61
+        ],
+        "printedPages": [
+          61
+        ]
+      },
+      "columns": [
+        "level",
+        "attack",
+        "fortitude",
+        "reflex",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "attack": [
+            0
+          ],
+          "fortitude": 1,
+          "reflex": 1,
+          "will": 0,
+          "defense": 1,
+          "reputation": 0,
+          "special": "Improved vehicle modification"
+        },
+        {
+          "level": 2,
+          "attack": [
+            1
+          ],
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 0,
+          "defense": 1,
+          "reputation": 0,
+          "special": "Improved retain control"
+        },
+        {
+          "level": 3,
+          "attack": [
+            2
+          ],
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 1,
+          "defense": 2,
+          "reputation": 0,
+          "special": "Bonus feat"
+        },
+        {
+          "level": 4,
+          "attack": [
+            3
+          ],
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 1,
+          "defense": 2,
+          "reputation": 0,
+          "special": "Shot on the move"
+        },
+        {
+          "level": 5,
+          "attack": [
+            3
+          ],
+          "fortitude": 3,
+          "reflex": 3,
+          "will": 1,
+          "defense": 3,
+          "reputation": 1,
+          "special": "Skillful boarding"
+        },
+        {
+          "level": 6,
+          "attack": [
+            4
+          ],
+          "fortitude": 3,
+          "reflex": 3,
+          "will": 2,
+          "defense": 3,
+          "reputation": 1,
+          "special": "Bonus feat"
+        },
+        {
+          "level": 7,
+          "attack": [
+            5
+          ],
+          "fortitude": 4,
+          "reflex": 4,
+          "will": 2,
+          "defense": 4,
+          "reputation": 1,
+          "special": "Off-roader"
+        },
+        {
+          "level": 8,
+          "attack": [
+            6
+          ],
+          "fortitude": 4,
+          "reflex": 4,
+          "will": 2,
+          "defense": 4,
+          "reputation": 1,
+          "special": "Collision control"
+        },
+        {
+          "level": 9,
+          "attack": [
+            6
+          ],
+          "fortitude": 4,
+          "reflex": 4,
+          "will": 3,
+          "defense": 5,
+          "reputation": 2,
+          "special": "Bonus feat"
+        },
+        {
+          "level": 10,
+          "attack": [
+            7
+          ],
+          "fortitude": 5,
+          "reflex": 5,
+          "will": 3,
+          "defense": 5,
+          "reputation": 2,
+          "special": "Free driving"
+        }
+      ],
+      "notes": [
+        "Use the current class-level row. The attack array preserves each printed iterative attack."
+      ]
+    },
+    {
+      "id": "apocalypse.table.salvager",
+      "kind": "table",
+      "name": "Salvager class progression",
+      "source": {
+        "section": "Table 3\u20132",
+        "pdfPages": [
+          62
+        ],
+        "printedPages": [
+          62
+        ]
+      },
+      "columns": [
+        "level",
+        "attack",
+        "fortitude",
+        "reflex",
+        "will",
+        "special"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "attack": [
+            0
+          ],
+          "fortitude": 0,
+          "reflex": 0,
+          "will": 2,
+          "special": "Bargainer, jury-rig +1"
+        },
+        {
+          "level": 2,
+          "attack": [
+            1
+          ],
+          "fortitude": 0,
+          "reflex": 0,
+          "will": 3,
+          "special": "Scavenger, mishap sense +1"
+        },
+        {
+          "level": 3,
+          "attack": [
+            2
+          ],
+          "fortitude": 1,
+          "reflex": 1,
+          "will": 3,
+          "special": "Bonus feat"
+        },
+        {
+          "level": 4,
+          "attack": [
+            3
+          ],
+          "fortitude": 1,
+          "reflex": 1,
+          "will": 4,
+          "special": "Jury-rig +2"
+        },
+        {
+          "level": 5,
+          "attack": [
+            3
+          ],
+          "fortitude": 1,
+          "reflex": 1,
+          "will": 4,
+          "special": "Mishap sense +2"
+        },
+        {
+          "level": 6,
+          "attack": [
+            4
+          ],
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 5,
+          "special": "Bonus feat"
+        },
+        {
+          "level": 7,
+          "attack": [
+            5
+          ],
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 5,
+          "special": "Jury-rig +3, treasure from trash"
+        },
+        {
+          "level": 8,
+          "attack": [
+            6,
+            1
+          ],
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 6,
+          "special": "Mishap sense +3"
+        },
+        {
+          "level": 9,
+          "attack": [
+            6,
+            1
+          ],
+          "fortitude": 3,
+          "reflex": 3,
+          "will": 6,
+          "special": "Bonus feat"
+        },
+        {
+          "level": 10,
+          "attack": [
+            7,
+            2
+          ],
+          "fortitude": 3,
+          "reflex": 3,
+          "will": 7,
+          "special": "Jury-rig +4, master scavenger"
+        }
+      ],
+      "notes": [
+        "Use the current class-level row. The attack array preserves each printed iterative attack.",
+        "The source prints no Defense or Reputation columns."
+      ]
+    },
+    {
+      "id": "apocalypse.table.lawbringer",
+      "kind": "table",
+      "name": "Lawbringer class progression",
+      "source": {
+        "section": "Table 5\u20131",
+        "pdfPages": [
+          84
+        ],
+        "printedPages": [
+          84
+        ]
+      },
+      "columns": [
+        "level",
+        "attack",
+        "fortitude",
+        "reflex",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "attack": [
+            1
+          ],
+          "fortitude": 0,
+          "reflex": 2,
+          "will": 0,
+          "defense": 1,
+          "reputation": 1,
+          "special": "Community support"
+        },
+        {
+          "level": 2,
+          "attack": [
+            2
+          ],
+          "fortitude": 0,
+          "reflex": 3,
+          "will": 0,
+          "defense": 1,
+          "reputation": 1,
+          "special": "Bonus feat"
+        },
+        {
+          "level": 3,
+          "attack": [
+            3
+          ],
+          "fortitude": 1,
+          "reflex": 3,
+          "will": 1,
+          "defense": 2,
+          "reputation": 1,
+          "special": "Fast tracker"
+        },
+        {
+          "level": 4,
+          "attack": [
+            4
+          ],
+          "fortitude": 1,
+          "reflex": 4,
+          "will": 1,
+          "defense": 2,
+          "reputation": 2,
+          "special": "Bring \u2018em back alive, bonus feat"
+        },
+        {
+          "level": 5,
+          "attack": [
+            5
+          ],
+          "fortitude": 1,
+          "reflex": 4,
+          "will": 1,
+          "defense": 3,
+          "reputation": 2,
+          "special": "Dodge bullet"
+        }
+      ],
+      "notes": [
+        "Use the current class-level row. The attack array preserves each printed iterative attack."
+      ]
+    },
+    {
+      "id": "apocalypse.table.evolutionary",
+      "kind": "table",
+      "name": "Evolutionary class progression",
+      "source": {
+        "section": "Table 6\u20131",
+        "pdfPages": [
+          95
+        ],
+        "printedPages": [
+          95
+        ]
+      },
+      "columns": [
+        "level",
+        "attack",
+        "fortitude",
+        "reflex",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "attack": [
+            0
+          ],
+          "fortitude": 1,
+          "reflex": 1,
+          "will": 0,
+          "defense": 0,
+          "reputation": 0,
+          "special": "Development"
+        },
+        {
+          "level": 2,
+          "attack": [
+            1
+          ],
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 0,
+          "defense": 1,
+          "reputation": 0,
+          "special": "Additional mutation"
+        },
+        {
+          "level": 3,
+          "attack": [
+            2
+          ],
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 1,
+          "defense": 1,
+          "reputation": 1,
+          "special": "Bonus feat"
+        },
+        {
+          "level": 4,
+          "attack": [
+            3
+          ],
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 1,
+          "defense": 1,
+          "reputation": 1,
+          "special": "Development"
+        },
+        {
+          "level": 5,
+          "attack": [
+            3
+          ],
+          "fortitude": 3,
+          "reflex": 3,
+          "will": 1,
+          "defense": 2,
+          "reputation": 1,
+          "special": "Additional mutation"
+        },
+        {
+          "level": 6,
+          "attack": [
+            4
+          ],
+          "fortitude": 3,
+          "reflex": 3,
+          "will": 2,
+          "defense": 2,
+          "reputation": 2,
+          "special": "Bonus feat"
+        },
+        {
+          "level": 7,
+          "attack": [
+            5
+          ],
+          "fortitude": 4,
+          "reflex": 4,
+          "will": 2,
+          "defense": 2,
+          "reputation": 2,
+          "special": "Development"
+        },
+        {
+          "level": 8,
+          "attack": [
+            6
+          ],
+          "fortitude": 4,
+          "reflex": 4,
+          "will": 2,
+          "defense": 3,
+          "reputation": 2,
+          "special": "Additional mutation"
+        },
+        {
+          "level": 9,
+          "attack": [
+            6
+          ],
+          "fortitude": 4,
+          "reflex": 4,
+          "will": 3,
+          "defense": 3,
+          "reputation": 3,
+          "special": "Bonus feat"
+        },
+        {
+          "level": 10,
+          "attack": [
+            7
+          ],
+          "fortitude": 5,
+          "reflex": 5,
+          "will": 3,
+          "defense": 3,
+          "reputation": 3,
+          "special": "Development, additional feat"
+        }
+      ],
+      "notes": [
+        "Use the current class-level row. The attack array preserves each printed iterative attack."
+      ]
+    }
+  ]
+}

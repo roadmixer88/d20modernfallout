@@ -1,0 +1,1565 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Player-facing Chapter Eight effects, PC Moreau traits, acquired lycanthropy, player defenses and Research."
+  },
+  "records": [
+    {
+      "id": "core.trait.moreau-bat-covert",
+      "kind": "trait",
+      "name": "covert Bat moreau",
+      "source": {
+        "section": "covert Bat moreau",
+        "pdfPages": [
+          249
+        ],
+        "printedPages": [
+          248
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.wisdom.score",
+          "value": 2
+        }
+      ],
+      "notes": [
+        "Blindsight 120 ft. Bright light causes blindness. Dark tinted eyewear allows ordinary sight."
+      ],
+      "commonRule": "core.rule.moreau-characters"
+    },
+    {
+      "id": "core.trait.moreau-bat-moderate",
+      "kind": "trait",
+      "name": "moderate Bat moreau",
+      "source": {
+        "section": "moderate Bat moreau",
+        "pdfPages": [
+          249
+        ],
+        "printedPages": [
+          248
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.constitution.score",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.wisdom.score",
+          "value": 2
+        }
+      ],
+      "notes": [
+        "Blindsight 120 ft. Bright light causes blindness. Dark tinted eyewear allows ordinary sight."
+      ],
+      "commonRule": "core.rule.moreau-characters"
+    },
+    {
+      "id": "core.trait.moreau-bat-overt",
+      "kind": "trait",
+      "name": "overt Bat moreau",
+      "source": {
+        "section": "overt Bat moreau",
+        "pdfPages": [
+          249
+        ],
+        "printedPages": [
+          248
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.constitution.score",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": -4
+        },
+        {
+          "op": "add",
+          "target": "ability.wisdom.score",
+          "value": 4
+        }
+      ],
+      "notes": [
+        "Blindsight 120 ft. Bright light causes blindness. Dark tinted eyewear allows ordinary sight."
+      ],
+      "commonRule": "core.rule.moreau-characters"
+    },
+    {
+      "id": "core.trait.moreau-bear-covert",
+      "kind": "trait",
+      "name": "covert Bear moreau",
+      "source": {
+        "section": "covert Bear moreau",
+        "pdfPages": [
+          250
+        ],
+        "printedPages": [
+          249
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -2
+        }
+      ],
+      "notes": [
+        "Spot −2, ranged penalty −4 per increment in place of −2. Overt is Large with 10-foot space and reach, claws 1d6 slashing plus Strength, threat 20."
+      ],
+      "commonRule": "core.rule.moreau-characters"
+    },
+    {
+      "id": "core.trait.moreau-bear-moderate",
+      "kind": "trait",
+      "name": "moderate Bear moreau",
+      "source": {
+        "section": "moderate Bear moreau",
+        "pdfPages": [
+          250
+        ],
+        "printedPages": [
+          249
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.constitution.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": -2
+        }
+      ],
+      "notes": [
+        "Spot −2, ranged penalty −4 per increment in place of −2. Overt is Large with 10-foot space and reach, claws 1d6 slashing plus Strength, threat 20."
+      ],
+      "commonRule": "core.rule.moreau-characters"
+    },
+    {
+      "id": "core.trait.moreau-bear-overt",
+      "kind": "trait",
+      "name": "overt Bear moreau",
+      "source": {
+        "section": "overt Bear moreau",
+        "pdfPages": [
+          250
+        ],
+        "printedPages": [
+          249
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": 4
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -4
+        },
+        {
+          "op": "add",
+          "target": "ability.constitution.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": -2
+        }
+      ],
+      "notes": [
+        "Spot −2, ranged penalty −4 per increment in place of −2. Overt is Large with 10-foot space and reach, claws 1d6 slashing plus Strength, threat 20."
+      ],
+      "commonRule": "core.rule.moreau-characters"
+    },
+    {
+      "id": "core.trait.moreau-canine-covert",
+      "kind": "trait",
+      "name": "covert Canine moreau",
+      "source": {
+        "section": "covert Canine moreau",
+        "pdfPages": [
+          250
+        ],
+        "printedPages": [
+          249
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.constitution.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": -2
+        }
+      ],
+      "notes": [
+        "Scent."
+      ],
+      "commonRule": "core.rule.moreau-characters"
+    },
+    {
+      "id": "core.trait.moreau-canine-moderate",
+      "kind": "trait",
+      "name": "moderate Canine moreau",
+      "source": {
+        "section": "moderate Canine moreau",
+        "pdfPages": [
+          250
+        ],
+        "printedPages": [
+          249
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.constitution.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.wisdom.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.charisma.score",
+          "value": -2
+        }
+      ],
+      "notes": [
+        "Scent."
+      ],
+      "commonRule": "core.rule.moreau-characters"
+    },
+    {
+      "id": "core.trait.moreau-canine-overt",
+      "kind": "trait",
+      "name": "overt Canine moreau",
+      "source": {
+        "section": "overt Canine moreau",
+        "pdfPages": [
+          250
+        ],
+        "printedPages": [
+          249
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.constitution.score",
+          "value": 4
+        },
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": -4
+        },
+        {
+          "op": "add",
+          "target": "ability.wisdom.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.charisma.score",
+          "value": -2
+        }
+      ],
+      "notes": [
+        "Scent."
+      ],
+      "commonRule": "core.rule.moreau-characters"
+    },
+    {
+      "id": "core.trait.moreau-dolphin-covert",
+      "kind": "trait",
+      "name": "covert Dolphin moreau",
+      "source": {
+        "section": "covert Dolphin moreau",
+        "pdfPages": [
+          250
+        ],
+        "printedPages": [
+          249
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.wisdom.score",
+          "value": -2
+        }
+      ],
+      "notes": [
+        "Hold breath for Constitution score minutes. Overt has blindsight 60 ft. on land or in water."
+      ],
+      "commonRule": "core.rule.moreau-characters"
+    },
+    {
+      "id": "core.trait.moreau-dolphin-moderate",
+      "kind": "trait",
+      "name": "moderate Dolphin moreau",
+      "source": {
+        "section": "moderate Dolphin moreau",
+        "pdfPages": [
+          250
+        ],
+        "printedPages": [
+          249
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.wisdom.score",
+          "value": -2
+        }
+      ],
+      "notes": [
+        "Hold breath for Constitution score minutes. Overt has blindsight 60 ft. on land or in water."
+      ],
+      "commonRule": "core.rule.moreau-characters"
+    },
+    {
+      "id": "core.trait.moreau-dolphin-overt",
+      "kind": "trait",
+      "name": "overt Dolphin moreau",
+      "source": {
+        "section": "overt Dolphin moreau",
+        "pdfPages": [
+          250
+        ],
+        "printedPages": [
+          249
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": 4
+        },
+        {
+          "op": "add",
+          "target": "ability.wisdom.score",
+          "value": -4
+        }
+      ],
+      "notes": [
+        "Hold breath for Constitution score minutes. Overt has blindsight 60 ft. on land or in water."
+      ],
+      "commonRule": "core.rule.moreau-characters"
+    },
+    {
+      "id": "core.trait.moreau-feline-covert",
+      "kind": "trait",
+      "name": "covert Feline moreau",
+      "source": {
+        "section": "covert Feline moreau",
+        "pdfPages": [
+          251
+        ],
+        "printedPages": [
+          250
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.charisma.score",
+          "value": 2
+        }
+      ],
+      "notes": [
+        "Overt claws 1d4 slashing plus Strength, threat 20."
+      ],
+      "commonRule": "core.rule.moreau-characters"
+    },
+    {
+      "id": "core.trait.moreau-feline-moderate",
+      "kind": "trait",
+      "name": "moderate Feline moreau",
+      "source": {
+        "section": "moderate Feline moreau",
+        "pdfPages": [
+          251
+        ],
+        "printedPages": [
+          250
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.constitution.score",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.charisma.score",
+          "value": 2
+        }
+      ],
+      "notes": [
+        "Overt claws 1d4 slashing plus Strength, threat 20."
+      ],
+      "commonRule": "core.rule.moreau-characters"
+    },
+    {
+      "id": "core.trait.moreau-feline-overt",
+      "kind": "trait",
+      "name": "overt Feline moreau",
+      "source": {
+        "section": "overt Feline moreau",
+        "pdfPages": [
+          251
+        ],
+        "printedPages": [
+          250
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.constitution.score",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": -4
+        },
+        {
+          "op": "add",
+          "target": "ability.charisma.score",
+          "value": 4
+        }
+      ],
+      "notes": [
+        "Overt claws 1d4 slashing plus Strength, threat 20."
+      ],
+      "commonRule": "core.rule.moreau-characters"
+    },
+    {
+      "id": "core.trait.moreau-rat-covert",
+      "kind": "trait",
+      "name": "covert Rat moreau",
+      "source": {
+        "section": "covert Rat moreau",
+        "pdfPages": [
+          252
+        ],
+        "printedPages": [
+          251
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": 2
+        }
+      ],
+      "notes": [
+        "Use the common moreau traits."
+      ],
+      "commonRule": "core.rule.moreau-characters"
+    },
+    {
+      "id": "core.trait.moreau-rat-moderate",
+      "kind": "trait",
+      "name": "moderate Rat moreau",
+      "source": {
+        "section": "moderate Rat moreau",
+        "pdfPages": [
+          252
+        ],
+        "printedPages": [
+          251
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.charisma.score",
+          "value": -2
+        }
+      ],
+      "notes": [
+        "Use the common moreau traits."
+      ],
+      "commonRule": "core.rule.moreau-characters"
+    },
+    {
+      "id": "core.trait.moreau-rat-overt",
+      "kind": "trait",
+      "name": "overt Rat moreau",
+      "source": {
+        "section": "overt Rat moreau",
+        "pdfPages": [
+          252
+        ],
+        "printedPages": [
+          251
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": -4
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": 4
+        },
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "ability.charisma.score",
+          "value": -2
+        }
+      ],
+      "notes": [
+        "Use the common moreau traits."
+      ],
+      "commonRule": "core.rule.moreau-characters"
+    },
+    {
+      "id": "core.table.moreau-height-weight",
+      "kind": "table",
+      "name": "Table 8-24: Moreau Height and Weight",
+      "source": {
+        "section": "Table 8-24: Moreau Height and Weight",
+        "pdfPages": [
+          248
+        ],
+        "printedPages": [
+          247
+        ]
+      },
+      "columns": [
+        "species",
+        "degree",
+        "baseHeightInches",
+        "heightDice",
+        "baseWeightPounds",
+        "weightDice"
+      ],
+      "rows": [
+        {
+          "species": "Bat",
+          "degree": "Moderate",
+          "baseHeightInches": 54,
+          "heightDice": "2d6",
+          "baseWeightPounds": 80,
+          "weightDice": "2d4"
+        },
+        {
+          "species": "Bat",
+          "degree": "Overt",
+          "baseHeightInches": 48,
+          "heightDice": "2d6",
+          "baseWeightPounds": 70,
+          "weightDice": "2d4"
+        },
+        {
+          "species": "Bear",
+          "degree": "Moderate",
+          "baseHeightInches": 62,
+          "heightDice": "2d12",
+          "baseWeightPounds": 130,
+          "weightDice": "2d8"
+        },
+        {
+          "species": "Bear",
+          "degree": "Overt",
+          "baseHeightInches": 82,
+          "heightDice": "4d8",
+          "baseWeightPounds": 200,
+          "weightDice": "2d8"
+        },
+        {
+          "species": "Canine",
+          "degree": "Moderate",
+          "baseHeightInches": 58,
+          "heightDice": "1d10",
+          "baseWeightPounds": 100,
+          "weightDice": "2d4"
+        },
+        {
+          "species": "Canine",
+          "degree": "Overt",
+          "baseHeightInches": 54,
+          "heightDice": "1d10",
+          "baseWeightPounds": 90,
+          "weightDice": "2d4"
+        },
+        {
+          "species": "Dolphin",
+          "degree": "Moderate",
+          "baseHeightInches": 58,
+          "heightDice": "2d10",
+          "baseWeightPounds": 130,
+          "weightDice": "2d4"
+        },
+        {
+          "species": "Dolphin",
+          "degree": "Overt",
+          "baseHeightInches": 62,
+          "heightDice": "2d10",
+          "baseWeightPounds": 170,
+          "weightDice": "2d4"
+        },
+        {
+          "species": "Feline",
+          "degree": "Moderate",
+          "baseHeightInches": 58,
+          "heightDice": "1d10",
+          "baseWeightPounds": 100,
+          "weightDice": "2d4"
+        },
+        {
+          "species": "Feline",
+          "degree": "Overt",
+          "baseHeightInches": 54,
+          "heightDice": "1d10",
+          "baseWeightPounds": 90,
+          "weightDice": "2d4"
+        },
+        {
+          "species": "Rat",
+          "degree": "Moderate",
+          "baseHeightInches": 53,
+          "heightDice": "2d6",
+          "baseWeightPounds": 85,
+          "weightDice": "1d6"
+        },
+        {
+          "species": "Rat",
+          "degree": "Overt",
+          "baseHeightInches": 48,
+          "heightDice": "2d6",
+          "baseWeightPounds": 75,
+          "weightDice": "2d4"
+        }
+      ],
+      "notes": [
+        "Footnote 1: Covert moreaus have human heights and weights. Multiply the extra height roll by the weight roll for weight above base."
+      ]
+    },
+    {
+      "id": "core.table.moreau-age",
+      "kind": "table",
+      "name": "Table 8-25: Moreau Age",
+      "source": {
+        "section": "Table 8-25: Moreau Age",
+        "pdfPages": [
+          248
+        ],
+        "printedPages": [
+          247
+        ]
+      },
+      "columns": [
+        "species",
+        "adulthood",
+        "additionalYears",
+        "middleAge",
+        "old",
+        "venerable",
+        "maxAgeDice"
+      ],
+      "rows": [
+        {
+          "species": "Bat",
+          "adulthood": 14,
+          "additionalYears": "1d4",
+          "middleAge": 30,
+          "old": 48,
+          "venerable": 66,
+          "maxAgeDice": "1d10"
+        },
+        {
+          "species": "Bear",
+          "adulthood": 14,
+          "additionalYears": "1d6",
+          "middleAge": 30,
+          "old": 48,
+          "venerable": 66,
+          "maxAgeDice": "1d10"
+        },
+        {
+          "species": "Canine",
+          "adulthood": 14,
+          "additionalYears": "1d4",
+          "middleAge": 30,
+          "old": 48,
+          "venerable": 66,
+          "maxAgeDice": "1d12"
+        },
+        {
+          "species": "Dolphin",
+          "adulthood": 17,
+          "additionalYears": "1d6",
+          "middleAge": 25,
+          "old": 53,
+          "venerable": 71,
+          "maxAgeDice": "1d6"
+        },
+        {
+          "species": "Feline",
+          "adulthood": 14,
+          "additionalYears": "1d4",
+          "middleAge": 30,
+          "old": 48,
+          "venerable": 66,
+          "maxAgeDice": "1d12"
+        },
+        {
+          "species": "Rat",
+          "adulthood": 12,
+          "additionalYears": "1d2",
+          "middleAge": 25,
+          "old": 42,
+          "venerable": 59,
+          "maxAgeDice": "1d6"
+        }
+      ],
+      "notes": [
+        "Printed footnotes give physical adjustments of −1, −2, and −3 at the three steps respectively and +1 Int, Wis, and Cha at each step. GM secretly adds the Max Age die to venerable age."
+      ]
+    },
+    {
+      "id": "core.table.control-shape-dcs",
+      "kind": "table",
+      "name": "Control Shape DCs",
+      "source": {
+        "section": "Control Shape DCs",
+        "pdfPages": [
+          265
+        ],
+        "printedPages": [
+          264
+        ]
+      },
+      "columns": [
+        "task",
+        "dc"
+      ],
+      "rows": [
+        {
+          "task": "Resist involuntary change",
+          "dc": 25
+        },
+        {
+          "task": "Return to humanoid during full moon",
+          "dc": 25
+        },
+        {
+          "task": "Return to humanoid outside full moon",
+          "dc": 20
+        },
+        {
+          "task": "Voluntary change during full moon",
+          "dc": 10
+        },
+        {
+          "task": "Voluntary change outside full moon",
+          "dc": 15
+        }
+      ],
+      "notes": [
+        "Footnote 1: A full moon lasts three days per month."
+      ]
+    },
+    {
+      "id": "core.rule.moreau-characters",
+      "kind": "rule",
+      "name": "Moreau characters",
+      "source": {
+        "section": "Moreau characters",
+        "pdfPages": [
+          248
+        ],
+        "printedPages": [
+          247
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "choices.feat.available",
+          "value": -1,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "character.level.after"
+              },
+              1
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.charisma.check",
+          "value": -4,
+          "scope": {
+            "purpose": "improve an animal’s attitude"
+          }
+        }
+      ],
+      "notes": [
+        "GM permission required. The covert and moderate general descriptions grant low-light vision. Overt Dolphin and Rat examples also list it. Other overt species need individual review.",
+        "Use the nonhuman skill points table (PDF 231). The printed relative reduction can require a ruling in low-Intelligence cases where the per-level minimum applies."
+      ],
+      "skillPointTable": "core.table.nonhuman-class-skill-points"
+    },
+    {
+      "id": "core.rule.player-energy-drain",
+      "kind": "rule",
+      "name": "Energy drain on a player character",
+      "source": {
+        "section": "Energy drain on a player character",
+        "pdfPages": [
+          227
+        ],
+        "printedPages": [
+          226
+        ]
+      },
+      "relatedSources": [
+        {
+          "section": "Energy Drain, continued",
+          "pdfPages": [
+            228
+          ],
+          "printedPages": [
+            227
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": {
+            "op": "multiply",
+            "args": [
+              -1,
+              {
+                "ref": "character.negativeLevels"
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.check",
+          "value": {
+            "op": "multiply",
+            "args": [
+              -1,
+              {
+                "ref": "character.negativeLevels"
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": {
+            "op": "multiply",
+            "args": [
+              -1,
+              {
+                "ref": "character.negativeLevels"
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "save.roll",
+          "value": {
+            "op": "multiply",
+            "args": [
+              -1,
+              {
+                "ref": "character.negativeLevels"
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "effective-level",
+          "value": {
+            "op": "multiply",
+            "args": [
+              -1,
+              {
+                "ref": "character.negativeLevels"
+              }
+            ]
+          }
+        }
+      ],
+      "notes": [
+        "Lose access to one player-chosen spell at the highest castable level per negative level. After 24 hours make a separate Fortitude save for each surviving negative level. Success removes it. Failure removes the negative level and reduces actual level by one. A character with no levels or Hit Dice remaining dies.",
+        "Unless the source lists a more specific DC, the Fortitude DC is 10 + half source Hit Dice + the source Charisma modifier. Restoration can remove negative levels before 24 hours."
+      ]
+    },
+    {
+      "id": "core.skill.control-shape",
+      "kind": "skill",
+      "name": "Control Shape",
+      "source": {
+        "section": "Control Shape",
+        "pdfPages": [
+          265
+        ],
+        "printedPages": [
+          264
+        ]
+      },
+      "keyAbility": "wisdom",
+      "trainedOnly": true,
+      "requires": "aware of contracted lycanthropy",
+      "classSkill": true,
+      "table": "core.table.control-shape-dcs",
+      "take10": true,
+      "take20": false,
+      "manualResolution": [
+        {
+          "condition": "Timing of voluntary change",
+          "reason": "The Special paragraph calls voluntary attempts standard actions. The Time line calls controlling shape a full-round action."
+        }
+      ],
+      "notes": [
+        "Roll at moonrise on each full-moon night and after losing each quarter of maximum HP in combat. Failed return permits no retry before dawn. After involuntary change and return, DC 15 Wisdom identifies the affliction. Voluntary change to animal or hybrid form permanently changes the two strongest allegiances to chaos and evil."
+      ]
+    },
+    {
+      "id": "core.table.research-creature-traits",
+      "kind": "table",
+      "name": "Researching Creatures",
+      "source": {
+        "section": "Researching Creatures",
+        "pdfPages": [
+          269
+        ],
+        "printedPages": [
+          268
+        ]
+      },
+      "columns": [
+        "information",
+        "dc"
+      ],
+      "rows": [
+        {
+          "information": "Type traits",
+          "dc": 15
+        },
+        {
+          "information": "Species traits",
+          "dc": 20
+        },
+        {
+          "information": "Unique traits and weaknesses",
+          "dc": 25
+        }
+      ]
+    },
+    {
+      "id": "core.rule.research-creature",
+      "kind": "rule",
+      "name": "Researching Creatures",
+      "source": {
+        "section": "Researching Creatures",
+        "pdfPages": [
+          269
+        ],
+        "printedPages": [
+          268
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "research.duration.hours",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "op": "roll",
+                "args": [
+                  "1d4"
+                ]
+              },
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "ref": "research.creatureHasUniqueTraits"
+                  },
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d4"
+                    ]
+                  },
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "notes": [
+        "Use the successful Research check to determine the information revealed."
+      ]
+    },
+    {
+      "id": "core.table.nonhuman-class-skill-points",
+      "kind": "table",
+      "name": "Table 8-20: Skill Points per Class Level for Nonhumans",
+      "source": {
+        "section": "Table 8-20",
+        "pdfPages": [
+          231
+        ],
+        "printedPages": [
+          230
+        ]
+      },
+      "columns": [
+        "className",
+        "baseSkillPoints"
+      ],
+      "rows": [
+        {
+          "className": "Strong",
+          "baseSkillPoints": 2
+        },
+        {
+          "className": "Fast",
+          "baseSkillPoints": 4
+        },
+        {
+          "className": "Tough",
+          "baseSkillPoints": 2
+        },
+        {
+          "className": "Smart",
+          "baseSkillPoints": 8
+        },
+        {
+          "className": "Dedicated",
+          "baseSkillPoints": 4
+        },
+        {
+          "className": "Charismatic",
+          "baseSkillPoints": 6
+        },
+        {
+          "className": "Soldier",
+          "baseSkillPoints": 4
+        },
+        {
+          "className": "Martial Artist",
+          "baseSkillPoints": 2
+        },
+        {
+          "className": "Gunslinger",
+          "baseSkillPoints": 4
+        },
+        {
+          "className": "Infiltrator",
+          "baseSkillPoints": 6
+        },
+        {
+          "className": "Daredevil",
+          "baseSkillPoints": 4
+        },
+        {
+          "className": "Bodyguard",
+          "baseSkillPoints": 2
+        },
+        {
+          "className": "Field Scientist",
+          "baseSkillPoints": 6
+        },
+        {
+          "className": "Techie",
+          "baseSkillPoints": 6
+        },
+        {
+          "className": "Field Medic",
+          "baseSkillPoints": 4
+        },
+        {
+          "className": "Investigator",
+          "baseSkillPoints": 4
+        },
+        {
+          "className": "Personality",
+          "baseSkillPoints": 4
+        },
+        {
+          "className": "Negotiator",
+          "baseSkillPoints": 4
+        },
+        {
+          "className": "Mage",
+          "baseSkillPoints": 6
+        },
+        {
+          "className": "Acolyte",
+          "baseSkillPoints": 4
+        },
+        {
+          "className": "Shadow Slayer",
+          "baseSkillPoints": 2
+        },
+        {
+          "className": "Occultist",
+          "baseSkillPoints": 4
+        },
+        {
+          "className": "Telepath",
+          "baseSkillPoints": 4
+        },
+        {
+          "className": "Battle Mind",
+          "baseSkillPoints": 2
+        }
+      ],
+      "notes": [
+        "Add Intelligence modifier. Footnote 1: humanoids with at most 1 Hit Die advance as humans do and get four times the skill points at first level. Footnote 2 points to Chapter Nine options."
+      ]
+    },
+    {
+      "id": "core.rule.player-blindsight",
+      "kind": "rule",
+      "name": "Player blindsight",
+      "source": {
+        "section": "Player blindsight",
+        "pdfPages": [
+          227
+        ],
+        "printedPages": [
+          226
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "Use the trait range. Within range invisibility and darkness do not hinder perception. Spot and Listen checks are typically unnecessary to notice nearby creatures."
+      ]
+    },
+    {
+      "id": "core.rule.player-low-light",
+      "kind": "rule",
+      "name": "Player low-light vision",
+      "source": {
+        "section": "Player low-light vision",
+        "pdfPages": [
+          228
+        ],
+        "printedPages": [
+          227
+        ]
+      },
+      "effects": [],
+      "distanceMultiplier": 2,
+      "notes": [
+        "Color is visible in dim light."
+      ]
+    },
+    {
+      "id": "core.rule.player-scent",
+      "kind": "rule",
+      "name": "Player scent",
+      "source": {
+        "section": "Player scent",
+        "pdfPages": [
+          229
+        ],
+        "printedPages": [
+          228
+        ]
+      },
+      "effects": [],
+      "rangeFeet": {
+        "normal": 30,
+        "upwind": 60,
+        "downwind": 15
+      },
+      "notes": [
+        "Strong odors double detection range. Overpowering odors triple it. A move or attack action gives direction. Pinpoint within 5 feet. Tracking uses Wisdom, ordinary fresh-trail DC 10 and +2 per hour of age, modified by strength and number."
+      ]
+    },
+    {
+      "id": "core.rule.player-gaze-defense",
+      "kind": "rule",
+      "name": "Player defenses against gaze",
+      "source": {
+        "section": "Player defenses against gaze",
+        "pdfPages": [
+          228
+        ],
+        "printedPages": [
+          227
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "Save at the start of each turn in range. An active gaze can require another save. Averting gives a 50% chance to skip an individual save and half concealment to the gaze user. Blocking sight prevents the gaze and gives total concealment."
+      ]
+    },
+    {
+      "id": "core.rule.player-swallowed",
+      "kind": "rule",
+      "name": "Player escape after being swallowed",
+      "source": {
+        "section": "Player escape after being swallowed",
+        "pdfPages": [
+          229
+        ],
+        "printedPages": [
+          228
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "The swallowed hero is grappled. Cutting out requires a light piercing or slashing weapon and the opponent-specific damage total. Alternatively escape the grapple into the mouth, where the hero may be bitten or swallowed again."
+      ]
+    },
+    {
+      "id": "core.rule.player-trample-defense",
+      "kind": "rule",
+      "name": "Player options against a trample",
+      "source": {
+        "section": "Player options against a trample",
+        "pdfPages": [
+          229
+        ],
+        "printedPages": [
+          228
+        ]
+      },
+      "effects": [],
+      "notes": [
+        "Take an attack of opportunity at −4 or attempt a Reflex save for half damage. The originating ability sets the exact DC."
+      ]
+    },
+    {
+      "id": "core.trait.acquired-werewolf",
+      "kind": "trait",
+      "name": "Acquired Werewolf Template",
+      "source": {
+        "section": "Werewolf Template and Lycanthropy as an Affliction",
+        "pdfPages": [
+          264,
+          265
+        ],
+        "printedPages": [
+          263,
+          264
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.base",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "target": "save.fortitude.base",
+          "value": 3
+        },
+        {
+          "op": "add",
+          "target": "save.reflex.base",
+          "value": 3
+        },
+        {
+          "op": "add",
+          "target": "ability.constitution.score",
+          "value": 4
+        },
+        {
+          "op": "add",
+          "target": "ability.wisdom.score",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "skill.hide.check",
+          "value": 1,
+          "bonusType": "species"
+        },
+        {
+          "op": "add",
+          "target": "skill.move-silently.check",
+          "value": 2,
+          "bonusType": "species"
+        },
+        {
+          "op": "add",
+          "target": "skill.spot.check",
+          "value": 3,
+          "bonusType": "species"
+        },
+        {
+          "op": "add",
+          "target": "skill.listen.check",
+          "value": 5,
+          "bonusType": "species"
+        },
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": 2,
+          "when": {
+            "ref": "lycanthrope.wolfOrHybrid"
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": 4,
+          "when": {
+            "ref": "lycanthrope.wolfOrHybrid"
+          }
+        },
+        {
+          "op": "add",
+          "target": "defense.natural-armor",
+          "value": 2,
+          "bonusType": "natural armor",
+          "stacking": "highest",
+          "when": {
+            "ref": "lycanthrope.wolfOrHybrid"
+          }
+        }
+      ],
+      "additionalHitDice": "2d8",
+      "bonusFeats": [
+        "iron-will",
+        "weapon-finesse.bite"
+      ],
+      "infectionSave": {
+        "kind": "fortitude",
+        "dc": 15
+      },
+      "forms": {
+        "wolf-or-hybrid": {
+          "speedFeet": 50,
+          "biteDamage": "1d6 + Strength modifier",
+          "darkvisionFeet": 60,
+          "scent": true,
+          "damageReduction": "15/silver",
+          "scentTrackingSurvivalBonus": 4
+        }
+      },
+      "notes": [
+        "A qualifying bite by a wolf or hybrid form werewolf exposes a humanoid to the curse. The alternate form entry normally calls transformation a move action and restores HP as a day of rest. The afflicted character must also apply Control Shape. Wolf empathy grants +4 species to Diplomacy to influence a wolf."
+      ]
+    },
+    {
+      "id": "core.rule.acquired-lycanthropy-cure",
+      "kind": "rule",
+      "name": "Curing Lycanthropy",
+      "source": {
+        "section": "Curing Lycanthropy",
+        "pdfPages": [
+          265
+        ],
+        "printedPages": [
+          264
+        ]
+      },
+      "effects": [],
+      "options": [
+        {
+          "kind": "qualifying game remedy",
+          "withinHoursOfAttack": 1,
+          "attempts": 1,
+          "fortitudeDC": 20,
+          "trainedHealerMaySubstituteHigherTreatInjury": true,
+          "sideEffect": {
+            "fortitudeDC": 13,
+            "initialStrengthDamage": "1d6",
+            "secondaryStrengthDamage": "2d6",
+            "delayMinutes": 1
+          }
+        },
+        {
+          "kind": "magic",
+          "spellOptions": [
+            "remove-curse",
+            "break-enchantment"
+          ],
+          "time": "during three days of full moon",
+          "willDC": 20
+        }
+      ],
+      "notes": [
+        "Only acquired lycanthropy can be cured by these options."
+      ]
+    }
+  ]
+}

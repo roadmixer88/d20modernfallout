@@ -1,0 +1,413 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Aging, typical starting levels, random height and weight, action-point dice, wealth bands, and Reputation check modifier tables"
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.table.aging-effects",
+      "kind": "table",
+      "name": "Table 1-9: Aging Effects",
+      "source": {
+        "section": "Table 1-9: Aging Effects",
+        "pdfPages": [
+          36
+        ],
+        "printedPages": [
+          35
+        ]
+      },
+      "columns": [
+        "category",
+        "ageMin",
+        "ageMax",
+        "adjustments"
+      ],
+      "rows": [
+        {
+          "category": "Child",
+          "ageMin": 1,
+          "ageMax": 11,
+          "adjustments": {
+            "strength": -3,
+            "dexterity": -1,
+            "constitution": -3,
+            "intelligence": -1,
+            "wisdom": -1,
+            "charisma": -1
+          }
+        },
+        {
+          "category": "Young adult",
+          "ageMin": 12,
+          "ageMax": 15,
+          "adjustments": {
+            "strength": 0,
+            "dexterity": 0,
+            "constitution": 0,
+            "intelligence": 0,
+            "wisdom": 0,
+            "charisma": 0
+          }
+        },
+        {
+          "category": "Adult",
+          "ageMin": 16,
+          "ageMax": 39,
+          "adjustments": {
+            "strength": 0,
+            "dexterity": 0,
+            "constitution": 0,
+            "intelligence": 0,
+            "wisdom": 0,
+            "charisma": 0
+          }
+        },
+        {
+          "category": "Middle age",
+          "ageMin": 40,
+          "ageMax": 59,
+          "adjustments": {
+            "strength": -1,
+            "dexterity": -1,
+            "constitution": -1,
+            "intelligence": 1,
+            "wisdom": 1,
+            "charisma": 1
+          }
+        },
+        {
+          "category": "Old",
+          "ageMin": 60,
+          "ageMax": 79,
+          "adjustments": {
+            "strength": -1,
+            "dexterity": -1,
+            "constitution": -1,
+            "intelligence": 1,
+            "wisdom": 1,
+            "charisma": 1
+          }
+        },
+        {
+          "category": "Venerable",
+          "ageMin": 80,
+          "ageMax": null,
+          "adjustments": {
+            "strength": -1,
+            "dexterity": -1,
+            "constitution": -1,
+            "intelligence": 1,
+            "wisdom": 1,
+            "charisma": 1
+          }
+        }
+      ],
+      "notes": [
+        "The middle-age, old, and venerable entries are cumulative steps. Child adjustments end on reaching young adulthood. Apply the same current age once for derived stats."
+      ],
+      "calculation": {
+        "target": "ability.score.age-adjustment",
+        "reading": "child-or-cumulative-aging-steps",
+        "effects": [
+          {
+            "op": "add",
+            "target": "ability.strength.score",
+            "value": {
+              "ref": "aging.cumulative.strength"
+            },
+            "stacking": "sum"
+          },
+          {
+            "op": "add",
+            "target": "ability.dexterity.score",
+            "value": {
+              "ref": "aging.cumulative.dexterity"
+            },
+            "stacking": "sum"
+          },
+          {
+            "op": "add",
+            "target": "ability.constitution.score",
+            "value": {
+              "ref": "aging.cumulative.constitution"
+            },
+            "stacking": "sum"
+          },
+          {
+            "op": "add",
+            "target": "ability.intelligence.score",
+            "value": {
+              "ref": "aging.cumulative.intelligence"
+            },
+            "stacking": "sum"
+          },
+          {
+            "op": "add",
+            "target": "ability.wisdom.score",
+            "value": {
+              "ref": "aging.cumulative.wisdom"
+            },
+            "stacking": "sum"
+          },
+          {
+            "op": "add",
+            "target": "ability.charisma.score",
+            "value": {
+              "ref": "aging.cumulative.charisma"
+            },
+            "stacking": "sum"
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.table.starting-level-and-age",
+      "kind": "table",
+      "name": "Table 1-10: Starting Level and Age",
+      "source": {
+        "section": "Table 1-10: Starting Level and Age",
+        "pdfPages": [
+          36
+        ],
+        "printedPages": [
+          35
+        ]
+      },
+      "columns": [
+        "category",
+        "typicalLevel"
+      ],
+      "rows": [
+        {
+          "category": "Child",
+          "typicalLevel": null
+        },
+        {
+          "category": "Young adult",
+          "typicalLevel": 1
+        },
+        {
+          "category": "Adult",
+          "typicalLevel": 1
+        },
+        {
+          "category": "Adult (limited experience)",
+          "typicalLevel": 3
+        },
+        {
+          "category": "Adult (moderate experience)",
+          "typicalLevel": 5
+        },
+        {
+          "category": "Adult (high experience)",
+          "typicalLevel": 7
+        },
+        {
+          "category": "Middle age (moderate experience)",
+          "typicalLevel": 6
+        },
+        {
+          "category": "Middle age (high experience)",
+          "typicalLevel": 8
+        },
+        {
+          "category": "Old",
+          "typicalLevel": 9
+        },
+        {
+          "category": "Venerable",
+          "typicalLevel": 10
+        }
+      ],
+      "notes": [
+        "These are guidelines. Starting age still must meet the campaign and occupation minimums."
+      ]
+    },
+    {
+      "id": "core.table.height-and-weight",
+      "kind": "table",
+      "name": "Table 1-11: Height and Weight",
+      "source": {
+        "section": "Table 1-11: Height and Weight",
+        "pdfPages": [
+          37
+        ],
+        "printedPages": [
+          36
+        ]
+      },
+      "columns": [
+        "gender",
+        "baseHeightIn",
+        "heightDice",
+        "baseWeightLb",
+        "weightMultiplierDice",
+        "averageHeightIn",
+        "averageWeightLb"
+      ],
+      "rows": [
+        {
+          "gender": "Male",
+          "baseHeightIn": 60,
+          "heightDice": "2d10",
+          "baseWeightLb": 120,
+          "weightMultiplierDice": "2d4",
+          "averageHeightIn": 71,
+          "averageWeightLb": 175
+        },
+        {
+          "gender": "Female",
+          "baseHeightIn": 55,
+          "heightDice": "2d10",
+          "baseWeightLb": 85,
+          "weightMultiplierDice": "2d4",
+          "averageHeightIn": 66,
+          "averageWeightLb": 140
+        }
+      ],
+      "notes": [
+        "Add the height roll in inches to base height. Reuse that same height roll, multiply by the separate weight roll, and add the product in pounds to base weight."
+      ]
+    },
+    {
+      "id": "core.table.action-point-dice",
+      "kind": "table",
+      "name": "Action Point Dice Rolled",
+      "source": {
+        "section": "Action Point Dice Rolled",
+        "pdfPages": [
+          37
+        ],
+        "printedPages": [
+          36
+        ]
+      },
+      "columns": [
+        "levelMin",
+        "levelMax",
+        "dice"
+      ],
+      "rows": [
+        {
+          "levelMin": 1,
+          "levelMax": 7,
+          "dice": "1d6"
+        },
+        {
+          "levelMin": 8,
+          "levelMax": 14,
+          "dice": "2d6"
+        },
+        {
+          "levelMin": 15,
+          "levelMax": 20,
+          "dice": "3d6"
+        }
+      ],
+      "notes": [
+        "Take the highest individual die. You can spend at most one action point in a round. Declare the spend after rolling if desired, before the GM reveals success or failure. Taking 10 and taking 20 on a skill or ability check preclude the bonus. A class feature that costs an action point grants its own benefit without adding a die to a roll."
+      ]
+    },
+    {
+      "id": "core.table.wealth-financial-condition",
+      "kind": "table",
+      "name": "Wealth Bonus and Financial Condition",
+      "source": {
+        "section": "Wealth Bonus and Financial Condition",
+        "pdfPages": [
+          39
+        ],
+        "printedPages": [
+          38
+        ]
+      },
+      "columns": [
+        "wealthMin",
+        "wealthMax",
+        "condition"
+      ],
+      "rows": [
+        {
+          "wealthMin": 0,
+          "wealthMax": 0,
+          "condition": "Impoverished or in debt"
+        },
+        {
+          "wealthMin": 1,
+          "wealthMax": 4,
+          "condition": "Struggling"
+        },
+        {
+          "wealthMin": 5,
+          "wealthMax": 10,
+          "condition": "Middle class"
+        },
+        {
+          "wealthMin": 11,
+          "wealthMax": 15,
+          "condition": "Affluent"
+        },
+        {
+          "wealthMin": 16,
+          "wealthMax": 20,
+          "condition": "Wealthy"
+        },
+        {
+          "wealthMin": 21,
+          "wealthMax": 30,
+          "condition": "Rich"
+        },
+        {
+          "wealthMin": 31,
+          "wealthMax": null,
+          "condition": "Very rich"
+        }
+      ]
+    },
+    {
+      "id": "core.table.reputation-check-modifiers",
+      "kind": "table",
+      "name": "Reputation Check Modifiers",
+      "source": {
+        "section": "Reputation Check Modifiers",
+        "pdfPages": [
+          39
+        ],
+        "printedPages": [
+          38
+        ]
+      },
+      "columns": [
+        "situation",
+        "modifier"
+      ],
+      "rows": [
+        {
+          "situation": "Famous, known far and wide with either a positive or negative connotation",
+          "modifier": 10
+        },
+        {
+          "situation": "GM character is part of your professional or social circle",
+          "modifier": 5
+        },
+        {
+          "situation": "Small amount of fame or notoriety",
+          "modifier": 2
+        }
+      ],
+      "notes": [
+        "The GM decides whether circumstances warrant a DC 25 check. A successful check recognizing the hero can modify Bluff, Diplomacy, Gather Information, Intimidate, and Perform checks by +4 or −4 for the encounter."
+      ]
+    }
+  ]
+}

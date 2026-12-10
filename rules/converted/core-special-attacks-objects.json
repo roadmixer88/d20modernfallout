@@ -1,0 +1,609 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Core PDF pages 149–152. Special attack opening, object combat tables, hardness and repairs, plus Bull Rush and start of Overrun."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.table.size-defense-objects",
+      "kind": "table",
+      "name": "Table 5-8: Size and Defense of Objects",
+      "source": {
+        "section": "Table 5-8: Size and Defense of Objects",
+        "pdfPages": [
+          151
+        ],
+        "printedPages": [
+          150
+        ]
+      },
+      "columns": [
+        "size",
+        "example",
+        "defense"
+      ],
+      "rows": [
+        {
+          "size": "Colossal",
+          "example": "Jetliner",
+          "defense": -3
+        },
+        {
+          "size": "Gargantuan",
+          "example": "Army tank",
+          "defense": 1
+        },
+        {
+          "size": "Huge",
+          "example": "Typical car",
+          "defense": 3
+        },
+        {
+          "size": "Large",
+          "example": "Big door",
+          "defense": 4
+        },
+        {
+          "size": "Medium-size",
+          "example": "Dirt bike",
+          "defense": 5
+        },
+        {
+          "size": "Small",
+          "example": "Chair",
+          "defense": 6
+        },
+        {
+          "size": "Tiny",
+          "example": "Laptop computer",
+          "defense": 7
+        },
+        {
+          "size": "Diminutive",
+          "example": "Paperback book",
+          "defense": 9
+        },
+        {
+          "size": "Fine",
+          "example": "Pencil",
+          "defense": 13
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.table.substance-hardness",
+      "kind": "table",
+      "name": "Table 5-9: Substance Hardness and Hit Points",
+      "source": {
+        "section": "Table 5-9: Substance Hardness and Hit Points",
+        "pdfPages": [
+          151
+        ],
+        "printedPages": [
+          150
+        ]
+      },
+      "columns": [
+        "substance",
+        "hardness",
+        "hitPointsPerInch"
+      ],
+      "rows": [
+        {
+          "substance": "Paper",
+          "hardness": 0,
+          "hitPointsPerInch": 2
+        },
+        {
+          "substance": "Rope",
+          "hardness": 0,
+          "hitPointsPerInch": 2
+        },
+        {
+          "substance": "Plastic, soft",
+          "hardness": 0,
+          "hitPointsPerInch": 3
+        },
+        {
+          "substance": "Glass",
+          "hardness": 1,
+          "hitPointsPerInch": 1
+        },
+        {
+          "substance": "Ceramic",
+          "hardness": 1,
+          "hitPointsPerInch": 2
+        },
+        {
+          "substance": "Ice",
+          "hardness": 0,
+          "hitPointsPerInch": 3
+        },
+        {
+          "substance": "Plastic, hard",
+          "hardness": 2,
+          "hitPointsPerInch": 5
+        },
+        {
+          "substance": "Wood",
+          "hardness": 5,
+          "hitPointsPerInch": 10
+        },
+        {
+          "substance": "Aluminum",
+          "hardness": 6,
+          "hitPointsPerInch": 10
+        },
+        {
+          "substance": "Concrete",
+          "hardness": 8,
+          "hitPointsPerInch": 15
+        },
+        {
+          "substance": "Steel",
+          "hardness": 10,
+          "hitPointsPerInch": 30
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "core.table.object-hardness",
+      "kind": "table",
+      "name": "Table 5-10: Object Hardness and Hit Points",
+      "source": {
+        "section": "Table 5-10: Object Hardness and Hit Points",
+        "pdfPages": [
+          151
+        ],
+        "printedPages": [
+          150
+        ]
+      },
+      "columns": [
+        "object",
+        "hardness",
+        "hitPoints",
+        "breakDC"
+      ],
+      "rows": [
+        {
+          "object": "Lock: Cheap",
+          "hardness": 0,
+          "hitPoints": 1,
+          "breakDC": 10
+        },
+        {
+          "object": "Lock: Average",
+          "hardness": 3,
+          "hitPoints": 5,
+          "breakDC": 15
+        },
+        {
+          "object": "Lock: High quality",
+          "hardness": 5,
+          "hitPoints": 10,
+          "breakDC": 20
+        },
+        {
+          "object": "Lock: High security",
+          "hardness": 10,
+          "hitPoints": 120,
+          "breakDC": 35
+        },
+        {
+          "object": "Lock: Ultrahigh security",
+          "hardness": 20,
+          "hitPoints": 150,
+          "breakDC": 40
+        },
+        {
+          "object": "Manufactured: Fine",
+          "hardness": 0,
+          "hitPoints": 1,
+          "breakDC": 10
+        },
+        {
+          "object": "Manufactured: Diminutive",
+          "hardness": 0,
+          "hitPoints": 1,
+          "breakDC": 10
+        },
+        {
+          "object": "Manufactured: Tiny",
+          "hardness": 1,
+          "hitPoints": 2,
+          "breakDC": 10
+        },
+        {
+          "object": "Manufactured: Small",
+          "hardness": 3,
+          "hitPoints": 3,
+          "breakDC": 12
+        },
+        {
+          "object": "Manufactured: Medium-size",
+          "hardness": 5,
+          "hitPoints": 5,
+          "breakDC": 15
+        },
+        {
+          "object": "Manufactured: Large",
+          "hardness": 5,
+          "hitPoints": 10,
+          "breakDC": 15
+        },
+        {
+          "object": "Manufactured: Huge",
+          "hardness": 8,
+          "hitPoints": 10,
+          "breakDC": 20
+        },
+        {
+          "object": "Manufactured: Gargantuan",
+          "hardness": 8,
+          "hitPoints": 20,
+          "breakDC": 30
+        },
+        {
+          "object": "Manufactured: Colossal",
+          "hardness": 10,
+          "hitPoints": 30,
+          "breakDC": 50
+        },
+        {
+          "object": "Firearm, Medium-size",
+          "hardness": 5,
+          "hitPoints": 7,
+          "breakDC": 17
+        },
+        {
+          "object": "Rope",
+          "hardness": 0,
+          "hitPoints": 2,
+          "breakDC": 23
+        },
+        {
+          "object": "Simple wooden door",
+          "hardness": 5,
+          "hitPoints": 10,
+          "breakDC": 13
+        },
+        {
+          "object": "Strong wooden door",
+          "hardness": 5,
+          "hitPoints": 20,
+          "breakDC": 23
+        },
+        {
+          "object": "Steel door",
+          "hardness": 10,
+          "hitPoints": 120,
+          "breakDC": 35
+        },
+        {
+          "object": "Cinderblock wall",
+          "hardness": 8,
+          "hitPoints": 90,
+          "breakDC": 35
+        },
+        {
+          "object": "Chain",
+          "hardness": 10,
+          "hitPoints": 5,
+          "breakDC": 26
+        },
+        {
+          "object": "Handcuffs",
+          "hardness": 10,
+          "hitPoints": 10,
+          "breakDC": 30
+        },
+        {
+          "object": "Metal bars",
+          "hardness": 10,
+          "hitPoints": 15,
+          "breakDC": 30
+        }
+      ],
+      "notes": [
+        "Footnote 1: Manufactured-object entries are minimums. The GM can increase them for stronger or more durable objects."
+      ]
+    },
+    {
+      "id": "core.rule.aid-another-combat",
+      "name": "Aid Another in Combat",
+      "kind": "rule",
+      "source": {
+        "section": "Aid Another in Combat",
+        "pdfPages": [
+          149
+        ],
+        "printedPages": [
+          148
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.total",
+          "value": 2,
+          "when": {
+            "ref": "aid.successfulAttackOption"
+          },
+          "bonusType": "circumstance"
+        },
+        {
+          "op": "add",
+          "target": "defense.total",
+          "value": 2,
+          "when": {
+            "ref": "aid.successfulDefenseOption"
+          },
+          "bonusType": "circumstance"
+        }
+      ],
+      "cost": "attack action",
+      "dc": 10,
+      "scope": "selected opponent on the ally’s next turn"
+    },
+    {
+      "id": "core.rule.attended-object-defense",
+      "name": "Object Defense and Bonuses to Attack",
+      "kind": "rule",
+      "source": {
+        "section": "Object Defense and Bonuses to Attack",
+        "pdfPages": [
+          150,
+          151
+        ],
+        "printedPages": [
+          149,
+          150
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "object.defense",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "ref": "object.baseDefenseBySize"
+              },
+              5,
+              {
+                "ref": "holder.ability.dexterity.modifier"
+              },
+              {
+                "ref": "holder.defense.class"
+              }
+            ]
+          },
+          "when": {
+            "ref": "object.isHeldCarriedOrWorn"
+          }
+        }
+      ],
+      "notes": [
+        "A full-round melee attack automatically hits an immobile, inanimate object. A full-round ranged attack against it gains +5. Striking a held, carried or worn object normally provokes from the holder."
+      ]
+    },
+    {
+      "id": "core.rule.object-damage-hardness",
+      "name": "Object Hardness",
+      "kind": "rule",
+      "source": {
+        "section": "Object Hardness",
+        "pdfPages": [
+          151
+        ],
+        "printedPages": [
+          150
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "object.damage.applied",
+          "value": {
+            "op": "max",
+            "args": [
+              0,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "ref": "object.damage.afterEnergyAdjustment"
+                  },
+                  {
+                    "op": "multiply",
+                    "args": [
+                      -1,
+                      {
+                        "ref": "object.hardness"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "typicalEnergyMultipliers": {
+        "acid": 1,
+        "sonic": 1,
+        "electricity": 0.5,
+        "fire": 0.5,
+        "cold": 0.25
+      },
+      "notes": [
+        "Apply energy adjustment before hardness. Objects are immune to critical hits and nonlethal damage. Unattended objects automatically fail saves. An attended object uses its holder’s saving throw."
+      ]
+    },
+    {
+      "id": "core.rule.break-damaged-object",
+      "name": "Breaking Objects",
+      "kind": "rule",
+      "source": {
+        "section": "Breaking Objects",
+        "pdfPages": [
+          151
+        ],
+        "printedPages": [
+          150
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "object.break.dc",
+          "value": -2,
+          "when": {
+            "op": "gte",
+            "args": [
+              {
+                "op": "multiply",
+                "args": [
+                  2,
+                  {
+                    "ref": "object.hitPoints.lost"
+                  }
+                ]
+              },
+              {
+                "ref": "object.hitPoints.maximum"
+              }
+            ]
+          }
+        }
+      ],
+      "check": "strength"
+    },
+    {
+      "id": "core.rule.combat-repair-object",
+      "name": "Repairing Objects",
+      "kind": "rule",
+      "source": {
+        "section": "Repairing Objects",
+        "pdfPages": [
+          151
+        ],
+        "printedPages": [
+          150
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.repair.check",
+          "value": -4,
+          "when": {
+            "op": "not",
+            "args": [
+              {
+                "ref": "repair.hasAppropriateTools"
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "object.hitPoints.current",
+          "value": {
+            "op": "roll",
+            "args": [
+              "2d6"
+            ]
+          },
+          "when": {
+            "ref": "repair.succeeded"
+          }
+        }
+      ],
+      "dc": 20,
+      "attemptHours": 1,
+      "maximum": "object maximum HP"
+    },
+    {
+      "id": "core.rule.bull-rush-opposed",
+      "name": "Bull Rush",
+      "kind": "rule",
+      "source": {
+        "section": "Bull Rush",
+        "pdfPages": [
+          152
+        ],
+        "printedPages": [
+          151
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "bullRush.attacker.strengthCheck",
+          "value": 2,
+          "when": {
+            "ref": "bullRush.wasCharging"
+          }
+        },
+        {
+          "op": "add",
+          "target": "bullRush.target.strengthCheck",
+          "value": 4,
+          "when": {
+            "ref": "bullRush.targetExceptionallyStable"
+          }
+        },
+        {
+          "op": "set",
+          "target": "bullRush.successDistanceFeet",
+          "value": {
+            "op": "sum",
+            "args": [
+              5,
+              {
+                "op": "multiply",
+                "args": [
+                  5,
+                  {
+                    "op": "floor",
+                    "args": [
+                      {
+                        "op": "divide",
+                        "args": [
+                          {
+                            "ref": "bullRush.winningMargin"
+                          },
+                          5
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "when": {
+            "ref": "bullRush.attackerWonAndFollows"
+          }
+        }
+      ],
+      "notes": [
+        "Add +4 per size category to the larger combatant’s opposed check. With a win, push 5 feet. More movement requires following the target and cannot exceed the action’s normal movement. No 5-foot step in the same action."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,494 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Past.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "All eight armor entries in Table 2-11 (PDF page 28). Uses approved Core armor effects."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "past.table.armor",
+      "name": "Table 2-11: Armor",
+      "kind": "table",
+      "source": {
+        "section": "Table 2-11: Armor",
+        "pdfPages": [
+          28
+        ],
+        "printedPages": [
+          27
+        ]
+      },
+      "columns": [
+        "armor",
+        "category",
+        "type",
+        "equipmentBonus",
+        "nonproficientBonus",
+        "maxDexBonus",
+        "armorPenalty",
+        "speedAtBase30Feet",
+        "weightPounds",
+        "purchaseDC",
+        "restriction",
+        "year"
+      ],
+      "rows": [
+        {
+          "armor": "Buff coat",
+          "category": "light",
+          "type": "archaic",
+          "equipmentBonus": 1,
+          "nonproficientBonus": 1,
+          "maxDexBonus": 8,
+          "armorPenalty": 0,
+          "speedAtBase30Feet": 30,
+          "weightPounds": 5,
+          "purchaseDC": 11,
+          "restriction": null,
+          "year": "early"
+        },
+        {
+          "armor": "Studded leather",
+          "category": "light",
+          "type": "archaic",
+          "equipmentBonus": 3,
+          "nonproficientBonus": 1,
+          "maxDexBonus": 5,
+          "armorPenalty": -1,
+          "speedAtBase30Feet": 30,
+          "weightPounds": 20,
+          "purchaseDC": 13,
+          "restriction": null,
+          "year": "early"
+        },
+        {
+          "armor": "Chemico body armor",
+          "category": "light",
+          "type": "tactical",
+          "equipmentBonus": 3,
+          "nonproficientBonus": 1,
+          "maxDexBonus": 4,
+          "armorPenalty": -3,
+          "speedAtBase30Feet": 30,
+          "weightPounds": 6,
+          "purchaseDC": 16,
+          "restriction": null,
+          "year": 1917
+        },
+        {
+          "armor": "Breastplate",
+          "category": "medium",
+          "type": "archaic",
+          "equipmentBonus": 5,
+          "nonproficientBonus": 2,
+          "maxDexBonus": 3,
+          "armorPenalty": -4,
+          "speedAtBase30Feet": 20,
+          "weightPounds": 30,
+          "purchaseDC": 19,
+          "restriction": null,
+          "year": "early"
+        },
+        {
+          "armor": "EOB body armor",
+          "category": "medium",
+          "type": "tactical",
+          "equipmentBonus": 4,
+          "nonproficientBonus": 2,
+          "maxDexBonus": 3,
+          "armorPenalty": -4,
+          "speedAtBase30Feet": 20,
+          "weightPounds": 10,
+          "purchaseDC": 18,
+          "restriction": "Mil (+3)",
+          "year": 1917
+        },
+        {
+          "armor": "Three-quarter plate",
+          "category": "heavy",
+          "type": "archaic",
+          "equipmentBonus": 7,
+          "nonproficientBonus": 3,
+          "maxDexBonus": 1,
+          "armorPenalty": -6,
+          "speedAtBase30Feet": 20,
+          "weightPounds": 45,
+          "purchaseDC": 21,
+          "restriction": null,
+          "year": "early"
+        },
+        {
+          "armor": "Sappenpanzer",
+          "category": "heavy",
+          "type": "tactical",
+          "equipmentBonus": 6,
+          "nonproficientBonus": 3,
+          "maxDexBonus": 1,
+          "armorPenalty": -5,
+          "speedAtBase30Feet": 20,
+          "weightPounds": 22,
+          "purchaseDC": 18,
+          "restriction": "Mil (+3)",
+          "year": 1917
+        },
+        {
+          "armor": "M12 armor vest",
+          "category": "heavy",
+          "type": "tactical",
+          "equipmentBonus": 6,
+          "nonproficientBonus": 3,
+          "maxDexBonus": 2,
+          "armorPenalty": -4,
+          "speedAtBase30Feet": 20,
+          "weightPounds": 12,
+          "purchaseDC": 20,
+          "restriction": "Mil (+3)",
+          "year": 1945
+        }
+      ],
+      "notes": [
+        "The table shows several distinct year values plus the literal label early. It labels the zero penalty for Buff coat as -0."
+      ]
+    },
+    {
+      "id": "past.armor.buff-coat",
+      "name": "Buff coat",
+      "kind": "armor",
+      "source": {
+        "section": "Table 2-11: Armor",
+        "pdfPages": [
+          28
+        ],
+        "printedPages": [
+          27
+        ]
+      },
+      "category": "light",
+      "type": "archaic",
+      "stats": {
+        "equipmentBonus": 1,
+        "nonproficientBonus": 1,
+        "maxDexBonus": 8,
+        "armorPenalty": 0,
+        "speedAtBase30Feet": 30,
+        "weightPounds": 5,
+        "purchaseDC": 11,
+        "restriction": null
+      },
+      "year": "early",
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "ref": "item.equipped"
+      }
+    },
+    {
+      "id": "past.armor.studded-leather",
+      "name": "Studded leather",
+      "kind": "armor",
+      "source": {
+        "section": "Table 2-11: Armor",
+        "pdfPages": [
+          28
+        ],
+        "printedPages": [
+          27
+        ]
+      },
+      "category": "light",
+      "type": "archaic",
+      "stats": {
+        "equipmentBonus": 3,
+        "nonproficientBonus": 1,
+        "maxDexBonus": 5,
+        "armorPenalty": -1,
+        "speedAtBase30Feet": 30,
+        "weightPounds": 20,
+        "purchaseDC": 13,
+        "restriction": null
+      },
+      "year": "early",
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "ref": "item.equipped"
+      }
+    },
+    {
+      "id": "past.armor.chemico-body-armor",
+      "name": "Chemico body armor",
+      "kind": "armor",
+      "source": {
+        "section": "Table 2-11: Armor",
+        "pdfPages": [
+          28
+        ],
+        "printedPages": [
+          27
+        ]
+      },
+      "category": "light",
+      "type": "tactical",
+      "stats": {
+        "equipmentBonus": 3,
+        "nonproficientBonus": 1,
+        "maxDexBonus": 4,
+        "armorPenalty": -3,
+        "speedAtBase30Feet": 30,
+        "weightPounds": 6,
+        "purchaseDC": 16,
+        "restriction": null
+      },
+      "year": 1917,
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "ref": "item.equipped"
+      }
+    },
+    {
+      "id": "past.armor.breastplate",
+      "name": "Breastplate",
+      "kind": "armor",
+      "source": {
+        "section": "Table 2-11: Armor",
+        "pdfPages": [
+          28
+        ],
+        "printedPages": [
+          27
+        ]
+      },
+      "category": "medium",
+      "type": "archaic",
+      "stats": {
+        "equipmentBonus": 5,
+        "nonproficientBonus": 2,
+        "maxDexBonus": 3,
+        "armorPenalty": -4,
+        "speedAtBase30Feet": 20,
+        "weightPounds": 30,
+        "purchaseDC": 19,
+        "restriction": null
+      },
+      "year": "early",
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "ref": "item.equipped"
+      }
+    },
+    {
+      "id": "past.armor.eob-body-armor",
+      "name": "EOB body armor",
+      "kind": "armor",
+      "source": {
+        "section": "Table 2-11: Armor",
+        "pdfPages": [
+          28
+        ],
+        "printedPages": [
+          27
+        ]
+      },
+      "category": "medium",
+      "type": "tactical",
+      "stats": {
+        "equipmentBonus": 4,
+        "nonproficientBonus": 2,
+        "maxDexBonus": 3,
+        "armorPenalty": -4,
+        "speedAtBase30Feet": 20,
+        "weightPounds": 10,
+        "purchaseDC": 18,
+        "restriction": {
+          "rating": "military",
+          "blackMarketDCModifier": 3
+        }
+      },
+      "year": 1917,
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "ref": "item.equipped"
+      },
+      "purchaseEffects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": {
+            "ref": "item.stats.restriction.blackMarketDCModifier"
+          },
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "op": "present",
+                "args": [
+                  {
+                    "ref": "item.stats.restriction"
+                  }
+                ]
+              },
+              {
+                "ref": "purchase.blackMarket"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "past.armor.three-quarter-plate",
+      "name": "Three-quarter plate",
+      "kind": "armor",
+      "source": {
+        "section": "Table 2-11: Armor",
+        "pdfPages": [
+          28
+        ],
+        "printedPages": [
+          27
+        ]
+      },
+      "category": "heavy",
+      "type": "archaic",
+      "stats": {
+        "equipmentBonus": 7,
+        "nonproficientBonus": 3,
+        "maxDexBonus": 1,
+        "armorPenalty": -6,
+        "speedAtBase30Feet": 20,
+        "weightPounds": 45,
+        "purchaseDC": 21,
+        "restriction": null
+      },
+      "year": "early",
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "ref": "item.equipped"
+      }
+    },
+    {
+      "id": "past.armor.sappenpanzer",
+      "name": "Sappenpanzer",
+      "kind": "armor",
+      "source": {
+        "section": "Table 2-11: Armor",
+        "pdfPages": [
+          28
+        ],
+        "printedPages": [
+          27
+        ]
+      },
+      "category": "heavy",
+      "type": "tactical",
+      "stats": {
+        "equipmentBonus": 6,
+        "nonproficientBonus": 3,
+        "maxDexBonus": 1,
+        "armorPenalty": -5,
+        "speedAtBase30Feet": 20,
+        "weightPounds": 22,
+        "purchaseDC": 18,
+        "restriction": {
+          "rating": "military",
+          "blackMarketDCModifier": 3
+        }
+      },
+      "year": 1917,
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "ref": "item.equipped"
+      },
+      "purchaseEffects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": {
+            "ref": "item.stats.restriction.blackMarketDCModifier"
+          },
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "op": "present",
+                "args": [
+                  {
+                    "ref": "item.stats.restriction"
+                  }
+                ]
+              },
+              {
+                "ref": "purchase.blackMarket"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "past.armor.m12-armor-vest",
+      "name": "M12 armor vest",
+      "kind": "armor",
+      "source": {
+        "section": "Table 2-11: Armor",
+        "pdfPages": [
+          28
+        ],
+        "printedPages": [
+          27
+        ]
+      },
+      "category": "heavy",
+      "type": "tactical",
+      "stats": {
+        "equipmentBonus": 6,
+        "nonproficientBonus": 3,
+        "maxDexBonus": 2,
+        "armorPenalty": -4,
+        "speedAtBase30Feet": 20,
+        "weightPounds": 12,
+        "purchaseDC": 20,
+        "restriction": {
+          "rating": "military",
+          "blackMarketDCModifier": 3
+        }
+      },
+      "year": 1945,
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "ref": "item.equipped"
+      },
+      "purchaseEffects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": {
+            "ref": "item.stats.restriction.blackMarketDCModifier"
+          },
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "op": "present",
+                "args": [
+                  {
+                    "ref": "item.stats.restriction"
+                  }
+                ]
+              },
+              {
+                "ref": "purchase.blackMarket"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1945 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "PDF pages 181–184: Field Medic and Investigator. Complete 10-level tables, class entry metadata and features. Ends immediately before Personality on PDF 184."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.table.field-medic-progression",
+      "name": "Table 6-9: The Field Medic",
+      "kind": "table",
+      "source": {
+        "section": "Table 6-9: The Field Medic",
+        "pdfPages": [
+          182
+        ],
+        "printedPages": [
+          181
+        ]
+      },
+      "columns": [
+        "level",
+        "baseAttack",
+        "fortitude",
+        "reflex",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "baseAttack": 0,
+          "fortitude": 2,
+          "reflex": 0,
+          "will": 1,
+          "special": "Medical specialist +1",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 2,
+          "baseAttack": 1,
+          "fortitude": 3,
+          "reflex": 0,
+          "will": 2,
+          "special": "Expert healer",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 3,
+          "baseAttack": 1,
+          "fortitude": 3,
+          "reflex": 1,
+          "will": 2,
+          "special": "Bonus feat",
+          "defense": 2,
+          "reputation": 1
+        },
+        {
+          "level": 4,
+          "baseAttack": 2,
+          "fortitude": 4,
+          "reflex": 1,
+          "will": 2,
+          "special": "Medical mastery",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 5,
+          "baseAttack": 2,
+          "fortitude": 4,
+          "reflex": 1,
+          "will": 3,
+          "special": "Medical specialist +2",
+          "defense": 3,
+          "reputation": 2
+        },
+        {
+          "level": 6,
+          "baseAttack": 3,
+          "fortitude": 5,
+          "reflex": 2,
+          "will": 3,
+          "special": "Bonus feat",
+          "defense": 3,
+          "reputation": 2
+        },
+        {
+          "level": 7,
+          "baseAttack": 3,
+          "fortitude": 5,
+          "reflex": 2,
+          "will": 4,
+          "special": "Minor medical miracle",
+          "defense": 4,
+          "reputation": 3
+        },
+        {
+          "level": 8,
+          "baseAttack": 4,
+          "fortitude": 6,
+          "reflex": 2,
+          "will": 4,
+          "special": "Medical specialist +3",
+          "defense": 4,
+          "reputation": 3
+        },
+        {
+          "level": 9,
+          "baseAttack": 4,
+          "fortitude": 6,
+          "reflex": 3,
+          "will": 4,
+          "special": "Bonus feat",
+          "defense": 5,
+          "reputation": 3
+        },
+        {
+          "level": 10,
+          "baseAttack": 5,
+          "fortitude": 7,
+          "reflex": 3,
+          "will": 5,
+          "special": "Medical miracle",
+          "defense": 5,
+          "reputation": 4
+        }
+      ]
+    },
+    {
+      "id": "core.rule.field-medic-medical-specialist",
+      "name": "Medical Specialist",
+      "kind": "rule",
+      "source": {
+        "section": "Medical Specialist",
+        "pdfPages": [
+          182
+        ],
+        "printedPages": [
+          181
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.treat-injury.check",
+          "value": {
+            "op": "if",
+            "args": [
+              {
+                "op": "gte",
+                "args": [
+                  {
+                    "ref": "class.field-medic.level"
+                  },
+                  8
+                ]
+              },
+              3,
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "gte",
+                    "args": [
+                      {
+                        "ref": "class.field-medic.level"
+                      },
+                      5
+                    ]
+                  },
+                  2,
+                  1
+                ]
+              }
+            ]
+          },
+          "bonusType": "competence",
+          "stacking": "highest"
+        }
+      ],
+      "rulesText": "Gain a competence bonus on Treat Injury checks. It is +1 at Field Medic 1, +2 at 5, and +3 at 8.",
+      "minimumClassLevel": 1
+    },
+    {
+      "id": "core.rule.field-medic-expert-healer",
+      "name": "Expert Healer",
+      "kind": "rule",
+      "source": {
+        "section": "Expert Healer",
+        "pdfPages": [
+          182
+        ],
+        "printedPages": [
+          181
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "healing.hitPoints",
+          "value": {
+            "ref": "class.field-medic.level"
+          },
+          "scope": {
+            "skill": "treat-injury",
+            "result": "success",
+            "kit": [
+              "medical",
+              "surgery"
+            ]
+          }
+        }
+      ],
+      "rulesText": "From Field Medic 2, a successful Treat Injury use to restore HP with a medical kit or surgery kit restores extra HP equal to Field Medic class level. The usual base is 1d4 for the medical kit or 1d6 per patient character level for surgery.",
+      "minimumClassLevel": 2
+    },
+    {
+      "id": "core.rule.field-medic-medical-mastery",
+      "name": "Medical Mastery",
+      "kind": "rule",
+      "source": {
+        "section": "Medical Mastery",
+        "pdfPages": [
+          182
+        ],
+        "printedPages": [
+          181
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "skill.treat-injury.take10AllowedUnderStress",
+          "value": true
+        }
+      ],
+      "rulesText": "At Field Medic 4, take 10 on Treat Injury even when stress or distraction would normally prevent it.",
+      "minimumClassLevel": 4
+    },
+    {
+      "id": "core.rule.field-medic-minor-medical-miracle",
+      "name": "Minor Medical Miracle",
+      "kind": "rule",
+      "source": {
+        "section": "Minor Medical Miracle",
+        "pdfPages": [
+          182
+        ],
+        "printedPages": [
+          181
+        ]
+      },
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.actions",
+          "value": "minor-medical-miracle"
+        }
+      ],
+      "rulesText": "At Field Medic 7, provide aid to a character at −10 HP or below within three rounds of death. Roll Treat Injury DC 30 without taking 10 or 20. On success the patient rolls Fortitude DC 15, stabilizing at 0 HP on success. Either failure means the character cannot be saved.",
+      "minimumClassLevel": 7,
+      "outcome": {
+        "maxTargetHP": -10,
+        "deathWindowRounds": 3,
+        "skill": "treat-injury",
+        "skillDC": 30,
+        "take10": false,
+        "take20": false,
+        "save": "fortitude",
+        "saveDC": 15,
+        "success": {
+          "hitPoints": 0,
+          "stable": true
+        },
+        "failure": "cannot-save"
+      }
+    },
+    {
+      "id": "core.rule.field-medic-medical-miracle",
+      "name": "Medical Miracle",
+      "kind": "rule",
+      "source": {
+        "section": "Medical Miracle",
+        "pdfPages": [
+          182
+        ],
+        "printedPages": [
+          181
+        ]
+      },
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.actions",
+          "value": "medical-miracle"
+        }
+      ],
+      "rulesText": "At Field Medic 10, provide aid to a character at −10 HP or below within three minutes of death. Roll Treat Injury DC 40 without taking 10 or 20. On success the patient rolls Fortitude DC 20, stabilizing with 1d6 HP on success. Either failure means the character cannot be restored.",
+      "minimumClassLevel": 10,
+      "outcome": {
+        "maxTargetHP": -10,
+        "deathWindowMinutes": 3,
+        "skill": "treat-injury",
+        "skillDC": 40,
+        "take10": false,
+        "take20": false,
+        "save": "fortitude",
+        "saveDC": 20,
+        "success": {
+          "hitPoints": {
+            "op": "roll",
+            "args": [
+              "1d6"
+            ]
+          },
+          "stable": true
+        },
+        "failure": "cannot-restore"
+      }
+    },
+    {
+      "id": "core.class.field-medic",
+      "name": "Field Medic",
+      "kind": "class",
+      "source": {
+        "section": "Field Medic",
+        "pdfPages": [
+          181,
+          182
+        ],
+        "printedPages": [
+          180,
+          181
+        ]
+      },
+      "classification": "advanced",
+      "hitDie": "1d8",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              2
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.treat-injury.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.spot.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "surgery"
+            ]
+          }
+        ]
+      },
+      "prerequisitesAt": "before-class-level-acquisition",
+      "classSkills": [
+        "computer-use",
+        "concentration",
+        "craft.pharmaceutical",
+        "diplomacy",
+        "drive",
+        "knowledge.behavioral-sciences",
+        "knowledge.current-events",
+        "knowledge.earth-and-life-sciences",
+        "knowledge.popular-culture",
+        "knowledge.technology",
+        "listen",
+        "pilot",
+        "profession",
+        "read-write-language.*",
+        "research",
+        "speak-language.*",
+        "spot",
+        "treat-injury"
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.field-medic-medical-specialist"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.field-medic-expert-healer"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "grantsFeature": null
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.field-medic-medical-mastery"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.field-medic-medical-specialist"
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "grantsFeature": null
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.field-medic-minor-medical-miracle"
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.field-medic-medical-specialist"
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "grantsFeature": null
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 4,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.field-medic-medical-miracle"
+          }
+        ]
+      },
+      "progressionTable": "core.table.field-medic-progression",
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d8"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  5,
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "bonus-feat": {
+          "count": 1,
+          "requiresPrerequisites": true,
+          "options": [
+            "armor-proficiency-light",
+            "armor-proficiency-medium",
+            "cautious",
+            "defensive-martial-arts",
+            "dodge",
+            "educated",
+            "improved-initiative",
+            "medical-expert",
+            "personal-firearms-proficiency",
+            "surface-vehicle-operation",
+            "vehicle-expert"
+          ]
+        }
+      },
+      "notes": [
+        "The class entry prints Concentrate (Con). Use the Core skill Concentration."
+      ]
+    },
+    {
+      "id": "core.table.investigator-progression",
+      "name": "Table 6-10: The Investigator",
+      "kind": "table",
+      "source": {
+        "section": "Table 6-10: The Investigator",
+        "pdfPages": [
+          183
+        ],
+        "printedPages": [
+          182
+        ]
+      },
+      "columns": [
+        "level",
+        "baseAttack",
+        "fortitude",
+        "reflex",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "baseAttack": 0,
+          "fortitude": 0,
+          "reflex": 1,
+          "will": 1,
+          "special": "Profile",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 2,
+          "baseAttack": 1,
+          "fortitude": 0,
+          "reflex": 2,
+          "will": 2,
+          "special": "Contact, low-level",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 3,
+          "baseAttack": 2,
+          "fortitude": 1,
+          "reflex": 2,
+          "will": 2,
+          "special": "Bonus feat",
+          "defense": 2,
+          "reputation": 1
+        },
+        {
+          "level": 4,
+          "baseAttack": 3,
+          "fortitude": 1,
+          "reflex": 2,
+          "will": 2,
+          "special": "Nonlethal force",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 5,
+          "baseAttack": 3,
+          "fortitude": 1,
+          "reflex": 3,
+          "will": 3,
+          "special": "Contact, mid-level",
+          "defense": 3,
+          "reputation": 2
+        },
+        {
+          "level": 6,
+          "baseAttack": 4,
+          "fortitude": 2,
+          "reflex": 3,
+          "will": 3,
+          "special": "Bonus feat",
+          "defense": 3,
+          "reputation": 2
+        },
+        {
+          "level": 7,
+          "baseAttack": 5,
+          "fortitude": 2,
+          "reflex": 4,
+          "will": 4,
+          "special": "Discern lie",
+          "defense": 4,
+          "reputation": 3
+        },
+        {
+          "level": 8,
+          "baseAttack": 6,
+          "fortitude": 2,
+          "reflex": 4,
+          "will": 4,
+          "special": "Contact, high-level",
+          "defense": 4,
+          "reputation": 3
+        },
+        {
+          "level": 9,
+          "baseAttack": 6,
+          "fortitude": 3,
+          "reflex": 4,
+          "will": 4,
+          "special": "Bonus feat",
+          "defense": 5,
+          "reputation": 3
+        },
+        {
+          "level": 10,
+          "baseAttack": 7,
+          "fortitude": 3,
+          "reflex": 5,
+          "will": 5,
+          "special": "Sixth sense",
+          "defense": 5,
+          "reputation": 4
+        }
+      ]
+    },
+    {
+      "id": "core.rule.investigator-profile",
+      "name": "Profile",
+      "kind": "rule",
+      "source": {
+        "section": "Profile",
+        "pdfPages": [
+          183,
+          184
+        ],
+        "printedPages": [
+          182,
+          183
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "bonusType": "circumstance",
+          "scope": {
+            "purposes": [
+              "uncover-additional-evidence",
+              "locate-and-capture-profiled-suspect"
+            ]
+          },
+          "when": {
+            "ref": "profile.expandedSuccessfully"
+          }
+        }
+      ],
+      "rulesText": "Question witnesses and roll Gather Information DC 15 to assemble appearance, distinguishing marks and visible mannerisms as the witnesses saw them. This check costs no money. Roll Investigate DC 15 on connected evidence or the scene to extend the profile to the suspect’s methods. Success grants +2 circumstance on checks to uncover further evidence or locate and capture that suspect.",
+      "minimumClassLevel": 1,
+      "checks": [
+        {
+          "skill": "gather-information",
+          "dc": 15,
+          "moneyChangesHands": false
+        },
+        {
+          "skill": "investigate",
+          "dc": 15,
+          "requires": "scene-or-linked-evidence"
+        }
+      ]
+    },
+    {
+      "id": "core.rule.investigator-contact",
+      "name": "Contact",
+      "kind": "rule",
+      "source": {
+        "section": "Contact",
+        "pdfPages": [
+          184
+        ],
+        "printedPages": [
+          183
+        ]
+      },
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.contacts",
+          "value": {
+            "ref": "advancement.contactTier"
+          }
+        }
+      ],
+      "rulesText": "Gain a low-level contact at Investigator 2, a mid-level contact at 5 and a high-level contact at 8. The player can suggest a contact, and the GM creates an ordinary supporting character who can provide information or perform a service such as a skill check. A contact will not accompany a mission or risk their life. Call each individual contact no more than once a week. Professionals often ask for a later favor. Underworld and street contacts usually ask for payment at Wealth DC 10, 15 or 20 by tier. Experts normally charge Wealth DC 10 plus their ranks in the relevant skill.",
+      "selectionLevels": {
+        "2": "low",
+        "5": "mid",
+        "8": "high"
+      },
+      "usage": {
+        "maxPerContactPerWeek": 1,
+        "ordinarySupportingCharacter": true,
+        "canAccompanyMission": false,
+        "willRiskLife": false
+      },
+      "compensation": {
+        "professional": "favor",
+        "streetOrUnderworldDC": {
+          "low": 10,
+          "mid": 15,
+          "high": 20
+        },
+        "skilledExpertDC": {
+          "op": "sum",
+          "args": [
+            10,
+            {
+              "ref": "contact.relevantSkillRanks"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "core.rule.investigator-nonlethal-force",
+      "name": "Nonlethal Force",
+      "kind": "rule",
+      "source": {
+        "section": "Nonlethal Force",
+        "pdfPages": [
+          184
+        ],
+        "printedPages": [
+          183
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.nonlethalConversionPenalty",
+          "value": 0,
+          "scope": {
+            "conversion": "lethal-to-nonlethal"
+          }
+        }
+      ],
+      "rulesText": "From Investigator 4, choose to deal nonlethal damage with a normally lethal weapon without the normal −4 attack penalty. The description says “a weapon,” while the base conversion rule describes melee weapons and ranged weapons used as improvised melee. The JSON removes the penalty without assigning a new ranged damage type.",
+      "minimumClassLevel": 4,
+      "manualResolution": [
+        {
+          "condition": "Apply Nonlethal Force to an ordinarily lethal ranged attack",
+          "reason": "The class entry leaves weapon type unrestricted, while the ordinary conversion rule limits the conversion. Determine applicability before changing the attack damage type."
+        }
+      ]
+    },
+    {
+      "id": "core.rule.investigator-discern-lie",
+      "name": "Discern Lie",
+      "kind": "rule",
+      "source": {
+        "section": "Discern Lie",
+        "pdfPages": [
+          184
+        ],
+        "printedPages": [
+          183
+        ]
+      },
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.actions",
+          "value": "discern-lie"
+        }
+      ],
+      "rulesText": "At Investigator 7, see and hear the subject without necessarily understanding their language. Roll Sense Motive against the greater of the subject’s Bluff result or DC 10. On success, identify a deliberate, knowing falsehood. The ability does not establish the underlying truth or expose unintentional inaccuracies and omissions.",
+      "minimumClassLevel": 7,
+      "check": {
+        "skill": "sense-motive",
+        "dc": {
+          "op": "max",
+          "args": [
+            10,
+            {
+              "ref": "subject.bluff.result"
+            }
+          ]
+        },
+        "requiresSight": true,
+        "requiresHearing": true,
+        "requiresLanguageUnderstanding": false,
+        "detects": "knowing-and-deliberate-lie"
+      }
+    },
+    {
+      "id": "core.rule.investigator-sixth-sense",
+      "name": "Sixth Sense",
+      "kind": "rule",
+      "source": {
+        "section": "Sixth Sense",
+        "pdfPages": [
+          184
+        ],
+        "printedPages": [
+          183
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "action-points.roll.d6Count",
+          "value": 1,
+          "scope": {
+            "skills": [
+              "gather-information",
+              "investigate",
+              "listen",
+              "research",
+              "search",
+              "spot"
+            ]
+          },
+          "when": {
+            "ref": "actionPoints.spentToImproveSkillCheck"
+          }
+        }
+      ],
+      "rulesText": "At Investigator 10, when an action point improves Gather Information, Investigate, Listen, Research, Search or Spot, add one d6 to the action-point roll pool. The book’s example raises 3d6 to 4d6.",
+      "minimumClassLevel": 10
+    },
+    {
+      "id": "core.class.investigator",
+      "name": "Investigator",
+      "kind": "class",
+      "source": {
+        "section": "Investigator",
+        "pdfPages": [
+          182,
+          183,
+          184
+        ],
+        "printedPages": [
+          181,
+          182,
+          183
+        ]
+      },
+      "classification": "advanced",
+      "hitDie": "1d6",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              2
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.investigate.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.listen.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.sense-motive.ranks"
+              },
+              6
+            ]
+          }
+        ]
+      },
+      "prerequisitesAt": "before-class-level-acquisition",
+      "classSkills": [
+        "bluff",
+        "computer-use",
+        "disable-device",
+        "drive",
+        "forgery",
+        "gather-information",
+        "intimidate",
+        "investigate",
+        "knowledge.behavioral-sciences",
+        "knowledge.civics",
+        "knowledge.current-events",
+        "knowledge.streetwise",
+        "listen",
+        "profession",
+        "read-write-language.*",
+        "research",
+        "search",
+        "sense-motive",
+        "speak-language.*",
+        "spot"
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.investigator-profile"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.investigator-contact"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "grantsFeature": null
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.investigator-nonlethal-force"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.investigator-contact"
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "grantsFeature": null
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.investigator-discern-lie"
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.investigator-contact"
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "grantsFeature": null
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              7
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 4,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "grantsFeature": "core.rule.investigator-sixth-sense"
+          }
+        ]
+      },
+      "progressionTable": "core.table.investigator-progression",
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d6"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  5,
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "bonus-feat": {
+          "count": 1,
+          "requiresPrerequisites": true,
+          "options": [
+            "advanced-firearms-proficiency",
+            "armor-proficiency-light",
+            "armor-proficiency-medium",
+            "brawl",
+            "defensive-martial-arts",
+            "dodge",
+            "double-tap",
+            "educated",
+            "knockout-punch",
+            "personal-firearms-proficiency",
+            "point-blank-shot"
+          ]
+        }
+      },
+      "notes": [
+        "The source class list prints Disable Device (Dex); Table 2-4 and the skill description use Intelligence. The JSON supplies class-skill membership without overriding the global ability."
+      ]
+    }
+  ]
+}

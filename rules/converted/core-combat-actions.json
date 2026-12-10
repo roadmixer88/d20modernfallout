@@ -1,0 +1,608 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Core PDF pages 135–138. Table 5-2 with all notes, companion prose, and selected discrepancies and common action modifiers. The full attack discussion continues on PDF page 139."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.table.actions-in-combat",
+      "kind": "table",
+      "name": "Table 5-2: Actions in Combat",
+      "source": {
+        "section": "Table 5-2: Actions in Combat",
+        "pdfPages": [
+          136
+        ],
+        "printedPages": [
+          135
+        ]
+      },
+      "columns": [
+        "actionType",
+        "action",
+        "provokes",
+        "footnotes"
+      ],
+      "rows": [
+        {
+          "actionType": "attack",
+          "action": "Attack (melee)",
+          "provokes": "No",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "attack",
+          "action": "Attack (ranged)",
+          "provokes": "Yes",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "attack",
+          "action": "Attack (unarmed)",
+          "provokes": "Yes",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "attack",
+          "action": "Attack (aid another)",
+          "provokes": "No",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "attack",
+          "action": "Bull rush (attack)",
+          "provokes": "No",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "attack",
+          "action": "Escape a grapple",
+          "provokes": "No",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "attack",
+          "action": "Feint",
+          "provokes": "No",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "attack",
+          "action": "Ready (triggers an attack action)",
+          "provokes": "No",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "attack",
+          "action": "Make a dying character stable",
+          "provokes": "Yes",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "attack",
+          "action": "Attack a weapon",
+          "provokes": "Yes",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "attack",
+          "action": "Attack an object",
+          "provokes": "Maybe",
+          "footnotes": [
+            1,
+            2
+          ]
+        },
+        {
+          "actionType": "attack",
+          "action": "Total defense",
+          "provokes": "No",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "attack",
+          "action": "Use a skill that takes an attack action",
+          "provokes": "Usually",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "move",
+          "action": "Move your speed",
+          "provokes": "Yes",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "move",
+          "action": "Use a piece of equipment",
+          "provokes": "No",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "move",
+          "action": "Climb (one-quarter your speed)",
+          "provokes": "No",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "move",
+          "action": "Climb, accelerated (one-half your speed)",
+          "provokes": "No",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "move",
+          "action": "Crawl",
+          "provokes": "No",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "move",
+          "action": "Draw a weapon",
+          "provokes": "No",
+          "footnotes": [
+            1,
+            3
+          ]
+        },
+        {
+          "actionType": "move",
+          "action": "Holster a weapon",
+          "provokes": "Yes",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "move",
+          "action": "Move a heavy object",
+          "provokes": "Yes",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "move",
+          "action": "Open a door",
+          "provokes": "No",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "move",
+          "action": "Pick up an object",
+          "provokes": "Yes",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "move",
+          "action": "Reload a firearm with a box magazine or speed loader",
+          "provokes": "Yes",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "move",
+          "action": "Retrieve a stored object",
+          "provokes": "Yes",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "move",
+          "action": "Stand up from prone, sitting, or kneeling",
+          "provokes": "No",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "move",
+          "action": "Start/complete full-round action",
+          "provokes": "Varies",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "move",
+          "action": "Swim",
+          "provokes": "No",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "move",
+          "action": "Use a skill that takes a move action",
+          "provokes": "Usually",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "full-round",
+          "action": "Bull rush (charge)",
+          "provokes": "No",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "full-round",
+          "action": "Charge",
+          "provokes": "No",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "full-round",
+          "action": "Coup de grace",
+          "provokes": "Yes",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "full-round",
+          "action": "Full attack",
+          "provokes": "No",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "full-round",
+          "action": "Overrun (charge)",
+          "provokes": "No",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "full-round",
+          "action": "Run",
+          "provokes": "Yes",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "full-round",
+          "action": "Withdraw",
+          "provokes": "No",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "full-round",
+          "action": "Extinguish flames",
+          "provokes": "No",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "full-round",
+          "action": "Use a skill that takes a full round",
+          "provokes": "Usually",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "full-round",
+          "action": "Reload a firearm with an internal magazine",
+          "provokes": "Yes",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "free",
+          "action": "Drop an object",
+          "provokes": "No",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "free",
+          "action": "Drop to prone, sitting, or kneeling",
+          "provokes": "No",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "free",
+          "action": "Speak",
+          "provokes": "No",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "varies",
+          "action": "Disarm",
+          "provokes": "Yes",
+          "footnotes": [
+            1,
+            4
+          ]
+        },
+        {
+          "actionType": "varies",
+          "action": "Grapple",
+          "provokes": "Yes",
+          "footnotes": [
+            1,
+            4
+          ]
+        },
+        {
+          "actionType": "varies",
+          "action": "Load a weapon",
+          "provokes": "Yes",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "varies",
+          "action": "Trip an opponent",
+          "provokes": "No",
+          "footnotes": [
+            1,
+            4
+          ]
+        },
+        {
+          "actionType": "varies",
+          "action": "Use a feat",
+          "provokes": "Varies",
+          "footnotes": [
+            1,
+            5
+          ]
+        },
+        {
+          "actionType": "none",
+          "action": "Delay",
+          "provokes": "No",
+          "footnotes": [
+            1
+          ]
+        },
+        {
+          "actionType": "none",
+          "action": "5-foot step",
+          "provokes": "No",
+          "footnotes": [
+            1
+          ]
+        }
+      ],
+      "notes": [
+        "Leaving a threatened square usually provokes separately. This column lists provocation from the action itself.",
+        "Attacking an object provokes if a creature holds, carries or wears it.",
+        "At BAB +1 or higher a character can draw as part of a regular move. Two-Weapon Fighting allows drawing two light or one-handed weapons in the time for one.",
+        "These special attacks replace a melee attack. Use them in an attack or charge, as one or more attacks in a full attack, or in place of an attack of opportunity where applicable.",
+        "Consult the individual feat.",
+        "The printed standing-up row says No. The dedicated Standing Up paragraph on PDF page 138 says standing up from prone provokes. Retain the row as printed and apply the specific text to standing from prone."
+      ]
+    },
+    {
+      "id": "core.action.fight-defensively",
+      "kind": "action",
+      "name": "Fighting Defensively",
+      "source": {
+        "section": "Fighting Defensively",
+        "pdfPages": [
+          136,
+          138
+        ],
+        "printedPages": [
+          135,
+          137
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.total",
+          "value": -4
+        },
+        {
+          "op": "add",
+          "target": "defense.total",
+          "value": 2,
+          "bonusType": "dodge"
+        }
+      ],
+      "duration": "one round",
+      "availableWith": [
+        "melee attack",
+        "ranged attack",
+        "full attack"
+      ]
+    },
+    {
+      "id": "core.action.total-defense",
+      "kind": "action",
+      "name": "Total Defense",
+      "source": {
+        "section": "Total Defense",
+        "pdfPages": [
+          138
+        ],
+        "printedPages": [
+          137
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.total",
+          "value": 4,
+          "bonusType": "dodge"
+        }
+      ],
+      "duration": "one round, beginning at the start of the action",
+      "cost": "attack action"
+    },
+    {
+      "id": "core.action.stand-from-prone",
+      "kind": "action",
+      "name": "Standing Up from Prone",
+      "source": {
+        "section": "Standing Up from Prone",
+        "pdfPages": [
+          138
+        ],
+        "printedPages": [
+          137
+        ]
+      },
+      "effects": [],
+      "cost": "move action",
+      "provokesAttackOfOpportunity": true
+    },
+    {
+      "id": "core.action.unarmed-strike-default",
+      "kind": "action",
+      "name": "Unarmed Attacks",
+      "source": {
+        "section": "Unarmed Attacks",
+        "pdfPages": [
+          136,
+          137
+        ],
+        "printedPages": [
+          135,
+          136
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.total",
+          "value": -4,
+          "when": {
+            "ref": "attack.defaultUnarmedStrikeMadeLethal"
+          }
+        }
+      ],
+      "normalMediumDamage": "1d3 + Strength modifier",
+      "normalDamageType": "nonlethal",
+      "notes": [
+        "A default unarmed attack provokes only from the armed target. An attack that counts as armed uses the applicable exception."
+      ]
+    },
+    {
+      "id": "core.action.ranged-into-melee",
+      "kind": "action",
+      "name": "Shooting or Throwing into a Melee",
+      "source": {
+        "section": "Shooting or Throwing into a Melee",
+        "pdfPages": [
+          137
+        ],
+        "printedPages": [
+          136
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.total",
+          "value": -4,
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "ref": "target.engagedInMeleeWithAlly"
+              },
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "ref": "target.partAtLeastTenFeetFromNearestAlly"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.total",
+          "value": -4,
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "ref": "weapon.isLongarm"
+              },
+              {
+                "ref": "target.adjacent"
+              }
+            ]
+          }
+        }
+      ],
+      "notes": [
+        "An immobilized or unconscious creature is engaged only if actually being attacked. These are distinct situational penalties."
+      ]
+    }
+  ]
+}

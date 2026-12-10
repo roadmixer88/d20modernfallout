@@ -1,0 +1,7344 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Chapter Nine player options, campaign availability at PDF 287, 300, 314, and six advanced classes at physical PDF 291–296, 306–311, 319–326."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.class.shadow-slayer",
+      "kind": "class",
+      "name": "Shadow Slayer",
+      "source": {
+        "section": "Shadow Slayer",
+        "pdfPages": [
+          291,
+          292,
+          293
+        ],
+        "printedPages": [
+          290,
+          291,
+          292
+        ]
+      },
+      "hitDie": "1d8",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              3
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.archaic-weapons-proficiency"
+            ]
+          }
+        ]
+      },
+      "classSkills": [
+        "balance",
+        "climb",
+        "concentration",
+        "gather-information",
+        "intimidate",
+        "jump",
+        "knowledge.current-events",
+        "knowledge.popular-culture",
+        "knowledge.streetwise",
+        "listen",
+        "profession",
+        "read-write-language.*",
+        "sense-motive",
+        "speak-language.*",
+        "spot",
+        "tumble"
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              1
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.shadow-slayer-detect"
+            ]
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              2
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.shadow-slayer-immunity"
+            ]
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              3
+            ],
+            "featureChoice": "bonus-feat",
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": []
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              4
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.shadow-slayer-weapon"
+            ]
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              5
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.shadow-slayer-enemy"
+            ]
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              6
+            ],
+            "featureChoice": "bonus-feat",
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": []
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              7
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.shadow-slayer-enemy"
+            ]
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              8
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 8,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.shadow-slayer-fast-healing"
+            ]
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              9
+            ],
+            "featureChoice": "bonus-feat",
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 9,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": []
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              10
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 10,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.shadow-slayer-word"
+            ]
+          }
+        ]
+      },
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d8"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  3,
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "bonusFeat": {
+          "levels": [
+            3,
+            6,
+            9
+          ],
+          "options": [
+            "Acrobatic",
+            "Advanced Combat Martial Arts",
+            "Alertness",
+            "Cleave",
+            "Combat Reflexes",
+            "Defensive Martial Arts",
+            "Elusive Target",
+            "Exotic Melee Weapon Proficiency",
+            "Great Cleave",
+            "Power Attack",
+            "Unbalance Opponent"
+          ],
+          "requiresFeatPrerequisites": true
+        }
+      },
+      "notes": [
+        "Use this advanced class only when the campaign allows it."
+      ]
+    },
+    {
+      "id": "core.table.shadow-slayer-progression",
+      "kind": "table",
+      "name": "Table 9-1 · Shadow Slayer",
+      "source": {
+        "section": "Table 9-1 · Shadow Slayer",
+        "pdfPages": [
+          291
+        ],
+        "printedPages": [
+          290
+        ]
+      },
+      "columns": [
+        "level",
+        "bab",
+        "fort",
+        "ref",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "bab": 1,
+          "fort": 1,
+          "ref": 1,
+          "will": 1,
+          "special": "Detect Shadow",
+          "defense": 1,
+          "reputation": 0
+        },
+        {
+          "level": 2,
+          "bab": 2,
+          "fort": 2,
+          "ref": 2,
+          "will": 2,
+          "special": "Shadow immunity",
+          "defense": 1,
+          "reputation": 0
+        },
+        {
+          "level": 3,
+          "bab": 3,
+          "fort": 2,
+          "ref": 2,
+          "will": 2,
+          "special": "Bonus feat",
+          "defense": 2,
+          "reputation": 0
+        },
+        {
+          "level": 4,
+          "bab": 4,
+          "fort": 2,
+          "ref": 2,
+          "will": 2,
+          "special": "Slayer weapon",
+          "defense": 2,
+          "reputation": 0
+        },
+        {
+          "level": 5,
+          "bab": 5,
+          "fort": 3,
+          "ref": 3,
+          "will": 3,
+          "special": "Shadow enemy",
+          "defense": 3,
+          "reputation": 1
+        },
+        {
+          "level": 6,
+          "bab": 6,
+          "fort": 3,
+          "ref": 3,
+          "will": 3,
+          "special": "Bonus feat",
+          "defense": 3,
+          "reputation": 1
+        },
+        {
+          "level": 7,
+          "bab": 7,
+          "fort": 4,
+          "ref": 4,
+          "will": 4,
+          "special": "Shadow enemy",
+          "defense": 4,
+          "reputation": 1
+        },
+        {
+          "level": 8,
+          "bab": 8,
+          "fort": 4,
+          "ref": 4,
+          "will": 4,
+          "special": "Fast healing",
+          "defense": 4,
+          "reputation": 1
+        },
+        {
+          "level": 9,
+          "bab": 9,
+          "fort": 4,
+          "ref": 4,
+          "will": 4,
+          "special": "Bonus feat",
+          "defense": 5,
+          "reputation": 2
+        },
+        {
+          "level": 10,
+          "bab": 10,
+          "fort": 5,
+          "ref": 5,
+          "will": 5,
+          "special": "Word of slaying",
+          "defense": 5,
+          "reputation": 2
+        }
+      ]
+    },
+    {
+      "id": "core.table.shadow-aura-rating",
+      "kind": "table",
+      "name": "Shadow aura rating",
+      "source": {
+        "section": "Shadow aura rating",
+        "pdfPages": [
+          292
+        ],
+        "printedPages": [
+          291
+        ]
+      },
+      "columns": [
+        "source",
+        "rating"
+      ],
+      "rows": [
+        {
+          "source": "Outsider",
+          "rating": "Hit Dice"
+        },
+        {
+          "source": "Magic item or spell",
+          "rating": "Caster level × 1/2"
+        },
+        {
+          "source": "Aberration, construct, dragon, elemental, undead",
+          "rating": "HD × 1/2"
+        },
+        {
+          "source": "Other denizen of Shadow",
+          "rating": "HD × 1/5"
+        }
+      ]
+    },
+    {
+      "id": "core.table.shadow-aura-power",
+      "kind": "table",
+      "name": "Shadow aura power and persistence",
+      "source": {
+        "section": "Shadow aura power and persistence",
+        "pdfPages": [
+          292
+        ],
+        "printedPages": [
+          291
+        ]
+      },
+      "columns": [
+        "rating",
+        "power",
+        "persistence"
+      ],
+      "rows": [
+        {
+          "rating": "1 or lower",
+          "power": "Faint",
+          "persistence": "1d6 minutes"
+        },
+        {
+          "rating": "2–4",
+          "power": "Moderate",
+          "persistence": "1d6 × 10 minutes"
+        },
+        {
+          "rating": "5–10",
+          "power": "Strong",
+          "persistence": "1d6 hours"
+        },
+        {
+          "rating": "11 or higher",
+          "power": "Overwhelming",
+          "persistence": "1d6 days"
+        }
+      ]
+    },
+    {
+      "id": "core.rule.shadow-slayer-detect",
+      "kind": "rule",
+      "name": "Detect Shadow",
+      "source": {
+        "section": "Detect Shadow",
+        "pdfPages": [
+          291,
+          292
+        ],
+        "printedPages": [
+          290,
+          291
+        ]
+      },
+      "effects": [],
+      "activation": {
+        "action": "attack",
+        "requiresConcentration": true,
+        "durationRounds": {
+          "ref": "class.shadow-slayer.level"
+        },
+        "perDay": {
+          "ref": "class.shadow-slayer.level"
+        },
+        "rangeFeet": 30
+      },
+      "overwhelmingStun": {
+        "rounds": 1,
+        "minimumRating": {
+          "op": "multiply",
+          "args": [
+            2,
+            {
+              "ref": "character.level"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "core.table.shadow-enemy-choices",
+      "kind": "table",
+      "name": "Shadow Enemy choices",
+      "source": {
+        "section": "Shadow Enemy choices",
+        "pdfPages": [
+          293
+        ],
+        "printedPages": [
+          292
+        ]
+      },
+      "columns": [
+        "type",
+        "example"
+      ],
+      "rows": [
+        {
+          "type": "Aberration",
+          "example": "Illithid"
+        },
+        {
+          "type": "Construct",
+          "example": "Flesh golem"
+        },
+        {
+          "type": "Dragon",
+          "example": "Wyrm"
+        },
+        {
+          "type": "Elemental",
+          "example": "Invisible stalker"
+        },
+        {
+          "type": "Fey",
+          "example": "Tooth fairy"
+        },
+        {
+          "type": "Giant",
+          "example": "Ogre"
+        },
+        {
+          "type": "Humanoid (goblinoid)",
+          "example": "Goblin"
+        },
+        {
+          "type": "Humanoid (gnoll)",
+          "example": "Gnoll"
+        },
+        {
+          "type": "Humanoid (reptilian)",
+          "example": "Kobold"
+        },
+        {
+          "type": "Lycanthrope",
+          "example": "Werewolf"
+        },
+        {
+          "type": "Magical beast",
+          "example": "Displacer beast"
+        },
+        {
+          "type": "Monstrous humanoid",
+          "example": "Minotaur"
+        },
+        {
+          "type": "Outsider",
+          "example": "Fiend"
+        },
+        {
+          "type": "Undead",
+          "example": "Zombie"
+        }
+      ]
+    },
+    {
+      "id": "core.table.shadow-word-of-slaying",
+      "kind": "table",
+      "name": "Word of Slaying",
+      "source": {
+        "section": "Word of Slaying",
+        "pdfPages": [
+          293
+        ],
+        "printedPages": [
+          292
+        ]
+      },
+      "columns": [
+        "targetHitDice",
+        "effect",
+        "duration"
+      ],
+      "rows": [
+        {
+          "targetHitDice": "12 or more",
+          "effect": "Dazed",
+          "duration": "1d4 rounds"
+        },
+        {
+          "targetHitDice": "8–11",
+          "effect": "Stunned",
+          "duration": "2d4 rounds"
+        },
+        {
+          "targetHitDice": "4–7",
+          "effect": "Paralyzed",
+          "duration": "1d10 minutes"
+        },
+        {
+          "targetHitDice": "3 or less",
+          "effect": "Killed or destroyed",
+          "duration": "Instantaneous"
+        }
+      ]
+    },
+    {
+      "id": "core.rule.shadow-slayer-immunity",
+      "kind": "rule",
+      "name": "Shadow Immunity",
+      "source": {
+        "section": "Shadow Immunity",
+        "pdfPages": [
+          292
+        ],
+        "printedPages": [
+          291
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "damage.reduction",
+          "value": {
+            "op": "floor",
+            "args": [
+              {
+                "op": "divide",
+                "args": [
+                  {
+                    "ref": "class.shadow-slayer.level"
+                  },
+                  2
+                ]
+              }
+            ]
+          },
+          "when": {
+            "ref": "attack.isNaturalWeaponOfShadowDenizen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.rule.shadow-slayer-weapon",
+      "kind": "rule",
+      "name": "Slayer Weapon",
+      "source": {
+        "section": "Slayer Weapon",
+        "pdfPages": [
+          292,
+          293
+        ],
+        "printedPages": [
+          291,
+          292
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "weapon.damage",
+          "value": {
+            "op": "floor",
+            "args": [
+              {
+                "op": "divide",
+                "args": [
+                  {
+                    "ref": "class.shadow-slayer.level"
+                  },
+                  2
+                ]
+              }
+            ]
+          },
+          "bonusType": "enhancement"
+        }
+      ],
+      "activation": {
+        "action": "full-round",
+        "durationRounds": {
+          "ref": "class.shadow-slayer.level"
+        }
+      },
+      "scope": "Empowered melee weapon or unarmed strike used by the Slayer"
+    },
+    {
+      "id": "core.rule.shadow-slayer-enemy",
+      "kind": "rule",
+      "name": "Shadow Enemy",
+      "source": {
+        "section": "Shadow Enemy",
+        "pdfPages": [
+          293
+        ],
+        "printedPages": [
+          292
+        ]
+      },
+      "effects": [],
+      "selectionLevels": [
+        5,
+        7
+      ],
+      "appliesTo": [
+        "bluff",
+        "listen",
+        "search",
+        "sense-motive",
+        "spot",
+        "weapon.damage"
+      ],
+      "manualResolution": [
+        {
+          "condition": "Calculate favored-enemy bonus",
+          "reason": "Feature text starts at +2 and worked example at +1."
+        }
+      ]
+    },
+    {
+      "id": "core.rule.shadow-slayer-fast-healing",
+      "kind": "rule",
+      "name": "Fast Healing",
+      "source": {
+        "section": "Fast Healing",
+        "pdfPages": [
+          293
+        ],
+        "printedPages": [
+          292
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "hit-points.current",
+          "value": {
+            "op": "divide",
+            "args": [
+              {
+                "ref": "class.shadow-slayer.level"
+              },
+              2
+            ]
+          }
+        }
+      ],
+      "trigger": "every round",
+      "cap": "maximum HP"
+    },
+    {
+      "id": "core.rule.shadow-slayer-word",
+      "kind": "rule",
+      "name": "Word of Slaying",
+      "source": {
+        "section": "Word of Slaying",
+        "pdfPages": [
+          293
+        ],
+        "printedPages": [
+          292
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": -1
+        }
+      ],
+      "activation": {
+        "action": "attack",
+        "radiusFeet": 15
+      },
+      "tableRef": "core.table.shadow-word-of-slaying"
+    },
+    {
+      "id": "core.class.occultist",
+      "kind": "class",
+      "name": "Occultist",
+      "source": {
+        "section": "Occultist",
+        "pdfPages": [
+          293,
+          294,
+          295,
+          296
+        ],
+        "printedPages": [
+          292,
+          293,
+          294,
+          295
+        ]
+      },
+      "hitDie": "1d6",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.decipher-script.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.knowledge.arcane-lore.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.research.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.educated"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.studious"
+            ]
+          }
+        ]
+      },
+      "classSkills": [
+        "craft.visual-art",
+        "craft.writing",
+        "decipher-script",
+        "drive",
+        "escape-artist",
+        "forgery",
+        "investigate",
+        "knowledge.arcane-lore",
+        "knowledge.history",
+        "knowledge.theology-and-philosophy",
+        "profession",
+        "read-write-language.*",
+        "research",
+        "sleight-of-hand",
+        "speak-language.*",
+        "use-magic-device"
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.occultist-arcane-skills-and-resistance"
+            ]
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.occultist-scroll-research"
+            ]
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              1
+            ],
+            "featureChoice": "bonus-feat",
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": []
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              2
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.occultist-shadow-contact"
+            ]
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              2
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.occultist-bind-creature"
+            ]
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              3
+            ],
+            "featureChoice": "bonus-feat",
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": []
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              3
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.occultist-item-research"
+            ]
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              4
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.occultist-bind-creature"
+            ]
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              4
+            ],
+            "featureChoice": "bonus-feat",
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": []
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              5
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.occultist-banish"
+            ]
+          }
+        ]
+      },
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d6"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  5,
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "bonusFeat": {
+          "levels": [
+            3,
+            6,
+            9
+          ],
+          "options": [
+            "Alertness",
+            "Archaic Weapons Proficiency",
+            "Attentive",
+            "Confident",
+            "Defensive Martial Arts",
+            "Focused",
+            "Frightful Presence",
+            "Iron Will",
+            "Personal Firearms Proficiency",
+            "Point Blank Shot"
+          ],
+          "requiresFeatPrerequisites": true
+        }
+      },
+      "notes": [
+        "Use this advanced class only when the campaign allows it."
+      ]
+    },
+    {
+      "id": "core.table.occultist-progression",
+      "kind": "table",
+      "name": "Table 9-2 · Occultist",
+      "source": {
+        "section": "Table 9-2 · Occultist",
+        "pdfPages": [
+          294
+        ],
+        "printedPages": [
+          293
+        ]
+      },
+      "columns": [
+        "level",
+        "bab",
+        "fort",
+        "ref",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "bab": 0,
+          "fort": 0,
+          "ref": 0,
+          "will": 1,
+          "special": "Arcane skills, spell resistance",
+          "defense": 0,
+          "reputation": 0
+        },
+        {
+          "level": 2,
+          "bab": 1,
+          "fort": 0,
+          "ref": 0,
+          "will": 2,
+          "special": "Arcane research (scrolls)",
+          "defense": 1,
+          "reputation": 0
+        },
+        {
+          "level": 3,
+          "bab": 1,
+          "fort": 1,
+          "ref": 1,
+          "will": 2,
+          "special": "Bonus feat",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 4,
+          "bab": 2,
+          "fort": 1,
+          "ref": 1,
+          "will": 2,
+          "special": "Shadow contact",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 5,
+          "bab": 2,
+          "fort": 1,
+          "ref": 1,
+          "will": 3,
+          "special": "Bind Shadow creature",
+          "defense": 2,
+          "reputation": 1
+        },
+        {
+          "level": 6,
+          "bab": 3,
+          "fort": 2,
+          "ref": 2,
+          "will": 3,
+          "special": "Bonus feat",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 7,
+          "bab": 3,
+          "fort": 2,
+          "ref": 2,
+          "will": 4,
+          "special": "Arcane research (items)",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 8,
+          "bab": 4,
+          "fort": 2,
+          "ref": 2,
+          "will": 4,
+          "special": "Bind Shadow creature",
+          "defense": 3,
+          "reputation": 2
+        },
+        {
+          "level": 9,
+          "bab": 4,
+          "fort": 3,
+          "ref": 3,
+          "will": 4,
+          "special": "Bonus feat",
+          "defense": 3,
+          "reputation": 3
+        },
+        {
+          "level": 10,
+          "bab": 5,
+          "fort": 3,
+          "ref": 3,
+          "will": 5,
+          "special": "Banish",
+          "defense": 3,
+          "reputation": 3
+        }
+      ]
+    },
+    {
+      "id": "core.table.use-magic-device-dcs",
+      "kind": "table",
+      "name": "Use Magic Device DCs",
+      "source": {
+        "section": "Use Magic Device DCs",
+        "pdfPages": [
+          294
+        ],
+        "printedPages": [
+          293
+        ]
+      },
+      "columns": [
+        "task",
+        "dc"
+      ],
+      "rows": [
+        {
+          "task": "Activate blindly",
+          "dc": 25
+        },
+        {
+          "task": "Decipher written spell",
+          "dc": "25 + spell level"
+        },
+        {
+          "task": "Emulate class feature",
+          "dc": 20
+        },
+        {
+          "task": "Emulate ability score",
+          "dc": "See text"
+        },
+        {
+          "task": "Emulate allegiance",
+          "dc": 30
+        },
+        {
+          "task": "Use scroll",
+          "dc": "20 + caster level"
+        },
+        {
+          "task": "Use wand",
+          "dc": 20
+        }
+      ]
+    },
+    {
+      "id": "core.rule.occultist-arcane-skills-and-resistance",
+      "kind": "rule",
+      "name": "Occultist Arcane Skills and Spell Resistance",
+      "source": {
+        "section": "Occultist Arcane Skills and Spell Resistance",
+        "pdfPages": [
+          294,
+          295
+        ],
+        "printedPages": [
+          293,
+          294
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "resistance.spell",
+          "value": {
+            "op": "sum",
+            "args": [
+              5,
+              {
+                "ref": "class.occultist.level"
+              }
+            ]
+          }
+        }
+      ],
+      "canLowerResistance": true,
+      "appliesToOwnSpells": false
+    },
+    {
+      "id": "core.table.occultist-scrolls",
+      "kind": "table",
+      "name": "Occultist scrolls gained each level",
+      "source": {
+        "section": "Occultist scrolls gained each level",
+        "pdfPages": [
+          295
+        ],
+        "printedPages": [
+          294
+        ]
+      },
+      "columns": [
+        "classLevel",
+        "spell1",
+        "spell2",
+        "spell3",
+        "spell4",
+        "mayPick",
+        "researchDc"
+      ],
+      "rows": [
+        {
+          "classLevel": 2,
+          "spell1": 3,
+          "spell2": null,
+          "spell3": null,
+          "spell4": null,
+          "mayPick": 1,
+          "researchDc": 20
+        },
+        {
+          "classLevel": 3,
+          "spell1": 4,
+          "spell2": null,
+          "spell3": null,
+          "spell4": null,
+          "mayPick": 2,
+          "researchDc": 23
+        },
+        {
+          "classLevel": 4,
+          "spell1": 5,
+          "spell2": 2,
+          "spell3": null,
+          "spell4": null,
+          "mayPick": 3,
+          "researchDc": 25
+        },
+        {
+          "classLevel": 5,
+          "spell1": 5,
+          "spell2": 3,
+          "spell3": null,
+          "spell4": null,
+          "mayPick": 4,
+          "researchDc": 28
+        },
+        {
+          "classLevel": 6,
+          "spell1": 5,
+          "spell2": 4,
+          "spell3": null,
+          "spell4": null,
+          "mayPick": 5,
+          "researchDc": 30
+        },
+        {
+          "classLevel": 7,
+          "spell1": 6,
+          "spell2": 5,
+          "spell3": 2,
+          "spell4": null,
+          "mayPick": 6,
+          "researchDc": 33
+        },
+        {
+          "classLevel": 8,
+          "spell1": 6,
+          "spell2": 5,
+          "spell3": 3,
+          "spell4": null,
+          "mayPick": 7,
+          "researchDc": 35
+        },
+        {
+          "classLevel": 9,
+          "spell1": 6,
+          "spell2": 5,
+          "spell3": 4,
+          "spell4": null,
+          "mayPick": 8,
+          "researchDc": 38
+        },
+        {
+          "classLevel": 10,
+          "spell1": 7,
+          "spell2": 6,
+          "spell3": 5,
+          "spell4": 2,
+          "mayPick": 9,
+          "researchDc": 40
+        }
+      ]
+    },
+    {
+      "id": "core.rule.occultist-scroll-research",
+      "kind": "rule",
+      "name": "Arcane Research (Scrolls)",
+      "source": {
+        "section": "Arcane Research (Scrolls)",
+        "pdfPages": [
+          295
+        ],
+        "printedPages": [
+          294
+        ]
+      },
+      "effects": [],
+      "trigger": "on each new class level from 2nd",
+      "tableRef": "core.table.occultist-scrolls"
+    },
+    {
+      "id": "core.rule.occultist-shadow-contact",
+      "kind": "rule",
+      "name": "Shadow Contact",
+      "source": {
+        "section": "Shadow Contact",
+        "pdfPages": [
+          295
+        ],
+        "printedPages": [
+          294
+        ]
+      },
+      "effects": [],
+      "activation": {
+        "normallyPerWeek": 1,
+        "maximumHD": {
+          "op": "floor",
+          "args": [
+            {
+              "op": "divide",
+              "args": [
+                {
+                  "ref": "class.occultist.level"
+                },
+                2
+              ]
+            }
+          ]
+        }
+      },
+      "replacement": "next Occultist level"
+    },
+    {
+      "id": "core.rule.occultist-bind-creature",
+      "kind": "rule",
+      "name": "Bind Shadow Creature",
+      "source": {
+        "section": "Bind Shadow Creature",
+        "pdfPages": [
+          295,
+          296
+        ],
+        "printedPages": [
+          294,
+          295
+        ]
+      },
+      "effects": [],
+      "limitHD": {
+        "5": 2,
+        "8": 4
+      },
+      "arrivalDays": "1d6+1"
+    },
+    {
+      "id": "core.rule.occultist-item-research",
+      "kind": "rule",
+      "name": "Arcane Research (Items)",
+      "source": {
+        "section": "Arcane Research (Items)",
+        "pdfPages": [
+          296
+        ],
+        "printedPages": [
+          295
+        ]
+      },
+      "effects": [],
+      "trigger": "on each new class level from 7th",
+      "researchDC": 25,
+      "itemsPerLevel": 1
+    },
+    {
+      "id": "core.rule.occultist-banish",
+      "kind": "rule",
+      "name": "Banish",
+      "source": {
+        "section": "Banish",
+        "pdfPages": [
+          296
+        ],
+        "printedPages": [
+          295
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": -1
+        }
+      ],
+      "action": "attack",
+      "save": {
+        "type": "will",
+        "dc": {
+          "op": "sum",
+          "args": [
+            10,
+            {
+              "ref": "class.occultist.level"
+            },
+            {
+              "ref": "ability.charisma.modifier"
+            }
+          ]
+        },
+        "targetBonus": "target Hit Dice"
+      },
+      "onFailure": "banished",
+      "onSuccess": "stunned for 1d4+1 rounds"
+    },
+    {
+      "id": "core.class.telepath",
+      "kind": "class",
+      "name": "Telepath",
+      "source": {
+        "section": "Telepath",
+        "pdfPages": [
+          306,
+          307,
+          308
+        ],
+        "printedPages": [
+          305,
+          306,
+          307
+        ]
+      },
+      "hitDie": "1d6",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.bluff.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.diplomacy.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.gather-information.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.wild-talent"
+            ]
+          }
+        ]
+      },
+      "classSkills": [
+        "autohypnosis",
+        "bluff",
+        "concentration",
+        "diplomacy",
+        "gather-information",
+        "knowledge.behavioral-sciences",
+        "knowledge.current-events",
+        "knowledge.popular-culture",
+        "knowledge.theology-and-philosophy",
+        "profession",
+        "psicraft",
+        "read-write-language.*",
+        "sense-motive",
+        "speak-language.*"
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.psi-autohypnosis",
+              "core.rule.psi-defensive-manifestation",
+              "core.rule.telepath-psionic-powers"
+            ]
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.psi-trigger-power"
+            ]
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              1
+            ],
+            "featureChoice": "bonus-feat",
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": []
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              2
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.psi-crystal"
+            ]
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              2
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.psi-trigger-power"
+            ]
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              3
+            ],
+            "featureChoice": "bonus-feat",
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": []
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              3
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.psi-combat-manifestation"
+            ]
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              4
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.psi-trigger-power"
+            ]
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              4
+            ],
+            "featureChoice": "bonus-feat",
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": []
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              5
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 4,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.psi-maximize"
+            ]
+          }
+        ]
+      },
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d6"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  5,
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "bonusFeat": {
+          "levels": [
+            3,
+            6,
+            9
+          ],
+          "options": [
+            "Alertness",
+            "Animal Affinity",
+            "Attentive",
+            "Blind-Fight",
+            "Combat Expertise",
+            "Confident",
+            "Creative",
+            "Deceptive",
+            "Educated",
+            "Focused",
+            "Frightful Presence",
+            "Iron Will",
+            "Renown",
+            "Stealthy",
+            "Studious"
+          ],
+          "requiresFeatPrerequisites": true
+        }
+      },
+      "notes": [
+        "Use this advanced class only when the campaign allows it."
+      ]
+    },
+    {
+      "id": "core.table.telepath-progression",
+      "kind": "table",
+      "name": "Table 9-3 · Telepath",
+      "source": {
+        "section": "Table 9-3 · Telepath",
+        "pdfPages": [
+          306
+        ],
+        "printedPages": [
+          305
+        ]
+      },
+      "columns": [
+        "level",
+        "bab",
+        "fort",
+        "ref",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "bab": 0,
+          "fort": 0,
+          "ref": 0,
+          "will": 2,
+          "special": "Psionic skills, psionic powers",
+          "defense": 0,
+          "reputation": 1
+        },
+        {
+          "level": 2,
+          "bab": 1,
+          "fort": 0,
+          "ref": 0,
+          "will": 3,
+          "special": "Trigger power, psionic powers",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 3,
+          "bab": 1,
+          "fort": 1,
+          "ref": 1,
+          "will": 3,
+          "special": "Bonus feat, psionic powers",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 4,
+          "bab": 2,
+          "fort": 1,
+          "ref": 1,
+          "will": 4,
+          "special": "Power crystal, psionic powers",
+          "defense": 1,
+          "reputation": 2
+        },
+        {
+          "level": 5,
+          "bab": 2,
+          "fort": 1,
+          "ref": 1,
+          "will": 4,
+          "special": "Trigger power, psionic powers",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 6,
+          "bab": 3,
+          "fort": 2,
+          "ref": 2,
+          "will": 5,
+          "special": "Bonus feat, psionic powers",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 7,
+          "bab": 3,
+          "fort": 2,
+          "ref": 2,
+          "will": 5,
+          "special": "Combat manifestation, psionic powers",
+          "defense": 2,
+          "reputation": 3
+        },
+        {
+          "level": 8,
+          "bab": 4,
+          "fort": 2,
+          "ref": 2,
+          "will": 6,
+          "special": "Trigger power, psionic powers",
+          "defense": 3,
+          "reputation": 3
+        },
+        {
+          "level": 9,
+          "bab": 4,
+          "fort": 3,
+          "ref": 3,
+          "will": 6,
+          "special": "Bonus feat, psionic powers",
+          "defense": 3,
+          "reputation": 3
+        },
+        {
+          "level": 10,
+          "bab": 5,
+          "fort": 3,
+          "ref": 3,
+          "will": 7,
+          "special": "Maximize power, psionic powers",
+          "defense": 3,
+          "reputation": 4
+        }
+      ]
+    },
+    {
+      "id": "core.table.autohypnosis-tasks",
+      "kind": "table",
+      "name": "Autohypnosis DCs (Telepath and Battle Mind)",
+      "source": {
+        "section": "Autohypnosis DCs (Telepath and Battle Mind)",
+        "pdfPages": [
+          306
+        ],
+        "printedPages": [
+          305
+        ]
+      },
+      "columns": [
+        "task",
+        "dc"
+      ],
+      "rows": [
+        {
+          "task": "Resist fear",
+          "dc": 15
+        },
+        {
+          "task": "Memorize",
+          "dc": 15
+        },
+        {
+          "task": "Tolerate poison",
+          "dc": "Poison DC"
+        },
+        {
+          "task": "Willpower",
+          "dc": 20
+        }
+      ],
+      "notes": [
+        "Repeated on PDF 309 for Battle Mind."
+      ]
+    },
+    {
+      "id": "core.table.psicraft-tasks",
+      "kind": "table",
+      "name": "Psicraft DCs",
+      "source": {
+        "section": "Psicraft DCs",
+        "pdfPages": [
+          307
+        ],
+        "printedPages": [
+          306
+        ]
+      },
+      "columns": [
+        "task",
+        "dc"
+      ],
+      "rows": [
+        {
+          "task": "Identify a power manifesting with perceptible display",
+          "dc": "15 + power level"
+        },
+        {
+          "task": "Identify a detectable ongoing power",
+          "dc": "20 + power level"
+        },
+        {
+          "task": "Identify material shaped or made with psionics",
+          "dc": "20 + power level"
+        },
+        {
+          "task": "Identify strange effect",
+          "dc": "30 or higher"
+        }
+      ],
+      "notes": [
+        "These uses cannot be retried. Normally a move action."
+      ]
+    },
+    {
+      "id": "core.table.telepath-powers",
+      "kind": "table",
+      "name": "Telepath points per day and total discovered powers",
+      "source": {
+        "section": "Telepath points per day and total discovered powers",
+        "pdfPages": [
+          308
+        ],
+        "printedPages": [
+          307
+        ]
+      },
+      "columns": [
+        "level",
+        "points",
+        "tier0",
+        "tier1",
+        "tier2",
+        "tier3",
+        "tier4",
+        "tier5"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "points": 2,
+          "tier0": 3,
+          "tier1": 1,
+          "tier2": null,
+          "tier3": null,
+          "tier4": null,
+          "tier5": null
+        },
+        {
+          "level": 2,
+          "points": 3,
+          "tier0": 3,
+          "tier1": 2,
+          "tier2": null,
+          "tier3": null,
+          "tier4": null,
+          "tier5": null
+        },
+        {
+          "level": 3,
+          "points": 4,
+          "tier0": 3,
+          "tier1": 3,
+          "tier2": null,
+          "tier3": null,
+          "tier4": null,
+          "tier5": null
+        },
+        {
+          "level": 4,
+          "points": 7,
+          "tier0": 4,
+          "tier1": 3,
+          "tier2": 1,
+          "tier3": null,
+          "tier4": null,
+          "tier5": null
+        },
+        {
+          "level": 5,
+          "points": 10,
+          "tier0": 4,
+          "tier1": 3,
+          "tier2": 2,
+          "tier3": null,
+          "tier4": null,
+          "tier5": null
+        },
+        {
+          "level": 6,
+          "points": 15,
+          "tier0": 4,
+          "tier1": 3,
+          "tier2": 2,
+          "tier3": 1,
+          "tier4": null,
+          "tier5": null
+        },
+        {
+          "level": 7,
+          "points": 20,
+          "tier0": 5,
+          "tier1": 4,
+          "tier2": 3,
+          "tier3": 2,
+          "tier4": null,
+          "tier5": null
+        },
+        {
+          "level": 8,
+          "points": 27,
+          "tier0": 5,
+          "tier1": 4,
+          "tier2": 3,
+          "tier3": 2,
+          "tier4": 1,
+          "tier5": null
+        },
+        {
+          "level": 9,
+          "points": 34,
+          "tier0": 5,
+          "tier1": 4,
+          "tier2": 3,
+          "tier3": 3,
+          "tier4": 2,
+          "tier5": null
+        },
+        {
+          "level": 10,
+          "points": 43,
+          "tier0": 6,
+          "tier1": 4,
+          "tier2": 3,
+          "tier3": 3,
+          "tier4": 2,
+          "tier5": 1
+        }
+      ]
+    },
+    {
+      "id": "core.table.telepath-bonus-pp",
+      "kind": "table",
+      "name": "Telepath Charisma bonus points per day",
+      "source": {
+        "section": "Telepath Charisma bonus points per day",
+        "pdfPages": [
+          308
+        ],
+        "printedPages": [
+          307
+        ]
+      },
+      "columns": [
+        "charisma",
+        "bonus"
+      ],
+      "rows": [
+        {
+          "charisma": "12–13",
+          "bonus": 1
+        },
+        {
+          "charisma": "14–15",
+          "bonus": 3
+        },
+        {
+          "charisma": "16–17",
+          "bonus": 5
+        },
+        {
+          "charisma": "18–19",
+          "bonus": 7
+        },
+        {
+          "charisma": "20–21",
+          "bonus": 9
+        },
+        {
+          "charisma": "22–23",
+          "bonus": 11
+        }
+      ]
+    },
+    {
+      "id": "core.table.trigger-power-dcs",
+      "kind": "table",
+      "name": "Trigger Power check DCs",
+      "source": {
+        "section": "Trigger Power check DCs",
+        "pdfPages": [
+          308
+        ],
+        "printedPages": [
+          307
+        ]
+      },
+      "columns": [
+        "powerLevel",
+        "dc"
+      ],
+      "rows": [
+        {
+          "powerLevel": 0,
+          "dc": 11
+        },
+        {
+          "powerLevel": 1,
+          "dc": 13
+        },
+        {
+          "powerLevel": 2,
+          "dc": 15
+        },
+        {
+          "powerLevel": 3,
+          "dc": 17
+        }
+      ]
+    },
+    {
+      "id": "core.rule.psi-autohypnosis",
+      "kind": "rule",
+      "name": "Autohypnosis",
+      "source": {
+        "section": "Autohypnosis",
+        "pdfPages": [
+          306,
+          307,
+          309,
+          310
+        ],
+        "printedPages": [
+          305,
+          306,
+          308,
+          309
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "save.fear",
+          "value": 4,
+          "bonusType": "morale",
+          "when": {
+            "ref": "autohypnosis.resistFearSucceeded"
+          }
+        },
+        {
+          "op": "add",
+          "target": "save.poison.secondary",
+          "value": 4,
+          "bonusType": "morale",
+          "when": {
+            "ref": "autohypnosis.toleratePoisonSucceeded"
+          }
+        }
+      ],
+      "keyAbility": "wisdom",
+      "trainedOnly": true,
+      "notes": [
+        "Willpower success avoids strenuous-action damage at 0 HP."
+      ]
+    },
+    {
+      "id": "core.rule.psi-defensive-manifestation",
+      "kind": "rule",
+      "name": "Psionic Concentration",
+      "source": {
+        "section": "Psionic Concentration",
+        "pdfPages": [
+          307,
+          310
+        ],
+        "printedPages": [
+          306,
+          309
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "concentration.defensive.dc",
+          "value": {
+            "op": "sum",
+            "args": [
+              15,
+              {
+                "ref": "power.level"
+              }
+            ]
+          }
+        }
+      ],
+      "notes": [
+        "Distraction while manifesting adds power level to the ordinary distraction DC."
+      ]
+    },
+    {
+      "id": "core.rule.psi-trigger-power",
+      "kind": "rule",
+      "name": "Trigger Power",
+      "source": {
+        "section": "Trigger Power",
+        "pdfPages": [
+          308
+        ],
+        "printedPages": [
+          307
+        ]
+      },
+      "effects": [],
+      "selectLevels": [
+        2,
+        5,
+        8
+      ],
+      "tableRef": "core.table.trigger-power-dcs"
+    },
+    {
+      "id": "core.rule.psi-crystal",
+      "kind": "rule",
+      "name": "Power Crystal",
+      "source": {
+        "section": "Power Crystal",
+        "pdfPages": [
+          308
+        ],
+        "printedPages": [
+          307
+        ]
+      },
+      "effects": [],
+      "crystalMaximum": 1,
+      "maximumPoints": 5,
+      "gemPurchaseDC": 20,
+      "encodingHours": 24
+    },
+    {
+      "id": "core.rule.psi-combat-manifestation",
+      "kind": "rule",
+      "name": "Combat Manifestation",
+      "source": {
+        "section": "Combat Manifestation",
+        "pdfPages": [
+          308,
+          311
+        ],
+        "printedPages": [
+          307,
+          310
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.concentration.check",
+          "value": 4,
+          "when": {
+            "ref": "manifesting.defensively"
+          }
+        }
+      ],
+      "telepathLevel": 7,
+      "battleMindLevel": 5
+    },
+    {
+      "id": "core.rule.psi-maximize",
+      "kind": "rule",
+      "name": "Maximize Power",
+      "source": {
+        "section": "Maximize Power",
+        "pdfPages": [
+          308
+        ],
+        "printedPages": [
+          307
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "power.pointCost",
+          "value": 6,
+          "when": {
+            "ref": "power.isMaximized"
+          }
+        }
+      ],
+      "notes": [
+        "Only variable numeric features are maximized."
+      ]
+    },
+    {
+      "id": "core.class.battle-mind",
+      "kind": "class",
+      "name": "Battle Mind",
+      "source": {
+        "section": "Battle Mind",
+        "pdfPages": [
+          308,
+          309,
+          310,
+          311
+        ],
+        "printedPages": [
+          307,
+          308,
+          309,
+          310
+        ]
+      },
+      "hitDie": "1d8",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              3
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.jump.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.wild-talent"
+            ]
+          }
+        ]
+      },
+      "classSkills": [
+        "autohypnosis",
+        "balance",
+        "climb",
+        "concentration",
+        "drive",
+        "jump",
+        "knowledge.current-events",
+        "knowledge.streetwise",
+        "profession",
+        "read-write-language.*",
+        "speak-language.*",
+        "spot",
+        "swim"
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.psi-autohypnosis",
+              "core.rule.psi-defensive-manifestation",
+              "core.rule.battle-mind-psionic-powers"
+            ]
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.battle-mind-psi-blade",
+              "core.rule.battle-mind-imprint-tattoo"
+            ]
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              2
+            ],
+            "featureChoice": "bonus-feat",
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": []
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              3
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.battle-mind-psi-shield"
+            ]
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              3
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.psi-combat-manifestation"
+            ]
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              4
+            ],
+            "featureChoice": "bonus-feat",
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": []
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              5
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.battle-mind-psi-blade"
+            ]
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              6
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.battle-mind-psi-shield"
+            ]
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              6
+            ],
+            "featureChoice": "bonus-feat",
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": []
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              7
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.battle-mind-psi-blade"
+            ]
+          }
+        ]
+      },
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d8"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  3,
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "bonusFeat": {
+          "levels": [
+            3,
+            6,
+            9
+          ],
+          "options": [
+            "Archaic Weapons Proficiency",
+            "Athletic",
+            "Blind-Fight",
+            "Cleave",
+            "Combat Martial Arts",
+            "Combat Reflexes",
+            "Exotic Melee Weapon Proficiency",
+            "Focused",
+            "Improved Combat Martial Arts",
+            "Power Attack",
+            "Weapon Finesse",
+            "Weapon Focus"
+          ],
+          "requiresFeatPrerequisites": true
+        }
+      },
+      "notes": [
+        "Use this advanced class only when the campaign allows it."
+      ]
+    },
+    {
+      "id": "core.table.battle-mind-progression",
+      "kind": "table",
+      "name": "Table 9-4 · Battle Mind",
+      "source": {
+        "section": "Table 9-4 · Battle Mind",
+        "pdfPages": [
+          309
+        ],
+        "printedPages": [
+          308
+        ]
+      },
+      "columns": [
+        "level",
+        "bab",
+        "fort",
+        "ref",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "bab": 0,
+          "fort": 2,
+          "ref": 0,
+          "will": 0,
+          "special": "Psionic skills, psionic powers",
+          "defense": 1,
+          "reputation": 0
+        },
+        {
+          "level": 2,
+          "bab": 1,
+          "fort": 3,
+          "ref": 0,
+          "will": 0,
+          "special": "Psi-blade, imprint tattoo, psionic powers",
+          "defense": 2,
+          "reputation": 0
+        },
+        {
+          "level": 3,
+          "bab": 2,
+          "fort": 3,
+          "ref": 1,
+          "will": 1,
+          "special": "Bonus feat, psionic powers",
+          "defense": 2,
+          "reputation": 0
+        },
+        {
+          "level": 4,
+          "bab": 3,
+          "fort": 4,
+          "ref": 1,
+          "will": 1,
+          "special": "Psychic shield, psionic powers",
+          "defense": 3,
+          "reputation": 0
+        },
+        {
+          "level": 5,
+          "bab": 3,
+          "fort": 4,
+          "ref": 1,
+          "will": 1,
+          "special": "Combat manifestation, psionic powers",
+          "defense": 4,
+          "reputation": 1
+        },
+        {
+          "level": 6,
+          "bab": 4,
+          "fort": 5,
+          "ref": 2,
+          "will": 2,
+          "special": "Bonus feat, psionic powers",
+          "defense": 4,
+          "reputation": 1
+        },
+        {
+          "level": 7,
+          "bab": 5,
+          "fort": 5,
+          "ref": 2,
+          "will": 2,
+          "special": "Improved psi-blade, psionic powers",
+          "defense": 5,
+          "reputation": 1
+        },
+        {
+          "level": 8,
+          "bab": 6,
+          "fort": 6,
+          "ref": 2,
+          "will": 2,
+          "special": "Improved psychic shield, psionic powers",
+          "defense": 6,
+          "reputation": 1
+        },
+        {
+          "level": 9,
+          "bab": 6,
+          "fort": 6,
+          "ref": 3,
+          "will": 3,
+          "special": "Bonus feat, psionic powers",
+          "defense": 6,
+          "reputation": 2
+        },
+        {
+          "level": 10,
+          "bab": 7,
+          "fort": 7,
+          "ref": 3,
+          "will": 3,
+          "special": "Ultimate psi-blade, psionic powers",
+          "defense": 7,
+          "reputation": 2
+        }
+      ]
+    },
+    {
+      "id": "core.table.battle-mind-powers",
+      "kind": "table",
+      "name": "Battle Mind points per day and total discovered powers",
+      "source": {
+        "section": "Battle Mind points per day and total discovered powers",
+        "pdfPages": [
+          310
+        ],
+        "printedPages": [
+          309
+        ]
+      },
+      "columns": [
+        "level",
+        "points",
+        "tier0",
+        "tier1",
+        "tier2",
+        "tier3",
+        "tier4"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "points": 2,
+          "tier0": 2,
+          "tier1": null,
+          "tier2": null,
+          "tier3": null,
+          "tier4": null
+        },
+        {
+          "level": 2,
+          "points": 3,
+          "tier0": 3,
+          "tier1": null,
+          "tier2": null,
+          "tier3": null,
+          "tier4": null
+        },
+        {
+          "level": 3,
+          "points": 4,
+          "tier0": 3,
+          "tier1": 1,
+          "tier2": null,
+          "tier3": null,
+          "tier4": null
+        },
+        {
+          "level": 4,
+          "points": 5,
+          "tier0": 3,
+          "tier1": 2,
+          "tier2": null,
+          "tier3": null,
+          "tier4": null
+        },
+        {
+          "level": 5,
+          "points": 8,
+          "tier0": 3,
+          "tier1": 3,
+          "tier2": 1,
+          "tier3": null,
+          "tier4": null
+        },
+        {
+          "level": 6,
+          "points": 11,
+          "tier0": 3,
+          "tier1": 3,
+          "tier2": 2,
+          "tier3": null,
+          "tier4": null
+        },
+        {
+          "level": 7,
+          "points": 16,
+          "tier0": 3,
+          "tier1": 3,
+          "tier2": 2,
+          "tier3": 1,
+          "tier4": null
+        },
+        {
+          "level": 8,
+          "points": 21,
+          "tier0": 3,
+          "tier1": 3,
+          "tier2": 3,
+          "tier3": 1,
+          "tier4": null
+        },
+        {
+          "level": 9,
+          "points": 26,
+          "tier0": 3,
+          "tier1": 3,
+          "tier2": 3,
+          "tier3": 2,
+          "tier4": null
+        },
+        {
+          "level": 10,
+          "points": 33,
+          "tier0": 3,
+          "tier1": 3,
+          "tier2": 3,
+          "tier3": 2,
+          "tier4": 1
+        }
+      ]
+    },
+    {
+      "id": "core.rule.battle-mind-psi-blade",
+      "kind": "rule",
+      "name": "Psi-Blade",
+      "source": {
+        "section": "Psi-Blade",
+        "pdfPages": [
+          310,
+          311
+        ],
+        "printedPages": [
+          309,
+          310
+        ]
+      },
+      "effects": [],
+      "activation": {
+        "action": "move",
+        "minimumReservePoints": 1,
+        "durationRounds": {
+          "ref": "class.battle-mind.level"
+        }
+      },
+      "damageType": "piercing",
+      "damageDiceByClassLevel": {
+        "2": "1d6",
+        "7": "1d8",
+        "10": "2d6"
+      },
+      "enhancementByClassLevel": {
+        "3": 1,
+        "5": 2,
+        "7": 3,
+        "9": 4
+      }
+    },
+    {
+      "id": "core.rule.battle-mind-psi-shield",
+      "kind": "rule",
+      "name": "Psychic Shield",
+      "source": {
+        "section": "Psychic Shield",
+        "pdfPages": [
+          310,
+          311
+        ],
+        "printedPages": [
+          309,
+          310
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.equipment",
+          "value": {
+            "op": "if",
+            "args": [
+              {
+                "op": "gte",
+                "args": [
+                  {
+                    "ref": "class.battle-mind.level"
+                  },
+                  8
+                ]
+              },
+              6,
+              3
+            ]
+          },
+          "bonusType": "equipment",
+          "when": {
+            "ref": "character.psychicShieldActive"
+          }
+        }
+      ],
+      "activation": {
+        "action": "move",
+        "minimumReservePoints": 1,
+        "durationRounds": {
+          "ref": "class.battle-mind.level"
+        }
+      }
+    },
+    {
+      "id": "core.rule.battle-mind-imprint-tattoo",
+      "kind": "rule",
+      "name": "Imprint Tattoo",
+      "source": {
+        "section": "Imprint Tattoo",
+        "pdfPages": [
+          310
+        ],
+        "printedPages": [
+          309
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "craft.materials.purchaseDC",
+          "value": {
+            "op": "sum",
+            "args": [
+              15,
+              {
+                "ref": "power.level"
+              },
+              {
+                "ref": "power.manifesterLevel"
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "craft.experienceCost",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "power.level"
+              },
+              {
+                "op": "multiply",
+                "args": [
+                  {
+                    "ref": "power.manifesterLevel"
+                  },
+                  {
+                    "ref": "craft.materials.purchaseDC"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "craft.check.dc",
+          "value": {
+            "op": "sum",
+            "args": [
+              10,
+              {
+                "ref": "power.level"
+              },
+              {
+                "ref": "power.manifesterLevel"
+              }
+            ]
+          }
+        }
+      ],
+      "timeDays": 1,
+      "skill": "craft.visual-art"
+    },
+    {
+      "id": "core.class.mage",
+      "kind": "class",
+      "name": "Mage",
+      "source": {
+        "section": "Mage",
+        "pdfPages": [
+          319,
+          320,
+          321,
+          322,
+          323
+        ],
+        "printedPages": [
+          318,
+          319,
+          320,
+          321,
+          322
+        ]
+      },
+      "hitDie": "1d6",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.craft.chemical.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.decipher-script.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.knowledge.arcane-lore.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.research.ranks"
+              },
+              6
+            ]
+          }
+        ]
+      },
+      "classSkills": [
+        "computer-use",
+        "concentration",
+        "craft.chemical",
+        "craft.pharmaceutical",
+        "craft.writing",
+        "decipher-script",
+        "investigate",
+        "knowledge.arcane-lore",
+        "knowledge.art",
+        "knowledge.current-events",
+        "knowledge.earth-and-life-sciences",
+        "knowledge.physical-sciences",
+        "knowledge.popular-culture",
+        "knowledge.technology",
+        "profession",
+        "read-write-language.*",
+        "research",
+        "speak-language.*",
+        "spellcraft"
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.mage-spell-preparation",
+              "core.rule.mage-familiar-link"
+            ]
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.mage-crafting-features"
+            ]
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              1
+            ],
+            "featureChoice": "bonus-feat",
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.mage-crafting-features"
+            ]
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              2
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.mage-crafting-features"
+            ]
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              2
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.mage-spell-mastery"
+            ]
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              3
+            ],
+            "featureChoice": "bonus-feat",
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": []
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              3
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.fx-combat-casting"
+            ]
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              4
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.mage-spell-mastery"
+            ]
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              4
+            ],
+            "featureChoice": "bonus-feat",
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": []
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              5
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 4,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.fx-maximize-spell"
+            ]
+          }
+        ]
+      },
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d6"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  7,
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "bonusFeat": {
+          "levels": [
+            3,
+            6,
+            9
+          ],
+          "options": [
+            "Attentive",
+            "Archaic Weapons Proficiency",
+            "Combat Expertise",
+            "Educated",
+            "Frightful Presence",
+            "Low Profile",
+            "Nimble",
+            "Studious"
+          ],
+          "requiresFeatPrerequisites": true
+        }
+      },
+      "notes": [
+        "Use this advanced class only when the campaign allows it."
+      ]
+    },
+    {
+      "id": "core.table.mage-progression",
+      "kind": "table",
+      "name": "Table 9-5 · Mage",
+      "source": {
+        "section": "Table 9-5 · Mage",
+        "pdfPages": [
+          319
+        ],
+        "printedPages": [
+          318
+        ]
+      },
+      "columns": [
+        "level",
+        "bab",
+        "fort",
+        "ref",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "bab": 0,
+          "fort": 0,
+          "ref": 0,
+          "will": 2,
+          "special": "Arcane skills, arcane spells, summon familiar",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 2,
+          "bab": 1,
+          "fort": 0,
+          "ref": 0,
+          "will": 3,
+          "special": "Scribe scroll, arcane spells",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 3,
+          "bab": 1,
+          "fort": 1,
+          "ref": 1,
+          "will": 3,
+          "special": "Bonus feat, arcane spells, brew potion",
+          "defense": 2,
+          "reputation": 1
+        },
+        {
+          "level": 4,
+          "bab": 2,
+          "fort": 1,
+          "ref": 1,
+          "will": 4,
+          "special": "Scribe tattoo, arcane spells",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 5,
+          "bab": 2,
+          "fort": 1,
+          "ref": 1,
+          "will": 4,
+          "special": "Spell mastery, arcane spells",
+          "defense": 3,
+          "reputation": 2
+        },
+        {
+          "level": 6,
+          "bab": 3,
+          "fort": 2,
+          "ref": 2,
+          "will": 5,
+          "special": "Bonus feat, arcane spells",
+          "defense": 3,
+          "reputation": 2
+        },
+        {
+          "level": 7,
+          "bab": 3,
+          "fort": 2,
+          "ref": 2,
+          "will": 5,
+          "special": "Combat casting, arcane spells",
+          "defense": 4,
+          "reputation": 3
+        },
+        {
+          "level": 8,
+          "bab": 4,
+          "fort": 2,
+          "ref": 2,
+          "will": 6,
+          "special": "Spell mastery, arcane spells",
+          "defense": 4,
+          "reputation": 3
+        },
+        {
+          "level": 9,
+          "bab": 4,
+          "fort": 3,
+          "ref": 3,
+          "will": 6,
+          "special": "Bonus feat, arcane spells",
+          "defense": 5,
+          "reputation": 3
+        },
+        {
+          "level": 10,
+          "bab": 5,
+          "fort": 3,
+          "ref": 3,
+          "will": 7,
+          "special": "Maximize spell, arcane spells",
+          "defense": 5,
+          "reputation": 4
+        }
+      ]
+    },
+    {
+      "id": "core.table.mage-armor-failure",
+      "kind": "table",
+      "name": "Mage arcane spell failure in armor",
+      "source": {
+        "section": "Mage arcane spell failure in armor",
+        "pdfPages": [
+          319
+        ],
+        "printedPages": [
+          318
+        ]
+      },
+      "columns": [
+        "armorType",
+        "proficientPercent",
+        "nonproficientPercent"
+      ],
+      "rows": [
+        {
+          "armorType": "Light",
+          "proficientPercent": 10,
+          "nonproficientPercent": 20
+        },
+        {
+          "armorType": "Medium",
+          "proficientPercent": 20,
+          "nonproficientPercent": 30
+        },
+        {
+          "armorType": "Heavy",
+          "proficientPercent": 30,
+          "nonproficientPercent": 40
+        }
+      ]
+    },
+    {
+      "id": "core.table.mage-spellcraft",
+      "kind": "table",
+      "name": "Mage Spellcraft DCs",
+      "source": {
+        "section": "Mage Spellcraft DCs",
+        "pdfPages": [
+          320
+        ],
+        "printedPages": [
+          319
+        ]
+      },
+      "columns": [
+        "task",
+        "dc",
+        "condition"
+      ],
+      "rows": [
+        {
+          "task": "Identify visible/audible spell being cast",
+          "dc": "15 + spell level",
+          "condition": "No retry"
+        },
+        {
+          "task": "Identify school after detect magical aura",
+          "dc": "15 + spell level",
+          "condition": "15 + half caster level if not a spell effect"
+        },
+        {
+          "task": "Identify ongoing detectable spell",
+          "dc": "20 + spell level",
+          "condition": "No retry"
+        },
+        {
+          "task": "Identify material made or shaped by magic",
+          "dc": "20 + spell level",
+          "condition": "No retry"
+        },
+        {
+          "task": "Decipher written spell without read magic",
+          "dc": "20 + spell level",
+          "condition": "One try per day"
+        },
+        {
+          "task": "Identify a spell that targeted you after saving throw",
+          "dc": "25 + spell level",
+          "condition": "Reaction"
+        },
+        {
+          "task": "Identify potion",
+          "dc": 25,
+          "condition": "One minute"
+        },
+        {
+          "task": "Draw diagram to augment dimensional anchor",
+          "dc": 20,
+          "condition": "Ten minutes, GM checks, no retry"
+        },
+        {
+          "task": "Understand strange or unique magic",
+          "dc": "30 or higher",
+          "condition": "No retry"
+        },
+        {
+          "task": "Learn spell from spellbook or scroll",
+          "dc": "15 + spell level",
+          "condition": "Retry only after increasing Spellcraft ranks"
+        },
+        {
+          "task": "Prepare from borrowed spellbook",
+          "dc": "15 + spell level",
+          "condition": "One try per day"
+        }
+      ]
+    },
+    {
+      "id": "core.table.mage-spell-slots",
+      "kind": "table",
+      "name": "Mage base spell slots per day",
+      "source": {
+        "section": "Mage base spell slots per day",
+        "pdfPages": [
+          320
+        ],
+        "printedPages": [
+          319
+        ]
+      },
+      "columns": [
+        "level",
+        "tier0",
+        "tier1",
+        "tier2",
+        "tier3",
+        "tier4",
+        "tier5"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "tier0": 3,
+          "tier1": 1,
+          "tier2": null,
+          "tier3": null,
+          "tier4": null,
+          "tier5": null
+        },
+        {
+          "level": 2,
+          "tier0": 4,
+          "tier1": 2,
+          "tier2": null,
+          "tier3": null,
+          "tier4": null,
+          "tier5": null
+        },
+        {
+          "level": 3,
+          "tier0": 4,
+          "tier1": 2,
+          "tier2": 1,
+          "tier3": null,
+          "tier4": null,
+          "tier5": null
+        },
+        {
+          "level": 4,
+          "tier0": 4,
+          "tier1": 3,
+          "tier2": 2,
+          "tier3": null,
+          "tier4": null,
+          "tier5": null
+        },
+        {
+          "level": 5,
+          "tier0": 4,
+          "tier1": 3,
+          "tier2": 2,
+          "tier3": 1,
+          "tier4": null,
+          "tier5": null
+        },
+        {
+          "level": 6,
+          "tier0": 4,
+          "tier1": 3,
+          "tier2": 3,
+          "tier3": 2,
+          "tier4": null,
+          "tier5": null
+        },
+        {
+          "level": 7,
+          "tier0": 4,
+          "tier1": 4,
+          "tier2": 3,
+          "tier3": 2,
+          "tier4": 1,
+          "tier5": null
+        },
+        {
+          "level": 8,
+          "tier0": 4,
+          "tier1": 4,
+          "tier2": 3,
+          "tier3": 3,
+          "tier4": 2,
+          "tier5": null
+        },
+        {
+          "level": 9,
+          "tier0": 4,
+          "tier1": 4,
+          "tier2": 4,
+          "tier3": 3,
+          "tier4": 2,
+          "tier5": 1
+        },
+        {
+          "level": 10,
+          "tier0": 4,
+          "tier1": 4,
+          "tier2": 4,
+          "tier3": 3,
+          "tier4": 3,
+          "tier5": 2
+        }
+      ]
+    },
+    {
+      "id": "core.table.mage-bonus-slots",
+      "kind": "table",
+      "name": "Mage Intelligence bonus spell slots",
+      "source": {
+        "section": "Mage Intelligence bonus spell slots",
+        "pdfPages": [
+          320
+        ],
+        "printedPages": [
+          319
+        ]
+      },
+      "columns": [
+        "intelligence",
+        "tier0",
+        "tier1",
+        "tier2",
+        "tier3",
+        "tier4",
+        "tier5"
+      ],
+      "rows": [
+        {
+          "intelligence": "12–13",
+          "tier0": null,
+          "tier1": 1,
+          "tier2": null,
+          "tier3": null,
+          "tier4": null,
+          "tier5": null
+        },
+        {
+          "intelligence": "14–15",
+          "tier0": null,
+          "tier1": 1,
+          "tier2": 1,
+          "tier3": null,
+          "tier4": null,
+          "tier5": null
+        },
+        {
+          "intelligence": "16–17",
+          "tier0": null,
+          "tier1": 1,
+          "tier2": 1,
+          "tier3": 1,
+          "tier4": null,
+          "tier5": null
+        },
+        {
+          "intelligence": "18–19",
+          "tier0": null,
+          "tier1": 1,
+          "tier2": 1,
+          "tier3": 1,
+          "tier4": 1,
+          "tier5": null
+        },
+        {
+          "intelligence": "20–21",
+          "tier0": null,
+          "tier1": 2,
+          "tier2": 1,
+          "tier3": 1,
+          "tier4": 1,
+          "tier5": 1
+        },
+        {
+          "intelligence": "22–23",
+          "tier0": null,
+          "tier1": 2,
+          "tier2": 2,
+          "tier3": 1,
+          "tier4": 1,
+          "tier5": 1
+        }
+      ]
+    },
+    {
+      "id": "core.table.mage-familiar-benefit",
+      "kind": "table",
+      "name": "Familiar benefits to the Mage",
+      "source": {
+        "section": "Familiar benefits to the Mage",
+        "pdfPages": [
+          322
+        ],
+        "printedPages": [
+          321
+        ]
+      },
+      "columns": [
+        "familiar",
+        "specialBenefit"
+      ],
+      "rows": [
+        {
+          "familiar": "Bat",
+          "specialBenefit": "Listen +3"
+        },
+        {
+          "familiar": "Cat",
+          "specialBenefit": "Move Silently +3"
+        },
+        {
+          "familiar": "Ferret",
+          "specialBenefit": "Reflex +2"
+        },
+        {
+          "familiar": "Hawk",
+          "specialBenefit": "Spot +3 in daylight"
+        },
+        {
+          "familiar": "Owl",
+          "specialBenefit": "Spot +3 in dusk or darkness"
+        },
+        {
+          "familiar": "Rat",
+          "specialBenefit": "Fortitude +2"
+        },
+        {
+          "familiar": "Snake (Tiny viper)",
+          "specialBenefit": "Bluff +3"
+        },
+        {
+          "familiar": "Toad",
+          "specialBenefit": "Hit points +3"
+        }
+      ]
+    },
+    {
+      "id": "core.table.mage-familiar-abilities",
+      "kind": "table",
+      "name": "Table 9-6 · Familiar Special Abilities",
+      "source": {
+        "section": "Table 9-6 · Familiar Special Abilities",
+        "pdfPages": [
+          322
+        ],
+        "printedPages": [
+          321
+        ]
+      },
+      "columns": [
+        "mageClassLevel",
+        "naturalArmor",
+        "familiarIntelligence",
+        "masterBenefits",
+        "familiarAbilities"
+      ],
+      "rows": [
+        {
+          "mageClassLevel": "1–2",
+          "naturalArmor": 1,
+          "familiarIntelligence": 6,
+          "masterBenefits": "Alertness, share spells, empathic link",
+          "familiarAbilities": "Improved evasion, share spells"
+        },
+        {
+          "mageClassLevel": "3–4",
+          "naturalArmor": 2,
+          "familiarIntelligence": 7,
+          "masterBenefits": "Touch",
+          "familiarAbilities": "Touch"
+        },
+        {
+          "mageClassLevel": "5–6",
+          "naturalArmor": 3,
+          "familiarIntelligence": 8,
+          "masterBenefits": "Speak with familiar",
+          "familiarAbilities": "Speak with master"
+        },
+        {
+          "mageClassLevel": "7–8",
+          "naturalArmor": 4,
+          "familiarIntelligence": 9,
+          "masterBenefits": "—",
+          "familiarAbilities": "Speak with animals of its type"
+        },
+        {
+          "mageClassLevel": "9–10",
+          "naturalArmor": 5,
+          "familiarIntelligence": 10,
+          "masterBenefits": "—",
+          "familiarAbilities": "Spell resistance"
+        }
+      ]
+    },
+    {
+      "id": "core.rule.mage-spell-preparation",
+      "kind": "rule",
+      "name": "Mage Spell Preparation",
+      "source": {
+        "section": "Mage Spell Preparation",
+        "pdfPages": [
+          319,
+          320
+        ],
+        "printedPages": [
+          318,
+          319
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "spell.minimumIntelligence",
+          "value": {
+            "op": "sum",
+            "args": [
+              10,
+              {
+                "ref": "spell.level"
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "spell.saveDC",
+          "value": {
+            "op": "sum",
+            "args": [
+              10,
+              {
+                "ref": "spell.level"
+              },
+              {
+                "ref": "ability.intelligence.modifier"
+              }
+            ]
+          }
+        }
+      ],
+      "studyHours": 1,
+      "restHours": 8,
+      "spellbookInitialLevelOne": {
+        "op": "sum",
+        "args": [
+          3,
+          {
+            "op": "max",
+            "args": [
+              0,
+              {
+                "ref": "ability.intelligence.modifier"
+              }
+            ]
+          }
+        ]
+      },
+      "newSpellsPerHigherMageLevel": 2,
+      "armorFailureTable": "core.table.mage-armor-failure"
+    },
+    {
+      "id": "core.rule.mage-familiar-link",
+      "kind": "rule",
+      "name": "Summon Familiar",
+      "source": {
+        "section": "Summon Familiar",
+        "pdfPages": [
+          321,
+          322
+        ],
+        "printedPages": [
+          320,
+          321
+        ]
+      },
+      "effects": [],
+      "radiusMiles": 1,
+      "alertnessRadiusFeet": 5,
+      "shareSpellRadiusFeet": 5,
+      "featureTable": "core.table.mage-familiar-abilities",
+      "choiceTable": "core.table.mage-familiar-benefit"
+    },
+    {
+      "id": "core.rule.mage-crafting-features",
+      "kind": "rule",
+      "name": "Scribe Scroll, Brew Potion and Scribe Tattoo",
+      "source": {
+        "section": "Scribe Scroll, Brew Potion and Scribe Tattoo",
+        "pdfPages": [
+          322,
+          323
+        ],
+        "printedPages": [
+          321,
+          322
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "craft.item.dc",
+          "value": {
+            "op": "sum",
+            "args": [
+              10,
+              {
+                "ref": "spell.level"
+              },
+              {
+                "ref": "spell.casterLevel"
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "craft.item.xpCost",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "spell.level"
+              },
+              {
+                "op": "multiply",
+                "args": [
+                  {
+                    "ref": "spell.casterLevel"
+                  },
+                  {
+                    "ref": "craft.item.materialPurchaseDC"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "options": {
+        "scroll": {
+          "classLevel": 2,
+          "materialDCBase": 15,
+          "skill": "craft.writing"
+        },
+        "potion": {
+          "classLevel": 3,
+          "materialDCBase": 17,
+          "skill": "craft.chemical",
+          "maxSpellLevel": 3
+        },
+        "tattoo": {
+          "classLevel": 4,
+          "materialDCBase": 15,
+          "skill": "craft.visual-art"
+        }
+      },
+      "timeHours": 24
+    },
+    {
+      "id": "core.rule.mage-spell-mastery",
+      "kind": "rule",
+      "name": "Spell Mastery",
+      "source": {
+        "section": "Spell Mastery",
+        "pdfPages": [
+          323
+        ],
+        "printedPages": [
+          322
+        ]
+      },
+      "effects": [],
+      "choiceLevels": [
+        5,
+        8
+      ],
+      "numberSelected": {
+        "ref": "ability.intelligence.modifier"
+      },
+      "knownSpellsOnly": true
+    },
+    {
+      "id": "core.rule.fx-combat-casting",
+      "kind": "rule",
+      "name": "Combat Casting",
+      "source": {
+        "section": "Combat Casting",
+        "pdfPages": [
+          323,
+          326
+        ],
+        "printedPages": [
+          322,
+          325
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.concentration.check",
+          "value": 4,
+          "when": {
+            "ref": "casting.defensively"
+          }
+        }
+      ],
+      "mageLevel": 7,
+      "acolyteLevel": 5
+    },
+    {
+      "id": "core.rule.fx-maximize-spell",
+      "kind": "rule",
+      "name": "Maximize Spell",
+      "source": {
+        "section": "Maximize Spell",
+        "pdfPages": [
+          323,
+          326
+        ],
+        "printedPages": [
+          322,
+          325
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "spell.slotLevel",
+          "value": 3,
+          "when": {
+            "ref": "spell.isMaximized"
+          }
+        }
+      ],
+      "minimumClassLevel": 10,
+      "maximumBaseSpellLevel": 2
+    },
+    {
+      "id": "core.class.acolyte",
+      "kind": "class",
+      "name": "Acolyte",
+      "source": {
+        "section": "Acolyte",
+        "pdfPages": [
+          323,
+          324,
+          325,
+          326
+        ],
+        "printedPages": [
+          322,
+          323,
+          324,
+          325
+        ]
+      },
+      "hitDie": "1d8",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              2
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.knowledge.theology-and-philosophy.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.listen.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.sense-motive.ranks"
+              },
+              6
+            ]
+          }
+        ]
+      },
+      "classSkills": [
+        "concentration",
+        "craft.structural",
+        "craft.visual-art",
+        "craft.writing",
+        "diplomacy",
+        "knowledge.behavioral-sciences",
+        "knowledge.earth-and-life-sciences",
+        "knowledge.theology-and-philosophy",
+        "listen",
+        "profession",
+        "read-write-language.*",
+        "sense-motive",
+        "speak-language.*",
+        "spellcraft",
+        "treat-injury"
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.acolyte-divine-preparation"
+            ]
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.acolyte-turning"
+            ]
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              2
+            ],
+            "featureChoice": "bonus-feat",
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": []
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              3
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.acolyte-spontaneous-casting"
+            ]
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              3
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.fx-combat-casting"
+            ]
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              4
+            ],
+            "featureChoice": "bonus-feat",
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": []
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              5
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 4,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.acolyte-turning"
+            ]
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              6
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 4,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.acolyte-turning"
+            ]
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              6
+            ],
+            "featureChoice": "bonus-feat",
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 4,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": []
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              7
+            ],
+            "featureChoice": null,
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 5,
+                "stacking": "sum"
+              }
+            ],
+            "featureRefs": [
+              "core.rule.fx-maximize-spell"
+            ]
+          }
+        ]
+      },
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d8"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  5,
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "bonusFeat": {
+          "levels": [
+            3,
+            6,
+            9
+          ],
+          "options": [
+            "Animal Affinity",
+            "Archaic Weapons Proficiency",
+            "Armor Proficiency (light)",
+            "Attentive",
+            "Combat Expertise",
+            "Educated",
+            "Frightful Presence",
+            "Iron Will",
+            "Medical Expert",
+            "Studious",
+            "Trustworthy"
+          ],
+          "requiresFeatPrerequisites": true
+        }
+      },
+      "notes": [
+        "Use this advanced class only when the campaign allows it."
+      ]
+    },
+    {
+      "id": "core.table.acolyte-progression",
+      "kind": "table",
+      "name": "Table 9-7 · Acolyte",
+      "source": {
+        "section": "Table 9-7 · Acolyte",
+        "pdfPages": [
+          323
+        ],
+        "printedPages": [
+          322
+        ]
+      },
+      "columns": [
+        "level",
+        "bab",
+        "fort",
+        "ref",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "bab": 0,
+          "fort": 2,
+          "ref": 0,
+          "will": 2,
+          "special": "Divine skills, divine spells",
+          "defense": 1,
+          "reputation": 2
+        },
+        {
+          "level": 2,
+          "bab": 1,
+          "fort": 3,
+          "ref": 0,
+          "will": 3,
+          "special": "Turn or rebuke undead, divine spells",
+          "defense": 1,
+          "reputation": 2
+        },
+        {
+          "level": 3,
+          "bab": 2,
+          "fort": 3,
+          "ref": 1,
+          "will": 3,
+          "special": "Bonus feat, divine spells",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 4,
+          "bab": 3,
+          "fort": 4,
+          "ref": 1,
+          "will": 4,
+          "special": "Spontaneous cast, divine spells",
+          "defense": 2,
+          "reputation": 3
+        },
+        {
+          "level": 5,
+          "bab": 3,
+          "fort": 4,
+          "ref": 1,
+          "will": 4,
+          "special": "Combat casting, divine spells",
+          "defense": 3,
+          "reputation": 3
+        },
+        {
+          "level": 6,
+          "bab": 4,
+          "fort": 5,
+          "ref": 2,
+          "will": 5,
+          "special": "Bonus feat, divine spells",
+          "defense": 3,
+          "reputation": 3
+        },
+        {
+          "level": 7,
+          "bab": 5,
+          "fort": 5,
+          "ref": 2,
+          "will": 5,
+          "special": "Turn or rebuke magical beast, divine spells",
+          "defense": 4,
+          "reputation": 4
+        },
+        {
+          "level": 8,
+          "bab": 6,
+          "fort": 6,
+          "ref": 2,
+          "will": 6,
+          "special": "Turn or rebuke outsider, divine spells",
+          "defense": 4,
+          "reputation": 4
+        },
+        {
+          "level": 9,
+          "bab": 6,
+          "fort": 6,
+          "ref": 3,
+          "will": 6,
+          "special": "Bonus feat, divine spells",
+          "defense": 5,
+          "reputation": 4
+        },
+        {
+          "level": 10,
+          "bab": 7,
+          "fort": 7,
+          "ref": 3,
+          "will": 7,
+          "special": "Maximize spell, divine spells",
+          "defense": 5,
+          "reputation": 5
+        }
+      ]
+    },
+    {
+      "id": "core.table.acolyte-spellcraft",
+      "kind": "table",
+      "name": "Acolyte Spellcraft DCs",
+      "source": {
+        "section": "Acolyte Spellcraft DCs",
+        "pdfPages": [
+          324
+        ],
+        "printedPages": [
+          323
+        ]
+      },
+      "columns": [
+        "task",
+        "dc",
+        "condition"
+      ],
+      "rows": [
+        {
+          "task": "Identify visible/audible spell being cast",
+          "dc": "15 + spell level",
+          "condition": "No retry"
+        },
+        {
+          "task": "Identify school after detect magical aura",
+          "dc": "15 + spell level",
+          "condition": "15 + half caster level if not a spell effect"
+        },
+        {
+          "task": "Identify ongoing detectable spell",
+          "dc": "20 + spell level",
+          "condition": "No retry"
+        },
+        {
+          "task": "Identify material made or shaped by magic",
+          "dc": "20 + spell level",
+          "condition": "No retry"
+        },
+        {
+          "task": "Decipher written spell without read magic",
+          "dc": "20 + spell level",
+          "condition": "One try per day"
+        },
+        {
+          "task": "Identify a spell that targeted you after saving throw",
+          "dc": "25 + spell level",
+          "condition": "Reaction"
+        },
+        {
+          "task": "Identify potion",
+          "dc": 25,
+          "condition": "One minute"
+        },
+        {
+          "task": "Draw diagram to augment dimensional anchor",
+          "dc": 20,
+          "condition": "Ten minutes, GM checks, no retry"
+        },
+        {
+          "task": "Understand strange or unique magic",
+          "dc": "30 or higher",
+          "condition": "No retry"
+        }
+      ]
+    },
+    {
+      "id": "core.table.acolyte-spell-slots",
+      "kind": "table",
+      "name": "Acolyte base spell slots per day",
+      "source": {
+        "section": "Acolyte base spell slots per day",
+        "pdfPages": [
+          325
+        ],
+        "printedPages": [
+          324
+        ]
+      },
+      "columns": [
+        "level",
+        "tier0",
+        "tier1",
+        "tier2",
+        "tier3",
+        "tier4",
+        "tier5"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "tier0": 3,
+          "tier1": 2,
+          "tier2": null,
+          "tier3": null,
+          "tier4": null,
+          "tier5": null
+        },
+        {
+          "level": 2,
+          "tier0": 4,
+          "tier1": 3,
+          "tier2": null,
+          "tier3": null,
+          "tier4": null,
+          "tier5": null
+        },
+        {
+          "level": 3,
+          "tier0": 4,
+          "tier1": 3,
+          "tier2": 2,
+          "tier3": null,
+          "tier4": null,
+          "tier5": null
+        },
+        {
+          "level": 4,
+          "tier0": 5,
+          "tier1": 4,
+          "tier2": 3,
+          "tier3": null,
+          "tier4": null,
+          "tier5": null
+        },
+        {
+          "level": 5,
+          "tier0": 5,
+          "tier1": 4,
+          "tier2": 3,
+          "tier3": 2,
+          "tier4": null,
+          "tier5": null
+        },
+        {
+          "level": 6,
+          "tier0": 5,
+          "tier1": 4,
+          "tier2": 4,
+          "tier3": 3,
+          "tier4": null,
+          "tier5": null
+        },
+        {
+          "level": 7,
+          "tier0": 6,
+          "tier1": 5,
+          "tier2": 4,
+          "tier3": 3,
+          "tier4": 2,
+          "tier5": null
+        },
+        {
+          "level": 8,
+          "tier0": 6,
+          "tier1": 5,
+          "tier2": 4,
+          "tier3": 4,
+          "tier4": 3,
+          "tier5": null
+        },
+        {
+          "level": 9,
+          "tier0": 6,
+          "tier1": 5,
+          "tier2": 5,
+          "tier3": 4,
+          "tier4": 3,
+          "tier5": 2
+        },
+        {
+          "level": 10,
+          "tier0": 6,
+          "tier1": 5,
+          "tier2": 5,
+          "tier3": 4,
+          "tier4": 4,
+          "tier5": 3
+        }
+      ]
+    },
+    {
+      "id": "core.table.acolyte-bonus-slots",
+      "kind": "table",
+      "name": "Acolyte Wisdom bonus spell slots",
+      "source": {
+        "section": "Acolyte Wisdom bonus spell slots",
+        "pdfPages": [
+          325
+        ],
+        "printedPages": [
+          324
+        ]
+      },
+      "columns": [
+        "wisdom",
+        "tier0",
+        "tier1",
+        "tier2",
+        "tier3",
+        "tier4",
+        "tier5"
+      ],
+      "rows": [
+        {
+          "wisdom": "12–13",
+          "tier0": null,
+          "tier1": 1,
+          "tier2": null,
+          "tier3": null,
+          "tier4": null,
+          "tier5": null
+        },
+        {
+          "wisdom": "14–15",
+          "tier0": null,
+          "tier1": 1,
+          "tier2": 1,
+          "tier3": null,
+          "tier4": null,
+          "tier5": null
+        },
+        {
+          "wisdom": "16–17",
+          "tier0": null,
+          "tier1": 1,
+          "tier2": 1,
+          "tier3": 1,
+          "tier4": null,
+          "tier5": null
+        },
+        {
+          "wisdom": "18–19",
+          "tier0": null,
+          "tier1": 1,
+          "tier2": 1,
+          "tier3": 1,
+          "tier4": 1,
+          "tier5": null
+        },
+        {
+          "wisdom": "20–21",
+          "tier0": null,
+          "tier1": 2,
+          "tier2": 1,
+          "tier3": 1,
+          "tier4": 1,
+          "tier5": 1
+        },
+        {
+          "wisdom": "22–23",
+          "tier0": null,
+          "tier1": 2,
+          "tier2": 2,
+          "tier3": 1,
+          "tier4": 1,
+          "tier5": 1
+        }
+      ]
+    },
+    {
+      "id": "core.table.acolyte-turning-results",
+      "kind": "table",
+      "name": "Acolyte turning check and maximum individual HD",
+      "source": {
+        "section": "Acolyte turning check and maximum individual HD",
+        "pdfPages": [
+          325
+        ],
+        "printedPages": [
+          324
+        ]
+      },
+      "columns": [
+        "turningCheck",
+        "acolyteLevelOffset"
+      ],
+      "rows": [
+        {
+          "turningCheck": "0 or lower",
+          "acolyteLevelOffset": -4
+        },
+        {
+          "turningCheck": "1–3",
+          "acolyteLevelOffset": -3
+        },
+        {
+          "turningCheck": "4–6",
+          "acolyteLevelOffset": -2
+        },
+        {
+          "turningCheck": "7–9",
+          "acolyteLevelOffset": -1
+        },
+        {
+          "turningCheck": "10–12",
+          "acolyteLevelOffset": 0
+        },
+        {
+          "turningCheck": "13–15",
+          "acolyteLevelOffset": 1
+        },
+        {
+          "turningCheck": "16–18",
+          "acolyteLevelOffset": 2
+        },
+        {
+          "turningCheck": "19–21",
+          "acolyteLevelOffset": 3
+        },
+        {
+          "turningCheck": "22 or higher",
+          "acolyteLevelOffset": 4
+        }
+      ]
+    },
+    {
+      "id": "core.rule.acolyte-divine-preparation",
+      "kind": "rule",
+      "name": "Divine Spell Preparation",
+      "source": {
+        "section": "Divine Spell Preparation",
+        "pdfPages": [
+          324,
+          325
+        ],
+        "printedPages": [
+          323,
+          324
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "spell.minimumWisdom",
+          "value": {
+            "op": "sum",
+            "args": [
+              10,
+              {
+                "ref": "spell.level"
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "spell.saveDC",
+          "value": {
+            "op": "sum",
+            "args": [
+              10,
+              {
+                "ref": "spell.level"
+              },
+              {
+                "ref": "ability.wisdom.modifier"
+              }
+            ]
+          }
+        }
+      ],
+      "requiresChosenEnergyAllegiance": true,
+      "prayerHours": 1
+    },
+    {
+      "id": "core.rule.acolyte-spontaneous-casting",
+      "kind": "rule",
+      "name": "Spontaneous Casting",
+      "source": {
+        "section": "Spontaneous Casting",
+        "pdfPages": [
+          326
+        ],
+        "printedPages": [
+          325
+        ]
+      },
+      "effects": [],
+      "minimumClassLevel": 4,
+      "positive": "cure",
+      "negative": "inflict",
+      "slotCanBeHigher": true
+    },
+    {
+      "id": "core.rule.acolyte-turning",
+      "kind": "rule",
+      "name": "Turn or Rebuke",
+      "source": {
+        "section": "Turn or Rebuke",
+        "pdfPages": [
+          325,
+          326
+        ],
+        "printedPages": [
+          324,
+          325
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "turning.usesPerDay",
+          "value": {
+            "op": "sum",
+            "args": [
+              3,
+              {
+                "ref": "ability.charisma.modifier"
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "turning.totalAffectedHD",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "op": "roll",
+                "args": [
+                  "2d6"
+                ]
+              },
+              {
+                "ref": "class.acolyte.level"
+              },
+              {
+                "ref": "ability.charisma.modifier"
+              }
+            ]
+          }
+        }
+      ],
+      "activation": {
+        "action": "attack",
+        "provokes": false,
+        "rangeFeet": 60,
+        "requiresVisibleHolySymbol": true
+      },
+      "eligibilityByClassLevel": {
+        "2": "undead",
+        "7": "magical beast",
+        "8": "outsider"
+      },
+      "durationRounds": 10,
+      "tableRef": "core.table.acolyte-turning-results"
+    },
+    {
+      "id": "core.rule.shadow-chasers-player-options",
+      "kind": "rule",
+      "name": "Shadow Chasers player options",
+      "source": {
+        "section": "Shadow Chasers player options",
+        "pdfPages": [
+          287
+        ],
+        "printedPages": [
+          286
+        ]
+      },
+      "effects": [],
+      "advancedClasses": [
+        "core.class.shadow-slayer",
+        "core.class.occultist"
+      ],
+      "allows": "limited arcane magic and items"
+    },
+    {
+      "id": "core.rule.agents-of-psi-player-options",
+      "kind": "rule",
+      "name": "Agents of PSI player options",
+      "source": {
+        "section": "Agents of PSI player options",
+        "pdfPages": [
+          300
+        ],
+        "printedPages": [
+          299
+        ]
+      },
+      "effects": [],
+      "advancedClasses": [
+        "core.class.telepath",
+        "core.class.battle-mind"
+      ],
+      "alsoAllows": "Core Chapter Six advanced classes",
+      "availableFeat": "core.feat.wild-talent",
+      "psionics": true,
+      "magic": false
+    },
+    {
+      "id": "core.rule.urban-arcana-player-options",
+      "kind": "rule",
+      "name": "Urban Arcana player options",
+      "source": {
+        "section": "Urban Arcana player options",
+        "pdfPages": [
+          314
+        ],
+        "printedPages": [
+          313
+        ]
+      },
+      "effects": [],
+      "advancedClasses": [
+        "core.class.mage",
+        "core.class.acolyte",
+        "core.class.shadow-slayer",
+        "core.class.occultist"
+      ],
+      "arcane": true,
+      "divine": true,
+      "psionics": false
+    },
+    {
+      "id": "core.rule.telepath-psionic-powers",
+      "kind": "rule",
+      "name": "Telepath Psionic Powers",
+      "source": {
+        "section": "Telepath Psionic Powers",
+        "pdfPages": [
+          308
+        ],
+        "printedPages": [
+          307
+        ]
+      },
+      "effects": [],
+      "knownPowerTable": "core.table.telepath-powers",
+      "bonusPoolTable": "core.table.telepath-bonus-pp"
+    },
+    {
+      "id": "core.rule.battle-mind-psionic-powers",
+      "kind": "rule",
+      "name": "Battle Mind Psionic Powers",
+      "source": {
+        "section": "Battle Mind Psionic Powers",
+        "pdfPages": [
+          310
+        ],
+        "printedPages": [
+          309
+        ]
+      },
+      "effects": [],
+      "knownPowerTable": "core.table.battle-mind-powers"
+    }
+  ]
+}

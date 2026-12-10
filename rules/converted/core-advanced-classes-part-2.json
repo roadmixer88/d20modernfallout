@@ -1,0 +1,3428 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "PDF pp. 172–178, the complete Daredevil, Bodyguard, and Field Scientist sections. Infiltrator and Techie are separate."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.table.daredevil-progression",
+      "kind": "table",
+      "name": "Table 6-5. The Daredevil",
+      "source": {
+        "section": "Table 6-5. The Daredevil",
+        "pdfPages": [
+          173
+        ],
+        "printedPages": [
+          172
+        ]
+      },
+      "columns": [
+        "level",
+        "baseAttack",
+        "fortitude",
+        "reflex",
+        "will",
+        "feature",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "baseAttack": 0,
+          "fortitude": 2,
+          "reflex": 0,
+          "will": 0,
+          "feature": "Fearless",
+          "defense": 1,
+          "reputation": 0
+        },
+        {
+          "level": 2,
+          "baseAttack": 1,
+          "fortitude": 3,
+          "reflex": 0,
+          "will": 0,
+          "feature": "Nip-up",
+          "defense": 2,
+          "reputation": 0
+        },
+        {
+          "level": 3,
+          "baseAttack": 1,
+          "fortitude": 3,
+          "reflex": 1,
+          "will": 1,
+          "feature": "Bonus feat",
+          "defense": 2,
+          "reputation": 1
+        },
+        {
+          "level": 4,
+          "baseAttack": 2,
+          "fortitude": 4,
+          "reflex": 1,
+          "will": 1,
+          "feature": "Action boost",
+          "defense": 3,
+          "reputation": 1
+        },
+        {
+          "level": 5,
+          "baseAttack": 2,
+          "fortitude": 4,
+          "reflex": 1,
+          "will": 1,
+          "feature": "Adrenaline rush (one ability score)",
+          "defense": 4,
+          "reputation": 1
+        },
+        {
+          "level": 6,
+          "baseAttack": 3,
+          "fortitude": 5,
+          "reflex": 2,
+          "will": 2,
+          "feature": "Bonus feat",
+          "defense": 4,
+          "reputation": 2
+        },
+        {
+          "level": 7,
+          "baseAttack": 3,
+          "fortitude": 5,
+          "reflex": 2,
+          "will": 2,
+          "feature": "Delay damage",
+          "defense": 5,
+          "reputation": 2
+        },
+        {
+          "level": 8,
+          "baseAttack": 4,
+          "fortitude": 6,
+          "reflex": 2,
+          "will": 2,
+          "feature": "Adrenaline rush (two ability scores)",
+          "defense": 6,
+          "reputation": 2
+        },
+        {
+          "level": 9,
+          "baseAttack": 4,
+          "fortitude": 6,
+          "reflex": 3,
+          "will": 3,
+          "feature": "Bonus feat",
+          "defense": 6,
+          "reputation": 3
+        },
+        {
+          "level": 10,
+          "baseAttack": 5,
+          "fortitude": 7,
+          "reflex": 3,
+          "will": 3,
+          "feature": "Damage threshold",
+          "defense": 7,
+          "reputation": 3
+        }
+      ],
+      "rowSelection": {
+        "key": "level",
+        "input": "class.level",
+        "mode": "current-only"
+      }
+    },
+    {
+      "id": "core.class.daredevil",
+      "kind": "class",
+      "name": "Daredevil",
+      "source": {
+        "section": "Daredevil",
+        "pdfPages": [
+          172,
+          173,
+          174
+        ],
+        "printedPages": [
+          171,
+          172,
+          173
+        ]
+      },
+      "hitDie": "1d10",
+      "classSkills": [
+        "balance",
+        "climb",
+        "concentration",
+        "demolitions",
+        "drive",
+        "escape-artist",
+        "intimidate",
+        "jump",
+        "knowledge.current-events",
+        "knowledge.popular-culture",
+        "perform.act",
+        "pilot",
+        "profession",
+        "read-write-language.*",
+        "ride",
+        "speak-language.*",
+        "spot",
+        "swim",
+        "tumble"
+      ],
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              2
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.concentration.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.drive.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "endurance"
+            ]
+          }
+        ]
+      },
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "featurePrinted": "Fearless",
+            "featureRefs": [
+              "core.rule.daredevil-fearless"
+            ]
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "featurePrinted": "Nip-up",
+            "featureRefs": [
+              "core.rule.daredevil-nip-up"
+            ]
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "featurePrinted": "Bonus feat",
+            "featureRefs": []
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "featurePrinted": "Action boost",
+            "featureRefs": [
+              "core.rule.daredevil-action-boost"
+            ]
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "featurePrinted": "Adrenaline rush (one ability score)",
+            "featureRefs": [
+              "core.rule.daredevil-adrenaline-rush"
+            ]
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "featurePrinted": "Bonus feat",
+            "featureRefs": []
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "featurePrinted": "Delay damage",
+            "featureRefs": [
+              "core.rule.daredevil-delay-damage"
+            ]
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "featurePrinted": "Adrenaline rush (two ability scores)",
+            "featureRefs": [
+              "core.rule.daredevil-adrenaline-rush"
+            ]
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "featurePrinted": "Bonus feat",
+            "featureRefs": []
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "featurePrinted": "Damage threshold",
+            "featureRefs": [
+              "core.rule.daredevil-damage-threshold"
+            ]
+          }
+        ]
+      },
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d10"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  5,
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "progressTableRef": "core.table.daredevil-progression",
+      "featureRefs": [
+        "core.rule.daredevil-fearless",
+        "core.rule.daredevil-nip-up",
+        "core.rule.daredevil-action-boost",
+        "core.rule.daredevil-adrenaline-rush",
+        "core.rule.daredevil-delay-damage",
+        "core.rule.daredevil-damage-threshold"
+      ],
+      "bonusFeats": {
+        "levels": [
+          3,
+          6,
+          9
+        ],
+        "choices": [
+          {
+            "name": "Acrobatic",
+            "featKey": "acrobatic"
+          },
+          {
+            "name": "Armor Proficiency (light)",
+            "featKey": "armor-proficiency-light"
+          },
+          {
+            "name": "Armor Proficiency (medium)",
+            "featKey": "armor-proficiency-medium"
+          },
+          {
+            "name": "Athletic",
+            "featKey": "athletic"
+          },
+          {
+            "name": "Brawl",
+            "featKey": "brawl"
+          },
+          {
+            "name": "Cautious",
+            "featKey": "cautious"
+          },
+          {
+            "name": "Dodge",
+            "featKey": "dodge"
+          },
+          {
+            "name": "Force Stop",
+            "featKey": "force-stop"
+          },
+          {
+            "name": "Improved Brawl",
+            "featKey": "improved-brawl"
+          },
+          {
+            "name": "Improved Damage Threshold",
+            "featKey": "improved-damage-threshold"
+          },
+          {
+            "name": "Improved Knockout Punch",
+            "featKey": "improved-knockout-punch"
+          },
+          {
+            "name": "Knockout Punch",
+            "featKey": "knockout-punch"
+          },
+          {
+            "name": "Mobility",
+            "featKey": "mobility"
+          },
+          {
+            "name": "Nimble",
+            "featKey": "nimble"
+          },
+          {
+            "name": "Spring Attack",
+            "featKey": "spring-attack"
+          },
+          {
+            "name": "Streetfighting",
+            "featKey": "streetfighting"
+          },
+          {
+            "name": "Surface Vehicle Operation",
+            "featKey": "surface-vehicle-operation"
+          },
+          {
+            "name": "Toughness",
+            "featKey": "toughness"
+          },
+          {
+            "name": "Vehicle Dodge",
+            "featKey": "vehicle-dodge"
+          },
+          {
+            "name": "Vehicle Expert",
+            "featKey": "vehicle-expert"
+          }
+        ],
+        "ordinaryPrerequisitesRequired": true
+      }
+    },
+    {
+      "id": "core.table.bodyguard-progression",
+      "kind": "table",
+      "name": "Table 6-6. The Bodyguard",
+      "source": {
+        "section": "Table 6-6. The Bodyguard",
+        "pdfPages": [
+          175
+        ],
+        "printedPages": [
+          174
+        ]
+      },
+      "columns": [
+        "level",
+        "baseAttack",
+        "fortitude",
+        "reflex",
+        "will",
+        "feature",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "baseAttack": 0,
+          "fortitude": 1,
+          "reflex": 2,
+          "will": 0,
+          "feature": "Harm’s way",
+          "defense": 1,
+          "reputation": 0
+        },
+        {
+          "level": 2,
+          "baseAttack": 1,
+          "fortitude": 2,
+          "reflex": 3,
+          "will": 0,
+          "feature": "Combat sense +1",
+          "defense": 1,
+          "reputation": 0
+        },
+        {
+          "level": 3,
+          "baseAttack": 2,
+          "fortitude": 2,
+          "reflex": 3,
+          "will": 1,
+          "feature": "Bonus feat",
+          "defense": 2,
+          "reputation": 1
+        },
+        {
+          "level": 4,
+          "baseAttack": 3,
+          "fortitude": 2,
+          "reflex": 4,
+          "will": 1,
+          "feature": "Sudden action",
+          "defense": 2,
+          "reputation": 1
+        },
+        {
+          "level": 5,
+          "baseAttack": 3,
+          "fortitude": 3,
+          "reflex": 4,
+          "will": 1,
+          "feature": "Improved charge",
+          "defense": 3,
+          "reputation": 1
+        },
+        {
+          "level": 6,
+          "baseAttack": 4,
+          "fortitude": 3,
+          "reflex": 5,
+          "will": 2,
+          "feature": "Bonus feat",
+          "defense": 3,
+          "reputation": 2
+        },
+        {
+          "level": 7,
+          "baseAttack": 5,
+          "fortitude": 4,
+          "reflex": 5,
+          "will": 2,
+          "feature": "Defensive strike",
+          "defense": 4,
+          "reputation": 2
+        },
+        {
+          "level": 8,
+          "baseAttack": 6,
+          "fortitude": 4,
+          "reflex": 6,
+          "will": 2,
+          "feature": "Combat sense +2",
+          "defense": 4,
+          "reputation": 2
+        },
+        {
+          "level": 9,
+          "baseAttack": 6,
+          "fortitude": 4,
+          "reflex": 6,
+          "will": 3,
+          "feature": "Bonus feat",
+          "defense": 5,
+          "reputation": 3
+        },
+        {
+          "level": 10,
+          "baseAttack": 7,
+          "fortitude": 5,
+          "reflex": 7,
+          "will": 3,
+          "feature": "Blanket protection",
+          "defense": 5,
+          "reputation": 3
+        }
+      ],
+      "rowSelection": {
+        "key": "level",
+        "input": "class.level",
+        "mode": "current-only"
+      }
+    },
+    {
+      "id": "core.class.bodyguard",
+      "kind": "class",
+      "name": "Bodyguard",
+      "source": {
+        "section": "Bodyguard",
+        "pdfPages": [
+          174,
+          175,
+          176
+        ],
+        "printedPages": [
+          173,
+          174,
+          175
+        ]
+      },
+      "hitDie": "1d12",
+      "classSkills": [
+        "concentration",
+        "disguise",
+        "drive",
+        "forgery",
+        "gather-information",
+        "intimidate",
+        "knowledge.behavioral-sciences",
+        "knowledge.civics",
+        "knowledge.current-events",
+        "knowledge.streetwise",
+        "listen",
+        "profession",
+        "read-write-language.*",
+        "search",
+        "sense-motive",
+        "speak-language.*",
+        "spot"
+      ],
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              2
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.concentration.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.intimidate.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "personal-firearms-proficiency"
+            ]
+          }
+        ]
+      },
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "featurePrinted": "Harm’s way",
+            "featureRefs": [
+              "core.rule.bodyguard-harms-way"
+            ]
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "featurePrinted": "Combat sense +1",
+            "featureRefs": [
+              "core.rule.bodyguard-combat-sense"
+            ]
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "featurePrinted": "Bonus feat",
+            "featureRefs": []
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "featurePrinted": "Sudden action",
+            "featureRefs": [
+              "core.rule.bodyguard-sudden-action"
+            ]
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "featurePrinted": "Improved charge",
+            "featureRefs": [
+              "core.rule.bodyguard-improved-charge"
+            ]
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "featurePrinted": "Bonus feat",
+            "featureRefs": []
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "featurePrinted": "Defensive strike",
+            "featureRefs": [
+              "core.rule.bodyguard-defensive-strike"
+            ]
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "featurePrinted": "Combat sense +2",
+            "featureRefs": [
+              "core.rule.bodyguard-combat-sense"
+            ]
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "featurePrinted": "Bonus feat",
+            "featureRefs": []
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              7
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "featurePrinted": "Blanket protection",
+            "featureRefs": [
+              "core.rule.bodyguard-blanket-protection"
+            ]
+          }
+        ]
+      },
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d12"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  3,
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "progressTableRef": "core.table.bodyguard-progression",
+      "featureRefs": [
+        "core.rule.bodyguard-harms-way",
+        "core.rule.bodyguard-combat-sense",
+        "core.rule.bodyguard-sudden-action",
+        "core.rule.bodyguard-improved-charge",
+        "core.rule.bodyguard-defensive-strike",
+        "core.rule.bodyguard-blanket-protection"
+      ],
+      "bonusFeats": {
+        "levels": [
+          3,
+          6,
+          9
+        ],
+        "choices": [
+          {
+            "name": "Advanced Firearms Proficiency",
+            "featKey": "advanced-firearms-proficiency"
+          },
+          {
+            "name": "Armor Proficiency (light)",
+            "featKey": "armor-proficiency-light"
+          },
+          {
+            "name": "Armor Proficiency (medium)",
+            "featKey": "armor-proficiency-medium"
+          },
+          {
+            "name": "Attentive",
+            "featKey": "attentive"
+          },
+          {
+            "name": "Combat Expertise",
+            "featKey": "combat-expertise"
+          },
+          {
+            "name": "Combat Reflexes",
+            "featKey": "combat-reflexes"
+          },
+          {
+            "name": "Double Tap",
+            "featKey": "double-tap"
+          },
+          {
+            "name": "Improved Brawl",
+            "featKey": "improved-brawl"
+          },
+          {
+            "name": "Improved Feint",
+            "featKey": "improved-feint"
+          },
+          {
+            "name": "Improved Knockout Punch",
+            "featKey": "improved-knockout-punch"
+          },
+          {
+            "name": "Knockout Punch",
+            "featKey": "knockout-punch"
+          },
+          {
+            "name": "Precise Shot",
+            "featKey": "precise-shot"
+          },
+          {
+            "name": "Quick Draw",
+            "featKey": "quick-draw"
+          },
+          {
+            "name": "Quick Reload",
+            "featKey": "quick-reload"
+          },
+          {
+            "name": "Streetfighting",
+            "featKey": "streetfighting"
+          },
+          {
+            "name": "Vehicle Expert",
+            "featKey": "vehicle-expert"
+          }
+        ],
+        "ordinaryPrerequisitesRequired": true
+      },
+      "notes": [
+        "The source uses “Concentrate” in the prerequisites and skill list. This is mapped to Concentration."
+      ]
+    },
+    {
+      "id": "core.table.field-scientist-progression",
+      "kind": "table",
+      "name": "Table 6-7. The Field Scientist",
+      "source": {
+        "section": "Table 6-7. The Field Scientist",
+        "pdfPages": [
+          177
+        ],
+        "printedPages": [
+          176
+        ]
+      },
+      "columns": [
+        "level",
+        "baseAttack",
+        "fortitude",
+        "reflex",
+        "will",
+        "feature",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "baseAttack": 0,
+          "fortitude": 1,
+          "reflex": 1,
+          "will": 0,
+          "feature": "Smart defense",
+          "defense": 0,
+          "reputation": 0
+        },
+        {
+          "level": 2,
+          "baseAttack": 1,
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 0,
+          "feature": "Scientific improvisation",
+          "defense": 1,
+          "reputation": 0
+        },
+        {
+          "level": 3,
+          "baseAttack": 1,
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 1,
+          "feature": "Bonus feat",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 4,
+          "baseAttack": 2,
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 1,
+          "feature": "Skill mastery",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 5,
+          "baseAttack": 2,
+          "fortitude": 3,
+          "reflex": 3,
+          "will": 1,
+          "feature": "Minor breakthrough",
+          "defense": 2,
+          "reputation": 1
+        },
+        {
+          "level": 6,
+          "baseAttack": 3,
+          "fortitude": 3,
+          "reflex": 3,
+          "will": 2,
+          "feature": "Bonus feat",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 7,
+          "baseAttack": 3,
+          "fortitude": 4,
+          "reflex": 4,
+          "will": 2,
+          "feature": "Smart survival",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 8,
+          "baseAttack": 4,
+          "fortitude": 4,
+          "reflex": 4,
+          "will": 2,
+          "feature": "Smart weapon",
+          "defense": 3,
+          "reputation": 2
+        },
+        {
+          "level": 9,
+          "baseAttack": 4,
+          "fortitude": 4,
+          "reflex": 4,
+          "will": 3,
+          "feature": "Bonus feat",
+          "defense": 3,
+          "reputation": 3
+        },
+        {
+          "level": 10,
+          "baseAttack": 5,
+          "fortitude": 5,
+          "reflex": 5,
+          "will": 3,
+          "feature": "Major breakthrough",
+          "defense": 3,
+          "reputation": 3
+        }
+      ],
+      "rowSelection": {
+        "key": "level",
+        "input": "class.level",
+        "mode": "current-only"
+      }
+    },
+    {
+      "id": "core.class.field-scientist",
+      "kind": "class",
+      "name": "Field Scientist",
+      "source": {
+        "section": "Field Scientist",
+        "pdfPages": [
+          176,
+          177,
+          178
+        ],
+        "printedPages": [
+          175,
+          176,
+          177
+        ]
+      },
+      "hitDie": "1d8",
+      "classSkills": [
+        "computer-use",
+        "craft.chemical",
+        "craft.electronic",
+        "craft.mechanical",
+        "craft.pharmaceutical",
+        "decipher-script",
+        "demolitions",
+        "disable-device",
+        "drive",
+        "investigate",
+        "knowledge.behavioral-sciences",
+        "knowledge.earth-and-life-sciences",
+        "knowledge.physical-sciences",
+        "knowledge.technology",
+        "navigate",
+        "pilot",
+        "profession",
+        "read-write-language.*",
+        "research",
+        "search",
+        "speak-language.*"
+      ],
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "op": "max",
+                "args": [
+                  {
+                    "ref": "skill.craft.chemical.ranks"
+                  },
+                  {
+                    "ref": "skill.craft.electronic.ranks"
+                  }
+                ]
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "op": "max",
+                "args": [
+                  {
+                    "ref": "skill.knowledge.earth-and-life-sciences.ranks"
+                  },
+                  {
+                    "ref": "skill.knowledge.physical-sciences.ranks"
+                  },
+                  {
+                    "ref": "skill.knowledge.technology.ranks"
+                  }
+                ]
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.research.ranks"
+              },
+              6
+            ]
+          }
+        ]
+      },
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "featurePrinted": "Smart defense",
+            "featureRefs": [
+              "core.rule.field-scientist-smart-defense"
+            ]
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "featurePrinted": "Scientific improvisation",
+            "featureRefs": [
+              "core.rule.field-scientist-scientific-improvisation"
+            ]
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "featurePrinted": "Bonus feat",
+            "featureRefs": []
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "featurePrinted": "Skill mastery",
+            "featureRefs": [
+              "core.rule.field-scientist-skill-mastery"
+            ]
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "featurePrinted": "Minor breakthrough",
+            "featureRefs": [
+              "core.rule.field-scientist-minor-breakthrough"
+            ]
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "featurePrinted": "Bonus feat",
+            "featureRefs": []
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "featurePrinted": "Smart survival",
+            "featureRefs": [
+              "core.rule.field-scientist-smart-survival"
+            ]
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "featurePrinted": "Smart weapon",
+            "featureRefs": [
+              "core.rule.field-scientist-smart-weapon"
+            ]
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat",
+            "featurePrinted": "Bonus feat",
+            "featureRefs": []
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": null,
+            "featurePrinted": "Major breakthrough",
+            "featureRefs": [
+              "core.rule.field-scientist-major-breakthrough"
+            ]
+          }
+        ]
+      },
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d8"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  7,
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 3,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "class.level.after"
+              },
+              5
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 3,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "class.level.after"
+              },
+              10
+            ]
+          }
+        }
+      ],
+      "progressTableRef": "core.table.field-scientist-progression",
+      "featureRefs": [
+        "core.rule.field-scientist-smart-defense",
+        "core.rule.field-scientist-scientific-improvisation",
+        "core.rule.field-scientist-skill-mastery",
+        "core.rule.field-scientist-minor-breakthrough",
+        "core.rule.field-scientist-smart-survival",
+        "core.rule.field-scientist-smart-weapon",
+        "core.rule.field-scientist-major-breakthrough"
+      ],
+      "bonusFeats": {
+        "levels": [
+          3,
+          6,
+          9
+        ],
+        "choices": [
+          {
+            "name": "Archaic Weapons Proficiency",
+            "featKey": "archaic-weapons-proficiency"
+          },
+          {
+            "name": "Attentive",
+            "featKey": "attentive"
+          },
+          {
+            "name": "Cautious",
+            "featKey": "cautious"
+          },
+          {
+            "name": "Combat Expertise",
+            "featKey": "combat-expertise"
+          },
+          {
+            "name": "Educated",
+            "featKey": "educated"
+          },
+          {
+            "name": "Gearhead",
+            "featKey": "gearhead"
+          },
+          {
+            "name": "Personal Firearms Proficiency",
+            "featKey": "personal-firearms-proficiency"
+          },
+          {
+            "name": "Point Blank Shot",
+            "featKey": "point-blank-shot"
+          },
+          {
+            "name": "Renown",
+            "featKey": "renown"
+          },
+          {
+            "name": "Studious",
+            "featKey": "studious"
+          }
+        ],
+        "ordinaryPrerequisitesRequired": true
+      }
+    },
+    {
+      "id": "core.rule.daredevil-fearless",
+      "kind": "rule",
+      "name": "Fearless",
+      "source": {
+        "section": "Fearless",
+        "pdfPages": [
+          173
+        ],
+        "printedPages": [
+          172
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "save.will",
+          "value": 4,
+          "bonusType": "morale",
+          "stacking": "highest",
+          "when": {
+            "ref": "save.resistsFear"
+          }
+        },
+        {
+          "op": "add",
+          "target": "check.level",
+          "value": 4,
+          "bonusType": "morale",
+          "stacking": "highest",
+          "when": {
+            "ref": "check.opposesIntimidate"
+          }
+        }
+      ],
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.level"
+          },
+          1
+        ]
+      },
+      "classRef": "core.class.daredevil",
+      "minimumClassLevel": 1
+    },
+    {
+      "id": "core.rule.daredevil-nip-up",
+      "kind": "rule",
+      "name": "Nip-Up",
+      "source": {
+        "section": "Nip-Up",
+        "pdfPages": [
+          173
+        ],
+        "printedPages": [
+          172
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "action.standFromProne.type",
+          "value": "free",
+          "when": {
+            "ref": "actor.prone"
+          }
+        }
+      ],
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.level"
+          },
+          2
+        ]
+      },
+      "classRef": "core.class.daredevil",
+      "minimumClassLevel": 2
+    },
+    {
+      "id": "core.rule.daredevil-action-boost",
+      "kind": "rule",
+      "name": "Action Boost",
+      "source": {
+        "section": "Action Boost",
+        "pdfPages": [
+          174
+        ],
+        "printedPages": [
+          173
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "action-points.spendLimitPerRound",
+          "value": 2
+        }
+      ],
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.level"
+          },
+          4
+        ]
+      },
+      "classRef": "core.class.daredevil",
+      "minimumClassLevel": 4,
+      "secondPointWindow": "after the first die is seen and before the GM reveals the action result"
+    },
+    {
+      "id": "core.rule.daredevil-adrenaline-rush",
+      "kind": "rule",
+      "name": "Adrenaline Rush",
+      "source": {
+        "section": "Adrenaline Rush",
+        "pdfPages": [
+          174
+        ],
+        "printedPages": [
+          173
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.selectedPhysical.score",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "op": "roll",
+                "args": [
+                  "1d4"
+                ]
+              },
+              1
+            ]
+          },
+          "when": {
+            "ref": "feature.adrenalineRushActive"
+          }
+        }
+      ],
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.level"
+          },
+          5
+        ]
+      },
+      "classRef": "core.class.daredevil",
+      "minimumClassLevel": 5,
+      "actionPointCost": 1,
+      "selectedAbilities": [
+        "strength",
+        "dexterity",
+        "constitution"
+      ],
+      "durationRounds": {
+        "ref": "class.level"
+      },
+      "choiceCount": {
+        "op": "if",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "class.level"
+              },
+              8
+            ]
+          },
+          2,
+          1
+        ]
+      },
+      "fatigueRoundsAfter": {
+        "op": "if",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "class.level"
+              },
+              8
+            ]
+          },
+          {
+            "op": "sum",
+            "args": [
+              {
+                "op": "roll",
+                "args": [
+                  "1d6"
+                ]
+              },
+              2
+            ]
+          },
+          {
+            "op": "sum",
+            "args": [
+              {
+                "op": "roll",
+                "args": [
+                  "1d4"
+                ]
+              },
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.rule.daredevil-delay-damage",
+      "kind": "rule",
+      "name": "Delay Damage",
+      "source": {
+        "section": "Delay Damage",
+        "pdfPages": [
+          174
+        ],
+        "printedPages": [
+          173
+        ]
+      },
+      "effects": [],
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.level"
+          },
+          7
+        ]
+      },
+      "classRef": "core.class.daredevil",
+      "minimumClassLevel": 7,
+      "usesPerDay": 1,
+      "sourceCap": 1,
+      "delayRounds": {
+        "ref": "class.level"
+      }
+    },
+    {
+      "id": "core.rule.daredevil-damage-threshold",
+      "kind": "rule",
+      "name": "Damage Threshold",
+      "source": {
+        "section": "Damage Threshold",
+        "pdfPages": [
+          174
+        ],
+        "printedPages": [
+          173
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "damage.massiveThreshold",
+          "value": 3,
+          "stacking": "sum"
+        }
+      ],
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.level"
+          },
+          10
+        ]
+      },
+      "classRef": "core.class.daredevil",
+      "minimumClassLevel": 10,
+      "stacksWith": "improved-damage-threshold"
+    },
+    {
+      "id": "core.rule.bodyguard-harms-way",
+      "kind": "rule",
+      "name": "Harm’s Way",
+      "source": {
+        "section": "Harm’s Way",
+        "pdfPages": [
+          175
+        ],
+        "printedPages": [
+          174
+        ]
+      },
+      "effects": [],
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.level"
+          },
+          1
+        ]
+      },
+      "classRef": "core.class.bodyguard",
+      "minimumClassLevel": 1,
+      "usesPerRound": 1,
+      "range": "adjacent",
+      "selection": "one ally before combat or immediately after initiative, fixed for combat",
+      "declareBeforeAttackRoll": true,
+      "incomingTargets": [
+        "direct-melee",
+        "direct-ranged"
+      ],
+      "areaEffectsEligible": false,
+      "redirectAttackTo": "bodyguard"
+    },
+    {
+      "id": "core.rule.bodyguard-combat-sense",
+      "kind": "rule",
+      "name": "Combat Sense",
+      "source": {
+        "section": "Combat Sense",
+        "pdfPages": [
+          175
+        ],
+        "printedPages": [
+          174
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": {
+            "op": "if",
+            "args": [
+              {
+                "op": "gte",
+                "args": [
+                  {
+                    "ref": "class.level"
+                  },
+                  8
+                ]
+              },
+              2,
+              1
+            ]
+          },
+          "bonusType": "competence",
+          "stacking": "highest",
+          "when": {
+            "ref": "attack.targetIsDesignatedCombatSenseOpponent"
+          }
+        }
+      ],
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.level"
+          },
+          2
+        ]
+      },
+      "classRef": "core.class.bodyguard",
+      "minimumClassLevel": 2,
+      "designations": 1,
+      "mayReselectOnAnyAction": true
+    },
+    {
+      "id": "core.rule.bodyguard-sudden-action",
+      "kind": "rule",
+      "name": "Sudden Action",
+      "source": {
+        "section": "Sudden Action",
+        "pdfPages": [
+          175
+        ],
+        "printedPages": [
+          174
+        ]
+      },
+      "effects": [],
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.level"
+          },
+          4
+        ]
+      },
+      "classRef": "core.class.bodyguard",
+      "minimumClassLevel": 4,
+      "usesPerDay": 1,
+      "timing": "round-start-before-any-action",
+      "maxInitiativeCountIncrease": {
+        "ref": "class.level"
+      }
+    },
+    {
+      "id": "core.rule.bodyguard-improved-charge",
+      "kind": "rule",
+      "name": "Improved Charge",
+      "source": {
+        "section": "Improved Charge",
+        "pdfPages": [
+          175
+        ],
+        "printedPages": [
+          174
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "charge.straightLineRequired",
+          "value": false
+        }
+      ],
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.level"
+          },
+          5
+        ]
+      },
+      "classRef": "core.class.bodyguard",
+      "minimumClassLevel": 5,
+      "otherChargeRulesApply": true
+    },
+    {
+      "id": "core.rule.bodyguard-defensive-strike",
+      "kind": "rule",
+      "name": "Defensive Strike",
+      "source": {
+        "section": "Defensive Strike",
+        "pdfPages": [
+          175
+        ],
+        "printedPages": [
+          174
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": 4,
+          "when": {
+            "ref": "attack.nextTurnAgainstOpponentWhoseMeleeMissedDuringTotalDefense"
+          }
+        }
+      ],
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.level"
+          },
+          7
+        ]
+      },
+      "classRef": "core.class.bodyguard",
+      "minimumClassLevel": 7,
+      "useActionType": "attack",
+      "requiredPriorDefense": "total-defense"
+    },
+    {
+      "id": "core.rule.bodyguard-blanket-protection",
+      "kind": "rule",
+      "name": "Blanket Protection",
+      "source": {
+        "section": "Blanket Protection",
+        "pdfPages": [
+          175,
+          176
+        ],
+        "printedPages": [
+          174,
+          175
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.total",
+          "value": 1,
+          "bonusType": "insight",
+          "stacking": "highest",
+          "when": {
+            "ref": "ally.blanketProtectionActive"
+          }
+        }
+      ],
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.level"
+          },
+          10
+        ]
+      },
+      "classRef": "core.class.bodyguard",
+      "minimumClassLevel": 10,
+      "actionPointCost": 1,
+      "action": "full-round",
+      "maximumAllies": 6,
+      "includesSelf": false,
+      "durationRounds": 3
+    },
+    {
+      "id": "core.rule.field-scientist-smart-defense",
+      "kind": "rule",
+      "name": "Smart Defense",
+      "source": {
+        "section": "Smart Defense",
+        "pdfPages": [
+          177
+        ],
+        "printedPages": [
+          176
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.total",
+          "value": {
+            "op": "max",
+            "args": [
+              0,
+              {
+                "ref": "ability.intelligence.modifier"
+              }
+            ]
+          },
+          "when": {
+            "ref": "defense.retainsDexterityBonus"
+          }
+        }
+      ],
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.level"
+          },
+          1
+        ]
+      },
+      "classRef": "core.class.field-scientist",
+      "minimumClassLevel": 1
+    },
+    {
+      "id": "core.rule.field-scientist-scientific-improvisation",
+      "kind": "rule",
+      "name": "Scientific Improvisation",
+      "source": {
+        "section": "Scientific Improvisation",
+        "pdfPages": [
+          177
+        ],
+        "printedPages": [
+          176
+        ]
+      },
+      "effects": [],
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.level"
+          },
+          2
+        ]
+      },
+      "classRef": "core.class.field-scientist",
+      "minimumClassLevel": 2,
+      "actionPointCost": 1,
+      "action": "full-round",
+      "craftDC": {
+        "op": "sum",
+        "args": [
+          5,
+          {
+            "ref": "item.closestAnalogue.purchaseDC"
+          }
+        ]
+      },
+      "timeStartsOnUse": true,
+      "durationRounds": {
+        "ref": "class.level"
+      },
+      "endsAtEncounterEnd": true,
+      "analogueMustNormallyBeReusable": true,
+      "repairable": false
+    },
+    {
+      "id": "core.rule.field-scientist-skill-mastery",
+      "kind": "rule",
+      "name": "Skill Mastery",
+      "source": {
+        "section": "Skill Mastery",
+        "pdfPages": [
+          177
+        ],
+        "printedPages": [
+          176
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "check.canTake10UnderStressOrDistraction",
+          "value": true,
+          "when": {
+            "ref": "check.skillSelectedForFieldScientistSkillMastery"
+          }
+        }
+      ],
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.level"
+          },
+          4
+        ]
+      },
+      "classRef": "core.class.field-scientist",
+      "minimumClassLevel": 4,
+      "selectionPool": "class-skills",
+      "selectionCount": {
+        "op": "sum",
+        "args": [
+          3,
+          {
+            "ref": "ability.intelligence.modifier"
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.rule.field-scientist-minor-breakthrough",
+      "kind": "rule",
+      "name": "Minor Breakthrough",
+      "source": {
+        "section": "Minor Breakthrough",
+        "pdfPages": [
+          177
+        ],
+        "printedPages": [
+          176
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "reputation.check",
+          "value": 2,
+          "stacking": "sum",
+          "when": {
+            "ref": "observer.hasOneRankInChosenMinorBreakthroughSkill"
+          }
+        }
+      ],
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.level"
+          },
+          5
+        ]
+      },
+      "classRef": "core.class.field-scientist",
+      "minimumClassLevel": 5,
+      "chooseKnowledgeSkill": [
+        "knowledge.behavioral-sciences",
+        "knowledge.earth-and-life-sciences",
+        "knowledge.physical-sciences",
+        "knowledge.technology"
+      ],
+      "wealthIncreaseOnClassLevel": 3
+    },
+    {
+      "id": "core.rule.field-scientist-smart-survival",
+      "kind": "rule",
+      "name": "Smart Survival",
+      "source": {
+        "section": "Smart Survival",
+        "pdfPages": [
+          177
+        ],
+        "printedPages": [
+          176
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "damage.incoming",
+          "value": -5,
+          "when": {
+            "ref": "damage.smartSurvivalActivatedForThisAttackOrEffect"
+          }
+        }
+      ],
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.level"
+          },
+          7
+        ]
+      },
+      "classRef": "core.class.field-scientist",
+      "minimumClassLevel": 7,
+      "actionPointCost": 1,
+      "sourceCap": 1
+    },
+    {
+      "id": "core.rule.field-scientist-smart-weapon",
+      "kind": "rule",
+      "name": "Smart Weapon",
+      "source": {
+        "section": "Smart Weapon",
+        "pdfPages": [
+          177
+        ],
+        "printedPages": [
+          176
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.ability",
+          "value": "intelligence",
+          "when": {
+            "ref": "attack.smartWeaponOptionApplied"
+          }
+        }
+      ],
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.level"
+          },
+          8
+        ]
+      },
+      "classRef": "core.class.field-scientist",
+      "minimumClassLevel": 8,
+      "selectedWeaponCount": 1,
+      "requiresWeaponProficiency": true,
+      "requiresWeaponUsableOneHanded": true
+    },
+    {
+      "id": "core.rule.field-scientist-major-breakthrough",
+      "kind": "rule",
+      "name": "Major Breakthrough",
+      "source": {
+        "section": "Major Breakthrough",
+        "pdfPages": [
+          178
+        ],
+        "printedPages": [
+          177
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "reputation.check",
+          "value": 2,
+          "stacking": "sum",
+          "when": {
+            "ref": "observer.hasOneRankInAnyMajorBreakthroughSkill"
+          }
+        }
+      ],
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.level"
+          },
+          10
+        ]
+      },
+      "classRef": "core.class.field-scientist",
+      "minimumClassLevel": 10,
+      "applicableKnowledgeSkills": [
+        "knowledge.behavioral-sciences",
+        "knowledge.earth-and-life-sciences",
+        "knowledge.physical-sciences",
+        "knowledge.technology"
+      ],
+      "wealthIncreaseOnClassLevel": 3,
+      "stacksWith": "minor-breakthrough"
+    }
+  ]
+}

@@ -1,0 +1,3402 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Core feat descriptions Deceptive through Windfall, PDF pages 83–90. Dead Aim is in Part 1 and Weapon Focus in the pilot. Includes Heroic Surge and both Track tables with footnotes."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.feat.deceptive",
+      "name": "Deceptive",
+      "kind": "feat",
+      "source": {
+        "section": "Deceptive",
+        "pdfPages": [
+          83
+        ],
+        "printedPages": [
+          82
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.bluff.check",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "skill.disguise.check",
+          "value": 2
+        }
+      ],
+      "rulesText": "Gain +2 on Bluff and Disguise checks."
+    },
+    {
+      "id": "core.feat.defensive-martial-arts",
+      "name": "Defensive Martial Arts",
+      "kind": "feat",
+      "source": {
+        "section": "Defensive Martial Arts",
+        "pdfPages": [
+          83
+        ],
+        "printedPages": [
+          82
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.dodge",
+          "value": 1,
+          "scope": {
+            "against": "melee"
+          },
+          "bonusType": "dodge",
+          "stacking": "sum"
+        }
+      ],
+      "rulesText": "Gain +1 dodge Defense against melee attacks. Dodge bonuses stack and are lost with the Dexterity bonus to Defense."
+    },
+    {
+      "id": "core.feat.dodge",
+      "name": "Dodge",
+      "kind": "feat",
+      "source": {
+        "section": "Dodge",
+        "pdfPages": [
+          83
+        ],
+        "printedPages": [
+          82
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "ability.dexterity.score"
+          },
+          13
+        ]
+      },
+      "choices": [
+        {
+          "id": "opponent",
+          "count": 1,
+          "options": [],
+          "optionsFrom": "opponents",
+          "canChange": "on-any-action"
+        }
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.dodge",
+          "value": 1,
+          "scope": {
+            "against": {
+              "ref": "choice.opponent"
+            }
+          },
+          "bonusType": "dodge",
+          "stacking": "sum"
+        }
+      ],
+      "rulesText": "During an action, select one opponent. Gain +1 dodge Defense against that opponent’s subsequent attacks. You can change targets on any action. Dodge bonuses stack and are lost with the Dexterity bonus to Defense."
+    },
+    {
+      "id": "core.feat.double-tap",
+      "name": "Double Tap",
+      "kind": "feat",
+      "source": {
+        "section": "Double Tap",
+        "pdfPages": [
+          83
+        ],
+        "printedPages": [
+          82
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.dexterity.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.point-blank-shot"
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.actions",
+          "value": "double-tap"
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -2,
+          "scope": {
+            "action": "double-tap"
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.damage.diceCount",
+          "value": 1,
+          "scope": {
+            "action": "double-tap"
+          }
+        }
+      ],
+      "rulesText": "With a semiautomatic firearm and at least two loaded rounds, spend two rounds on a single attack against one target at −2. A hit adds one damage die.",
+      "activation": {
+        "weaponMode": "semiautomatic",
+        "targets": 1,
+        "roundsRequiredAndConsumed": 2
+      }
+    },
+    {
+      "id": "core.feat.drive-by-attack",
+      "name": "Drive-By Attack",
+      "kind": "feat",
+      "source": {
+        "section": "Drive-By Attack",
+        "pdfPages": [
+          83
+        ],
+        "printedPages": [
+          82
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.vehicleSpeedPenalty",
+          "value": 0
+        },
+        {
+          "op": "grant",
+          "target": "combat.driver.canAttackDuringMovement",
+          "value": true
+        }
+      ],
+      "rulesText": "Ignore the vehicle speed penalty when attacking from a moving vehicle. A driver can attack at any time during movement. Normally the driver attacks before or after movement and passengers can ready an attack for a location."
+    },
+    {
+      "id": "core.feat.educated",
+      "name": "Educated",
+      "kind": "feat",
+      "source": {
+        "section": "Educated",
+        "pdfPages": [
+          83
+        ],
+        "printedPages": [
+          82
+        ]
+      },
+      "prerequisites": true,
+      "choices": [
+        {
+          "id": "knowledge-skills",
+          "count": 2,
+          "options": [
+            "knowledge.arcane-lore",
+            "knowledge.art",
+            "knowledge.behavioral-sciences",
+            "knowledge.business",
+            "knowledge.civics",
+            "knowledge.current-events",
+            "knowledge.earth-and-life-sciences",
+            "knowledge.history",
+            "knowledge.physical-sciences",
+            "knowledge.popular-culture",
+            "knowledge.streetwise",
+            "knowledge.tactics",
+            "knowledge.technology",
+            "knowledge.theology-and-philosophy"
+          ],
+          "distinct": true
+        }
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "scope": {
+            "skill": {
+              "ref": "choice.knowledge-skills"
+            }
+          }
+        }
+      ],
+      "rulesText": "Choose two Knowledge specialties and gain +2 on checks with both. Repeat up to seven times, choosing two new specialties each time.",
+      "selection": {
+        "maxInstances": 7,
+        "uniqueBy": "individual-specialty"
+      }
+    },
+    {
+      "id": "core.feat.elusive-target",
+      "name": "Elusive Target",
+      "kind": "feat",
+      "source": {
+        "section": "Elusive Target",
+        "pdfPages": [
+          83
+        ],
+        "printedPages": [
+          82
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.dexterity.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.defensive-martial-arts"
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "incoming.attack.roll",
+          "value": -4,
+          "scope": {
+            "attack": "ranged",
+            "targetEngagedInMelee": true,
+            "attackerIsOtherOpponent": true
+          }
+        }
+      ],
+      "rulesText": "While you fight in melee, other enemies take an additional −4 on ranged attacks against you. This combines with the usual −4 firing-into-melee penalty. Precise Shot removes that usual penalty and leaves this feat’s −4."
+    },
+    {
+      "id": "core.feat.endurance",
+      "name": "Endurance",
+      "kind": "feat",
+      "source": {
+        "section": "Endurance",
+        "pdfPages": [
+          83
+        ],
+        "printedPages": [
+          82
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.swim.check",
+          "value": 4,
+          "scope": {
+            "purpose": "avoid-hourly-fatigue"
+          }
+        },
+        {
+          "op": "add",
+          "target": "check.constitution",
+          "value": 4,
+          "scope": {
+            "purposes": [
+              "continue-running",
+              "hold-breath",
+              "avoid-starvation-damage",
+              "avoid-thirst-damage"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "save.fortitude.roll",
+          "value": 4,
+          "scope": {
+            "against": [
+              "hot-environment-damage",
+              "cold-environment-damage",
+              "suffocation",
+              "drowning"
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "sleep.armorFatigue",
+          "value": false,
+          "scope": {
+            "armor": [
+              "light",
+              "medium"
+            ]
+          }
+        }
+      ],
+      "rulesText": "Gain +4 on hourly Swim checks to avoid fatigue, Constitution checks to keep running, hold your breath or avoid starvation and thirst damage, and Fortitude saves against hot or cold environments, suffocation or drowning. Sleep in light or medium armor without fatigue."
+    },
+    {
+      "id": "core.feat.exotic-firearms-proficiency",
+      "name": "Exotic Firearms Proficiency",
+      "kind": "feat",
+      "source": {
+        "section": "Exotic Firearms Proficiency",
+        "pdfPages": [
+          83
+        ],
+        "printedPages": [
+          82
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.personal-firearms-proficiency"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.advanced-firearms-proficiency"
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "weapon-group",
+          "count": 1,
+          "options": [
+            "cannons",
+            "heavy-machine-guns",
+            "grenade-launchers",
+            "rocket-launchers"
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.proficiencies.weapons",
+          "value": {
+            "ref": "choice.weapon-group"
+          }
+        }
+      ],
+      "rulesText": "Choose cannons, heavy machine guns, grenade launchers or rocket launchers. Make attack rolls with the chosen group without the normal −4 nonproficiency penalty. Take up to four times for different groups.",
+      "selection": {
+        "maxInstances": 4,
+        "uniqueBy": "weapon-group"
+      }
+    },
+    {
+      "id": "core.feat.exotic-melee-weapon-proficiency",
+      "name": "Exotic Melee Weapon Proficiency",
+      "kind": "feat",
+      "source": {
+        "section": "Exotic Melee Weapon Proficiency",
+        "pdfPages": [
+          83,
+          84
+        ],
+        "printedPages": [
+          82,
+          83
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "attack.base"
+          },
+          1
+        ]
+      },
+      "choices": [
+        {
+          "id": "weapon",
+          "count": 1,
+          "options": [],
+          "optionsFrom": "core.table.melee-weapons:exotic"
+        }
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.proficiencies.weapons",
+          "value": {
+            "ref": "choice.weapon"
+          }
+        }
+      ],
+      "rulesText": "Choose an exotic melee weapon from Table 4-7. Ignore the usual −4 nonproficiency attack penalty with it. Repeat for different weapons.",
+      "selection": {
+        "repeatable": true,
+        "uniqueBy": "weapon"
+      }
+    },
+    {
+      "id": "core.feat.far-shot",
+      "name": "Far Shot",
+      "kind": "feat",
+      "source": {
+        "section": "Far Shot",
+        "pdfPages": [
+          84
+        ],
+        "printedPages": [
+          83
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.rangeIncrementMultiplier",
+          "value": 1.5,
+          "scope": {
+            "weaponClasses": [
+              "firearm",
+              "archaic-ranged"
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "attack.rangeIncrementMultiplier",
+          "value": 2,
+          "scope": {
+            "attack": "thrown"
+          }
+        }
+      ],
+      "rulesText": "Multiply the range increment of firearms and archaic ranged weapons by 1.5. Double the range increment of thrown weapons."
+    },
+    {
+      "id": "core.feat.focused",
+      "name": "Focused",
+      "kind": "feat",
+      "source": {
+        "section": "Focused",
+        "pdfPages": [
+          84
+        ],
+        "printedPages": [
+          83
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.balance.check",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "skill.concentration.check",
+          "value": 2
+        }
+      ],
+      "rulesText": "Gain +2 on Balance and Concentration checks."
+    },
+    {
+      "id": "core.feat.force-stop",
+      "name": "Force Stop",
+      "kind": "feat",
+      "source": {
+        "section": "Force Stop",
+        "pdfPages": [
+          84
+        ],
+        "printedPages": [
+          83
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.drive.ranks"
+              },
+              4
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.vehicle-expert"
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.actions",
+          "value": "force-stop"
+        }
+      ],
+      "rulesText": "After a successful surface-vehicle sideswipe check, with at least your vehicle’s turn number in squares of movement left, make an opposed Drive check. A success puts the opposing vehicle perpendicular across yours. Move both forward that number of squares and end stationary with normal sideswipe damage. On failure, resolve the normal sideswipe.",
+      "activation": {
+        "event": "successful-surface-vehicle-sideswipe-check",
+        "requiresMovementSquares": {
+          "ref": "vehicle.turnNumber"
+        },
+        "check": "opposed-drive",
+        "success": {
+          "targetOrientationDegrees": 90,
+          "advanceSquares": {
+            "ref": "vehicle.turnNumber"
+          },
+          "finalSpeed": "stationary",
+          "damage": "normal-sideswipe"
+        },
+        "failure": "normal-sideswipe"
+      }
+    },
+    {
+      "id": "core.feat.frightful-presence",
+      "name": "Frightful Presence",
+      "kind": "feat",
+      "source": {
+        "section": "Frightful Presence",
+        "pdfPages": [
+          84,
+          85
+        ],
+        "printedPages": [
+          83,
+          84
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.charisma.score"
+              },
+              15
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.intimidate.ranks"
+              },
+              9
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.actions",
+          "value": "frightful-presence"
+        }
+      ],
+      "rulesText": "Once per round as a free action, affect opponents within 10 feet whose level is lower and whose Intelligence is above 3. Will save DC is 10 + half your level + Charisma modifier, increased by 5 with Renown. Failure shakes the target for 1d6 + Charisma modifier rounds, imposing −2 on attack rolls, saves and skill checks. A success grants 24-hour immunity against your use.",
+      "activation": {
+        "action": "free",
+        "maxPerRound": 1,
+        "target": {
+          "distanceFeetMax": 10,
+          "levelLessThan": {
+            "ref": "character.level"
+          },
+          "intelligenceMinimum": 4
+        },
+        "save": {
+          "kind": "will",
+          "dc": {
+            "op": "sum",
+            "args": [
+              10,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "ref": "ability.charisma.modifier"
+              },
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "has",
+                    "args": [
+                      {
+                        "ref": "character.feats"
+                      },
+                      "core.feat.renown"
+                    ]
+                  },
+                  5,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        "onFailure": {
+          "condition": "shaken",
+          "durationRounds": {
+            "op": "sum",
+            "args": [
+              {
+                "op": "roll",
+                "args": [
+                  "1d6"
+                ]
+              },
+              {
+                "ref": "ability.charisma.modifier"
+              }
+            ]
+          }
+        },
+        "onSuccess": {
+          "immunityHours": 24,
+          "scope": "same-user"
+        }
+      }
+    },
+    {
+      "id": "core.feat.gearhead",
+      "name": "Gearhead",
+      "kind": "feat",
+      "source": {
+        "section": "Gearhead",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          84
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.computer-use.check",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "skill.repair.check",
+          "value": 2
+        }
+      ],
+      "rulesText": "Gain +2 on Computer Use and Repair checks. The individual skill descriptions still govern untrained use."
+    },
+    {
+      "id": "core.feat.great-cleave",
+      "name": "Great Cleave",
+      "kind": "feat",
+      "source": {
+        "section": "Great Cleave",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          84
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.strength.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.power-attack"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.cleave"
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              4
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "combat.cleave.maxPerRound",
+          "value": null
+        }
+      ],
+      "rulesText": "Use Cleave without a per-round limit."
+    },
+    {
+      "id": "core.feat.great-fortitude",
+      "name": "Great Fortitude",
+      "kind": "feat",
+      "source": {
+        "section": "Great Fortitude",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          84
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "save.fortitude.roll",
+          "value": 2
+        }
+      ],
+      "rulesText": "Gain +2 on all Fortitude saves."
+    },
+    {
+      "id": "core.feat.guide",
+      "name": "Guide",
+      "kind": "feat",
+      "source": {
+        "section": "Guide",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          84
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.navigate.check",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "skill.survival.check",
+          "value": 2
+        }
+      ],
+      "rulesText": "Gain +2 on Navigate and Survival checks."
+    },
+    {
+      "id": "core.feat.heroic-surge",
+      "name": "Heroic Surge",
+      "kind": "feat",
+      "source": {
+        "section": "Heroic Surge",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          84
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.actions",
+          "value": "heroic-surge"
+        }
+      ],
+      "rulesText": "Take an extra move or attack action before or after your regular actions. Use at most once per round, subject to the daily limit below.",
+      "activation": {
+        "choice": [
+          "move",
+          "attack"
+        ],
+        "timing": [
+          "before-regular-actions",
+          "after-regular-actions"
+        ],
+        "maxPerRound": 1,
+        "perDayTable": "core.table.heroic-surge-daily-uses"
+      }
+    },
+    {
+      "id": "core.table.heroic-surge-daily-uses",
+      "name": "Heroic Surge daily uses",
+      "kind": "table",
+      "source": {
+        "section": "Heroic Surge daily uses",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          84
+        ]
+      },
+      "columns": [
+        "minimumCharacterLevel",
+        "maximumCharacterLevel",
+        "usesPerDay"
+      ],
+      "rows": [
+        {
+          "minimumCharacterLevel": 1,
+          "maximumCharacterLevel": 4,
+          "usesPerDay": 1
+        },
+        {
+          "minimumCharacterLevel": 5,
+          "maximumCharacterLevel": 8,
+          "usesPerDay": 2
+        },
+        {
+          "minimumCharacterLevel": 9,
+          "maximumCharacterLevel": 12,
+          "usesPerDay": 3
+        },
+        {
+          "minimumCharacterLevel": 13,
+          "maximumCharacterLevel": 16,
+          "usesPerDay": 4
+        },
+        {
+          "minimumCharacterLevel": 17,
+          "maximumCharacterLevel": 20,
+          "usesPerDay": 5
+        }
+      ]
+    },
+    {
+      "id": "core.feat.improved-brawl",
+      "name": "Improved Brawl",
+      "kind": "feat",
+      "source": {
+        "section": "Improved Brawl",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          84
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.brawl"
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              3
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": 2,
+          "scope": {
+            "attack": "unarmed-strike"
+          },
+          "bonusType": "competence",
+          "stacking": "highest"
+        },
+        {
+          "op": "set",
+          "target": "attack.damage.dice",
+          "value": "1d8",
+          "scope": {
+            "attack": "unarmed-strike"
+          }
+        },
+        {
+          "op": "set",
+          "target": "attack.damage.type",
+          "value": "nonlethal",
+          "scope": {
+            "attack": "unarmed-strike"
+          }
+        }
+      ],
+      "rulesText": "Gain +2 competence on unarmed attack rolls and deal 1d8 + Strength modifier nonlethal damage. Normal unarmed damage is 1d3 + Strength modifier, nonlethal."
+    },
+    {
+      "id": "core.feat.improved-bull-rush",
+      "name": "Improved Bull Rush",
+      "kind": "feat",
+      "source": {
+        "section": "Improved Bull Rush",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          84
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.strength.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.power-attack"
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "combat.bullRush.provokesDefender",
+          "value": false
+        }
+      ],
+      "rulesText": "Your defender does not get an attack of opportunity for your bull rush."
+    },
+    {
+      "id": "core.feat.improved-combat-martial-arts",
+      "name": "Improved Combat Martial Arts",
+      "kind": "feat",
+      "source": {
+        "section": "Improved Combat Martial Arts",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          84
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.combat-martial-arts"
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              4
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.criticalThreatMin",
+          "value": 19,
+          "scope": {
+            "attack": "unarmed-strike"
+          }
+        }
+      ],
+      "rulesText": "Unarmed attacks threaten on 19–20 instead of only 20."
+    },
+    {
+      "id": "core.feat.improved-combat-throw",
+      "name": "Improved Combat Throw",
+      "kind": "feat",
+      "source": {
+        "section": "Improved Combat Throw",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          84
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.defensive-martial-arts"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.combat-throw"
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              3
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "combat.reactions",
+          "value": "improved-combat-throw"
+        }
+      ],
+      "rulesText": "When a melee opponent attacks and misses you, immediately attempt to trip that opponent. This consumes one of your normal attacks of opportunity.",
+      "activation": {
+        "event": "melee-opponent-attacks-and-misses",
+        "response": "immediate-trip",
+        "uses": "attack-of-opportunity"
+      }
+    },
+    {
+      "id": "core.feat.improved-damage-threshold",
+      "name": "Improved Damage Threshold",
+      "kind": "feat",
+      "source": {
+        "section": "Improved Damage Threshold",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          84
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "character.massiveDamageThreshold",
+          "value": 3,
+          "stacking": "sum"
+        }
+      ],
+      "rulesText": "Add 3 to massive damage threshold, normally current Constitution. Repeat selections stack.",
+      "selection": {
+        "repeatable": true
+      }
+    },
+    {
+      "id": "core.feat.improved-disarm",
+      "name": "Improved Disarm",
+      "kind": "feat",
+      "source": {
+        "section": "Improved Disarm",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          84
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.intelligence.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.combat-expertise"
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "combat.disarm.provokes",
+          "value": false
+        },
+        {
+          "op": "set",
+          "target": "combat.disarm.allowsCounterDisarm",
+          "value": false
+        }
+      ],
+      "rulesText": "Your disarm attempt provokes no attack of opportunity and grants the target no chance to disarm you in return."
+    },
+    {
+      "id": "core.feat.improved-feint",
+      "name": "Improved Feint",
+      "kind": "feat",
+      "source": {
+        "section": "Improved Feint",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          84
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.intelligence.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.brawl"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.streetfighting"
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "combat.feint.action",
+          "value": "move"
+        },
+        {
+          "op": "add",
+          "target": "skill.bluff.check",
+          "value": 2,
+          "scope": {
+            "purpose": "feint-in-melee"
+          }
+        }
+      ],
+      "rulesText": "Feint in melee as a move action instead of an attack action. Gain +2 on the Bluff check for that feint."
+    },
+    {
+      "id": "core.feat.improved-initiative",
+      "name": "Improved Initiative",
+      "kind": "feat",
+      "source": {
+        "section": "Improved Initiative",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "initiative.check",
+          "value": 4,
+          "bonusType": "circumstance"
+        }
+      ],
+      "rulesText": "Gain +4 circumstance on initiative checks."
+    },
+    {
+      "id": "core.feat.improved-knockout-punch",
+      "name": "Improved Knockout Punch",
+      "kind": "feat",
+      "source": {
+        "section": "Improved Knockout Punch",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.brawl"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.knockout-punch"
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              6
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.result.critical",
+          "value": true,
+          "scope": {
+            "attack": "first-unarmed-strike-against-this-flat-footed-opponent",
+            "requiresHit": true
+          }
+        },
+        {
+          "op": "set",
+          "target": "attack.criticalMultiplier",
+          "value": 3,
+          "scope": {
+            "attack": "first-unarmed-strike-against-this-flat-footed-opponent",
+            "requiresHit": true
+          }
+        },
+        {
+          "op": "set",
+          "target": "attack.damage.type",
+          "value": "nonlethal",
+          "scope": {
+            "attack": "first-unarmed-strike-against-this-flat-footed-opponent",
+            "requiresHit": true
+          }
+        }
+      ],
+      "rulesText": "Your first unarmed attack against a flat-footed opponent, if it hits, is an automatic critical for triple nonlethal damage, even when your unarmed strikes could otherwise deal lethal damage."
+    },
+    {
+      "id": "core.feat.improved-trip",
+      "name": "Improved Trip",
+      "kind": "feat",
+      "source": {
+        "section": "Improved Trip",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.intelligence.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.combat-expertise"
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "combat.trip.provokes",
+          "value": false,
+          "scope": {
+            "attack": "unarmed"
+          }
+        },
+        {
+          "op": "grant",
+          "target": "combat.trip.successFollowup",
+          "value": "immediate-melee-attack-same-opponent"
+        }
+      ],
+      "rulesText": "An unarmed trip attempt does not provoke an attack of opportunity. After a successful melee trip, immediately make a melee attack against the same opponent as though the trip had not used your attack action."
+    },
+    {
+      "id": "core.feat.improved-two-weapon-fighting",
+      "name": "Improved Two-Weapon Fighting",
+      "kind": "feat",
+      "source": {
+        "section": "Improved Two-Weapon Fighting",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.dexterity.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.two-weapon-fighting"
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              6
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "attack.twoWeapon.mixedMeleeAndRanged",
+          "value": true
+        },
+        {
+          "op": "set",
+          "target": "attack.offHand.second.iterativePenalty",
+          "value": -5,
+          "scope": {
+            "attackMode": "two-weapon-fighting"
+          }
+        }
+      ],
+      "rulesText": "Gain a second off-hand attack at −5 and may mix a melee and a ranged weapon. Normally the off hand grants one extra attack and both weapons must use the same attack type."
+    },
+    {
+      "id": "core.feat.iron-will",
+      "name": "Iron Will",
+      "kind": "feat",
+      "source": {
+        "section": "Iron Will",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "save.will.roll",
+          "value": 2
+        }
+      ],
+      "rulesText": "Gain +2 on all Will saves."
+    },
+    {
+      "id": "core.feat.knockout-punch",
+      "name": "Knockout Punch",
+      "kind": "feat",
+      "source": {
+        "section": "Knockout Punch",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.brawl"
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              3
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.result.critical",
+          "value": true,
+          "scope": {
+            "attack": "first-unarmed-strike-against-this-flat-footed-opponent",
+            "requiresHit": true
+          }
+        },
+        {
+          "op": "set",
+          "target": "attack.damage.type",
+          "value": "nonlethal",
+          "scope": {
+            "attack": "first-unarmed-strike-against-this-flat-footed-opponent",
+            "requiresHit": true
+          }
+        }
+      ],
+      "rulesText": "Your first unarmed attack against a flat-footed opponent is an automatic critical if it hits. This damage is always nonlethal."
+    },
+    {
+      "id": "core.feat.lightning-reflexes",
+      "name": "Lightning Reflexes",
+      "kind": "feat",
+      "source": {
+        "section": "Lightning Reflexes",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "save.reflex.roll",
+          "value": 2
+        }
+      ],
+      "rulesText": "Gain +2 on all Reflex saves."
+    },
+    {
+      "id": "core.feat.low-profile",
+      "name": "Low Profile",
+      "kind": "feat",
+      "source": {
+        "section": "Low Profile",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "reputation.current",
+          "value": -3
+        }
+      ],
+      "rulesText": "Reduce Reputation by 3."
+    },
+    {
+      "id": "core.feat.medical-expert",
+      "name": "Medical Expert",
+      "kind": "feat",
+      "source": {
+        "section": "Medical Expert",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.craft.pharmaceutical.check",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "skill.treat-injury.check",
+          "value": 2
+        }
+      ],
+      "rulesText": "Gain +2 on Craft (pharmaceutical) and Treat Injury checks. Pharmaceutical Craft still requires training."
+    },
+    {
+      "id": "core.feat.meticulous",
+      "name": "Meticulous",
+      "kind": "feat",
+      "source": {
+        "section": "Meticulous",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.forgery.check",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "skill.search.check",
+          "value": 2
+        }
+      ],
+      "rulesText": "Gain +2 on Forgery and Search checks."
+    },
+    {
+      "id": "core.feat.mobility",
+      "name": "Mobility",
+      "kind": "feat",
+      "source": {
+        "section": "Mobility",
+        "pdfPages": [
+          87
+        ],
+        "printedPages": [
+          86
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.dexterity.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.dodge"
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.dodge",
+          "value": 4,
+          "scope": {
+            "against": "attack-of-opportunity",
+            "trigger": "leave-threatened-square"
+          },
+          "bonusType": "dodge",
+          "stacking": "sum"
+        }
+      ],
+      "rulesText": "Gain +4 dodge Defense against attacks of opportunity provoked by leaving a threatened square. Dodge bonuses stack and are lost with the Dexterity bonus to Defense."
+    },
+    {
+      "id": "core.feat.nimble",
+      "name": "Nimble",
+      "kind": "feat",
+      "source": {
+        "section": "Nimble",
+        "pdfPages": [
+          87
+        ],
+        "printedPages": [
+          86
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.escape-artist.check",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "skill.sleight-of-hand.check",
+          "value": 2
+        }
+      ],
+      "rulesText": "Gain +2 on Escape Artist and Sleight of Hand checks. Sleight of Hand still requires training."
+    },
+    {
+      "id": "core.feat.personal-firearms-proficiency",
+      "name": "Personal Firearms Proficiency",
+      "kind": "feat",
+      "source": {
+        "section": "Personal Firearms Proficiency",
+        "pdfPages": [
+          87
+        ],
+        "printedPages": [
+          86
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.proficiencies.weapons",
+          "value": "personal-firearms"
+        }
+      ],
+      "rulesText": "Ignore the usual −4 attack penalty with firearms designed to be carried and used by one person."
+    },
+    {
+      "id": "core.feat.point-blank-shot",
+      "name": "Point Blank Shot",
+      "kind": "feat",
+      "source": {
+        "section": "Point Blank Shot",
+        "pdfPages": [
+          87
+        ],
+        "printedPages": [
+          86
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": 1,
+          "scope": {
+            "attack": "ranged",
+            "distanceMaxFeet": 30
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.damage.roll",
+          "value": 1,
+          "scope": {
+            "attack": "ranged",
+            "distanceMaxFeet": 30
+          }
+        }
+      ],
+      "rulesText": "Gain +1 on ranged weapon attack and damage rolls against opponents within 30 feet."
+    },
+    {
+      "id": "core.feat.power-attack",
+      "name": "Power Attack",
+      "kind": "feat",
+      "source": {
+        "section": "Power Attack",
+        "pdfPages": [
+          87
+        ],
+        "printedPages": [
+          86
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "ability.strength.score"
+          },
+          13
+        ]
+      },
+      "choices": [
+        {
+          "id": "trade",
+          "count": 1,
+          "options": [],
+          "minimum": 0,
+          "maximum": {
+            "ref": "attack.base"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": {
+            "op": "multiply",
+            "args": [
+              -1,
+              {
+                "ref": "choice.trade"
+              }
+            ]
+          },
+          "scope": {
+            "attack": "melee",
+            "action": "power-attack"
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.damage.roll",
+          "value": {
+            "ref": "choice.trade"
+          },
+          "scope": {
+            "attack": "melee",
+            "action": "power-attack"
+          }
+        }
+      ],
+      "rulesText": "Before the round’s attacks, trade a chosen amount up to your base attack bonus from all melee attack rolls for an equal bonus on all melee damage rolls. Lasts until your next action.",
+      "activation": {
+        "declared": "before-attacks",
+        "duration": "until-next-action"
+      }
+    },
+    {
+      "id": "core.feat.precise-shot",
+      "name": "Precise Shot",
+      "kind": "feat",
+      "source": {
+        "section": "Precise Shot",
+        "pdfPages": [
+          87
+        ],
+        "printedPages": [
+          86
+        ]
+      },
+      "prerequisites": {
+        "op": "has",
+        "args": [
+          {
+            "ref": "character.feats"
+          },
+          "core.feat.point-blank-shot"
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.fireIntoMeleePenalty",
+          "value": 0
+        }
+      ],
+      "rulesText": "Remove the normal −4 for shooting or throwing at an opponent engaged in melee."
+    },
+    {
+      "id": "core.feat.quick-draw",
+      "name": "Quick Draw",
+      "kind": "feat",
+      "source": {
+        "section": "Quick Draw",
+        "pdfPages": [
+          87
+        ],
+        "printedPages": [
+          86
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "attack.base"
+          },
+          1
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "combat.drawWeapon.action",
+          "value": "free"
+        },
+        {
+          "op": "grant",
+          "target": "combat.thrownWeapon.fullAttackRate",
+          "value": true
+        }
+      ],
+      "rulesText": "Draw as a free action and throw weapons at your full normal attack rate. Normally drawing is a move action, or free while moving with at least +1 base attack bonus."
+    },
+    {
+      "id": "core.feat.quick-reload",
+      "name": "Quick Reload",
+      "kind": "feat",
+      "source": {
+        "section": "Quick Reload",
+        "pdfPages": [
+          87
+        ],
+        "printedPages": [
+          86
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "attack.base"
+          },
+          1
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "combat.reload.action",
+          "value": "free",
+          "scope": {
+            "loadingMethods": [
+              "filled-box-magazine",
+              "speed-loader"
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "combat.reload.action",
+          "value": "move",
+          "scope": {
+            "loadingMethods": [
+              "internal-magazine",
+              "revolver-without-speed-loader"
+            ]
+          }
+        }
+      ],
+      "rulesText": "Reload an already filled box magazine or speed loader as a free action, or an internal magazine or revolver without a speed loader as a move action. The normal times are respectively a move action and a full-round action."
+    },
+    {
+      "id": "core.feat.renown",
+      "name": "Renown",
+      "kind": "feat",
+      "source": {
+        "section": "Renown",
+        "pdfPages": [
+          87
+        ],
+        "printedPages": [
+          86
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "reputation.current",
+          "value": 3
+        }
+      ],
+      "rulesText": "Increase Reputation by +3."
+    },
+    {
+      "id": "core.feat.run",
+      "name": "Run",
+      "kind": "feat",
+      "source": {
+        "section": "Run",
+        "pdfPages": [
+          87
+        ],
+        "printedPages": [
+          86
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "speed.runMultiplier",
+          "value": {
+            "op": "if",
+            "args": [
+              {
+                "ref": "character.wearsHeavyArmor"
+              },
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.jump.check",
+          "value": 2,
+          "scope": {
+            "purpose": "long-jump"
+          },
+          "bonusType": "competence",
+          "stacking": "highest"
+        }
+      ],
+      "rulesText": "Max running speed is five times normal, or four times in heavy armor. The normal multipliers are four and three. Gain +2 competence on long jump checks."
+    },
+    {
+      "id": "core.feat.shot-on-the-run",
+      "name": "Shot on the Run",
+      "kind": "feat",
+      "source": {
+        "section": "Shot on the Run",
+        "pdfPages": [
+          87
+        ],
+        "printedPages": [
+          86
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.dexterity.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.point-blank-shot"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.dodge"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.mobility"
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.actions",
+          "value": "shot-on-the-run"
+        }
+      ],
+      "rulesText": "On a ranged attack action, split movement before and after the attack without exceeding your speed. The defender you attack cannot make an attack of opportunity for the movement. Other enemies react normally.",
+      "activation": {
+        "movementTiming": [
+          "before-attack",
+          "after-attack"
+        ],
+        "totalMovementLimit": {
+          "ref": "character.speed.currentFeet"
+        },
+        "suppressesOpportunityAttackFrom": "target-only",
+        "attack": "ranged"
+      }
+    },
+    {
+      "id": "core.feat.simple-weapons-proficiency",
+      "name": "Simple Weapons Proficiency",
+      "kind": "feat",
+      "source": {
+        "section": "Simple Weapons Proficiency",
+        "pdfPages": [
+          87
+        ],
+        "printedPages": [
+          86
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.proficiencies.weapons",
+          "value": "simple"
+        }
+      ],
+      "rulesText": "Ignore the normal −4 nonproficiency attack penalty with simple weapons."
+    },
+    {
+      "id": "core.feat.skip-shot",
+      "name": "Skip Shot",
+      "kind": "feat",
+      "source": {
+        "section": "Skip Shot",
+        "pdfPages": [
+          87,
+          88
+        ],
+        "printedPages": [
+          86,
+          87
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.point-blank-shot"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.precise-shot"
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.actions",
+          "value": "skip-shot"
+        },
+        {
+          "op": "set",
+          "target": "attack.targetCoverIgnored",
+          "value": true,
+          "scope": {
+            "action": "skip-shot"
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -2,
+          "scope": {
+            "action": "skip-shot"
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.damage.diceCount",
+          "value": -1,
+          "scope": {
+            "action": "skip-shot"
+          }
+        }
+      ],
+      "rulesText": "A solid, relatively smooth surface within 10 feet of the target allows the in-game attack to ignore up to nine-tenths cover. Apply −2 to attack and remove one damage die.",
+      "activation": {
+        "maxTargetCover": 0.9,
+        "maxSurfaceDistanceFromTargetFeet": 10,
+        "requiresSolidRelativelySmoothSurface": true
+      }
+    },
+    {
+      "id": "core.feat.spring-attack",
+      "name": "Spring Attack",
+      "kind": "feat",
+      "source": {
+        "section": "Spring Attack",
+        "pdfPages": [
+          88
+        ],
+        "printedPages": [
+          87
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.dexterity.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.dodge"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.mobility"
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              4
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.actions",
+          "value": "spring-attack"
+        }
+      ],
+      "rulesText": "On a melee weapon attack action, split movement before and after the attack without exceeding your speed. The defender you attack cannot make an attack of opportunity for the movement. Other enemies react normally. Heavy armor or a heavy load prevents use.",
+      "activation": {
+        "movementTiming": [
+          "before-attack",
+          "after-attack"
+        ],
+        "totalMovementLimit": {
+          "ref": "character.speed.currentFeet"
+        },
+        "suppressesOpportunityAttackFrom": "target-only",
+        "attack": "melee",
+        "requiresNoHeavyArmorOrLoad": true
+      }
+    },
+    {
+      "id": "core.feat.stealthy",
+      "name": "Stealthy",
+      "kind": "feat",
+      "source": {
+        "section": "Stealthy",
+        "pdfPages": [
+          88
+        ],
+        "printedPages": [
+          87
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.hide.check",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "skill.move-silently.check",
+          "value": 2
+        }
+      ],
+      "rulesText": "Gain +2 on Hide and Move Silently checks."
+    },
+    {
+      "id": "core.feat.strafe",
+      "name": "Strafe",
+      "kind": "feat",
+      "source": {
+        "section": "Strafe",
+        "pdfPages": [
+          88
+        ],
+        "printedPages": [
+          87
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.personal-firearms-proficiency"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.advanced-firearms-proficiency"
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.actions",
+          "value": "strafe"
+        }
+      ],
+      "rulesText": "An autofire attack can affect four consecutive 5-foot squares in a straight line rather than the usual 10-by-10-foot area.",
+      "activation": {
+        "attackMode": "autofire",
+        "areaFeet": {
+          "width": 5,
+          "length": 20
+        }
+      }
+    },
+    {
+      "id": "core.feat.streetfighting",
+      "name": "Streetfighting",
+      "kind": "feat",
+      "source": {
+        "section": "Streetfighting",
+        "pdfPages": [
+          88
+        ],
+        "printedPages": [
+          87
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.brawl"
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              2
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.damage.roll",
+          "value": {
+            "op": "roll",
+            "args": [
+              "1d4"
+            ]
+          },
+          "scope": {
+            "action": "streetfighting"
+          }
+        }
+      ],
+      "rulesText": "Once per round on a successful melee hit with an unarmed strike or light weapon, add 1d4 damage.",
+      "activation": {
+        "maxPerRound": 1,
+        "event": "successful-melee-hit",
+        "weapons": [
+          "unarmed",
+          "light"
+        ]
+      }
+    },
+    {
+      "id": "core.feat.studious",
+      "name": "Studious",
+      "kind": "feat",
+      "source": {
+        "section": "Studious",
+        "pdfPages": [
+          88
+        ],
+        "printedPages": [
+          87
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.decipher-script.check",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "skill.research.check",
+          "value": 2
+        }
+      ],
+      "rulesText": "Gain +2 on Decipher Script and Research checks."
+    },
+    {
+      "id": "core.feat.sunder",
+      "name": "Sunder",
+      "kind": "feat",
+      "source": {
+        "section": "Sunder",
+        "pdfPages": [
+          88
+        ],
+        "printedPages": [
+          87
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.strength.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.power-attack"
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.provokes",
+          "value": false,
+          "scope": {
+            "target": "object-held-or-carried-by-opponent"
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": 4,
+          "scope": {
+            "target": "object-held-or-carried-by-opponent"
+          }
+        },
+        {
+          "op": "set",
+          "target": "attack.damage.multiplier",
+          "value": 2,
+          "scope": {
+            "target": "object"
+          }
+        }
+      ],
+      "rulesText": "Gain +4 when striking an object held or carried by an opponent, and that attack does not provoke an attack of opportunity. Deal double damage to objects whether or not they are held or carried."
+    },
+    {
+      "id": "core.feat.surface-vehicle-operation",
+      "name": "Surface Vehicle Operation",
+      "kind": "feat",
+      "source": {
+        "section": "Surface Vehicle Operation",
+        "pdfPages": [
+          88,
+          89
+        ],
+        "printedPages": [
+          87,
+          88
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "skill.drive.ranks"
+          },
+          4
+        ]
+      },
+      "choices": [
+        {
+          "id": "vehicle-class",
+          "count": 1,
+          "options": [
+            "heavy-wheeled",
+            "powerboat",
+            "sailboat",
+            "ship",
+            "tracked"
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.proficiencies.surfaceVehicles",
+          "value": {
+            "ref": "choice.vehicle-class"
+          }
+        }
+      ],
+      "rulesText": "Select heavy wheeled, powerboat, sailboat, ship or tracked vehicles. Remove the usual −4 on Drive and vehicle weapon attacks for that class. General-purpose surface vehicles already have no penalty. Heavy wheeled includes trucks and wheeled construction and armored vehicles, powerboats are small single-operator powered vessels, sailboats are wind-powered, ships are larger and multicrewed, and tracked vehicles include bulldozers and tanks. Select up to five different classes.",
+      "selection": {
+        "maxInstances": 5,
+        "uniqueBy": "vehicle-class"
+      }
+    },
+    {
+      "id": "core.feat.surgery",
+      "name": "Surgery",
+      "kind": "feat",
+      "source": {
+        "section": "Surgery",
+        "pdfPages": [
+          89
+        ],
+        "printedPages": [
+          88
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "skill.treat-injury.ranks"
+          },
+          4
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "set",
+          "target": "skill.treat-injury.surgery.nonproficiencyPenalty",
+          "value": 0
+        }
+      ],
+      "rulesText": "Remove the usual −4 penalty on Treat Injury checks to perform surgery."
+    },
+    {
+      "id": "core.feat.toughness",
+      "name": "Toughness",
+      "kind": "feat",
+      "source": {
+        "section": "Toughness",
+        "pdfPages": [
+          89
+        ],
+        "printedPages": [
+          88
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "hitPoints.max",
+          "value": 3,
+          "stacking": "sum"
+        }
+      ],
+      "rulesText": "Gain +3 hit points. Repeat selections stack.",
+      "selection": {
+        "repeatable": true
+      }
+    },
+    {
+      "id": "core.feat.track",
+      "name": "Track",
+      "kind": "feat",
+      "source": {
+        "section": "Track",
+        "pdfPages": [
+          89
+        ],
+        "printedPages": [
+          88
+        ]
+      },
+      "prerequisites": true,
+      "choices": [
+        {
+          "id": "track-pace",
+          "count": 1,
+          "options": [
+            {
+              "multiplier": 0.5,
+              "penalty": 0
+            },
+            {
+              "multiplier": 1,
+              "penalty": -5
+            },
+            {
+              "multiplier": 2,
+              "penalty": -20
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.actions",
+          "value": "track"
+        },
+        {
+          "op": "add",
+          "target": "skill.survival.check",
+          "value": {
+            "ref": "choice.track-pace.penalty"
+          },
+          "scope": {
+            "purpose": "follow-tracks"
+          }
+        },
+        {
+          "op": "set",
+          "target": "speed.trackMultiplier",
+          "value": {
+            "ref": "choice.track-pace.multiplier"
+          }
+        }
+      ],
+      "rulesText": "Use Survival to find tracks, follow them for a mile or continue when a trail becomes difficult. Follow at half speed without penalty, at full speed at −5, or at up to double speed at −20. Retry after one hour outdoors or ten minutes indoors. Without Track, Survival can find tracks and follow them only at DC 10 or less. Search can find footprints but cannot follow trails.",
+      "tableRefs": [
+        "core.table.track-surface-dc",
+        "core.table.track-conditions"
+      ]
+    },
+    {
+      "id": "core.table.track-surface-dc",
+      "name": "Track DC by surface",
+      "kind": "table",
+      "source": {
+        "section": "Track DC by surface",
+        "pdfPages": [
+          89
+        ],
+        "printedPages": [
+          88
+        ]
+      },
+      "columns": [
+        "surface",
+        "dc"
+      ],
+      "rows": [
+        {
+          "surface": "Very soft",
+          "dc": 5
+        },
+        {
+          "surface": "Soft",
+          "dc": 10
+        },
+        {
+          "surface": "Firm",
+          "dc": 15
+        },
+        {
+          "surface": "Hard",
+          "dc": 20
+        }
+      ]
+    },
+    {
+      "id": "core.table.track-conditions",
+      "name": "Track DC condition modifiers",
+      "kind": "table",
+      "source": {
+        "section": "Track DC condition modifiers",
+        "pdfPages": [
+          89
+        ],
+        "printedPages": [
+          88
+        ]
+      },
+      "columns": [
+        "condition",
+        "dcModifier",
+        "footnote"
+      ],
+      "rows": [
+        {
+          "condition": "Every three targets",
+          "dcModifier": -1,
+          "footnote": null
+        },
+        {
+          "condition": "Fine",
+          "dcModifier": 8,
+          "footnote": 1
+        },
+        {
+          "condition": "Diminutive",
+          "dcModifier": 4,
+          "footnote": 1
+        },
+        {
+          "condition": "Tiny",
+          "dcModifier": 2,
+          "footnote": 1
+        },
+        {
+          "condition": "Small",
+          "dcModifier": 1,
+          "footnote": 1
+        },
+        {
+          "condition": "Medium-size",
+          "dcModifier": 0,
+          "footnote": 1
+        },
+        {
+          "condition": "Large",
+          "dcModifier": -1,
+          "footnote": 1
+        },
+        {
+          "condition": "Huge",
+          "dcModifier": -2,
+          "footnote": 1
+        },
+        {
+          "condition": "Gargantuan",
+          "dcModifier": -4,
+          "footnote": 1
+        },
+        {
+          "condition": "Colossal",
+          "dcModifier": -8,
+          "footnote": 1
+        },
+        {
+          "condition": "Every 24 hours since the trail was made",
+          "dcModifier": 1,
+          "footnote": null
+        },
+        {
+          "condition": "Every hour of rain since the trail was made",
+          "dcModifier": 1,
+          "footnote": null
+        },
+        {
+          "condition": "Fresh snow cover since the trail was made",
+          "dcModifier": 10,
+          "footnote": null
+        },
+        {
+          "condition": "Overcast or moonless night",
+          "dcModifier": 6,
+          "footnote": 2
+        },
+        {
+          "condition": "Moonlight",
+          "dcModifier": 3,
+          "footnote": 2
+        },
+        {
+          "condition": "Fog or precipitation",
+          "dcModifier": 3,
+          "footnote": 2
+        },
+        {
+          "condition": "Quarry hides the trail at half speed",
+          "dcModifier": 5,
+          "footnote": null
+        }
+      ],
+      "footnotes": [
+        "For a group with mixed sizes, apply only the modifier for its largest size category.",
+        "For poor visibility, apply only the largest modifier."
+      ]
+    },
+    {
+      "id": "core.feat.trustworthy",
+      "name": "Trustworthy",
+      "kind": "feat",
+      "source": {
+        "section": "Trustworthy",
+        "pdfPages": [
+          89
+        ],
+        "printedPages": [
+          88
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.diplomacy.check",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "skill.gather-information.check",
+          "value": 2
+        }
+      ],
+      "rulesText": "Gain +2 on Diplomacy and Gather Information checks."
+    },
+    {
+      "id": "core.feat.two-weapon-fighting",
+      "name": "Two-Weapon Fighting",
+      "kind": "feat",
+      "source": {
+        "section": "Two-Weapon Fighting",
+        "pdfPages": [
+          89
+        ],
+        "printedPages": [
+          88
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "ability.dexterity.score"
+          },
+          13
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.twoWeapon.penaltyAdjustment",
+          "value": 2
+        }
+      ],
+      "rulesText": "Reduce two-weapon attack penalties by 2. The off hand can make an extra attack, and both weapons must be melee or both ranged.",
+      "activation": {
+        "weaponTypesMustMatch": true
+      }
+    },
+    {
+      "id": "core.feat.unbalance-opponent",
+      "name": "Unbalance Opponent",
+      "kind": "feat",
+      "source": {
+        "section": "Unbalance Opponent",
+        "pdfPages": [
+          89,
+          90
+        ],
+        "printedPages": [
+          88,
+          89
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.defensive-martial-arts"
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              6
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "opponent",
+          "count": 1,
+          "options": [],
+          "optionsFrom": "opponents",
+          "maximumSizeCategoryDifference": 1,
+          "canChange": "on-any-action"
+        }
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "incoming.attack.strengthModifier",
+          "value": {
+            "op": "if",
+            "args": [
+              {
+                "op": "gte",
+                "args": [
+                  {
+                    "ref": "attacker.ability.strength.modifier"
+                  },
+                  0
+                ]
+              },
+              0,
+              {
+                "ref": "attacker.ability.strength.modifier"
+              }
+            ]
+          },
+          "scope": {
+            "attacker": {
+              "ref": "choice.opponent"
+            }
+          }
+        }
+      ],
+      "rulesText": "During an action, designate an opponent within one size category of you. Their positive Strength contribution to attacks against you is removed, but any Strength penalty remains. Their Strength modifier for damage is unchanged. Change the opponent on any action."
+    },
+    {
+      "id": "core.feat.vehicle-dodge",
+      "name": "Vehicle Dodge",
+      "kind": "feat",
+      "source": {
+        "section": "Vehicle Dodge",
+        "pdfPages": [
+          90
+        ],
+        "printedPages": [
+          89
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.dexterity.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.drive.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.vehicle-expert"
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "opponent",
+          "count": 1,
+          "options": [],
+          "optionsFrom": "opponents-or-opposing-vehicles",
+          "canChange": "on-any-action"
+        }
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.dodge",
+          "value": 1,
+          "scope": {
+            "recipient": [
+              "vehicle",
+              "occupants"
+            ],
+            "against": {
+              "ref": "choice.opponent"
+            }
+          },
+          "bonusType": "dodge",
+          "stacking": "sum"
+        }
+      ],
+      "rulesText": "While driving, designate one opposing vehicle or opponent during an action. The vehicle and all occupants gain +1 dodge Defense against that source. Change the selection on any action.",
+      "activation": {
+        "requiresDriving": true
+      }
+    },
+    {
+      "id": "core.feat.vehicle-expert",
+      "name": "Vehicle Expert",
+      "kind": "feat",
+      "source": {
+        "section": "Vehicle Expert",
+        "pdfPages": [
+          90
+        ],
+        "printedPages": [
+          89
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.drive.check",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "skill.pilot.check",
+          "value": 2
+        }
+      ],
+      "rulesText": "Gain +2 on Drive and Pilot checks."
+    },
+    {
+      "id": "core.feat.weapon-finesse",
+      "name": "Weapon Finesse",
+      "kind": "feat",
+      "source": {
+        "section": "Weapon Finesse",
+        "pdfPages": [
+          90
+        ],
+        "printedPages": [
+          89
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.weaponProficiencies"
+              },
+              {
+                "ref": "choice.weapon"
+              }
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              1
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "weapon",
+          "count": 1,
+          "options": [],
+          "optionsFrom": "light-melee-or-one-handed-rapier-or-chain"
+        }
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.ability",
+          "value": "dexterity",
+          "scope": {
+            "weapon": {
+              "ref": "choice.weapon"
+            },
+            "optional": true
+          }
+        }
+      ],
+      "rulesText": "Choose a light melee weapon, a rapier you can wield one-handed, or a chain. With proficiency in the weapon and base attack bonus +1, you may use Dexterity instead of Strength on attack rolls with it. Repeat for different weapons.",
+      "selection": {
+        "repeatable": true,
+        "uniqueBy": "weapon"
+      }
+    },
+    {
+      "id": "core.feat.whirlwind-attack",
+      "name": "Whirlwind Attack",
+      "kind": "feat",
+      "source": {
+        "section": "Whirlwind Attack",
+        "pdfPages": [
+          90
+        ],
+        "printedPages": [
+          89
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.dexterity.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.intelligence.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.combat-expertise"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.dodge"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.mobility"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "core.feat.spring-attack"
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              4
+            ]
+          }
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.actions",
+          "value": "whirlwind-attack"
+        }
+      ],
+      "rulesText": "As a full-round action, give up regular attacks for one melee attack at the highest base attack bonus against each adjacent opponent.",
+      "activation": {
+        "action": "full-round",
+        "replacesRegularAttacks": true,
+        "attacksPerAdjacentOpponent": 1,
+        "baseAttackBonus": "highest"
+      }
+    },
+    {
+      "id": "core.feat.windfall",
+      "name": "Windfall",
+      "kind": "feat",
+      "source": {
+        "section": "Windfall",
+        "pdfPages": [
+          90
+        ],
+        "printedPages": [
+          89
+        ]
+      },
+      "prerequisites": true,
+      "choices": [],
+      "effects": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 3,
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "skill.profession.check",
+          "value": 1,
+          "stacking": "sum"
+        }
+      ],
+      "rulesText": "Increase Wealth by 3 and gain +1 on Profession checks. Both effects stack if selected again.",
+      "selection": {
+        "repeatable": true
+      }
+    }
+  ]
+}

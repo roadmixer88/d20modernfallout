@@ -1,0 +1,1708 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "PDF pp. 57–66. Craft structural continuation through the opening Jump rules. Tables and selected skill conditions are modeled. The Jump tables continue on p. 67. Conflicting rope and Forgery time rules require adjudication."
+  },
+  "records": [
+    {
+      "id": "core.table.craft-work-quality",
+      "kind": "table",
+      "name": "Craft work quality",
+      "source": {
+        "section": "Craft work quality",
+        "pdfPages": [
+          57
+        ],
+        "printedPages": [
+          56
+        ]
+      },
+      "columns": [
+        "result",
+        "quality"
+      ],
+      "rows": [
+        {
+          "result": "9 or lower",
+          "quality": "Untalented amateur"
+        },
+        {
+          "result": "10–19",
+          "quality": "Talented amateur"
+        },
+        {
+          "result": "20–24",
+          "quality": "Professional"
+        },
+        {
+          "result": "25–30",
+          "quality": "Expert"
+        },
+        {
+          "result": "31 or higher",
+          "quality": "Master"
+        }
+      ],
+      "notes": [
+        "Same rows printed separately for visual art and writing."
+      ]
+    },
+    {
+      "id": "core.table.demolitions-resolution",
+      "kind": "table",
+      "name": "Demolitions resolution",
+      "source": {
+        "section": "Demolitions resolution",
+        "pdfPages": [
+          57,
+          58
+        ],
+        "printedPages": [
+          56,
+          57
+        ]
+      },
+      "columns": [
+        "task",
+        "dcOrThreshold",
+        "outcome"
+      ],
+      "rows": [
+        {
+          "task": "Set a detonator",
+          "dcOrThreshold": "10 default",
+          "outcome": "On failure the device fails to go off as planned. A failure by 10 or more triggers it early."
+        },
+        {
+          "task": "Set a higher disarm DC",
+          "dcOrThreshold": "Chosen DC above 10",
+          "outcome": "Use that same DC for the setup check."
+        },
+        {
+          "task": "Place for maximal damage to an unattended fixed structure",
+          "dcOrThreshold": 15,
+          "outcome": "Double damage to that structure only."
+        },
+        {
+          "task": "Place for maximal damage to an unattended fixed structure",
+          "dcOrThreshold": 25,
+          "outcome": "Triple damage to that structure only."
+        },
+        {
+          "task": "Disarm",
+          "dcOrThreshold": "10 default or chosen setup DC",
+          "outcome": "Failure leaves the device armed. Fail by more than 5 and it goes off."
+        }
+      ]
+    },
+    {
+      "id": "core.table.diplomacy-attitudes",
+      "kind": "table",
+      "name": "Diplomacy attitudes",
+      "source": {
+        "section": "Diplomacy attitudes",
+        "pdfPages": [
+          58
+        ],
+        "printedPages": [
+          57
+        ]
+      },
+      "columns": [
+        "attitude",
+        "meaning",
+        "exampleResponse"
+      ],
+      "rows": [
+        {
+          "attitude": "Hostile",
+          "meaning": "Will risk harm to hurt or avoid you",
+          "exampleResponse": "Attack, interfere, berate, flee"
+        },
+        {
+          "attitude": "Unfriendly",
+          "meaning": "Wishes you ill",
+          "exampleResponse": "Mislead, gossip, avoid, watch, insult"
+        },
+        {
+          "attitude": "Indifferent",
+          "meaning": "Little investment",
+          "exampleResponse": "Follow social norms"
+        },
+        {
+          "attitude": "Friendly",
+          "meaning": "Wishes you well",
+          "exampleResponse": "Chat, advise, offer limited help, advocate"
+        },
+        {
+          "attitude": "Helpful",
+          "meaning": "Will take risks to help you",
+          "exampleResponse": "Protect, back up, heal, aid"
+        }
+      ]
+    },
+    {
+      "id": "core.table.diplomacy-attitude-thresholds",
+      "kind": "table",
+      "name": "Diplomacy attitude thresholds",
+      "source": {
+        "section": "Diplomacy attitude thresholds",
+        "pdfPages": [
+          59
+        ],
+        "printedPages": [
+          58
+        ]
+      },
+      "columns": [
+        "initialAttitude",
+        "hostile",
+        "unfriendly",
+        "indifferent",
+        "friendly",
+        "helpful"
+      ],
+      "rows": [
+        {
+          "initialAttitude": "Hostile",
+          "hostile": "19 or less",
+          "unfriendly": 20,
+          "indifferent": 25,
+          "friendly": 35,
+          "helpful": 45
+        },
+        {
+          "initialAttitude": "Unfriendly",
+          "hostile": "4 or less",
+          "unfriendly": 5,
+          "indifferent": 15,
+          "friendly": 25,
+          "helpful": 35
+        },
+        {
+          "initialAttitude": "Indifferent",
+          "hostile": null,
+          "unfriendly": "0 or less",
+          "indifferent": 1,
+          "friendly": 15,
+          "helpful": 25
+        },
+        {
+          "initialAttitude": "Friendly",
+          "hostile": null,
+          "unfriendly": null,
+          "indifferent": "0 or less",
+          "friendly": 1,
+          "helpful": 15
+        }
+      ]
+    },
+    {
+      "id": "core.table.disable-device-locks",
+      "kind": "table",
+      "name": "Disable device locks",
+      "source": {
+        "section": "Disable device locks",
+        "pdfPages": [
+          59
+        ],
+        "printedPages": [
+          58
+        ]
+      },
+      "columns": [
+        "lockQuality",
+        "dc"
+      ],
+      "rows": [
+        {
+          "lockQuality": "Cheap",
+          "dc": 20
+        },
+        {
+          "lockQuality": "Average",
+          "dc": 25
+        },
+        {
+          "lockQuality": "High quality",
+          "dc": 30
+        },
+        {
+          "lockQuality": "High security",
+          "dc": 40
+        },
+        {
+          "lockQuality": "Ultra-high security",
+          "dc": 50
+        }
+      ]
+    },
+    {
+      "id": "core.table.disable-device-security",
+      "kind": "table",
+      "name": "Disable device security",
+      "source": {
+        "section": "Disable device security",
+        "pdfPages": [
+          60
+        ],
+        "printedPages": [
+          59
+        ]
+      },
+      "columns": [
+        "deviceQuality",
+        "dc"
+      ],
+      "rows": [
+        {
+          "deviceQuality": "Cheap",
+          "dc": 20
+        },
+        {
+          "deviceQuality": "Average",
+          "dc": 25
+        },
+        {
+          "deviceQuality": "High quality",
+          "dc": 30
+        },
+        {
+          "deviceQuality": "High security",
+          "dc": 35
+        },
+        {
+          "deviceQuality": "Ultrahigh security",
+          "dc": 40
+        }
+      ]
+    },
+    {
+      "id": "core.table.disguise-adjustments",
+      "kind": "table",
+      "name": "Disguise adjustments",
+      "source": {
+        "section": "Disguise adjustments",
+        "pdfPages": [
+          60
+        ],
+        "printedPages": [
+          59
+        ]
+      },
+      "columns": [
+        "change",
+        "modifier"
+      ],
+      "rows": [
+        {
+          "change": "Minor details only",
+          "modifier": 5
+        },
+        {
+          "change": "Appropriate uniform or costume",
+          "modifier": 2
+        },
+        {
+          "change": "Different sex",
+          "modifier": -2
+        },
+        {
+          "change": "Different age category¹",
+          "modifier": -2
+        }
+      ],
+      "notes": [
+        "Different age category penalty applies per step."
+      ]
+    },
+    {
+      "id": "core.table.disguise-familiarity",
+      "kind": "table",
+      "name": "Disguise familiarity",
+      "source": {
+        "section": "Disguise familiarity",
+        "pdfPages": [
+          60
+        ],
+        "printedPages": [
+          59
+        ]
+      },
+      "columns": [
+        "familiarity",
+        "spotBonus"
+      ],
+      "rows": [
+        {
+          "familiarity": "Recognizes on sight",
+          "spotBonus": 4
+        },
+        {
+          "familiarity": "Friend or associate",
+          "spotBonus": 6
+        },
+        {
+          "familiarity": "Close friend",
+          "spotBonus": 8
+        },
+        {
+          "familiarity": "Intimate",
+          "spotBonus": 10
+        }
+      ]
+    },
+    {
+      "id": "core.table.escape-artist-restraints",
+      "kind": "table",
+      "name": "Escape artist restraints",
+      "source": {
+        "section": "Escape artist restraints",
+        "pdfPages": [
+          61
+        ],
+        "printedPages": [
+          60
+        ]
+      },
+      "columns": [
+        "restraint",
+        "dc"
+      ],
+      "rows": [
+        {
+          "restraint": "Ropes",
+          "dc": "Opponent’s Dexterity check +20 as printed in the table"
+        },
+        {
+          "restraint": "Net",
+          "dc": 20
+        },
+        {
+          "restraint": "Handcuffs",
+          "dc": 35
+        },
+        {
+          "restraint": "Tight space",
+          "dc": 30
+        },
+        {
+          "restraint": "Grappler",
+          "dc": "Opponent’s grapple check"
+        }
+      ],
+      "notes": [
+        "The explanatory rope paragraph says opponent Dexterity check +10, conflicting with the table."
+      ]
+    },
+    {
+      "id": "core.table.forgery-document-types",
+      "kind": "table",
+      "name": "Forgery document types",
+      "source": {
+        "section": "Forgery document types",
+        "pdfPages": [
+          62
+        ],
+        "printedPages": [
+          61
+        ]
+      },
+      "columns": [
+        "documentType",
+        "checkModifier",
+        "tableTime"
+      ],
+      "rows": [
+        {
+          "documentType": "Simple",
+          "checkModifier": 0,
+          "tableTime": "10 minutes"
+        },
+        {
+          "documentType": "Moderate",
+          "checkModifier": -2,
+          "tableTime": "20 minutes"
+        },
+        {
+          "documentType": "Complex",
+          "checkModifier": -4,
+          "tableTime": "1 hour"
+        },
+        {
+          "documentType": "Difficult",
+          "checkModifier": -8,
+          "tableTime": "4 hours"
+        },
+        {
+          "documentType": "Extreme",
+          "checkModifier": -16,
+          "tableTime": "24 hours"
+        }
+      ]
+    },
+    {
+      "id": "core.table.forgery-familiarity",
+      "kind": "table",
+      "name": "Forgery familiarity",
+      "source": {
+        "section": "Forgery familiarity",
+        "pdfPages": [
+          62
+        ],
+        "printedPages": [
+          61
+        ]
+      },
+      "columns": [
+        "condition",
+        "checkModifier"
+      ],
+      "rows": [
+        {
+          "condition": "Seen once for under a minute",
+          "checkModifier": -4
+        },
+        {
+          "condition": "Seen for several minutes",
+          "checkModifier": 0
+        },
+        {
+          "condition": "On hand or studied at leisure",
+          "checkModifier": 4
+        },
+        {
+          "condition": "Previously produced same document type",
+          "checkModifier": 4
+        },
+        {
+          "condition": "Particular signature required",
+          "checkModifier": -4
+        }
+      ]
+    },
+    {
+      "id": "core.table.forgery-examiner",
+      "kind": "table",
+      "name": "Forgery examiner",
+      "source": {
+        "section": "Forgery examiner",
+        "pdfPages": [
+          62
+        ],
+        "printedPages": [
+          61
+        ]
+      },
+      "columns": [
+        "condition",
+        "examinerModifier"
+      ],
+      "rows": [
+        {
+          "condition": "Document type unknown",
+          "examinerModifier": -4
+        },
+        {
+          "condition": "Document type somewhat known",
+          "examinerModifier": -2
+        },
+        {
+          "condition": "Document type well known",
+          "examinerModifier": 0
+        },
+        {
+          "condition": "Additional tests¹",
+          "examinerModifier": 4
+        },
+        {
+          "condition": "Casual review¹",
+          "examinerModifier": -2
+        }
+      ],
+      "notes": [
+        "Additional tests and casual review are cumulative with the applicable familiarity condition."
+      ]
+    },
+    {
+      "id": "core.table.gamble-wealth-increase",
+      "kind": "table",
+      "name": "Gamble wealth increase",
+      "source": {
+        "section": "Gamble wealth increase",
+        "pdfPages": [
+          62
+        ],
+        "printedPages": [
+          61
+        ]
+      },
+      "columns": [
+        "winningMargin",
+        "wealthIncrease"
+      ],
+      "rows": [
+        {
+          "winningMargin": "1–9",
+          "wealthIncrease": 1
+        },
+        {
+          "winningMargin": "10–19",
+          "wealthIncrease": 2
+        },
+        {
+          "winningMargin": "20–29",
+          "wealthIncrease": 3
+        },
+        {
+          "winningMargin": "30–39",
+          "wealthIncrease": 4
+        },
+        {
+          "winningMargin": "40 or more",
+          "wealthIncrease": 5
+        }
+      ]
+    },
+    {
+      "id": "core.table.gather-information",
+      "kind": "table",
+      "name": "Gather information",
+      "source": {
+        "section": "Gather information",
+        "pdfPages": [
+          63
+        ],
+        "printedPages": [
+          62
+        ]
+      },
+      "columns": [
+        "information",
+        "dc",
+        "purchaseDC"
+      ],
+      "rows": [
+        {
+          "information": "General",
+          "dc": 10,
+          "purchaseDC": 5
+        },
+        {
+          "information": "Specific",
+          "dc": 15,
+          "purchaseDC": 10
+        },
+        {
+          "information": "Restricted",
+          "dc": 20,
+          "purchaseDC": 15
+        },
+        {
+          "information": "Protected",
+          "dc": 25,
+          "purchaseDC": 20
+        }
+      ]
+    },
+    {
+      "id": "core.table.handle-animal-tasks",
+      "kind": "table",
+      "name": "Handle animal tasks",
+      "source": {
+        "section": "Handle animal tasks",
+        "pdfPages": [
+          63
+        ],
+        "printedPages": [
+          62
+        ]
+      },
+      "columns": [
+        "task",
+        "time",
+        "dc"
+      ],
+      "rows": [
+        {
+          "task": "Handle",
+          "time": "Move action",
+          "dc": 10
+        },
+        {
+          "task": "Push",
+          "time": "Full-round action",
+          "dc": 25
+        },
+        {
+          "task": "Teach one trick",
+          "time": "1 week",
+          "dc": "Varies"
+        },
+        {
+          "task": "Train for a purpose",
+          "time": "Varies",
+          "dc": "Varies"
+        }
+      ]
+    },
+    {
+      "id": "core.table.handle-animal-tricks",
+      "kind": "table",
+      "name": "Handle animal tricks",
+      "source": {
+        "section": "Handle animal tricks",
+        "pdfPages": [
+          64
+        ],
+        "printedPages": [
+          63
+        ]
+      },
+      "columns": [
+        "trick",
+        "dc"
+      ],
+      "rows": [
+        {
+          "trick": "Attack",
+          "dc": 20
+        },
+        {
+          "trick": "Come",
+          "dc": 15
+        },
+        {
+          "trick": "Defend",
+          "dc": 20
+        },
+        {
+          "trick": "Down",
+          "dc": 15
+        },
+        {
+          "trick": "Fetch",
+          "dc": 15
+        },
+        {
+          "trick": "Guard",
+          "dc": 20
+        },
+        {
+          "trick": "Heel",
+          "dc": 15
+        },
+        {
+          "trick": "Perform",
+          "dc": 15
+        },
+        {
+          "trick": "Seek",
+          "dc": 15
+        },
+        {
+          "trick": "Stay",
+          "dc": 15
+        },
+        {
+          "trick": "Track",
+          "dc": 20
+        },
+        {
+          "trick": "Work",
+          "dc": 15
+        }
+      ]
+    },
+    {
+      "id": "core.table.handle-animal-purposes",
+      "kind": "table",
+      "name": "Handle animal purposes",
+      "source": {
+        "section": "Handle animal purposes",
+        "pdfPages": [
+          64
+        ],
+        "printedPages": [
+          63
+        ]
+      },
+      "columns": [
+        "purpose",
+        "dc",
+        "weeks",
+        "tricks"
+      ],
+      "rows": [
+        {
+          "purpose": "Combat riding",
+          "dc": 20,
+          "weeks": 6,
+          "tricks": "Attack, Come, Defend, Down, Guard, Heel"
+        },
+        {
+          "purpose": "Fighting",
+          "dc": 20,
+          "weeks": 3,
+          "tricks": "Attack, Down, Stay"
+        },
+        {
+          "purpose": "Guarding",
+          "dc": 20,
+          "weeks": 4,
+          "tricks": "Attack, Defend, Down, Guard"
+        },
+        {
+          "purpose": "Laboring",
+          "dc": 15,
+          "weeks": 2,
+          "tricks": "Come, Work"
+        },
+        {
+          "purpose": "Hunting",
+          "dc": 20,
+          "weeks": 6,
+          "tricks": "Attack, Down, Fetch, Heel, Seek, Track"
+        },
+        {
+          "purpose": "Performing",
+          "dc": 15,
+          "weeks": 4,
+          "tricks": "Come, Fetch, Heel, Perform, Stay"
+        },
+        {
+          "purpose": "Riding",
+          "dc": 15,
+          "weeks": 3,
+          "tricks": "Come, Heel, Stay"
+        }
+      ]
+    },
+    {
+      "id": "core.table.hide-size",
+      "kind": "table",
+      "name": "Hide size",
+      "source": {
+        "section": "Hide size",
+        "pdfPages": [
+          64
+        ],
+        "printedPages": [
+          63
+        ]
+      },
+      "columns": [
+        "size",
+        "modifier"
+      ],
+      "rows": [
+        {
+          "size": "Fine",
+          "modifier": 16
+        },
+        {
+          "size": "Diminutive",
+          "modifier": 12
+        },
+        {
+          "size": "Tiny",
+          "modifier": 8
+        },
+        {
+          "size": "Small",
+          "modifier": 4
+        },
+        {
+          "size": "Medium-size",
+          "modifier": 0
+        },
+        {
+          "size": "Large",
+          "modifier": -4
+        },
+        {
+          "size": "Huge",
+          "modifier": -8
+        },
+        {
+          "size": "Gargantuan",
+          "modifier": -12
+        },
+        {
+          "size": "Colossal",
+          "modifier": -16
+        }
+      ]
+    },
+    {
+      "id": "core.table.hide-cover",
+      "kind": "table",
+      "name": "Hide cover",
+      "source": {
+        "section": "Hide cover",
+        "pdfPages": [
+          65
+        ],
+        "printedPages": [
+          64
+        ]
+      },
+      "columns": [
+        "coverOrConcealment",
+        "circumstanceBonus"
+      ],
+      "rows": [
+        {
+          "coverOrConcealment": "Three-quarters",
+          "circumstanceBonus": 5
+        },
+        {
+          "coverOrConcealment": "Nine-tenths",
+          "circumstanceBonus": 10
+        }
+      ]
+    },
+    {
+      "id": "core.table.investigate-circumstances",
+      "kind": "table",
+      "name": "Investigate circumstances",
+      "source": {
+        "section": "Investigate circumstances",
+        "pdfPages": [
+          66
+        ],
+        "printedPages": [
+          65
+        ]
+      },
+      "columns": [
+        "circumstance",
+        "dcModifier"
+      ],
+      "rows": [
+        {
+          "circumstance": "Each day since event, maximum +10",
+          "dcModifier": 2
+        },
+        {
+          "circumstance": "Outdoors",
+          "dcModifier": 5
+        },
+        {
+          "circumstance": "Slightly disturbed",
+          "dcModifier": 2
+        },
+        {
+          "circumstance": "Moderately disturbed",
+          "dcModifier": 4
+        },
+        {
+          "circumstance": "Extremely disturbed",
+          "dcModifier": 6
+        }
+      ]
+    },
+    {
+      "id": "core.skill.craft-structural",
+      "kind": "skill",
+      "name": "Craft (structural)",
+      "source": {
+        "section": "Craft (structural)",
+        "pdfPages": [
+          56,
+          57
+        ],
+        "printedPages": [
+          55,
+          56
+        ]
+      },
+      "keyAbility": "intelligence",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasBuilderForCraftSpecialty"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -4,
+          "when": {
+            "ref": "check.missingMechanicalToolKit"
+          }
+        }
+      ],
+      "difficultySelectedBy": "gm",
+      "tables": [
+        "core.table.craft-project-tiers"
+      ]
+    },
+    {
+      "id": "core.skill.craft-visual-art",
+      "kind": "skill",
+      "name": "Craft (visual art)",
+      "source": {
+        "section": "Craft (visual art)",
+        "pdfPages": [
+          57
+        ],
+        "printedPages": [
+          56
+        ]
+      },
+      "keyAbility": "intelligence",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasCreativeForCraftSpecialty"
+          }
+        }
+      ],
+      "purchaseDC": 5,
+      "minimumAction": "full-round",
+      "tables": [
+        "core.table.craft-work-quality"
+      ]
+    },
+    {
+      "id": "core.skill.craft-writing",
+      "kind": "skill",
+      "name": "Craft (writing)",
+      "source": {
+        "section": "Craft (writing)",
+        "pdfPages": [
+          57
+        ],
+        "printedPages": [
+          56
+        ]
+      },
+      "keyAbility": "intelligence",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasCreativeForCraftSpecialty"
+          }
+        }
+      ],
+      "minimumMinutes": 60,
+      "wealthCheckRequired": false,
+      "tables": [
+        "core.table.craft-work-quality"
+      ]
+    },
+    {
+      "id": "core.skill.decipher-script",
+      "kind": "skill",
+      "name": "Decipher Script",
+      "source": {
+        "section": "Decipher Script",
+        "pdfPages": [
+          57
+        ],
+        "printedPages": [
+          56
+        ]
+      },
+      "keyAbility": "intelligence",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "check.hasApplicableDecipheringAid"
+          },
+          "bonusType": "circumstance"
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasStudious"
+          }
+        }
+      ],
+      "trainedOnly": true,
+      "textComplexityDCs": {
+        "simple": 20,
+        "standardCode": 25,
+        "intricateOrExoticMinimum": 30
+      },
+      "secret": true,
+      "secretWisdomCheckOnFailureDC": 10,
+      "minutesPerPage": 1,
+      "take20Allowed": false
+    },
+    {
+      "id": "core.skill.demolitions",
+      "kind": "skill",
+      "name": "Demolitions",
+      "source": {
+        "section": "Demolitions",
+        "pdfPages": [
+          57,
+          58
+        ],
+        "printedPages": [
+          56,
+          57
+        ]
+      },
+      "keyAbility": "intelligence",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasCautiousAndRequiredRanks"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -4,
+          "when": {
+            "ref": "check.missingDemolitionsKit"
+          }
+        }
+      ],
+      "trainedOnly": true,
+      "setupDC": 10,
+      "failSetupByAtLeast": 10,
+      "failDisarmByMoreThan": 5,
+      "placementCheckSecret": true,
+      "placementDamageMultipliers": {
+        "15": 2,
+        "25": 3
+      },
+      "take20Allowed": false
+    },
+    {
+      "id": "core.skill.diplomacy",
+      "kind": "skill",
+      "name": "Diplomacy",
+      "source": {
+        "section": "Diplomacy",
+        "pdfPages": [
+          58,
+          59
+        ],
+        "printedPages": [
+          57,
+          58
+        ]
+      },
+      "keyAbility": "charisma",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasTrustworthy"
+          }
+        }
+      ],
+      "opposedBy": "diplomacy",
+      "minimumAction": "full-round",
+      "retryGenerallyAllowed": false,
+      "take20Allowed": false,
+      "tables": [
+        "core.table.diplomacy-attitudes",
+        "core.table.diplomacy-attitude-thresholds"
+      ]
+    },
+    {
+      "id": "core.rule.diplomacy-bribery",
+      "kind": "rule",
+      "name": "Bribery and Diplomacy",
+      "source": {
+        "section": "Bribery and Diplomacy",
+        "pdfPages": [
+          59
+        ],
+        "printedPages": [
+          58
+        ]
+      },
+      "effects": [],
+      "wealthDeductionPerIncrement": 1,
+      "diplomacyBonusPerIncrement": 2,
+      "maxWealthDeduction": 5,
+      "maxDiplomacyBonus": 10,
+      "requiredBribeMissingAutoFailure": true,
+      "rejectedOfferPossibleAttitudeDecreaseSteps": 1
+    },
+    {
+      "id": "core.skill.disable-device",
+      "kind": "skill",
+      "name": "Disable Device",
+      "source": {
+        "section": "Disable Device",
+        "pdfPages": [
+          59,
+          60
+        ],
+        "printedPages": [
+          58,
+          59
+        ]
+      },
+      "keyAbility": "intelligence",
+      "effects": [
+        {
+          "op": "add",
+          "target": "check.dc",
+          "value": 10,
+          "when": {
+            "ref": "check.concealsMonitoredTampering"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasCautiousAndRequiredRanks"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -4,
+          "when": {
+            "ref": "check.missingApplicableDeviceKit"
+          }
+        }
+      ],
+      "trainedOnly": true,
+      "secret": true,
+      "hideTamperingMinutes": 10,
+      "simpleMechanicalDC": 10,
+      "trapOrSabotageFailureThreshold": 5,
+      "complexTimeRounds": "2d4",
+      "tables": [
+        "core.table.disable-device-locks",
+        "core.table.disable-device-security"
+      ]
+    },
+    {
+      "id": "core.skill.disguise",
+      "kind": "skill",
+      "name": "Disguise",
+      "source": {
+        "section": "Disguise",
+        "pdfPages": [
+          60
+        ],
+        "printedPages": [
+          59
+        ]
+      },
+      "keyAbility": "charisma",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasDeceptive"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -4,
+          "when": {
+            "ref": "check.missingDisguiseKit"
+          }
+        }
+      ],
+      "opposedBy": "spot",
+      "secret": true,
+      "prepMinutes": "1d4*10",
+      "maximumApparentSizeChangeFractionWithoutSpecialGear": 0.1,
+      "aidAllowed": true,
+      "tables": [
+        "core.table.disguise-adjustments",
+        "core.table.disguise-familiarity"
+      ]
+    },
+    {
+      "id": "core.skill.drive",
+      "kind": "skill",
+      "name": "Drive",
+      "source": {
+        "section": "Drive",
+        "pdfPages": [
+          60,
+          61
+        ],
+        "printedPages": [
+          59,
+          60
+        ]
+      },
+      "keyAbility": "dexterity",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -4,
+          "when": {
+            "ref": "check.specializedSurfaceVehicleWithoutApplicableFeat"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasVehicleExpert"
+          }
+        }
+      ],
+      "action": "move",
+      "take20Allowed": false
+    },
+    {
+      "id": "core.skill.escape-artist",
+      "kind": "skill",
+      "name": "Escape Artist",
+      "source": {
+        "section": "Escape Artist",
+        "pdfPages": [
+          61
+        ],
+        "printedPages": [
+          60
+        ]
+      },
+      "keyAbility": "dexterity",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasNimble"
+          }
+        }
+      ],
+      "armorPenalty": true,
+      "boundRestraintMinutes": 1,
+      "tightSpaceMinimumMinutes": 1,
+      "escapeNetAction": "full-round",
+      "escapeGrappleOrPinAction": "attack",
+      "tables": [
+        "core.table.escape-artist-restraints"
+      ],
+      "notes": [
+        "Rope DC differs on the same page: table says opposed Dexterity check +20, text says the opponent gains +10. No numerical default selected."
+      ]
+    },
+    {
+      "id": "core.skill.forgery",
+      "kind": "skill",
+      "name": "Forgery",
+      "source": {
+        "section": "Forgery",
+        "pdfPages": [
+          61,
+          62
+        ],
+        "printedPages": [
+          60,
+          61
+        ]
+      },
+      "keyAbility": "intelligence",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasMeticulous"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -4,
+          "when": {
+            "ref": "check.missingForgeryKit"
+          }
+        }
+      ],
+      "languageDependent": true,
+      "secret": true,
+      "examinerTieDetectsForgery": true,
+      "retryAllowed": false,
+      "take20Allowed": false,
+      "tables": [
+        "core.table.forgery-document-types",
+        "core.table.forgery-familiarity",
+        "core.table.forgery-examiner"
+      ],
+      "notes": [
+        "The simple-document table lists 10 minutes. The Time paragraph says about one minute for short simple documents."
+      ]
+    },
+    {
+      "id": "core.skill.gamble",
+      "kind": "skill",
+      "name": "Gamble",
+      "source": {
+        "section": "Gamble",
+        "pdfPages": [
+          62,
+          63
+        ],
+        "printedPages": [
+          61,
+          62
+        ]
+      },
+      "keyAbility": "wisdom",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasConfident"
+          }
+        }
+      ],
+      "stakePurchaseDCRange": [
+        4,
+        24
+      ],
+      "hourPerCheck": 1,
+      "opposedBy": "gamble",
+      "stakeBonus": "max(0, stakePurchaseDC - prePurchaseWealth)",
+      "groupOppositionBonus": 2,
+      "noWealthChangeAtAffordableStake": true,
+      "take10Allowed": false,
+      "take20Allowed": false,
+      "tables": [
+        "core.table.gamble-wealth-increase"
+      ]
+    },
+    {
+      "id": "core.skill.gather-information",
+      "kind": "skill",
+      "name": "Gather Information",
+      "source": {
+        "section": "Gather Information",
+        "pdfPages": [
+          63
+        ],
+        "printedPages": [
+          62
+        ]
+      },
+      "keyAbility": "charisma",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasTrustworthy"
+          }
+        }
+      ],
+      "durationHours": "1d4+1",
+      "extraPurchaseDCPerCircumstanceBonus": 2,
+      "wealthCheckRequiredIfSpending": true,
+      "retryAllowed": true,
+      "take20Allowed": false,
+      "tables": [
+        "core.table.gather-information"
+      ]
+    },
+    {
+      "id": "core.skill.handle-animal",
+      "kind": "skill",
+      "name": "Handle Animal",
+      "source": {
+        "section": "Handle Animal",
+        "pdfPages": [
+          63,
+          64
+        ],
+        "printedPages": [
+          62,
+          63
+        ]
+      },
+      "keyAbility": "charisma",
+      "effects": [
+        {
+          "op": "add",
+          "target": "check.dc",
+          "value": 5,
+          "when": {
+            "ref": "check.handlesHurtOrAbilityDamagedAnimal"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -10,
+          "when": {
+            "ref": "check.handlerIsNotAnimalsExclusiveTrainer"
+          }
+        },
+        {
+          "op": "add",
+          "target": "check.dc",
+          "value": 5,
+          "when": {
+            "ref": "check.teachingTricksAfterExclusiveObedience"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasAnimalAffinityAndRequiredRanks"
+          }
+        }
+      ],
+      "untrainedTasks": [
+        "handle",
+        "push"
+      ],
+      "untrainedCheck": "charisma",
+      "trickLimitAtIntelligence": {
+        "1": 3,
+        "2": 6
+      },
+      "trainHoursPerConsecutiveDay": 3,
+      "findSpecificObjectAnimalIntelligenceDC": 10,
+      "combatRidingUpgradeWeeks": 3,
+      "combatRidingUpgradeDC": 20,
+      "tables": [
+        "core.table.handle-animal-tasks",
+        "core.table.handle-animal-tricks",
+        "core.table.handle-animal-purposes"
+      ]
+    },
+    {
+      "id": "core.skill.hide",
+      "kind": "skill",
+      "name": "Hide",
+      "source": {
+        "section": "Hide",
+        "pdfPages": [
+          64,
+          65
+        ],
+        "printedPages": [
+          63,
+          64
+        ]
+      },
+      "keyAbility": "dexterity",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -5,
+          "when": {
+            "ref": "check.hidingAboveHalfAndAtMostFullSpeed"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -20,
+          "when": {
+            "ref": "check.hidingWhileAttackingRunningOrCharging"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -10,
+          "when": {
+            "ref": "check.hidingAfterBluffDiversion"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasStealthy"
+          }
+        }
+      ],
+      "armorPenalty": true,
+      "opposedBy": "spot",
+      "action": "attack",
+      "minimumCoverOrConcealment": 0.5,
+      "diversionGuidelineFeetPerRank": 1,
+      "take20Allowed": false,
+      "tables": [
+        "core.table.hide-size",
+        "core.table.hide-cover"
+      ]
+    },
+    {
+      "id": "core.skill.intimidate",
+      "kind": "skill",
+      "name": "Intimidate",
+      "source": {
+        "section": "Intimidate",
+        "pdfPages": [
+          65,
+          66
+        ],
+        "printedPages": [
+          64,
+          65
+        ]
+      },
+      "keyAbility": "charisma",
+      "effects": [
+        {
+          "op": "add",
+          "target": "check.resistIntimidation",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasConfident"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasConfident"
+          }
+        }
+      ],
+      "action": "full-round",
+      "outcomeDurationMinutes": 10,
+      "targetCannotBeFearImmune": true,
+      "opposition": "1d20 + levelOrHD + willModifiersAgainstFear",
+      "modifierPerRelativeSizeStep": 2,
+      "adverseOutcomeFailureMarginExclusive": 5,
+      "retryAllowed": false,
+      "take20Allowed": false
+    },
+    {
+      "id": "core.skill.investigate",
+      "kind": "skill",
+      "name": "Investigate",
+      "source": {
+        "section": "Investigate",
+        "pdfPages": [
+          66
+        ],
+        "printedPages": [
+          65
+        ]
+      },
+      "keyAbility": "intelligence",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -4,
+          "when": {
+            "ref": "check.collectingEvidenceWithoutKit"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -5,
+          "when": {
+            "ref": "check.labAnalysisUsesPoorlyCollectedEvidence"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "check.labAnalysisUsesEvidenceCollectedByMargin10"
+          },
+          "bonusType": "circumstance"
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "ref": "actor.hasAttentiveAndRequiredRanks"
+          }
+        }
+      ],
+      "trainedOnly": true,
+      "baseAnalyzeDC": 15,
+      "baseCollectDC": 15,
+      "collectDurationMinutes": "1d4 per object",
+      "labImpossibleAtCollectionFailureMargin": 5,
+      "take20Allowed": false,
+      "tables": [
+        "core.table.investigate-circumstances"
+      ]
+    },
+    {
+      "id": "core.skill.jump-opening",
+      "kind": "skill",
+      "name": "Jump, opening rules",
+      "source": {
+        "section": "Jump, opening rules",
+        "pdfPages": [
+          66
+        ],
+        "printedPages": [
+          65
+        ]
+      },
+      "keyAbility": "strength",
+      "effects": [],
+      "armorPenalty": true,
+      "speedBaselineFeet": 30,
+      "perSpeedStepFeet": 10,
+      "slowerPenaltyPerStep": -6,
+      "fasterBonusPerStep": 4,
+      "untrainedUprightSuccessMargin": 5,
+      "longJumpDCFormula": "distanceFeet + 5",
+      "longJumpMaxDistance": "normal-speed",
+      "longJumpMidpointHeightFraction": 0.25,
+      "countJumpDistanceAgainstNormalMovement": true,
+      "descriptionContinuesOnPDFPage": 67
+    }
+  ]
+}

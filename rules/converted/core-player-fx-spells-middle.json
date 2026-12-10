@@ -1,0 +1,1245 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "All spell entries beginning on physical PDF pages 346–350, from Faith’s Fury through Knock, including Knock continuation on 351."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.spell.faiths-fury",
+      "kind": "spell",
+      "name": "Faith’s Fury",
+      "source": {
+        "section": "Faith’s Fury",
+        "pdfPages": [
+          346
+        ],
+        "printedPages": [
+          345
+        ]
+      },
+      "school": "Evocation",
+      "classLevels": {
+        "acolyte": 4
+      },
+      "components": [
+        "V",
+        "S"
+      ],
+      "action": "Attack action",
+      "range": "Medium (100 ft. + 10 ft. per caster level)",
+      "duration": "Instantaneous",
+      "savingThrow": "Fortitude partial",
+      "resistance": "Yes",
+      "description": "Choose chaos, evil, good, or law. Creatures with the chosen allegiance take 1d8 per two caster levels, maximum 5d8, and become blinded for 1 round. Outsiders of that allegiance instead take 1d6 per caster level, maximum 10d6. A successful Fortitude save halves damage and prevents blindness. Creatures without the allegiance are unaffected.",
+      "effects": [],
+      "area": "20-ft.-radius burst",
+      "allegianceOptions": [
+        "chaos",
+        "evil",
+        "good",
+        "law"
+      ],
+      "damage": [
+        {
+          "diceSides": 8,
+          "diceCount": "casterLevel",
+          "casterLevelDivisor": 2,
+          "maxDice": 5
+        },
+        {
+          "diceSides": 6,
+          "diceCount": "casterLevel",
+          "casterLevelDivisor": 1,
+          "maxDice": 10,
+          "selector": "outsider"
+        }
+      ],
+      "onSave": {
+        "damageMultiplier": 0.5,
+        "prevents": "blinded"
+      },
+      "blindedDurationRounds": 1
+    },
+    {
+      "id": "core.spell.fear",
+      "kind": "spell",
+      "name": "Fear",
+      "source": {
+        "section": "Fear",
+        "pdfPages": [
+          346
+        ],
+        "printedPages": [
+          345
+        ]
+      },
+      "school": "Necromancy [Fear, Mind-Affecting]",
+      "classLevels": {
+        "mage": 4
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "action": "Attack action",
+      "range": "Close (25 ft. + 5 ft. per 2 caster levels)",
+      "duration": "1 round per caster level",
+      "savingThrow": "Will negates",
+      "resistance": "Yes",
+      "description": "Living targets that fail are panicked. They take −2 morale to saves, have a 50% chance to drop held items, and flee danger. A cornered target cowers, loses the Dexterity bonus to Defense, cannot act, and takes −2 Defense. Material is a hen’s heart or a white feather.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "save.roll",
+          "value": -2,
+          "bonusType": "morale",
+          "scope": {
+            "condition": "panicked"
+          }
+        },
+        {
+          "op": "add",
+          "target": "defense.total",
+          "value": -2,
+          "scope": {
+            "condition": "cowering"
+          }
+        }
+      ],
+      "area": "Cone",
+      "material": "hen’s heart or white feather",
+      "condition": "panicked"
+    },
+    {
+      "id": "core.spell.feather-fall",
+      "kind": "spell",
+      "name": "Feather Fall",
+      "source": {
+        "section": "Feather Fall",
+        "pdfPages": [
+          346
+        ],
+        "printedPages": [
+          345
+        ]
+      },
+      "school": "Transmutation",
+      "classLevels": {
+        "mage": 1
+      },
+      "components": [
+        "V"
+      ],
+      "action": "Free action",
+      "range": "Close (25 ft. + 5 ft. per 2 caster levels)",
+      "duration": "Until landing or 1 round per caster level",
+      "savingThrow": "Will negates (harmless) or Will negates (object)",
+      "resistance": "Yes (object)",
+      "description": "Slow the fall to 60 feet per round and prevent landing damage while the spell lasts. Normal falling resumes if the duration expires before landing. A falling affected object deals half its normal weight-based damage without a height bonus. The spell affects only free fall, including a ranged weapon that has fallen sufficiently far. It has no effect on ordinary melee attacks or on charging or flying creatures.",
+      "effects": [
+        {
+          "op": "set",
+          "target": "movement.falling.feet-per-round",
+          "value": 60
+        },
+        {
+          "op": "set",
+          "target": "damage.fall-on-landing",
+          "value": 0
+        }
+      ],
+      "target": "Free-falling objects or creatures in a 10-ft. radius, combined weight up to 300 lb. per caster level",
+      "maximumWeightPoundsPerCasterLevel": 300,
+      "fallingObjectDamageMultiplier": 0.5
+    },
+    {
+      "id": "core.spell.fireball",
+      "kind": "spell",
+      "name": "Fireball",
+      "source": {
+        "section": "Fireball",
+        "pdfPages": [
+          346
+        ],
+        "printedPages": [
+          345
+        ]
+      },
+      "school": "Evocation [Fire]",
+      "classLevels": {
+        "mage": 3
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "action": "Attack action",
+      "range": "Long (400 ft. + 40 ft. per caster level)",
+      "duration": "Instantaneous",
+      "savingThrow": "Reflex half",
+      "resistance": "Yes",
+      "description": "Deals 1d6 fire damage per caster level, maximum 10d6, to creatures and unattended objects. The bead detonates early if it meets a material body or solid barrier. Sending it through a narrow opening requires a ranged touch attack. The burst ignites combustibles and can melt low-melting metals. A shattered barrier can let the spread continue within its area. A pinch of sulfur is the material component.",
+      "effects": [],
+      "area": "20-ft.-radius spread",
+      "material": "pinch of sulfur",
+      "damage": {
+        "diceSides": 6,
+        "diceCount": "casterLevel",
+        "casterLevelDivisor": 1,
+        "maxDice": 10,
+        "damageType": "fire"
+      }
+    },
+    {
+      "id": "core.spell.flaming-projectiles",
+      "kind": "spell",
+      "name": "Flaming Projectiles",
+      "source": {
+        "section": "Flaming Projectiles",
+        "pdfPages": [
+          346,
+          347
+        ],
+        "printedPages": [
+          345,
+          346
+        ]
+      },
+      "school": "Transmutation [Fire]",
+      "classLevels": {
+        "mage": 3
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "action": "Attack action",
+      "range": "Close (25 ft. + 5 ft. per 2 caster levels)",
+      "duration": "10 minutes per caster level",
+      "savingThrow": "None",
+      "resistance": "No",
+      "description": "Each projectile deals 1d6 additional fire damage on a hit. Flammable materials or structures can ignite, while struck creatures do not ignite from this effect. Material is a lighter.",
+      "effects": [],
+      "target": "50 projectiles in contact with one another at casting",
+      "material": "lighter",
+      "maxProjectiles": 50,
+      "damage": {
+        "diceSides": 6,
+        "diceCount": 1,
+        "casterLevelDivisor": 1,
+        "damageType": "fire"
+      }
+    },
+    {
+      "id": "core.spell.flaming-wrath",
+      "kind": "spell",
+      "name": "Flaming Wrath",
+      "source": {
+        "section": "Flaming Wrath",
+        "pdfPages": [
+          347
+        ],
+        "printedPages": [
+          346
+        ]
+      },
+      "school": "Evocation [Fire]",
+      "classLevels": {
+        "acolyte": 5
+      },
+      "components": [
+        "V",
+        "S",
+        "DF"
+      ],
+      "action": "Attack action",
+      "range": "Medium (100 ft. + 10 ft. per caster level)",
+      "duration": "Instantaneous",
+      "savingThrow": "Reflex half",
+      "resistance": "Yes",
+      "description": "Deals 1d6 fire damage per caster level, maximum 10d6, in the cylinder.",
+      "effects": [],
+      "area": "Cylinder, 10-ft. radius and 40 ft. high",
+      "damage": {
+        "diceSides": 6,
+        "diceCount": "casterLevel",
+        "casterLevelDivisor": 1,
+        "maxDice": 10,
+        "damageType": "fire"
+      }
+    },
+    {
+      "id": "core.spell.freedom-of-movement",
+      "kind": "spell",
+      "name": "Freedom of Movement",
+      "source": {
+        "section": "Freedom of Movement",
+        "pdfPages": [
+          347
+        ],
+        "printedPages": [
+          346
+        ]
+      },
+      "school": "Abjuration",
+      "classLevels": {
+        "acolyte": 4
+      },
+      "components": [
+        "V",
+        "S",
+        "M",
+        "DF"
+      ],
+      "action": "Attack action",
+      "range": "Personal or touch",
+      "duration": "10 minutes per caster level",
+      "savingThrow": "Will negates (harmless)",
+      "resistance": "Yes (harmless)",
+      "description": "The subject can move and attack normally despite movement-impeding magic. It can move and make wielded attacks underwater normally, including slashing or bludgeoning attacks. Thrown attacks and water breathing are outside this benefit. The component is a leather strip bound around the arm.",
+      "effects": [],
+      "target": "You or creature touched",
+      "material": "leather strip bound around arm",
+      "grants": [
+        "ignore magical movement restraints",
+        "ordinary underwater movement",
+        "ordinary underwater wielded attacks"
+      ]
+    },
+    {
+      "id": "core.spell.glitterdust",
+      "kind": "spell",
+      "name": "Glitterdust",
+      "source": {
+        "section": "Glitterdust",
+        "pdfPages": [
+          347
+        ],
+        "printedPages": [
+          346
+        ]
+      },
+      "school": "Conjuration (Creation)",
+      "classLevels": {
+        "mage": 2
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "action": "Attack action",
+      "range": "Medium (100 ft. + 10 ft. per caster level)",
+      "duration": "1 round per caster level",
+      "savingThrow": "Will negates blinding only",
+      "resistance": "Yes",
+      "description": "Coat everyone and everything in the area with persistent sparkling dust. It outlines invisible subjects and cannot be removed before it fades. Creatures that fail their save are blinded. Material is ground mica.",
+      "effects": [],
+      "area": "Creatures and objects in a 10-ft. spread",
+      "material": "ground mica",
+      "conditionOnFailedSave": "blinded",
+      "outlinesInvisibleSubjects": true
+    },
+    {
+      "id": "core.spell.glyph-of-warding",
+      "kind": "spell",
+      "name": "Glyph of Warding",
+      "source": {
+        "section": "Glyph of Warding",
+        "pdfPages": [
+          347,
+          348
+        ],
+        "printedPages": [
+          346,
+          347
+        ]
+      },
+      "school": "Abjuration",
+      "classLevels": {
+        "acolyte": 3
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "action": "10 minutes",
+      "range": "Touch",
+      "duration": "Permanent until discharged (D)",
+      "savingThrow": "See variant",
+      "resistance": "Yes (object)",
+      "description": "Ward an object or area. Triggers may use a password, physical characteristics, creature type, subtype, species, or allegiance. Class, Hit Dice, or level cannot be trigger criteria. Invisibility and ordinary disguise do not defeat it. Only one glyph may cover the same area, but separate objects can be warded. The glyph becomes nearly invisible, can be dispelled, and resists physical or magical probing. Read Magic with Spellcraft DC 13 identifies it without triggering it. Search DC 28 detects it and Disable Device DC 28 removes it safely. The blast variant deals 1d8 per two caster levels, maximum 5d8, to the intruder and anyone within 5 feet. Reflex halves. Choose acid, cold, fire, electricity, or sonic/concussion at casting. The spell variant stores a known harmful spell of 3rd level or lower. Use the caster’s level at casting, center any area on the intruder, and base the save DC on the glyph’s level. The materials are incense and powdered diamond, purchase DC 15.",
+      "effects": [],
+      "targetOrArea": "Object touched or up to 5 sq. ft. per caster level",
+      "material": "incense with powdered diamond, purchase DC 15",
+      "checks": {
+        "readMagicWithSpellcraft": 13,
+        "search": 28,
+        "disableDevice": 28
+      },
+      "variants": {
+        "blast": {
+          "damage": {
+            "diceSides": 8,
+            "diceCount": "casterLevel",
+            "casterLevelDivisor": 2,
+            "maxDice": 5
+          },
+          "radiusFeet": 5,
+          "save": "Reflex half",
+          "energyOptions": [
+            "acid",
+            "cold",
+            "fire",
+            "electricity",
+            "sonic/concussion"
+          ]
+        },
+        "storedSpell": {
+          "maximumStoredSpellLevel": 3,
+          "saveDCBasis": "glyph level",
+          "castingLevelBasis": "caster level at glyph casting"
+        }
+      }
+    },
+    {
+      "id": "core.spell.greater-command",
+      "kind": "spell",
+      "name": "Greater Command",
+      "source": {
+        "section": "Greater Command",
+        "pdfPages": [
+          348
+        ],
+        "printedPages": [
+          347
+        ]
+      },
+      "school": "Enchantment [Language-Dependent, Mind-Affecting]",
+      "classLevels": {
+        "acolyte": 5
+      },
+      "components": [
+        "V"
+      ],
+      "action": "Attack action",
+      "range": "Close (25 ft. + 5 ft. per 2 caster levels)",
+      "duration": "1 round per caster level",
+      "savingThrow": "Will negates",
+      "resistance": "Yes",
+      "description": "Use the options and behavior of Command on multiple targets. Each target gets another Will save at the start of each of its actions after the first to break free.",
+      "effects": [],
+      "target": "One creature per caster level, pairwise separation at most 30 ft.",
+      "inherits": "core.spell.command",
+      "maxTargetDistanceFeet": 30,
+      "repeatSaveTiming": "start of each commanded creature’s action after the first"
+    },
+    {
+      "id": "core.spell.greater-magic-weapon",
+      "kind": "spell",
+      "name": "Greater Magic Weapon",
+      "source": {
+        "section": "Greater Magic Weapon",
+        "pdfPages": [
+          348
+        ],
+        "printedPages": [
+          347
+        ]
+      },
+      "school": "Transmutation",
+      "classLevels": {
+        "acolyte": 4,
+        "mage": 3
+      },
+      "components": [
+        "V",
+        "S",
+        "M/DF"
+      ],
+      "action": "Attack action",
+      "range": "Close (25 ft. + 5 ft. per 2 caster levels)",
+      "duration": "1 hour per caster level",
+      "savingThrow": "Will negates (harmless, object)",
+      "resistance": "Yes (harmless, object)",
+      "description": "Enhance attack and damage by +1, increasing to +2 at caster level 8. The enhancement does not stack with the mastercraft weapon’s attack bonus. It can affect up to 50 arrows, bolts, individual bullets, or rounds in one magazine, of one type and together. Projectiles other than thrown weapons lose the effect after use. Natural weapons are ineligible. Arcane materials are powdered lime and carbon.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": {
+            "op": "if",
+            "args": [
+              {
+                "op": "gte",
+                "args": [
+                  {
+                    "ref": "spell.casterLevel"
+                  },
+                  8
+                ]
+              },
+              2,
+              1
+            ]
+          },
+          "bonusType": "enhancement"
+        },
+        {
+          "op": "add",
+          "target": "damage.roll",
+          "value": {
+            "op": "if",
+            "args": [
+              {
+                "op": "gte",
+                "args": [
+                  {
+                    "ref": "spell.casterLevel"
+                  },
+                  8
+                ]
+              },
+              2,
+              1
+            ]
+          },
+          "bonusType": "enhancement"
+        }
+      ],
+      "target": "One weapon or 50 projectiles in contact with one another",
+      "material": "arcane powdered lime and carbon",
+      "maxProjectiles": 50
+    },
+    {
+      "id": "core.spell.halt-undead",
+      "kind": "spell",
+      "name": "Halt Undead",
+      "source": {
+        "section": "Halt Undead",
+        "pdfPages": [
+          348
+        ],
+        "printedPages": [
+          347
+        ]
+      },
+      "school": "Necromancy",
+      "classLevels": {
+        "mage": 3
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "action": "Attack action",
+      "range": "Medium (100 ft. + 10 ft. per caster level)",
+      "duration": "1 round per caster level",
+      "savingThrow": "Intelligent undead get a save (type not printed)",
+      "resistance": "Yes",
+      "description": "Nonintelligent undead get no save. An affected target is immobilized, similarly to Hold Person, until the duration expires or it is attacked or damaged. The material is powdered garlic.",
+      "effects": [],
+      "target": "Up to three undead, pairwise separation at most 30 ft.",
+      "material": "powdered garlic",
+      "conditions": [
+        "immobilized"
+      ],
+      "maxTargetDistanceFeet": 30,
+      "manualResolution": [
+        {
+          "condition": "Intelligent undead saving throw ability",
+          "reason": "The entry says intelligent undead can save without specifying the save type, and compares only the immobilized result to Hold Person."
+        }
+      ]
+    },
+    {
+      "id": "core.spell.haste",
+      "kind": "spell",
+      "name": "Haste",
+      "source": {
+        "section": "Haste",
+        "pdfPages": [
+          348
+        ],
+        "printedPages": [
+          347
+        ]
+      },
+      "school": "Transmutation",
+      "classLevels": {
+        "mage": 3
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "action": "Attack action",
+      "range": "Close (25 ft. + 5 ft. per 2 caster levels)",
+      "duration": "1 round per caster level",
+      "savingThrow": "Fortitude negates (harmless)",
+      "resistance": "Yes (harmless)",
+      "description": "Gain one extra weapon attack during a full attack using full base attack bonus and applicable modifiers. This does not grant another action. Gain +2 dodge Defense, lost wherever the Dexterity bonus is lost. Increase every movement mode by 30 feet, capped at twice normal speed. Counters and dispels Slow. Material is a can of nondiet soda.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.total",
+          "value": 2,
+          "bonusType": "dodge",
+          "when": {
+            "op": "not",
+            "args": [
+              {
+                "ref": "character.deniedDexterityBonusToDefense"
+              }
+            ]
+          }
+        }
+      ],
+      "target": "One creature",
+      "material": "can of nondiet soda",
+      "extraAttacksDuringFullAttack": 1,
+      "movementIncreaseFeet": 30,
+      "movementMaximumMultiplier": 2,
+      "countersAndDispels": "core.spell.slow"
+    },
+    {
+      "id": "core.spell.hold-monster",
+      "kind": "spell",
+      "name": "Hold Monster",
+      "source": {
+        "section": "Hold Monster",
+        "pdfPages": [
+          349
+        ],
+        "printedPages": [
+          348
+        ]
+      },
+      "school": "Enchantment [Mind-Affecting]",
+      "classLevels": {
+        "mage": 5
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "action": "Attack action",
+      "range": "Medium (100 ft. + 10 ft. per caster level)",
+      "duration": "1 round per caster level (D)",
+      "savingThrow": "Will negates",
+      "resistance": "Yes",
+      "description": "As Hold Person with a living creature as the target. The material is a hard metal bar or rod, as small as a nail.",
+      "effects": [],
+      "target": "One living creature",
+      "inherits": "core.spell.hold-person",
+      "material": "hard metal bar or rod",
+      "conditions": [
+        "helpless"
+      ]
+    },
+    {
+      "id": "core.spell.hold-person",
+      "kind": "spell",
+      "name": "Hold Person",
+      "source": {
+        "section": "Hold Person",
+        "pdfPages": [
+          349
+        ],
+        "printedPages": [
+          348
+        ]
+      },
+      "school": "Enchantment [Mind-Affecting]",
+      "classLevels": {
+        "acolyte": 2,
+        "mage": 3
+      },
+      "components": [
+        "V",
+        "S",
+        "F/DF"
+      ],
+      "action": "Attack action",
+      "range": "Medium (100 ft. + 10 ft. per caster level)",
+      "duration": "1 round per caster level (D)",
+      "savingThrow": "Will negates",
+      "resistance": "Yes",
+      "description": "A failed save leaves the target immobile and helpless, fully aware and breathing normally. It cannot perform physical actions, including speaking, but can take purely mental actions. Affected winged creatures fall, and swimmers may drown. The arcane focus is a small straight piece of iron.",
+      "effects": [],
+      "target": "One Medium-size or smaller humanoid",
+      "focus": "small straight piece of iron",
+      "conditions": [
+        "helpless"
+      ],
+      "allowsPurelyMentalActions": true
+    },
+    {
+      "id": "core.spell.hold-portal",
+      "kind": "spell",
+      "name": "Hold Portal",
+      "source": {
+        "section": "Hold Portal",
+        "pdfPages": [
+          349
+        ],
+        "printedPages": [
+          348
+        ]
+      },
+      "school": "Abjuration",
+      "classLevels": {
+        "mage": 1
+      },
+      "components": [
+        "V"
+      ],
+      "action": "Attack action",
+      "range": "Medium (100 ft. + 10 ft. per caster level)",
+      "duration": "1 minute per caster level",
+      "savingThrow": "None",
+      "resistance": "No",
+      "description": "Treat the portal as securely closed and ordinarily locked. Knock or a successful Dispel Magic negates the effect. Add 5 to the normal forcing DC.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "object.break.dc",
+          "value": 5
+        }
+      ],
+      "target": "One wood, metal, or stone portal up to 20 sq. ft. per caster level",
+      "maxAreaSquareFeetPerCasterLevel": 20
+    },
+    {
+      "id": "core.spell.ice-storm",
+      "kind": "spell",
+      "name": "Ice Storm",
+      "source": {
+        "section": "Ice Storm",
+        "pdfPages": [
+          349
+        ],
+        "printedPages": [
+          348
+        ]
+      },
+      "school": "Evocation [Cold]",
+      "classLevels": {
+        "mage": 4
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "action": "Attack action",
+      "range": "Long (400 ft. + 40 ft. per caster level)",
+      "duration": "1 round",
+      "savingThrow": "None",
+      "resistance": "Yes",
+      "description": "Deals 3d6 bludgeoning and 2d6 cold damage. In the area, apply −4 to Listen and halve surface movement. The hail disappears at the end of the duration. Material is dust and a few drops of water.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.listen.check",
+          "value": -4,
+          "scope": {
+            "inside": "ice storm"
+          }
+        }
+      ],
+      "area": "Cylinder, 20-ft. radius and 40 ft. high",
+      "material": "dust and a few drops of water",
+      "damage": [
+        {
+          "diceSides": 6,
+          "diceCount": 3,
+          "casterLevelDivisor": 1,
+          "damageType": "bludgeoning"
+        },
+        {
+          "diceSides": 6,
+          "diceCount": 2,
+          "casterLevelDivisor": 1,
+          "damageType": "cold"
+        }
+      ],
+      "groundMovementMultiplier": 0.5
+    },
+    {
+      "id": "core.spell.inflict-critical-wounds",
+      "kind": "spell",
+      "name": "Inflict Critical Wounds",
+      "source": {
+        "section": "Inflict Critical Wounds",
+        "pdfPages": [
+          349
+        ],
+        "printedPages": [
+          348
+        ]
+      },
+      "school": "Necromancy",
+      "classLevels": {
+        "acolyte": 4
+      },
+      "components": [
+        "V",
+        "S"
+      ],
+      "action": "Attack action",
+      "range": "Touch",
+      "duration": "Instantaneous",
+      "savingThrow": "Will half",
+      "resistance": "Yes",
+      "description": "Touch deals 4d8 negative energy damage plus 1 per caster level, maximum +10. The same amount instead heals undead. The entry inherits the remaining statistics from Inflict Light Wounds.",
+      "effects": [],
+      "target": "Creature touched",
+      "damage": {
+        "diceSides": 8,
+        "diceCount": 4,
+        "casterLevelDivisor": 1,
+        "damageType": "negative energy",
+        "casterLevelBonusCap": 10
+      },
+      "healsUndead": true,
+      "inherits": "core.spell.inflict-light-wounds"
+    },
+    {
+      "id": "core.spell.inflict-light-wounds",
+      "kind": "spell",
+      "name": "Inflict Light Wounds",
+      "source": {
+        "section": "Inflict Light Wounds",
+        "pdfPages": [
+          349
+        ],
+        "printedPages": [
+          348
+        ]
+      },
+      "school": "Necromancy",
+      "classLevels": {
+        "acolyte": 1
+      },
+      "components": [
+        "V",
+        "S"
+      ],
+      "action": "Attack action",
+      "range": "Touch",
+      "duration": "Instantaneous",
+      "savingThrow": "Will half",
+      "resistance": "Yes",
+      "description": "Touch deals 1d8 negative energy damage plus 1 per caster level, maximum +5. The same amount instead heals undead.",
+      "effects": [],
+      "target": "Creature touched",
+      "damage": {
+        "diceSides": 8,
+        "diceCount": 1,
+        "casterLevelDivisor": 1,
+        "damageType": "negative energy",
+        "casterLevelBonusCap": 5
+      },
+      "healsUndead": true
+    },
+    {
+      "id": "core.spell.inflict-minor-wounds",
+      "kind": "spell",
+      "name": "Inflict Minor Wounds",
+      "source": {
+        "section": "Inflict Minor Wounds",
+        "pdfPages": [
+          349
+        ],
+        "printedPages": [
+          348
+        ]
+      },
+      "school": "Necromancy",
+      "classLevels": {
+        "acolyte": 0
+      },
+      "components": [
+        "V",
+        "S"
+      ],
+      "action": "Attack action",
+      "range": "Touch",
+      "duration": "Instantaneous",
+      "savingThrow": "Will negates",
+      "resistance": "Yes",
+      "description": "Touch deals 1 point of negative energy damage. The same amount instead heals undead. The entry inherits the remaining statistics from Inflict Light Wounds.",
+      "effects": [],
+      "target": "Creature touched",
+      "damage": {
+        "points": 1,
+        "damageType": "negative energy"
+      },
+      "healsUndead": true,
+      "inherits": "core.spell.inflict-light-wounds"
+    },
+    {
+      "id": "core.spell.inflict-moderate-wounds",
+      "kind": "spell",
+      "name": "Inflict Moderate Wounds",
+      "source": {
+        "section": "Inflict Moderate Wounds",
+        "pdfPages": [
+          349
+        ],
+        "printedPages": [
+          348
+        ]
+      },
+      "school": "Necromancy",
+      "classLevels": {
+        "acolyte": 2
+      },
+      "components": [
+        "V",
+        "S"
+      ],
+      "action": "Attack action",
+      "range": "Touch",
+      "duration": "Instantaneous",
+      "savingThrow": "Will half",
+      "resistance": "Yes",
+      "description": "Touch deals 2d8 negative energy damage plus 1 per caster level, maximum +10. The same amount instead heals undead. The entry inherits the remaining statistics from Inflict Light Wounds.",
+      "effects": [],
+      "target": "Creature touched",
+      "damage": {
+        "diceSides": 8,
+        "diceCount": 2,
+        "casterLevelDivisor": 1,
+        "damageType": "negative energy",
+        "casterLevelBonusCap": 10
+      },
+      "healsUndead": true,
+      "inherits": "core.spell.inflict-light-wounds"
+    },
+    {
+      "id": "core.spell.inflict-serious-wounds",
+      "kind": "spell",
+      "name": "Inflict Serious Wounds",
+      "source": {
+        "section": "Inflict Serious Wounds",
+        "pdfPages": [
+          349
+        ],
+        "printedPages": [
+          348
+        ]
+      },
+      "school": "Necromancy",
+      "classLevels": {
+        "acolyte": 3
+      },
+      "components": [
+        "V",
+        "S"
+      ],
+      "action": "Attack action",
+      "range": "Touch",
+      "duration": "Instantaneous",
+      "savingThrow": "Will half",
+      "resistance": "Yes",
+      "description": "Touch deals 3d8 negative energy damage plus 1 per caster level, maximum +10. The same amount instead heals undead. The entry inherits the remaining statistics from Inflict Light Wounds.",
+      "effects": [],
+      "target": "Creature touched",
+      "damage": {
+        "diceSides": 8,
+        "diceCount": 3,
+        "casterLevelDivisor": 1,
+        "damageType": "negative energy",
+        "casterLevelBonusCap": 10
+      },
+      "healsUndead": true,
+      "inherits": "core.spell.inflict-light-wounds"
+    },
+    {
+      "id": "core.spell.insect-plague",
+      "kind": "spell",
+      "name": "Insect Plague",
+      "source": {
+        "section": "Insect Plague",
+        "pdfPages": [
+          349,
+          350
+        ],
+        "printedPages": [
+          348,
+          349
+        ]
+      },
+      "school": "Conjuration (Summoning)",
+      "classLevels": {
+        "acolyte": 5
+      },
+      "components": [
+        "V",
+        "S",
+        "DF"
+      ],
+      "action": "Full-round action",
+      "range": "Long (400 ft. + 40 ft. per caster level)",
+      "duration": "1 minute per caster level",
+      "savingThrow": "Will negates flight for subjects with 3–5 HD",
+      "resistance": "No",
+      "description": "Vision inside the insects is limited to 10 feet, and spellcasting is impossible. Creatures inside take 1 damage per round regardless of Defense. Invisibility does not help. Creatures with 2 HD or fewer flee at full speed until 100 feet away. Subjects with 3–5 HD do likewise unless they pass a Will save. Heavy smoke and fire drive insects from their bounds. Fireball clears its own area for 1 round. A single torch, lightning, cold, or ice is ineffective. Wind of 21 mph or more covering the complete area ends the spell.",
+      "effects": [],
+      "effect": "Insect cloud 180 ft. in diameter",
+      "maximumSightFeet": 10,
+      "damagePerRound": 1,
+      "flight": {
+        "automaticMaximumHD": 2,
+        "willSaveHDRange": [
+          3,
+          5
+        ],
+        "minimumDistanceFeet": 100
+      },
+      "endingWindMinimumMph": 21
+    },
+    {
+      "id": "core.spell.invisibility",
+      "kind": "spell",
+      "name": "Invisibility",
+      "source": {
+        "section": "Invisibility",
+        "pdfPages": [
+          350
+        ],
+        "printedPages": [
+          349
+        ]
+      },
+      "school": "Illusion",
+      "classLevels": {
+        "mage": 2
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "action": "Attack action",
+      "range": "Personal or touch",
+      "duration": "1 minute per caster level (D)",
+      "savingThrow": "Will negates (harmless or harmless object)",
+      "resistance": "Yes (harmless or harmless object)",
+      "description": "The subject and carried gear vanish even from darkvision. Dropped objects reappear. Items picked up vanish if tucked into clothing or pouches. Light remains visible and extended parts of a carried item beyond 10 feet show. The spell does not silence the subject. Direct attacks, including spells targeting or affecting foes, end invisibility. Actions on unattended objects, indirect harm, and ally-only spells do not. Gain +40 Hide while immobile or +20 while moving. A person not actively hiding can be pinpointed with Spot DC 40 while stationary or DC 20 while moving. Material is an eyelash in transparent tape.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.hide.check",
+          "value": {
+            "op": "if",
+            "args": [
+              {
+                "ref": "character.isMoving"
+              },
+              20,
+              40
+            ]
+          }
+        }
+      ],
+      "target": "You or a creature or object up to 100 lb. per caster level",
+      "material": "eyelash in transparent tape",
+      "maxTargetWeightPoundsPerCasterLevel": 100,
+      "pinpointSpotDC": {
+        "immobile": 40,
+        "moving": 20
+      }
+    },
+    {
+      "id": "core.spell.invisibility-sphere",
+      "kind": "spell",
+      "name": "Invisibility Sphere",
+      "source": {
+        "section": "Invisibility Sphere",
+        "pdfPages": [
+          350
+        ],
+        "printedPages": [
+          349
+        ]
+      },
+      "school": "Illusion",
+      "classLevels": {
+        "mage": 3
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "action": "Attack action",
+      "range": "Personal or touch",
+      "duration": "1 minute per caster level (D)",
+      "savingThrow": "Will negates (harmless or harmless object)",
+      "resistance": "Yes (harmless or harmless object)",
+      "description": "As Invisibility, initially covering creatures within 10 feet of the recipient. They see themselves but not one another. Leaving ends invisibility for that creature. Later entrants do not become invisible. An attack by an affected creature ends only its invisibility, and an attack by the recipient ends the whole spell.",
+      "effects": [],
+      "area": "10-ft.-radius mobile sphere around touched creature or object",
+      "inherits": "core.spell.invisibility",
+      "radiusFeet": 10
+    },
+    {
+      "id": "core.spell.jump",
+      "kind": "spell",
+      "name": "Jump",
+      "source": {
+        "section": "Jump",
+        "pdfPages": [
+          350
+        ],
+        "printedPages": [
+          349
+        ]
+      },
+      "school": "Transmutation",
+      "classLevels": {
+        "mage": 1
+      },
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "action": "Attack action",
+      "range": "Touch",
+      "duration": "1 minute per caster level (D)",
+      "savingThrow": "Will negates (harmless)",
+      "resistance": "Yes",
+      "description": "Enhancement on Jump checks is +10 at caster level 1, +20 at caster level 3, and +30 at caster level 5 or higher. Material is a grasshopper’s hind leg broken during casting.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.jump.check",
+          "value": {
+            "op": "if",
+            "args": [
+              {
+                "op": "gte",
+                "args": [
+                  {
+                    "ref": "spell.casterLevel"
+                  },
+                  5
+                ]
+              },
+              30,
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "gte",
+                    "args": [
+                      {
+                        "ref": "spell.casterLevel"
+                      },
+                      3
+                    ]
+                  },
+                  20,
+                  10
+                ]
+              }
+            ]
+          },
+          "bonusType": "enhancement"
+        }
+      ],
+      "target": "Creature touched",
+      "material": "grasshopper’s hind leg"
+    },
+    {
+      "id": "core.spell.keen-edge",
+      "kind": "spell",
+      "name": "Keen Edge",
+      "source": {
+        "section": "Keen Edge",
+        "pdfPages": [
+          350
+        ],
+        "printedPages": [
+          349
+        ]
+      },
+      "school": "Transmutation",
+      "classLevels": {
+        "mage": 3
+      },
+      "components": [
+        "V",
+        "S"
+      ],
+      "action": "Attack action",
+      "range": "Close (25 ft. + 5 ft. per 2 caster levels)",
+      "duration": "10 minutes per caster level",
+      "savingThrow": "Will negates (harmless, object)",
+      "resistance": "Yes (harmless, object)",
+      "description": "Double the weapon’s threat range. A threat on 20 becomes 19–20, 19–20 becomes 17–20, and 18–20 becomes 15–20. Applies only to piercing or slashing weapons and cannot stack with itself. An arrow or bolt loses the effect after one use even if it misses. Natural weapons are ineligible.",
+      "effects": [],
+      "target": "One weapon or 50 touching projectiles",
+      "maxProjectiles": 50,
+      "threatRangeMultiplier": 2,
+      "allowedDamageTypes": [
+        "piercing",
+        "slashing"
+      ],
+      "stacking": "does not stack with self"
+    },
+    {
+      "id": "core.spell.knock",
+      "kind": "spell",
+      "name": "Knock",
+      "source": {
+        "section": "Knock",
+        "pdfPages": [
+          350,
+          351
+        ],
+        "printedPages": [
+          349,
+          350
+        ]
+      },
+      "school": "Transmutation",
+      "classLevels": {
+        "mage": 2
+      },
+      "components": [
+        "V"
+      ],
+      "action": "Attack action",
+      "range": "Medium (100 ft. + 10 ft. per caster level)",
+      "duration": "Instantaneous (see text)",
+      "savingThrow": "None",
+      "resistance": "No",
+      "description": "Opens stuck, barred, locked, magically held or sealed, secret, and trick-opening closures. Loosens welds, shackles, or chains serving as a closure. It cannot raise a portcullis or affect ropes or vines. Each casting reverses up to two protections. A bounded area applies, such as 30 sq. ft. at caster level 3. A triple-secured closure therefore needs two castings.",
+      "effects": [],
+      "target": "One door, box, or chest up to 10 sq. ft. per caster level",
+      "maxAreaSquareFeetPerCasterLevel": 10,
+      "maxSecuringMeansRemoved": 2
+    }
+  ]
+}

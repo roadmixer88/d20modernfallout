@@ -1,0 +1,246 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Core PDF pages 37–39, selected action point, allegiance, and reputation rules. Numeric summary tables are in core-vital-statistics.json."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.rule.spend-action-point",
+      "kind": "rule",
+      "name": "Spending Action Points",
+      "source": {
+        "section": "Spending Action Points",
+        "pdfPages": [
+          37
+        ],
+        "printedPages": [
+          36
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": -1
+        },
+        {
+          "op": "add",
+          "target": "roll.total",
+          "value": {
+            "ref": "actionPoint.highestDie"
+          },
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "actionPoint.mode"
+              },
+              "boost-roll"
+            ]
+          }
+        }
+      ],
+      "requirements": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "action-points.current"
+              },
+              1
+            ]
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "ref": "actionPoint.usedThisRound"
+              }
+            ]
+          }
+        ]
+      },
+      "modes": [
+        "boost-roll",
+        "activate-class-feature"
+      ],
+      "notes": [
+        "Eligible d20 rolls are attack, skill, ability, level, and saving throw rolls. Declare before the result is revealed. Taking 10 or 20 on a skill or ability check is ineligible. The applicable dice tier is in the Action Point Dice Rolled table. For a feature, apply the feature benefit instead of a die bonus."
+      ]
+    },
+    {
+      "id": "core.rule.allegiance-influence",
+      "kind": "rule",
+      "name": "Allegiances and Influence",
+      "source": {
+        "section": "Allegiances and Influence",
+        "pdfPages": [
+          38
+        ],
+        "printedPages": [
+          37
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "ref": "campaign.allegiancesEnabled"
+              },
+              {
+                "ref": "allegiance.shared"
+              },
+              {
+                "ref": "allegiance.connectionDiscovered"
+              },
+              {
+                "ref": "gm.allowsAllegianceInfluence"
+              },
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "ref": "skill.keyAbility"
+                  },
+                  "charisma"
+                ]
+              }
+            ]
+          },
+          "bonusType": "circumstance"
+        }
+      ],
+      "selection": {
+        "maxAtCreation": 3,
+        "ordered": true,
+        "prerequisites": {
+          "op": "all",
+          "args": [
+            {
+              "op": "gte",
+              "args": [
+                {
+                  "ref": "ability.intelligence.score"
+                },
+                3
+              ]
+            },
+            {
+              "op": "gte",
+              "args": [
+                {
+                  "ref": "ability.wisdom.score"
+                },
+                3
+              ]
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Generally discard at any time and gain a new allegiance only at a new level. The GM decides whether the campaign uses allegiances and may remove them for contrary conduct."
+      ]
+    },
+    {
+      "id": "core.rule.reputation-recognition",
+      "kind": "rule",
+      "name": "Using the Reputation Bonus",
+      "source": {
+        "section": "Using the Reputation Bonus",
+        "pdfPages": [
+          38,
+          39
+        ],
+        "printedPages": [
+          37,
+          38
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "reputation.recognition.dc",
+          "value": 25
+        },
+        {
+          "op": "set",
+          "target": "reputation.recognition.total",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "ref": "roll.d20"
+              },
+              {
+                "ref": "hero.reputation.bonus"
+              },
+              {
+                "ref": "observer.recognition.statModifier"
+              },
+              {
+                "ref": "reputation.situationModifier"
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": {
+            "op": "if",
+            "args": [
+              {
+                "ref": "reputation.positiveToObserver"
+              },
+              4,
+              -4
+            ]
+          },
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "ref": "gm.reputationRelevant"
+              },
+              {
+                "ref": "observer.couldRecognizeHero"
+              },
+              {
+                "ref": "observer.recognizedHero"
+              }
+            ]
+          },
+          "scope": {
+            "skills": [
+              "bluff",
+              "diplomacy",
+              "gather-information",
+              "intimidate",
+              "perform"
+            ]
+          }
+        }
+      ],
+      "duration": "encounter",
+      "notes": [
+        "By default the observer uses Intelligence, or a relevant Knowledge skill modifier when appropriate. No possibility of recognition means automatic failure. The GM decides relevance and whether the reputation is favorable."
+      ]
+    }
+  ]
+}

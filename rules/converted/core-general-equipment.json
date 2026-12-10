@@ -1,0 +1,1116 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Core PDF pages 111–114. Armor Table 4-9 remains in the pilot. This batch restores Table 4-10 and the two surrounding sidebars."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.table.general-equipment",
+      "kind": "table",
+      "name": "Table 4-10: General Equipment",
+      "source": {
+        "section": "Table 4-10: General Equipment",
+        "pdfPages": [
+          114
+        ],
+        "printedPages": [
+          113
+        ]
+      },
+      "columns": [
+        "group",
+        "object",
+        "size",
+        "weightPounds",
+        "purchaseDC",
+        "restriction"
+      ],
+      "rows": [
+        {
+          "group": "Bags and Boxes",
+          "object": "Aluminum travel case (10 lb. capacity)",
+          "size": "Med",
+          "weightPounds": 5,
+          "purchaseDC": 10,
+          "restriction": null
+        },
+        {
+          "group": "Bags and Boxes",
+          "object": "Aluminum travel case (40 lb. capacity)",
+          "size": "Large",
+          "weightPounds": 10,
+          "purchaseDC": 11,
+          "restriction": null
+        },
+        {
+          "group": "Bags and Boxes",
+          "object": "Aluminum travel case (75 lb. capacity)",
+          "size": "Large",
+          "weightPounds": 15,
+          "purchaseDC": 12,
+          "restriction": null
+        },
+        {
+          "group": "Bags and Boxes",
+          "object": "Briefcase",
+          "size": "Med",
+          "weightPounds": 2,
+          "purchaseDC": 7,
+          "restriction": null
+        },
+        {
+          "group": "Bags and Boxes",
+          "object": "Contractor’s field bag",
+          "size": "Med",
+          "weightPounds": 2,
+          "purchaseDC": 6,
+          "restriction": null
+        },
+        {
+          "group": "Bags and Boxes",
+          "object": "Day pack",
+          "size": "Small",
+          "weightPounds": 2,
+          "purchaseDC": 5,
+          "restriction": null
+        },
+        {
+          "group": "Bags and Boxes",
+          "object": "Handbag",
+          "size": "Small",
+          "weightPounds": 1,
+          "purchaseDC": 4,
+          "restriction": null
+        },
+        {
+          "group": "Bags and Boxes",
+          "object": "Range pack, standard",
+          "size": "Small",
+          "weightPounds": 2,
+          "purchaseDC": 7,
+          "restriction": null
+        },
+        {
+          "group": "Bags and Boxes",
+          "object": "Range pack, oversized",
+          "size": "Med",
+          "weightPounds": 3,
+          "purchaseDC": 9,
+          "restriction": null
+        },
+        {
+          "group": "Bags and Boxes",
+          "object": "Patrol box",
+          "size": "Med",
+          "weightPounds": 4,
+          "purchaseDC": 9,
+          "restriction": null
+        },
+        {
+          "group": "Clothing",
+          "object": "Clothing outfit, business",
+          "size": "Med",
+          "weightPounds": 3,
+          "purchaseDC": 12,
+          "restriction": null
+        },
+        {
+          "group": "Clothing",
+          "object": "Clothing outfit, casual",
+          "size": "Med",
+          "weightPounds": 2,
+          "purchaseDC": 8,
+          "restriction": null
+        },
+        {
+          "group": "Clothing",
+          "object": "Clothing outfit, formal",
+          "size": "Med",
+          "weightPounds": 3,
+          "purchaseDC": 15,
+          "restriction": null
+        },
+        {
+          "group": "Clothing",
+          "object": "Fatigues",
+          "size": "Med",
+          "weightPounds": 3,
+          "purchaseDC": 9,
+          "restriction": null
+        },
+        {
+          "group": "Clothing",
+          "object": "Uniform",
+          "size": "Med",
+          "weightPounds": 2,
+          "purchaseDC": 9,
+          "restriction": null
+        },
+        {
+          "group": "Clothing",
+          "object": "Ghillie suit",
+          "size": "Med",
+          "weightPounds": 5,
+          "purchaseDC": 6,
+          "restriction": null
+        },
+        {
+          "group": "Clothing",
+          "object": "Outerwear, coat",
+          "size": "Med",
+          "weightPounds": 2,
+          "purchaseDC": 8,
+          "restriction": null
+        },
+        {
+          "group": "Clothing",
+          "object": "Outerwear, fatigue jacket",
+          "size": "Med",
+          "weightPounds": 2,
+          "purchaseDC": 7,
+          "restriction": null
+        },
+        {
+          "group": "Clothing",
+          "object": "Outerwear, overcoat",
+          "size": "Med",
+          "weightPounds": 3,
+          "purchaseDC": 9,
+          "restriction": null
+        },
+        {
+          "group": "Clothing",
+          "object": "Outerwear, parka",
+          "size": "Med",
+          "weightPounds": 3,
+          "purchaseDC": 9,
+          "restriction": null
+        },
+        {
+          "group": "Clothing",
+          "object": "Photojournalist’s vest",
+          "size": "Med",
+          "weightPounds": 1,
+          "purchaseDC": 9,
+          "restriction": null
+        },
+        {
+          "group": "Clothing",
+          "object": "Windbreaker",
+          "size": "Med",
+          "weightPounds": 1,
+          "purchaseDC": 6,
+          "restriction": null
+        },
+        {
+          "group": "Clothing",
+          "object": "Tool belt",
+          "size": "Small",
+          "weightPounds": 2,
+          "purchaseDC": 9,
+          "restriction": null
+        },
+        {
+          "group": "Computers and Consumer Electronics",
+          "object": "Camera, 35mm",
+          "size": "Small",
+          "weightPounds": 2,
+          "purchaseDC": 17,
+          "restriction": null
+        },
+        {
+          "group": "Computers and Consumer Electronics",
+          "object": "Camera, digital",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 14,
+          "restriction": null
+        },
+        {
+          "group": "Computers and Consumer Electronics",
+          "object": "Camera, disposable",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 4,
+          "restriction": null
+        },
+        {
+          "group": "Computers and Consumer Electronics",
+          "object": "Film",
+          "size": "Dim",
+          "weightPounds": null,
+          "purchaseDC": 3,
+          "restriction": null
+        },
+        {
+          "group": "Computers and Consumer Electronics",
+          "object": "Film developing (roll)",
+          "size": null,
+          "weightPounds": null,
+          "purchaseDC": 3,
+          "restriction": null
+        },
+        {
+          "group": "Computers and Consumer Electronics",
+          "object": "Cell phone",
+          "size": "Dim",
+          "weightPounds": null,
+          "purchaseDC": 9,
+          "restriction": null
+        },
+        {
+          "group": "Computers and Consumer Electronics",
+          "object": "Computer, desktop",
+          "size": "Large",
+          "weightPounds": 10,
+          "purchaseDC": 22,
+          "restriction": null
+        },
+        {
+          "group": "Computers and Consumer Electronics",
+          "object": "Computer, notebook",
+          "size": "Med",
+          "weightPounds": 5,
+          "purchaseDC": 23,
+          "restriction": null
+        },
+        {
+          "group": "Computers and Consumer Electronics",
+          "object": "Computer, upgrade",
+          "size": null,
+          "weightPounds": null,
+          "purchaseDC": "See text",
+          "restriction": null
+        },
+        {
+          "group": "Computers and Consumer Electronics",
+          "object": "Digital audio recorder",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 10,
+          "restriction": null
+        },
+        {
+          "group": "Computers and Consumer Electronics",
+          "object": "Modem, broadband",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 3,
+          "restriction": null
+        },
+        {
+          "group": "Computers and Consumer Electronics",
+          "object": "Modem, cellular",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 6,
+          "restriction": null
+        },
+        {
+          "group": "Computers and Consumer Electronics",
+          "object": "PDA",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 16,
+          "restriction": null
+        },
+        {
+          "group": "Computers and Consumer Electronics",
+          "object": "Portable satellite phone",
+          "size": "Small",
+          "weightPounds": 2,
+          "purchaseDC": 17,
+          "restriction": null
+        },
+        {
+          "group": "Computers and Consumer Electronics",
+          "object": "Portable video camera",
+          "size": "Small",
+          "weightPounds": 2,
+          "purchaseDC": 16,
+          "restriction": null
+        },
+        {
+          "group": "Computers and Consumer Electronics",
+          "object": "Printer",
+          "size": "Med",
+          "weightPounds": 3,
+          "purchaseDC": 12,
+          "restriction": null
+        },
+        {
+          "group": "Computers and Consumer Electronics",
+          "object": "Scanner",
+          "size": "Med",
+          "weightPounds": 3,
+          "purchaseDC": 12,
+          "restriction": null
+        },
+        {
+          "group": "Computers and Consumer Electronics",
+          "object": "Walkie-talkie, basic",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 7,
+          "restriction": null
+        },
+        {
+          "group": "Computers and Consumer Electronics",
+          "object": "Walkie-talkie, professional",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 15,
+          "restriction": null
+        },
+        {
+          "group": "Surveillance Gear",
+          "object": "Black box",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 4,
+          "restriction": "Illegal (+4)"
+        },
+        {
+          "group": "Surveillance Gear",
+          "object": "Caller ID defeater",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 5,
+          "restriction": null
+        },
+        {
+          "group": "Surveillance Gear",
+          "object": "Cellular interceptor",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 23,
+          "restriction": null
+        },
+        {
+          "group": "Surveillance Gear",
+          "object": "Lineman’s buttset",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 13,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "group": "Surveillance Gear",
+          "object": "Metal detector",
+          "size": "Small",
+          "weightPounds": 2,
+          "purchaseDC": 11,
+          "restriction": null
+        },
+        {
+          "group": "Surveillance Gear",
+          "object": "Night vision goggles",
+          "size": "Small",
+          "weightPounds": 3,
+          "purchaseDC": 17,
+          "restriction": null
+        },
+        {
+          "group": "Surveillance Gear",
+          "object": "Tap detector",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 7,
+          "restriction": null
+        },
+        {
+          "group": "Surveillance Gear",
+          "object": "Telephone tap, line tap",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 13,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "group": "Surveillance Gear",
+          "object": "Telephone tap, receiver tap",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 3,
+          "restriction": "Res (+2)"
+        },
+        {
+          "group": "Surveillance Gear",
+          "object": "Telephone tap, telephone line tracer",
+          "size": "Med",
+          "weightPounds": 5,
+          "purchaseDC": 23,
+          "restriction": null
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Bolt cutter",
+          "size": "Med",
+          "weightPounds": 5,
+          "purchaseDC": 6,
+          "restriction": null
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Caltrops (25)",
+          "size": "Small",
+          "weightPounds": 2,
+          "purchaseDC": 5,
+          "restriction": null
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Car opening kit",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 6,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Chemical kit",
+          "size": "Med",
+          "weightPounds": 6,
+          "purchaseDC": 16,
+          "restriction": null
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Demolitions kit",
+          "size": "Med",
+          "weightPounds": 5,
+          "purchaseDC": 13,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Disguise kit",
+          "size": "Med",
+          "weightPounds": 5,
+          "purchaseDC": 12,
+          "restriction": null
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Duct tape",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 4,
+          "restriction": null
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Electrical tool kit, basic",
+          "size": "Large",
+          "weightPounds": 12,
+          "purchaseDC": 14,
+          "restriction": null
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Electrical tool kit, deluxe",
+          "size": "Huge",
+          "weightPounds": 33,
+          "purchaseDC": 21,
+          "restriction": null
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Evidence kit, basic",
+          "size": "Med",
+          "weightPounds": 6,
+          "purchaseDC": 7,
+          "restriction": null
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Evidence kit, deluxe",
+          "size": "Med",
+          "weightPounds": 8,
+          "purchaseDC": 15,
+          "restriction": null
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Fake ID",
+          "size": "Fine",
+          "weightPounds": null,
+          "purchaseDC": "See text",
+          "restriction": "Illegal (+4)"
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "First aid kit",
+          "size": "Small",
+          "weightPounds": 3,
+          "purchaseDC": 5,
+          "restriction": null
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Forgery kit",
+          "size": "Small",
+          "weightPounds": 3,
+          "purchaseDC": 12,
+          "restriction": null
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Handcuffs, steel",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 7,
+          "restriction": null
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Handcuffs, zip-tie (25)",
+          "size": "Dim",
+          "weightPounds": 0.5,
+          "purchaseDC": 6,
+          "restriction": null
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Instrument, keyboard",
+          "size": "Large",
+          "weightPounds": 12,
+          "purchaseDC": 12,
+          "restriction": null
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Instrument, percussion",
+          "size": "Huge",
+          "weightPounds": 50,
+          "purchaseDC": 14,
+          "restriction": null
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Instrument, stringed",
+          "size": "Large",
+          "weightPounds": 7,
+          "purchaseDC": 13,
+          "restriction": null
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Instrument, wind",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 8,
+          "restriction": null
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Lockpick set",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 9,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Lock release gun",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 12,
+          "restriction": "Res (+2)"
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Mechanical tool kit, basic",
+          "size": "Large",
+          "weightPounds": 22,
+          "purchaseDC": 13,
+          "restriction": null
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Mechanical tool kit, deluxe",
+          "size": "Huge",
+          "weightPounds": 45,
+          "purchaseDC": 20,
+          "restriction": null
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Medical kit",
+          "size": "Med",
+          "weightPounds": 5,
+          "purchaseDC": 15,
+          "restriction": null
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Multipurpose tool",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 9,
+          "restriction": null
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Pharmacist kit",
+          "size": "Med",
+          "weightPounds": 6,
+          "purchaseDC": 17,
+          "restriction": "Res (+2)"
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Search-and-rescue kit",
+          "size": "Med",
+          "weightPounds": 7,
+          "purchaseDC": 12,
+          "restriction": null
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Spike strip",
+          "size": "Huge",
+          "weightPounds": 22,
+          "purchaseDC": 13,
+          "restriction": null
+        },
+        {
+          "group": "Professional Equipment",
+          "object": "Surgery kit",
+          "size": "Med",
+          "weightPounds": 5,
+          "purchaseDC": 16,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "group": "Survival Gear",
+          "object": "Backpack",
+          "size": "Med",
+          "weightPounds": 3,
+          "purchaseDC": 10,
+          "restriction": null
+        },
+        {
+          "group": "Survival Gear",
+          "object": "Binoculars, standard",
+          "size": "Small",
+          "weightPounds": 2,
+          "purchaseDC": 7,
+          "restriction": null
+        },
+        {
+          "group": "Survival Gear",
+          "object": "Binoculars, rangefinding",
+          "size": "Small",
+          "weightPounds": 3,
+          "purchaseDC": 15,
+          "restriction": null
+        },
+        {
+          "group": "Survival Gear",
+          "object": "Binoculars, electro-optical",
+          "size": "Small",
+          "weightPounds": 4,
+          "purchaseDC": 16,
+          "restriction": null
+        },
+        {
+          "group": "Survival Gear",
+          "object": "Chemical light sticks (5)",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 2,
+          "restriction": null
+        },
+        {
+          "group": "Survival Gear",
+          "object": "Climbing gear",
+          "size": "Large",
+          "weightPounds": 10,
+          "purchaseDC": 11,
+          "restriction": null
+        },
+        {
+          "group": "Survival Gear",
+          "object": "Compass",
+          "size": "Dim",
+          "weightPounds": 0.5,
+          "purchaseDC": 5,
+          "restriction": null
+        },
+        {
+          "group": "Survival Gear",
+          "object": "Fire extinguisher",
+          "size": "Med",
+          "weightPounds": 3,
+          "purchaseDC": 8,
+          "restriction": null
+        },
+        {
+          "group": "Survival Gear",
+          "object": "Flash goggles",
+          "size": "Tiny",
+          "weightPounds": 2,
+          "purchaseDC": 15,
+          "restriction": null
+        },
+        {
+          "group": "Survival Gear",
+          "object": "Flashlight, penlight",
+          "size": "Dim",
+          "weightPounds": 0.5,
+          "purchaseDC": 3,
+          "restriction": null
+        },
+        {
+          "group": "Survival Gear",
+          "object": "Flashlight, standard",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 4,
+          "restriction": null
+        },
+        {
+          "group": "Survival Gear",
+          "object": "Flashlight, battery flood",
+          "size": "Small",
+          "weightPounds": 2,
+          "purchaseDC": 6,
+          "restriction": null
+        },
+        {
+          "group": "Survival Gear",
+          "object": "Gas mask",
+          "size": "Small",
+          "weightPounds": 5,
+          "purchaseDC": 13,
+          "restriction": null
+        },
+        {
+          "group": "Survival Gear",
+          "object": "GPS receiver",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 15,
+          "restriction": null
+        },
+        {
+          "group": "Survival Gear",
+          "object": "Map, road atlas",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 4,
+          "restriction": null
+        },
+        {
+          "group": "Survival Gear",
+          "object": "Map, tactical map",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 3,
+          "restriction": null
+        },
+        {
+          "group": "Survival Gear",
+          "object": "Mesh vest",
+          "size": "Med",
+          "weightPounds": 7,
+          "purchaseDC": 8,
+          "restriction": null
+        },
+        {
+          "group": "Survival Gear",
+          "object": "Portable stove",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 9,
+          "restriction": null
+        },
+        {
+          "group": "Survival Gear",
+          "object": "Rope (150 ft.)",
+          "size": "Large",
+          "weightPounds": 12,
+          "purchaseDC": 5,
+          "restriction": null
+        },
+        {
+          "group": "Survival Gear",
+          "object": "Sleeping bag",
+          "size": "Med",
+          "weightPounds": 4,
+          "purchaseDC": 9,
+          "restriction": null
+        },
+        {
+          "group": "Survival Gear",
+          "object": "Tent, 2-person dome",
+          "size": "Med",
+          "weightPounds": 4,
+          "purchaseDC": 11,
+          "restriction": null
+        },
+        {
+          "group": "Survival Gear",
+          "object": "Tent, 4-person dome",
+          "size": "Med",
+          "weightPounds": 7,
+          "purchaseDC": 12,
+          "restriction": null
+        },
+        {
+          "group": "Survival Gear",
+          "object": "Tent, 8-person dome",
+          "size": "Large",
+          "weightPounds": 10,
+          "purchaseDC": 13,
+          "restriction": null
+        },
+        {
+          "group": "Survival Gear",
+          "object": "Trail rations (12)",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 5,
+          "restriction": null
+        },
+        {
+          "group": "Weapon Accessories",
+          "object": "Box magazine",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 4,
+          "restriction": null
+        },
+        {
+          "group": "Weapon Accessories",
+          "object": "Detonator, blasting cap",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 4,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "group": "Weapon Accessories",
+          "object": "Detonator, radio controlled",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 10,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "group": "Weapon Accessories",
+          "object": "Detonator, timed",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 7,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "group": "Weapon Accessories",
+          "object": "Detonator, wired",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 6,
+          "restriction": "Lic (+1)"
+        },
+        {
+          "group": "Weapon Accessories",
+          "object": "Holster, hip",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 5,
+          "restriction": null
+        },
+        {
+          "group": "Weapon Accessories",
+          "object": "Holster, concealed carry",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 5,
+          "restriction": null
+        },
+        {
+          "group": "Weapon Accessories",
+          "object": "Illuminator",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 7,
+          "restriction": null
+        },
+        {
+          "group": "Weapon Accessories",
+          "object": "Laser sight",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 15,
+          "restriction": null
+        },
+        {
+          "group": "Weapon Accessories",
+          "object": "Scope, standard",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 11,
+          "restriction": null
+        },
+        {
+          "group": "Weapon Accessories",
+          "object": "Scope, electro-optical",
+          "size": "Small",
+          "weightPounds": 3,
+          "purchaseDC": 18,
+          "restriction": null
+        },
+        {
+          "group": "Weapon Accessories",
+          "object": "Speed loader",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "purchaseDC": 3,
+          "restriction": null
+        },
+        {
+          "group": "Weapon Accessories",
+          "object": "Suppressor, pistol",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "purchaseDC": 12,
+          "restriction": "Mil (+3)"
+        },
+        {
+          "group": "Weapon Accessories",
+          "object": "Suppressor, rifle",
+          "size": "Small",
+          "weightPounds": 4,
+          "purchaseDC": 14,
+          "restriction": "Mil (+3)"
+        }
+      ],
+      "notes": [
+        "Read the left column before the right. Professional Equipment continues across the boundary. The table has no numbered footnotes."
+      ]
+    },
+    {
+      "id": "core.rule.optional-battery-life",
+      "kind": "rule",
+      "name": "General Equipment: Battery Life",
+      "source": {
+        "section": "General Equipment",
+        "pdfPages": [
+          112
+        ],
+        "printedPages": [
+          111
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "equipment.battery.operational",
+          "value": false,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "roll.d20"
+              },
+              1
+            ]
+          }
+        }
+      ],
+      "trigger": "each use of a battery-operated device if the campaign uses this optional rule",
+      "replacementBattery": {
+        "purchaseDC": 2,
+        "action": "move"
+      }
+    },
+    {
+      "id": "core.rule.used-equipment",
+      "kind": "rule",
+      "name": "Buying Used Equipment",
+      "source": {
+        "section": "Buying Used Equipment sidebar",
+        "pdfPages": [
+          113
+        ],
+        "printedPages": [
+          112
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": -1,
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "ref": "purchase.usedEquipmentAvailable"
+              },
+              {
+                "op": "gte",
+                "args": [
+                  {
+                    "ref": "item.newPurchaseDC"
+                  },
+                  16
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "repair.dc",
+          "value": 5,
+          "when": {
+            "ref": "item.previouslyOwned"
+          }
+        }
+      ],
+      "shoppingTimeMultiplier": 2,
+      "notes": [
+        "The GM controls availability. Buying used does not waive licensing or restrictions."
+      ]
+    },
+    {
+      "id": "core.rule.luxury-equipment",
+      "kind": "rule",
+      "name": "Living in Luxury",
+      "source": {
+        "section": "Living in Luxury sidebar",
+        "pdfPages": [
+          113
+        ],
+        "printedPages": [
+          112
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": 1,
+          "when": {
+            "ref": "item.luxuryVariant"
+          }
+        }
+      ],
+      "notes": [
+        "The optional luxury item confers no additional benefit."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6329 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Five basic class descriptions, all of their talents and feature choices, and the Plan table on PDF 22–32. Bonus feat benefits and prerequisites are separate chapter records."
+  },
+  "records": [
+    {
+      "id": "core.class.fast-hero",
+      "name": "Fast Hero",
+      "kind": "class",
+      "source": {
+        "section": "The Fast Hero / Table 1-4",
+        "pdfPages": [
+          22,
+          23,
+          24
+        ],
+        "printedPages": [
+          21,
+          22,
+          23
+        ]
+      },
+      "keyAbility": "dexterity",
+      "hitDie": "1d8",
+      "classSkills": [
+        "balance",
+        "craft.mechanical",
+        "drive",
+        "escape-artist",
+        "hide",
+        "knowledge.current-events",
+        "knowledge.popular-culture",
+        "knowledge.streetwise",
+        "move-silently",
+        "pilot",
+        "profession",
+        "read-write-language.*",
+        "speak-language.*",
+        "ride",
+        "sleight-of-hand",
+        "tumble"
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              6,
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              6,
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              7,
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 8,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          }
+        ]
+      },
+      "progressionTable": "core.table.fast-hero-progression",
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "ref": "character.level.after"
+                          },
+                          1
+                        ]
+                      },
+                      8,
+                      {
+                        "op": "roll",
+                        "args": [
+                          "1d8"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              5,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "op": "max",
+                "args": [
+                  1,
+                  {
+                    "op": "sum",
+                    "args": [
+                      5,
+                      {
+                        "ref": "ability.intelligence.modifier"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      1
+                    ]
+                  },
+                  4,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "grant",
+          "target": "character.feats",
+          "value": "simple-weapons-proficiency",
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "class.level.after"
+              },
+              1
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "talent": {
+          "count": 1,
+          "requiresPrerequisites": true,
+          "options": [
+            "core.talent.evasion",
+            "core.talent.uncanny-dodge-1",
+            "core.talent.uncanny-dodge-2",
+            "core.talent.defensive-roll",
+            "core.talent.opportunist",
+            "core.talent.increased-speed",
+            "core.talent.improved-increased-speed",
+            "core.talent.advanced-increased-speed"
+          ],
+          "firstLevelOptions": [
+            "core.talent.evasion",
+            "core.talent.increased-speed"
+          ]
+        },
+        "bonus-feat": {
+          "count": 1,
+          "requiresPrerequisites": true,
+          "options": [
+            "acrobatic",
+            "combat-expertise",
+            "combat-throw",
+            "defensive-martial-arts",
+            "double-tap",
+            "elusive-target",
+            "focused",
+            "improved-disarm",
+            "mobility",
+            "personal-firearms-proficiency",
+            "point-blank-shot",
+            "stealthy",
+            "weapon-finesse"
+          ]
+        }
+      }
+    },
+    {
+      "id": "core.talent.evasion",
+      "name": "Evasion",
+      "kind": "talent",
+      "source": {
+        "section": "Fast Hero / Defensive Talent Tree / Evasion",
+        "pdfPages": [
+          23,
+          24
+        ],
+        "printedPages": [
+          22,
+          23
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "damage.reflex-save-success.multiplier",
+          "value": 0,
+          "scope": {
+            "normallyHalvesDamage": true,
+            "armorCategories": [
+              "light",
+              "none"
+            ]
+          }
+        }
+      ],
+      "description": "A successful Reflex save against an effect that ordinarily deals half damage on a save instead prevents the damage. Applies only in light armor or no armor."
+    },
+    {
+      "id": "core.talent.uncanny-dodge-1",
+      "name": "Uncanny Dodge 1",
+      "kind": "talent",
+      "source": {
+        "section": "Fast Hero / Defensive Talent Tree / Uncanny Dodge 1",
+        "pdfPages": [
+          24
+        ],
+        "printedPages": [
+          23
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "defense.retain-dexterity-bonus",
+          "value": true,
+          "scope": {
+            "causes": [
+              "flat-footed",
+              "hidden-attacker"
+            ],
+            "excludedConditions": [
+              "immobilized"
+            ]
+          }
+        }
+      ],
+      "description": "Keep the Dexterity bonus to Defense when flat-footed or attacked by a hidden attacker. Immobilization still removes it.",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.evasion"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.talent.uncanny-dodge-2",
+      "name": "Uncanny Dodge 2",
+      "kind": "talent",
+      "source": {
+        "section": "Fast Hero / Defensive Talent Tree / Uncanny Dodge 2",
+        "pdfPages": [
+          24
+        ],
+        "printedPages": [
+          23
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "grant",
+          "target": "defense.flank-immunity",
+          "value": true
+        }
+      ],
+      "description": "The hero cannot be flanked.",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.evasion"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.uncanny-dodge-1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.talent.defensive-roll",
+      "name": "Defensive Roll",
+      "kind": "talent",
+      "source": {
+        "section": "Fast Hero / Defensive Talent Tree / Defensive Roll",
+        "pdfPages": [
+          24
+        ],
+        "printedPages": [
+          23
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "damage.defensive-roll-success.multiplier",
+          "value": 0.5
+        }
+      ],
+      "description": "When melee or ranged combat damage would leave the hero at 0 HP or less, spend 1 action point to attempt a Reflex save with DC equal to the damage dealt. Take half damage on success. The hero must be able to react and cannot be immobilized. Evasion does not apply.",
+      "activation": {
+        "actionPointCost": 1,
+        "damageSources": [
+          "melee",
+          "ranged"
+        ],
+        "resultingHitPointsMaximum": 0,
+        "mustBeAbleToReact": true,
+        "excludedConditions": [
+          "immobilized"
+        ],
+        "save": {
+          "type": "reflex",
+          "dc": {
+            "ref": "incoming.damage"
+          }
+        },
+        "evasionApplies": false
+      },
+      "manualResolution": [
+        {
+          "condition": "Resolve the encounter action",
+          "reason": "Determine whether the attack triggers this talent and resolve the Reflex save."
+        }
+      ],
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.evasion"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.uncanny-dodge-1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.talent.opportunist",
+      "name": "Opportunist",
+      "kind": "talent",
+      "source": {
+        "section": "Fast Hero / Defensive Talent Tree / Opportunist",
+        "pdfPages": [
+          24
+        ],
+        "printedPages": [
+          23
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "grant",
+          "target": "combat.opportunist-attack-of-opportunity",
+          "value": true
+        }
+      ],
+      "description": "Spend 1 action point to make an attack of opportunity against an opponent just damaged in melee by another character. It counts against the hero’s attacks of opportunity and can be used only once per round even with Combat Reflexes.",
+      "activation": {
+        "actionPointCost": 1,
+        "maxUsesPerRound": 1,
+        "usesAttackOfOpportunity": true,
+        "trigger": "another-character-damages-opponent-in-melee"
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.evasion"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.talent.increased-speed",
+      "name": "Increased Speed",
+      "kind": "talent",
+      "source": {
+        "section": "Fast Hero / Increased Speed Talent Tree / Increased Speed",
+        "pdfPages": [
+          24
+        ],
+        "printedPages": [
+          23
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "speed.base",
+          "value": 5,
+          "stacking": "sum",
+          "scope": {
+            "unit": "feet"
+          }
+        }
+      ],
+      "description": "Increase natural base speed by 5 feet."
+    },
+    {
+      "id": "core.talent.improved-increased-speed",
+      "name": "Improved Increased Speed",
+      "kind": "talent",
+      "source": {
+        "section": "Fast Hero / Increased Speed Talent Tree / Improved Increased Speed",
+        "pdfPages": [
+          24
+        ],
+        "printedPages": [
+          23
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "speed.base",
+          "value": 5,
+          "stacking": "sum",
+          "scope": {
+            "unit": "feet"
+          }
+        }
+      ],
+      "description": "Increase natural base speed by a further 5 feet, for 10 feet total across the tree.",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.increased-speed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.talent.advanced-increased-speed",
+      "name": "Advanced Increased Speed",
+      "kind": "talent",
+      "source": {
+        "section": "Fast Hero / Increased Speed Talent Tree / Advanced Increased Speed",
+        "pdfPages": [
+          24
+        ],
+        "printedPages": [
+          23
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "speed.base",
+          "value": 5,
+          "stacking": "sum",
+          "scope": {
+            "unit": "feet"
+          }
+        }
+      ],
+      "description": "Increase natural base speed by a further 5 feet, for 15 feet total across the tree.",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.increased-speed"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.improved-increased-speed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.class.tough-hero",
+      "name": "Tough Hero",
+      "kind": "class",
+      "source": {
+        "section": "The Tough Hero / Table 1-5",
+        "pdfPages": [
+          24,
+          25,
+          26
+        ],
+        "printedPages": [
+          23,
+          24,
+          25
+        ]
+      },
+      "keyAbility": "constitution",
+      "hitDie": "1d10",
+      "classSkills": [
+        "climb",
+        "concentration",
+        "craft.mechanical",
+        "craft.structural",
+        "drive",
+        "intimidate",
+        "knowledge.current-events",
+        "knowledge.popular-culture",
+        "knowledge.streetwise",
+        "profession",
+        "read-write-language.*",
+        "speak-language.*",
+        "ride",
+        "spot",
+        "survival"
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              6,
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              6,
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              7,
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          }
+        ]
+      },
+      "progressionTable": "core.table.tough-hero-progression",
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "ref": "character.level.after"
+                          },
+                          1
+                        ]
+                      },
+                      10,
+                      {
+                        "op": "roll",
+                        "args": [
+                          "1d10"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              5,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "op": "max",
+                "args": [
+                  1,
+                  {
+                    "op": "sum",
+                    "args": [
+                      3,
+                      {
+                        "ref": "ability.intelligence.modifier"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      1
+                    ]
+                  },
+                  4,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "grant",
+          "target": "character.feats",
+          "value": "simple-weapons-proficiency",
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "class.level.after"
+              },
+              1
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "talent": {
+          "count": 1,
+          "requiresPrerequisites": true,
+          "options": [
+            "core.talent.damage-reduction-1",
+            "core.talent.damage-reduction-2",
+            "core.talent.damage-reduction-3",
+            "core.talent.acid-resistance",
+            "core.talent.cold-resistance",
+            "core.talent.electricity-resistance",
+            "core.talent.fire-resistance",
+            "core.talent.sonic-concussion-resistance",
+            "core.talent.remain-conscious",
+            "core.talent.robust",
+            "core.talent.second-wind",
+            "core.talent.stamina"
+          ],
+          "firstLevelOptions": [
+            "core.talent.acid-resistance",
+            "core.talent.cold-resistance",
+            "core.talent.electricity-resistance",
+            "core.talent.fire-resistance",
+            "core.talent.sonic-concussion-resistance",
+            "core.talent.remain-conscious",
+            "core.talent.robust",
+            "core.talent.second-wind"
+          ]
+        },
+        "bonus-feat": {
+          "count": 1,
+          "requiresPrerequisites": true,
+          "options": [
+            "alertness",
+            "athletic",
+            "brawl",
+            "confident",
+            "endurance",
+            "great-fortitude",
+            "improved-brawl",
+            "improved-bull-rush",
+            "improved-feint",
+            "knockout-punch",
+            "power-attack",
+            "streetfighting",
+            "toughness",
+            "vehicle-expert"
+          ]
+        }
+      }
+    },
+    {
+      "id": "core.talent.damage-reduction-1",
+      "name": "Damage Reduction 1/—",
+      "kind": "talent",
+      "source": {
+        "section": "Tough Hero / Damage Reduction Talent Tree / Damage Reduction 1/—",
+        "pdfPages": [
+          25
+        ],
+        "printedPages": [
+          24
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "damage.reduction",
+          "value": 1,
+          "stacking": "sum",
+          "scope": {
+            "sources": [
+              "melee-weapon",
+              "ranged-weapon"
+            ],
+            "excludedSources": [
+              "energy",
+              "special-attack"
+            ]
+          }
+        }
+      ],
+      "description": "Prevent one point of damage from melee and ranged weapons, for DR 1/— total. This protection excludes energy and special attack forms.",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.acid-resistance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.cold-resistance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.electricity-resistance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.fire-resistance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.sonic-concussion-resistance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.remain-conscious"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.robust"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.second-wind"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.stamina"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.talent.damage-reduction-2",
+      "name": "Damage Reduction 2/—",
+      "kind": "talent",
+      "source": {
+        "section": "Tough Hero / Damage Reduction Talent Tree / Damage Reduction 2/—",
+        "pdfPages": [
+          25
+        ],
+        "printedPages": [
+          24
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "damage.reduction",
+          "value": 1,
+          "stacking": "sum",
+          "scope": {
+            "sources": [
+              "melee-weapon",
+              "ranged-weapon"
+            ],
+            "excludedSources": [
+              "energy",
+              "special-attack"
+            ]
+          }
+        }
+      ],
+      "description": "Prevent one additional point of damage from melee and ranged weapons, for DR 2/— total. This protection excludes energy and special attack forms.",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.damage-reduction-1"
+            ]
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.acid-resistance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.cold-resistance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.electricity-resistance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.fire-resistance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.sonic-concussion-resistance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.remain-conscious"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.robust"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.second-wind"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.stamina"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.talent.damage-reduction-3",
+      "name": "Damage Reduction 3/—",
+      "kind": "talent",
+      "source": {
+        "section": "Tough Hero / Damage Reduction Talent Tree / Damage Reduction 3/—",
+        "pdfPages": [
+          25
+        ],
+        "printedPages": [
+          24
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "damage.reduction",
+          "value": 1,
+          "stacking": "sum",
+          "scope": {
+            "sources": [
+              "melee-weapon",
+              "ranged-weapon"
+            ],
+            "excludedSources": [
+              "energy",
+              "special-attack"
+            ]
+          }
+        }
+      ],
+      "description": "Prevent one additional point of damage from melee and ranged weapons, for DR 3/— total. This protection excludes energy and special attack forms.",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.damage-reduction-1"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.damage-reduction-2"
+            ]
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.acid-resistance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.cold-resistance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.electricity-resistance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.fire-resistance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.sonic-concussion-resistance"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.remain-conscious"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.robust"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.second-wind"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.stamina"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.talent.acid-resistance",
+      "name": "Acid Resistance",
+      "kind": "talent",
+      "source": {
+        "section": "Tough Hero / Energy Resistance Talent Tree / Acid Resistance",
+        "pdfPages": [
+          26
+        ],
+        "printedPages": [
+          25
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "damage.energy-resistance",
+          "value": {
+            "op": "max",
+            "args": [
+              0,
+              {
+                "ref": "ability.constitution.modifier"
+              }
+            ]
+          },
+          "scope": {
+            "types": [
+              "acid"
+            ]
+          }
+        }
+      ],
+      "description": "Ignore acid damage equal to the Constitution modifier. The resistance talents can be selected in any order."
+    },
+    {
+      "id": "core.talent.cold-resistance",
+      "name": "Cold Resistance",
+      "kind": "talent",
+      "source": {
+        "section": "Tough Hero / Energy Resistance Talent Tree / Cold Resistance",
+        "pdfPages": [
+          26
+        ],
+        "printedPages": [
+          25
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "damage.energy-resistance",
+          "value": {
+            "op": "max",
+            "args": [
+              0,
+              {
+                "ref": "ability.constitution.modifier"
+              }
+            ]
+          },
+          "scope": {
+            "types": [
+              "cold"
+            ]
+          }
+        }
+      ],
+      "description": "Ignore cold damage equal to the Constitution modifier. The resistance talents can be selected in any order."
+    },
+    {
+      "id": "core.talent.electricity-resistance",
+      "name": "Electricity Resistance",
+      "kind": "talent",
+      "source": {
+        "section": "Tough Hero / Energy Resistance Talent Tree / Electricity Resistance",
+        "pdfPages": [
+          26
+        ],
+        "printedPages": [
+          25
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "damage.energy-resistance",
+          "value": {
+            "op": "max",
+            "args": [
+              0,
+              {
+                "ref": "ability.constitution.modifier"
+              }
+            ]
+          },
+          "scope": {
+            "types": [
+              "electricity"
+            ]
+          }
+        }
+      ],
+      "description": "Ignore electricity damage equal to the Constitution modifier. The resistance talents can be selected in any order."
+    },
+    {
+      "id": "core.talent.fire-resistance",
+      "name": "Fire Resistance",
+      "kind": "talent",
+      "source": {
+        "section": "Tough Hero / Energy Resistance Talent Tree / Fire Resistance",
+        "pdfPages": [
+          26
+        ],
+        "printedPages": [
+          25
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "damage.energy-resistance",
+          "value": {
+            "op": "max",
+            "args": [
+              0,
+              {
+                "ref": "ability.constitution.modifier"
+              }
+            ]
+          },
+          "scope": {
+            "types": [
+              "fire"
+            ]
+          }
+        }
+      ],
+      "description": "Ignore fire damage equal to the Constitution modifier. The resistance talents can be selected in any order."
+    },
+    {
+      "id": "core.talent.sonic-concussion-resistance",
+      "name": "Sonic/Concussion Resistance",
+      "kind": "talent",
+      "source": {
+        "section": "Tough Hero / Energy Resistance Talent Tree / Sonic/Concussion Resistance",
+        "pdfPages": [
+          26
+        ],
+        "printedPages": [
+          25
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "damage.energy-resistance",
+          "value": {
+            "op": "max",
+            "args": [
+              0,
+              {
+                "ref": "ability.constitution.modifier"
+              }
+            ]
+          },
+          "scope": {
+            "types": [
+              "sonic",
+              "concussion"
+            ]
+          }
+        }
+      ],
+      "description": "Ignore sonic or concussion damage equal to the Constitution modifier. The resistance talents can be selected in any order."
+    },
+    {
+      "id": "core.talent.remain-conscious",
+      "name": "Remain Conscious",
+      "kind": "talent",
+      "source": {
+        "section": "Tough Hero / Unbreakable Talent Tree / Remain Conscious",
+        "pdfPages": [
+          26
+        ],
+        "printedPages": [
+          25
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "combat.action-state",
+          "value": "disabled",
+          "scope": {
+            "triggerHitPoints": -1,
+            "endsAtOrBelow": -10,
+            "endsAtOrAbove": 1,
+            "optional": true
+          }
+        }
+      ],
+      "description": "From −1 HP until death at −10 HP or recovery to at least 1 HP, the hero may act as disabled, taking one attack or move action each round. The hero may choose to fall unconscious."
+    },
+    {
+      "id": "core.talent.robust",
+      "name": "Robust",
+      "kind": "talent",
+      "source": {
+        "section": "Tough Hero / Unbreakable Talent Tree / Robust",
+        "pdfPages": [
+          26
+        ],
+        "printedPages": [
+          25
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "ref": "class.tough.level"
+          },
+          "scope": {
+            "representation": "derived-total-replaces-level-awards"
+          }
+        }
+      ],
+      "description": "Gain HP equal to the current Tough class level on selection, and +1 HP at each later Tough level."
+    },
+    {
+      "id": "core.talent.second-wind",
+      "name": "Second Wind",
+      "kind": "talent",
+      "source": {
+        "section": "Tough Hero / Unbreakable Talent Tree / Second Wind",
+        "pdfPages": [
+          26
+        ],
+        "printedPages": [
+          25
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "hit-points.current",
+          "value": {
+            "op": "max",
+            "args": [
+              0,
+              {
+                "ref": "ability.constitution.modifier"
+              }
+            ]
+          }
+        },
+        {
+          "op": "cap",
+          "target": "hit-points.current",
+          "value": {
+            "ref": "hit-points.maximum"
+          }
+        }
+      ],
+      "description": "Spend 1 action point to recover HP equal to the Constitution modifier, capped by normal maximum HP. The source example describes the full +3 recovery only if at least 3 HP are missing.",
+      "activation": {
+        "actionPointCost": 1
+      },
+      "manualResolution": [
+        {
+          "condition": "Attempt partial recovery",
+          "reason": "The text caps healing at normal maximum HP, but its example says the +3 recovery is available only when at least 3 HP are missing. Confirm whether to allow partial recovery when less than the full amount is missing."
+        }
+      ]
+    },
+    {
+      "id": "core.talent.stamina",
+      "name": "Stamina",
+      "kind": "talent",
+      "source": {
+        "section": "Tough Hero / Unbreakable Talent Tree / Stamina",
+        "pdfPages": [
+          26
+        ],
+        "printedPages": [
+          25
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "rest.hit-point-recovery",
+          "value": {
+            "op": "multiply",
+            "args": [
+              2,
+              {
+                "ref": "character.level"
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "rest.temporary-ability-damage-recovery",
+          "value": 2
+        },
+        {
+          "op": "set",
+          "target": "unconscious.recovery-time-multiplier",
+          "value": 0.5
+        }
+      ],
+      "description": "Recover 2 HP per total character level and 2 points of temporary ability damage per evening of rest. Wake in half the normal time after being knocked unconscious.",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.robust"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.class.smart-hero",
+      "name": "Smart Hero",
+      "kind": "class",
+      "source": {
+        "section": "The Smart Hero / Table 1-6",
+        "pdfPages": [
+          26,
+          27,
+          28
+        ],
+        "printedPages": [
+          25,
+          26,
+          27
+        ]
+      },
+      "keyAbility": "intelligence",
+      "hitDie": "1d6",
+      "classSkills": [
+        "computer-use",
+        "craft.chemical",
+        "craft.electronic",
+        "craft.mechanical",
+        "craft.pharmaceutical",
+        "craft.structural",
+        "craft.visual-art",
+        "craft.writing",
+        "decipher-script",
+        "demolitions",
+        "disable-device",
+        "forgery",
+        "investigate",
+        "knowledge.arcane-lore",
+        "knowledge.art",
+        "knowledge.behavioral-sciences",
+        "knowledge.business",
+        "knowledge.civics",
+        "knowledge.current-events",
+        "knowledge.earth-and-life-sciences",
+        "knowledge.history",
+        "knowledge.physical-sciences",
+        "knowledge.popular-culture",
+        "knowledge.streetwise",
+        "knowledge.tactics",
+        "knowledge.technology",
+        "knowledge.theology-and-philosophy",
+        "navigate",
+        "profession",
+        "read-write-language.*",
+        "speak-language.*",
+        "repair",
+        "research",
+        "search"
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 4,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          }
+        ]
+      },
+      "progressionTable": "core.table.smart-hero-progression",
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "ref": "character.level.after"
+                          },
+                          1
+                        ]
+                      },
+                      6,
+                      {
+                        "op": "roll",
+                        "args": [
+                          "1d6"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              5,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "op": "max",
+                "args": [
+                  1,
+                  {
+                    "op": "sum",
+                    "args": [
+                      9,
+                      {
+                        "ref": "ability.intelligence.modifier"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      1
+                    ]
+                  },
+                  4,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "grant",
+          "target": "character.feats",
+          "value": "simple-weapons-proficiency",
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "class.level.after"
+              },
+              1
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "talent": {
+          "count": 1,
+          "requiresPrerequisites": true,
+          "options": [
+            "core.talent.savant",
+            "core.talent.linguist",
+            "core.talent.exploit-weakness",
+            "core.talent.plan",
+            "core.talent.trick"
+          ],
+          "firstLevelOptions": [
+            "core.talent.savant",
+            "core.talent.linguist"
+          ]
+        },
+        "bonus-feat": {
+          "count": 1,
+          "requiresPrerequisites": true,
+          "options": [
+            "builder",
+            "cautious",
+            "combat-expertise",
+            "educated",
+            "gearhead",
+            "improved-disarm",
+            "improved-trip",
+            "iron-will",
+            "lightning-reflexes",
+            "meticulous",
+            "studious",
+            "vehicle-expert",
+            "core.feat.weapon-focus"
+          ]
+        }
+      }
+    },
+    {
+      "id": "core.talent.savant",
+      "name": "Savant",
+      "kind": "talent",
+      "source": {
+        "section": "Smart Hero / Research Talent Tree / Savant",
+        "pdfPages": [
+          27
+        ],
+        "printedPages": [
+          26
+        ]
+      },
+      "selection": {
+        "repeatable": true
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": {
+            "ref": "class.smart.level"
+          },
+          "scope": {
+            "skill": {
+              "ref": "choice.specializedSkillKey"
+            }
+          }
+        }
+      ],
+      "description": "Choose Computer Use, one Craft specialty, Decipher Script, Demolitions, Disable Device, Forgery, Investigate, one Knowledge specialty, Navigate, Repair, Research, or Search. Add the Smart level to checks with that skill. Repeat selection is allowed for different skills.",
+      "choices": [
+        {
+          "id": "skill",
+          "count": 1,
+          "options": [
+            "computer-use",
+            "craft.*",
+            "decipher-script",
+            "demolitions",
+            "disable-device",
+            "forgery",
+            "investigate",
+            "knowledge.*",
+            "navigate",
+            "repair",
+            "research",
+            "search"
+          ]
+        }
+      ],
+      "distinctSelectionBy": "skill"
+    },
+    {
+      "id": "core.talent.linguist",
+      "name": "Linguist",
+      "kind": "talent",
+      "source": {
+        "section": "Smart Hero / Research Talent Tree / Linguist",
+        "pdfPages": [
+          27
+        ],
+        "printedPages": [
+          26
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "language.comprehension.check",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "ref": "class.smart.level"
+              },
+              {
+                "ref": "ability.intelligence.modifier"
+              }
+            ]
+          }
+        }
+      ],
+      "description": "On encountering an unfamiliar language, use an Intelligence check for speech or Decipher Script for writing with the stated bonus of Smart level plus Intelligence modifier. DC 15 for a related language group, 20 for an unrelated language, or 25 for an ancient or unique language. Success conveys the basic message without conferring fluency. See the language-group sidebar on printed page 73.",
+      "activation": {
+        "checks": {
+          "spoken": "intelligence",
+          "written": "decipher-script"
+        },
+        "dcByLanguage": {
+          "related": 15,
+          "unrelated": 20,
+          "ancient-or-unique": 25
+        }
+      },
+      "manualResolution": [
+        {
+          "condition": "Resolve language comprehension",
+          "reason": "Classify the language and adjudicate its basic meaning. The printed check bonus explicitly includes Intelligence. Do not quietly add it twice or assume an alternative Decipher Script interpretation without a ruling."
+        }
+      ],
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "language.distinct.with-speak-or-read-write-rank"
+              },
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.talent.exploit-weakness",
+      "name": "Exploit Weakness",
+      "kind": "talent",
+      "source": {
+        "section": "Smart Hero / Strategy Talent Tree / Exploit Weakness",
+        "pdfPages": [
+          28
+        ],
+        "printedPages": [
+          27
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.ability-modifier",
+          "value": {
+            "ref": "ability.intelligence.modifier"
+          },
+          "scope": {
+            "opponent": "designated",
+            "duration": "encounter-remainder"
+          }
+        }
+      ],
+      "description": "After 1 round of combat, designate one opponent, take a move action, and make a DC 15 Intelligence check with a bonus equal to Smart level. On success, use Intelligence instead of Strength or Dexterity for attack rolls against that opponent for the rest of combat.",
+      "activation": {
+        "minimumCompletedCombatRounds": 1,
+        "action": "move",
+        "check": {
+          "ability": "intelligence",
+          "dc": 15,
+          "bonus": {
+            "ref": "class.smart.level"
+          }
+        }
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.savant"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.linguist"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.talent.plan",
+      "name": "Plan",
+      "kind": "talent",
+      "source": {
+        "section": "Smart Hero / Strategy Talent Tree / Plan",
+        "pdfPages": [
+          28
+        ],
+        "printedPages": [
+          27
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": {
+            "op": "max",
+            "args": [
+              0,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "ref": "plan.initial-bonus"
+                  },
+                  {
+                    "op": "multiply",
+                    "args": [
+                      -1,
+                      {
+                        "op": "max",
+                        "args": [
+                          0,
+                          {
+                            "op": "sum",
+                            "args": [
+                              {
+                                "ref": "plan.round"
+                              },
+                              -3
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "bonusType": "circumstance"
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": {
+            "op": "max",
+            "args": [
+              0,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "ref": "plan.initial-bonus"
+                  },
+                  {
+                    "op": "multiply",
+                    "args": [
+                      -1,
+                      {
+                        "op": "max",
+                        "args": [
+                          0,
+                          {
+                            "op": "sum",
+                            "args": [
+                              {
+                                "ref": "plan.round"
+                              },
+                              -3
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "bonusType": "circumstance"
+        }
+      ],
+      "description": "Prepare before a dramatic combat or skill situation. A surprised or otherwise unprepared hero cannot use this talent. Make an Intelligence check against DC 10 and add Smart level. Taking 10 or 20 is barred. The table determines a circumstance bonus on attack rolls and skill checks for the hero and allies. Apply the full bonus in rounds 1–3. Reduce it by 1 per subsequent round, to a minimum of 0.",
+      "activation": {
+        "preparedBeforeSituation": true,
+        "check": {
+          "ability": "intelligence",
+          "dc": 10,
+          "bonus": {
+            "ref": "class.smart.level"
+          },
+          "take10": false,
+          "take20": false
+        },
+        "bonusTable": "core.table.smart-hero-plan-bonus",
+        "recipients": [
+          "self",
+          "allies"
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.savant"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.linguist"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.table.smart-hero-plan-bonus",
+      "name": "Plan Check Result and Bonus",
+      "kind": "table",
+      "source": {
+        "section": "Smart Hero / Strategy Talent Tree / Plan",
+        "pdfPages": [
+          28
+        ],
+        "printedPages": [
+          27
+        ]
+      },
+      "columns": [
+        "minimum",
+        "maximum",
+        "bonus"
+      ],
+      "rows": [
+        {
+          "minimum": null,
+          "maximum": 9,
+          "bonus": 0
+        },
+        {
+          "minimum": 10,
+          "maximum": 14,
+          "bonus": 1
+        },
+        {
+          "minimum": 15,
+          "maximum": 24,
+          "bonus": 2
+        },
+        {
+          "minimum": 25,
+          "maximum": null,
+          "bonus": 3
+        }
+      ]
+    },
+    {
+      "id": "core.talent.trick",
+      "name": "Trick",
+      "kind": "talent",
+      "source": {
+        "section": "Smart Hero / Strategy Talent Tree / Trick",
+        "pdfPages": [
+          28
+        ],
+        "printedPages": [
+          27
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "grant",
+          "target": "target.condition",
+          "value": "dazed",
+          "scope": {
+            "rounds": 1,
+            "on": "failed-save"
+          }
+        }
+      ],
+      "description": "A GM-controlled target must have at least Intelligence 3, be within 30 feet, and be able to hear and understand the hero. Use a full-round action and a DC 15 Intelligence check with the Smart-level bonus. On success the target attempts a Reflex save at DC 10 + Smart level + Intelligence bonus. Failure dazes the target for 1 round. Any first attempt, successful or not, makes that target immune to further tricks for the encounter.",
+      "activation": {
+        "action": "full-round",
+        "target": {
+          "gmCharacter": true,
+          "minIntelligence": 3,
+          "rangeFeet": 30,
+          "mustHear": true,
+          "mustUnderstand": true
+        },
+        "maxAttemptsPerTargetPerEncounter": 1,
+        "check": {
+          "ability": "intelligence",
+          "dc": 15,
+          "bonus": {
+            "ref": "class.smart.level"
+          }
+        },
+        "save": {
+          "type": "reflex",
+          "dc": {
+            "op": "sum",
+            "args": [
+              10,
+              {
+                "ref": "class.smart.level"
+              },
+              {
+                "ref": "ability.intelligence.bonus"
+              }
+            ]
+          }
+        }
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.savant"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.linguist"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.class.dedicated-hero",
+      "name": "Dedicated Hero",
+      "kind": "class",
+      "source": {
+        "section": "The Dedicated Hero / Table 1-7",
+        "pdfPages": [
+          28,
+          29,
+          30
+        ],
+        "printedPages": [
+          27,
+          28,
+          29
+        ]
+      },
+      "keyAbility": "wisdom",
+      "hitDie": "1d6",
+      "classSkills": [
+        "craft.pharmaceutical",
+        "craft.visual-art",
+        "craft.writing",
+        "gamble",
+        "investigate",
+        "knowledge.arcane-lore",
+        "knowledge.art",
+        "knowledge.behavioral-sciences",
+        "knowledge.business",
+        "knowledge.civics",
+        "knowledge.current-events",
+        "knowledge.earth-and-life-sciences",
+        "knowledge.history",
+        "knowledge.physical-sciences",
+        "knowledge.popular-culture",
+        "knowledge.streetwise",
+        "knowledge.tactics",
+        "knowledge.technology",
+        "knowledge.theology-and-philosophy",
+        "listen",
+        "profession",
+        "read-write-language.*",
+        "speak-language.*",
+        "sense-motive",
+        "spot",
+        "survival",
+        "treat-injury"
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              6,
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              6,
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              7,
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 4,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          }
+        ]
+      },
+      "progressionTable": "core.table.dedicated-hero-progression",
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "ref": "character.level.after"
+                          },
+                          1
+                        ]
+                      },
+                      6,
+                      {
+                        "op": "roll",
+                        "args": [
+                          "1d6"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              5,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "op": "max",
+                "args": [
+                  1,
+                  {
+                    "op": "sum",
+                    "args": [
+                      5,
+                      {
+                        "ref": "ability.intelligence.modifier"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      1
+                    ]
+                  },
+                  4,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "grant",
+          "target": "character.feats",
+          "value": "simple-weapons-proficiency",
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "class.level.after"
+              },
+              1
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "talent": {
+          "count": 1,
+          "requiresPrerequisites": true,
+          "options": [
+            "core.talent.empathy",
+            "core.talent.improved-aid-another",
+            "core.talent.intuition",
+            "core.talent.healing-knack",
+            "core.talent.healing-touch-1",
+            "core.talent.healing-touch-2",
+            "core.talent.skill-emphasis",
+            "core.talent.aware",
+            "core.talent.faith",
+            "core.talent.cool-under-pressure"
+          ],
+          "firstLevelOptions": [
+            "core.talent.empathy",
+            "core.talent.healing-knack",
+            "core.talent.skill-emphasis"
+          ]
+        },
+        "bonus-feat": {
+          "count": 1,
+          "requiresPrerequisites": true,
+          "options": [
+            "advanced-firearms-proficiency",
+            "alertness",
+            "archaic-weapons-proficiency",
+            "attentive",
+            "blind-fight",
+            "deceptive",
+            "educated",
+            "far-shot",
+            "iron-will",
+            "medical-expert",
+            "meticulous",
+            "surgery",
+            "track",
+            "core.feat.weapon-focus"
+          ]
+        }
+      }
+    },
+    {
+      "id": "core.talent.empathy",
+      "name": "Empathy",
+      "kind": "talent",
+      "source": {
+        "section": "Dedicated Hero / Empathic Talent Tree / Empathy",
+        "pdfPages": [
+          29
+        ],
+        "printedPages": [
+          28
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": {
+            "ref": "class.dedicated.level"
+          },
+          "scope": {
+            "skills": [
+              "bluff",
+              "diplomacy",
+              "handle-animal",
+              "intimidate",
+              "perform",
+              "sense-motive"
+            ],
+            "minObservationMinutes": 1
+          }
+        }
+      ],
+      "description": "Observe a target for at least 1 minute before a Bluff, Diplomacy, Handle Animal, Intimidate, Perform, or Sense Motive check to gain a bonus equal to Dedicated level."
+    },
+    {
+      "id": "core.talent.improved-aid-another",
+      "name": "Improved Aid Another",
+      "kind": "talent",
+      "source": {
+        "section": "Dedicated Hero / Empathic Talent Tree / Improved Aid Another",
+        "pdfPages": [
+          29
+        ],
+        "printedPages": [
+          28
+        ]
+      },
+      "selection": {
+        "repeatable": true
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "aid-another.bonus-granted",
+          "value": 1,
+          "stacking": "sum",
+          "scope": {
+            "on": "successful-aid-another"
+          }
+        }
+      ],
+      "description": "Increase the bonus granted by a successful aid another check by +1 per selection. The talent can be selected repeatedly.",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.empathy"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.talent.intuition",
+      "name": "Intuition",
+      "kind": "talent",
+      "source": {
+        "section": "Dedicated Hero / Empathic Talent Tree / Intuition",
+        "pdfPages": [
+          29
+        ],
+        "printedPages": [
+          28
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "grant",
+          "target": "actions.available",
+          "value": "intuition"
+        }
+      ],
+      "description": "Make a DC 15 Will save to get the GM’s hunch that everything is all right or something is wrong. Use a number of times per day equal to Dedicated level.",
+      "activation": {
+        "usesPerDay": {
+          "ref": "class.dedicated.level"
+        },
+        "save": {
+          "type": "will",
+          "dc": 15
+        }
+      },
+      "manualResolution": [
+        {
+          "condition": "Resolve the encounter action",
+          "reason": "The GM supplies the hunch based on the circumstances."
+        }
+      ],
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.empathy"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.talent.healing-knack",
+      "name": "Healing Knack",
+      "kind": "talent",
+      "source": {
+        "section": "Dedicated Hero / Healing Talent Tree / Healing Knack",
+        "pdfPages": [
+          30
+        ],
+        "printedPages": [
+          29
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "scope": {
+            "skills": [
+              "treat-injury"
+            ]
+          }
+        }
+      ],
+      "description": "Gain +2 on all Treat Injury checks."
+    },
+    {
+      "id": "core.talent.healing-touch-1",
+      "name": "Healing Touch 1",
+      "kind": "talent",
+      "source": {
+        "section": "Dedicated Hero / Healing Talent Tree / Healing Touch 1",
+        "pdfPages": [
+          30
+        ],
+        "printedPages": [
+          29
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "healing.hit-points-restored",
+          "value": 2,
+          "stacking": "sum",
+          "scope": {
+            "uses": [
+              "medical-kit.restore-damage",
+              "surgery-kit.perform-surgery"
+            ]
+          }
+        }
+      ],
+      "description": "Restore 2 additional HP with a medical kit or when performing surgery with a surgery kit.",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.healing-knack"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.talent.healing-touch-2",
+      "name": "Healing Touch 2",
+      "kind": "talent",
+      "source": {
+        "section": "Dedicated Hero / Healing Talent Tree / Healing Touch 2",
+        "pdfPages": [
+          30
+        ],
+        "printedPages": [
+          29
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "healing.hit-points-restored",
+          "value": 2,
+          "stacking": "sum",
+          "scope": {
+            "uses": [
+              "medical-kit.restore-damage",
+              "surgery-kit.perform-surgery"
+            ]
+          }
+        }
+      ],
+      "description": "Restore a further 2 HP, for a total +4 across both tiers, with a medical kit or when performing surgery with a surgery kit.",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.healing-knack"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.healing-touch-1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.talent.skill-emphasis",
+      "name": "Skill Emphasis",
+      "kind": "talent",
+      "source": {
+        "section": "Dedicated Hero / Insightful Talent Tree / Skill Emphasis",
+        "pdfPages": [
+          30
+        ],
+        "printedPages": [
+          29
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 3,
+          "scope": {
+            "skill": {
+              "ref": "choice.specializedSkillKey"
+            },
+            "overridesTraining": false
+          }
+        }
+      ],
+      "description": "Choose one skill and gain +3 on its checks. A trained-only skill still requires ranks.",
+      "choices": [
+        {
+          "id": "skill",
+          "count": 1,
+          "optionsFrom": "skills"
+        }
+      ]
+    },
+    {
+      "id": "core.talent.aware",
+      "name": "Aware",
+      "kind": "talent",
+      "source": {
+        "section": "Dedicated Hero / Insightful Talent Tree / Aware",
+        "pdfPages": [
+          30
+        ],
+        "printedPages": [
+          29
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": {
+            "ref": "save.will.base"
+          },
+          "scope": {
+            "skills": [
+              "listen",
+              "spot"
+            ],
+            "purpose": "avoid-surprise"
+          }
+        }
+      ],
+      "description": "Add the base Will save bonus to Listen or Spot checks to avoid surprise.",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.skill-emphasis"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.talent.faith",
+      "name": "Faith",
+      "kind": "talent",
+      "source": {
+        "section": "Dedicated Hero / Insightful Talent Tree / Faith",
+        "pdfPages": [
+          30
+        ],
+        "printedPages": [
+          29
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "action-point.die-roll",
+          "value": {
+            "ref": "ability.wisdom.modifier"
+          },
+          "scope": {
+            "rolls": [
+              "attack",
+              "skill",
+              "save",
+              "ability-check"
+            ]
+          }
+        }
+      ],
+      "description": "When spending an action point to improve an attack roll, skill check, saving throw, or ability check, add the Wisdom modifier to the roll.",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.skill-emphasis"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.talent.cool-under-pressure",
+      "name": "Cool Under Pressure",
+      "kind": "talent",
+      "source": {
+        "section": "Dedicated Hero / Insightful Talent Tree / Cool Under Pressure",
+        "pdfPages": [
+          30
+        ],
+        "printedPages": [
+          29
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "grant",
+          "target": "skill.take-10-under-pressure",
+          "value": {
+            "ref": "choice.skills"
+          }
+        }
+      ],
+      "description": "Choose 3 + Wisdom modifier skills. The hero can take 10 with those skills even under distraction or duress.",
+      "selectionRule": {
+        "count": {
+          "op": "sum",
+          "args": [
+            3,
+            {
+              "ref": "ability.wisdom.modifier"
+            }
+          ]
+        },
+        "optionsFrom": "skills",
+        "distinct": true
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.skill-emphasis"
+            ]
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.faith"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "has",
+                        "args": [
+                          {
+                            "ref": "character.talents"
+                          },
+                          "core.talent.aware"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.class.charismatic-hero",
+      "name": "Charismatic Hero",
+      "kind": "class",
+      "source": {
+        "section": "The Charismatic Hero / Table 1-8",
+        "pdfPages": [
+          30,
+          31,
+          32
+        ],
+        "printedPages": [
+          29,
+          30,
+          31
+        ]
+      },
+      "keyAbility": "charisma",
+      "hitDie": "1d6",
+      "classSkills": [
+        "bluff",
+        "craft.visual-art",
+        "craft.writing",
+        "diplomacy",
+        "disguise",
+        "gather-information",
+        "handle-animal",
+        "intimidate",
+        "knowledge.arcane-lore",
+        "knowledge.art",
+        "knowledge.behavioral-sciences",
+        "knowledge.business",
+        "knowledge.civics",
+        "knowledge.current-events",
+        "knowledge.popular-culture",
+        "knowledge.streetwise",
+        "knowledge.theology-and-philosophy",
+        "perform.act",
+        "perform.dance",
+        "perform.keyboards",
+        "perform.percussion-instruments",
+        "perform.sing",
+        "perform.stand-up",
+        "perform.stringed-instruments",
+        "perform.wind-instruments",
+        "profession",
+        "read-write-language.*",
+        "speak-language.*"
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 4,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 4,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 4,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 5,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          }
+        ]
+      },
+      "progressionTable": "core.table.charismatic-hero-progression",
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "ref": "character.level.after"
+                          },
+                          1
+                        ]
+                      },
+                      6,
+                      {
+                        "op": "roll",
+                        "args": [
+                          "1d6"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              5,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "op": "max",
+                "args": [
+                  1,
+                  {
+                    "op": "sum",
+                    "args": [
+                      7,
+                      {
+                        "ref": "ability.intelligence.modifier"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      1
+                    ]
+                  },
+                  4,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "grant",
+          "target": "character.feats",
+          "value": "simple-weapons-proficiency",
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "class.level.after"
+              },
+              1
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "talent": {
+          "count": 1,
+          "requiresPrerequisites": true,
+          "options": [
+            "core.talent.charm",
+            "core.talent.favor",
+            "core.talent.captivate",
+            "core.talent.fast-talk",
+            "core.talent.dazzle",
+            "core.talent.taunt",
+            "core.talent.coordinate",
+            "core.talent.inspiration",
+            "core.talent.greater-inspiration"
+          ],
+          "firstLevelOptions": [
+            "core.talent.charm",
+            "core.talent.fast-talk",
+            "core.talent.coordinate"
+          ]
+        },
+        "bonus-feat": {
+          "count": 1,
+          "requiresPrerequisites": true,
+          "options": [
+            "agile-riposte",
+            "creative",
+            "deceptive",
+            "dodge",
+            "frightful-presence",
+            "iron-will",
+            "lightning-reflexes",
+            "low-profile",
+            "point-blank-shot",
+            "renown",
+            "trustworthy",
+            "windfall"
+          ]
+        }
+      }
+    },
+    {
+      "id": "core.talent.charm",
+      "name": "Charm",
+      "kind": "talent",
+      "source": {
+        "section": "Charismatic Hero / Charm Talent Tree / Charm",
+        "pdfPages": [
+          31
+        ],
+        "printedPages": [
+          30
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": {
+            "ref": "class.charismatic.level"
+          },
+          "scope": {
+            "ability": "charisma",
+            "purpose": "influence",
+            "target": {
+              "gmCharacter": true,
+              "gender": {
+                "ref": "choice.gender"
+              },
+              "minimumAttitude": "indifferent"
+            }
+          }
+        }
+      ],
+      "description": "Add Charismatic level to Charisma-based skill checks to influence GM-controlled characters of the chosen gender whose attitude is indifferent or better.",
+      "choices": [
+        {
+          "id": "gender",
+          "count": 1,
+          "optionsFrom": "genders"
+        }
+      ]
+    },
+    {
+      "id": "core.talent.favor",
+      "name": "Favor",
+      "kind": "talent",
+      "source": {
+        "section": "Charismatic Hero / Charm Talent Tree / Favor",
+        "pdfPages": [
+          31
+        ],
+        "printedPages": [
+          30
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "favor.check",
+          "value": {
+            "ref": "class.charismatic.level"
+          }
+        }
+      ],
+      "description": "Spend 1 action point and roll d20 + Charismatic level against a GM-set DC from 10 for a simple favor to 30 for a formidable favor. This can obtain minor aid, loaned equipment or documents, or information. Taking 10 or 20 and retrying substantially the same favor are barred. A favor cannot bypass an adventure, and the GM can disallow disruptive requests.",
+      "activation": {
+        "actionPointCost": 1,
+        "check": {
+          "die": "1d20",
+          "minimumDC": 10,
+          "maximumDC": 30,
+          "take10": false,
+          "take20": false
+        },
+        "retrySameFavor": false
+      },
+      "manualResolution": [
+        {
+          "condition": "Resolve the encounter action",
+          "reason": "The GM decides availability, scope, and DC of the favor."
+        }
+      ],
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.charm"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.talent.captivate",
+      "name": "Captivate",
+      "kind": "talent",
+      "source": {
+        "section": "Charismatic Hero / Charm Talent Tree / Captivate",
+        "pdfPages": [
+          32
+        ],
+        "printedPages": [
+          31
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "grant",
+          "target": "target.condition",
+          "value": "captivated",
+          "scope": {
+            "initialRounds": 1,
+            "on": "failed-save",
+            "attention": "hero-only"
+          }
+        }
+      ],
+      "description": "A GM-controlled target with Intelligence 3 or higher within 30 feet must see, hear and understand the hero. Spend an attack action and make a DC 15 Charisma check with Charismatic level added. On success the target attempts a Will save (DC 10 + Charismatic level + Charisma bonus). Failure makes the hero the target’s sole focus for 1 round. The hero can concentrate to extend it, with a fresh Will save each round. An attack or threat, broken concentration, or successful save ends the effect.",
+      "activation": {
+        "action": "attack",
+        "target": {
+          "gmCharacter": true,
+          "minIntelligence": 3,
+          "rangeFeet": 30,
+          "mustHear": true,
+          "mustUnderstand": true,
+          "mustSee": true
+        },
+        "check": {
+          "ability": "charisma",
+          "dc": 15,
+          "bonus": {
+            "ref": "class.charismatic.level"
+          }
+        },
+        "save": {
+          "type": "will",
+          "dc": {
+            "op": "sum",
+            "args": [
+              10,
+              {
+                "ref": "class.charismatic.level"
+              },
+              {
+                "ref": "ability.charisma.bonus"
+              }
+            ]
+          }
+        },
+        "extendByConcentrating": true,
+        "repeatSaveEachExtendedRound": true,
+        "endsOn": [
+          "attack-on-target",
+          "threat-to-target",
+          "concentration-ends",
+          "saving-throw-succeeds"
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.charm"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.favor"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.talent.fast-talk",
+      "name": "Fast-Talk",
+      "kind": "talent",
+      "source": {
+        "section": "Charismatic Hero / Fast-Talk Talent Tree / Fast-Talk",
+        "pdfPages": [
+          32
+        ],
+        "printedPages": [
+          31
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": {
+            "ref": "class.charismatic.level"
+          },
+          "scope": {
+            "skills": [
+              "bluff",
+              "diplomacy",
+              "gamble"
+            ],
+            "purpose": "deceive"
+          }
+        }
+      ],
+      "description": "Add Charismatic level to Bluff, Diplomacy, or Gamble checks while trying to lie, cheat, or otherwise deceive."
+    },
+    {
+      "id": "core.talent.dazzle",
+      "name": "Dazzle",
+      "kind": "talent",
+      "source": {
+        "section": "Charismatic Hero / Fast-Talk Talent Tree / Dazzle",
+        "pdfPages": [
+          32
+        ],
+        "printedPages": [
+          31
+        ]
+      },
+      "selection": {
+        "repeatable": true
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "target.attack.roll",
+          "value": -1,
+          "stacking": "sum",
+          "scope": {
+            "on": "failed-save",
+            "rounds": {
+              "ref": "class.charismatic.level"
+            }
+          }
+        },
+        {
+          "op": "add",
+          "target": "target.ability.check",
+          "value": -1,
+          "stacking": "sum",
+          "scope": {
+            "on": "failed-save",
+            "rounds": {
+              "ref": "class.charismatic.level"
+            }
+          }
+        },
+        {
+          "op": "add",
+          "target": "target.skill.check",
+          "value": -1,
+          "stacking": "sum",
+          "scope": {
+            "on": "failed-save",
+            "rounds": {
+              "ref": "class.charismatic.level"
+            }
+          }
+        },
+        {
+          "op": "add",
+          "target": "target.save.roll",
+          "value": -1,
+          "stacking": "sum",
+          "scope": {
+            "on": "failed-save",
+            "rounds": {
+              "ref": "class.charismatic.level"
+            }
+          }
+        }
+      ],
+      "description": "Use an attack action on a GM-controlled target with Intelligence 3 or higher within 30 feet that can see, hear, and understand the hero. Make a DC 15 Charisma check with Charismatic level added. On success the target gets a Will save at DC 10 + Charismatic level + Charisma bonus. Failure imposes −1 on attack rolls, ability checks, skill checks, and saves for Charismatic level rounds. Each repeat selection worsens the penalty by 1.",
+      "activation": {
+        "action": "attack",
+        "target": {
+          "gmCharacter": true,
+          "minIntelligence": 3,
+          "rangeFeet": 30,
+          "mustHear": true,
+          "mustUnderstand": true,
+          "mustSee": true
+        },
+        "check": {
+          "ability": "charisma",
+          "dc": 15,
+          "bonus": {
+            "ref": "class.charismatic.level"
+          }
+        },
+        "save": {
+          "type": "will",
+          "dc": {
+            "op": "sum",
+            "args": [
+              10,
+              {
+                "ref": "class.charismatic.level"
+              },
+              {
+                "ref": "ability.charisma.bonus"
+              }
+            ]
+          }
+        }
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.fast-talk"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.talent.taunt",
+      "name": "Taunt",
+      "kind": "talent",
+      "source": {
+        "section": "Charismatic Hero / Fast-Talk Talent Tree / Taunt",
+        "pdfPages": [
+          32
+        ],
+        "printedPages": [
+          31
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "grant",
+          "target": "target.condition",
+          "value": "dazed",
+          "scope": {
+            "rounds": 1,
+            "on": "failed-save"
+          }
+        }
+      ],
+      "description": "Use an attack action on a GM-controlled target with Intelligence 3 or higher within 30 feet that can hear and understand the hero. Make a DC 15 Charisma check with Charismatic level added. On success the target attempts a Will save at DC 10 + Charismatic level + Charisma bonus. Failure dazes it for 1 round. Attempts can be repeated against the same target.",
+      "activation": {
+        "action": "attack",
+        "target": {
+          "gmCharacter": true,
+          "minIntelligence": 3,
+          "rangeFeet": 30,
+          "mustHear": true,
+          "mustUnderstand": true,
+          "mustSee": false
+        },
+        "check": {
+          "ability": "charisma",
+          "dc": 15,
+          "bonus": {
+            "ref": "class.charismatic.level"
+          }
+        },
+        "save": {
+          "type": "will",
+          "dc": {
+            "op": "sum",
+            "args": [
+              10,
+              {
+                "ref": "class.charismatic.level"
+              },
+              {
+                "ref": "ability.charisma.bonus"
+              }
+            ]
+          }
+        },
+        "repeatAttempts": true
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.fast-talk"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.dazzle"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.talent.coordinate",
+      "name": "Coordinate",
+      "kind": "talent",
+      "source": {
+        "section": "Charismatic Hero / Leadership Talent Tree / Coordinate",
+        "pdfPages": [
+          32
+        ],
+        "printedPages": [
+          31
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ally.attack.roll",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "target": "ally.skill.check",
+          "value": 1
+        }
+      ],
+      "description": "Spend a full round directing allies within 30 feet and pass a DC 10 Charisma check. Recipients gain +1 to attacks and skill checks for Charisma modifier rounds. Maximum allies equals half Charismatic level rounded down, minimum one.",
+      "activation": {
+        "action": "full-round",
+        "check": {
+          "ability": "charisma",
+          "dc": 10
+        },
+        "maxAllies": {
+          "op": "max",
+          "args": [
+            1,
+            {
+              "op": "floor",
+              "args": [
+                {
+                  "op": "divide",
+                  "args": [
+                    {
+                      "ref": "class.charismatic.level"
+                    },
+                    2
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "durationRounds": {
+          "ref": "ability.charisma.modifier"
+        },
+        "rangeFeet": 30
+      }
+    },
+    {
+      "id": "core.talent.inspiration",
+      "name": "Inspiration",
+      "kind": "talent",
+      "source": {
+        "section": "Charismatic Hero / Leadership Talent Tree / Inspiration",
+        "pdfPages": [
+          32
+        ],
+        "printedPages": [
+          31
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ally.save.roll",
+          "value": 2,
+          "bonusType": "morale",
+          "stacking": "highest",
+          "scope": {
+            "synergyGroup": "charismatic-inspiration"
+          }
+        },
+        {
+          "op": "add",
+          "target": "ally.attack.roll",
+          "value": 2,
+          "bonusType": "morale",
+          "stacking": "highest",
+          "scope": {
+            "synergyGroup": "charismatic-inspiration"
+          }
+        },
+        {
+          "op": "add",
+          "target": "ally.damage.roll",
+          "value": 2,
+          "bonusType": "morale",
+          "stacking": "highest",
+          "scope": {
+            "synergyGroup": "charismatic-inspiration"
+          }
+        }
+      ],
+      "description": "An ally must see and hear the hero for a full round. On a successful DC 10 Charisma check the ally gains +2 morale on saves, attack rolls, and damage rolls. The bonus lasts Charisma modifier rounds. The hero cannot be a recipient. Affect no more than half Charismatic level rounded down, minimum one ally.",
+      "activation": {
+        "action": "full-round",
+        "check": {
+          "ability": "charisma",
+          "dc": 10
+        },
+        "maxAllies": {
+          "op": "max",
+          "args": [
+            1,
+            {
+              "op": "floor",
+              "args": [
+                {
+                  "op": "divide",
+                  "args": [
+                    {
+                      "ref": "class.charismatic.level"
+                    },
+                    2
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "durationRounds": {
+          "ref": "ability.charisma.modifier"
+        },
+        "excludeSelf": true,
+        "allyObservesFullRound": true,
+        "allyListensFullRound": true,
+        "sharedActionKey": "charismatic-inspiration"
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.coordinate"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.talent.greater-inspiration",
+      "name": "Greater Inspiration",
+      "kind": "talent",
+      "source": {
+        "section": "Charismatic Hero / Leadership Talent Tree / Greater Inspiration",
+        "pdfPages": [
+          32
+        ],
+        "printedPages": [
+          31
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "ally.save.roll",
+          "value": 1,
+          "bonusType": "morale",
+          "stacking": "sum",
+          "scope": {
+            "synergyGroup": "charismatic-inspiration"
+          }
+        },
+        {
+          "op": "add",
+          "target": "ally.attack.roll",
+          "value": 1,
+          "bonusType": "morale",
+          "stacking": "sum",
+          "scope": {
+            "synergyGroup": "charismatic-inspiration"
+          }
+        },
+        {
+          "op": "add",
+          "target": "ally.damage.roll",
+          "value": 1,
+          "bonusType": "morale",
+          "stacking": "sum",
+          "scope": {
+            "synergyGroup": "charismatic-inspiration"
+          }
+        }
+      ],
+      "description": "An ally must see and hear the hero for a full round. On a successful DC 10 Charisma check the ally gains an additional +1 morale on saves, attack rolls, and damage rolls, stacking with Inspiration to +3 total. The bonus lasts Charisma modifier rounds. The hero cannot be a recipient. Affect no more than half Charismatic level rounded down, minimum one ally.",
+      "activation": {
+        "action": "full-round",
+        "check": {
+          "ability": "charisma",
+          "dc": 10
+        },
+        "maxAllies": {
+          "op": "max",
+          "args": [
+            1,
+            {
+              "op": "floor",
+              "args": [
+                {
+                  "op": "divide",
+                  "args": [
+                    {
+                      "ref": "class.charismatic.level"
+                    },
+                    2
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "durationRounds": {
+          "ref": "ability.charisma.modifier"
+        },
+        "excludeSelf": true,
+        "allyObservesFullRound": true,
+        "allyListensFullRound": true,
+        "sharedActionKey": "charismatic-inspiration"
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.coordinate"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.inspiration"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

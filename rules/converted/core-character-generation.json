@@ -1,0 +1,488 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Ability score modifier and planned generation tables, and experience and level-dependent benefits"
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.table.ability-modifiers",
+      "kind": "table",
+      "name": "Ability Modifiers",
+      "source": {
+        "section": "Table 1-1: Ability Modifiers",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "columns": [
+        "scoreMin",
+        "scoreMax",
+        "modifier"
+      ],
+      "rows": [
+        {
+          "scoreMin": 1,
+          "scoreMax": 1,
+          "modifier": -5
+        },
+        {
+          "scoreMin": 2,
+          "scoreMax": 3,
+          "modifier": -4
+        },
+        {
+          "scoreMin": 4,
+          "scoreMax": 5,
+          "modifier": -3
+        },
+        {
+          "scoreMin": 6,
+          "scoreMax": 7,
+          "modifier": -2
+        },
+        {
+          "scoreMin": 8,
+          "scoreMax": 9,
+          "modifier": -1
+        },
+        {
+          "scoreMin": 10,
+          "scoreMax": 11,
+          "modifier": 0
+        },
+        {
+          "scoreMin": 12,
+          "scoreMax": 13,
+          "modifier": 1
+        },
+        {
+          "scoreMin": 14,
+          "scoreMax": 15,
+          "modifier": 2
+        },
+        {
+          "scoreMin": 16,
+          "scoreMax": 17,
+          "modifier": 3
+        },
+        {
+          "scoreMin": 18,
+          "scoreMax": 19,
+          "modifier": 4
+        },
+        {
+          "scoreMin": 20,
+          "scoreMax": 21,
+          "modifier": 5
+        },
+        {
+          "scoreMin": 22,
+          "scoreMax": 23,
+          "modifier": 6
+        },
+        {
+          "scoreMin": 24,
+          "scoreMax": 25,
+          "modifier": 7
+        },
+        {
+          "scoreMin": 26,
+          "scoreMax": 27,
+          "modifier": 8
+        },
+        {
+          "scoreMin": 28,
+          "scoreMax": 29,
+          "modifier": 9
+        },
+        {
+          "scoreMin": 30,
+          "scoreMax": 31,
+          "modifier": 10
+        }
+      ],
+      "appliesAt": "ability-score",
+      "rowEffects": [
+        {
+          "op": "set",
+          "target": "ability.modifier",
+          "value": {
+            "ref": "row.modifier"
+          }
+        }
+      ],
+      "notes": [
+        "The printed table ends with an ellipsis after 30–31. Scores can increase without limit (PDF 17). The continuation is inferred from the shown progression as floor((score - 10) / 2) for scores of at least 32.",
+        "A score of zero is outside this table. Consult ability-score-loss rules for score-zero effects."
+      ]
+    },
+    {
+      "id": "core.table.experience-and-level-dependent-benefits",
+      "kind": "table",
+      "name": "Experience and Level-Dependent Benefits",
+      "source": {
+        "section": "Table 1-2: Experience and Level-Dependent Benefits",
+        "pdfPages": [
+          19
+        ],
+        "printedPages": [
+          18
+        ]
+      },
+      "columns": [
+        "level",
+        "xp",
+        "classSkillMaxRanks",
+        "crossClassSkillMaxRanks",
+        "featNumbers",
+        "abilityIncreaseNumber"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "xp": 0,
+          "classSkillMaxRanks": 4,
+          "crossClassSkillMaxRanks": 2.0,
+          "featNumbers": [
+            1,
+            2
+          ],
+          "abilityIncreaseNumber": null
+        },
+        {
+          "level": 2,
+          "xp": 1000,
+          "classSkillMaxRanks": 5,
+          "crossClassSkillMaxRanks": 2.5,
+          "featNumbers": [],
+          "abilityIncreaseNumber": null
+        },
+        {
+          "level": 3,
+          "xp": 3000,
+          "classSkillMaxRanks": 6,
+          "crossClassSkillMaxRanks": 3.0,
+          "featNumbers": [
+            3
+          ],
+          "abilityIncreaseNumber": null
+        },
+        {
+          "level": 4,
+          "xp": 6000,
+          "classSkillMaxRanks": 7,
+          "crossClassSkillMaxRanks": 3.5,
+          "featNumbers": [],
+          "abilityIncreaseNumber": 1
+        },
+        {
+          "level": 5,
+          "xp": 10000,
+          "classSkillMaxRanks": 8,
+          "crossClassSkillMaxRanks": 4.0,
+          "featNumbers": [],
+          "abilityIncreaseNumber": null
+        },
+        {
+          "level": 6,
+          "xp": 15000,
+          "classSkillMaxRanks": 9,
+          "crossClassSkillMaxRanks": 4.5,
+          "featNumbers": [
+            4
+          ],
+          "abilityIncreaseNumber": null
+        },
+        {
+          "level": 7,
+          "xp": 21000,
+          "classSkillMaxRanks": 10,
+          "crossClassSkillMaxRanks": 5.0,
+          "featNumbers": [],
+          "abilityIncreaseNumber": null
+        },
+        {
+          "level": 8,
+          "xp": 28000,
+          "classSkillMaxRanks": 11,
+          "crossClassSkillMaxRanks": 5.5,
+          "featNumbers": [],
+          "abilityIncreaseNumber": 2
+        },
+        {
+          "level": 9,
+          "xp": 36000,
+          "classSkillMaxRanks": 12,
+          "crossClassSkillMaxRanks": 6.0,
+          "featNumbers": [
+            5
+          ],
+          "abilityIncreaseNumber": null
+        },
+        {
+          "level": 10,
+          "xp": 45000,
+          "classSkillMaxRanks": 13,
+          "crossClassSkillMaxRanks": 6.5,
+          "featNumbers": [],
+          "abilityIncreaseNumber": null
+        },
+        {
+          "level": 11,
+          "xp": 55000,
+          "classSkillMaxRanks": 14,
+          "crossClassSkillMaxRanks": 7.0,
+          "featNumbers": [],
+          "abilityIncreaseNumber": null
+        },
+        {
+          "level": 12,
+          "xp": 66000,
+          "classSkillMaxRanks": 15,
+          "crossClassSkillMaxRanks": 7.5,
+          "featNumbers": [
+            6
+          ],
+          "abilityIncreaseNumber": 3
+        },
+        {
+          "level": 13,
+          "xp": 78000,
+          "classSkillMaxRanks": 16,
+          "crossClassSkillMaxRanks": 8.0,
+          "featNumbers": [],
+          "abilityIncreaseNumber": null
+        },
+        {
+          "level": 14,
+          "xp": 91000,
+          "classSkillMaxRanks": 17,
+          "crossClassSkillMaxRanks": 8.5,
+          "featNumbers": [],
+          "abilityIncreaseNumber": null
+        },
+        {
+          "level": 15,
+          "xp": 105000,
+          "classSkillMaxRanks": 18,
+          "crossClassSkillMaxRanks": 9.0,
+          "featNumbers": [
+            7
+          ],
+          "abilityIncreaseNumber": null
+        },
+        {
+          "level": 16,
+          "xp": 120000,
+          "classSkillMaxRanks": 19,
+          "crossClassSkillMaxRanks": 9.5,
+          "featNumbers": [],
+          "abilityIncreaseNumber": 4
+        },
+        {
+          "level": 17,
+          "xp": 136000,
+          "classSkillMaxRanks": 20,
+          "crossClassSkillMaxRanks": 10.0,
+          "featNumbers": [],
+          "abilityIncreaseNumber": null
+        },
+        {
+          "level": 18,
+          "xp": 153000,
+          "classSkillMaxRanks": 21,
+          "crossClassSkillMaxRanks": 10.5,
+          "featNumbers": [
+            8
+          ],
+          "abilityIncreaseNumber": null
+        },
+        {
+          "level": 19,
+          "xp": 171000,
+          "classSkillMaxRanks": 22,
+          "crossClassSkillMaxRanks": 11.0,
+          "featNumbers": [],
+          "abilityIncreaseNumber": null
+        },
+        {
+          "level": 20,
+          "xp": 190000,
+          "classSkillMaxRanks": 23,
+          "crossClassSkillMaxRanks": 11.5,
+          "featNumbers": [],
+          "abilityIncreaseNumber": 5
+        }
+      ],
+      "appliesAt": "character-level",
+      "rowEffects": [
+        {
+          "op": "set",
+          "target": "skill.class.max-ranks",
+          "value": {
+            "ref": "row.classSkillMaxRanks"
+          }
+        },
+        {
+          "op": "set",
+          "target": "skill.cross-class.max-ranks",
+          "value": {
+            "ref": "row.crossClassSkillMaxRanks"
+          }
+        }
+      ],
+      "notes": [
+        "Selecting an attained level row sets the rank limits. Feat numbers are ordinals, and abilityIncreaseNumber identifies the ordinal of the increase. Award each only on first attaining the listed total character level. A half rank grants no bonus to the check."
+      ]
+    },
+    {
+      "id": "core.table.planned-generation",
+      "kind": "table",
+      "name": "Planned Generation Costs",
+      "source": {
+        "section": "Planned Generation",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "columns": [
+        "score",
+        "cost"
+      ],
+      "rows": [
+        {
+          "score": 8,
+          "cost": 0
+        },
+        {
+          "score": 9,
+          "cost": 1
+        },
+        {
+          "score": 10,
+          "cost": 2
+        },
+        {
+          "score": 11,
+          "cost": 3
+        },
+        {
+          "score": 12,
+          "cost": 4
+        },
+        {
+          "score": 13,
+          "cost": 5
+        },
+        {
+          "score": 14,
+          "cost": 6
+        },
+        {
+          "score": 15,
+          "cost": 8
+        },
+        {
+          "score": 16,
+          "cost": 10
+        },
+        {
+          "score": 17,
+          "cost": 13
+        },
+        {
+          "score": 18,
+          "cost": 16
+        }
+      ],
+      "appliesAt": "character-creation",
+      "budget": 25,
+      "startingScore": 8
+    },
+    {
+      "id": "core.rule.level-dependent-benefits",
+      "name": "Level-Dependent Benefits",
+      "kind": "rule",
+      "source": {
+        "section": "Level-Dependent Benefits",
+        "pdfPages": [
+          19
+        ],
+        "printedPages": [
+          18
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "choices.feat.available",
+          "value": 2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "character.level.after"
+              },
+              1
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "choices.feat.available",
+          "value": 1,
+          "when": {
+            "ref": "advancement.tableRowHasAdditionalFeat"
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.score.base",
+          "value": 1,
+          "scope": {
+            "ability": {
+              "ref": "choice.ability"
+            }
+          },
+          "when": {
+            "ref": "advancement.tableRowHasAbilityIncrease"
+          }
+        }
+      ],
+      "activation": "once-on-attaining-total-character-level",
+      "tableRef": "core.table.experience-and-level-dependent-benefits",
+      "choices": [
+        {
+          "id": "ability",
+          "count": 1,
+          "options": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "intelligence",
+            "wisdom",
+            "charisma"
+          ],
+          "when": {
+            "ref": "advancement.tableRowHasAbilityIncrease"
+          }
+        }
+      ]
+    }
+  ]
+}

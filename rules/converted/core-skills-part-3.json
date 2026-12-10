@@ -1,0 +1,2170 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "PDF pages 67–76. Jump continuation and all twenty following skill entries. Restored tables, sidebars, footnotes and selected structured mechanics. Situational adjudication uses the reviewed Markdown and source."
+  },
+  "records": [
+    {
+      "id": "core.table.jump-long-distance",
+      "name": "Long Jump Distance",
+      "kind": "table",
+      "source": {
+        "section": "Long Jump Distance",
+        "pdfPages": [
+          67
+        ],
+        "printedPages": [
+          66
+        ]
+      },
+      "columns": [
+        "feet",
+        "dc"
+      ],
+      "rows": [
+        {
+          "feet": 5,
+          "dc": 10
+        },
+        {
+          "feet": 10,
+          "dc": 15
+        },
+        {
+          "feet": 15,
+          "dc": 20
+        },
+        {
+          "feet": 20,
+          "dc": 25
+        },
+        {
+          "feet": 25,
+          "dc": 30
+        },
+        {
+          "feet": 30,
+          "dc": 35
+        }
+      ],
+      "notes": [
+        "¹ Requires a 20-foot move. Without it, double the DC."
+      ]
+    },
+    {
+      "id": "core.table.jump-high-distance",
+      "name": "High Jump Distance",
+      "kind": "table",
+      "source": {
+        "section": "High Jump Distance",
+        "pdfPages": [
+          67
+        ],
+        "printedPages": [
+          66
+        ]
+      },
+      "columns": [
+        "feet",
+        "dc"
+      ],
+      "rows": [
+        {
+          "feet": 1,
+          "dc": 6
+        },
+        {
+          "feet": 2,
+          "dc": 10
+        },
+        {
+          "feet": 3,
+          "dc": 14
+        },
+        {
+          "feet": 4,
+          "dc": 18
+        },
+        {
+          "feet": 5,
+          "dc": 22
+        },
+        {
+          "feet": 6,
+          "dc": 26
+        },
+        {
+          "feet": 7,
+          "dc": 30
+        },
+        {
+          "feet": 8,
+          "dc": 34
+        }
+      ],
+      "notes": [
+        "¹ Requires a 20-foot move. Without a running start, double the DC."
+      ]
+    },
+    {
+      "id": "core.table.jump-reach-by-size",
+      "name": "Maximum Height Without Jumping",
+      "kind": "table",
+      "source": {
+        "section": "Maximum Height Without Jumping",
+        "pdfPages": [
+          67
+        ],
+        "printedPages": [
+          66
+        ]
+      },
+      "columns": [
+        "size",
+        "feet"
+      ],
+      "rows": [
+        {
+          "size": "Colossal",
+          "feet": 128
+        },
+        {
+          "size": "Gargantuan",
+          "feet": 64
+        },
+        {
+          "size": "Huge",
+          "feet": 32
+        },
+        {
+          "size": "Large",
+          "feet": 16
+        },
+        {
+          "size": "Medium-size",
+          "feet": 8
+        },
+        {
+          "size": "Small",
+          "feet": 4
+        },
+        {
+          "size": "Tiny",
+          "feet": 2
+        },
+        {
+          "size": "Diminutive",
+          "feet": 1
+        },
+        {
+          "size": "Fine",
+          "feet": 0.5
+        }
+      ]
+    },
+    {
+      "id": "core.rule.jump-continuation",
+      "kind": "rule",
+      "name": "Jump landing and reach",
+      "source": {
+        "section": "Jump continued",
+        "pdfPages": [
+          67
+        ],
+        "printedPages": [
+          66
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "skill.jump.dc-multiplier",
+          "value": 2,
+          "scope": {
+            "approachFeetLessThan": 20,
+            "tasks": [
+              "long-jump",
+              "high-jump"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "falling.effective-distance-feet",
+          "value": -10,
+          "scope": {
+            "task": "jump-down",
+            "checkSucceeded": true
+          }
+        },
+        {
+          "op": "set",
+          "target": "movement.feet-used",
+          "value": 10,
+          "scope": {
+            "task": "hop-up",
+            "checkSucceeded": true
+          }
+        }
+      ],
+      "tasks": {
+        "edgeReflexDC": 15,
+        "pullUpClimbDC": 15,
+        "hopUpDC": 10,
+        "jumpDownDC": 15
+      },
+      "tableRefs": [
+        "core.table.jump-long-distance",
+        "core.table.jump-high-distance",
+        "core.table.jump-reach-by-size"
+      ]
+    },
+    {
+      "id": "core.skill.knowledge",
+      "name": "Knowledge",
+      "kind": "skill",
+      "source": {
+        "section": "Knowledge",
+        "pdfPages": [
+          67,
+          68
+        ],
+        "printedPages": [
+          66,
+          67
+        ]
+      },
+      "keyAbility": "intelligence",
+      "description": "Use a separate skill for each specialty. Easy questions are DC 10, basic 15, and tough 20–30. An untrained attempt is an Intelligence check for common knowledge only. When appraising, a success identifies the purchase DC. Failure yields an estimate 1d2 high or low, or 1d4+2 high or low on failure by 5 or more, with random direction. The GM may roll secretly. Checks may be reactions, otherwise full-round actions. Take 10 is allowed. Take 20 and retries are barred. Educated gives +2 to two selected specialties. The GM may allow +2 synergy on a related check with 5 ranks in the relevant specialty.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.related.check",
+          "value": 2,
+          "bonusType": "synergy",
+          "scope": {
+            "knowledgeRanksAtLeast": 5,
+            "gmApprovedRelationship": true
+          }
+        }
+      ],
+      "trainedOnly": true,
+      "untrainedException": "intelligence-check-common-knowledge-only",
+      "take10": true,
+      "take20": false,
+      "retry": false,
+      "appraisalFailureDice": [
+        "1d2",
+        "1d4+2"
+      ],
+      "checkDC": {
+        "easy": 10,
+        "basic": 15,
+        "tough": [
+          20,
+          30
+        ]
+      }
+    },
+    {
+      "id": "core.skill.listen",
+      "name": "Listen",
+      "kind": "skill",
+      "source": {
+        "section": "Listen",
+        "pdfPages": [
+          68,
+          69
+        ],
+        "printedPages": [
+          67,
+          68
+        ]
+      },
+      "keyAbility": "wisdom",
+      "description": "Test against a sound DC or oppose Move Silently. The GM may roll secretly and can share a d20 roll among several listeners. Check as a reaction at each new opportunity, or use a move action to listen deliberately or retry. Take 10 or take 20. Taking 20 requires one minute. Alertness grants +2, sleep gives −10, distraction gives −5, and distance gives −1 per 10 feet.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.listen.check",
+          "value": {
+            "op": "multiply",
+            "args": [
+              -1,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "listen.distanceFeet"
+                      },
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.listen.check",
+          "value": -5,
+          "scope": {
+            "distracted": true
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.listen.check",
+          "value": -10,
+          "scope": {
+            "asleep": true
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.listen.check",
+          "value": 2,
+          "scope": {
+            "feat": "alertness"
+          }
+        }
+      ],
+      "take10": true,
+      "take20": true,
+      "take20Minutes": 1,
+      "retry": true,
+      "opponent": "move-silently"
+    },
+    {
+      "id": "core.table.listen-sound-dc",
+      "name": "Listen Sound DC",
+      "kind": "table",
+      "source": {
+        "section": "Listen Sound DC",
+        "pdfPages": [
+          69
+        ],
+        "printedPages": [
+          68
+        ]
+      },
+      "columns": [
+        "sound",
+        "dc",
+        "application"
+      ],
+      "rows": [
+        {
+          "sound": "Battle",
+          "dc": -10,
+          "application": "Base"
+        },
+        {
+          "sound": "People talking",
+          "dc": 0,
+          "application": "Base"
+        },
+        {
+          "sound": "Medium-armored person walking slowly and quietly",
+          "dc": 5,
+          "application": "Base"
+        },
+        {
+          "sound": "Unarmored person walking slowly and quietly",
+          "dc": 10,
+          "application": "Base"
+        },
+        {
+          "sound": "1st-level Fast Hero sneaking¹",
+          "dc": 15,
+          "application": "Typical opponent result"
+        },
+        {
+          "sound": "Tiger stalking prey¹",
+          "dc": 20,
+          "application": "Typical opponent result"
+        },
+        {
+          "sound": "Bird in flight",
+          "dc": 30,
+          "application": "Base"
+        },
+        {
+          "sound": "Through a door",
+          "dc": 5,
+          "application": "Add to DC"
+        },
+        {
+          "sound": "Through a solid wall",
+          "dc": 15,
+          "application": "Add to DC"
+        }
+      ],
+      "notes": [
+        "¹ These examples are opposed by Move Silently. The given number is a typical check result."
+      ]
+    },
+    {
+      "id": "core.table.listen-condition-penalties",
+      "name": "Listen Condition Penalties",
+      "kind": "table",
+      "source": {
+        "section": "Listen Condition Penalties",
+        "pdfPages": [
+          69
+        ],
+        "printedPages": [
+          68
+        ]
+      },
+      "columns": [
+        "condition",
+        "penalty"
+      ],
+      "rows": [
+        {
+          "condition": "Per 10 feet of distance",
+          "penalty": -1
+        },
+        {
+          "condition": "Listener distracted",
+          "penalty": -5
+        }
+      ]
+    },
+    {
+      "id": "core.skill.move-silently",
+      "name": "Move Silently",
+      "kind": "skill",
+      "source": {
+        "section": "Move Silently",
+        "pdfPages": [
+          69
+        ],
+        "printedPages": [
+          68
+        ]
+      },
+      "keyAbility": "dexterity",
+      "description": "Opposed by Listen. No speed penalty up to half speed, −5 above half and up to full, and −20 while attacking, running, or charging. Armor penalty applies. Take 10 is allowed and take 20 is barred. Stealthy grants +2. This is a move action.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.move-silently.check",
+          "value": -5,
+          "scope": {
+            "pace": "above-half-up-to-full"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.move-silently.check",
+          "value": -20,
+          "scope": {
+            "pace": [
+              "attack",
+              "run",
+              "charge"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.move-silently.check",
+          "value": 2,
+          "scope": {
+            "feat": "stealthy"
+          }
+        }
+      ],
+      "armorPenalty": true,
+      "action": "move",
+      "take10": true,
+      "take20": false
+    },
+    {
+      "id": "core.skill.navigate",
+      "name": "Navigate",
+      "kind": "skill",
+      "source": {
+        "section": "Navigate",
+        "pdfPages": [
+          69
+        ],
+        "printedPages": [
+          68
+        ]
+      },
+      "keyAbility": "intelligence",
+      "description": "For a long trip without directions, success chooses the best reasonable course. Failure doubles travel time. Failure by more than 5 makes the hero lost halfway after normal travel time. Recover with DC 20 and finish at twice normal travel time plus half a day per failed recovery attempt. At a branch, DC 20 identifies the way to a known destination, with later checks able to reveal a wrong turn. Determine position from natural landmarks or stars at DC 15 with a clear night sky. A check is full-round. Take 10 is allowed, and take 20 only for position. Guide gives +2.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.navigate.check",
+          "value": 2,
+          "scope": {
+            "feat": "guide"
+          }
+        }
+      ],
+      "recoverDC": 20,
+      "branchDC": 20,
+      "positionDC": 15,
+      "lostFailureMargin": 6,
+      "take20When": "determining-position"
+    },
+    {
+      "id": "core.table.navigate-trip-dc",
+      "name": "Navigate Trip DC",
+      "kind": "table",
+      "source": {
+        "section": "Navigate Trip DC",
+        "pdfPages": [
+          69
+        ],
+        "printedPages": [
+          68
+        ]
+      },
+      "columns": [
+        "task",
+        "dc"
+      ],
+      "rows": [
+        {
+          "task": "Short (a few hours)",
+          "dc": 20
+        },
+        {
+          "task": "Moderate (a day or two)",
+          "dc": 22
+        },
+        {
+          "task": "Long (up to a week)",
+          "dc": 25
+        },
+        {
+          "task": "Extreme (more than a week)",
+          "dc": 28
+        }
+      ]
+    },
+    {
+      "id": "core.skill.perform",
+      "name": "Perform",
+      "kind": "skill",
+      "source": {
+        "section": "Perform",
+        "pdfPages": [
+          70
+        ],
+        "printedPages": [
+          69
+        ]
+      },
+      "keyAbility": "charisma",
+      "description": "Choose Act, Dance, Keyboards, Percussion Instruments, Sing, Stand-Up, Stringed Instruments, or Wind Instruments. Checks take several minutes to an hour or more. No retry with the same performance and audience. Take 10 is allowed and take 20 is barred. Keyboards, percussion, stringed and wind performances require the proper instrument or fail automatically. A GM-approved improvised instrument takes −4. Creative gives +2 for its selected specialties.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.perform.check",
+          "value": -4,
+          "scope": {
+            "instrument": "approved-improvised"
+          }
+        }
+      ],
+      "take10": true,
+      "take20": false,
+      "retrySameAudienceAndPerformance": false
+    },
+    {
+      "id": "core.table.perform-results",
+      "name": "Perform Result and Audience Reaction",
+      "kind": "table",
+      "source": {
+        "section": "Perform Result and Audience Reaction",
+        "pdfPages": [
+          70
+        ],
+        "printedPages": [
+          69
+        ]
+      },
+      "columns": [
+        "result",
+        "quality",
+        "audience"
+      ],
+      "rows": [
+        {
+          "result": 10,
+          "quality": "Amateur",
+          "audience": "May appreciate it but is unimpressed"
+        },
+        {
+          "result": 15,
+          "quality": "Routine",
+          "audience": "Enjoys it without finding it exceptional"
+        },
+        {
+          "result": 20,
+          "quality": "Great",
+          "audience": "Highly impressed"
+        },
+        {
+          "result": 25,
+          "quality": "Memorable",
+          "audience": "Enthusiastic"
+        },
+        {
+          "result": 30,
+          "quality": "Masterful",
+          "audience": "Awed"
+        }
+      ]
+    },
+    {
+      "id": "core.skill.pilot",
+      "name": "Pilot",
+      "kind": "skill",
+      "source": {
+        "section": "Pilot",
+        "pdfPages": [
+          70,
+          71
+        ],
+        "printedPages": [
+          69,
+          70
+        ]
+      },
+      "keyAbility": "dexterity",
+      "description": "Routine general-purpose fixed-wing aircraft operation needs no check. Use a move-action check in combat, extreme circumstances, special maneuvers or operation outside normal parameters. Apply the vehicle maneuver modifier. Vehicle Expert grants +2. Take 10 is allowed and take 20 is barred. Specialized aircraft require the corresponding Aircraft Operation feat to avoid its penalty.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.pilot.check",
+          "value": {
+            "ref": "vehicle.maneuverModifier"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.pilot.check",
+          "value": 2,
+          "scope": {
+            "feat": "vehicle-expert"
+          }
+        }
+      ],
+      "trainedOnly": true,
+      "take10": true,
+      "take20": false,
+      "relatedSources": [
+        {
+          "section": "Aircraft Operation",
+          "pdfPages": [
+            78
+          ],
+          "printedPages": [
+            77
+          ]
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "Specialized aircraft nonproficiency",
+          "reason": "The Pilot entry prints Drive checks. Aircraft Operation specifically states a penalty on Pilot checks and attack rolls, so use the feat rule without counting a second penalty."
+        }
+      ]
+    },
+    {
+      "id": "core.skill.profession",
+      "name": "Profession",
+      "kind": "skill",
+      "source": {
+        "section": "Profession",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          70
+        ]
+      },
+      "keyAbility": "wisdom",
+      "description": "At every new level, check against current Wealth. On success raise Wealth by 1 plus 1 per five full points over the DC. The ranks table also adds to Wealth, including ranks just bought. Do not take 10 or 20 for Wealth. The GM can allow the Profession modifier on a career-related Reputation check. Windfall grants +1 cumulative per selection.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              1,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "profession.successMargin"
+                      },
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "scope": {
+            "levelGain": true,
+            "checkSucceeded": true
+          }
+        },
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": {
+            "ref": "profession.rankTableIncrease"
+          },
+          "scope": {
+            "levelGain": true
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.profession.check",
+          "value": 1,
+          "stacking": "sum",
+          "scope": {
+            "feat": "windfall",
+            "eachSelection": true
+          }
+        }
+      ],
+      "wealthCheckDC": {
+        "ref": "wealth.current"
+      },
+      "take10ForWealth": false,
+      "take20ForWealth": false
+    },
+    {
+      "id": "core.table.profession-ranks-wealth",
+      "name": "Profession Rank-Based Wealth Increase",
+      "kind": "table",
+      "source": {
+        "section": "Profession Rank-Based Wealth Increase",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          70
+        ]
+      },
+      "columns": [
+        "minRanks",
+        "maxRanks",
+        "wealthIncrease"
+      ],
+      "rows": [
+        {
+          "minRanks": 1,
+          "maxRanks": 5,
+          "wealthIncrease": 1
+        },
+        {
+          "minRanks": 6,
+          "maxRanks": 10,
+          "wealthIncrease": 2
+        },
+        {
+          "minRanks": 11,
+          "maxRanks": 15,
+          "wealthIncrease": 3
+        },
+        {
+          "minRanks": 16,
+          "maxRanks": 20,
+          "wealthIncrease": 4
+        },
+        {
+          "minRanks": 21,
+          "maxRanks": 23,
+          "wealthIncrease": 5
+        }
+      ]
+    },
+    {
+      "id": "core.skill.read-write-language",
+      "name": "Read/Write Language",
+      "kind": "skill",
+      "source": {
+        "section": "Read/Write Language",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          70
+        ]
+      },
+      "keyAbility": null,
+      "description": "The hero can automatically read and write the native language without ranks. An additional language costs one rank, each rank choosing a different language. No checks. Speaking and literacy are separate. The GM can restrict available languages.",
+      "effects": [],
+      "trainedOnly": true,
+      "ranksPerAdditionalLanguage": 1,
+      "nativeGrant": true,
+      "checkRequired": false,
+      "tableRef": "core.table.language-groups"
+    },
+    {
+      "id": "core.skill.repair",
+      "name": "Repair",
+      "kind": "skill",
+      "source": {
+        "section": "Repair",
+        "pdfPages": [
+          71,
+          72
+        ],
+        "printedPages": [
+          70,
+          71
+        ]
+      },
+      "keyAbility": "intelligence",
+      "description": "The GM sets the difficulty and decides whether parts need a Wealth check. Use appropriate electrical, mechanical, or multipurpose tools or take −4. Gearhead gives +2 with at least one rank and relevant Craft can grant +2 synergy. Normal repairs permit retries and taking 10 or 20. An untrained hero can jury-rig one problem as quickly as a full-round action, for the current encounter only. Reduce purchase DC by 3 and check DC by 5. Jury-rigging bars taking 20. A jury-rig to start a game vehicle or device is at least DC 15.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.repair.check",
+          "value": -4,
+          "scope": {
+            "missingProperTools": true
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.repair.check",
+          "value": 2,
+          "scope": {
+            "feat": "gearhead",
+            "minimumRanks": 1
+          }
+        },
+        {
+          "op": "add",
+          "target": "repair.purchase-dc",
+          "value": -3,
+          "scope": {
+            "juryRig": true
+          }
+        },
+        {
+          "op": "add",
+          "target": "repair.check-dc",
+          "value": -5,
+          "scope": {
+            "juryRig": true
+          }
+        }
+      ],
+      "trainedOnly": true,
+      "untrainedException": "jury-rig",
+      "juryRig": {
+        "duration": "current-encounter",
+        "maximumProblems": 1,
+        "earliestAction": "full-round",
+        "startDeviceMinimumDC": 15
+      }
+    },
+    {
+      "id": "core.table.repair-difficulty",
+      "name": "Repair Task, Purchase DC, Repair DC and Time",
+      "kind": "table",
+      "source": {
+        "section": "Repair Task, Purchase DC, Repair DC and Time",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          70
+        ]
+      },
+      "columns": [
+        "task",
+        "purchaseDC",
+        "repairDC",
+        "minutes"
+      ],
+      "rows": [
+        {
+          "task": "Simple",
+          "purchaseDC": 4,
+          "repairDC": 10,
+          "minutes": 1
+        },
+        {
+          "task": "Moderate",
+          "purchaseDC": 7,
+          "repairDC": 15,
+          "minutes": 10
+        },
+        {
+          "task": "Complex",
+          "purchaseDC": 10,
+          "repairDC": 20,
+          "minutes": 60
+        },
+        {
+          "task": "Advanced",
+          "purchaseDC": 13,
+          "repairDC": 25,
+          "minutes": 600
+        }
+      ]
+    },
+    {
+      "id": "core.skill.research",
+      "name": "Research",
+      "kind": "skill",
+      "source": {
+        "section": "Research",
+        "pdfPages": [
+          72
+        ],
+        "printedPages": [
+          71
+        ]
+      },
+      "keyAbility": "intelligence",
+      "description": "Use written or electronic sources. The GM sets access and obscurity. A particular fact adds +5 to +15 DC. A check takes 1d4 hours and can be retried. Take 10 or 20. Studious grants +2. Computer Use can provide +2 synergy when searching computer records. Talking to people uses Gather Information or roleplaying.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.research.check",
+          "value": 2,
+          "scope": {
+            "feat": "studious"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.research.check",
+          "value": 2,
+          "bonusType": "synergy",
+          "scope": {
+            "skill": "computer-use",
+            "searchingComputerRecords": true
+          }
+        }
+      ],
+      "take10": true,
+      "take20": true,
+      "retry": true,
+      "checkHours": "1d4",
+      "specificFactDCModifier": [
+        5,
+        15
+      ]
+    },
+    {
+      "id": "core.table.research-information-dc",
+      "name": "Research Information Type",
+      "kind": "table",
+      "source": {
+        "section": "Research Information Type",
+        "pdfPages": [
+          72
+        ],
+        "printedPages": [
+          71
+        ]
+      },
+      "columns": [
+        "task",
+        "dc"
+      ],
+      "rows": [
+        {
+          "task": "General",
+          "dc": 10
+        },
+        {
+          "task": "Specific",
+          "dc": 15
+        },
+        {
+          "task": "Restricted¹",
+          "dc": 20
+        },
+        {
+          "task": "Protected¹",
+          "dc": 25
+        }
+      ],
+      "notes": [
+        "¹ A restricted source such as a secure site or private archive is usually required before the check."
+      ]
+    },
+    {
+      "id": "core.skill.ride",
+      "name": "Ride",
+      "kind": "skill",
+      "source": {
+        "section": "Ride",
+        "pdfPages": [
+          72,
+          73
+        ],
+        "printedPages": [
+          71,
+          72
+        ]
+      },
+      "keyAbility": "dexterity",
+      "description": "An unsuitable mount imposes −2 and riding bareback imposes −5. Typical riding needs no check. Mount or dismount as a move action. Take 10 is allowed, take 20 is barred, and Animal Affinity grants +2. Ride is a move action except where the task describes a reaction or another action. The armor penalty applies specifically to fast mount or dismount.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.ride.check",
+          "value": -2,
+          "scope": {
+            "unsuitableMount": true
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.ride.check",
+          "value": -5,
+          "scope": {
+            "bareback": true
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.ride.check",
+          "value": 2,
+          "scope": {
+            "feat": "animal-affinity"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.ride.check",
+          "value": {
+            "ref": "armor.checkPenalty"
+          },
+          "scope": {
+            "tasks": [
+              "fast-mount",
+              "fast-dismount"
+            ],
+            "requiresApplicableNonproficiencyPenalty": true
+          }
+        }
+      ],
+      "take10": true,
+      "take20": false
+    },
+    {
+      "id": "core.table.ride-task-dcs",
+      "name": "Ride Task DCs",
+      "kind": "table",
+      "source": {
+        "section": "Ride Task DCs",
+        "pdfPages": [
+          73
+        ],
+        "printedPages": [
+          72
+        ]
+      },
+      "columns": [
+        "task",
+        "dc",
+        "resolution"
+      ],
+      "rows": [
+        {
+          "task": "Guide with knees",
+          "dc": 5,
+          "resolution": "Check at start of round. Free both hands on success, retain only one usable hand on failure."
+        },
+        {
+          "task": "Stay in saddle",
+          "dc": 5,
+          "resolution": "React to a rear, bolt, or damage."
+        },
+        {
+          "task": "Fight while mounted",
+          "dc": 20,
+          "resolution": "Untrained mount. Success uses a move action. Failure uses the round. Failure by more than 5 loses control. Combat-trained mounts use their trick without the check."
+        },
+        {
+          "task": "Cover",
+          "dc": 15,
+          "resolution": "Reaction. Half cover, and no ability to attack while using it."
+        },
+        {
+          "task": "Soft fall",
+          "dc": 15,
+          "resolution": "Reaction. Failure takes 1d6 falling damage."
+        },
+        {
+          "task": "Leap",
+          "dc": 15,
+          "resolution": "Use the lower of Ride or mount Jump modifiers for the mount’s Jump. Check Ride to stay on."
+        },
+        {
+          "task": "Fast mount or dismount",
+          "dc": 20,
+          "resolution": "Free action on success, move action on failure. Requires an available move action. Armor penalty applies."
+        }
+      ]
+    },
+    {
+      "id": "core.skill.search",
+      "name": "Search",
+      "kind": "skill",
+      "source": {
+        "section": "Search",
+        "pdfPages": [
+          73
+        ],
+        "printedPages": [
+          72
+        ]
+      },
+      "keyAbility": "intelligence",
+      "description": "A full-round check within 10 feet examines a square or cube 5 feet on a side. It may reveal individual footprints, without their direction of travel or a trail to follow. Take 10 or 20. Meticulous gives +2.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.search.check",
+          "value": 2,
+          "scope": {
+            "feat": "meticulous"
+          }
+        }
+      ],
+      "action": "full-round",
+      "typicalRangeFeet": 10,
+      "searchAreaSideFeet": 5,
+      "take10": true,
+      "take20": true
+    },
+    {
+      "id": "core.table.search-task-dcs",
+      "name": "Search Task DCs",
+      "kind": "table",
+      "source": {
+        "section": "Search Task DCs",
+        "pdfPages": [
+          73
+        ],
+        "printedPages": [
+          72
+        ]
+      },
+      "columns": [
+        "task",
+        "dc"
+      ],
+      "rows": [
+        {
+          "task": "Ransack an area for an object",
+          "dc": 10
+        },
+        {
+          "task": "Typical secret compartment, simple trap, or obscure clue",
+          "dc": 20
+        },
+        {
+          "task": "Complex or well-hidden compartment or trap, or extremely obscure clue",
+          "dc": 25
+        }
+      ],
+      "notes": [
+        "The final row is printed as DC 25+."
+      ]
+    },
+    {
+      "id": "core.skill.sense-motive",
+      "name": "Sense Motive",
+      "kind": "skill",
+      "source": {
+        "section": "Sense Motive",
+        "pdfPages": [
+          73
+        ],
+        "printedPages": [
+          72
+        ]
+      },
+      "keyAbility": "wisdom",
+      "description": "Oppose Bluff as a reaction or assess behavior and trustworthiness at DC 20, taking at least one minute. Detect a hidden message against the sender’s Bluff result, understand it if beating DC by 5 or more, and misinterpret it on failure by 5 or more. No retry on the same bluff. Take 10 is allowed, take 20 is barred. Attentive gives +2.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.sense-motive.check",
+          "value": 2,
+          "scope": {
+            "feat": "attentive"
+          }
+        }
+      ],
+      "assessmentDC": 20,
+      "minimumAssessmentMinutes": 1,
+      "messageUnderstandingMargin": 5,
+      "messageMisinterpretationMargin": 5,
+      "take10": true,
+      "take20": false,
+      "retry": false
+    },
+    {
+      "id": "core.skill.sleight-of-hand",
+      "name": "Sleight of Hand",
+      "kind": "skill",
+      "source": {
+        "section": "Sleight of Hand",
+        "pdfPages": [
+          73,
+          74
+        ],
+        "printedPages": [
+          72,
+          73
+        ]
+      },
+      "keyAbility": "dexterity",
+      "description": "An attack action. Unattended small objects and minor tricks are DC 10. Under close observation, Spot detects a trick without preventing it. Taking an item from a person requires a result of 20 and their Spot detects the attempt when it exceeds the Sleight of Hand result. A second attempt against the same target or observer after failure or discovery adds +10 DC. Take 10 is allowed and take 20 is barred. The only untrained use described here is concealing an item on the body, and it requires taking 10. Nimble gives +2 with at least one rank. The armor penalty applies despite the omitted marker in Table 2-4.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.sleight-of-hand.dc",
+          "value": 10,
+          "scope": {
+            "retryAfterFailureOrDiscovery": true,
+            "sameTargetOrObserver": true
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.sleight-of-hand.check",
+          "value": 2,
+          "scope": {
+            "feat": "nimble",
+            "minimumRanks": 1
+          }
+        }
+      ],
+      "trainedOnly": true,
+      "armorPenalty": true,
+      "armorPenaltySource": "specific-skill-description",
+      "take10": true,
+      "take20": false,
+      "untrainedException": {
+        "task": "conceal-on-body",
+        "mustTake10": true
+      },
+      "minorTrickDC": 10,
+      "takeItemFromPersonDC": 20
+    },
+    {
+      "id": "core.skill.speak-language",
+      "name": "Speak Language",
+      "kind": "skill",
+      "source": {
+        "section": "Speak Language",
+        "pdfPages": [
+          74
+        ],
+        "printedPages": [
+          73
+        ]
+      },
+      "keyAbility": null,
+      "description": "The hero can automatically speak and understand the native language without ranks. An additional language costs one rank, each rank choosing a different language. No checks. Speaking and literacy are separate. The GM can restrict available languages.",
+      "effects": [],
+      "trainedOnly": true,
+      "ranksPerAdditionalLanguage": 1,
+      "nativeGrant": true,
+      "checkRequired": false,
+      "tableRef": "core.table.language-groups"
+    },
+    {
+      "id": "core.table.language-groups",
+      "name": "Language Groups in the Printed Sidebar",
+      "kind": "table",
+      "source": {
+        "section": "Language Groups in the Printed Sidebar",
+        "pdfPages": [
+          74
+        ],
+        "printedPages": [
+          73
+        ]
+      },
+      "columns": [
+        "group",
+        "examples"
+      ],
+      "rows": [
+        {
+          "group": "Algic",
+          "examples": [
+            {
+              "name": "Algonkin",
+              "ancient": false
+            },
+            {
+              "name": "Arapaho",
+              "ancient": false
+            },
+            {
+              "name": "Blackfoot",
+              "ancient": false
+            },
+            {
+              "name": "Cheyenne",
+              "ancient": false
+            },
+            {
+              "name": "Shawnee",
+              "ancient": false
+            }
+          ]
+        },
+        {
+          "group": "Armenian",
+          "examples": [
+            {
+              "name": "Armenian",
+              "ancient": false
+            }
+          ]
+        },
+        {
+          "group": "Athabascan",
+          "examples": [
+            {
+              "name": "Apache",
+              "ancient": false
+            },
+            {
+              "name": "Chipewyan",
+              "ancient": false
+            },
+            {
+              "name": "Navaho",
+              "ancient": false
+            }
+          ]
+        },
+        {
+          "group": "Attic",
+          "examples": [
+            {
+              "name": "Ancient Greek",
+              "ancient": true
+            },
+            {
+              "name": "Greek",
+              "ancient": false
+            }
+          ]
+        },
+        {
+          "group": "Baltic",
+          "examples": [
+            {
+              "name": "Latvian",
+              "ancient": false
+            },
+            {
+              "name": "Lithuanian",
+              "ancient": false
+            }
+          ]
+        },
+        {
+          "group": "Celtic",
+          "examples": [
+            {
+              "name": "Gaelic (Irish)",
+              "ancient": false
+            },
+            {
+              "name": "Gaelic (Scots)",
+              "ancient": false
+            },
+            {
+              "name": "Welsh",
+              "ancient": false
+            }
+          ]
+        },
+        {
+          "group": "Chinese",
+          "examples": [
+            {
+              "name": "Cantonese",
+              "ancient": false
+            },
+            {
+              "name": "Mandarin",
+              "ancient": false
+            }
+          ]
+        },
+        {
+          "group": "Finno-Lappic",
+          "examples": [
+            {
+              "name": "Estonian",
+              "ancient": false
+            },
+            {
+              "name": "Finnish",
+              "ancient": false
+            },
+            {
+              "name": "Lapp",
+              "ancient": false
+            }
+          ]
+        },
+        {
+          "group": "Germanic",
+          "examples": [
+            {
+              "name": "Afrikaans",
+              "ancient": false
+            },
+            {
+              "name": "Danish",
+              "ancient": false
+            },
+            {
+              "name": "Dutch",
+              "ancient": false
+            },
+            {
+              "name": "English",
+              "ancient": false
+            },
+            {
+              "name": "Flemish",
+              "ancient": false
+            },
+            {
+              "name": "German",
+              "ancient": false
+            },
+            {
+              "name": "Icelandic",
+              "ancient": false
+            },
+            {
+              "name": "Norwegian",
+              "ancient": false
+            },
+            {
+              "name": "Swedish",
+              "ancient": false
+            },
+            {
+              "name": "Yiddish",
+              "ancient": false
+            }
+          ]
+        },
+        {
+          "group": "Hamo-Semitic",
+          "examples": [
+            {
+              "name": "Coptic",
+              "ancient": true
+            },
+            {
+              "name": "Middle Egyptian",
+              "ancient": true
+            }
+          ]
+        },
+        {
+          "group": "Indic",
+          "examples": [
+            {
+              "name": "Hindi",
+              "ancient": false
+            },
+            {
+              "name": "Punjabi",
+              "ancient": false
+            },
+            {
+              "name": "Sanskrit",
+              "ancient": true
+            },
+            {
+              "name": "Urdu",
+              "ancient": false
+            }
+          ]
+        },
+        {
+          "group": "Iranian",
+          "examples": [
+            {
+              "name": "Farsi",
+              "ancient": false
+            },
+            {
+              "name": "Pashto",
+              "ancient": false
+            }
+          ]
+        },
+        {
+          "group": "Japanese",
+          "examples": [
+            {
+              "name": "Japanese",
+              "ancient": false
+            }
+          ]
+        },
+        {
+          "group": "Korean",
+          "examples": [
+            {
+              "name": "Korean",
+              "ancient": false
+            }
+          ]
+        },
+        {
+          "group": "Romance",
+          "examples": [
+            {
+              "name": "French",
+              "ancient": false
+            },
+            {
+              "name": "Italian",
+              "ancient": false
+            },
+            {
+              "name": "Latin",
+              "ancient": true
+            },
+            {
+              "name": "Portuguese",
+              "ancient": false
+            },
+            {
+              "name": "Romanian",
+              "ancient": false
+            },
+            {
+              "name": "Spanish",
+              "ancient": false
+            }
+          ]
+        },
+        {
+          "group": "Semitic",
+          "examples": [
+            {
+              "name": "Akkadian (aka Babylonian)",
+              "ancient": true
+            },
+            {
+              "name": "Ancient Hebrew",
+              "ancient": true
+            },
+            {
+              "name": "Arabic",
+              "ancient": false
+            },
+            {
+              "name": "Aramaic",
+              "ancient": true
+            },
+            {
+              "name": "Hebrew",
+              "ancient": false
+            }
+          ]
+        },
+        {
+          "group": "Slavic",
+          "examples": [
+            {
+              "name": "Belorussian",
+              "ancient": false
+            },
+            {
+              "name": "Bulgarian",
+              "ancient": false
+            },
+            {
+              "name": "Czech",
+              "ancient": false
+            },
+            {
+              "name": "Polish",
+              "ancient": false
+            },
+            {
+              "name": "Russian",
+              "ancient": false
+            },
+            {
+              "name": "Serbo-Croatian",
+              "ancient": false
+            },
+            {
+              "name": "Slovak",
+              "ancient": false
+            },
+            {
+              "name": "Ukrainian",
+              "ancient": false
+            }
+          ]
+        },
+        {
+          "group": "Tibeto-Burman",
+          "examples": [
+            {
+              "name": "Burmese",
+              "ancient": false
+            },
+            {
+              "name": "Sherpa",
+              "ancient": false
+            },
+            {
+              "name": "Tibetan",
+              "ancient": false
+            }
+          ]
+        },
+        {
+          "group": "Turkic",
+          "examples": [
+            {
+              "name": "Azerbaijani",
+              "ancient": false
+            },
+            {
+              "name": "Turkish",
+              "ancient": false
+            },
+            {
+              "name": "Uzbek",
+              "ancient": false
+            }
+          ]
+        },
+        {
+          "group": "Ugric",
+          "examples": [
+            {
+              "name": "Hungarian (aka Magyar)",
+              "ancient": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "† The original footnote identifies these as ancient languages spoken chiefly by scholars or sometimes by small isolated populations. Group labels are preserved as printed."
+      ]
+    },
+    {
+      "id": "core.skill.spot",
+      "name": "Spot",
+      "kind": "skill",
+      "source": {
+        "section": "Spot",
+        "pdfPages": [
+          74,
+          75
+        ],
+        "printedPages": [
+          73,
+          74
+        ]
+      },
+      "keyAbility": "wisdom",
+      "description": "React to a new opportunity or use a full-round action to look deliberately or retry. The GM may roll in secret. Oppose Hide for hidden creatures, or use the pertinent disguise or concealment rule. Take 10 and take 20. Distance gives −1 per 10 feet and being in the midst of activity gives another −5. Alertness adds +2.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.spot.check",
+          "value": {
+            "op": "multiply",
+            "args": [
+              -1,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "spot.distanceFeet"
+                      },
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.spot.check",
+          "value": -5,
+          "scope": {
+            "observerInMidstOfActivity": true
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.spot.check",
+          "value": 2,
+          "scope": {
+            "feat": "alertness"
+          }
+        }
+      ],
+      "take10": true,
+      "take20": true,
+      "retry": true,
+      "actionTypes": [
+        "reaction",
+        "full-round"
+      ]
+    },
+    {
+      "id": "core.skill.survival",
+      "name": "Survival",
+      "kind": "skill",
+      "source": {
+        "section": "Survival",
+        "pdfPages": [
+          75
+        ],
+        "printedPages": [
+          74
+        ]
+      },
+      "keyAbility": "wisdom",
+      "description": "Basic checks occur daily or when a hazard arises. Tracking requires Track and follows the distance rules in that feat. Take 10 is allowed. Take 20 to track or if failure carries no penalty or danger, except on periodic subsistence checks. Guide grants +2.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.survival.check",
+          "value": 2,
+          "scope": {
+            "feat": "guide"
+          }
+        },
+        {
+          "op": "add",
+          "target": "save.fortitude.roll",
+          "value": 2,
+          "bonusType": "circumstance",
+          "scope": {
+            "severeWeather": true,
+            "survivalSucceededDC": 15,
+            "travelAtMostHalfSpeed": true
+          }
+        },
+        {
+          "op": "add",
+          "target": "save.fortitude.roll",
+          "value": 4,
+          "bonusType": "circumstance",
+          "scope": {
+            "severeWeather": true,
+            "survivalSucceededDC": 15,
+            "stationary": true
+          }
+        }
+      ],
+      "take10": true,
+      "take20When": "tracking-or-no-danger-except-periodic-subsistence"
+    },
+    {
+      "id": "core.table.survival-task-dcs",
+      "name": "Survival Task DCs",
+      "kind": "table",
+      "source": {
+        "section": "Survival Task DCs",
+        "pdfPages": [
+          75
+        ],
+        "printedPages": [
+          74
+        ]
+      },
+      "columns": [
+        "task",
+        "dc"
+      ],
+      "rows": [
+        {
+          "task": "Subsist by hunting and foraging while moving up to half speed. Feed one extra person per 2 points over DC.",
+          "dc": 10
+        },
+        {
+          "task": "Severe weather. +2 circumstance to Fortitude while moving up to half speed, or +4 if stationary. Extend to one other person per point over DC.",
+          "dc": 15
+        },
+        {
+          "task": "Avoid getting lost or natural hazards.",
+          "dc": 18
+        }
+      ]
+    },
+    {
+      "id": "core.skill.swim",
+      "name": "Swim",
+      "kind": "skill",
+      "source": {
+        "section": "Swim",
+        "pdfPages": [
+          75
+        ],
+        "printedPages": [
+          74
+        ]
+      },
+      "keyAbility": "strength",
+      "description": "Check once per round. A move action swims one-quarter speed and a full-round action half speed. Failure prevents movement, and failure by 5 or more sends the hero underwater. Breath lasts for rounds equal to Constitution score with free or move actions only. An attack or full-round action consumes one additional round. After that make a Constitution check each round starting at DC 10 and increasing by 1 each round. Failure starts drowning. Each hour of swimming requires DC 20. Successive failures produce fatigue, exhaustion, and unconsciousness with immediate drowning. Retry next round. Take 10 but not take 20. Athletic grants +2. The specific carried-gear penalty is −1 per 5 pounds, including armor and weapons.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.swim.check",
+          "value": {
+            "op": "multiply",
+            "args": [
+              -1,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.carriedGearPounds"
+                      },
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.swim.check",
+          "value": 2,
+          "scope": {
+            "feat": "athletic"
+          }
+        }
+      ],
+      "armorPenaltyHeader": true,
+      "penaltyMode": "carried-weight",
+      "submergeFailureMargin": 5,
+      "hourlyDC": 20,
+      "movementFractions": {
+        "move": 0.25,
+        "full-round": 0.5
+      },
+      "hourlyFailureStates": [
+        "fatigued",
+        "exhausted",
+        "unconscious"
+      ],
+      "breath": {
+        "initialRounds": {
+          "ref": "ability.constitution.score"
+        },
+        "extraRoundPerAttackOrFullRound": 1,
+        "initialCheckDC": 10,
+        "increaseEachRound": 1
+      },
+      "take10": true,
+      "take20": false
+    },
+    {
+      "id": "core.table.swim-water-dc",
+      "name": "Swim Conditions",
+      "kind": "table",
+      "source": {
+        "section": "Swim Conditions",
+        "pdfPages": [
+          75
+        ],
+        "printedPages": [
+          74
+        ]
+      },
+      "columns": [
+        "task",
+        "dc"
+      ],
+      "rows": [
+        {
+          "task": "Calm water",
+          "dc": 10
+        },
+        {
+          "task": "Rough water",
+          "dc": 15
+        },
+        {
+          "task": "Stormy water",
+          "dc": 20
+        }
+      ]
+    },
+    {
+      "id": "core.skill.treat-injury",
+      "name": "Treat Injury",
+      "kind": "skill",
+      "source": {
+        "section": "Treat Injury",
+        "pdfPages": [
+          75,
+          76
+        ],
+        "printedPages": [
+          74,
+          75
+        ]
+      },
+      "keyAbility": "wisdom",
+      "description": "Use the appropriate kit. The general missing-kit penalty is −4, while stabilizing explicitly requires a medical kit. Revive allows a first aid or medical kit. Treating oneself imposes −5 and is limited to first aid, disease, or poison. Take 10 is allowed. Take 20 only to restore HP or revive. Retry restoring, reviving, stabilizing, or performing surgery subject to the limits below. Medical Expert gives +2.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.treat-injury.check",
+          "value": -4,
+          "scope": {
+            "missingProperKit": true,
+            "exceptRequiredKitTasks": [
+              "stabilize"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.treat-injury.check",
+          "value": -5,
+          "scope": {
+            "selfTreatment": true
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.treat-injury.check",
+          "value": -4,
+          "scope": {
+            "task": "surgery",
+            "noSurgeryFeat": true
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.treat-injury.check",
+          "value": 2,
+          "scope": {
+            "feat": "medical-expert"
+          }
+        }
+      ],
+      "take10": true,
+      "take20Tasks": [
+        "restore-hp",
+        "revive"
+      ],
+      "retryTasks": [
+        "restore-hp",
+        "revive",
+        "stabilize",
+        "surgery"
+      ],
+      "tasks": {
+        "long-term-care": {
+          "dc": 15,
+          "patientMaximum": {
+            "ref": "skill.treat-injury.ranks"
+          },
+          "careMinutesPerPatient": 30,
+          "hpPerLevel": 3,
+          "temporaryAbilityDamageHealed": 3
+        },
+        "restore-hp": {
+          "dc": 15,
+          "action": "full-round",
+          "healing": "1d4",
+          "successfulUsesPerDay": 1
+        },
+        "revive": {
+          "dc": 15,
+          "action": "attack",
+          "removes": [
+            "dazed",
+            "stunned",
+            "unconscious"
+          ],
+          "requiresStabilizingBelowHP": 0
+        },
+        "stabilize": {
+          "dc": 15,
+          "action": "attack",
+          "requiresMedicalKit": true,
+          "hpRestored": 0
+        },
+        "surgery": {
+          "dc": 20,
+          "healingDiePerPatientLevel": "1d6",
+          "timeHours": "1d4 plus 1 per HP below zero",
+          "successfulUsesPer24Hours": 1,
+          "fatigueHours": {
+            "op": "max",
+            "args": [
+              6,
+              {
+                "op": "sum",
+                "args": [
+                  24,
+                  {
+                    "op": "multiply",
+                    "args": [
+                      -2,
+                      {
+                        "ref": "surgery.checkMargin"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "treat-disease": {
+          "dc": 15,
+          "minutes": 10,
+          "saveBonus": {
+            "ref": "skill.treat-injury.ranks"
+          }
+        },
+        "treat-poison": {
+          "dc": 15,
+          "action": "attack",
+          "saveBonus": {
+            "ref": "skill.treat-injury.ranks"
+          }
+        }
+      }
+    },
+    {
+      "id": "core.skill.tumble",
+      "name": "Tumble",
+      "kind": "skill",
+      "source": {
+        "section": "Tumble",
+        "pdfPages": [
+          76
+        ],
+        "printedPages": [
+          75
+        ]
+      },
+      "keyAbility": "dexterity",
+      "description": "Trained only and subject to armor penalty. DC 15 as a reaction reduces the effective falling distance by 10 feet, once per fall. DC 20 allows tumbling up to 20 feet past opponents or tumbling through their squares. Use a free action during a move action. Success avoids attacks of opportunity and failure moves as planned while provoking normally. No retries or take 20. Take 10 is allowed. With 5 ranks, fighting defensively gives +3 dodge instead of +2, and total defense gives +6 instead of +4. Acrobatic gives +2 if at least one rank.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.tumble.check",
+          "value": 2,
+          "scope": {
+            "feat": "acrobatic",
+            "minimumRanks": 1
+          }
+        },
+        {
+          "op": "add",
+          "target": "falling.effective-distance-feet",
+          "value": -10,
+          "scope": {
+            "task": "land-softly",
+            "success": true
+          }
+        },
+        {
+          "op": "set",
+          "target": "defense.fighting-defensively.dodge-bonus",
+          "value": 3,
+          "scope": {
+            "minimumTumbleRanks": 5,
+            "replaces": 2
+          }
+        },
+        {
+          "op": "set",
+          "target": "defense.total-defense.dodge-bonus",
+          "value": 6,
+          "scope": {
+            "minimumTumbleRanks": 5,
+            "replaces": 4
+          }
+        }
+      ],
+      "trainedOnly": true,
+      "armorPenalty": true,
+      "take10": true,
+      "take20": false,
+      "retry": false,
+      "tasks": {
+        "landSoftly": {
+          "dc": 15,
+          "action": "reaction",
+          "maximumUsesPerFall": 1
+        },
+        "pastOpponents": {
+          "dc": 20,
+          "maximumFeet": 20
+        },
+        "throughOpponents": {
+          "dc": 20
+        }
+      }
+    }
+  ]
+}

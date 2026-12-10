@@ -1,0 +1,925 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Five basic class progression tables for Fast, Tough, Smart, Dedicated, and Charismatic Hero. Class talent and feat catalogue entries are outside this batch."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.table.fast-hero-progression",
+      "name": "Table 1-4: The Fast Hero",
+      "kind": "table",
+      "source": {
+        "section": "Table 1-4: The Fast Hero",
+        "pdfPages": [
+          23
+        ],
+        "printedPages": [
+          22
+        ]
+      },
+      "columns": [
+        "level",
+        "baseAttack",
+        "fortitude",
+        "reflex",
+        "will",
+        "feature",
+        "defense",
+        "reputation"
+      ],
+      "rowSelection": {
+        "key": "level",
+        "input": "class.level",
+        "mode": "current-only"
+      },
+      "rows": [
+        {
+          "level": 1,
+          "baseAttack": 0,
+          "fortitude": 0,
+          "reflex": 1,
+          "will": 0,
+          "feature": "Talent",
+          "defense": 3,
+          "reputation": 0
+        },
+        {
+          "level": 2,
+          "baseAttack": 1,
+          "fortitude": 0,
+          "reflex": 2,
+          "will": 0,
+          "feature": "Bonus feat",
+          "defense": 4,
+          "reputation": 0
+        },
+        {
+          "level": 3,
+          "baseAttack": 2,
+          "fortitude": 1,
+          "reflex": 2,
+          "will": 1,
+          "feature": "Talent",
+          "defense": 4,
+          "reputation": 1
+        },
+        {
+          "level": 4,
+          "baseAttack": 3,
+          "fortitude": 1,
+          "reflex": 2,
+          "will": 1,
+          "feature": "Bonus feat",
+          "defense": 5,
+          "reputation": 1
+        },
+        {
+          "level": 5,
+          "baseAttack": 3,
+          "fortitude": 1,
+          "reflex": 3,
+          "will": 1,
+          "feature": "Talent",
+          "defense": 5,
+          "reputation": 1
+        },
+        {
+          "level": 6,
+          "baseAttack": 4,
+          "fortitude": 2,
+          "reflex": 3,
+          "will": 2,
+          "feature": "Bonus feat",
+          "defense": 6,
+          "reputation": 2
+        },
+        {
+          "level": 7,
+          "baseAttack": 5,
+          "fortitude": 2,
+          "reflex": 4,
+          "will": 2,
+          "feature": "Talent",
+          "defense": 5,
+          "reputation": 2
+        },
+        {
+          "level": 8,
+          "baseAttack": 6,
+          "fortitude": 2,
+          "reflex": 4,
+          "will": 2,
+          "feature": "Bonus feat",
+          "defense": 7,
+          "reputation": 2
+        },
+        {
+          "level": 9,
+          "baseAttack": 6,
+          "fortitude": 3,
+          "reflex": 4,
+          "will": 3,
+          "feature": "Talent",
+          "defense": 7,
+          "reputation": 3
+        },
+        {
+          "level": 10,
+          "baseAttack": 7,
+          "fortitude": 3,
+          "reflex": 5,
+          "will": 3,
+          "feature": "Bonus feat",
+          "defense": 8,
+          "reputation": 3
+        }
+      ],
+      "rowEffects": [
+        {
+          "op": "add",
+          "target": "attack.base",
+          "value": {
+            "ref": "row.baseAttack"
+          },
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "save.fortitude.base",
+          "value": {
+            "ref": "row.fortitude"
+          },
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "save.reflex.base",
+          "value": {
+            "ref": "row.reflex"
+          },
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "save.will.base",
+          "value": {
+            "ref": "row.will"
+          },
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "defense.class",
+          "value": {
+            "ref": "row.defense"
+          },
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "reputation.base",
+          "value": {
+            "ref": "row.reputation"
+          },
+          "stacking": "sum"
+        }
+      ],
+      "notes": [
+        "The scan shows +5 Defense at 7th level, after +6 at 6th level. The transcription preserves both values as printed."
+      ]
+    },
+    {
+      "id": "core.table.tough-hero-progression",
+      "name": "Table 1-5: The Tough Hero",
+      "kind": "table",
+      "source": {
+        "section": "Table 1-5: The Tough Hero",
+        "pdfPages": [
+          25
+        ],
+        "printedPages": [
+          24
+        ]
+      },
+      "columns": [
+        "level",
+        "baseAttack",
+        "fortitude",
+        "reflex",
+        "will",
+        "feature",
+        "defense",
+        "reputation"
+      ],
+      "rowSelection": {
+        "key": "level",
+        "input": "class.level",
+        "mode": "current-only"
+      },
+      "rows": [
+        {
+          "level": 1,
+          "baseAttack": 0,
+          "fortitude": 1,
+          "reflex": 0,
+          "will": 0,
+          "feature": "Talent",
+          "defense": 1,
+          "reputation": 0
+        },
+        {
+          "level": 2,
+          "baseAttack": 1,
+          "fortitude": 2,
+          "reflex": 0,
+          "will": 0,
+          "feature": "Bonus feat",
+          "defense": 2,
+          "reputation": 0
+        },
+        {
+          "level": 3,
+          "baseAttack": 2,
+          "fortitude": 2,
+          "reflex": 1,
+          "will": 1,
+          "feature": "Talent",
+          "defense": 2,
+          "reputation": 1
+        },
+        {
+          "level": 4,
+          "baseAttack": 3,
+          "fortitude": 2,
+          "reflex": 1,
+          "will": 1,
+          "feature": "Bonus feat",
+          "defense": 3,
+          "reputation": 1
+        },
+        {
+          "level": 5,
+          "baseAttack": 3,
+          "fortitude": 3,
+          "reflex": 1,
+          "will": 1,
+          "feature": "Talent",
+          "defense": 3,
+          "reputation": 1
+        },
+        {
+          "level": 6,
+          "baseAttack": 4,
+          "fortitude": 3,
+          "reflex": 2,
+          "will": 2,
+          "feature": "Bonus feat",
+          "defense": 3,
+          "reputation": 2
+        },
+        {
+          "level": 7,
+          "baseAttack": 5,
+          "fortitude": 4,
+          "reflex": 2,
+          "will": 2,
+          "feature": "Talent",
+          "defense": 4,
+          "reputation": 2
+        },
+        {
+          "level": 8,
+          "baseAttack": 6,
+          "fortitude": 4,
+          "reflex": 2,
+          "will": 2,
+          "feature": "Bonus feat",
+          "defense": 4,
+          "reputation": 2
+        },
+        {
+          "level": 9,
+          "baseAttack": 6,
+          "fortitude": 4,
+          "reflex": 3,
+          "will": 3,
+          "feature": "Talent",
+          "defense": 5,
+          "reputation": 3
+        },
+        {
+          "level": 10,
+          "baseAttack": 7,
+          "fortitude": 5,
+          "reflex": 3,
+          "will": 3,
+          "feature": "Bonus feat",
+          "defense": 5,
+          "reputation": 3
+        }
+      ],
+      "rowEffects": [
+        {
+          "op": "add",
+          "target": "attack.base",
+          "value": {
+            "ref": "row.baseAttack"
+          },
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "save.fortitude.base",
+          "value": {
+            "ref": "row.fortitude"
+          },
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "save.reflex.base",
+          "value": {
+            "ref": "row.reflex"
+          },
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "save.will.base",
+          "value": {
+            "ref": "row.will"
+          },
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "defense.class",
+          "value": {
+            "ref": "row.defense"
+          },
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "reputation.base",
+          "value": {
+            "ref": "row.reputation"
+          },
+          "stacking": "sum"
+        }
+      ]
+    },
+    {
+      "id": "core.table.smart-hero-progression",
+      "name": "Table 1-6: The Smart Hero",
+      "kind": "table",
+      "source": {
+        "section": "Table 1-6: The Smart Hero",
+        "pdfPages": [
+          27
+        ],
+        "printedPages": [
+          26
+        ]
+      },
+      "columns": [
+        "level",
+        "baseAttack",
+        "fortitude",
+        "reflex",
+        "will",
+        "feature",
+        "defense",
+        "reputation"
+      ],
+      "rowSelection": {
+        "key": "level",
+        "input": "class.level",
+        "mode": "current-only"
+      },
+      "rows": [
+        {
+          "level": 1,
+          "baseAttack": 0,
+          "fortitude": 0,
+          "reflex": 0,
+          "will": 1,
+          "feature": "Talent",
+          "defense": 0,
+          "reputation": 1
+        },
+        {
+          "level": 2,
+          "baseAttack": 1,
+          "fortitude": 0,
+          "reflex": 0,
+          "will": 2,
+          "feature": "Bonus feat",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 3,
+          "baseAttack": 1,
+          "fortitude": 1,
+          "reflex": 1,
+          "will": 2,
+          "feature": "Talent",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 4,
+          "baseAttack": 2,
+          "fortitude": 1,
+          "reflex": 1,
+          "will": 2,
+          "feature": "Bonus feat",
+          "defense": 1,
+          "reputation": 2
+        },
+        {
+          "level": 5,
+          "baseAttack": 2,
+          "fortitude": 1,
+          "reflex": 1,
+          "will": 3,
+          "feature": "Talent",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 6,
+          "baseAttack": 3,
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 3,
+          "feature": "Bonus feat",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 7,
+          "baseAttack": 3,
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 4,
+          "feature": "Talent",
+          "defense": 2,
+          "reputation": 3
+        },
+        {
+          "level": 8,
+          "baseAttack": 4,
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 4,
+          "feature": "Bonus feat",
+          "defense": 3,
+          "reputation": 3
+        },
+        {
+          "level": 9,
+          "baseAttack": 4,
+          "fortitude": 3,
+          "reflex": 3,
+          "will": 4,
+          "feature": "Talent",
+          "defense": 3,
+          "reputation": 3
+        },
+        {
+          "level": 10,
+          "baseAttack": 5,
+          "fortitude": 3,
+          "reflex": 3,
+          "will": 5,
+          "feature": "Bonus feat",
+          "defense": 3,
+          "reputation": 4
+        }
+      ],
+      "rowEffects": [
+        {
+          "op": "add",
+          "target": "attack.base",
+          "value": {
+            "ref": "row.baseAttack"
+          },
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "save.fortitude.base",
+          "value": {
+            "ref": "row.fortitude"
+          },
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "save.reflex.base",
+          "value": {
+            "ref": "row.reflex"
+          },
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "save.will.base",
+          "value": {
+            "ref": "row.will"
+          },
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "defense.class",
+          "value": {
+            "ref": "row.defense"
+          },
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "reputation.base",
+          "value": {
+            "ref": "row.reputation"
+          },
+          "stacking": "sum"
+        }
+      ]
+    },
+    {
+      "id": "core.table.dedicated-hero-progression",
+      "name": "Table 1-7: The Dedicated Hero",
+      "kind": "table",
+      "source": {
+        "section": "Table 1-7: The Dedicated Hero",
+        "pdfPages": [
+          29
+        ],
+        "printedPages": [
+          28
+        ]
+      },
+      "columns": [
+        "level",
+        "baseAttack",
+        "fortitude",
+        "reflex",
+        "will",
+        "feature",
+        "defense",
+        "reputation"
+      ],
+      "rowSelection": {
+        "key": "level",
+        "input": "class.level",
+        "mode": "current-only"
+      },
+      "rows": [
+        {
+          "level": 1,
+          "baseAttack": 0,
+          "fortitude": 1,
+          "reflex": 0,
+          "will": 1,
+          "feature": "Talent",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 2,
+          "baseAttack": 1,
+          "fortitude": 2,
+          "reflex": 0,
+          "will": 2,
+          "feature": "Bonus feat",
+          "defense": 2,
+          "reputation": 1
+        },
+        {
+          "level": 3,
+          "baseAttack": 2,
+          "fortitude": 2,
+          "reflex": 1,
+          "will": 2,
+          "feature": "Talent",
+          "defense": 2,
+          "reputation": 1
+        },
+        {
+          "level": 4,
+          "baseAttack": 3,
+          "fortitude": 2,
+          "reflex": 1,
+          "will": 2,
+          "feature": "Bonus feat",
+          "defense": 3,
+          "reputation": 2
+        },
+        {
+          "level": 5,
+          "baseAttack": 3,
+          "fortitude": 3,
+          "reflex": 1,
+          "will": 3,
+          "feature": "Talent",
+          "defense": 3,
+          "reputation": 2
+        },
+        {
+          "level": 6,
+          "baseAttack": 4,
+          "fortitude": 3,
+          "reflex": 2,
+          "will": 3,
+          "feature": "Bonus feat",
+          "defense": 3,
+          "reputation": 2
+        },
+        {
+          "level": 7,
+          "baseAttack": 5,
+          "fortitude": 4,
+          "reflex": 2,
+          "will": 4,
+          "feature": "Talent",
+          "defense": 4,
+          "reputation": 3
+        },
+        {
+          "level": 8,
+          "baseAttack": 6,
+          "fortitude": 4,
+          "reflex": 2,
+          "will": 4,
+          "feature": "Bonus feat",
+          "defense": 4,
+          "reputation": 3
+        },
+        {
+          "level": 9,
+          "baseAttack": 6,
+          "fortitude": 4,
+          "reflex": 3,
+          "will": 4,
+          "feature": "Talent",
+          "defense": 5,
+          "reputation": 3
+        },
+        {
+          "level": 10,
+          "baseAttack": 7,
+          "fortitude": 5,
+          "reflex": 3,
+          "will": 5,
+          "feature": "Bonus feat",
+          "defense": 5,
+          "reputation": 4
+        }
+      ],
+      "rowEffects": [
+        {
+          "op": "add",
+          "target": "attack.base",
+          "value": {
+            "ref": "row.baseAttack"
+          },
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "save.fortitude.base",
+          "value": {
+            "ref": "row.fortitude"
+          },
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "save.reflex.base",
+          "value": {
+            "ref": "row.reflex"
+          },
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "save.will.base",
+          "value": {
+            "ref": "row.will"
+          },
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "defense.class",
+          "value": {
+            "ref": "row.defense"
+          },
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "reputation.base",
+          "value": {
+            "ref": "row.reputation"
+          },
+          "stacking": "sum"
+        }
+      ]
+    },
+    {
+      "id": "core.table.charismatic-hero-progression",
+      "name": "Table 1-8: The Charismatic Hero",
+      "kind": "table",
+      "source": {
+        "section": "Table 1-8: The Charismatic Hero",
+        "pdfPages": [
+          31
+        ],
+        "printedPages": [
+          30
+        ]
+      },
+      "columns": [
+        "level",
+        "baseAttack",
+        "fortitude",
+        "reflex",
+        "will",
+        "feature",
+        "defense",
+        "reputation"
+      ],
+      "rowSelection": {
+        "key": "level",
+        "input": "class.level",
+        "mode": "current-only"
+      },
+      "rows": [
+        {
+          "level": 1,
+          "baseAttack": 0,
+          "fortitude": 1,
+          "reflex": 1,
+          "will": 0,
+          "feature": "Talent",
+          "defense": 0,
+          "reputation": 2
+        },
+        {
+          "level": 2,
+          "baseAttack": 1,
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 0,
+          "feature": "Bonus feat",
+          "defense": 1,
+          "reputation": 2
+        },
+        {
+          "level": 3,
+          "baseAttack": 1,
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 1,
+          "feature": "Talent",
+          "defense": 1,
+          "reputation": 2
+        },
+        {
+          "level": 4,
+          "baseAttack": 2,
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 1,
+          "feature": "Bonus feat",
+          "defense": 1,
+          "reputation": 3
+        },
+        {
+          "level": 5,
+          "baseAttack": 2,
+          "fortitude": 3,
+          "reflex": 3,
+          "will": 1,
+          "feature": "Talent",
+          "defense": 2,
+          "reputation": 3
+        },
+        {
+          "level": 6,
+          "baseAttack": 3,
+          "fortitude": 3,
+          "reflex": 3,
+          "will": 2,
+          "feature": "Bonus feat",
+          "defense": 2,
+          "reputation": 3
+        },
+        {
+          "level": 7,
+          "baseAttack": 3,
+          "fortitude": 4,
+          "reflex": 4,
+          "will": 2,
+          "feature": "Talent",
+          "defense": 2,
+          "reputation": 4
+        },
+        {
+          "level": 8,
+          "baseAttack": 4,
+          "fortitude": 4,
+          "reflex": 4,
+          "will": 2,
+          "feature": "Bonus feat",
+          "defense": 3,
+          "reputation": 4
+        },
+        {
+          "level": 9,
+          "baseAttack": 4,
+          "fortitude": 4,
+          "reflex": 4,
+          "will": 3,
+          "feature": "Talent",
+          "defense": 3,
+          "reputation": 4
+        },
+        {
+          "level": 10,
+          "baseAttack": 5,
+          "fortitude": 5,
+          "reflex": 5,
+          "will": 3,
+          "feature": "Bonus feat",
+          "defense": 3,
+          "reputation": 5
+        }
+      ],
+      "rowEffects": [
+        {
+          "op": "add",
+          "target": "attack.base",
+          "value": {
+            "ref": "row.baseAttack"
+          },
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "save.fortitude.base",
+          "value": {
+            "ref": "row.fortitude"
+          },
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "save.reflex.base",
+          "value": {
+            "ref": "row.reflex"
+          },
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "save.will.base",
+          "value": {
+            "ref": "row.will"
+          },
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "defense.class",
+          "value": {
+            "ref": "row.defense"
+          },
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "reputation.base",
+          "value": {
+            "ref": "row.reputation"
+          },
+          "stacking": "sum"
+        }
+      ]
+    }
+  ]
+}

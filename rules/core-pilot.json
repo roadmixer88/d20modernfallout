@@ -1,0 +1,2106 @@
+{
+  "schemaVersion": "0.1.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.class.strong-hero",
+      "name": "Strong Hero",
+      "kind": "class",
+      "source": {
+        "section": "The Strong Hero / Table 1-3",
+        "pdfPages": [
+          21,
+          22
+        ],
+        "printedPages": [
+          20,
+          21
+        ]
+      },
+      "keyAbility": "strength",
+      "hitDie": "1d8",
+      "classSkills": [
+        "climb",
+        "craft.structural",
+        "handle-animal",
+        "jump",
+        "knowledge.current-events",
+        "knowledge.popular-culture",
+        "knowledge.streetwise",
+        "knowledge.tactics",
+        "profession",
+        "read-write-language.*",
+        "repair",
+        "speak-language.*",
+        "swim"
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              6,
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              7,
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              8,
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 8,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              9,
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 9,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "talent"
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              10,
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 10,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "bonus-feat"
+          }
+        ]
+      },
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "ref": "character.level.after"
+                          },
+                          1
+                        ]
+                      },
+                      8,
+                      {
+                        "op": "roll",
+                        "args": [
+                          "1d8"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              5,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "op": "max",
+                "args": [
+                  1,
+                  {
+                    "op": "sum",
+                    "args": [
+                      3,
+                      {
+                        "ref": "ability.intelligence.modifier"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      1
+                    ]
+                  },
+                  4,
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "grant",
+          "target": "character.feats",
+          "value": "simple-weapons-proficiency",
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "class.level.after"
+              },
+              1
+            ]
+          }
+        }
+      ],
+      "featureChoiceLists": {
+        "talent": {
+          "count": 1,
+          "options": [
+            "core.talent.extreme-effort",
+            "core.talent.improved-extreme-effort",
+            "core.talent.advanced-extreme-effort",
+            "core.talent.ignore-hardness",
+            "core.talent.improved-ignore-hardness",
+            "core.talent.advanced-ignore-hardness",
+            "core.talent.melee-smash",
+            "core.talent.improved-melee-smash",
+            "core.talent.advanced-melee-smash"
+          ]
+        },
+        "bonus-feat": {
+          "count": 1,
+          "requiresPrerequisites": true,
+          "options": [
+            "animal-affinity",
+            "archaic-weapons-proficiency",
+            "athletic",
+            "blind-fight",
+            "brawl",
+            "cleave",
+            "combat-martial-arts",
+            "combat-reflexes",
+            "great-cleave",
+            "improved-brawl",
+            "improved-combat-martial-arts",
+            "power-attack",
+            "core.feat.weapon-focus"
+          ]
+        }
+      },
+      "manualResolution": [
+        {
+          "condition": "Use a bonus feat other than Weapon Focus",
+          "reason": "The feat's full record is outside the pilot. Resolve its prerequisites and effects against the source before applying it."
+        }
+      ]
+    },
+    {
+      "id": "core.occupation.academic",
+      "name": "Academic",
+      "kind": "occupation",
+      "source": {
+        "section": "Starting Occupations / Academic",
+        "pdfPages": [
+          33
+        ],
+        "printedPages": [
+          32
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          23
+        ]
+      },
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      },
+      "onSelect": [
+        {
+          "op": "add",
+          "target": "wealth.current",
+          "value": 3
+        }
+      ],
+      "choices": [
+        {
+          "id": "skills",
+          "count": 3,
+          "distinct": true,
+          "options": [
+            "computer-use",
+            "craft.writing",
+            "decipher-script",
+            "gather-information",
+            "knowledge.arcane-lore",
+            "knowledge.art",
+            "knowledge.behavioral-sciences",
+            "knowledge.business",
+            "knowledge.civics",
+            "knowledge.current-events",
+            "knowledge.earth-and-life-sciences",
+            "knowledge.history",
+            "knowledge.physical-sciences",
+            "knowledge.popular-culture",
+            "knowledge.tactics",
+            "knowledge.technology",
+            "knowledge.theology-and-philosophy",
+            "research",
+            {
+              "skill": "read-write-language",
+              "parameter": "language",
+              "new": true
+            },
+            {
+              "skill": "speak-language",
+              "parameter": "language",
+              "new": true
+            }
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "grant",
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.feat.weapon-focus",
+      "name": "Weapon Focus",
+      "kind": "feat",
+      "source": {
+        "section": "Weapon Focus",
+        "pdfPages": [
+          90
+        ],
+        "printedPages": [
+          89
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              1
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.weaponProficiencies"
+              },
+              {
+                "ref": "choice.weapon"
+              }
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "weapon",
+          "count": 1,
+          "optionsFrom": "weapon-types",
+          "explicitOptions": [
+            "unarmed-strike",
+            "grapple"
+          ]
+        }
+      ],
+      "selection": {
+        "repeatable": true,
+        "uniqueBy": "choice.weapon"
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": 1,
+          "stacking": "once-per-weapon-type",
+          "scope": {
+            "weapon": {
+              "ref": "choice.weapon"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.rule.armor-table-effects",
+      "name": "Armor table effects",
+      "kind": "rule",
+      "source": {
+        "section": "Armor Proficiency; Armor Table and Table 4-9",
+        "pdfPages": [
+          81,
+          110,
+          111
+        ],
+        "printedPages": [
+          80,
+          109,
+          110
+        ]
+      },
+      "activation": "use-item-appliesWhen",
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.equipment",
+          "value": {
+            "op": "if",
+            "args": [
+              {
+                "ref": "item.wearerProficient"
+              },
+              {
+                "ref": "item.stats.equipmentBonus"
+              },
+              {
+                "ref": "item.stats.nonproficientBonus"
+              }
+            ]
+          },
+          "bonusType": "equipment",
+          "stacking": "highest"
+        },
+        {
+          "op": "cap",
+          "target": "defense.dexterity-modifier",
+          "value": {
+            "ref": "item.stats.maxDexBonus"
+          },
+          "stacking": "lowest-cap",
+          "scope": {
+            "component": "positive-dexterity-bonus",
+            "countsAsLosingDexterityBonus": false
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": {
+            "ref": "item.stats.armorPenalty"
+          },
+          "scope": {
+            "skills": [
+              "balance",
+              "climb",
+              "escape-artist",
+              "hide",
+              "jump",
+              "move-silently",
+              "tumble"
+            ]
+          },
+          "when": {
+            "op": "not",
+            "args": [
+              {
+                "ref": "item.wearerProficient"
+              }
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "speed.armorAdjustedFeet",
+          "value": {
+            "ref": "item.stats.speedAtBase30Feet"
+          },
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "ref": "character.speed.baseFeet"
+                  },
+                  30
+                ]
+              },
+              {
+                "op": "lt",
+                "args": [
+                  {
+                    "ref": "item.stats.speedAtBase30Feet"
+                  },
+                  30
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "Base movement speed is not 30 feet and the armor has a listed speed reduction",
+          "reason": "Table 4-9 represents a base speed of 30 feet."
+        },
+        {
+          "condition": "Armor interacts with a skill entry's own rules",
+          "reason": "Examples include Sleight of Hand and Ride's fast mount or dismount (PDF 73). Those skill-entry overrides are outside this pilot."
+        }
+      ]
+    },
+    {
+      "id": "core.armor.leather-jacket",
+      "kind": "armor",
+      "name": "Leather jacket",
+      "source": {
+        "section": "Table 4-9: Armor",
+        "pdfPages": [
+          111
+        ],
+        "printedPages": [
+          110
+        ]
+      },
+      "category": "light",
+      "type": "impromptu",
+      "stats": {
+        "equipmentBonus": 1,
+        "nonproficientBonus": 1,
+        "maxDexBonus": 8,
+        "armorPenalty": 0,
+        "speedAtBase30Feet": 30,
+        "weightPounds": 4,
+        "purchaseDC": 10,
+        "restriction": null
+      },
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "ref": "item.equipped"
+      }
+    },
+    {
+      "id": "core.armor.leather-armor",
+      "kind": "armor",
+      "name": "Leather armor",
+      "source": {
+        "section": "Table 4-9: Armor",
+        "pdfPages": [
+          111
+        ],
+        "printedPages": [
+          110
+        ]
+      },
+      "category": "light",
+      "type": "archaic",
+      "stats": {
+        "equipmentBonus": 2,
+        "nonproficientBonus": 1,
+        "maxDexBonus": 6,
+        "armorPenalty": 0,
+        "speedAtBase30Feet": 30,
+        "weightPounds": 15,
+        "purchaseDC": 12,
+        "restriction": null
+      },
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "ref": "item.equipped"
+      }
+    },
+    {
+      "id": "core.armor.light-undercover-shirt",
+      "kind": "armor",
+      "name": "Light undercover shirt",
+      "source": {
+        "section": "Table 4-9: Armor",
+        "pdfPages": [
+          111
+        ],
+        "printedPages": [
+          110
+        ]
+      },
+      "category": "light",
+      "type": "concealable",
+      "stats": {
+        "equipmentBonus": 2,
+        "nonproficientBonus": 1,
+        "maxDexBonus": 7,
+        "armorPenalty": 0,
+        "speedAtBase30Feet": 30,
+        "weightPounds": 2,
+        "purchaseDC": 13,
+        "restriction": {
+          "rating": "licensed",
+          "blackMarketDCModifier": 1
+        }
+      },
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "ref": "item.equipped"
+      },
+      "purchaseEffects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": {
+            "ref": "item.stats.restriction.blackMarketDCModifier"
+          },
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "op": "present",
+                "args": [
+                  {
+                    "ref": "item.stats.restriction"
+                  }
+                ]
+              },
+              {
+                "ref": "purchase.blackMarket"
+              }
+            ]
+          }
+        }
+      ],
+      "extraEffects": [
+        {
+          "op": "set",
+          "target": "observer.spot.dc",
+          "value": 30,
+          "scope": {
+            "purpose": "notice-this-concealed-armor"
+          },
+          "when": {
+            "ref": "item.concealedUnderClothing"
+          }
+        }
+      ],
+      "relatedSources": [
+        {
+          "section": "Spotting Concealable Armor",
+          "pdfPages": [
+            96
+          ],
+          "printedPages": [
+            95
+          ]
+        },
+        {
+          "section": "Light undercover shirt",
+          "pdfPages": [
+            111
+          ],
+          "printedPages": [
+            110
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.armor.pull-up-pouch-vest",
+      "kind": "armor",
+      "name": "Pull-up pouch vest",
+      "source": {
+        "section": "Table 4-9: Armor",
+        "pdfPages": [
+          111
+        ],
+        "printedPages": [
+          110
+        ]
+      },
+      "category": "light",
+      "type": "concealable",
+      "stats": {
+        "equipmentBonus": 2,
+        "nonproficientBonus": 1,
+        "maxDexBonus": 6,
+        "armorPenalty": -1,
+        "speedAtBase30Feet": 30,
+        "weightPounds": 2,
+        "purchaseDC": 13,
+        "restriction": {
+          "rating": "licensed",
+          "blackMarketDCModifier": 1
+        }
+      },
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "op": "all",
+        "args": [
+          {
+            "ref": "item.equipped"
+          },
+          {
+            "ref": "item.deployed"
+          }
+        ]
+      },
+      "purchaseEffects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": {
+            "ref": "item.stats.restriction.blackMarketDCModifier"
+          },
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "op": "present",
+                "args": [
+                  {
+                    "ref": "item.stats.restriction"
+                  }
+                ]
+              },
+              {
+                "ref": "purchase.blackMarket"
+              }
+            ]
+          }
+        }
+      ],
+      "extraEffects": [
+        {
+          "op": "set",
+          "target": "observer.spot.dc",
+          "value": 30,
+          "scope": {
+            "purpose": "notice-this-concealed-armor"
+          },
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "ref": "item.deployed"
+              },
+              {
+                "ref": "item.concealedUnderClothing"
+              }
+            ]
+          }
+        }
+      ],
+      "actions": [
+        {
+          "id": "deploy",
+          "action": "move",
+          "effects": [
+            {
+              "op": "set",
+              "target": "item.deployed",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "relatedSources": [
+        {
+          "section": "Spotting Concealable Armor",
+          "pdfPages": [
+            96
+          ],
+          "printedPages": [
+            95
+          ]
+        },
+        {
+          "section": "Pull-up pouch vest",
+          "pdfPages": [
+            111
+          ],
+          "printedPages": [
+            110
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.armor.undercover-vest",
+      "kind": "armor",
+      "name": "Undercover vest",
+      "source": {
+        "section": "Table 4-9: Armor",
+        "pdfPages": [
+          111
+        ],
+        "printedPages": [
+          110
+        ]
+      },
+      "category": "light",
+      "type": "concealable",
+      "stats": {
+        "equipmentBonus": 3,
+        "nonproficientBonus": 1,
+        "maxDexBonus": 5,
+        "armorPenalty": -2,
+        "speedAtBase30Feet": 30,
+        "weightPounds": 3,
+        "purchaseDC": 14,
+        "restriction": {
+          "rating": "licensed",
+          "blackMarketDCModifier": 1
+        }
+      },
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "ref": "item.equipped"
+      },
+      "extraEffects": [
+        {
+          "op": "set",
+          "target": "observer.spot.dc",
+          "value": 30,
+          "scope": {
+            "purpose": "notice-this-concealed-armor"
+          },
+          "when": {
+            "ref": "item.concealedUnderClothing"
+          }
+        },
+        {
+          "op": "add",
+          "target": "observer.skill.spot.check",
+          "value": 2,
+          "scope": {
+            "purpose": "notice-this-concealed-armor"
+          },
+          "when": {
+            "ref": "item.concealedUnderClothing"
+          }
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": {
+            "ref": "item.stats.restriction.blackMarketDCModifier"
+          },
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "op": "present",
+                "args": [
+                  {
+                    "ref": "item.stats.restriction"
+                  }
+                ]
+              },
+              {
+                "ref": "purchase.blackMarket"
+              }
+            ]
+          }
+        }
+      ],
+      "relatedSources": [
+        {
+          "section": "Spotting Concealable Armor",
+          "pdfPages": [
+            96
+          ],
+          "printedPages": [
+            95
+          ]
+        },
+        {
+          "section": "Undercover vest",
+          "pdfPages": [
+            111
+          ],
+          "printedPages": [
+            110
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.armor.concealable-vest",
+      "kind": "armor",
+      "name": "Concealable vest",
+      "source": {
+        "section": "Table 4-9: Armor",
+        "pdfPages": [
+          111
+        ],
+        "printedPages": [
+          110
+        ]
+      },
+      "category": "medium",
+      "type": "concealable",
+      "stats": {
+        "equipmentBonus": 4,
+        "nonproficientBonus": 2,
+        "maxDexBonus": 4,
+        "armorPenalty": -3,
+        "speedAtBase30Feet": 25,
+        "weightPounds": 4,
+        "purchaseDC": 15,
+        "restriction": {
+          "rating": "licensed",
+          "blackMarketDCModifier": 1
+        }
+      },
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "ref": "item.equipped"
+      },
+      "extraEffects": [
+        {
+          "op": "set",
+          "target": "observer.spot.dc",
+          "value": 30,
+          "scope": {
+            "purpose": "notice-this-concealed-armor"
+          },
+          "when": {
+            "ref": "item.concealedUnderClothing"
+          }
+        },
+        {
+          "op": "add",
+          "target": "observer.skill.spot.check",
+          "value": 4,
+          "scope": {
+            "purpose": "notice-this-concealed-armor"
+          },
+          "when": {
+            "ref": "item.concealedUnderClothing"
+          }
+        }
+      ],
+      "purchaseEffects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": {
+            "ref": "item.stats.restriction.blackMarketDCModifier"
+          },
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "op": "present",
+                "args": [
+                  {
+                    "ref": "item.stats.restriction"
+                  }
+                ]
+              },
+              {
+                "ref": "purchase.blackMarket"
+              }
+            ]
+          }
+        }
+      ],
+      "relatedSources": [
+        {
+          "section": "Spotting Concealable Armor",
+          "pdfPages": [
+            96
+          ],
+          "printedPages": [
+            95
+          ]
+        },
+        {
+          "section": "Concealable vest",
+          "pdfPages": [
+            111
+          ],
+          "printedPages": [
+            110
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.armor.chainmail-shirt",
+      "kind": "armor",
+      "name": "Chainmail shirt",
+      "source": {
+        "section": "Table 4-9: Armor",
+        "pdfPages": [
+          111
+        ],
+        "printedPages": [
+          110
+        ]
+      },
+      "category": "medium",
+      "type": "archaic",
+      "stats": {
+        "equipmentBonus": 5,
+        "nonproficientBonus": 2,
+        "maxDexBonus": 2,
+        "armorPenalty": -5,
+        "speedAtBase30Feet": 20,
+        "weightPounds": 40,
+        "purchaseDC": 18,
+        "restriction": null
+      },
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "ref": "item.equipped"
+      }
+    },
+    {
+      "id": "core.armor.light-duty-vest",
+      "kind": "armor",
+      "name": "Light-duty vest",
+      "source": {
+        "section": "Table 4-9: Armor",
+        "pdfPages": [
+          111
+        ],
+        "printedPages": [
+          110
+        ]
+      },
+      "category": "medium",
+      "type": "tactical",
+      "stats": {
+        "equipmentBonus": 5,
+        "nonproficientBonus": 2,
+        "maxDexBonus": 3,
+        "armorPenalty": -4,
+        "speedAtBase30Feet": 25,
+        "weightPounds": 8,
+        "purchaseDC": 16,
+        "restriction": {
+          "rating": "licensed",
+          "blackMarketDCModifier": 1
+        }
+      },
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "ref": "item.equipped"
+      },
+      "purchaseEffects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": {
+            "ref": "item.stats.restriction.blackMarketDCModifier"
+          },
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "op": "present",
+                "args": [
+                  {
+                    "ref": "item.stats.restriction"
+                  }
+                ]
+              },
+              {
+                "ref": "purchase.blackMarket"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.armor.tactical-vest",
+      "kind": "armor",
+      "name": "Tactical vest",
+      "source": {
+        "section": "Table 4-9: Armor",
+        "pdfPages": [
+          111
+        ],
+        "printedPages": [
+          110
+        ]
+      },
+      "category": "medium",
+      "type": "tactical",
+      "stats": {
+        "equipmentBonus": 6,
+        "nonproficientBonus": 2,
+        "maxDexBonus": 2,
+        "armorPenalty": -5,
+        "speedAtBase30Feet": 25,
+        "weightPounds": 10,
+        "purchaseDC": 17,
+        "restriction": {
+          "rating": "licensed",
+          "blackMarketDCModifier": 1
+        }
+      },
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "ref": "item.equipped"
+      },
+      "purchaseEffects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": {
+            "ref": "item.stats.restriction.blackMarketDCModifier"
+          },
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "op": "present",
+                "args": [
+                  {
+                    "ref": "item.stats.restriction"
+                  }
+                ]
+              },
+              {
+                "ref": "purchase.blackMarket"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.armor.special-response-vest",
+      "kind": "armor",
+      "name": "Special response vest",
+      "source": {
+        "section": "Table 4-9: Armor",
+        "pdfPages": [
+          111
+        ],
+        "printedPages": [
+          110
+        ]
+      },
+      "category": "heavy",
+      "type": "tactical",
+      "stats": {
+        "equipmentBonus": 7,
+        "nonproficientBonus": 3,
+        "maxDexBonus": 1,
+        "armorPenalty": -6,
+        "speedAtBase30Feet": 20,
+        "weightPounds": 15,
+        "purchaseDC": 18,
+        "restriction": {
+          "rating": "licensed",
+          "blackMarketDCModifier": 1
+        }
+      },
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "ref": "item.equipped"
+      },
+      "purchaseEffects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": {
+            "ref": "item.stats.restriction.blackMarketDCModifier"
+          },
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "op": "present",
+                "args": [
+                  {
+                    "ref": "item.stats.restriction"
+                  }
+                ]
+              },
+              {
+                "ref": "purchase.blackMarket"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.armor.plate-mail",
+      "kind": "armor",
+      "name": "Plate mail",
+      "source": {
+        "section": "Table 4-9: Armor",
+        "pdfPages": [
+          111
+        ],
+        "printedPages": [
+          110
+        ]
+      },
+      "category": "heavy",
+      "type": "archaic",
+      "stats": {
+        "equipmentBonus": 8,
+        "nonproficientBonus": 3,
+        "maxDexBonus": 1,
+        "armorPenalty": -6,
+        "speedAtBase30Feet": 20,
+        "weightPounds": 50,
+        "purchaseDC": 23,
+        "restriction": null
+      },
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "ref": "item.equipped"
+      }
+    },
+    {
+      "id": "core.armor.forced-entry-unit",
+      "kind": "armor",
+      "name": "Forced entry unit",
+      "source": {
+        "section": "Table 4-9: Armor",
+        "pdfPages": [
+          111
+        ],
+        "printedPages": [
+          110
+        ]
+      },
+      "category": "heavy",
+      "type": "tactical",
+      "stats": {
+        "equipmentBonus": 9,
+        "nonproficientBonus": 3,
+        "maxDexBonus": 0,
+        "armorPenalty": -8,
+        "speedAtBase30Feet": 20,
+        "weightPounds": 20,
+        "purchaseDC": 19,
+        "restriction": {
+          "rating": "licensed",
+          "blackMarketDCModifier": 1
+        }
+      },
+      "effectTemplate": "core.rule.armor-table-effects",
+      "appliesWhen": {
+        "ref": "item.equipped"
+      },
+      "purchaseEffects": [
+        {
+          "op": "add",
+          "target": "purchase.dc",
+          "value": {
+            "ref": "item.stats.restriction.blackMarketDCModifier"
+          },
+          "when": {
+            "op": "all",
+            "args": [
+              {
+                "op": "present",
+                "args": [
+                  {
+                    "ref": "item.stats.restriction"
+                  }
+                ]
+              },
+              {
+                "ref": "purchase.blackMarket"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.talent.extreme-effort",
+      "name": "Extreme Effort",
+      "kind": "talent",
+      "source": {
+        "section": "Extreme Effort Talent Tree",
+        "pdfPages": [
+          22
+        ],
+        "printedPages": [
+          21
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "check.roll",
+          "value": 2,
+          "stacking": "sum",
+          "scope": {
+            "checks": [
+              "ability.strength",
+              "skill.strength-based"
+            ]
+          }
+        }
+      ],
+      "activation": {
+        "declaredBeforeCheck": true,
+        "action": "full-round",
+        "duration": "one-check",
+        "sharedActionKey": "strong-hero.extreme-effort"
+      }
+    },
+    {
+      "id": "core.talent.improved-extreme-effort",
+      "name": "Improved Extreme Effort",
+      "kind": "talent",
+      "source": {
+        "section": "Extreme Effort Talent Tree",
+        "pdfPages": [
+          22
+        ],
+        "printedPages": [
+          21
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "check.roll",
+          "value": 2,
+          "stacking": "sum",
+          "scope": {
+            "checks": [
+              "ability.strength",
+              "skill.strength-based"
+            ]
+          }
+        }
+      ],
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.extreme-effort"
+            ]
+          }
+        ]
+      },
+      "activation": {
+        "declaredBeforeCheck": true,
+        "action": "full-round",
+        "duration": "one-check",
+        "sharedActionKey": "strong-hero.extreme-effort"
+      }
+    },
+    {
+      "id": "core.talent.advanced-extreme-effort",
+      "name": "Advanced Extreme Effort",
+      "kind": "talent",
+      "source": {
+        "section": "Extreme Effort Talent Tree",
+        "pdfPages": [
+          22
+        ],
+        "printedPages": [
+          21
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "check.roll",
+          "value": 2,
+          "stacking": "sum",
+          "scope": {
+            "checks": [
+              "ability.strength",
+              "skill.strength-based"
+            ]
+          }
+        }
+      ],
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.extreme-effort"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.improved-extreme-effort"
+            ]
+          }
+        ]
+      },
+      "activation": {
+        "declaredBeforeCheck": true,
+        "action": "full-round",
+        "duration": "one-check",
+        "sharedActionKey": "strong-hero.extreme-effort"
+      }
+    },
+    {
+      "id": "core.talent.ignore-hardness",
+      "name": "Ignore Hardness",
+      "kind": "talent",
+      "source": {
+        "section": "Ignore Hardness Talent Tree",
+        "pdfPages": [
+          22
+        ],
+        "printedPages": [
+          21
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "target.object.hardness-ignored",
+          "value": 1,
+          "stacking": "sum",
+          "scope": {
+            "attack": "melee",
+            "purpose": "break-object"
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.talent.improved-ignore-hardness",
+      "name": "Improved Ignore Hardness",
+      "kind": "talent",
+      "source": {
+        "section": "Ignore Hardness Talent Tree",
+        "pdfPages": [
+          22
+        ],
+        "printedPages": [
+          21
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "target.object.hardness-ignored",
+          "value": 1,
+          "stacking": "sum",
+          "scope": {
+            "attack": "melee",
+            "purpose": "break-object"
+          }
+        }
+      ],
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.ignore-hardness"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.talent.advanced-ignore-hardness",
+      "name": "Advanced Ignore Hardness",
+      "kind": "talent",
+      "source": {
+        "section": "Ignore Hardness Talent Tree",
+        "pdfPages": [
+          22
+        ],
+        "printedPages": [
+          21
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "target.object.hardness-ignored",
+          "value": 1,
+          "stacking": "sum",
+          "scope": {
+            "attack": "melee",
+            "purpose": "break-object"
+          }
+        }
+      ],
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.ignore-hardness"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.improved-ignore-hardness"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.talent.melee-smash",
+      "name": "Melee Smash",
+      "kind": "talent",
+      "source": {
+        "section": "Melee Smash Talent Tree",
+        "pdfPages": [
+          22
+        ],
+        "printedPages": [
+          21
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "damage.melee",
+          "value": 1,
+          "stacking": "sum"
+        }
+      ]
+    },
+    {
+      "id": "core.talent.improved-melee-smash",
+      "name": "Improved Melee Smash",
+      "kind": "talent",
+      "source": {
+        "section": "Melee Smash Talent Tree",
+        "pdfPages": [
+          22
+        ],
+        "printedPages": [
+          21
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "damage.melee",
+          "value": 1,
+          "stacking": "sum"
+        }
+      ],
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.melee-smash"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.talent.advanced-melee-smash",
+      "name": "Advanced Melee Smash",
+      "kind": "talent",
+      "source": {
+        "section": "Melee Smash Talent Tree",
+        "pdfPages": [
+          22
+        ],
+        "printedPages": [
+          21
+        ]
+      },
+      "selection": {
+        "maxInstances": 1
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "damage.melee",
+          "value": 1,
+          "stacking": "sum"
+        }
+      ],
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.melee-smash"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.talents"
+              },
+              "core.talent.improved-melee-smash"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1804 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Core vehicle movement and combat, PDF 157–164. Includes all tables, both fire arc diagrams, movement example, Driver Options and the tire/window sidebars."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.rule.vehicle-mounted-fire-arcs",
+      "name": "Mounted fire arcs",
+      "kind": "rule",
+      "source": {
+        "section": "Mounted fire arcs",
+        "pdfPages": [
+          157
+        ],
+        "printedPages": [
+          156
+        ]
+      },
+      "rulesText": "A fixed mount fires forward, aft, right or left. A partial turret fires into three adjacent arcs, and a full turret fires into any direction. Equip using the arc in that vehicle’s description.",
+      "effects": [],
+      "fixedArcOptions": [
+        "front",
+        "right",
+        "rear",
+        "left"
+      ],
+      "partialTurretAdjacentArcs": 3,
+      "fullTurretAllArcs": true
+    },
+    {
+      "id": "core.action.vehicle-enter-and-start",
+      "name": "Getting Started",
+      "kind": "action",
+      "source": {
+        "section": "Getting Started",
+        "pdfPages": [
+          157
+        ],
+        "printedPages": [
+          156
+        ]
+      },
+      "rulesText": "Most vehicles take a move action to enter and another move action to start. Specific vehicle descriptions can provide an exception.",
+      "effects": [],
+      "enterAction": "move",
+      "startAction": "move"
+    },
+    {
+      "id": "core.rule.vehicle-initiative",
+      "name": "Vehicle Initiative",
+      "kind": "rule",
+      "source": {
+        "section": "Vehicle Initiative",
+        "pdfPages": [
+          157
+        ],
+        "printedPages": [
+          156
+        ]
+      },
+      "rulesText": "Choose individual initiative or one initiative roll per vehicle using its initiative modifier. The first option works well when most occupants share a vehicle. The second allows the occupants of each vehicle to act together, particularly in separate vehicles.",
+      "effects": [],
+      "options": [
+        "individual",
+        "per-vehicle"
+      ],
+      "perVehicleUses": "vehicle-initiative-modifier"
+    },
+    {
+      "id": "core.rule.vehicle-speed-declaration",
+      "name": "Vehicle Speed and Declaring Speed",
+      "kind": "rule",
+      "source": {
+        "section": "Vehicle Speed and Declaring Speed",
+        "pdfPages": [
+          157,
+          158
+        ],
+        "printedPages": [
+          156,
+          157
+        ]
+      },
+      "rulesText": "At the start of the driver’s action, declare the speed category. It may remain unchanged or change by one category from last round. Stationary vehicles can begin at alley speed forward or in reverse. Most vehicles cannot exceed alley speed in reverse. Alley speed suits confined areas, street speed is up to about 35 mph, highway is about 35–80 mph, and all-out exceeds 80 mph.",
+      "effects": [],
+      "categoryOrder": [
+        "stationary",
+        "alley",
+        "street",
+        "highway",
+        "all-out"
+      ],
+      "maxCategoryChange": 1,
+      "normalReverseMaximum": "alley",
+      "speedTable": "core.table.vehicle-speeds-and-modifiers"
+    },
+    {
+      "id": "core.table.vehicle-speeds-and-modifiers",
+      "name": "Table 5-13: Vehicle Speeds and Modifiers",
+      "kind": "table",
+      "source": {
+        "section": "Table 5-13: Vehicle Speeds and Modifiers",
+        "pdfPages": [
+          157
+        ],
+        "printedPages": [
+          156
+        ]
+      },
+      "columns": [
+        "speedCategory",
+        "characterMovementMin",
+        "characterMovementMax",
+        "characterTurnNumber",
+        "chaseMovementMin",
+        "chaseMovementMax",
+        "chaseTurnNumber",
+        "defenseModifier",
+        "checkRollModifier",
+        "rowFootnote"
+      ],
+      "rows": [
+        {
+          "speedCategory": "Stationary",
+          "characterMovementMin": 0,
+          "characterMovementMax": 0,
+          "characterTurnNumber": null,
+          "chaseMovementMin": 0,
+          "chaseMovementMax": 0,
+          "chaseTurnNumber": null,
+          "defenseModifier": 0,
+          "checkRollModifier": null,
+          "rowFootnote": 3
+        },
+        {
+          "speedCategory": "Alley speed",
+          "characterMovementMin": 1,
+          "characterMovementMax": 20,
+          "characterTurnNumber": 1,
+          "chaseMovementMin": 1,
+          "chaseMovementMax": 2,
+          "chaseTurnNumber": 1,
+          "defenseModifier": 0,
+          "checkRollModifier": 0,
+          "rowFootnote": null
+        },
+        {
+          "speedCategory": "Street speed",
+          "characterMovementMin": 21,
+          "characterMovementMax": 50,
+          "characterTurnNumber": 2,
+          "chaseMovementMin": 3,
+          "chaseMovementMax": 5,
+          "chaseTurnNumber": 1,
+          "defenseModifier": 1,
+          "checkRollModifier": -1,
+          "rowFootnote": null
+        },
+        {
+          "speedCategory": "Highway speed",
+          "characterMovementMin": 51,
+          "characterMovementMax": 150,
+          "characterTurnNumber": 4,
+          "chaseMovementMin": 6,
+          "chaseMovementMax": 15,
+          "chaseTurnNumber": 2,
+          "defenseModifier": 2,
+          "checkRollModifier": -2,
+          "rowFootnote": null
+        },
+        {
+          "speedCategory": "All-out",
+          "characterMovementMin": 151,
+          "characterMovementMax": null,
+          "characterTurnNumber": 8,
+          "chaseMovementMin": 16,
+          "chaseMovementMax": null,
+          "chaseTurnNumber": 2,
+          "defenseModifier": 4,
+          "checkRollModifier": -4,
+          "rowFootnote": null
+        }
+      ],
+      "footnotes": [
+        "Movement is the number of squares the vehicle can move at that speed. All-out is 151+ at character scale or 16+ at chase scale.",
+        "Turn number is the number of squares the vehicle must move at that speed before turning.",
+        "A stationary vehicle cannot move or maneuver."
+      ]
+    },
+    {
+      "id": "core.rule.vehicle-movement-and-speed-modifiers",
+      "name": "Moving and the Effects of Speed",
+      "kind": "rule",
+      "source": {
+        "section": "Moving and the Effects of Speed",
+        "pdfPages": [
+          158
+        ],
+        "printedPages": [
+          157
+        ]
+      },
+      "rulesText": "Use a number of squares within the category and at or below the vehicle’s top speed. Vehicles cannot double move, run, or otherwise extend movement except by changing speed category. Count diagonals like character movement, with every second diagonal costing two squares. Move in the facing direction or opposite if reversing. At street speed or faster, apply the Defense bonus and apply the check/roll penalty to onboard skills and attacks, including Drive.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "vehicle.defense",
+          "value": {
+            "ref": "vehicle.speedRow.defenseModifier"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": {
+            "ref": "vehicle.speedRow.checkRollModifier"
+          },
+          "scope": {
+            "actor": "vehicle-occupant"
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": {
+            "ref": "vehicle.speedRow.checkRollModifier"
+          },
+          "scope": {
+            "actor": "vehicle-occupant"
+          }
+        }
+      ],
+      "tableRef": "core.table.vehicle-speeds-and-modifiers",
+      "bounds": [
+        "speed-category",
+        "vehicle-top-speed"
+      ],
+      "diagonalAlternatingSquares": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "core.action.vehicle-drive",
+      "name": "Driving a Vehicle",
+      "kind": "action",
+      "source": {
+        "section": "Driving a Vehicle",
+        "pdfPages": [
+          158
+        ],
+        "printedPages": [
+          157
+        ]
+      },
+      "rulesText": "Driving is one move action. Simple maneuvers during movement are free actions, consume movement as specified, have no skill check, and can be repeated. A stunt requires a Drive check. The driver can perform one stunt as part of moving and can also use the attack action for a second stunt.",
+      "effects": [],
+      "actionType": "move",
+      "simpleManeuvers": {
+        "action": "free",
+        "requiresCheck": false,
+        "max": "movement-allowance"
+      },
+      "stunts": {
+        "requiresCheck": "drive",
+        "maxDuringMovement": 1,
+        "secondConsumes": "attack-action"
+      }
+    },
+    {
+      "id": "core.action.vehicle-45-degree-turn",
+      "name": "45-Degree Turn",
+      "kind": "action",
+      "source": {
+        "section": "45-Degree Turn",
+        "pdfPages": [
+          159
+        ],
+        "printedPages": [
+          158
+        ]
+      },
+      "rulesText": "Move forward at least the vehicle’s turn number, then spend one square of movement to turn 45 degrees.",
+      "effects": [],
+      "movementCostSquares": 1,
+      "forwardBeforeTurn": {
+        "ref": "vehicle.turnNumber"
+      },
+      "turnDegrees": 45
+    },
+    {
+      "id": "core.action.vehicle-ram",
+      "name": "Ram",
+      "kind": "action",
+      "source": {
+        "section": "Ram",
+        "pdfPages": [
+          159
+        ],
+        "printedPages": [
+          158
+        ]
+      },
+      "rulesText": "At character scale, move into the target square and resolve a collision. At chase scale, sharing a square does not itself collide. Declare ram as a simple maneuver and resolve a collision. The chase-scale target driver may roll Reflex DC 15 to halve damage to both vehicles.",
+      "effects": [],
+      "modes": {
+        "character": {
+          "requiresSharedSquare": true
+        },
+        "chase": {
+          "requiresSharedSquare": true,
+          "declared": true,
+          "targetSave": {
+            "kind": "reflex",
+            "dc": 15,
+            "successDamageMultiplierBoth": 0.5
+          }
+        }
+      },
+      "resolutionRef": "core.rule.vehicle-collision"
+    },
+    {
+      "id": "core.action.vehicle-sideslip",
+      "name": "Sideslip",
+      "kind": "action",
+      "source": {
+        "section": "Sideslip",
+        "pdfPages": [
+          159
+        ],
+        "printedPages": [
+          158
+        ]
+      },
+      "rulesText": "Without changing facing, move one square forward and one square to either side at a cost of three squares of movement.",
+      "effects": [],
+      "movementCostSquares": 3,
+      "forwardSquares": 1,
+      "lateralSquares": 1,
+      "changesFacing": false
+    },
+    {
+      "id": "core.action.vehicle-avoid-hazard",
+      "name": "Avoid Hazard",
+      "kind": "action",
+      "source": {
+        "section": "Avoid Hazard",
+        "pdfPages": [
+          159
+        ],
+        "printedPages": [
+          158
+        ]
+      },
+      "rulesText": "When entering a hazard square, roll Drive against the hazard DC to continue without collision. A structure filling the square cannot be avoided. A driver with no action available automatically fails. On a failed check, caltrops make a game attack, an oil slick requires Drive DC 15 to keep control, and an object collision uses the collision rules.",
+      "effects": [],
+      "check": "drive",
+      "tableRef": "core.table.vehicle-hazard-dcs",
+      "failure": {
+        "caltrops": "caltrop-attack",
+        "oilSlick": {
+          "retainControlDC": 15
+        },
+        "object": "collision"
+      }
+    },
+    {
+      "id": "core.table.vehicle-hazard-dcs",
+      "name": "Avoid Hazard difficulty",
+      "kind": "table",
+      "source": {
+        "section": "Avoid Hazard difficulty",
+        "pdfPages": [
+          159
+        ],
+        "printedPages": [
+          158
+        ]
+      },
+      "columns": [
+        "hazard",
+        "dc"
+      ],
+      "rows": [
+        {
+          "hazard": "Caltrops",
+          "dc": 15
+        },
+        {
+          "hazard": "Oil slick",
+          "dc": 15
+        },
+        {
+          "hazard": "Small object, tire or light debris",
+          "dc": 5
+        },
+        {
+          "hazard": "Medium-size object, crate",
+          "dc": 10
+        },
+        {
+          "hazard": "Large object, pile of wreckage",
+          "dc": 15
+        },
+        {
+          "hazard": "Structure filling the square",
+          "dc": null
+        }
+      ],
+      "footnotes": []
+    },
+    {
+      "id": "core.action.vehicle-bootleg-turn",
+      "name": "Bootleg Turn",
+      "kind": "action",
+      "source": {
+        "section": "Bootleg Turn",
+        "pdfPages": [
+          159,
+          160
+        ],
+        "printedPages": [
+          158,
+          159
+        ]
+      },
+      "rulesText": "Move straight at least the turn number ahead. On a successful Drive check, change facing by the intended amount and end movement stationary. On failure, turn only 45 degrees and make a control check at the attempted stunt DC.",
+      "effects": [],
+      "check": "drive",
+      "straightBeforeTurn": {
+        "ref": "vehicle.turnNumber"
+      },
+      "tableRef": "core.table.vehicle-bootleg-turn-dcs",
+      "failure": {
+        "turnDegrees": 45,
+        "retainControlDC": "attempted-dc"
+      }
+    },
+    {
+      "id": "core.table.vehicle-bootleg-turn-dcs",
+      "name": "Bootleg Turn difficulty",
+      "kind": "table",
+      "source": {
+        "section": "Bootleg Turn difficulty",
+        "pdfPages": [
+          160
+        ],
+        "printedPages": [
+          159
+        ]
+      },
+      "columns": [
+        "facingChangeDegrees",
+        "dc"
+      ],
+      "rows": [
+        {
+          "facingChangeDegrees": 45,
+          "dc": 5
+        },
+        {
+          "facingChangeDegrees": 90,
+          "dc": 10
+        },
+        {
+          "facingChangeDegrees": 135,
+          "dc": 15
+        },
+        {
+          "facingChangeDegrees": 180,
+          "dc": 20
+        }
+      ],
+      "footnotes": []
+    },
+    {
+      "id": "core.action.vehicle-dash",
+      "name": "Dash",
+      "kind": "action",
+      "source": {
+        "section": "Dash",
+        "pdfPages": [
+          160
+        ],
+        "printedPages": [
+          159
+        ]
+      },
+      "rulesText": "Drive DC 15 to increase speed category by one in addition to the change already made at the start of the action. Count movement already spent toward the new category maximum. Failure leaves the speed unchanged.",
+      "effects": [],
+      "check": "drive",
+      "dc": 15,
+      "categoryIncrease": 1,
+      "countsEarlierMovement": true
+    },
+    {
+      "id": "core.action.vehicle-hard-brake",
+      "name": "Hard Brake",
+      "kind": "action",
+      "source": {
+        "section": "Hard Brake",
+        "pdfPages": [
+          160
+        ],
+        "printedPages": [
+          159
+        ]
+      },
+      "rulesText": "Drive DC 15 to drop speed by up to two categories in addition to the start-of-action change. End movement as soon as it reaches the new category minimum, or immediately if that distance has already been covered. Failure leaves speed unchanged and requires Drive DC 15 to retain control.",
+      "effects": [],
+      "check": "drive",
+      "dc": 15,
+      "maxCategoryDecrease": 2,
+      "failure": {
+        "retainControlDC": 15
+      }
+    },
+    {
+      "id": "core.action.vehicle-hard-turn",
+      "name": "Hard Turn",
+      "kind": "action",
+      "source": {
+        "section": "Hard Turn",
+        "pdfPages": [
+          160
+        ],
+        "printedPages": [
+          159
+        ]
+      },
+      "rulesText": "Drive DC 15 to use the 45-degree maneuver after moving at least half of the turn number, rounded down, without losing speed. Failure uses the full turn-number requirement and prompts another Drive DC 15 to retain control.",
+      "effects": [],
+      "check": "drive",
+      "dc": 15,
+      "forwardRequirement": {
+        "op": "floor",
+        "args": [
+          {
+            "op": "divide",
+            "args": [
+              {
+                "ref": "vehicle.turnNumber"
+              },
+              2
+            ]
+          }
+        ]
+      },
+      "failure": {
+        "useFullTurnNumber": true,
+        "retainControlDC": 15
+      }
+    },
+    {
+      "id": "core.action.vehicle-jump",
+      "name": "Jump",
+      "kind": "action",
+      "source": {
+        "section": "Jump",
+        "pdfPages": [
+          160
+        ],
+        "printedPages": [
+          159
+        ]
+      },
+      "rulesText": "Move straight for the turn number before attempting a gap. If remaining movement is insufficient, finish at the start of the next turn. Use the gap-width DC plus the speed-category modifier. Failure causes a collision with the gap or its far side. Treat depth 1–3 feet as a Medium-size object, 4–10 feet as Huge, and 11 or more feet as Colossal. The shallow far side may be avoidable as a hazard. Deep gaps may have walls too steep to leave. Water halves ground collision damage, but deep water or a soft bottom can immobilize the vehicle.",
+      "effects": [],
+      "check": "drive",
+      "straightBeforeJump": {
+        "ref": "vehicle.turnNumber"
+      },
+      "mayCompleteNextTurn": true,
+      "tableRefs": [
+        "core.table.vehicle-jump-width-dcs",
+        "core.table.vehicle-jump-speed-modifiers"
+      ],
+      "failure": {
+        "depthObjectSize": {
+          "1-3": "medium",
+          "4-10": "huge",
+          "11+": "colossal"
+        },
+        "waterMultiplier": 0.5
+      }
+    },
+    {
+      "id": "core.table.vehicle-jump-width-dcs",
+      "name": "Jump gap width",
+      "kind": "table",
+      "source": {
+        "section": "Jump gap width",
+        "pdfPages": [
+          160
+        ],
+        "printedPages": [
+          159
+        ]
+      },
+      "columns": [
+        "minimumFeet",
+        "maximumFeet",
+        "example",
+        "dc"
+      ],
+      "rows": [
+        {
+          "minimumFeet": 1,
+          "maximumFeet": 3,
+          "example": "Ditch",
+          "dc": 15
+        },
+        {
+          "minimumFeet": 4,
+          "maximumFeet": 8,
+          "example": "Culvert",
+          "dc": 20
+        },
+        {
+          "minimumFeet": 8,
+          "maximumFeet": 15,
+          "example": "Creek or small ravine",
+          "dc": 25
+        },
+        {
+          "minimumFeet": 16,
+          "maximumFeet": 25,
+          "example": "Narrow road or small pond",
+          "dc": 35
+        },
+        {
+          "minimumFeet": 26,
+          "maximumFeet": 40,
+          "example": "Wide road or small river",
+          "dc": 45
+        }
+      ],
+      "footnotes": []
+    },
+    {
+      "id": "core.table.vehicle-jump-speed-modifiers",
+      "name": "Jump speed modifier",
+      "kind": "table",
+      "source": {
+        "section": "Jump speed modifier",
+        "pdfPages": [
+          160
+        ],
+        "printedPages": [
+          159
+        ]
+      },
+      "columns": [
+        "speedCategory",
+        "dcModifier"
+      ],
+      "rows": [
+        {
+          "speedCategory": "Alley",
+          "dcModifier": 10
+        },
+        {
+          "speedCategory": "Street",
+          "dcModifier": 5
+        },
+        {
+          "speedCategory": "Highway",
+          "dcModifier": 0
+        },
+        {
+          "speedCategory": "All-out",
+          "dcModifier": -5
+        }
+      ],
+      "footnotes": []
+    },
+    {
+      "id": "core.action.vehicle-sideswipe",
+      "name": "Sideswipe",
+      "kind": "action",
+      "source": {
+        "section": "Sideswipe",
+        "pdfPages": [
+          160,
+          161
+        ],
+        "printedPages": [
+          159,
+          160
+        ]
+      },
+      "rulesText": "At character scale, travel side by side in the same direction and spend one square. At chase scale, be in the same square and travel in the same direction, with no movement cost. Roll Drive DC 15 plus relative size and speed modifiers. Both vehicles take collision damage at ×¼, whether the check succeeds or fails. The target driver may roll Reflex DC 15 to halve damage to both. Only on a successful sideswipe does the target driver need Drive DC 15 to retain control at the start of their next action. A target one category smaller and two categories different in speed yields +1 DC.",
+      "effects": [],
+      "check": "drive",
+      "baseDC": 15,
+      "tableRef": "core.table.vehicle-sideswipe-modifiers",
+      "damageMultiplier": 0.25,
+      "defenderSave": {
+        "kind": "reflex",
+        "dc": 15,
+        "damageMultiplierOnSuccess": 0.5
+      },
+      "successfulTargetControlCheck": {
+        "dc": 15,
+        "timing": "start-of-next-action"
+      }
+    },
+    {
+      "id": "core.table.vehicle-sideswipe-modifiers",
+      "name": "Sideswipe DC modifiers",
+      "kind": "table",
+      "source": {
+        "section": "Sideswipe DC modifiers",
+        "pdfPages": [
+          160
+        ],
+        "printedPages": [
+          159
+        ]
+      },
+      "columns": [
+        "targetCondition",
+        "dcAdjustmentPerCategory"
+      ],
+      "rows": [
+        {
+          "targetCondition": "Larger",
+          "dcAdjustmentPerCategory": -5
+        },
+        {
+          "targetCondition": "Smaller",
+          "dcAdjustmentPerCategory": 5
+        },
+        {
+          "targetCondition": "Absolute speed category difference",
+          "dcAdjustmentPerCategory": -2
+        }
+      ],
+      "footnotes": []
+    },
+    {
+      "id": "core.rule.vehicle-collision",
+      "name": "Collisions and Ramming",
+      "kind": "rule",
+      "source": {
+        "section": "Collisions and Ramming",
+        "pdfPages": [
+          161
+        ],
+        "printedPages": [
+          160
+        ]
+      },
+      "rulesText": "Choose damage dice by highest speed and the number of dice by smallest object or creature. Multiply by collision direction, treating the rear as the front for a reversing vehicle. Apply the resulting damage to both collision participants. A moving vehicle or creature struck can generally make Reflex DC 15 for half. Both vehicles slow by two categories. The colliding vehicle either stops if it already met its new minimum movement, or pushes the other participant aside if possible and continues to that minimum. The responsible driver rolls Drive DC 15 immediately. The other driver rolls the same check at the start of the next action. Failure loses control.",
+      "effects": [],
+      "tableRefs": [
+        "core.table.vehicle-collision-speed-dice",
+        "core.table.vehicle-collision-size-dice",
+        "core.table.vehicle-collision-direction"
+      ],
+      "baseDamage": {
+        "dieFrom": "highest-speed",
+        "countFrom": "smallest-participant"
+      },
+      "speedCategoryDecrease": 2,
+      "retainControl": {
+        "dc": 15,
+        "initiatorTiming": "immediate",
+        "otherTiming": "start-of-next-action"
+      }
+    },
+    {
+      "id": "core.table.vehicle-collision-speed-dice",
+      "name": "Table 5-14: Collision Damage by highest speed",
+      "kind": "table",
+      "source": {
+        "section": "Table 5-14: Collision Damage by highest speed",
+        "pdfPages": [
+          161
+        ],
+        "printedPages": [
+          160
+        ]
+      },
+      "columns": [
+        "highestSpeed",
+        "damageDieType"
+      ],
+      "rows": [
+        {
+          "highestSpeed": "Alley",
+          "damageDieType": 2
+        },
+        {
+          "highestSpeed": "Street",
+          "damageDieType": 4
+        },
+        {
+          "highestSpeed": "Highway",
+          "damageDieType": 8
+        },
+        {
+          "highestSpeed": "All-out",
+          "damageDieType": 12
+        }
+      ],
+      "footnotes": []
+    },
+    {
+      "id": "core.table.vehicle-collision-size-dice",
+      "name": "Table 5-14: Collision Damage by smallest size",
+      "kind": "table",
+      "source": {
+        "section": "Table 5-14: Collision Damage by smallest size",
+        "pdfPages": [
+          161
+        ],
+        "printedPages": [
+          160
+        ]
+      },
+      "columns": [
+        "smallestSize",
+        "numberOfDice"
+      ],
+      "rows": [
+        {
+          "smallestSize": "Colossal",
+          "numberOfDice": 20
+        },
+        {
+          "smallestSize": "Gargantuan",
+          "numberOfDice": 16
+        },
+        {
+          "smallestSize": "Huge",
+          "numberOfDice": 12
+        },
+        {
+          "smallestSize": "Large",
+          "numberOfDice": 8
+        },
+        {
+          "smallestSize": "Medium-size",
+          "numberOfDice": 4
+        },
+        {
+          "smallestSize": "Small",
+          "numberOfDice": 2
+        },
+        {
+          "smallestSize": "Tiny",
+          "numberOfDice": 1
+        },
+        {
+          "smallestSize": "Smaller than Tiny",
+          "numberOfDice": 0
+        }
+      ],
+      "footnotes": []
+    },
+    {
+      "id": "core.table.vehicle-collision-direction",
+      "name": "Table 5-15: Collision Direction",
+      "kind": "table",
+      "source": {
+        "section": "Table 5-15: Collision Direction",
+        "pdfPages": [
+          161
+        ],
+        "printedPages": [
+          160
+        ]
+      },
+      "columns": [
+        "targetAndDirection",
+        "multiplier"
+      ],
+      "rows": [
+        {
+          "targetAndDirection": "Stationary object",
+          "multiplier": 1
+        },
+        {
+          "targetAndDirection": "Moving vehicle, head-on or 45 degrees from head-on",
+          "multiplier": 2
+        },
+        {
+          "targetAndDirection": "Moving vehicle, perpendicular",
+          "multiplier": 1
+        },
+        {
+          "targetAndDirection": "Moving vehicle, rear or 45 degrees from rear",
+          "multiplier": 0.5
+        },
+        {
+          "targetAndDirection": "Sideswipe",
+          "multiplier": 0.25
+        }
+      ],
+      "footnotes": []
+    },
+    {
+      "id": "core.rule.vehicle-occupant-collision-damage",
+      "name": "Damage to Vehicle Occupants",
+      "kind": "rule",
+      "source": {
+        "section": "Damage to Vehicle Occupants",
+        "pdfPages": [
+          161
+        ],
+        "printedPages": [
+          160
+        ]
+      },
+      "rulesText": "Base occupant damage is a percentage of collision damage to the vehicle, according to their cover. Each occupant rolls Reflex DC 15 for half damage.",
+      "effects": [],
+      "tableRef": "core.table.vehicle-occupant-collision-damage",
+      "save": {
+        "kind": "reflex",
+        "dc": 15,
+        "damageMultiplierOnSuccess": 0.5
+      }
+    },
+    {
+      "id": "core.table.vehicle-occupant-collision-damage",
+      "name": "Cover and occupant collision damage",
+      "kind": "table",
+      "source": {
+        "section": "Cover and occupant collision damage",
+        "pdfPages": [
+          161
+        ],
+        "printedPages": [
+          160
+        ]
+      },
+      "columns": [
+        "cover",
+        "vehicleDamageMultiplier"
+      ],
+      "rows": [
+        {
+          "cover": "None",
+          "vehicleDamageMultiplier": 1
+        },
+        {
+          "cover": "One-quarter",
+          "vehicleDamageMultiplier": 0.5
+        },
+        {
+          "cover": "One-half",
+          "vehicleDamageMultiplier": 0.25
+        },
+        {
+          "cover": "Three-quarters or more",
+          "vehicleDamageMultiplier": 0
+        }
+      ],
+      "footnotes": []
+    },
+    {
+      "id": "core.rule.vehicle-loss-of-control",
+      "name": "Losing Control, Spin and Roll",
+      "kind": "rule",
+      "source": {
+        "section": "Losing Control, Spin and Roll",
+        "pdfPages": [
+          161,
+          162
+        ],
+        "printedPages": [
+          160,
+          161
+        ]
+      },
+      "rulesText": "A failed Drive control check causes a spin. Failure by 10 or more instead rolls the vehicle. Use speed modifiers on control checks. An uncontrolled vehicle that strikes an obstacle collides. A spin or roll continues straight for the turn number in squares at character scale, or one square at chase scale, then stops. Spin reorients according to 1d8. Roll reorients perpendicular, randomly left or right. A roll deals 2d6 × turn number to the vehicle and 2d4 × turn number to each occupant, Reflex DC 15 half.",
+      "effects": [],
+      "spin": {
+        "distanceAtCharacterScale": {
+          "ref": "vehicle.turnNumber"
+        },
+        "distanceAtChaseScale": 1,
+        "facingDice": "1d8",
+        "facingDegrees": [
+          0,
+          45,
+          90,
+          135,
+          180,
+          -135,
+          -90,
+          -45
+        ]
+      },
+      "roll": {
+        "failureMarginMinimum": 10,
+        "perpendicularFacing": true,
+        "vehicleDamage": {
+          "op": "multiply",
+          "args": [
+            {
+              "op": "roll",
+              "args": [
+                "2d6"
+              ]
+            },
+            {
+              "ref": "vehicle.turnNumber"
+            }
+          ]
+        },
+        "occupantDamage": {
+          "op": "multiply",
+          "args": [
+            {
+              "op": "roll",
+              "args": [
+                "2d4"
+              ]
+            },
+            {
+              "ref": "vehicle.turnNumber"
+            }
+          ]
+        },
+        "occupantSave": {
+          "kind": "reflex",
+          "dc": 15,
+          "damageMultiplierOnSuccess": 0.5
+        }
+      }
+    },
+    {
+      "id": "core.rule.vehicle-hide-and-seek",
+      "name": "Hide and Seek",
+      "kind": "rule",
+      "source": {
+        "section": "Hide and Seek",
+        "pdfPages": [
+          162
+        ],
+        "printedPages": [
+          161
+        ]
+      },
+      "rulesText": "Use normal Hide rules and size modifiers in heavy traffic, gaining +8 for blending with other vehicles. The GM may disallow or penalize the check in lighter traffic. Before turning, opposed Bluff against the pursuer’s Sense Motive gives the pursuer −5 on any Drive check to follow if Bluff wins. A turn requiring no check is unaffected.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.hide.check",
+          "value": 8,
+          "scope": {
+            "scene": "heavy-traffic",
+            "target": "lose-pursuer"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.drive.check",
+          "value": -5,
+          "scope": {
+            "actor": "pursuer",
+            "purpose": "follow-deceptive-turn",
+            "when": "bluff-wins"
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.rule.vehicle-combat-action-economy",
+      "name": "Fighting from Vehicles",
+      "kind": "rule",
+      "source": {
+        "section": "Fighting from Vehicles",
+        "pdfPages": [
+          162,
+          163
+        ],
+        "printedPages": [
+          161,
+          162
+        ]
+      },
+      "rulesText": "Use the usual two moves, one move and one attack, or one full-round action plus permitted free actions. Changing positions is usually a move action, but a short unobstructed move can count as a 5-foot step. Occupants may use personal weapons, and drivers and gunners can use mounts controlled from their seats. The driver ordinarily spends a move action driving. A full-round action must normally be split into its start and complete actions over two turns for the driver.",
+      "effects": [],
+      "driverNormallyConsumes": "move",
+      "driverFullRoundSplitAcrossTurns": true,
+      "shortUnobstructedSeatChange": "five-foot-step",
+      "otherSeatChange": "move"
+    },
+    {
+      "id": "core.rule.vehicle-npc-crew-quality",
+      "name": "Crew Quality",
+      "kind": "rule",
+      "source": {
+        "section": "Crew Quality",
+        "pdfPages": [
+          163
+        ],
+        "printedPages": [
+          162
+        ]
+      },
+      "rulesText": "Use a crew’s check modifier for vehicle operation skills such as Drive and Repair. Use its attack bonus for crew attacks. Table 5-17 supplies typical crew, initiative and maneuver totals for the listed vehicles. Specific NPC statistics can replace these generic values.",
+      "effects": [],
+      "tableRefs": [
+        "core.table.vehicle-crew-quality",
+        "core.table.crewed-vehicles"
+      ]
+    },
+    {
+      "id": "core.table.vehicle-crew-quality",
+      "name": "Table 5-16: Vehicle Crew Quality",
+      "kind": "table",
+      "source": {
+        "section": "Table 5-16: Vehicle Crew Quality",
+        "pdfPages": [
+          163
+        ],
+        "printedPages": [
+          162
+        ]
+      },
+      "columns": [
+        "crewQuality",
+        "checkModifier",
+        "attackBonus"
+      ],
+      "rows": [
+        {
+          "crewQuality": "Untrained",
+          "checkModifier": -4,
+          "attackBonus": "−2"
+        },
+        {
+          "crewQuality": "Normal",
+          "checkModifier": 2,
+          "attackBonus": "+0"
+        },
+        {
+          "crewQuality": "Skilled",
+          "checkModifier": 4,
+          "attackBonus": "+2"
+        },
+        {
+          "crewQuality": "Expert",
+          "checkModifier": 8,
+          "attackBonus": "+4"
+        },
+        {
+          "crewQuality": "Ace",
+          "checkModifier": 12,
+          "attackBonus": "+8/+3"
+        }
+      ],
+      "footnotes": []
+    },
+    {
+      "id": "core.table.crewed-vehicles",
+      "name": "Table 5-17: Crewed Vehicles",
+      "kind": "table",
+      "source": {
+        "section": "Table 5-17: Crewed Vehicles",
+        "pdfPages": [
+          163
+        ],
+        "printedPages": [
+          162
+        ]
+      },
+      "columns": [
+        "category",
+        "name",
+        "crewSize",
+        "crewQuality",
+        "crewCheckModifier",
+        "initiative",
+        "maneuver"
+      ],
+      "rows": [
+        {
+          "category": "Civilian aircraft",
+          "name": "Bell Jet Ranger",
+          "crewSize": 2,
+          "crewQuality": "Skilled",
+          "crewCheckModifier": 4,
+          "initiative": 0,
+          "maneuver": 0
+        },
+        {
+          "category": "Civilian aircraft",
+          "name": "Bell Model 212",
+          "crewSize": 2,
+          "crewQuality": "Skilled",
+          "crewCheckModifier": 4,
+          "initiative": 0,
+          "maneuver": 0
+        },
+        {
+          "category": "Civilian aircraft",
+          "name": "Cessna 172 Skyhawk",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": -2,
+          "maneuver": -2
+        },
+        {
+          "category": "Civilian aircraft",
+          "name": "Learjet Model 45",
+          "crewSize": 2,
+          "crewQuality": "Skilled",
+          "crewCheckModifier": 4,
+          "initiative": 0,
+          "maneuver": 0
+        },
+        {
+          "category": "Civilian cars",
+          "name": "Acura 3.2 TL",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": 0,
+          "maneuver": 1
+        },
+        {
+          "category": "Civilian cars",
+          "name": "Aston-Martin Vanquish",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": 0,
+          "maneuver": 2
+        },
+        {
+          "category": "Civilian cars",
+          "name": "BMW M3",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": 0,
+          "maneuver": 3
+        },
+        {
+          "category": "Civilian cars",
+          "name": "Chevrolet Cavalier",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": 1,
+          "maneuver": 1
+        },
+        {
+          "category": "Civilian cars",
+          "name": "Chevrolet Corvette",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": 0,
+          "maneuver": 2
+        },
+        {
+          "category": "Civilian cars",
+          "name": "Dodge Neon",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": 1,
+          "maneuver": 1
+        },
+        {
+          "category": "Civilian cars",
+          "name": "Ford Crown Victoria",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": 0,
+          "maneuver": 1
+        },
+        {
+          "category": "Civilian cars",
+          "name": "Jaguar XJS",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": 0,
+          "maneuver": 1
+        },
+        {
+          "category": "Civilian cars",
+          "name": "Lamborghini Diablo",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": 0,
+          "maneuver": 3
+        },
+        {
+          "category": "Civilian cars",
+          "name": "Mercedes E55 AMG",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": 0,
+          "maneuver": 2
+        },
+        {
+          "category": "Civilian cars",
+          "name": "Volkswagen Jetta",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": 0,
+          "maneuver": 2
+        },
+        {
+          "category": "Civilian motorcycles",
+          "name": "Ducati 998R",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": 2,
+          "maneuver": 5
+        },
+        {
+          "category": "Civilian motorcycles",
+          "name": "Harley Davidson FLSTF",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": 1,
+          "maneuver": 3
+        },
+        {
+          "category": "Civilian motorcycles",
+          "name": "Yamaha YZ250F",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": 2,
+          "maneuver": 4
+        },
+        {
+          "category": "Civilian trucks",
+          "name": "AM General Hummer",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": 0,
+          "maneuver": 0
+        },
+        {
+          "category": "Civilian trucks",
+          "name": "Chevrolet Suburban",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": 0,
+          "maneuver": 0
+        },
+        {
+          "category": "Civilian trucks",
+          "name": "Dodge Caravan",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": 0,
+          "maneuver": 0
+        },
+        {
+          "category": "Civilian trucks",
+          "name": "Ford Escape XLT",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": 0,
+          "maneuver": 0
+        },
+        {
+          "category": "Civilian trucks",
+          "name": "Ford F-150 XL",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": 0,
+          "maneuver": 0
+        },
+        {
+          "category": "Civilian trucks",
+          "name": "Toyota Tacoma Xtracab",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": 0,
+          "maneuver": 0
+        },
+        {
+          "category": "Civilian water vehicles",
+          "name": "Bayliner 1802 Capri",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": 0,
+          "maneuver": 0
+        },
+        {
+          "category": "Civilian water vehicles",
+          "name": "Fairline Targa 30",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": -2,
+          "maneuver": -2
+        },
+        {
+          "category": "Civilian water vehicles",
+          "name": "Sea-Doo XP",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": 1,
+          "maneuver": 3
+        },
+        {
+          "category": "Other vehicles",
+          "name": "Armored truck",
+          "crewSize": 2,
+          "crewQuality": "Skilled",
+          "crewCheckModifier": 4,
+          "initiative": 2,
+          "maneuver": 2
+        },
+        {
+          "category": "Other vehicles",
+          "name": "Honda TRX400FW",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": 1,
+          "maneuver": 3
+        },
+        {
+          "category": "Other vehicles",
+          "name": "Limousine",
+          "crewSize": 1,
+          "crewQuality": "Skilled",
+          "crewCheckModifier": 4,
+          "initiative": 0,
+          "maneuver": 0
+        },
+        {
+          "category": "Other vehicles",
+          "name": "Moving truck",
+          "crewSize": 1,
+          "crewQuality": "Normal",
+          "crewCheckModifier": 2,
+          "initiative": -2,
+          "maneuver": -2
+        },
+        {
+          "category": "Other vehicles",
+          "name": "NABI Model 40LFW",
+          "crewSize": 1,
+          "crewQuality": "Skilled",
+          "crewCheckModifier": 4,
+          "initiative": 0,
+          "maneuver": 0
+        },
+        {
+          "category": "Military vehicles",
+          "name": "BMP-2",
+          "crewSize": 3,
+          "crewQuality": "Skilled",
+          "crewCheckModifier": 4,
+          "initiative": 2,
+          "maneuver": 2
+        },
+        {
+          "category": "Military vehicles",
+          "name": "M1A2 Abrams",
+          "crewSize": 4,
+          "crewQuality": "Skilled",
+          "crewCheckModifier": 4,
+          "initiative": 0,
+          "maneuver": 0
+        },
+        {
+          "category": "Military vehicles",
+          "name": "M2A2 Bradley",
+          "crewSize": 3,
+          "crewQuality": "Skilled",
+          "crewCheckModifier": 4,
+          "initiative": 0,
+          "maneuver": 0
+        },
+        {
+          "category": "Military vehicles",
+          "name": "M113A1 Gavin",
+          "crewSize": 2,
+          "crewQuality": "Skilled",
+          "crewCheckModifier": 4,
+          "initiative": 2,
+          "maneuver": 2
+        },
+        {
+          "category": "Military vehicles",
+          "name": "UH-60 Black Hawk",
+          "crewSize": 2,
+          "crewQuality": "Skilled",
+          "crewCheckModifier": 4,
+          "initiative": 0,
+          "maneuver": 0
+        }
+      ],
+      "footnotes": []
+    },
+    {
+      "id": "core.rule.vehicle-attack-options",
+      "name": "Attack Options",
+      "kind": "rule",
+      "source": {
+        "section": "Attack Options",
+        "pdfPages": [
+          163
+        ],
+        "printedPages": [
+          162
+        ]
+      },
+      "rulesText": "Fire a mounted weapon as an attack action using the driver’s or gunner’s ranged attack modifier. Drivers with 5 Drive ranks gain +2 synergy while driving and using mounted weapons. Applicable fire-control systems grant their equipment bonus. The driver generally cannot take a full attack because driving consumes a move. Gunners can use one or more controlled weapons for full attacks, and passengers can use their own weapons.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": 2,
+          "bonusType": "synergy",
+          "when": {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.drive.ranks"
+              },
+              5
+            ]
+          },
+          "scope": {
+            "actor": "driver-while-driving",
+            "weapon": "vehicle-mounted"
+          }
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": {
+            "ref": "vehicle.fireControl.equipmentBonus"
+          },
+          "bonusType": "equipment",
+          "scope": {
+            "weapon": "controlled-mounted-weapon"
+          }
+        }
+      ],
+      "actionType": "attack"
+    },
+    {
+      "id": "core.action.vehicle-driving-defensively",
+      "name": "Driving Defensively",
+      "kind": "action",
+      "source": {
+        "section": "Driving Defensively",
+        "pdfPages": [
+          163
+        ],
+        "printedPages": [
+          162
+        ]
+      },
+      "rulesText": "The vehicle gains +2 dodge Defense and occupants take −4 on attacks until the driver’s next turn.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "vehicle.defense",
+          "value": 2,
+          "bonusType": "dodge",
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -4,
+          "scope": {
+            "actor": "vehicle-occupant"
+          }
+        }
+      ],
+      "duration": "until-drivers-next-actions"
+    },
+    {
+      "id": "core.action.vehicle-total-defense",
+      "name": "Vehicle Total Defense",
+      "kind": "action",
+      "source": {
+        "section": "Vehicle Total Defense",
+        "pdfPages": [
+          163
+        ],
+        "printedPages": [
+          162
+        ]
+      },
+      "rulesText": "The vehicle gains +4 dodge Defense, the driver cannot attack, and gunners and passengers take −8 on attacks. Lasts until the driver’s next round of actions.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "vehicle.defense",
+          "value": 4,
+          "bonusType": "dodge",
+          "stacking": "sum"
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -8,
+          "scope": {
+            "actor": [
+              "gunner",
+              "passenger"
+            ]
+          }
+        }
+      ],
+      "driverMayAttack": false,
+      "duration": "until-drivers-next-actions"
+    },
+    {
+      "id": "core.rule.vehicle-targeting-occupants",
+      "name": "Targeting Occupants and Cover",
+      "kind": "rule",
+      "source": {
+        "section": "Targeting Occupants and Cover",
+        "pdfPages": [
+          163,
+          164
+        ],
+        "printedPages": [
+          162,
+          163
+        ]
+      },
+      "rulesText": "Attacks against a vehicle use its Defense adjusted by speed. Attacks against a specific occupant use that occupant’s Defense plus applicable speed and cover bonuses. Objects or other vehicles between attacker and target can provide cover even when firing from a vehicle.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense",
+          "value": {
+            "ref": "vehicle.speedRow.defenseModifier"
+          },
+          "scope": {
+            "defender": "vehicle-occupant"
+          }
+        },
+        {
+          "op": "add",
+          "target": "defense",
+          "value": {
+            "ref": "cover.defenseBonus"
+          },
+          "bonusType": "cover",
+          "scope": {
+            "defender": "vehicle-occupant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.rule.vehicle-damage-and-repair",
+      "name": "Damaging Vehicles and Repairing Damage",
+      "kind": "rule",
+      "source": {
+        "section": "Damaging Vehicles and Repairing Damage",
+        "pdfPages": [
+          164
+        ],
+        "printedPages": [
+          163
+        ]
+      },
+      "rulesText": "Subtract hardness from damage. A vehicle at 0 HP is disabled and ceases functioning. If moving, it loses a speed category each round until stopped and can attempt only the simple 45-degree turn. Destruction occurs when the vehicle has lost twice its full normal HP, equivalent to current HP at negative maximum. A destroyed vehicle cannot be repaired. Treat vehicles as objects against energy attacks. A disabling hit dealing at least half maximum HP triggers an explosion after 1d6 rounds, dealing 10d6 inside (Reflex DC 20 half) and half that damage within 30 feet outside (Reflex DC 15 half). Each hour of repair uses a suitable facility and a mechanical tool kit. Without the kit, apply −4. Repair DC 20 restores 2d6 HP on success. Repeat until repaired.",
+      "effects": [],
+      "disabledAtHP": 0,
+      "disabledSpeedDecreasePerRound": 1,
+      "destroyedAtHP": {
+        "op": "multiply",
+        "args": [
+          -1,
+          {
+            "ref": "vehicle.hitPoints.max"
+          }
+        ]
+      },
+      "explosion": {
+        "trigger": "disabling-hit-of-at-least-half-maximum-hp",
+        "delay": "1d6 rounds",
+        "inside": {
+          "damage": "10d6",
+          "reflexDC": 20
+        },
+        "outside": {
+          "damageMultiplier": 0.5,
+          "radiusFeet": 30,
+          "reflexDC": 15
+        },
+        "successfulSaveMultiplier": 0.5
+      },
+      "repair": {
+        "timeHours": 1,
+        "dc": 20,
+        "hitPoints": "2d6",
+        "missingMechanicalToolKitPenalty": -4,
+        "needsSuitableFacility": true
+      }
+    },
+    {
+      "id": "core.rule.vehicle-tires",
+      "name": "Sidebar: Taking out the Tires",
+      "kind": "rule",
+      "source": {
+        "section": "Sidebar: Taking out the Tires",
+        "pdfPages": [
+          164
+        ],
+        "printedPages": [
+          163
+        ]
+      },
+      "rulesText": "A normal tire has 2 HP. Puncture-resistant tires on some heavy wheeled vehicles have hardness 3 and 5 HP. Tire damage counts toward vehicle HP. A tire goes flat at 0 HP and imposes −4 Drive. On a vehicle with four or fewer tires, each occasion on which tires go flat calls for Drive DC 15 to retain control. More than half the tires destroyed limits speed to street. Tire Defense is 10 before speed and cover. Front or rear approaches normally provide three-quarters cover to the tire. Caltrops only attack tires on a failed avoid-hazard check. A spike strip cannot be avoided once crossed and deals 2 damage to each tire that touches it.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.drive.check",
+          "value": {
+            "op": "multiply",
+            "args": [
+              -4,
+              {
+                "ref": "vehicle.flatTireCount"
+              }
+            ]
+          }
+        }
+      ],
+      "normalTire": {
+        "hitPoints": 2,
+        "baseDefense": 10
+      },
+      "punctureResistantTire": {
+        "hardness": 3,
+        "hitPoints": 5
+      },
+      "retainControl": {
+        "vehiclesWithAtMostTires": 4,
+        "dc": 15
+      },
+      "majorityDestroyedSpeedLimit": "street",
+      "spikeStripDamagePerContactTire": 2
+    },
+    {
+      "id": "core.rule.vehicle-windows",
+      "name": "Sidebar: Windows and Windshields",
+      "kind": "rule",
+      "source": {
+        "section": "Sidebar: Windows and Windshields",
+        "pdfPages": [
+          164
+        ],
+        "printedPages": [
+          163
+        ]
+      },
+      "rulesText": "Typical windows have hardness 3 and 2 HP. Damage counts toward vehicle HP. Speed modifies front and rear window Defense 10 and side-window Defense 12. For a successful attack through a closed intact window at an occupant, apply damage to the glass first and pass surplus to the target after the glass breaks. A miss damages neither. An open or destroyed window does not absorb damage. In the 9-damage example, glass absorbs 5 (3 hardness and 2 HP) and the occupant takes 4.",
+      "effects": [],
+      "hardness": 3,
+      "hitPoints": 2,
+      "baseDefense": {
+        "front": 10,
+        "rear": 10,
+        "side": 12
+      },
+      "damagesVehicleHP": true,
+      "applyBeforeOccupant": true
+    }
+  ]
+}

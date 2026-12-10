@@ -1,0 +1,453 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Core PDF pages 40–42. Wealth checks, XP award cap, Constitution adjustment, level-up HP, multiclass totals, skill purchases and iterative attacks. Global feat and ability increases are in the existing character generation bundle."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.rule.wealth-check",
+      "kind": "rule",
+      "name": "Using Wealth",
+      "source": {
+        "section": "Using Wealth",
+        "pdfPages": [
+          40
+        ],
+        "printedPages": [
+          39
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "wealth.check.total",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "ref": "roll.d20"
+              },
+              {
+                "ref": "wealth.bonus"
+              }
+            ]
+          }
+        }
+      ],
+      "success": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "wealth.check.total"
+          },
+          {
+            "ref": "purchase.dc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.rule.experience-level-limit",
+      "kind": "rule",
+      "name": "Advancing a Level",
+      "source": {
+        "section": "Advancing a Level",
+        "pdfPages": [
+          40
+        ],
+        "printedPages": [
+          39
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "character.level",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "ref": "character.previousLevel"
+              },
+              1
+            ]
+          },
+          "when": {
+            "ref": "advancement.reachedNextLevelThreshold"
+          }
+        },
+        {
+          "op": "set",
+          "target": "character.xp",
+          "value": {
+            "op": "sum",
+            "args": [
+              {
+                "ref": "advancement.xpThresholdTwoLevelsAhead"
+              },
+              -1
+            ]
+          },
+          "when": {
+            "ref": "advancement.reachedTwoLevelsAheadThreshold"
+          }
+        }
+      ],
+      "trigger": "one XP award",
+      "notes": [
+        "Thresholds are from Table 1-2. Any excess XP above the cap is lost."
+      ]
+    },
+    {
+      "id": "core.rule.level-up-constitution",
+      "kind": "rule",
+      "name": "Constitution Increase at Level Advancement",
+      "source": {
+        "section": "Constitution Increase at Level Advancement",
+        "pdfPages": [
+          40
+        ],
+        "printedPages": [
+          39
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "ref": "advancement.constitutionModifierIncrease"
+              },
+              {
+                "ref": "character.previousLevel"
+              }
+            ]
+          },
+          "when": {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "advancement.constitutionModifierIncrease"
+              },
+              1
+            ]
+          }
+        }
+      ],
+      "timing": "before rolling the new class Hit Die",
+      "notes": [
+        "The printed example increases Constitution from 11 to 12 at 4th level and adds 3 HP before the new level’s roll. If maximum HP is derived from all Hit Dice and the current modifier, do not apply the adjustment again."
+      ]
+    },
+    {
+      "id": "core.rule.level-up-hit-points",
+      "kind": "rule",
+      "name": "Hit Points at Level Advancement",
+      "source": {
+        "section": "Hit Points at Level Advancement",
+        "pdfPages": [
+          40,
+          41,
+          42
+        ],
+        "printedPages": [
+          39,
+          40,
+          41
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "ref": "advancement.newClassHitDieResult"
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "notes": [
+        "At character creation the first class Hit Die is maximized. Roll when entering a new class later."
+      ]
+    },
+    {
+      "id": "core.rule.multiclass-skill-ranks",
+      "kind": "rule",
+      "name": "Multiclass Skill Ranks",
+      "source": {
+        "section": "Multiclass Skill Ranks",
+        "pdfPages": [
+          41,
+          42
+        ],
+        "printedPages": [
+          40,
+          41
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "skills.purchase.ranksPerPoint",
+          "value": {
+            "op": "if",
+            "args": [
+              {
+                "ref": "skill.classSkillForClassAdvanced"
+              },
+              1,
+              0.5
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "skills.selected.maxRanks",
+          "value": {
+            "op": "multiply",
+            "args": [
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "ref": "character.level"
+                  },
+                  3
+                ]
+              },
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "ref": "skill.classSkillForAnyHeldClass"
+                  },
+                  1,
+                  0.5
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "notes": [
+        "Preserve half ranks in the cap. The general character generation records hold the level-based cap schedule. Existing permanent class-skill grants also need to be taken into account when resolving class-skill status."
+      ]
+    },
+    {
+      "id": "core.rule.multiclass-totals",
+      "kind": "rule",
+      "name": "Multiclass Class and Level Features",
+      "source": {
+        "section": "Multiclass Class and Level Features",
+        "pdfPages": [
+          41,
+          42
+        ],
+        "printedPages": [
+          40,
+          41
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.base",
+          "value": {
+            "ref": "multiclass.sum.attack.base"
+          }
+        },
+        {
+          "op": "set",
+          "target": "save.fortitude.base",
+          "value": {
+            "ref": "multiclass.sum.save.fortitude.base"
+          }
+        },
+        {
+          "op": "set",
+          "target": "save.reflex.base",
+          "value": {
+            "ref": "multiclass.sum.save.reflex.base"
+          }
+        },
+        {
+          "op": "set",
+          "target": "save.will.base",
+          "value": {
+            "ref": "multiclass.sum.save.will.base"
+          }
+        },
+        {
+          "op": "set",
+          "target": "defense.class",
+          "value": {
+            "ref": "multiclass.sum.defense.class"
+          }
+        },
+        {
+          "op": "set",
+          "target": "reputation.base",
+          "value": {
+            "ref": "multiclass.sum.reputation.base"
+          }
+        }
+      ],
+      "notes": [
+        "Sum one current class-level row per held class. Class features are retained from every held class. Each advancement raises one existing class level or enters a qualifying class at level 1. Later entry does not grant first-character-level feats or quadrupled skill points."
+      ]
+    },
+    {
+      "id": "core.table.multiclass-iterative-attacks",
+      "kind": "table",
+      "name": "Additional Attacks by Combined Base Attack Bonus",
+      "source": {
+        "section": "Multiclass Characters / Base Attack Bonus",
+        "pdfPages": [
+          41
+        ],
+        "printedPages": [
+          40
+        ]
+      },
+      "columns": [
+        "baseAttackBonus",
+        "additionalAttacks"
+      ],
+      "rows": [
+        {
+          "baseAttackBonus": 6,
+          "additionalAttacks": [
+            1
+          ]
+        },
+        {
+          "baseAttackBonus": 7,
+          "additionalAttacks": [
+            2
+          ]
+        },
+        {
+          "baseAttackBonus": 8,
+          "additionalAttacks": [
+            3
+          ]
+        },
+        {
+          "baseAttackBonus": 9,
+          "additionalAttacks": [
+            4
+          ]
+        },
+        {
+          "baseAttackBonus": 10,
+          "additionalAttacks": [
+            5
+          ]
+        },
+        {
+          "baseAttackBonus": 11,
+          "additionalAttacks": [
+            6,
+            1
+          ]
+        },
+        {
+          "baseAttackBonus": 12,
+          "additionalAttacks": [
+            7,
+            2
+          ]
+        },
+        {
+          "baseAttackBonus": 13,
+          "additionalAttacks": [
+            8,
+            3
+          ]
+        },
+        {
+          "baseAttackBonus": 14,
+          "additionalAttacks": [
+            9,
+            4
+          ]
+        },
+        {
+          "baseAttackBonus": 15,
+          "additionalAttacks": [
+            10,
+            5
+          ]
+        },
+        {
+          "baseAttackBonus": 16,
+          "additionalAttacks": [
+            11,
+            6,
+            1
+          ]
+        },
+        {
+          "baseAttackBonus": 17,
+          "additionalAttacks": [
+            12,
+            7,
+            2
+          ]
+        },
+        {
+          "baseAttackBonus": 18,
+          "additionalAttacks": [
+            13,
+            8,
+            3
+          ]
+        },
+        {
+          "baseAttackBonus": 19,
+          "additionalAttacks": [
+            14,
+            9,
+            4
+          ]
+        },
+        {
+          "baseAttackBonus": 20,
+          "additionalAttacks": [
+            15,
+            10,
+            5
+          ]
+        }
+      ],
+      "notes": [
+        "Additional attacks require a full attack, which is a full-round action. The table lists only the additional attacks. Prepend the combined base attack bonus for the first attack."
+      ]
+    }
+  ]
+}

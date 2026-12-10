@@ -1,0 +1,557 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Core Rulebook.pdf",
+  "coverage": {
+    "status": "partial",
+    "scope": "Core PDF pages 129–134, combat sequence, size table, attack and damage calculations, Defense, saves, critical hits and initiative. Combat Basics is an overview. Later specific rules remain outside this bundle."
+  },
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "records": [
+    {
+      "id": "core.table.combat-size-modifiers",
+      "kind": "table",
+      "name": "Table 5-1: Size Modifiers",
+      "source": {
+        "section": "Table 5-1: Size Modifiers",
+        "pdfPages": [
+          130
+        ],
+        "printedPages": [
+          129
+        ]
+      },
+      "columns": [
+        "size",
+        "example",
+        "modifier"
+      ],
+      "rows": [
+        {
+          "size": "Colossal",
+          "example": "Blue whale (90 ft. long)",
+          "modifier": -8
+        },
+        {
+          "size": "Gargantuan",
+          "example": "Gray whale (40 ft. long)",
+          "modifier": -4
+        },
+        {
+          "size": "Huge",
+          "example": "Elephant",
+          "modifier": -2
+        },
+        {
+          "size": "Large",
+          "example": "Lion",
+          "modifier": -1
+        },
+        {
+          "size": "Medium-size",
+          "example": "Human",
+          "modifier": 0
+        },
+        {
+          "size": "Small",
+          "example": "German shepherd",
+          "modifier": 1
+        },
+        {
+          "size": "Tiny",
+          "example": "Housecat",
+          "modifier": 2
+        },
+        {
+          "size": "Diminutive",
+          "example": "Rat",
+          "modifier": 4
+        },
+        {
+          "size": "Fine",
+          "example": "Horsefly",
+          "modifier": 8
+        }
+      ]
+    },
+    {
+      "id": "core.rule.attack-outcome",
+      "name": "Attack Roll",
+      "kind": "rule",
+      "source": {
+        "section": "Attack Roll",
+        "pdfPages": [
+          130
+        ],
+        "printedPages": [
+          129
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.hit",
+          "value": {
+            "op": "if",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "ref": "roll.d20"
+                  },
+                  1
+                ]
+              },
+              false,
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "ref": "roll.d20"
+                      },
+                      20
+                    ]
+                  },
+                  true,
+                  {
+                    "op": "gte",
+                    "args": [
+                      {
+                        "ref": "attack.total"
+                      },
+                      {
+                        "ref": "target.defense"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "notes": [
+        "A natural 20 also threatens a critical hit."
+      ]
+    },
+    {
+      "id": "core.rule.weapon-nonproficiency",
+      "name": "Weapon Nonproficiency",
+      "kind": "rule",
+      "source": {
+        "section": "Weapon Nonproficiency",
+        "pdfPages": [
+          130
+        ],
+        "printedPages": [
+          129
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.total",
+          "value": -4,
+          "when": {
+            "op": "not",
+            "args": [
+              {
+                "ref": "attacker.weaponProficient"
+              }
+            ]
+          }
+        }
+      ],
+      "notes": [
+        "Use more specific weapon and feat rules when applicable."
+      ]
+    },
+    {
+      "id": "core.rule.ranged-increment-penalty",
+      "name": "Range Penalty",
+      "kind": "rule",
+      "source": {
+        "section": "Range Penalty",
+        "pdfPages": [
+          130
+        ],
+        "printedPages": [
+          129
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.total",
+          "value": {
+            "op": "multiply",
+            "args": [
+              -2,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "attack.distanceFeet"
+                      },
+                      {
+                        "ref": "weapon.rangeIncrementFeet"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "rangeLimitsIncrements": {
+        "thrown": 5,
+        "projectile": 10
+      },
+      "notes": [
+        "The penalty applies at each full increment. Check the applicable maximum before rolling."
+      ]
+    },
+    {
+      "id": "core.rule.damage-minimum",
+      "name": "Minimum Weapon Damage",
+      "kind": "rule",
+      "source": {
+        "section": "Minimum Weapon Damage",
+        "pdfPages": [
+          130
+        ],
+        "printedPages": [
+          129
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.damage.total",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "ref": "attack.damage.afterPenalties"
+              }
+            ]
+          },
+          "when": {
+            "ref": "attack.hit"
+          }
+        }
+      ]
+    },
+    {
+      "id": "core.rule.critical-hit-confirmation",
+      "name": "Critical Hits",
+      "kind": "rule",
+      "source": {
+        "section": "Critical Hits",
+        "pdfPages": [
+          132
+        ],
+        "printedPages": [
+          131
+        ]
+      },
+      "effects": [],
+      "defaultThreatRoll": 20,
+      "defaultMultiplier": 2,
+      "confirm": {
+        "roll": "attack roll",
+        "sameModifiers": true,
+        "target": "target defense"
+      },
+      "damage": {
+        "repeatWeaponDamageAndStaticModifiers": true,
+        "multiplyBonusDice": false
+      },
+      "notes": [
+        "For an expanded threat range, a natural result below 20 must still hit to threaten. An unsuccessful confirmation deals ordinary damage."
+      ]
+    },
+    {
+      "id": "core.rule.combat-defense",
+      "name": "Defense and Touch Attacks",
+      "kind": "rule",
+      "source": {
+        "section": "Defense and Touch Attacks",
+        "pdfPages": [
+          133
+        ],
+        "printedPages": [
+          132
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "defense.total",
+          "value": {
+            "op": "sum",
+            "args": [
+              10,
+              {
+                "ref": "defense.dexterity.applicable"
+              },
+              {
+                "ref": "defense.class"
+              },
+              {
+                "ref": "defense.size"
+              },
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "ref": "attack.isTouch"
+                  },
+                  0,
+                  {
+                    "ref": "defense.equipmentAndArmor"
+                  }
+                ]
+              },
+              {
+                "ref": "defense.otherApplicable"
+              }
+            ]
+          }
+        }
+      ],
+      "notes": [
+        "Class Defense remains when flat-footed. Losing the Dexterity bonus also removes dodge bonuses. Dodge bonuses stack."
+      ]
+    },
+    {
+      "id": "core.rule.saving-throw-outcome",
+      "name": "Saving Throws",
+      "kind": "rule",
+      "source": {
+        "section": "Saving Throws",
+        "pdfPages": [
+          133,
+          134
+        ],
+        "printedPages": [
+          132,
+          133
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "save.success",
+          "value": {
+            "op": "if",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "ref": "roll.d20"
+                  },
+                  1
+                ]
+              },
+              false,
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "ref": "roll.d20"
+                      },
+                      20
+                    ]
+                  },
+                  true,
+                  {
+                    "op": "gte",
+                    "args": [
+                      {
+                        "ref": "save.total"
+                      },
+                      {
+                        "ref": "save.dc"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "abilityBySave": {
+        "fortitude": "constitution",
+        "reflex": "dexterity",
+        "will": "wisdom"
+      }
+    },
+    {
+      "id": "core.rule.initiative-order",
+      "name": "Initiative Checks",
+      "kind": "rule",
+      "source": {
+        "section": "Initiative Checks",
+        "pdfPages": [
+          129,
+          130,
+          134
+        ],
+        "printedPages": [
+          128,
+          129,
+          133
+        ]
+      },
+      "effects": [],
+      "sorting": [
+        "Higher total initiative result",
+        "Higher total initiative modifier",
+        "Roll to break remaining ties"
+      ],
+      "notes": [
+        "Combatants who know of their opponents act in a surprise round if some combatants are unaware. Joining combatants roll at entry. Flat-footed applies until the first turn in initiative order, subject to specific rules."
+      ]
+    },
+    {
+      "id": "core.action.charge",
+      "kind": "action",
+      "name": "Combat Basics: Charge",
+      "source": {
+        "section": "Combat Basics: Charge",
+        "pdfPages": [
+          131
+        ],
+        "printedPages": [
+          130
+        ]
+      },
+      "duration": "full-round",
+      "requirements": {
+        "path": "straight",
+        "maximumDistance": {
+          "op": "multiply",
+          "args": [
+            2,
+            {
+              "ref": "character.speed.current"
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.total",
+          "value": 2,
+          "scope": {
+            "attack": "single charge attack"
+          }
+        },
+        {
+          "op": "add",
+          "target": "defense.total",
+          "value": -2,
+          "scope": {
+            "duration": "until the charger’s next turn"
+          }
+        }
+      ],
+      "notes": [
+        "See the detailed Charge section for movement minimum and other restrictions."
+      ]
+    },
+    {
+      "id": "core.rule.combat-round",
+      "kind": "rule",
+      "name": "Combat Basics: Actions",
+      "source": {
+        "section": "Combat Basics: Actions",
+        "pdfPages": [
+          131
+        ],
+        "printedPages": [
+          130
+        ]
+      },
+      "effects": [],
+      "roundSeconds": 6,
+      "options": [
+        [
+          "attack-action",
+          "move-action"
+        ],
+        [
+          "move-action",
+          "move-action"
+        ],
+        [
+          "full-round-action"
+        ]
+      ],
+      "allowsFreeActions": true,
+      "allowsFiveFootStepWithoutOtherMovement": true
+    },
+    {
+      "id": "core.rule.nonlethal-hit",
+      "kind": "rule",
+      "name": "Combat Basics: Nonlethal Damage",
+      "source": {
+        "section": "Combat Basics: Nonlethal Damage",
+        "pdfPages": [
+          131
+        ],
+        "printedPages": [
+          130
+        ]
+      },
+      "effects": [],
+      "trigger": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "attack.nonlethalDamage"
+          },
+          {
+            "ref": "target.constitution.current"
+          }
+        ]
+      },
+      "save": {
+        "kind": "fortitude",
+        "dc": 15
+      },
+      "onSuccess": {
+        "condition": "dazed",
+        "durationRounds": 1
+      },
+      "onFailure": {
+        "condition": "unconscious",
+        "durationRounds": "1d4+1"
+      },
+      "notes": [
+        "This rule evaluates one attack and does not deduct nonlethal damage from hit points."
+      ]
+    }
+  ]
+}
