@@ -33,3 +33,7 @@ See [PDF conversion on Windows](docs/pdf-conversion.md) for Docling setup, OCR, 
 ## Character sheet design
 
 See the [field map](docs/design/field-map.md) and the [desktop](docs/design/desktop-wireframe.md) and [mobile](docs/design/mobile-wireframe.md) wireframes.
+
+## Contributions
+
+Follow the [commit and release conventions](AGENTS.md#commits-and-releases) when contributing changes.
