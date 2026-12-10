@@ -29,3 +29,7 @@ The standard character sheet PDF in `raw/` is a reference for upcoming PRDs.
 See the [agent workflow](docs/agent-workflow.md) for roles, handoffs, and review expectations.
 
 See [PDF conversion on Windows](docs/pdf-conversion.md) for Docling setup, OCR, and source review.
+
+## Character sheet design
+
+See the [field map](docs/design/field-map.md) and the [desktop](docs/design/desktop-wireframe.md) and [mobile](docs/design/mobile-wireframe.md) wireframes.
