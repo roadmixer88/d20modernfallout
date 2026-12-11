@@ -4,6 +4,16 @@ import { carriedWeight, restoreInventory } from './character-inventory.js'
 const storageKey = 'd20-modern-fallout-rowan-v1'
 const editableFields = ['name', 'player', 'occupation', 'appearance', 'hp', 'actionPoints', 'notes']
 
+function restoreSkillModifiers(saved) {
+  if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return {}
+  return Object.fromEntries(Object.entries(saved).flatMap(([id, entries]) => {
+    if (!Array.isArray(entries)) return []
+    const valid = entries.filter(entry => typeof entry?.source === 'string'
+      && entry.source.trim() && Number.isSafeInteger(entry.amount))
+    return [[id, valid.map(({ source, amount }) => ({ source, amount }))]]
+  }))
+}
+
 export function browserStorage() {
   try {
     return window.localStorage
@@ -36,10 +46,12 @@ export function applyCharacterEdit(character, key, rawValue) {
 
 export function loadCharacter(storage) {
   const character = structuredClone(sampleCharacter)
+  character.skillModifiers = {}
   let inventory
   try {
     const saved = JSON.parse(storage?.getItem(storageKey) ?? 'null')
     inventory = saved?.inventory
+    character.skillModifiers = restoreSkillModifiers(saved?.skillModifiers)
     for (const key of editableFields) {
       if (typeof saved?.[key] === 'string' || typeof saved?.[key] === 'number') {
         applyCharacterEdit(character, key, String(saved[key]))
@@ -65,6 +77,7 @@ export function saveCharacter(storage, character) {
       ...fields,
       temporary: character.temporary,
       inventory: character.inventory,
+      skillModifiers: character.skillModifiers,
     }))
     return 'Saved.'
   } catch {

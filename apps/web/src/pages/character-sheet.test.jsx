@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import React from 'react'
+import React, { act } from 'react'
 import { expect, test } from 'vitest'
 import { changeValue, click, render } from '../test-dom.js'
 import { sections } from '../sample.js'
@@ -7,6 +7,11 @@ import { CharacterSheet } from './character-sheet.jsx'
 
 function tab(sheet, label) {
   return [...sheet.querySelectorAll('.tabs button')].find(button => button.textContent === label)
+}
+
+async function openSkills(button) {
+  await act(async () => button.click())
+  await act(async () => { await import('../views/skills.jsx') })
 }
 
 function summary(sheet, label) {
@@ -19,10 +24,11 @@ function save(sheet, id, value) {
   click(control.form.querySelector('[type="submit"]'))
 }
 
-test('navigates every section with persistent identity and active state', () => {
+test('navigates every section with persistent identity and active state', async () => {
   const sheet = render(<CharacterSheet />)
   for (const [key, label] of Object.entries(sections)) {
-    click(tab(sheet, label))
+    if (key === 'skills') await openSkills(tab(sheet, label))
+    else click(tab(sheet, label))
     expect(sheet.querySelector('h1').textContent).toBe('Rowan Vale')
     expect(sheet.querySelector('[aria-current]').textContent).toBe(label)
     expect(sheet.querySelector('#section').value).toBe(key)
@@ -31,11 +37,11 @@ test('navigates every section with persistent identity and active state', () => 
   }
 })
 
-test('carries overview search into Skills and retains filters during navigation', () => {
+test('carries overview search into Skills and retains filters during navigation', async () => {
   const sheet = render(<CharacterSheet />)
   const preview = sheet.querySelector('#preview-query')
   changeValue(preview, 'tumble')
-  click(preview.form.querySelector('button'))
+  await openSkills(preview.form.querySelector('button'))
   const search = sheet.querySelector('#skill-search')
   const filter = sheet.querySelector('#skill-filter')
   expect(document.activeElement).toBe(search)
@@ -80,4 +86,53 @@ test('restores saved HP, temporary scores and notes after remounting', () => {
   expect(summary(sheet, 'Strength (STR)').textContent).toContain('Temp 16')
   click(tab(sheet, 'Campaign & notes'))
   expect(sheet.querySelector('#edit-notes').value).toBe('  field notes\n')
+})
+
+test('restores sourced skill modifiers when Rowan’s sheet reloads', async () => {
+  localStorage.setItem('d20-modern-fallout-rowan-v1', JSON.stringify({ hp: 12, notes: 'Legacy notes' }))
+  const sheet = render(<CharacterSheet key="before-reload" />)
+  await openSkills(tab(sheet, 'Skills'))
+  expect(summary(sheet, 'Barter').textContent).toContain('0 ranks · −1')
+  expect(summary(sheet, 'Repair').textContent).toMatch(/jury.rig/i)
+  const balance = summary(sheet, 'Balance')
+  click(balance)
+  const row = balance.parentElement
+  const trigger = row.querySelector('.skill-modifiers-trigger')
+  click(trigger)
+  changeValue(row.querySelector('[name="source"]'), 'Stable footing')
+  changeValue(row.querySelector('[name="amount"]'), '+3')
+  click(row.querySelector('.skill-modifiers-add'))
+  changeValue(row.querySelectorAll('[name="source"]')[1], 'Heavy pack')
+  changeValue(row.querySelectorAll('[name="amount"]')[1], '-1')
+  click(row.querySelector('[type="submit"]'))
+  expect(balance.textContent).toContain('0 ranks · +4')
+  expect(document.activeElement).toBe(trigger)
+
+  render(<CharacterSheet key="after-reload" />)
+  expect(sheet.querySelector('#edit-hp').value).toBe('12')
+  click(tab(sheet, 'Skills'))
+  const restored = summary(sheet, 'Balance')
+  expect(restored.textContent).toContain('0 ranks · +4')
+  click(restored)
+  const restoredRow = restored.parentElement
+  expect(restoredRow.textContent).toContain('Stable footing+3')
+  expect(restoredRow.textContent).toContain('Heavy pack−1')
+  expect(summary(sheet, 'Barter').textContent).toContain('0 ranks · −1')
+
+  click(restoredRow.querySelector('.skill-modifiers-trigger'))
+  changeValue(restoredRow.querySelectorAll('[name="amount"]')[1], '-3')
+  click(restoredRow.querySelector('[type="submit"]'))
+  expect(restored.textContent).toContain('0 ranks · +2')
+  expect(restoredRow.textContent).toContain('Stable footing+3')
+  expect(restoredRow.textContent).toContain('Heavy pack−3')
+  click(restoredRow.querySelector('.skill-modifiers-trigger'))
+  click(restoredRow.querySelector('[aria-label^="Remove Stable footing"]'))
+  click(restoredRow.querySelector('[type="submit"]'))
+
+  render(<CharacterSheet key="after-removal" />)
+  click(tab(sheet, 'Skills'))
+  const final = summary(sheet, 'Balance')
+  expect(final.textContent).toContain('0 ranks · −1')
+  expect(final.parentElement.textContent).not.toContain('Stable footing')
+  expect(final.parentElement.textContent).toContain('Heavy pack−3')
 })

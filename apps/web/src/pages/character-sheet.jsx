@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState } from 'react'
+import React, { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
 import { CharacterHeader } from '../components/character-header.jsx'
 import { SectionNav } from '../components/section-nav.jsx'
 import { Campaign } from '../views/campaign.jsx'
@@ -6,10 +6,11 @@ import { Combat } from '../views/combat.jsx'
 import { Gear } from '../views/gear.jsx'
 import { Overview } from '../views/overview.jsx'
 import { Progression } from '../views/progression.jsx'
-import { Skills } from '../views/skills.jsx'
 import { applyCharacterEdit, browserStorage, loadCharacter, saveCharacter } from '../character-storage.js'
 import { carriedWeight, prepareInventoryRow } from '../character-inventory.js'
 import { fetchEquipmentCatalog } from '../equipment-catalog.js'
+
+const Skills = lazy(() => import('../views/skills.jsx').then(module => ({ default: module.Skills })))
 
 const views = {
   overview: Overview,
@@ -30,6 +31,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
 
   useLayoutEffect(() => {
     if (!location.target) return
+    if (location.section === 'skills' && location.target !== 'section') return
     const destination = sheet.current.querySelector(`[id="${location.target}"]`)
       ?? sheet.current.querySelector('#section-heading')
     if (destination.matches('details')) {
@@ -89,15 +91,23 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     return saveInventory(character.inventory.filter(item => item.id !== id))
   }
 
+  function saveSkillModifiers(id, entries) {
+    const updated = { ...character, skillModifiers: { ...character.skillModifiers, [id]: entries } }
+    setCharacter(updated)
+    return saveCharacter(storage, updated)
+  }
+
   return (
     <div className="sheet" ref={sheet}>
       <CharacterHeader character={character} onNavigate={navigate} onEdit={edit} />
       <SectionNav active={location.section} onNavigate={navigate} />
       <main>
-        <View character={character} onNavigate={navigate} onEdit={edit} onPreviewSearch={searchFromPreview}
-          query={query} filter={filter} onSearch={setQuery} onFilter={setFilter}
-          loadCatalog={loadCatalog} onAddInventory={addInventory}
-          onEditInventory={editInventory} onRemoveInventory={removeInventory} />
+        <Suspense fallback={<p className="panel" role="status">Loading skills…</p>}>
+          <View character={character} onNavigate={navigate} onEdit={edit} onPreviewSearch={searchFromPreview}
+            query={query} filter={filter} onSearch={setQuery} onFilter={setFilter} skillsLocation={location}
+            loadCatalog={loadCatalog} onAddInventory={addInventory}
+            onEditInventory={editInventory} onRemoveInventory={removeInventory} onSaveSkillModifiers={saveSkillModifiers} />
+        </Suspense>
       </main>
     </div>
   )

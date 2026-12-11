@@ -3404,6 +3404,7 @@
       },
       "ability": "charisma",
       "minutes": 20,
+      "untrained": true,
       "opposedBy": "merchant’s Barter",
       "canRetry": true,
       "take10": false,
