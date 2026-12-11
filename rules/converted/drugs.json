@@ -86,7 +86,10 @@
         "active": "1 hour",
         "withdrawal": "1 hour"
       },
-      "addictionChancePercent": 30
+      "addictionChancePercent": 30,
+      "intake": "gum",
+      "reuseIntervalHours": 24,
+      "addictionRuleId": "drugs.rule.addiction"
     },
     {
       "id": "drugs.drug.buffout",
@@ -193,7 +196,13 @@
         "active": "24 hours",
         "withdrawal": "48 hours"
       },
-      "addictionChancePercent": 20
+      "addictionChancePercent": 20,
+      "intake": "pill",
+      "reuseIntervalHours": 168,
+      "addictionRuleId": "drugs.rule.addiction",
+      "chemFamilies": [
+        "buffout"
+      ]
     },
     {
       "id": "drugs.drug.healing-powder",
@@ -261,7 +270,8 @@
       ],
       "phaseDurations": {
         "withdrawal": "1 hour"
-      }
+      },
+      "intake": "powder"
     },
     {
       "id": "drugs.drug.jet",
@@ -368,7 +378,10 @@
         "active": "5 hours",
         "withdrawal": "1 hour"
       },
-      "addictionChancePercent": 90
+      "addictionChancePercent": 90,
+      "intake": "inhaler",
+      "reuseIntervalHours": 24,
+      "addictionRuleId": "drugs.rule.addiction"
     },
     {
       "id": "drugs.drug.mentats",
@@ -483,7 +496,19 @@
       "phaseDurations": {
         "active": "24 hours",
         "withdrawal": "12 hours awake or 8 hours asleep"
-      }
+      },
+      "intake": "pill",
+      "reuseIntervalHours": 168,
+      "addictionRuleId": "drugs.rule.addiction",
+      "manualResolution": [
+        {
+          "condition": "parse addiction chance",
+          "reason": "The addiction cell prints 20 without a percent sign. The reuse interval is one week."
+        }
+      ],
+      "chemFamilies": [
+        "mentats"
+      ]
     },
     {
       "id": "drugs.drug.orange-mentats",
@@ -626,7 +651,19 @@
       "phaseDurations": {
         "active": "24 hours",
         "withdrawal": "12 hours awake or 8 hours asleep"
-      }
+      },
+      "intake": "pill",
+      "reuseIntervalHours": 168,
+      "addictionRuleId": "drugs.rule.addiction",
+      "manualResolution": [
+        {
+          "condition": "parse addiction chance",
+          "reason": "The addiction cell prints 40 without a percent sign. The reuse interval is one week."
+        }
+      ],
+      "chemFamilies": [
+        "mentats"
+      ]
     },
     {
       "id": "drugs.drug.mutie",
@@ -726,7 +763,8 @@
       "withdrawalSave": {
         "save": "fortitude",
         "dc": 15
-      }
+      },
+      "intake": "injector"
     },
     {
       "id": "drugs.drug.psycho",
@@ -836,7 +874,19 @@
         "active": "6 hours",
         "withdrawal": "12 hours awake or 8 hours asleep"
       },
-      "addictionChancePercent": 30
+      "addictionChancePercent": 30,
+      "intake": "injector or suppository",
+      "reuseIntervalHours": 24,
+      "addictionRuleId": "drugs.rule.addiction",
+      "manualResolution": [
+        {
+          "condition": "resolve damage reduction bypass",
+          "reason": "The PDF prints DR 5/* without defining the asterisk."
+        }
+      ],
+      "chemFamilies": [
+        "psycho"
+      ]
     },
     {
       "id": "drugs.drug.radaway",
@@ -908,7 +958,10 @@
           }
         }
       ],
-      "addictionChancePercent": 10
+      "addictionChancePercent": 10,
+      "intake": "injector",
+      "reuseIntervalHours": 24,
+      "addictionRuleId": "drugs.rule.addiction"
     },
     {
       "id": "drugs.drug.rad-x",
@@ -962,6 +1015,13 @@
             "against": "radiation",
             "source": "RAD-X"
           }
+        }
+      ],
+      "intake": "pill",
+      "manualResolution": [
+        {
+          "condition": "resolve duration",
+          "reason": "Each dose adds +2 to radiation Fortitude saves up to +10, but no duration is printed."
         }
       ]
     },
@@ -1017,7 +1077,8 @@
             "durationMinutes": 10
           }
         }
-      ]
+      ],
+      "intake": "micro-injector"
     },
     {
       "id": "drugs.drug.super-stimpack",
@@ -1082,7 +1143,8 @@
             "delayHours": 1
           }
         }
-      ]
+      ],
+      "intake": "injector"
     },
     {
       "id": "drugs.drug.trama-pack",
@@ -1147,7 +1209,8 @@
             "delayHours": 1
           }
         }
-      ]
+      ],
+      "intake": "bandage pack and injector"
     },
     {
       "id": "drugs.drug.ultra-stimpack",
@@ -1193,7 +1256,8 @@
         "dc": 15,
         "failureLoss": "all HP healed by this dose",
         "successLoss": "half of HP healed by this dose"
-      }
+      },
+      "intake": "bandage pack and injector"
     },
     {
       "id": "drugs.drug.voodoo",
@@ -1304,7 +1368,8 @@
       "phaseDurations": {
         "active": "1 hour",
         "withdrawal": "1 hour"
-      }
+      },
+      "intake": "thick drink"
     },
     {
       "id": "drugs.drug.voodoo-plus",
@@ -1415,7 +1480,14 @@
       "phaseDurations": {
         "active": "30 minutes",
         "withdrawal": "1 hour"
-      }
+      },
+      "intake": "pasty drink",
+      "manualResolution": [
+        {
+          "condition": "resolve addiction and reuse",
+          "reason": "The two cells are blank; the same table uses dashes where an entry explicitly lists no value."
+        }
+      ]
     },
     {
       "id": "drugs.craft.after-burner",
@@ -1625,7 +1697,14 @@
         "printedPages": []
       },
       "craftDc": 20,
-      "setup": "Lab"
+      "setup": "Lab",
+      "craftingRuleId": "drugs.rule.crafting-doses",
+      "outputDrugId": "drugs.drug.cherry-mentats",
+      "ingredients": [
+        "Mentats",
+        "tar berry extract",
+        "horse cherries"
+      ]
     },
     {
       "id": "drugs.craft.psychobuff",
@@ -1639,7 +1718,14 @@
         "printedPages": []
       },
       "craftDc": 25,
-      "setup": "Lab"
+      "setup": "Lab",
+      "craftingRuleId": "drugs.rule.crafting-doses",
+      "outputDrugId": "drugs.drug.psychobuff",
+      "ingredients": [
+        "one Buffout dose",
+        "one Psycho dose",
+        "purified water"
+      ]
     },
     {
       "id": "drugs.rule.crafting-tools",
@@ -1702,11 +1788,775 @@
             ]
           }
         }
-      ]
+      ],
+      "notes": [
+        "Use the listed Lab or Kit requirement for each recipe. A dash indicates that no setup is listed.",
+        "The Chemistry Lab grants +2 to Craft (pharmaceuticals). Using neither Lab nor Kit imposes −4 if the crafter has fewer than 10 ranks."
+      ],
+      "manualResolution": [],
+      "campaignRuleId": "drugs.rule.crafting-doses"
+    },
+    {
+      "id": "drugs.rule.addiction",
+      "kind": "rule",
+      "name": "Addiction, withdrawal and recovery",
+      "source": {
+        "section": "Addiction",
+        "pdfPages": [
+          1
+        ],
+        "printedPages": []
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "drug.recovery.fortitudeDC",
+          "value": 30,
+          "when": "attempting cold-turkey recovery"
+        },
+        {
+          "op": "set",
+          "target": "drug.recovery.checkIntervalHours",
+          "value": 24,
+          "when": "attempting cold-turkey recovery"
+        },
+        {
+          "op": "set",
+          "target": "drug.recovery.days",
+          "value": 5,
+          "when": "attempting cold-turkey recovery"
+        },
+        {
+          "op": "set",
+          "target": "drug.resistUse.willDC",
+          "value": 25,
+          "when": "current addiction and the drug is present"
+        },
+        {
+          "op": "set",
+          "target": "drug.resistUse.willDC",
+          "value": 20,
+          "when": "recovered addiction and the drug is present"
+        }
+      ],
+      "notes": [
+        "Use the item's 24-hour or one-week interval. This campaign uses the approved addiction timing and withdrawal rule for missed doses.",
+        "The PDF names cold turkey, medical attention, Addictol and Fixer. The approved expansion supplies Addictol's procedure.",
+        "The Will save on exposure to the drug applies to currently addicted and recovered characters at their respective DCs."
+      ],
+      "manualResolution": [
+        {
+          "condition": "select applicable supplement",
+          "reason": "Fallout d20 Rules PDF 52 gives different reuse, recovery and Will-save values."
+        },
+        {
+          "condition": "resolve failed recovery check",
+          "reason": "The five-day instruction does not say whether failure restarts the full count or has another consequence."
+        },
+        {
+          "condition": "resolve alternative recovery",
+          "reason": "The PDF gives no procedure for medical attention or Fixer. The approved expansion defines Addictol."
+        }
+      ],
+      "policyRuleId": "drugs.rule.addiction-timing"
+    },
+    {
+      "id": "drugs.rule.crafting-doses",
+      "kind": "rule",
+      "name": "Chem crafting and batch results",
+      "source": {
+        "section": "Approved Fallout chem expansion (PDF pages are baseline references)",
+        "pdfPages": [
+          1,
+          2,
+          3
+        ],
+        "printedPages": []
+      },
+      "provenance": {
+        "kind": "campaign-extension",
+        "status": "approved",
+        "source": "Fallout chem expansion"
+      },
+      "parameters": {
+        "skill": "craft.pharmaceuticals",
+        "outputOnSuccess": 1,
+        "minorFailureMaximumMargin": 4,
+        "majorFailureMinimumMargin": 5,
+        "inputsConsumedOnSuccess": true,
+        "inputsConsumedOnMinorFailure": false,
+        "inputsConsumedOnMajorFailure": true,
+        "attemptTimeSpentOnFailure": true,
+        "requiresKnownFormula": true,
+        "enforceListedSetup": true
+      },
+      "notes": [
+        "Require the known formula, listed setup and inputs. Apply the existing lab bonus and no-tools penalty.",
+        "Ten ranks waive the no-tools penalty. Required Lab or Kit setup still applies.",
+        "Success consumes inputs and yields one dose. Failure by 1–4 spends the attempt time and preserves the inputs. Failure by 5 or more spends the time and loses the inputs. No mishap roll."
+      ],
+      "effects": []
+    },
+    {
+      "id": "drugs.rule.chem-stacking",
+      "kind": "rule",
+      "name": "Chem families, stacking and combination effects",
+      "source": {
+        "section": "Approved Fallout chem expansion (PDF pages are baseline references)",
+        "pdfPages": [
+          1,
+          2,
+          3
+        ],
+        "printedPages": []
+      },
+      "provenance": {
+        "kind": "campaign-extension",
+        "status": "approved",
+        "source": "Fallout chem expansion"
+      },
+      "parameters": {
+        "sameFamilySameStatistic": "highest active bonus",
+        "durationTracking": "per dose",
+        "combinationUsesParentEffects": false,
+        "radXException": {
+          "perDose": 2,
+          "cap": 10
+        },
+        "damageReduction": "highest applicable flat reduction"
+      },
+      "notes": [
+        "Parent doses are consumed as recipe inputs. Apply only the finished combination's effects.",
+        "Treat a combination as belonging to each family's listed parent. If active doses share a family and modify the same statistic, use the highest applicable bonus. Track each dose's duration independently.",
+        "RAD-X explicitly stacks to +10. Applicable flat damage reduction uses the highest value."
+      ],
+      "effects": []
+    },
+    {
+      "id": "drugs.rule.addiction-timing",
+      "kind": "rule",
+      "name": "Addiction checks and withdrawal timing",
+      "source": {
+        "section": "Approved Fallout chem expansion (PDF pages are baseline references)",
+        "pdfPages": [
+          1,
+          2,
+          3
+        ],
+        "printedPages": []
+      },
+      "provenance": {
+        "kind": "campaign-extension",
+        "status": "approved",
+        "source": "Fallout chem expansion"
+      },
+      "parameters": {
+        "addictionRollsPerEligibleDose": 1,
+        "addictionTracking": "per drug",
+        "startClock": "dose that causes addiction",
+        "resetClock": "dose of the same drug",
+        "fixedWithdrawalDurationTakesPriority": true,
+        "withdrawalFallback": "until reuse or recovery",
+        "nonaddictiveAftereffectsUseSeparateTrigger": true
+      },
+      "notes": [
+        "Roll once per dose when an addiction chance applies. Track addictions by named drug, including combinations.",
+        "The dose that causes addiction starts the reuse clock. A dose of the same drug resets it. An overdue dose starts the listed withdrawal.",
+        "Apply the printed duration where specified. Otherwise withdrawal lasts until reuse or recovery. A nonaddictive crash or delayed effect follows its own trigger."
+      ],
+      "effects": []
+    },
+    {
+      "id": "drugs.drug.med-x",
+      "kind": "drug",
+      "name": "Med-X",
+      "source": {
+        "section": "Approved Fallout chem expansion (PDF pages are baseline references)",
+        "pdfPages": [
+          1,
+          2
+        ],
+        "printedPages": []
+      },
+      "provenance": {
+        "kind": "campaign-extension",
+        "status": "approved",
+        "source": "Fallout chem expansion"
+      },
+      "effectText": "Reduce physical weapon damage by 3 per hit for 1 hour. Use the highest applicable flat damage reduction.",
+      "withdrawalText": "Until reuse or recovery, −1 Dexterity and −2 Fortitude.",
+      "effects": [
+        {
+          "op": "set",
+          "target": "damageReduction",
+          "value": 3,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          },
+          "scope": {
+            "against": "physical weapon damage"
+          },
+          "stacking": "highest applicable flat damage reduction"
+        },
+        {
+          "op": "add",
+          "target": "ability.dexterity.score",
+          "value": -1,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "save.fortitude",
+          "value": -2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        }
+      ],
+      "activeDurationMinutes": 60,
+      "addictive": true,
+      "chemFamilies": [
+        "med-x"
+      ],
+      "parentDrugIds": [],
+      "stackingRuleId": "drugs.rule.chem-stacking",
+      "recipeId": "drugs.craft.med-x",
+      "addictionChancePercent": 20,
+      "reuseIntervalHours": 24,
+      "withdrawalDuration": null,
+      "addictionRuleId": "drugs.rule.addiction"
+    },
+    {
+      "id": "drugs.drug.berry-mentats",
+      "kind": "drug",
+      "name": "Berry Mentats",
+      "source": {
+        "section": "Approved Fallout chem expansion (PDF pages are baseline references)",
+        "pdfPages": [
+          1
+        ],
+        "printedPages": []
+      },
+      "provenance": {
+        "kind": "campaign-extension",
+        "status": "approved",
+        "source": "Fallout chem expansion"
+      },
+      "effectText": "+2 Intelligence and +2 Spot against living creatures within 30 feet for 1 hour. The Spot bonus offsets up to 2 points of dim light or partial concealment penalties. Total cover blocks detection.",
+      "withdrawalText": "−2 Intelligence for 12 hours awake or 8 hours asleep.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": 2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          },
+          "scope": {
+            "skill": "spot",
+            "target": "living creature",
+            "maxDistanceFeet": 30,
+            "excludesTotalCover": true
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.intelligence.score",
+          "value": -2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        }
+      ],
+      "activeDurationMinutes": 60,
+      "addictive": true,
+      "chemFamilies": [
+        "mentats"
+      ],
+      "parentDrugIds": [
+        "drugs.drug.mentats"
+      ],
+      "stackingRuleId": "drugs.rule.chem-stacking",
+      "recipeId": "drugs.craft.berry-mentats",
+      "addictionChancePercent": 20,
+      "reuseIntervalHours": 168,
+      "withdrawalDuration": "12 hours awake or 8 hours asleep",
+      "addictionRuleId": "drugs.rule.addiction",
+      "detection": {
+        "maxDistanceFeet": 30,
+        "eligibleTargets": "living",
+        "excludesTotalCover": true,
+        "eligiblePenaltyOffsetCap": 2,
+        "usesSameSpotBonus": true
+      }
+    },
+    {
+      "id": "drugs.drug.addictol",
+      "kind": "drug",
+      "name": "Addictol",
+      "source": {
+        "section": "Approved Fallout chem expansion (PDF pages are baseline references)",
+        "pdfPages": [
+          1
+        ],
+        "printedPages": []
+      },
+      "provenance": {
+        "kind": "campaign-extension",
+        "status": "approved",
+        "source": "Fallout chem expansion"
+      },
+      "effectText": "End one chosen current chem addiction and its withdrawal. The character counts as recovered for that drug's Will save when it is present.",
+      "withdrawalText": "None.",
+      "effects": [
+        {
+          "op": "set",
+          "target": "drug.selectedAddiction.status",
+          "value": "recovered",
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "set",
+          "target": "drug.selectedAddiction.withdrawalActive",
+          "value": false,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        }
+      ],
+      "activeDurationMinutes": null,
+      "addictive": false,
+      "chemFamilies": [
+        "addictol"
+      ],
+      "parentDrugIds": [],
+      "stackingRuleId": "drugs.rule.chem-stacking",
+      "recipeId": "drugs.craft.addictol",
+      "targets": {
+        "currentAddictionCount": 1,
+        "chosenBy": "player",
+        "recoveryWillSaveDC": 20
+      }
+    },
+    {
+      "id": "drugs.drug.cherry-mentats",
+      "kind": "drug",
+      "name": "Cherry Mentats",
+      "source": {
+        "section": "Approved Fallout chem expansion (PDF pages are baseline references)",
+        "pdfPages": [
+          1
+        ],
+        "printedPages": []
+      },
+      "provenance": {
+        "kind": "campaign-extension",
+        "status": "approved",
+        "source": "Fallout chem expansion"
+      },
+      "effectText": "+1 Charisma and +2 on Diplomacy, Gather Information and Barter checks for 6 hours.",
+      "withdrawalText": "−1 Charisma and −2 on those checks for 8 hours.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.charisma.score",
+          "value": 1,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.charisma.score",
+          "value": -1,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          },
+          "scope": {
+            "skill": "diplomacy"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          },
+          "scope": {
+            "skill": "diplomacy"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          },
+          "scope": {
+            "skill": "gather-information"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          },
+          "scope": {
+            "skill": "gather-information"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": 2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          },
+          "scope": {
+            "skill": "barter"
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill.check",
+          "value": -2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          },
+          "scope": {
+            "skill": "barter"
+          }
+        }
+      ],
+      "activeDurationMinutes": 360,
+      "addictive": true,
+      "chemFamilies": [
+        "mentats"
+      ],
+      "parentDrugIds": [
+        "drugs.drug.mentats"
+      ],
+      "stackingRuleId": "drugs.rule.chem-stacking",
+      "recipeId": "drugs.craft.cherry-mentates",
+      "addictionChancePercent": 20,
+      "reuseIntervalHours": 168,
+      "withdrawalDuration": "8 hours",
+      "addictionRuleId": "drugs.rule.addiction"
+    },
+    {
+      "id": "drugs.drug.psychobuff",
+      "kind": "drug",
+      "name": "Psychobuff",
+      "source": {
+        "section": "Approved Fallout chem expansion (PDF pages are baseline references)",
+        "pdfPages": [
+          1
+        ],
+        "printedPages": []
+      },
+      "provenance": {
+        "kind": "campaign-extension",
+        "status": "approved",
+        "source": "Fallout chem expansion"
+      },
+      "effectText": "+3 Strength, +2 Constitution and 1d8 temporary HP for 1 hour. Apply the normal rules for changes in Constitution.",
+      "withdrawalText": "−2 Strength and −2 Constitution for 8 hours.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": 3,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.constitution.score",
+          "value": 2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "active"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "hp.temporary",
+          "value": {
+            "op": "roll",
+            "args": [
+              "1d8"
+            ]
+          },
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "on-use"
+            ]
+          },
+          "scope": {
+            "source": "drugs.drug.psychobuff",
+            "durationMinutes": 60
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.strength.score",
+          "value": -2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "ability.constitution.score",
+          "value": -2,
+          "when": {
+            "op": "eq",
+            "args": [
+              {
+                "ref": "drug.phase"
+              },
+              "withdrawal"
+            ]
+          }
+        }
+      ],
+      "activeDurationMinutes": 60,
+      "addictive": true,
+      "chemFamilies": [
+        "buffout",
+        "psycho"
+      ],
+      "parentDrugIds": [
+        "drugs.drug.buffout",
+        "drugs.drug.psycho"
+      ],
+      "stackingRuleId": "drugs.rule.chem-stacking",
+      "recipeId": "drugs.craft.psychobuff",
+      "addictionChancePercent": 40,
+      "reuseIntervalHours": 24,
+      "withdrawalDuration": "8 hours",
+      "addictionRuleId": "drugs.rule.addiction"
+    },
+    {
+      "id": "drugs.craft.med-x",
+      "kind": "crafting-recipe",
+      "name": "Med-X",
+      "source": {
+        "section": "Approved Fallout chem expansion (PDF pages are baseline references)",
+        "pdfPages": [
+          3
+        ],
+        "printedPages": []
+      },
+      "provenance": {
+        "kind": "campaign-extension",
+        "status": "approved",
+        "source": "Fallout chem expansion"
+      },
+      "craftDc": 20,
+      "setup": "Lab",
+      "ingredients": [
+        "medical stock",
+        "sealed injector"
+      ],
+      "craftingRuleId": "drugs.rule.crafting-doses",
+      "outputDrugId": "drugs.drug.med-x"
+    },
+    {
+      "id": "drugs.craft.berry-mentats",
+      "kind": "crafting-recipe",
+      "name": "Berry Mentats",
+      "source": {
+        "section": "Approved Fallout chem expansion (PDF pages are baseline references)",
+        "pdfPages": [
+          3
+        ],
+        "printedPages": []
+      },
+      "provenance": {
+        "kind": "campaign-extension",
+        "status": "approved",
+        "source": "Fallout chem expansion"
+      },
+      "craftDc": 20,
+      "setup": "Lab",
+      "ingredients": [
+        "one Mentats dose",
+        "berry reagent"
+      ],
+      "craftingRuleId": "drugs.rule.crafting-doses",
+      "outputDrugId": "drugs.drug.berry-mentats"
+    },
+    {
+      "id": "drugs.craft.addictol",
+      "kind": "crafting-recipe",
+      "name": "Addictol",
+      "source": {
+        "section": "Approved Fallout chem expansion (PDF pages are baseline references)",
+        "pdfPages": [
+          3
+        ],
+        "printedPages": []
+      },
+      "provenance": {
+        "kind": "campaign-extension",
+        "status": "approved",
+        "source": "Fallout chem expansion"
+      },
+      "craftDc": 25,
+      "setup": "Lab",
+      "ingredients": [
+        "rare medical stock"
+      ],
+      "craftingRuleId": "drugs.rule.crafting-doses",
+      "outputDrugId": "drugs.drug.addictol",
+      "formulaRequirement": "recovered Addictol formula"
     }
   ],
   "coverage": {
-    "status": "partial",
-    "scope": "All 16 effect entries and 16 Craft DC/setup entries. Effect phase is supplied by the caller. Addiction checks and unresolved source readings remain explicit."
+    "status": "complete",
+    "scope": "All three PDF pages reviewed. Includes 16 item entries, 16 in-game crafting entries, laboratory and kit modifiers, and addiction, withdrawal and recovery procedures. Unspecified mechanics and conflicts remain flagged for adjudication. The approved Fallout expansion adds five effects, three recipes and three shared system rules. Expansion records are distinct from PDF transcription."
   }
 }

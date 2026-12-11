@@ -67,7 +67,7 @@ Use this list for the adjudication session after conversion. PDF page numbers ar
 | ID | Question | Sources |
 | --- | --- | --- |
 | FALLOUT-01 | Which supplement governs conflicting addiction, withdrawal, healing and duration rules? If precedence is item-specific, what is the ruling for each listed drug? | Nine comparisons include recovery days and DCs, Buffout, Healing Powder, Mentats, Mutie, Super Stimpack, Trauma Pack and Voodoo. [Fallout drug conflicts](converted/fallout-rules-conflicts.md) |
-| FALLOUT-02 | Do the Mentats and Orange Mentats addiction cells mean 20% and 40%, and how do listed withdrawal durations interact with withdrawal until reuse? | [Fallout drug conflicts](converted/fallout-rules-conflicts.md) |
+| FALLOUT-02 | Do the Mentats and Orange Mentats addiction cells mean 20% and 40%? | The printed values remain unresolved. Resolved for this campaign: use the listed withdrawal duration, with until reuse or recovery as the fallback. [Reviewed rules](converted/drugs.md) |
 | FALLOUT-03 | If several Bruisers act last, how is their order determined? | Fallout PDF 15 specifies last place without a tie rule. [Player traits](converted/fallout-player-traits.md) |
 | FALLOUT-04 | How many critical damage dice does Finesse keep, how does its expanded threat range interact with Core modifiers, and how does Heavy Handed’s additional critical check work? | Fallout PDF 15 leaves these interactions open. [Player traits](converted/fallout-player-traits.md) |
 | FALLOUT-05 | What game result does Jinxed’s natural 1 or 2 impose on attacks and skill checks? | Fallout PDF 15 uses “botched.” Core has distinct natural roll rules and no general skill botch outcome. [Player traits](converted/fallout-player-traits.md) |
@@ -225,5 +225,17 @@ Use this list for the adjudication session after conversion. PDF page numbers ar
 | PAST-09 | Which rules define Shadowmoth and Crawling Carpet? | Past PDF 92–93 flags both to the appendix. The reviewed appendix has neither spell description. [Reviewed rules](converted/past-player-pulp.md) |
 | PAST-10 | Which skill should Spike Stones use for its recovery check? | Past PDF 97 says Heal. Core names the skill Treat Injury. [Reviewed rules](converted/past-player-pulp.md) |
 | PAST-11 | Should the Scientist’s first availability row follow the shifted table or the worked example? | Past PDF 84 misaligns the opening row. The adjacent example explicitly gives five level-zero discoveries and two first-level discoveries. [Reviewed rules](converted/past-player-pulp.md) |
+
+## Drugs supplement
+
+| ID | Question | Sources and current treatment |
+| --- | --- | --- |
+| DRUGS-01 | Resolved: when does a dose trigger an addiction roll? | Roll once per dose for chems with a listed chance. [Reviewed rules](converted/drugs.md) |
+| DRUGS-02 | What happens when a cold-turkey save fails, and how do medical attention and Fixer work? | The PDF still leaves these open. Approved Addictol ends one selected current addiction and its withdrawal and marks the character as recovered. [Reviewed rules](converted/drugs.md) |
+| DRUGS-03 | Do the blank Voodoo Plus cells indicate no addiction or missing data? | PDF 2 uses blank fields for Voodoo Plus and prints dashes elsewhere. [Reviewed rules](converted/drugs.md) |
+| DRUGS-04 | What bypasses Psycho’s DR and how long does a dose of RAD-X last? | Psycho prints DR 5/* on PDF 1 and RAD-X lists no duration on PDF 2. [Reviewed rules](converted/drugs.md) |
+| DRUGS-05 | Resolved: can 10 Craft (pharmaceuticals) ranks waive a Lab or Kit requirement? | Ten ranks waive the no-tools penalty. The recipe's explicit Lab or Kit requirement still applies. [Reviewed rules](converted/drugs.md) |
+
+See FALLOUT-01 and FALLOUT-02 for supplement precedence, Mentats notation and withdrawal duration.
 
 When a ruling is made, record its decision and any affected rule IDs alongside the question.

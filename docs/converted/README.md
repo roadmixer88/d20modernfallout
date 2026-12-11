@@ -14,7 +14,7 @@ Use physical PDF page numbers to find the source. Reviewed extracts also give pr
 | D20 Modern - Past.pdf | 101 | [OCR draft](drafts/d20-modern-past.md) | [Armor Table 2-11](past-armor.md) |
 | d20_Apocalypse.pdf | 96 | [Text-layer draft](drafts/d20-apocalypse.md) | Four class progression tables on PDF pages 61, 62, 84 and 95 |
 | Fallout d20 Rules.pdf | 93 | [OCR draft](drafts/fallout-d20-rules.md) | [Player traits](fallout-player-traits.md) on PDF pages 15–16 and [drug conflicts](fallout-rules-conflicts.md) on pages 52–53 |
-| drugs.pdf | 3 | [Reviewed transcription](drugs.md) | Drug effects and crafting tables on PDF pages 1–3 |
+| drugs.pdf | 3 | [Reviewed player rules](drugs.md) | All three pages and the approved Fallout chem expansion. [Validated JSON](../../rules/converted/drugs.json) |
 
 A page heading confirms that the extraction visited that physical page. Drafts still need source comparison for reading order, tables, footnotes, sidebars, and OCR errors such as lost minus signs and misread dice. Some draft map pages use a title and source locator, and selected setting equipment passages use game statistics or source references.
 

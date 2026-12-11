@@ -14,4 +14,4 @@ Core takes precedence when it addresses the same rule. No relative priority has 
 | Trauma Pack / Trama Pack | Heals 3d8+1. PDF p. 53. | Heals 3d8+3. The source spells it “Trama Pack.” PDF p. 2. |
 | Voodoo | Half an hour of benefits, with +2 on all rolls. PDF p. 53. | One hour of benefits, with +2 on d20 rolls. PDF p. 2. |
 
-The JSON records for drugs are source-qualified. Applying those records requires selecting that supplement for the campaign. The duration of a printed withdrawal effect and the general rule describing withdrawal until reuse also need adjudication when both apply. Neither source assigns priority between the two documents.
+The JSON records for drugs are source-qualified. Applying those records requires selecting that supplement for the campaign. The approved Fallout chem expansion uses the listed withdrawal duration and falls back to until reuse or recovery when no duration is listed. See [the extension](drugs.md). Neither source assigns priority between the two documents.

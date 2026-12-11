@@ -1,6 +1,6 @@
 # Drugs in the wasteland
 
-Source: `drugs.pdf`. Pages are PDF indices. The source has no printed folios.
+Source: `drugs.pdf`. Pages are PDF indices. The source has no printed folios. All three pages were checked against the PDF. These are Fallout tabletop mechanics.
 
 ## PDF page 1
 
@@ -9,7 +9,8 @@ Before the bombs dropped, drugs like stim packs and anti-radiation drugs were ma
 in pre-war ruins and scavenger caches.
 Most towns have a thriving community of abusers and more “recreational” drug users, however only the larger ones can make these drugs, many larger towns
 even have a stockpile of pre-war and recreations.
-Addiction
+### Addiction and recovery
+
 Drug addiction is an inevitable facet of life in the wastes and swamps of the post-apocalypse. Once a user is addicted to a drug, they must consume that drug
 either once a week or every 24 hours (listed in each entry) or suffer the “withdrawal” listed for the entry until they can take their drug of choice.
 To break the addiction the person has several options, medical attention, cold turkey, Addictol, or Fixer. Cold turkey requires a Fortitude Save (DC 30) once a
@@ -42,7 +43,8 @@ resist attempting to take the drug immediately if in its presence.
 
 ## PDF page 3
 
-Crafting
+### Crafting
+
 The crafting of many of these drugs require a Chemistry Lab or Pharmaceutical Kit. The following table lists the ingredients, Craft DCs and if they require a
 specific setup to craft. Chemistry Lab gives a +2 to Craft (pharmaceuticals). Not using either a Pharma Kit or a Lab incurs a -4 penalty, unless the crafter has 10 or
 more ranks in Craft (pharmaceuticals).
@@ -66,5 +68,47 @@ more ranks in Craft (pharmaceuticals).
 | Cherry Mentates | Mentats, tar berry extract, horse cherries | 20 | Lab |
 | Psychobuff | Buffout, psycho, purified water | 25 | Lab |
 
-Ingredients
+### Ingredients
+
 There are many crafting ingredients in the wastelands, from hubflowers to steel wool, many can be used in experimentation.
+
+## Source ambiguities and campaign rulings
+
+- The recovery schedule, Will DCs and selected drug effects differ from the Fallout supplement. [Existing comparison](fallout-rules-conflicts.md)
+- Mentats and Orange Mentats omit percent signs. Voodoo Plus has blank addiction and reuse cells. The campaign rolls addiction once per eligible dose.
+- The campaign follows fixed withdrawal durations where listed. Nonaddictive aftereffects use their own triggers.
+- The expansion defines Addictol. Medical attention, Fixer and the consequence of a failed cold-turkey check remain open.
+- Psycho prints DR 5/* with no asterisk definition. Page 2 gives RAD-X’s per-dose bonus and cap without a duration.
+- Page 3 gives required Lab or Kit setup separately from the tool penalty. Ten ranks explicitly remove the penalty when using neither tool.
+
+## Fallout chem expansion
+
+These approved campaign rules extend the PDF entries. The d20 numbers are tailored to this ruleset. Bethesda's notes establish the lore basis for Med-X's protection, Berry Mentats' living-target highlight and Psychobuff's health benefit. [Med-X and Berry Mentats](https://fallout.bethesda.net/en-EU/news/fallout-76-update-notes-april-18-2023) · [Psychobuff](https://fallout.bethesda.net/en-US/news/fallout-76-update-22-patch-notes-september-15-2020)
+
+### Crafting and batch results
+
+Require a known formula, the listed setup and the inputs. Use Craft (pharmaceuticals) and the existing tool modifiers. Ten ranks waive the no-tools penalty. A recipe's Lab or Kit requirement still applies.
+
+| Result | Outcome |
+| --- | --- |
+| Success | Consume the inputs and make one dose. |
+| Fail by 1–4 | Spend the attempt time and keep the inputs. |
+| Fail by 5 or more | Spend the attempt time and lose the inputs. |
+
+### Stacking and combinations
+
+A combination consumes its parent doses and applies the finished entry's effects. Cherry Mentats and Berry Mentats share the Mentats family. Psychobuff shares both the Buffout and Psycho families. For bonuses to the same statistic from overlapping members of a family, use the highest active bonus and track each dose's duration separately. Keep RAD-X's cumulative cap of +10. Use the highest applicable flat damage reduction.
+
+### Addiction and withdrawal
+
+Roll addiction once per dose for chems with a listed chance. Track each named drug, including combinations, separately. The dose that causes addiction starts the reuse clock. A dose of the same drug resets it. Missing the reuse deadline triggers withdrawal for the listed duration. If no duration is listed, it lasts until reuse or recovery. Resolve nonaddictive crashes and delayed effects separately.
+
+### New and completed chem entries
+
+| Chem | Effect | Addiction and reuse | Withdrawal | Recipe |
+| --- | --- | --- | --- | --- |
+| Med-X | Reduce physical weapon damage by 3 per hit for 1 hour. Use the highest applicable flat damage reduction. | 20%, 24 hours | Until reuse or recovery, −1 Dexterity and −2 Fortitude. | DC 20, Lab. Medical stock and a sealed injector. |
+| Berry Mentats | +2 Intelligence and +2 Spot against living creatures within 30 feet for 1 hour. The Spot bonus offsets up to 2 points of dim light or partial concealment penalties. Total cover blocks detection. | 20%, weekly | −2 Intelligence for 12 hours awake or 8 hours asleep. | DC 20, Lab. One Mentats dose and a berry reagent. |
+| Addictol | End one chosen current chem addiction and its withdrawal. The character counts as recovered for that drug's Will save when it is present. | None | None. | DC 25, Lab. Rare medical stock and a recovered Addictol formula. |
+| Cherry Mentats | +1 Charisma and +2 on Diplomacy, Gather Information and Barter checks for 6 hours. | 20%, weekly | −1 Charisma and −2 on those checks for 8 hours. | DC 20, Lab. Mentats, tar berry extract and horse cherries. |
+| Psychobuff | +3 Strength, +2 Constitution and 1d8 temporary HP for 1 hour. Apply the normal rules for changes in Constitution. | 40%, 24 hours | −2 Strength and −2 Constitution for 8 hours. | DC 25, Lab. One Buffout dose, one Psycho dose and purified water. |
