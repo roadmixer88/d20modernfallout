@@ -5,8 +5,8 @@ export function Breakdown({ rows, source }) {
   return (
     <>
       <dl className="breakdown">
-        {rows.map(([label, value]) => (
-          <div key={label}><dt>{label}</dt><dd>{value ?? 'Not recorded'}</dd></div>
+        {rows.map(([label, value, id]) => (
+          <div key={id ?? label}><dt>{label}</dt><dd>{value ?? 'Not recorded'}</dd></div>
         ))}
       </dl>
       {source && <p className="source">Source · {source}</p>}

@@ -8,6 +8,8 @@ import { Overview } from '../views/overview.jsx'
 import { Progression } from '../views/progression.jsx'
 import { Skills } from '../views/skills.jsx'
 import { applyCharacterEdit, browserStorage, loadCharacter, saveCharacter } from '../character-storage.js'
+import { carriedWeight, prepareInventoryRow } from '../character-inventory.js'
+import { fetchEquipmentCatalog } from '../equipment-catalog.js'
 
 const views = {
   overview: Overview,
@@ -18,7 +20,7 @@ const views = {
   campaign: Campaign,
 }
 
-export function CharacterSheet({ storage = browserStorage() } = {}) {
+export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetchEquipmentCatalog } = {}) {
   const [character, setCharacter] = useState(() => loadCharacter(storage))
   const [location, setLocation] = useState({ section: 'overview' })
   const [query, setQuery] = useState('')
@@ -61,13 +63,41 @@ export function CharacterSheet({ storage = browserStorage() } = {}) {
     }
   }
 
+  function saveInventory(inventory) {
+    const updated = { ...character, inventory, carriedWeight: carriedWeight(inventory) }
+    setCharacter(updated)
+    const message = saveCharacter(storage, updated)
+    return { ok: true, message: message === 'Saved.' ? undefined : message }
+  }
+
+  function addInventory(fields) {
+    const { row, message } = prepareInventoryRow(fields)
+    if (!row) return { ok: false, message }
+    const id = globalThis.crypto.randomUUID()
+    return saveInventory([...character.inventory, { ...row, id }])
+  }
+
+  function editInventory(id, fields) {
+    const existing = character.inventory.find(item => item.id === id)
+    if (!existing) return { ok: false, message: 'Inventory item could not be found.' }
+    const { row, message } = prepareInventoryRow(fields, existing)
+    if (!row) return { ok: false, message }
+    return saveInventory(character.inventory.map(item => item.id === id ? row : item))
+  }
+
+  function removeInventory(id) {
+    return saveInventory(character.inventory.filter(item => item.id !== id))
+  }
+
   return (
     <div className="sheet" ref={sheet}>
       <CharacterHeader character={character} onNavigate={navigate} onEdit={edit} />
       <SectionNav active={location.section} onNavigate={navigate} />
       <main>
         <View character={character} onNavigate={navigate} onEdit={edit} onPreviewSearch={searchFromPreview}
-          query={query} filter={filter} onSearch={setQuery} onFilter={setFilter} />
+          query={query} filter={filter} onSearch={setQuery} onFilter={setFilter}
+          loadCatalog={loadCatalog} onAddInventory={addInventory}
+          onEditInventory={editInventory} onRemoveInventory={removeInventory} />
       </main>
     </div>
   )

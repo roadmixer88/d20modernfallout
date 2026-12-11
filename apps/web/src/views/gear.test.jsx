@@ -8,7 +8,11 @@ import { Gear } from './gear.jsx'
 test('shows carried weight, linked equipment and free-form inventory', () => {
   const onNavigate = vi.fn()
   const sheet = render(<Gear character={sampleCharacter} onNavigate={onNavigate} />)
-  const [weight, , jacket, rations] = sheet.querySelectorAll('details')
+  const findRow = label => [...sheet.querySelectorAll('details')]
+    .find(row => row.querySelector('summary span')?.textContent === label)
+  const weight = findRow('Carried weight')
+  const jacket = findRow('Leather jacket')
+  const rations = findRow('Field rations')
   expect(weight.querySelector('summary span').textContent).toBe('Carried weight')
   expect(weight.querySelector('strong').textContent).toBe('9 lb')
   jacket.open = true

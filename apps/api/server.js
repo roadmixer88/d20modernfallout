@@ -1,9 +1,13 @@
 import { createServer } from 'node:http'
 import { findCampaignEquipment, listCampaignEquipment } from '../../packages/compendium/campaign-equipment.js'
+import { findCampaignRule, listCampaignRules } from '../../packages/compendium/campaign-rules.js'
 
 const host = '127.0.0.1'
 const port = 3001
-const equipmentPath = '/api/compendium/equipment'
+const catalogs = {
+  equipment: { list: listCampaignEquipment, find: findCampaignEquipment },
+  rules: { list: listCampaignRules, find: findCampaignRule },
+}
 
 const server = createServer((request, response) => {
   const pathname = request.url?.split('?')[0]
@@ -15,20 +19,21 @@ const server = createServer((request, response) => {
     return
   }
 
-  if (request.method === 'GET' && pathname === equipmentPath) {
-    response.end(JSON.stringify({ items: listCampaignEquipment() }))
-    return
-  }
-
-  const itemMatch = /^\/api\/compendium\/equipment\/([^/]+)$/.exec(pathname ?? '')
-  if (request.method === 'GET' && itemMatch) {
+  const catalogMatch = /^\/api\/compendium\/(equipment|rules)(?:\/([^/]+))?$/.exec(pathname ?? '')
+  if (request.method === 'GET' && catalogMatch) {
+    const [, category, segment] = catalogMatch
+    const catalog = catalogs[category]
+    if (segment === undefined) {
+      response.end(JSON.stringify({ items: catalog.list() }))
+      return
+    }
     let id
     try {
-      id = decodeURIComponent(itemMatch[1])
+      id = decodeURIComponent(segment)
     } catch {
       // A malformed URL segment cannot match a catalog ID.
     }
-    const item = id && findCampaignEquipment(id)
+    const item = id && catalog.find(id)
     if (item) {
       response.end(JSON.stringify({ item }))
       return

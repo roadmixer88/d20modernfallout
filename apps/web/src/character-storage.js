@@ -1,4 +1,5 @@
 import { sampleCharacter } from './sample.js'
+import { carriedWeight, restoreInventory } from './character-inventory.js'
 
 const storageKey = 'd20-modern-fallout-rowan-v1'
 const editableFields = ['name', 'player', 'occupation', 'appearance', 'hp', 'actionPoints', 'notes']
@@ -35,8 +36,10 @@ export function applyCharacterEdit(character, key, rawValue) {
 
 export function loadCharacter(storage) {
   const character = structuredClone(sampleCharacter)
+  let inventory
   try {
     const saved = JSON.parse(storage?.getItem(storageKey) ?? 'null')
+    inventory = saved?.inventory
     for (const key of editableFields) {
       if (typeof saved?.[key] === 'string' || typeof saved?.[key] === 'number') {
         applyCharacterEdit(character, key, String(saved[key]))
@@ -49,6 +52,8 @@ export function loadCharacter(storage) {
   } catch {
     // Keep the sample usable when storage is unavailable.
   }
+  character.inventory = restoreInventory(inventory, character.inventory)
+  character.carriedWeight = carriedWeight(character.inventory)
   return character
 }
 
@@ -56,7 +61,11 @@ export function saveCharacter(storage, character) {
   if (!storage) return 'Saved for this session. Browser storage is unavailable.'
   try {
     const fields = Object.fromEntries(editableFields.map(field => [field, character[field]]))
-    storage.setItem(storageKey, JSON.stringify({ ...fields, temporary: character.temporary }))
+    storage.setItem(storageKey, JSON.stringify({
+      ...fields,
+      temporary: character.temporary,
+      inventory: character.inventory,
+    }))
     return 'Saved.'
   } catch {
     return 'Saved for this session. Browser storage is unavailable.'
