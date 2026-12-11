@@ -1,0 +1,881 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "d20_Apocalypse.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Atomic Sunrise, physical PDF 76–85. Includes campaign variants, affiliations, player costs, and the Lawbringer. Excludes encounter stat blocks."
+  },
+  "records": [
+    {
+      "id": "apocalypse.rule.atomic-sunrise-setting",
+      "kind": "rule",
+      "name": "Atomic Sunrise campaign choices",
+      "source": {
+        "section": "Atomic Sunrise campaign choices",
+        "pdfPages": [
+          76,
+          77,
+          78
+        ],
+        "printedPages": [
+          76,
+          77,
+          78
+        ]
+      },
+      "notes": [
+        "Atomic Sunrise is a Generation 0 nuclear aftermath. Characters can be mutants born after the war, community survivors or unmodified vault survivors. Heroes can join a power group or act independently. Radioactive areas are common. The setting is written for western and midwestern North America and can be relocated. Use Chapter 2’s general rules except the page 53 virulence variant. Base Progress Level is 5, with optional selected PL 6 relics or a PL 6 prewar date. Magic is unavailable. Psionics occur as rare mutations; psionic classes are discouraged."
+      ],
+      "effects": [],
+      "campaign": "atomic-sunrise",
+      "era": "Generation 0",
+      "progressLevel": 5,
+      "optionalProgressLevel": 6,
+      "virulenceVariant": false,
+      "magicAllowed": false,
+      "psionicMutationsAllowed": true,
+      "psionicClasses": "discouraged"
+    },
+    {
+      "id": "apocalypse.rule.atomic-sunrise-department-7",
+      "kind": "rule",
+      "name": "Department-7 membership",
+      "source": {
+        "section": "Department-7 membership",
+        "pdfPages": [
+          77
+        ],
+        "printedPages": [
+          77
+        ]
+      },
+      "notes": [
+        "A hero working for Department-7 receives a vault photo ID. Showing it to a member earns lodging for a night, a free meal, or information. The GM determines local availability."
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.equipment",
+          "value": "vault photo ID",
+          "when": "joins Department-7 in Atomic Sunrise"
+        }
+      ]
+    },
+    {
+      "id": "apocalypse.reference.the-establishment",
+      "kind": "reference",
+      "name": "The Establishment",
+      "source": {
+        "section": "The Establishment",
+        "pdfPages": [
+          78
+        ],
+        "printedPages": [
+          78
+        ]
+      },
+      "campaign": "atomic-sunrise",
+      "agenda": "Preserve a future restoration of the United States by limiting rival powers.",
+      "organization": "Intelligence network",
+      "symbol": "a reworded CIA seal",
+      "commonAllegiance": "links with all known groups",
+      "notes": [
+        "Headquartered in the Free Confederacy of New Langley."
+      ]
+    },
+    {
+      "id": "apocalypse.reference.atomic-fema",
+      "kind": "reference",
+      "name": "Federal Emergency Management Agency",
+      "source": {
+        "section": "Federal Emergency Management Agency",
+        "pdfPages": [
+          78,
+          79
+        ],
+        "printedPages": [
+          78,
+          79
+        ]
+      },
+      "campaign": "atomic-sunrise",
+      "agenda": "Control the strategic petroleum reserves.",
+      "organization": "Military group",
+      "symbol": "an eagle and shield with the motto Pace ac bello merita",
+      "commonAllegiance": null,
+      "notes": [
+        "Its fuel reserves are in protected Texas and Louisiana salt caverns."
+      ]
+    },
+    {
+      "id": "apocalypse.reference.nautilus-club",
+      "kind": "reference",
+      "name": "Nautilus Club",
+      "source": {
+        "section": "Nautilus Club",
+        "pdfPages": [
+          79
+        ],
+        "printedPages": [
+          79
+        ]
+      },
+      "campaign": "atomic-sunrise",
+      "agenda": "Remain separate from the surface and advance science.",
+      "organization": "Association of wealthy intellectuals",
+      "symbol": "a gold Nautilus silhouette with JV initials",
+      "commonAllegiance": null,
+      "notes": [
+        "Trade missions sometimes bring its advanced equipment to the surface."
+      ]
+    },
+    {
+      "id": "apocalypse.reference.six-fingered-hand",
+      "kind": "reference",
+      "name": "Six-Fingered Hand",
+      "source": {
+        "section": "Six-Fingered Hand",
+        "pdfPages": [
+          79
+        ],
+        "printedPages": [
+          79
+        ]
+      },
+      "campaign": "atomic-sunrise",
+      "agenda": "Organize mutants and advance their dominance.",
+      "organization": "Hierarchical mutant bands",
+      "symbol": "a red hand with a thumb on either edge",
+      "commonAllegiance": "Wasteland Marauders",
+      "notes": [
+        "Mutants are likely recruits and unmutated outsiders often face hostility."
+      ]
+    },
+    {
+      "id": "apocalypse.reference.enforcers",
+      "kind": "reference",
+      "name": "Enforcers",
+      "source": {
+        "section": "Enforcers",
+        "pdfPages": [
+          79,
+          80
+        ],
+        "printedPages": [
+          79,
+          80
+        ]
+      },
+      "campaign": "atomic-sunrise",
+      "agenda": "Support settlements by promoting law and order.",
+      "organization": "Association of law officers",
+      "symbol": "a pair of scales",
+      "commonAllegiance": "Epoch Legion",
+      "notes": [
+        "Joining requires an invitation from an existing Lawbringer member."
+      ]
+    },
+    {
+      "id": "apocalypse.reference.epoch-legion",
+      "kind": "reference",
+      "name": "Epoch Legion",
+      "source": {
+        "section": "Epoch Legion",
+        "pdfPages": [
+          80
+        ],
+        "printedPages": [
+          80
+        ]
+      },
+      "campaign": "atomic-sunrise",
+      "agenda": "Reunite the country and recover advanced technology.",
+      "organization": "Hierarchical military group",
+      "symbol": "the outline of the United States",
+      "commonAllegiance": "Enforcers",
+      "notes": [
+        "Based in the ruins of Las Cruces, with access to advanced equipment."
+      ]
+    },
+    {
+      "id": "apocalypse.reference.new-texas",
+      "kind": "reference",
+      "name": "Government of New Texas",
+      "source": {
+        "section": "Government of New Texas",
+        "pdfPages": [
+          80,
+          81
+        ],
+        "printedPages": [
+          80,
+          81
+        ]
+      },
+      "campaign": "atomic-sunrise",
+      "agenda": "Control old Texas and annex surrounding territory.",
+      "organization": "Governing council and military enforcers",
+      "symbol": "a gold star on black",
+      "commonAllegiance": null,
+      "notes": [
+        "A technologically equipped state that fights the Epoch Legion."
+      ]
+    },
+    {
+      "id": "apocalypse.reference.wasteland-marauders",
+      "kind": "reference",
+      "name": "Wasteland Marauders",
+      "source": {
+        "section": "Wasteland Marauders",
+        "pdfPages": [
+          81
+        ],
+        "printedPages": [
+          81
+        ]
+      },
+      "campaign": "atomic-sunrise",
+      "agenda": "Dominate trade through intimidation.",
+      "organization": "Aligned road gangs",
+      "symbol": "the United States flag",
+      "commonAllegiance": "Mutant Arm of Radillos",
+      "notes": [
+        "Holds some trade routes and demands tribute."
+      ]
+    },
+    {
+      "id": "apocalypse.reference.mutant-arm-radillos",
+      "kind": "reference",
+      "name": "Mutant Arm of Radillos",
+      "source": {
+        "section": "Mutant Arm of Radillos",
+        "pdfPages": [
+          81,
+          82
+        ],
+        "printedPages": [
+          81,
+          82
+        ]
+      },
+      "campaign": "atomic-sunrise",
+      "agenda": "Profit through the arena and create new mutant species.",
+      "organization": "Dictatorship",
+      "symbol": "a skull with a third eye socket",
+      "commonAllegiance": "Wasteland Marauders",
+      "notes": [
+        "Controls the former campus at Pullman and runs its arena."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.atomic-sunrise-compound",
+      "kind": "rule",
+      "name": "The Compound — player costs and exposure",
+      "source": {
+        "section": "The Compound — player costs and exposure",
+        "pdfPages": [
+          81,
+          83,
+          84
+        ],
+        "printedPages": [
+          81,
+          83,
+          84
+        ]
+      },
+      "notes": [
+        "Admission to the arena is 1 TU. Visitor rooms at the dorm cost up to 20 TU per night. Food and drugs cost extra. The crater center is dangerously radioactive and the area surrounding the pit is lightly irradiated. The Compound map on PDF 83 uses 50 feet per square."
+      ],
+      "effects": [],
+      "arenaAdmissionTU": 1,
+      "visitorRoomMaximumTUPerNight": 20,
+      "mapFeetPerSquare": 50
+    },
+    {
+      "id": "apocalypse.rule.atomic-sunrise-class-availability",
+      "kind": "rule",
+      "name": "Atomic Sunrise advanced classes",
+      "source": {
+        "section": "Atomic Sunrise advanced classes",
+        "pdfPages": [
+          84
+        ],
+        "printedPages": [
+          84
+        ]
+      },
+      "notes": [
+        "The chapter identifies these classes as usable without changes: Bodyguard, Dreadnought, Engineer, Explorer, Field Medic, Field Officer, Field Scientist, Gunslinger, Helix Warrior, Infiltrator, Martial Artist, Negotiator, Road Warrior, Salvager, Soldier, Swindler, Techie. The Lawbringer is introduced here."
+      ],
+      "effects": [],
+      "unchangedClassNames": [
+        "Bodyguard",
+        "Dreadnought",
+        "Engineer",
+        "Explorer",
+        "Field Medic",
+        "Field Officer",
+        "Field Scientist",
+        "Gunslinger",
+        "Helix Warrior",
+        "Infiltrator",
+        "Martial Artist",
+        "Negotiator",
+        "Road Warrior",
+        "Salvager",
+        "Soldier",
+        "Swindler",
+        "Techie"
+      ]
+    },
+    {
+      "id": "apocalypse.class.lawbringer",
+      "kind": "class",
+      "name": "Lawbringer",
+      "source": {
+        "section": "Lawbringer",
+        "pdfPages": [
+          84,
+          85
+        ],
+        "printedPages": [
+          84,
+          85
+        ]
+      },
+      "hitDie": "1d8",
+      "classSkills": [
+        "balance",
+        "climb",
+        "diplomacy",
+        "disable-device",
+        "drive",
+        "gather-information",
+        "intimidate",
+        "investigate",
+        "jump",
+        "knowledge.current-events",
+        "knowledge.streetwise",
+        "knowledge.tactics",
+        "listen",
+        "read-write-language.*",
+        "search",
+        "sense-motive",
+        "spot",
+        "survival",
+        "treat-injury"
+      ],
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.gather-information.ranks"
+              },
+              10
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.survival.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "weapon-focus"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "track"
+            ]
+          },
+          {
+            "ref": "character.primaryAllegianceIsSettlementOrEnforcers"
+          }
+        ]
+      },
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Community support",
+            "featureIds": [
+              "apocalypse.rule.lawbringer-community-support"
+            ]
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat",
+            "featureIds": [
+              "apocalypse.rule.lawbringer-bonus-feat"
+            ]
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Fast tracker",
+            "featureIds": [
+              "apocalypse.rule.lawbringer-fast-tracker"
+            ]
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bring ‘em back alive, bonus feat",
+            "featureIds": [
+              "apocalypse.rule.lawbringer-bring-em-back-alive",
+              "apocalypse.rule.lawbringer-bonus-feat"
+            ]
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Dodge bullet",
+            "featureIds": [
+              "apocalypse.rule.lawbringer-dodge-bullet"
+            ]
+          }
+        ]
+      },
+      "progressionTableId": "apocalypse.table.lawbringer",
+      "notes": [
+        "Requirements: base attack bonus +6, Gather Information 10 ranks, Survival 6 ranks, Weapon Focus, Track and a primary allegiance to a settlement or the Enforcers. Breaking allegiance ends Community Support. A Lawbringer adopts a locally accepted code of law."
+      ],
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "character.hitPoints",
+          "value": "1d8 + Constitution modifier"
+        },
+        {
+          "op": "grant",
+          "target": "character.actionPoints",
+          "value": "7 + floor(character level / 2)"
+        },
+        {
+          "op": "grant",
+          "target": "character.skillPoints",
+          "value": "5 + Intelligence modifier"
+        }
+      ]
+    },
+    {
+      "id": "apocalypse.rule.lawbringer-community-support",
+      "kind": "rule",
+      "name": "Community Support",
+      "source": {
+        "section": "Community Support",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "notes": [
+        "On acquiring the feature the community provides 10 TU in trade goods. Each new Lawbringer level provides goods worth five times the new Lawbringer level. Losing the required allegiance ends the benefit."
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.tradeGoodsTU",
+          "value": 10,
+          "when": "acquires Community Support and keeps allegiance"
+        },
+        {
+          "op": "grant",
+          "target": "character.tradeGoodsTU",
+          "value": "5 × Lawbringer level",
+          "when": "gains a subsequent Lawbringer level and keeps allegiance"
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "resolve source wording",
+          "reason": "The source gives a first-level grant of 10 TU and also says to grant five times the level every time a level is gained. The data applies the latter sentence to subsequent levels."
+        }
+      ],
+      "classLevels": [
+        1
+      ]
+    },
+    {
+      "id": "apocalypse.rule.lawbringer-bonus-feat",
+      "kind": "rule",
+      "name": "Lawbringer Bonus Feat",
+      "source": {
+        "section": "Lawbringer Bonus Feat",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "notes": [
+        "At 2nd and 4th levels select one feat whose prerequisites are met: Advanced Firearms Proficiency, Archaic Weapons Proficiency, Armor Proficiency (light), Armor Proficiency (medium), Brawl, Burst Fire, Dead Aim, Double Tap, Far Shot, Fight with Anything, Knockout Punch, Mounted Combat, Mutation Immunity, Precise Shot, Quick Draw, Quick Reload, Rad Soaker, Renown, Run, Sense Mutation, Shot on the Run, Skip Shot, Strafe. Fight with Anything, Mounted Combat, Mutation Immunity, Rad Soaker and Sense Mutation are described in Chapter 3."
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.bonusFeatChoice",
+          "value": 1
+        }
+      ],
+      "allowedFeats": [
+        "Advanced Firearms Proficiency",
+        "Archaic Weapons Proficiency",
+        "Armor Proficiency (light)",
+        "Armor Proficiency (medium)",
+        "Brawl",
+        "Burst Fire",
+        "Dead Aim",
+        "Double Tap",
+        "Far Shot",
+        "Fight with Anything",
+        "Knockout Punch",
+        "Mounted Combat",
+        "Mutation Immunity",
+        "Precise Shot",
+        "Quick Draw",
+        "Quick Reload",
+        "Rad Soaker",
+        "Renown",
+        "Run",
+        "Sense Mutation",
+        "Shot on the Run",
+        "Skip Shot",
+        "Strafe"
+      ],
+      "classLevels": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "apocalypse.rule.lawbringer-fast-tracker",
+      "kind": "rule",
+      "name": "Fast Tracker",
+      "source": {
+        "section": "Fast Tracker",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "notes": [
+        "Track at normal speed without penalty or at up to double speed at −10."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "character.track.movementPenalty",
+          "value": 0,
+          "when": "normal speed"
+        },
+        {
+          "op": "set",
+          "target": "character.track.movementPenalty",
+          "value": -10,
+          "when": "above normal speed up to twice normal"
+        }
+      ],
+      "classLevels": [
+        3
+      ]
+    },
+    {
+      "id": "apocalypse.rule.lawbringer-bring-em-back-alive",
+      "kind": "rule",
+      "name": "Bring ’Em Back Alive",
+      "source": {
+        "section": "Bring ’Em Back Alive",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "notes": [
+        "When an attack would reduce the opponent below 0 HP, optionally leave them at exactly 0 HP even with lethal force."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "target.hitPoints",
+          "value": 0,
+          "when": "Lawbringer chooses to use feature after attack would reduce target below zero"
+        }
+      ],
+      "classLevels": [
+        4
+      ]
+    },
+    {
+      "id": "apocalypse.rule.lawbringer-dodge-bullet",
+      "kind": "rule",
+      "name": "Dodge Bullet",
+      "source": {
+        "section": "Dodge Bullet",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "notes": [
+        "After being hit by an attack, spend one action point to make a regular hit miss or turn a critical hit into a regular hit. Area effects are ineligible."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "character.actionPoints",
+          "value": -1,
+          "when": "Dodge Bullet used"
+        }
+      ],
+      "classLevels": [
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2490 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "d20_Apocalypse.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "physical PDF 16–24, Chapter 2 through Reliability"
+  },
+  "records": [
+    {
+      "id": "apocalypse.rule.structure-condition",
+      "kind": "rule",
+      "name": "Structure condition",
+      "source": {
+        "section": "Structure condition",
+        "pdfPages": [
+          16,
+          17
+        ],
+        "printedPages": [
+          16,
+          17
+        ]
+      },
+      "notes": [
+        "Roll d% and add relevant structure, destruction-zone and climate modifiers. Read the current era column. Undamaged means cosmetic damage only. Minor damage leaves the structure sound. Major damage makes exploration hazardous but permits salvage. Severe damage includes missing floors or roofs and a risk of collapse. Collapsed buildings often permit entry only through debris."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.table.table-2-1-structure-conditions",
+      "kind": "table",
+      "name": "Table 2-1 — Structure Conditions",
+      "source": {
+        "section": "Table 2-1 — Structure Conditions",
+        "pdfPages": [
+          17
+        ],
+        "printedPages": [
+          17
+        ]
+      },
+      "columns": [
+        "roll",
+        "aftermath",
+        "generationZero",
+        "darkAges",
+        "newWorld"
+      ],
+      "rows": [
+        {
+          "roll": "Less than 01",
+          "aftermath": "Severe",
+          "generationZero": "Collapsed",
+          "darkAges": "Collapsed",
+          "newWorld": "Collapsed"
+        },
+        {
+          "roll": "01–05",
+          "aftermath": "Major",
+          "generationZero": "Collapsed",
+          "darkAges": "Collapsed",
+          "newWorld": "Collapsed"
+        },
+        {
+          "roll": "06–10",
+          "aftermath": "Minor",
+          "generationZero": "Collapsed",
+          "darkAges": "Collapsed",
+          "newWorld": "Collapsed"
+        },
+        {
+          "roll": "11–15",
+          "aftermath": "Minor",
+          "generationZero": "Severe",
+          "darkAges": "Collapsed",
+          "newWorld": "Collapsed"
+        },
+        {
+          "roll": "16–20",
+          "aftermath": "Minor",
+          "generationZero": "Severe",
+          "darkAges": "Collapsed",
+          "newWorld": "Collapsed"
+        },
+        {
+          "roll": "21–25",
+          "aftermath": "Undamaged",
+          "generationZero": "Severe",
+          "darkAges": "Collapsed",
+          "newWorld": "Collapsed"
+        },
+        {
+          "roll": "26–30",
+          "aftermath": "Undamaged",
+          "generationZero": "Major",
+          "darkAges": "Severe",
+          "newWorld": "Collapsed"
+        },
+        {
+          "roll": "31–35",
+          "aftermath": "Undamaged",
+          "generationZero": "Major",
+          "darkAges": "Severe",
+          "newWorld": "Collapsed"
+        },
+        {
+          "roll": "36–40",
+          "aftermath": "Undamaged",
+          "generationZero": "Major",
+          "darkAges": "Severe",
+          "newWorld": "Collapsed"
+        },
+        {
+          "roll": "41–45",
+          "aftermath": "Undamaged",
+          "generationZero": "Minor",
+          "darkAges": "Severe",
+          "newWorld": "Collapsed"
+        },
+        {
+          "roll": "46–50",
+          "aftermath": "Undamaged",
+          "generationZero": "Minor",
+          "darkAges": "Major",
+          "newWorld": "Collapsed"
+        },
+        {
+          "roll": "51–55",
+          "aftermath": "Undamaged",
+          "generationZero": "Minor",
+          "darkAges": "Major",
+          "newWorld": "Collapsed"
+        },
+        {
+          "roll": "56–60",
+          "aftermath": "Undamaged",
+          "generationZero": "Minor",
+          "darkAges": "Major",
+          "newWorld": "Collapsed"
+        },
+        {
+          "roll": "61–65",
+          "aftermath": "Undamaged",
+          "generationZero": "Undamaged",
+          "darkAges": "Major",
+          "newWorld": "Collapsed"
+        },
+        {
+          "roll": "66–70",
+          "aftermath": "Undamaged",
+          "generationZero": "Undamaged",
+          "darkAges": "Major",
+          "newWorld": "Collapsed"
+        },
+        {
+          "roll": "71–75",
+          "aftermath": "Undamaged",
+          "generationZero": "Undamaged",
+          "darkAges": "Minor",
+          "newWorld": "Severe"
+        },
+        {
+          "roll": "76–80",
+          "aftermath": "Undamaged",
+          "generationZero": "Undamaged",
+          "darkAges": "Minor",
+          "newWorld": "Severe"
+        },
+        {
+          "roll": "81–85",
+          "aftermath": "Undamaged",
+          "generationZero": "Undamaged",
+          "darkAges": "Minor",
+          "newWorld": "Severe"
+        },
+        {
+          "roll": "86–90",
+          "aftermath": "Undamaged",
+          "generationZero": "Undamaged",
+          "darkAges": "Minor",
+          "newWorld": "Severe"
+        },
+        {
+          "roll": "91–95",
+          "aftermath": "Undamaged",
+          "generationZero": "Undamaged",
+          "darkAges": "Minor",
+          "newWorld": "Severe"
+        },
+        {
+          "roll": "96–100",
+          "aftermath": "Undamaged",
+          "generationZero": "Undamaged",
+          "darkAges": "Undamaged",
+          "newWorld": "Major"
+        },
+        {
+          "roll": "101 or higher",
+          "aftermath": "Undamaged",
+          "generationZero": "Undamaged",
+          "darkAges": "Undamaged",
+          "newWorld": "Major"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "apocalypse.table.structure-condition-modifiers",
+      "kind": "table",
+      "name": "Structure condition modifiers",
+      "source": {
+        "section": "Structure condition modifiers",
+        "pdfPages": [
+          17
+        ],
+        "printedPages": [
+          17
+        ]
+      },
+      "columns": [
+        "cause",
+        "modifier",
+        "examples"
+      ],
+      "rows": [
+        {
+          "cause": "Wood frame",
+          "modifier": 0,
+          "examples": "House, gas station"
+        },
+        {
+          "cause": "Light steel frame",
+          "modifier": 5,
+          "examples": "Low-rise office, strip mall"
+        },
+        {
+          "cause": "Heavy steel frame",
+          "modifier": 15,
+          "examples": "Shopping mall, skyscraper, ship"
+        },
+        {
+          "cause": "Concrete frame",
+          "modifier": 25,
+          "examples": "Parking garage, mid-rise office, highway overpass"
+        },
+        {
+          "cause": "Masonry or solid concrete",
+          "modifier": 30,
+          "examples": "Stone farmhouse, monument, dam"
+        },
+        {
+          "cause": "Underground",
+          "modifier": 50,
+          "examples": "Bunker, mine"
+        },
+        {
+          "cause": "Damage zone",
+          "modifier": -50,
+          "examples": null
+        },
+        {
+          "cause": "Destruction zone",
+          "modifier": -75,
+          "examples": null
+        },
+        {
+          "cause": "Devastation zone",
+          "modifier": -95,
+          "examples": null
+        },
+        {
+          "cause": "Temperate",
+          "modifier": 0,
+          "examples": null
+        },
+        {
+          "cause": "Arid",
+          "modifier": 10,
+          "examples": null
+        },
+        {
+          "cause": "Arctic",
+          "modifier": 15,
+          "examples": null
+        },
+        {
+          "cause": "Tropical",
+          "modifier": -10,
+          "examples": null
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "apocalypse.rule.exploring-unsafe-structures",
+      "kind": "rule",
+      "name": "Exploring unsafe structures",
+      "source": {
+        "section": "Exploring unsafe structures",
+        "pdfPages": [
+          17,
+          18
+        ],
+        "printedPages": [
+          17,
+          18
+        ]
+      },
+      "notes": [
+        "Make a Survival check at the end of the first round in which you move more than 10 feet inside a damaged structure, then once per 1,000 square feet as exploration continues. Crawling or half speed grants +5. Moving faster than normal gives −5. On failure add the margin of failure to the d% mishap roll."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "survival.check",
+          "value": 5,
+          "when": "crawling or half speed in damaged structure"
+        },
+        {
+          "op": "add",
+          "target": "survival.check",
+          "value": -5,
+          "when": "moving faster than normal in damaged structure"
+        }
+      ]
+    },
+    {
+      "id": "apocalypse.table.table-2-2-survival-checks-in-damaged-buildings",
+      "kind": "table",
+      "name": "Table 2-2 — Survival Checks in Damaged Buildings",
+      "source": {
+        "section": "Table 2-2 — Survival Checks in Damaged Buildings",
+        "pdfPages": [
+          18
+        ],
+        "printedPages": [
+          18
+        ]
+      },
+      "columns": [
+        "condition",
+        "survivalDC"
+      ],
+      "rows": [
+        {
+          "condition": "Minor",
+          "survivalDC": 5
+        },
+        {
+          "condition": "Major",
+          "survivalDC": 10
+        },
+        {
+          "condition": "Severe",
+          "survivalDC": 20
+        },
+        {
+          "condition": "Collapsed",
+          "survivalDC": 30
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "apocalypse.table.table-2-3-building-mishaps",
+      "kind": "table",
+      "name": "Table 2-3 — Building Mishaps",
+      "source": {
+        "section": "Table 2-3 — Building Mishaps",
+        "pdfPages": [
+          18
+        ],
+        "printedPages": [
+          18
+        ]
+      },
+      "columns": [
+        "roll",
+        "mishap"
+      ],
+      "rows": [
+        {
+          "roll": "01–20",
+          "mishap": "Floor punch-through"
+        },
+        {
+          "roll": "21–40",
+          "mishap": "Debris fall"
+        },
+        {
+          "roll": "41–55",
+          "mishap": "Minor wall collapse"
+        },
+        {
+          "roll": "56–70",
+          "mishap": "Minor ceiling collapse"
+        },
+        {
+          "roll": "71–80",
+          "mishap": "Major wall collapse"
+        },
+        {
+          "roll": "81–90",
+          "mishap": "Major ceiling collapse"
+        },
+        {
+          "roll": "91–95",
+          "mishap": "Floor collapse"
+        },
+        {
+          "roll": "96+",
+          "mishap": "Structure collapse"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "apocalypse.rule.building-mishap-effects",
+      "kind": "rule",
+      "name": "Building mishap effects",
+      "source": {
+        "section": "Building mishap effects",
+        "pdfPages": [
+          18
+        ],
+        "printedPages": [
+          18
+        ]
+      },
+      "notes": [
+        "Floor punch-through deals 1d4 and takes a full-round action to escape. Debris fall deals 1d6. Minor wall collapse deals 1d6, blocks the square, takes a full-round action to escape and 1d6 rounds to clear. Minor ceiling collapse deals 1d6 and increases later Survival DCs by 5. Major wall collapse deals 2d6 and worsens the structure one category. Major ceiling collapse deals 3d6 and makes the upper square impassable. These damage results allow Reflex DC 15 half. Floor collapse deals 1d6 per 10 feet fallen, with ordinary Tumble mitigation and Reflex DC 20 on landing to avoid another mishap. Characters within 5 feet roll Reflex DC 15 or fall in too. Ignore floor collapse on a foundation floor. Structure collapse worsens one category per round for 1d4 rounds. Everyone inside checks Survival each round at the new DC."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.rule.scavenging-checks",
+      "kind": "rule",
+      "name": "Scavenging checks",
+      "source": {
+        "section": "Scavenging checks",
+        "pdfPages": [
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "printedPages": [
+          18,
+          19,
+          20,
+          21,
+          22
+        ]
+      },
+      "notes": [
+        "Roll Search once per 1,000 square feet. Each check takes ten minutes or 3 hours 20 minutes when taking 20. Results are cumulative across successful DCs. A building is normally lightly scavenged. It becomes moderately scavenged when more than half was searched and heavily scavenged when checks taking 20 covered more than half. Scavenged food is canned. The ammo count is rounds, medicines are doses and gasoline is gallons."
+      ],
+      "effects": [],
+      "parameters": {
+        "areaSqFtPerCheck": 1000,
+        "minutesPerCheck": 10,
+        "take20Minutes": 200,
+        "cumulative": true
+      }
+    },
+    {
+      "id": "apocalypse.table.table-2-4-scavenging-results",
+      "kind": "table",
+      "name": "Table 2-4 — Scavenging Results",
+      "source": {
+        "section": "Table 2-4 — Scavenging Results",
+        "pdfPages": [
+          19
+        ],
+        "printedPages": [
+          19
+        ]
+      },
+      "columns": [
+        "building",
+        "sizeThousandsSqFt",
+        "dc20",
+        "dc25",
+        "dc30",
+        "dc35"
+      ],
+      "rows": [
+        {
+          "building": "Office",
+          "sizeThousandsSqFt": "2d8",
+          "dc20": "1d4−1 electrical",
+          "dc25": "1d2−1 mechanical",
+          "dc30": "1d2−1 food",
+          "dc35": "1d2−1 medicines"
+        },
+        {
+          "building": "Restaurant",
+          "sizeThousandsSqFt": "1d3",
+          "dc20": "1d3−1 electrical",
+          "dc25": "1d10−1 food",
+          "dc30": "1d6−1 food",
+          "dc35": "1d6−1 food"
+        },
+        {
+          "building": "Arsenal",
+          "sizeThousandsSqFt": "1",
+          "dc20": null,
+          "dc25": "1d6−1 mechanical",
+          "dc30": "1d12−1 ammo",
+          "dc35": "1d8−1 food"
+        },
+        {
+          "building": "Single-family home",
+          "sizeThousandsSqFt": "1d3",
+          "dc20": "1d2−1 electrical",
+          "dc25": "1d6−1 food",
+          "dc30": "1d8−1 gas",
+          "dc35": "1d2−1 medicines"
+        },
+        {
+          "building": "Department store",
+          "sizeThousandsSqFt": "3d6",
+          "dc20": "1d4−1 miscellaneous",
+          "dc25": "1d2−1 electrical",
+          "dc30": "1d2−1 mechanical",
+          "dc35": "1d2−1 food"
+        },
+        {
+          "building": "Police station",
+          "sizeThousandsSqFt": "1d3",
+          "dc20": null,
+          "dc25": "1d2−1 electrical",
+          "dc30": "1d2−1 ammo",
+          "dc35": "1d3−1 medicines"
+        },
+        {
+          "building": "Hardware store",
+          "sizeThousandsSqFt": "3d6",
+          "dc20": "1d3−1 miscellaneous",
+          "dc25": "1d6−1 mechanical",
+          "dc30": "1d4−1 electrical",
+          "dc35": "1d6−1 electrical"
+        },
+        {
+          "building": "Gas station or garage",
+          "sizeThousandsSqFt": "1",
+          "dc20": "1d8−1 mechanical",
+          "dc25": "1d10−1 gas",
+          "dc30": "1d10−1 gas",
+          "dc35": "1d10−1 gas"
+        },
+        {
+          "building": "Convenience store",
+          "sizeThousandsSqFt": "1d2",
+          "dc20": "1d2−1 miscellaneous",
+          "dc25": "1d8−1 food",
+          "dc30": "1d10−1 gas",
+          "dc35": "1d10−1 gas"
+        },
+        {
+          "building": "Factory",
+          "sizeThousandsSqFt": "3d6",
+          "dc20": "1d6−1 mechanical",
+          "dc25": "1d4−1 electrical",
+          "dc30": "1d10−1 gas",
+          "dc35": "1d2−1 medicines"
+        },
+        {
+          "building": "Warehouse",
+          "sizeThousandsSqFt": "4d8",
+          "dc20": "1d2−1 miscellaneous",
+          "dc25": "1d2−1 electrical",
+          "dc30": "1d3−1 mechanical",
+          "dc35": "1d8−1 gas"
+        },
+        {
+          "building": "Hospital",
+          "sizeThousandsSqFt": "2d10",
+          "dc20": "1d6−1 electrical",
+          "dc25": "1d3−1 medicines",
+          "dc30": "1d4−1 medicines",
+          "dc35": "1d4−1 medicines"
+        },
+        {
+          "building": "Fire station",
+          "sizeThousandsSqFt": "1d4",
+          "dc20": "1d4−1 electrical",
+          "dc25": "1d4−1 medicines",
+          "dc30": "1d10−1 gas",
+          "dc35": "1d4−1 food"
+        },
+        {
+          "building": "Specialty retail",
+          "sizeThousandsSqFt": "1d6",
+          "dc20": "1d2−1 miscellaneous",
+          "dc25": "1d2−1 mechanical",
+          "dc30": "1d2−1 food",
+          "dc35": "1d2−1 electrical"
+        },
+        {
+          "building": "Supermarket",
+          "sizeThousandsSqFt": "3d4",
+          "dc20": "1d2−1 miscellaneous",
+          "dc25": "1d8−1 food",
+          "dc30": "1d4−1 medicines",
+          "dc35": "1d8−1 food"
+        },
+        {
+          "building": "Drug store",
+          "sizeThousandsSqFt": "2d4",
+          "dc20": "1d2−1 miscellaneous",
+          "dc25": "1d4−1 medicines",
+          "dc30": "1d4−1 food",
+          "dc35": "1d4−1 medicines"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "apocalypse.table.scavenging-check-modifiers",
+      "kind": "table",
+      "name": "Scavenging check modifiers",
+      "source": {
+        "section": "Scavenging check modifiers",
+        "pdfPages": [
+          19
+        ],
+        "printedPages": [
+          19
+        ]
+      },
+      "columns": [
+        "circumstance",
+        "searchModifier"
+      ],
+      "rows": [
+        {
+          "circumstance": "Undamaged or minor",
+          "searchModifier": 0
+        },
+        {
+          "circumstance": "Major",
+          "searchModifier": -5
+        },
+        {
+          "circumstance": "Severe",
+          "searchModifier": -10
+        },
+        {
+          "circumstance": "Collapsed",
+          "searchModifier": -15
+        },
+        {
+          "circumstance": "Never scavenged",
+          "searchModifier": 15
+        },
+        {
+          "circumstance": "Very lightly scavenged",
+          "searchModifier": 5
+        },
+        {
+          "circumstance": "Lightly scavenged",
+          "searchModifier": 0
+        },
+        {
+          "circumstance": "Moderately scavenged",
+          "searchModifier": -5
+        },
+        {
+          "circumstance": "Heavily scavenged",
+          "searchModifier": -15
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "apocalypse.rule.sidebar-why-can-t-i-scavenge-everything",
+      "kind": "rule",
+      "name": "Sidebar — Why Can’t I Scavenge Everything?",
+      "source": {
+        "section": "Sidebar — Why Can’t I Scavenge Everything?",
+        "pdfPages": [
+          22
+        ],
+        "printedPages": [
+          22
+        ]
+      },
+      "notes": [
+        "Random salvage covers common findings. The GM places major finds such as functioning vehicles, armor or weapons as discoveries or adventure rewards."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.table.scavenged-medicines",
+      "kind": "table",
+      "name": "Scavenged medicines",
+      "source": {
+        "section": "Scavenged medicines",
+        "pdfPages": [
+          22
+        ],
+        "printedPages": [
+          22
+        ]
+      },
+      "columns": [
+        "roll",
+        "medicine",
+        "maximumDiseaseSaveDC"
+      ],
+      "rows": [
+        {
+          "roll": "01–60",
+          "medicine": "Mild",
+          "maximumDiseaseSaveDC": 14
+        },
+        {
+          "roll": "61–90",
+          "medicine": "Moderate",
+          "maximumDiseaseSaveDC": 18
+        },
+        {
+          "roll": "91–97",
+          "medicine": "Powerful",
+          "maximumDiseaseSaveDC": 22
+        },
+        {
+          "roll": "98–100",
+          "medicine": "Advanced",
+          "maximumDiseaseSaveDC": null
+        }
+      ],
+      "notes": [
+        "Advanced covers disease Fortitude DC 23 or higher."
+      ]
+    },
+    {
+      "id": "apocalypse.table.scavenged-ammunition",
+      "kind": "table",
+      "name": "Scavenged ammunition",
+      "source": {
+        "section": "Scavenged ammunition",
+        "pdfPages": [
+          22
+        ],
+        "printedPages": [
+          22
+        ]
+      },
+      "columns": [
+        "roll",
+        "ammunition"
+      ],
+      "rows": [
+        {
+          "roll": "01–08",
+          "ammunition": "5.56mm"
+        },
+        {
+          "roll": "09–12",
+          "ammunition": "7.62mm"
+        },
+        {
+          "roll": "13–14",
+          "ammunition": "7.62mmR"
+        },
+        {
+          "roll": "15–16",
+          "ammunition": ".444"
+        },
+        {
+          "roll": "17–18",
+          "ammunition": ".50"
+        },
+        {
+          "roll": "19–26",
+          "ammunition": "9mm"
+        },
+        {
+          "roll": "27–28",
+          "ammunition": "10mm"
+        },
+        {
+          "roll": "29–36",
+          "ammunition": ".22"
+        },
+        {
+          "roll": "37–44",
+          "ammunition": ".32"
+        },
+        {
+          "roll": "45–52",
+          "ammunition": ".38"
+        },
+        {
+          "roll": "53–60",
+          "ammunition": ".357"
+        },
+        {
+          "roll": "61–62",
+          "ammunition": ".44"
+        },
+        {
+          "roll": "63–70",
+          "ammunition": ".45"
+        },
+        {
+          "roll": "71–72",
+          "ammunition": ".50 AE"
+        },
+        {
+          "roll": "73–76",
+          "ammunition": "10-gauge buckshot"
+        },
+        {
+          "roll": "77–84",
+          "ammunition": "12-gauge buckshot"
+        },
+        {
+          "roll": "85–88",
+          "ammunition": "Arrow"
+        },
+        {
+          "roll": "89–96",
+          "ammunition": "CO₂ cartridge¹"
+        },
+        {
+          "roll": "97–100",
+          "ammunition": "Crossbow bolt"
+        }
+      ],
+      "notes": [
+        "¹ New equipment described in this chapter."
+      ]
+    },
+    {
+      "id": "apocalypse.table.scavenged-miscellaneous-gear",
+      "kind": "table",
+      "name": "Scavenged miscellaneous gear",
+      "source": {
+        "section": "Scavenged miscellaneous gear",
+        "pdfPages": [
+          22
+        ],
+        "printedPages": [
+          22
+        ]
+      },
+      "columns": [
+        "roll",
+        "item"
+      ],
+      "rows": [
+        {
+          "roll": "01–03",
+          "item": "Backpack"
+        },
+        {
+          "roll": "04",
+          "item": "Battery charger¹"
+        },
+        {
+          "roll": "05–09",
+          "item": "Battery¹"
+        },
+        {
+          "roll": "10",
+          "item": "Standard binoculars"
+        },
+        {
+          "roll": "11–13",
+          "item": "Bolt cutter"
+        },
+        {
+          "roll": "14–19",
+          "item": "Book¹"
+        },
+        {
+          "roll": "20–24",
+          "item": "Briefcase"
+        },
+        {
+          "roll": "25–27",
+          "item": "Chemical light sticks (5)"
+        },
+        {
+          "roll": "28–33",
+          "item": "Cigarette lighter¹"
+        },
+        {
+          "roll": "34",
+          "item": "Compass"
+        },
+        {
+          "roll": "35–40",
+          "item": "Day pack"
+        },
+        {
+          "roll": "41–45",
+          "item": "Digital camera"
+        },
+        {
+          "roll": "46–48",
+          "item": "Duct tape"
+        },
+        {
+          "roll": "49",
+          "item": "Basic electrical tool kit"
+        },
+        {
+          "roll": "50–52",
+          "item": "Fatigues"
+        },
+        {
+          "roll": "53–58",
+          "item": "Fire extinguisher"
+        },
+        {
+          "roll": "59–61",
+          "item": "First aid kit"
+        },
+        {
+          "roll": "62–66",
+          "item": "Penlight"
+        },
+        {
+          "roll": "67–69",
+          "item": "Standard flashlight"
+        },
+        {
+          "roll": "70–74",
+          "item": "Road atlas"
+        },
+        {
+          "roll": "75",
+          "item": "Basic mechanical tool kit"
+        },
+        {
+          "roll": "76–78",
+          "item": "Multipurpose tool"
+        },
+        {
+          "roll": "79–83",
+          "item": "Parka"
+        },
+        {
+          "roll": "84",
+          "item": "Rope (150 feet)"
+        },
+        {
+          "roll": "85",
+          "item": "Two-person dome tent"
+        },
+        {
+          "roll": "86–91",
+          "item": "Tool belt"
+        },
+        {
+          "roll": "92",
+          "item": "Basic walkie-talkie"
+        },
+        {
+          "roll": "93–97",
+          "item": "Windbreaker"
+        },
+        {
+          "roll": "98–100",
+          "item": "Zip-ties (25)"
+        }
+      ],
+      "notes": [
+        "¹ New equipment described in this chapter."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.trade-units-starting-gear-and-wealth",
+      "kind": "rule",
+      "name": "Trade units, starting gear and Wealth",
+      "source": {
+        "section": "Trade units, starting gear and Wealth",
+        "pdfPages": [
+          22,
+          23
+        ],
+        "printedPages": [
+          22,
+          23
+        ]
+      },
+      "notes": [
+        "Optional for a Fallout campaign. In the Apocalypse barter rules 1 TU is approximately one day of food, one handgun cartridge or one gallon of gas. Starting gear budget is twice 4d10 plus twice the Wealth bonus from occupation. Unspent starting TU are lost. Normal Wealth advancement, Wealth-granting features, Windfall and Profession do not apply where the barter variant has replaced Wealth."
+      ],
+      "effects": [],
+      "parameters": {
+        "startingTradeUnits": "2 × (4d10 + occupation Wealth bonus)"
+      }
+    },
+    {
+      "id": "apocalypse.rule.bartering",
+      "kind": "rule",
+      "name": "Bartering",
+      "source": {
+        "section": "Bartering",
+        "pdfPages": [
+          23
+        ],
+        "printedPages": [
+          23
+        ]
+      },
+      "notes": [
+        "Give an indifferent merchant twice the TU you receive. A friendly merchant asks 1½ times the TU and a helpful merchant trades at parity. A merchant who needs the offered item may offer parity even if indifferent."
+      ],
+      "effects": [],
+      "parameters": {
+        "indifferent": 2,
+        "friendly": 1.5,
+        "helpful": 1
+      }
+    },
+    {
+      "id": "apocalypse.rule.sidebar-additional-gear",
+      "kind": "rule",
+      "name": "Sidebar — Additional gear",
+      "source": {
+        "section": "Sidebar — Additional gear",
+        "pdfPages": [
+          23
+        ],
+        "printedPages": [
+          23
+        ]
+      },
+      "notes": [
+        "For an item from another book, match type and restriction to a similar purchase DC entry within the same equipment family. Use that item’s TU with GM judgment if the match is approximate."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.rule.sidebar-equipment-availability",
+      "kind": "rule",
+      "name": "Sidebar — Equipment availability",
+      "source": {
+        "section": "Sidebar — Equipment availability",
+        "pdfPages": [
+          24
+        ],
+        "printedPages": [
+          24
+        ]
+      },
+      "notes": [
+        "Starting gear choices use the TU budget. After play begins, availability depends on each trader. As a rough guide half the stock value is common 1–2 TU consumables, a quarter common 3–4 TU miscellaneous gear and a quarter valuable equipment. Trader personal equipment is in addition to these values."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.table.equipment-availability-by-trader",
+      "kind": "table",
+      "name": "Equipment availability by trader",
+      "source": {
+        "section": "Equipment availability by trader",
+        "pdfPages": [
+          24
+        ],
+        "printedPages": [
+          24
+        ]
+      },
+      "columns": [
+        "trader",
+        "availableTradeUnits"
+      ],
+      "rows": [
+        {
+          "trader": "Lone merchant",
+          "availableTradeUnits": 50
+        },
+        {
+          "trader": "Small caravan or trading post",
+          "availableTradeUnits": 100
+        },
+        {
+          "trader": "Small settlement",
+          "availableTradeUnits": 200
+        },
+        {
+          "trader": "Medium settlement",
+          "availableTradeUnits": 400
+        },
+        {
+          "trader": "Large settlement",
+          "availableTradeUnits": 800
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "apocalypse.table.table-2-6-tu-adventure-rewards",
+      "kind": "table",
+      "name": "Table 2-6 — TU Adventure Rewards",
+      "source": {
+        "section": "Table 2-6 — TU Adventure Rewards",
+        "pdfPages": [
+          24
+        ],
+        "printedPages": [
+          24
+        ]
+      },
+      "columns": [
+        "encounterLevel",
+        "tradeUnits"
+      ],
+      "rows": [
+        {
+          "encounterLevel": 1,
+          "tradeUnits": 20
+        },
+        {
+          "encounterLevel": 2,
+          "tradeUnits": 30
+        },
+        {
+          "encounterLevel": 3,
+          "tradeUnits": 40
+        },
+        {
+          "encounterLevel": 4,
+          "tradeUnits": 50
+        },
+        {
+          "encounterLevel": 5,
+          "tradeUnits": 60
+        },
+        {
+          "encounterLevel": 6,
+          "tradeUnits": 70
+        },
+        {
+          "encounterLevel": 7,
+          "tradeUnits": 80
+        },
+        {
+          "encounterLevel": 8,
+          "tradeUnits": 90
+        },
+        {
+          "encounterLevel": 9,
+          "tradeUnits": 100
+        },
+        {
+          "encounterLevel": 10,
+          "tradeUnits": 110
+        },
+        {
+          "encounterLevel": 11,
+          "tradeUnits": 120
+        },
+        {
+          "encounterLevel": 12,
+          "tradeUnits": 130
+        },
+        {
+          "encounterLevel": 13,
+          "tradeUnits": 140
+        },
+        {
+          "encounterLevel": 14,
+          "tradeUnits": 150
+        },
+        {
+          "encounterLevel": 15,
+          "tradeUnits": 160
+        },
+        {
+          "encounterLevel": 16,
+          "tradeUnits": 170
+        },
+        {
+          "encounterLevel": 17,
+          "tradeUnits": 180
+        },
+        {
+          "encounterLevel": 18,
+          "tradeUnits": 190
+        },
+        {
+          "encounterLevel": 19,
+          "tradeUnits": 200
+        },
+        {
+          "encounterLevel": 20,
+          "tradeUnits": 210
+        }
+      ],
+      "notes": [
+        "Include the value of gear already carried by opponents when determining the total."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.reliability",
+      "kind": "rule",
+      "name": "Reliability",
+      "source": {
+        "section": "Reliability",
+        "pdfPages": [
+          24
+        ],
+        "printedPages": [
+          24
+        ]
+      },
+      "notes": [
+        "A natural 1 on an attempted attack or skill check using gear causes that attempt to fail and breaks the gear. See Making and Fixing Items for repair."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.table.table-2-5-equipment-trade-values",
+      "kind": "table",
+      "name": "Table 2-5 — Equipment Trade Values",
+      "source": {
+        "section": "Table 2-5 — Equipment Trade Values",
+        "pdfPages": [
+          20,
+          21
+        ],
+        "printedPages": [
+          20,
+          21
+        ]
+      },
+      "columns": [
+        "category",
+        "item",
+        "tradeUnits"
+      ],
+      "rows": [
+        {
+          "category": "Handguns",
+          "item": "Beretta 92F",
+          "tradeUnits": 8
+        },
+        {
+          "category": "Handguns",
+          "item": "Beretta 93R",
+          "tradeUnits": 12
+        },
+        {
+          "category": "Handguns",
+          "item": "Colt Double Eagle",
+          "tradeUnits": 8
+        },
+        {
+          "category": "Handguns",
+          "item": "Colt M1911",
+          "tradeUnits": 8
+        },
+        {
+          "category": "Handguns",
+          "item": "Colt Python",
+          "tradeUnits": 8
+        },
+        {
+          "category": "Handguns",
+          "item": "Derringer",
+          "tradeUnits": 7
+        },
+        {
+          "category": "Handguns",
+          "item": "Desert Eagle",
+          "tradeUnits": 9
+        },
+        {
+          "category": "Handguns",
+          "item": "Glock 17",
+          "tradeUnits": 9
+        },
+        {
+          "category": "Handguns",
+          "item": "Glock 20",
+          "tradeUnits": 9
+        },
+        {
+          "category": "Handguns",
+          "item": "MAC Ingram M10",
+          "tradeUnits": 10
+        },
+        {
+          "category": "Handguns",
+          "item": "Pathfinder",
+          "tradeUnits": 7
+        },
+        {
+          "category": "Handguns",
+          "item": "Ruger Service-Six",
+          "tradeUnits": 7
+        },
+        {
+          "category": "Handguns",
+          "item": "S&W M29",
+          "tradeUnits": 8
+        },
+        {
+          "category": "Handguns",
+          "item": "SITES M9",
+          "tradeUnits": 8
+        },
+        {
+          "category": "Handguns",
+          "item": "Skorpion",
+          "tradeUnits": 11
+        },
+        {
+          "category": "Handguns",
+          "item": "TEC-9",
+          "tradeUnits": 9
+        },
+        {
+          "category": "Handguns",
+          "item": "Walther PPK",
+          "tradeUnits": 8
+        },
+        {
+          "category": "Longarms",
+          "item": "AKM/AK-47",
+          "tradeUnits": 10
+        },
+        {
+          "category": "Longarms",
+          "item": "Barrett Light Fifty",
+          "tradeUnits": 11
+        },
+        {
+          "category": "Longarms",
+          "item": "Beretta M3P",
+          "tradeUnits": 8
+        },
+        {
+          "category": "Longarms",
+          "item": "Browning BPS",
+          "tradeUnits": 8
+        },
+        {
+          "category": "Longarms",
+          "item": "HK G3",
+          "tradeUnits": 13
+        },
+        {
+          "category": "Longarms",
+          "item": "HK MP5",
+          "tradeUnits": 13
+        },
+        {
+          "category": "Longarms",
+          "item": "HK MP5K",
+          "tradeUnits": 13
+        },
+        {
+          "category": "Longarms",
+          "item": "HK PSG1",
+          "tradeUnits": 11
+        },
+        {
+          "category": "Longarms",
+          "item": "M16A2",
+          "tradeUnits": 11
+        },
+        {
+          "category": "Longarms",
+          "item": "M4 Carbine",
+          "tradeUnits": 11
+        },
+        {
+          "category": "Longarms",
+          "item": "Mossberg",
+          "tradeUnits": 8
+        },
+        {
+          "category": "Longarms",
+          "item": "Remington 700",
+          "tradeUnits": 8
+        },
+        {
+          "category": "Longarms",
+          "item": "Sawed-off shotgun",
+          "tradeUnits": 8
+        },
+        {
+          "category": "Longarms",
+          "item": "Steyr AUG",
+          "tradeUnits": 13
+        },
+        {
+          "category": "Longarms",
+          "item": "Uzi",
+          "tradeUnits": 12
+        },
+        {
+          "category": "Longarms",
+          "item": "Winchester 94",
+          "tradeUnits": 8
+        },
+        {
+          "category": "Heavy weapons",
+          "item": "M-60",
+          "tradeUnits": 17
+        },
+        {
+          "category": "Heavy weapons",
+          "item": "M2HB",
+          "tradeUnits": 18
+        },
+        {
+          "category": "Heavy weapons",
+          "item": "M72A3 LAW",
+          "tradeUnits": 12
+        },
+        {
+          "category": "Heavy weapons",
+          "item": "M79",
+          "tradeUnits": 11
+        },
+        {
+          "category": "Other ranged",
+          "item": "Compound bow",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Other ranged",
+          "item": "Crossbow",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Other ranged",
+          "item": "Flamethrower",
+          "tradeUnits": 14
+        },
+        {
+          "category": "Other ranged",
+          "item": "Javelin",
+          "tradeUnits": 1
+        },
+        {
+          "category": "Other ranged",
+          "item": "Pepper spray",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Other ranged",
+          "item": "Shuriken",
+          "tradeUnits": 1
+        },
+        {
+          "category": "Other ranged",
+          "item": "Taser¹",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Ammunition²",
+          "item": "5.56mm",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Ammunition²",
+          "item": "7.62mm",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Ammunition²",
+          "item": "7.62mmR",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Ammunition²",
+          "item": "0.444",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Ammunition²",
+          "item": "0.5",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Ammunition²",
+          "item": "9mm",
+          "tradeUnits": 1
+        },
+        {
+          "category": "Ammunition²",
+          "item": "10mm",
+          "tradeUnits": 1
+        },
+        {
+          "category": "Ammunition²",
+          "item": "0.22",
+          "tradeUnits": 1
+        },
+        {
+          "category": "Ammunition²",
+          "item": "0.32",
+          "tradeUnits": 1
+        },
+        {
+          "category": "Ammunition²",
+          "item": "0.38",
+          "tradeUnits": 1
+        },
+        {
+          "category": "Ammunition²",
+          "item": "0.357",
+          "tradeUnits": 1
+        },
+        {
+          "category": "Ammunition²",
+          "item": "0.44",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Ammunition²",
+          "item": "0.45",
+          "tradeUnits": 1
+        },
+        {
+          "category": "Ammunition²",
+          "item": ".50AE",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Ammunition²",
+          "item": "10 ga buckshot",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Ammunition²",
+          "item": "12 ga buckshot",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Ammunition²",
+          "item": "Arrow",
+          "tradeUnits": 1
+        },
+        {
+          "category": "Ammunition²",
+          "item": "Crossbow bolt",
+          "tradeUnits": 1
+        },
+        {
+          "category": "Grenades and explosives³",
+          "item": "40mm fragmentation grenade",
+          "tradeUnits": 5
+        },
+        {
+          "category": "Grenades and explosives³",
+          "item": "C4/Semtex",
+          "tradeUnits": 6
+        },
+        {
+          "category": "Grenades and explosives³",
+          "item": "Det cord",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Grenades and explosives³",
+          "item": "Dynamite",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Grenades and explosives³",
+          "item": "Fragmentation grenade",
+          "tradeUnits": 6
+        },
+        {
+          "category": "Grenades and explosives³",
+          "item": "Smoke grenade",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Grenades and explosives³",
+          "item": "Tear gas grenade",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Grenades and explosives³",
+          "item": "Thermite grenade",
+          "tradeUnits": 8
+        },
+        {
+          "category": "Grenades and explosives³",
+          "item": "White phosphorus grenade",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Splash weapons",
+          "item": "Acid",
+          "tradeUnits": 1
+        },
+        {
+          "category": "Splash weapons",
+          "item": "Molotov cocktail",
+          "tradeUnits": 1
+        },
+        {
+          "category": "Simple melee",
+          "item": "Brass knuckles",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Simple melee",
+          "item": "Cleaver",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Simple melee",
+          "item": "Club",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Simple melee",
+          "item": "Knife",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Simple melee",
+          "item": "Metal baton",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Simple melee",
+          "item": "Stun gun¹",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Simple melee",
+          "item": "Tonfa",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Archaic melee",
+          "item": "Hatchet",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Archaic melee",
+          "item": "Longsword",
+          "tradeUnits": 6
+        },
+        {
+          "category": "Archaic melee",
+          "item": "Machete",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Archaic melee",
+          "item": "Rapier",
+          "tradeUnits": 5
+        },
+        {
+          "category": "Archaic melee",
+          "item": "Spear",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Archaic melee",
+          "item": "Straight razor",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Archaic melee",
+          "item": "Sword cane",
+          "tradeUnits": 5
+        },
+        {
+          "category": "Exotic melee",
+          "item": "Chain",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Exotic melee",
+          "item": "Chainsaw",
+          "tradeUnits": 5
+        },
+        {
+          "category": "Exotic melee",
+          "item": "Kama",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Exotic melee",
+          "item": "Katana",
+          "tradeUnits": 6
+        },
+        {
+          "category": "Exotic melee",
+          "item": "Kukri",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Exotic melee",
+          "item": "Nunchaku",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Exotic melee",
+          "item": "Three-section staff",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Light armor",
+          "item": "Leather jacket",
+          "tradeUnits": 5
+        },
+        {
+          "category": "Light armor",
+          "item": "Leather armor",
+          "tradeUnits": 10
+        },
+        {
+          "category": "Light armor",
+          "item": "Light undercover shirt",
+          "tradeUnits": 10
+        },
+        {
+          "category": "Light armor",
+          "item": "Pull-up pouch vest",
+          "tradeUnits": 10
+        },
+        {
+          "category": "Light armor",
+          "item": "Undercover vest",
+          "tradeUnits": 11
+        },
+        {
+          "category": "Medium armor",
+          "item": "Concealable vest",
+          "tradeUnits": 12
+        },
+        {
+          "category": "Medium armor",
+          "item": "Chainmail shirt",
+          "tradeUnits": 14
+        },
+        {
+          "category": "Medium armor",
+          "item": "Light-duty vest",
+          "tradeUnits": 13
+        },
+        {
+          "category": "Medium armor",
+          "item": "Tactical vest",
+          "tradeUnits": 14
+        },
+        {
+          "category": "Heavy armor",
+          "item": "Special response vest",
+          "tradeUnits": 14
+        },
+        {
+          "category": "Heavy armor",
+          "item": "Plate mail",
+          "tradeUnits": 18
+        },
+        {
+          "category": "Heavy armor",
+          "item": "Forced entry unit",
+          "tradeUnits": 15
+        },
+        {
+          "category": "Bags and boxes",
+          "item": "Aluminum travel case (10 lb.)",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Bags and boxes",
+          "item": "Aluminum travel case (40 lb.)",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Bags and boxes",
+          "item": "Aluminum travel case (75 lb.)",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Bags and boxes",
+          "item": "Briefcase",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Bags and boxes",
+          "item": "Contractor’s field bag",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Bags and boxes",
+          "item": "Day pack",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Bags and boxes",
+          "item": "Hand bag",
+          "tradeUnits": 1
+        },
+        {
+          "category": "Bags and boxes",
+          "item": "Standard range pack",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Bags and boxes",
+          "item": "Oversized range pack",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Bags and boxes",
+          "item": "Patrol box",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Clothing",
+          "item": "Business outfit",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Clothing",
+          "item": "Casual outfit",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Clothing",
+          "item": "Formal outfit",
+          "tradeUnits": 5
+        },
+        {
+          "category": "Clothing",
+          "item": "Fatigues",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Clothing",
+          "item": "Uniform",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Clothing",
+          "item": "Ghillie suit",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Clothing",
+          "item": "Coat",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Clothing",
+          "item": "Fatigue jacket",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Clothing",
+          "item": "Overcoat",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Clothing",
+          "item": "Parka",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Clothing",
+          "item": "Photojournalist’s vest",
+          "tradeUnits": null
+        },
+        {
+          "category": "Clothing",
+          "item": "Windbreaker",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Clothing",
+          "item": "Tool belt",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Computers and electronics",
+          "item": "35mm camera¹",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Computers and electronics",
+          "item": "Digital camera¹",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Computers and electronics",
+          "item": "Disposable camera",
+          "tradeUnits": 1
+        },
+        {
+          "category": "Computers and electronics",
+          "item": "Film",
+          "tradeUnits": 1
+        },
+        {
+          "category": "Computers and electronics",
+          "item": "Desktop computer",
+          "tradeUnits": 7
+        },
+        {
+          "category": "Computers and electronics",
+          "item": "Notebook computer¹",
+          "tradeUnits": 7
+        },
+        {
+          "category": "Computers and electronics",
+          "item": "Digital audio recorder¹",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Computers and electronics",
+          "item": "PDA¹",
+          "tradeUnits": 5
+        },
+        {
+          "category": "Computers and electronics",
+          "item": "Portable video camera¹",
+          "tradeUnits": 5
+        },
+        {
+          "category": "Computers and electronics",
+          "item": "Printer",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Computers and electronics",
+          "item": "Scanner",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Computers and electronics",
+          "item": "Basic walkie-talkie¹",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Computers and electronics",
+          "item": "Professional walkie-talkie¹",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Surveillance gear",
+          "item": "Metal detector¹",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Surveillance gear",
+          "item": "Night-vision goggles¹",
+          "tradeUnits": 11
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Bolt cutter",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Caltrops (25)",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Car opening kit",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Chemical kit",
+          "tradeUnits": 5
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Demolitions kit",
+          "tradeUnits": 7
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Disguise kit",
+          "tradeUnits": 1
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Duct tape",
+          "tradeUnits": 1
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Basic electrical tool kit¹",
+          "tradeUnits": 5
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Deluxe electrical tool kit¹",
+          "tradeUnits": 7
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Basic evidence kit",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Deluxe evidence kit",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Professional equipment",
+          "item": "First aid kit",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Forgery kit",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Steel handcuffs",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Zip-ties (25)",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Keyboard instrument",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Percussion instrument",
+          "tradeUnits": 5
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Stringed instrument",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Wind instrument",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Lockpick set",
+          "tradeUnits": 5
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Lock release gun",
+          "tradeUnits": 5
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Basic mechanical tool kit",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Deluxe mechanical tool kit",
+          "tradeUnits": 7
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Medical kit",
+          "tradeUnits": 5
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Multipurpose tool",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Pharmacist kit",
+          "tradeUnits": 6
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Search-and-rescue kit",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Spike strip",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Professional equipment",
+          "item": "Surgery kit",
+          "tradeUnits": 5
+        },
+        {
+          "category": "Survival gear",
+          "item": "Backpack",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Survival gear",
+          "item": "Standard binoculars",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Survival gear",
+          "item": "Rangefinding binoculars",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Survival gear",
+          "item": "Electro-optical binoculars¹",
+          "tradeUnits": 5
+        },
+        {
+          "category": "Survival gear",
+          "item": "Chemical light sticks (5)",
+          "tradeUnits": 1
+        },
+        {
+          "category": "Survival gear",
+          "item": "Climbing gear",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Survival gear",
+          "item": "Compass",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Survival gear",
+          "item": "Fire extinguisher",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Survival gear",
+          "item": "Flash goggles¹",
+          "tradeUnits": 5
+        },
+        {
+          "category": "Survival gear",
+          "item": "Penlight¹",
+          "tradeUnits": 1
+        },
+        {
+          "category": "Survival gear",
+          "item": "Standard flashlight¹",
+          "tradeUnits": 1
+        },
+        {
+          "category": "Survival gear",
+          "item": "Battery floodlight¹",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Survival gear",
+          "item": "Gas mask",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Survival gear",
+          "item": "Road atlas",
+          "tradeUnits": 1
+        },
+        {
+          "category": "Survival gear",
+          "item": "Tactical map",
+          "tradeUnits": 1
+        },
+        {
+          "category": "Survival gear",
+          "item": "Mesh vest",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Survival gear",
+          "item": "Portable stove",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Survival gear",
+          "item": "Rope (150 ft.)",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Survival gear",
+          "item": "Sleeping bag",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Survival gear",
+          "item": "Two-person dome tent",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Survival gear",
+          "item": "Four-person dome tent",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Survival gear",
+          "item": "Eight-person dome tent",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Survival gear",
+          "item": "Trail rations⁴",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Weapon accessories",
+          "item": "Box magazine",
+          "tradeUnits": 1
+        },
+        {
+          "category": "Weapon accessories",
+          "item": "Blasting cap",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Weapon accessories",
+          "item": "Radio-controlled detonator¹",
+          "tradeUnits": 5
+        },
+        {
+          "category": "Weapon accessories",
+          "item": "Timed detonator¹",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Weapon accessories",
+          "item": "Wired detonator",
+          "tradeUnits": 3
+        },
+        {
+          "category": "Weapon accessories",
+          "item": "Hip holster",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Weapon accessories",
+          "item": "Concealed carry holster",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Weapon accessories",
+          "item": "Illuminator¹",
+          "tradeUnits": 2
+        },
+        {
+          "category": "Weapon accessories",
+          "item": "Laser sight¹",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Weapon accessories",
+          "item": "Standard scope",
+          "tradeUnits": 4
+        },
+        {
+          "category": "Weapon accessories",
+          "item": "Electro-optical scope¹",
+          "tradeUnits": 6
+        },
+        {
+          "category": "Weapon accessories",
+          "item": "Speed loader",
+          "tradeUnits": 1
+        },
+        {
+          "category": "Weapon accessories",
+          "item": "Pistol suppressor",
+          "tradeUnits": 10
+        },
+        {
+          "category": "Weapon accessories",
+          "item": "Rifle suppressor",
+          "tradeUnits": 11
+        },
+        {
+          "category": "Civilian aircraft",
+          "item": "Bell Jet Ranger",
+          "tradeUnits": 275
+        },
+        {
+          "category": "Civilian aircraft",
+          "item": "Bell Model 212",
+          "tradeUnits": 335
+        },
+        {
+          "category": "Civilian aircraft",
+          "item": "Cessna 172 Skyhawk",
+          "tradeUnits": 245
+        },
+        {
+          "category": "Civilian aircraft",
+          "item": "Learjet Model 45",
+          "tradeUnits": 285
+        },
+        {
+          "category": "Civilian cars",
+          "item": "Acura 3.2 TL",
+          "tradeUnits": 75
+        },
+        {
+          "category": "Civilian cars",
+          "item": "Aston-Martin Vanquish",
+          "tradeUnits": 95
+        },
+        {
+          "category": "Civilian cars",
+          "item": "BMW M3",
+          "tradeUnits": 85
+        },
+        {
+          "category": "Civilian cars",
+          "item": "Chevrolet Cavalier",
+          "tradeUnits": 45
+        },
+        {
+          "category": "Civilian cars",
+          "item": "Chevrolet Corvette",
+          "tradeUnits": 85
+        },
+        {
+          "category": "Civilian cars",
+          "item": "Dodge Neon",
+          "tradeUnits": 45
+        },
+        {
+          "category": "Civilian cars",
+          "item": "Ford Crown Victoria",
+          "tradeUnits": 65
+        },
+        {
+          "category": "Civilian cars",
+          "item": "Jaguar XJS",
+          "tradeUnits": 75
+        },
+        {
+          "category": "Civilian cars",
+          "item": "Lamborghini Diablo",
+          "tradeUnits": 105
+        },
+        {
+          "category": "Civilian cars",
+          "item": "Mercedes E55 AMG",
+          "tradeUnits": 75
+        },
+        {
+          "category": "Civilian cars",
+          "item": "Volkswagen Jetta",
+          "tradeUnits": 65
+        },
+        {
+          "category": "Civilian motorcycles",
+          "item": "Ducati 998R",
+          "tradeUnits": 55
+        },
+        {
+          "category": "Civilian motorcycles",
+          "item": "Harley Davidson FLSTF",
+          "tradeUnits": 45
+        },
+        {
+          "category": "Civilian motorcycles",
+          "item": "Yamaha YZ250F",
+          "tradeUnits": 35
+        },
+        {
+          "category": "Civilian trucks",
+          "item": "AM General Hummer",
+          "tradeUnits": 125
+        },
+        {
+          "category": "Civilian trucks",
+          "item": "Chevrolet Suburban",
+          "tradeUnits": 85
+        },
+        {
+          "category": "Civilian trucks",
+          "item": "Dodge Caravan",
+          "tradeUnits": 65
+        },
+        {
+          "category": "Civilian trucks",
+          "item": "Ford Escape XLT",
+          "tradeUnits": 75
+        },
+        {
+          "category": "Civilian trucks",
+          "item": "Ford F-150 XL",
+          "tradeUnits": 65
+        },
+        {
+          "category": "Civilian trucks",
+          "item": "Toyota Tacoma Xtracab",
+          "tradeUnits": 55
+        },
+        {
+          "category": "Civilian water vehicles",
+          "item": "Bayliner 1802 Capri",
+          "tradeUnits": 65
+        },
+        {
+          "category": "Civilian water vehicles",
+          "item": "Fairline Targa 30",
+          "tradeUnits": 105
+        },
+        {
+          "category": "Civilian water vehicles",
+          "item": "Sea-Doo XP",
+          "tradeUnits": 35
+        },
+        {
+          "category": "Other civilian vehicles",
+          "item": "Armored truck",
+          "tradeUnits": 125
+        },
+        {
+          "category": "Other civilian vehicles",
+          "item": "Honda TRX400FW",
+          "tradeUnits": 45
+        },
+        {
+          "category": "Other civilian vehicles",
+          "item": "Limousine",
+          "tradeUnits": 145
+        },
+        {
+          "category": "Other civilian vehicles",
+          "item": "Moving truck",
+          "tradeUnits": 125
+        },
+        {
+          "category": "Other civilian vehicles",
+          "item": "NABI Model 40LFW",
+          "tradeUnits": 165
+        },
+        {
+          "category": "Military vehicles",
+          "item": "BMP-2",
+          "tradeUnits": 385
+        },
+        {
+          "category": "Military vehicles",
+          "item": "M1A2 Abrams",
+          "tradeUnits": 455
+        },
+        {
+          "category": "Military vehicles",
+          "item": "M2A2 Bradley",
+          "tradeUnits": 435
+        },
+        {
+          "category": "Military vehicles",
+          "item": "M113A1 Gavin",
+          "tradeUnits": 375
+        },
+        {
+          "category": "Military vehicles",
+          "item": "UH-60 Black Hawk",
+          "tradeUnits": 455
+        }
+      ],
+      "notes": [
+        "¹ Uses batteries. ² Per round or unit of ammunition. ³ Per grenade or unit of explosive. ⁴ Per day of food. The source leaves the photojournalist’s vest TU blank."
+      ]
+    }
+  ]
+}

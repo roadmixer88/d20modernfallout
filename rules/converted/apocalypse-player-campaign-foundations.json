@@ -1,0 +1,220 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "d20_Apocalypse.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Shared player-facing campaign foundations, physical PDF 5–15."
+  },
+  "records": [
+    {
+      "id": "apocalypse.rule.campaign-era",
+      "kind": "rule",
+      "name": "Postapocalypse eras",
+      "source": {
+        "section": "Postapocalypse eras",
+        "pdfPages": [
+          11,
+          12
+        ],
+        "printedPages": [
+          11,
+          12
+        ]
+      },
+      "notes": [
+        "Choose an era for each campaign. **Aftermath** is within living memory, with many usable remnants but scarce supplies. **Generation 0** follows several decades later, with fewer consumables and scattered settlements. **Dark Ages** begins after at least a century, when useful prewar technology is rare and old knowledge has become legend. **New World** is centuries later, with new institutions and very few functioning remnants. The era selects the applicable column for era-based salvage, survival and radiation tables."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.rule.survivor-origins",
+      "kind": "rule",
+      "name": "Survivor origins and communities",
+      "source": {
+        "section": "Survivor origins and communities",
+        "pdfPages": [
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "printedPages": [
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "notes": [
+        "Heroes can be natives of the postwar world, prewar survivors returning from isolation, or members of an organized group with retained knowledge, gear or support. Treat these as campaign background choices. Settlement types can vary within the same campaign, and trading or protection agreements can connect nearby communities."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.rule.ruin-zone-types",
+      "kind": "rule",
+      "name": "Ruin zones",
+      "source": {
+        "section": "Ruin zones",
+        "pdfPages": [
+          13,
+          14
+        ],
+        "printedPages": [
+          13,
+          14
+        ]
+      },
+      "notes": [
+        "A devastation zone is mostly rubble. A destruction zone contains heavily damaged buildings that cannot be used normally. A damage zone retains many structures, with damage varying by construction. Undamaged areas can still contain unsafe individual buildings. Assign zones in the game world before applying the radiation and ruin rules."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.rule.radiation-total-cover",
+      "kind": "rule",
+      "name": "Radiation and total cover",
+      "source": {
+        "section": "Radiation and total cover",
+        "pdfPages": [
+          14,
+          15
+        ],
+        "printedPages": [
+          14,
+          15
+        ]
+      },
+      "notes": [
+        "Under the published tabletop rule, each 10 points of hardness in total cover reduces radiation exposure by one degree. Determine exposure first and then use the [radiation sickness rules](future-player-environments.md), with Core precedence where shared figures conflict."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "radiation.totalCover.hardnessPerExposureDegreeReduction",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "apocalypse.rule.flash-radiation-exposure",
+      "kind": "rule",
+      "name": "Flash radiation exposure",
+      "source": {
+        "section": "Flash radiation exposure",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "notes": [
+        "For a surviving character exposed to the flash of an already established in-game event, use one round of source exposure. The devastation zone is severe, the destruction zone moderate and the damage zone light. Apply total cover where it qualifies."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "radiation.flash.durationRounds",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "apocalypse.rule.fallout-residue",
+      "kind": "rule",
+      "name": "Fallout and fallout residue",
+      "source": {
+        "section": "Fallout and fallout residue",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "notes": [
+        "Use Chapter 2 for active fallout. The GM assigns residual irradiated areas, from light to severe. Use the era table for irradiation associated with the original blast zones."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.table.blast-zone-radiation",
+      "kind": "table",
+      "name": "Table 1-2 — Blast Zone Radiation",
+      "source": {
+        "section": "Table 1-2 — Blast Zone Radiation",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "columns": [
+        "zone",
+        "aftermath",
+        "generation0",
+        "darkAges",
+        "newWorld"
+      ],
+      "rows": [
+        {
+          "zone": "Crater",
+          "aftermath": "severe",
+          "generation0": "high",
+          "darkAges": "moderate",
+          "newWorld": "light"
+        },
+        {
+          "zone": "Devastation zone",
+          "aftermath": "moderate",
+          "generation0": "light",
+          "darkAges": null,
+          "newWorld": null
+        },
+        {
+          "zone": "Destruction zone",
+          "aftermath": "light",
+          "generation0": null,
+          "darkAges": null,
+          "newWorld": null
+        },
+        {
+          "zone": "Damage zone",
+          "aftermath": null,
+          "generation0": null,
+          "darkAges": null,
+          "newWorld": null
+        }
+      ]
+    },
+    {
+      "id": "apocalypse.rule.radiation-in-play",
+      "kind": "rule",
+      "name": "Sidebar — Radiation in Play",
+      "source": {
+        "section": "Sidebar — Radiation in Play",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "notes": [
+        "Irradiated areas can shape a route or create a choice between a detour and short exposure. Persistent exposure can erode character abilities and impede play. The setting guidance favors using radiation for consequential choices."
+      ],
+      "effects": []
+    }
+  ]
+}

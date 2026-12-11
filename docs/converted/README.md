@@ -144,6 +144,22 @@ Player-facing review reaches the end of both books. Future ends its rules on PDF
 
 Campaigns, Systems, and Xenobiology mix player rules with setting and GM material. The player scope includes selectable species, class and faction options, equipment, player-operated systems, and hazards that directly affect heroes.
 
+## Apocalypse player-facing review
+
+Atomic Sunrise and Plague World are the selected campaign models for Fallout. Shared player-facing rules from Chapters 1–3 are eligible for review. Chapter 4, Earth Inherited, spans physical PDF pages 64–75 and is excluded. Model-specific rules apply when their model is selected.
+
+| Physical PDF pages | Reviewed rules | Rules JSON |
+| --- | --- | --- |
+| 5–15 | [Shared campaign foundations](apocalypse-player-campaign-foundations.md) | [JSON](../../rules/converted/apocalypse-player-campaign-foundations.json) |
+| 16–24 | [Ruins, scavenging, trade and reliability](apocalypse-player-ruins-trade.md) | [JSON](../../rules/converted/apocalypse-player-ruins-trade.json) |
+| 24–39 | [Equipment, vehicles and mounted combat](apocalypse-player-equipment-travel.md) | [JSON](../../rules/converted/apocalypse-player-equipment-travel.json) |
+| 39–55 | [Environmental hazards, mutations and illness](apocalypse-player-hazards-mutations.md) | [JSON](../../rules/converted/apocalypse-player-hazards-mutations.json) |
+| 56–63 | [Character options and advanced classes](apocalypse-player-characters.md) | [JSON](../../rules/converted/apocalypse-player-characters.json) |
+| 76–85 | [Atomic Sunrise](apocalypse-player-atomic-sunrise.md) | [JSON](../../rules/converted/apocalypse-player-atomic-sunrise.json) |
+| 86–96 | [Plague World](apocalypse-player-plague-world.md) | [JSON](../../rules/converted/apocalypse-player-plague-world.json) |
+
+The [class progression bundle](../../rules/converted/apocalypse-class-tables.json) supplies the four printed advancement tables referenced by the class rules. The [adjudication tracker](../rules-adjudication-questions.md) records remaining Fallout applicability decisions.
+
 ## Validated rules
 
 The [JSON Schema](../../rules/converted/rules.schema.json) applies to the new files below. The pilot retains its own schema version. A file can pass schema validation and still cover only part of its PDF. Each new bundle declares its scope in `coverage`.

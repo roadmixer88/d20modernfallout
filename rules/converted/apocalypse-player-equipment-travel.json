@@ -1,0 +1,2752 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "d20_Apocalypse.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "physical PDF 24–39, New Equipment through Mounted Combat"
+  },
+  "records": [
+    {
+      "id": "apocalypse.table.table-2-7-food",
+      "kind": "table",
+      "name": "Table 2-7 — Food",
+      "source": {
+        "section": "Table 2-7 — Food",
+        "pdfPages": [
+          24
+        ],
+        "printedPages": [
+          24
+        ]
+      },
+      "columns": [
+        "food",
+        "size",
+        "weightPounds",
+        "tradeUnits"
+      ],
+      "rows": [
+        {
+          "food": "Canned goods",
+          "size": "Tiny",
+          "weightPounds": 0.5,
+          "tradeUnits": 2
+        },
+        {
+          "food": "Cheer food",
+          "size": "Tiny",
+          "weightPounds": null,
+          "tradeUnits": 4
+        },
+        {
+          "food": "MRE",
+          "size": "Small",
+          "weightPounds": 0.5,
+          "tradeUnits": 6
+        },
+        {
+          "food": "Preserved food",
+          "size": "Small",
+          "weightPounds": 1,
+          "tradeUnits": 1
+        },
+        {
+          "food": "Trade food (1 pound)",
+          "size": "Small",
+          "weightPounds": 1,
+          "tradeUnits": 1
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "apocalypse.rule.food-servings",
+      "kind": "rule",
+      "name": "Food servings",
+      "source": {
+        "section": "Food servings",
+        "pdfPages": [
+          24,
+          25
+        ],
+        "printedPages": [
+          24,
+          25
+        ]
+      },
+      "notes": [
+        "Canned goods feed one for a day and last indefinitely. The can has hardness 2 and 2 HP. Cheer food gives +1 morale on all rolls and checks for 12 hours; two servings feed one person for a day. An MRE feeds one for two days or two for one day. Preserved food feeds one for a day and goes bad one day after getting wet. Half a pound of trade food feeds one for a day but causes fatigue the following day."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "character.rolls",
+          "value": 1,
+          "when": "for 12 hours after consuming cheer food"
+        }
+      ]
+    },
+    {
+      "id": "apocalypse.table.table-2-8-fuel",
+      "kind": "table",
+      "name": "Table 2-8 — Fuel",
+      "source": {
+        "section": "Table 2-8 — Fuel",
+        "pdfPages": [
+          25
+        ],
+        "printedPages": [
+          25
+        ]
+      },
+      "columns": [
+        "fuel",
+        "gallons",
+        "size",
+        "weightPounds",
+        "tradeUnits"
+      ],
+      "rows": [
+        {
+          "fuel": "Gasoline",
+          "gallons": 1,
+          "size": "Small",
+          "weightPounds": 5,
+          "tradeUnits": 1
+        },
+        {
+          "fuel": "Ethanol",
+          "gallons": 2,
+          "size": "Small",
+          "weightPounds": 5,
+          "tradeUnits": 1
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "apocalypse.rule.fuel-use",
+      "kind": "rule",
+      "name": "Fuel use",
+      "source": {
+        "section": "Fuel use",
+        "pdfPages": [
+          25,
+          30
+        ],
+        "printedPages": [
+          25,
+          30
+        ]
+      },
+      "notes": [
+        "A compatible vehicle running on ethanol takes two rounds to increase speed by one category. Subtract 5 miles per gallon from its usual mileage. Gasoline uses ordinary vehicle performance."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.table.table-2-9-medicines",
+      "kind": "table",
+      "name": "Table 2-9 — Medicines",
+      "source": {
+        "section": "Table 2-9 — Medicines",
+        "pdfPages": [
+          25
+        ],
+        "printedPages": [
+          25
+        ]
+      },
+      "columns": [
+        "medicine",
+        "diseaseFortitudeDC",
+        "size",
+        "tradeUnits"
+      ],
+      "rows": [
+        {
+          "medicine": "Mild",
+          "diseaseFortitudeDC": "14 or lower",
+          "size": "Diminutive",
+          "tradeUnits": 1
+        },
+        {
+          "medicine": "Moderate",
+          "diseaseFortitudeDC": "15–18",
+          "size": "Diminutive",
+          "tradeUnits": 3
+        },
+        {
+          "medicine": "Powerful",
+          "diseaseFortitudeDC": "19–22",
+          "size": "Diminutive",
+          "tradeUnits": 5
+        },
+        {
+          "medicine": "Advanced",
+          "diseaseFortitudeDC": "23+",
+          "size": "Diminutive",
+          "tradeUnits": 10
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "apocalypse.rule.medicine-benefit",
+      "kind": "rule",
+      "name": "Medicine benefit",
+      "source": {
+        "section": "Medicine benefit",
+        "pdfPages": [
+          25
+        ],
+        "printedPages": [
+          25
+        ]
+      },
+      "notes": [
+        "Use the appropriate strength for the disease. Gain +2 circumstance on Fortitude saves to resist it."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "character.fortitudeSave",
+          "value": 2,
+          "when": "resisting a disease of the applicable strength",
+          "bonusType": "circumstance"
+        }
+      ]
+    },
+    {
+      "id": "apocalypse.table.table-2-10-mechanical-and-electrical-parts",
+      "kind": "table",
+      "name": "Table 2-10 — Mechanical and Electrical Parts",
+      "source": {
+        "section": "Table 2-10 — Mechanical and Electrical Parts",
+        "pdfPages": [
+          25
+        ],
+        "printedPages": [
+          25
+        ]
+      },
+      "columns": [
+        "part",
+        "size",
+        "weightPounds",
+        "tradeUnits"
+      ],
+      "rows": [
+        {
+          "part": "Electrical",
+          "size": "Small",
+          "weightPounds": 1,
+          "tradeUnits": 1
+        },
+        {
+          "part": "Mechanical",
+          "size": "Medium",
+          "weightPounds": 5,
+          "tradeUnits": 1
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "apocalypse.table.table-2-11-postapocalyptic-weapons",
+      "kind": "table",
+      "name": "Table 2-11 — Postapocalyptic Weapons",
+      "source": {
+        "section": "Table 2-11 — Postapocalyptic Weapons",
+        "pdfPages": [
+          26
+        ],
+        "printedPages": [
+          26
+        ]
+      },
+      "columns": [
+        "weapon",
+        "proficiency",
+        "damage",
+        "critical",
+        "damageType",
+        "rangeIncrementFeet",
+        "rateOfFire",
+        "magazine",
+        "size",
+        "weightPounds",
+        "tradeUnits"
+      ],
+      "rows": [
+        {
+          "weapon": "Ratchet",
+          "proficiency": "Simple",
+          "damage": "1d8",
+          "critical": "20",
+          "damageType": "Bludgeoning",
+          "rangeIncrementFeet": null,
+          "rateOfFire": null,
+          "magazine": null,
+          "size": "Medium",
+          "weightPounds": 6,
+          "tradeUnits": 3
+        },
+        {
+          "weapon": "Brain buster",
+          "proficiency": "Archaic",
+          "damage": "1d6/1d8",
+          "critical": "19–20",
+          "damageType": "Bludgeoning",
+          "rangeIncrementFeet": null,
+          "rateOfFire": null,
+          "magazine": null,
+          "size": "Large",
+          "weightPounds": 8,
+          "tradeUnits": 4
+        },
+        {
+          "weapon": "Sawblade axe",
+          "proficiency": "Archaic",
+          "damage": "1d12",
+          "critical": "19–20",
+          "damageType": "Slashing",
+          "rangeIncrementFeet": null,
+          "rateOfFire": null,
+          "magazine": null,
+          "size": "Large",
+          "weightPounds": 12,
+          "tradeUnits": 4
+        },
+        {
+          "weapon": "Dirty gun¹²",
+          "proficiency": "Personal firearms",
+          "damage": "1d10",
+          "critical": "20",
+          "damageType": "Special",
+          "rangeIncrementFeet": 20,
+          "rateOfFire": "1",
+          "magazine": "1 internal",
+          "size": "Medium",
+          "weightPounds": 9,
+          "tradeUnits": 6
+        },
+        {
+          "weapon": "Disc shooter",
+          "proficiency": "Personal firearms",
+          "damage": "1d8",
+          "critical": "20",
+          "damageType": "Slashing",
+          "rangeIncrementFeet": 30,
+          "rateOfFire": "Single",
+          "magazine": "1 internal",
+          "size": "Medium",
+          "weightPounds": 7,
+          "tradeUnits": 4
+        },
+        {
+          "weapon": "Rock launcher²",
+          "proficiency": "Personal firearms",
+          "damage": "2d6",
+          "critical": "20",
+          "damageType": "Piercing",
+          "rangeIncrementFeet": 10,
+          "rateOfFire": "1",
+          "magazine": "1 internal",
+          "size": "Medium",
+          "weightPounds": 10,
+          "tradeUnits": 6
+        },
+        {
+          "weapon": "Heavy rock launcher²",
+          "proficiency": "Personal firearms",
+          "damage": "2d8",
+          "critical": "20",
+          "damageType": "Piercing",
+          "rangeIncrementFeet": 20,
+          "rateOfFire": "1",
+          "magazine": "1 internal",
+          "size": "Large",
+          "weightPounds": 16,
+          "tradeUnits": 8
+        },
+        {
+          "weapon": "Tire shredder²",
+          "proficiency": "Personal firearms",
+          "damage": "3d6",
+          "critical": "20",
+          "damageType": "Piercing",
+          "rangeIncrementFeet": 10,
+          "rateOfFire": "1",
+          "magazine": "1 internal",
+          "size": "Huge",
+          "weightPounds": 24,
+          "tradeUnits": 16
+        }
+      ],
+      "notes": [
+        "¹ Special damage is described in the equipment entry. ² Requires a CO₂ cartridge in addition to ammunition."
+      ]
+    },
+    {
+      "id": "apocalypse.equipment.brain-buster",
+      "kind": "equipment",
+      "name": "Brain buster",
+      "source": {
+        "section": "Brain buster",
+        "pdfPages": [
+          25
+        ],
+        "printedPages": [
+          25
+        ]
+      },
+      "notes": [
+        "Double weapon. When attacking with both ends, apply normal two-weapon fighting penalties for one one-handed and one light weapon."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.dirty-gun",
+      "kind": "equipment",
+      "name": "Dirty gun",
+      "source": {
+        "section": "Dirty gun",
+        "pdfPages": [
+          25
+        ],
+        "printedPages": [
+          25
+        ]
+      },
+      "notes": [
+        "Replace the CO₂ cartridge after two shots as a move action that provokes. Irradiated debris also inflicts low radiation exposure."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.disc-shooter",
+      "kind": "equipment",
+      "name": "Disc shooter",
+      "source": {
+        "section": "Disc shooter",
+        "pdfPages": [
+          25
+        ],
+        "printedPages": [
+          25
+        ]
+      },
+      "notes": [
+        "Treat as the table’s disc-firing crossbow equivalent."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.rock-launcher",
+      "kind": "equipment",
+      "name": "Rock launcher",
+      "source": {
+        "section": "Rock launcher",
+        "pdfPages": [
+          25,
+          26
+        ],
+        "printedPages": [
+          25,
+          26
+        ]
+      },
+      "notes": [
+        "Replace the cartridge after five shots as a provoking move action. Rocks cost no TU."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.heavy-rock-launcher",
+      "kind": "equipment",
+      "name": "Heavy rock launcher",
+      "source": {
+        "section": "Heavy rock launcher",
+        "pdfPages": [
+          26
+        ],
+        "printedPages": [
+          26
+        ]
+      },
+      "notes": [
+        "Replace the cartridge after two shots as a provoking move action."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.tire-shredder",
+      "kind": "equipment",
+      "name": "Tire shredder",
+      "source": {
+        "section": "Tire shredder",
+        "pdfPages": [
+          26
+        ],
+        "printedPages": [
+          26
+        ]
+      },
+      "notes": [
+        "Gain +2 on attacks. Expend one CO₂ cartridge and four crossbow bolts per shot. Loading is a provoking full-round action."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.irradiated-debris",
+      "kind": "equipment",
+      "name": "Irradiated debris",
+      "source": {
+        "section": "Irradiated debris",
+        "pdfPages": [
+          26
+        ],
+        "printedPages": [
+          26
+        ]
+      },
+      "notes": [
+        "Treat as a moderately radioactive source that affects creatures within 5 feet if outside a lead-lined container."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.table.table-2-12-ammunition",
+      "kind": "table",
+      "name": "Table 2-12 — Ammunition",
+      "source": {
+        "section": "Table 2-12 — Ammunition",
+        "pdfPages": [
+          26
+        ],
+        "printedPages": [
+          26
+        ]
+      },
+      "columns": [
+        "ammunition",
+        "quantity",
+        "tradeUnits"
+      ],
+      "rows": [
+        {
+          "ammunition": "CO₂ cartridge",
+          "quantity": 1,
+          "tradeUnits": 1
+        },
+        {
+          "ammunition": "Disc shooter disks",
+          "quantity": 10,
+          "tradeUnits": 1
+        },
+        {
+          "ammunition": "Irradiated debris",
+          "quantity": 1,
+          "tradeUnits": 3
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "apocalypse.table.table-2-13-armor",
+      "kind": "table",
+      "name": "Table 2-13 — Armor",
+      "source": {
+        "section": "Table 2-13 — Armor",
+        "pdfPages": [
+          27
+        ],
+        "printedPages": [
+          27
+        ]
+      },
+      "columns": [
+        "armor",
+        "category",
+        "type",
+        "equipmentBonus",
+        "nonproficientBonus",
+        "maximumDexterityBonus",
+        "armorPenalty",
+        "speedAtBase30Feet",
+        "weightPounds",
+        "tradeUnits"
+      ],
+      "rows": [
+        {
+          "armor": "Fire resistant suit",
+          "category": "Light",
+          "type": "Tactical",
+          "equipmentBonus": null,
+          "nonproficientBonus": null,
+          "maximumDexterityBonus": 5,
+          "armorPenalty": -4,
+          "speedAtBase30Feet": 30,
+          "weightPounds": 10,
+          "tradeUnits": 14
+        },
+        {
+          "armor": "NBC suit",
+          "category": "Light",
+          "type": "Tactical",
+          "equipmentBonus": null,
+          "nonproficientBonus": null,
+          "maximumDexterityBonus": 5,
+          "armorPenalty": -4,
+          "speedAtBase30Feet": 30,
+          "weightPounds": 10,
+          "tradeUnits": 12
+        },
+        {
+          "armor": "Rad suit",
+          "category": "Light",
+          "type": "Tactical",
+          "equipmentBonus": null,
+          "nonproficientBonus": null,
+          "maximumDexterityBonus": 5,
+          "armorPenalty": -4,
+          "speedAtBase30Feet": 30,
+          "weightPounds": 15,
+          "tradeUnits": 15
+        },
+        {
+          "armor": "Sports pads",
+          "category": "Light",
+          "type": "Impromptu",
+          "equipmentBonus": 3,
+          "nonproficientBonus": 2,
+          "maximumDexterityBonus": 4,
+          "armorPenalty": -2,
+          "speedAtBase30Feet": 30,
+          "weightPounds": 7,
+          "tradeUnits": 6
+        },
+        {
+          "armor": "Enhanced sports pads",
+          "category": "Medium",
+          "type": "Impromptu",
+          "equipmentBonus": 5,
+          "nonproficientBonus": 3,
+          "maximumDexterityBonus": 2,
+          "armorPenalty": -5,
+          "speedAtBase30Feet": 20,
+          "weightPounds": 15,
+          "tradeUnits": 8
+        },
+        {
+          "armor": "Improvised shield",
+          "category": "Shield",
+          "type": "Impromptu",
+          "equipmentBonus": 2,
+          "nonproficientBonus": 1,
+          "maximumDexterityBonus": null,
+          "armorPenalty": -1,
+          "speedAtBase30Feet": null,
+          "weightPounds": 7,
+          "tradeUnits": 3
+        }
+      ],
+      "notes": [
+        "The printed headers are offset; bonus columns follow the row values and the standard armor table sequence."
+      ]
+    },
+    {
+      "id": "apocalypse.equipment.fire-resistant-suit",
+      "kind": "equipment",
+      "name": "Fire resistant suit",
+      "source": {
+        "section": "Fire resistant suit",
+        "pdfPages": [
+          26,
+          27
+        ],
+        "printedPages": [
+          26,
+          27
+        ]
+      },
+      "notes": [
+        "Fire resistance 10. Don in one minute with aid or two alone. Protection fails after the suit takes 8 ballistic, slashing or piercing damage."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "character.fireResistance",
+          "value": 10
+        }
+      ],
+      "parameters": {
+        "protectionFailureDamage": 8
+      }
+    },
+    {
+      "id": "apocalypse.equipment.nbc-suit",
+      "kind": "equipment",
+      "name": "NBC suit",
+      "source": {
+        "section": "NBC suit",
+        "pdfPages": [
+          26,
+          27
+        ],
+        "printedPages": [
+          26,
+          27
+        ]
+      },
+      "notes": [
+        "While fully sealed gain +10 equipment on Fortitude against radiation, disease, chemicals and airborne or contact poisons. One hour of air. Don in five minutes with aid or ten alone. Protection fails after 4 ballistic, slashing or piercing damage. Decontamination takes one hour and 10 TU in chemicals."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "character.fortitudeSave",
+          "value": 10,
+          "when": "fully sealed suit against listed hazards",
+          "bonusType": "equipment"
+        }
+      ],
+      "parameters": {
+        "airHours": 1,
+        "protectionFailureDamage": 4,
+        "decontaminationTradeUnits": 10
+      }
+    },
+    {
+      "id": "apocalypse.equipment.rad-suit",
+      "kind": "equipment",
+      "name": "Rad suit",
+      "source": {
+        "section": "Rad suit",
+        "pdfPages": [
+          27
+        ],
+        "printedPages": [
+          27
+        ]
+      },
+      "notes": [
+        "Treat exposure as two categories weaker. Low and mild exposures have no effect. Don in one minute with aid or two alone. Protection fails after 8 ballistic, slashing or piercing damage."
+      ],
+      "effects": [],
+      "parameters": {
+        "exposureReduction": 2,
+        "protectionFailureDamage": 8
+      }
+    },
+    {
+      "id": "apocalypse.equipment.improvised-shield",
+      "kind": "equipment",
+      "name": "Improvised shield",
+      "source": {
+        "section": "Improvised shield",
+        "pdfPages": [
+          27
+        ],
+        "printedPages": [
+          27
+        ]
+      },
+      "notes": [
+        "The hand holding the shield cannot use a weapon."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.table.table-2-14-general-equipment",
+      "kind": "table",
+      "name": "Table 2-14 — General Equipment",
+      "source": {
+        "section": "Table 2-14 — General Equipment",
+        "pdfPages": [
+          27
+        ],
+        "printedPages": [
+          27
+        ]
+      },
+      "columns": [
+        "item",
+        "size",
+        "weightPounds",
+        "tradeUnits"
+      ],
+      "rows": [
+        {
+          "item": "Ammunition kit",
+          "size": "Medium",
+          "weightPounds": 10,
+          "tradeUnits": 7
+        },
+        {
+          "item": "Battery",
+          "size": "Diminutive",
+          "weightPounds": null,
+          "tradeUnits": 3
+        },
+        {
+          "item": "Battery charger",
+          "size": "Small",
+          "weightPounds": 1,
+          "tradeUnits": 5
+        },
+        {
+          "item": "Book",
+          "size": "Small",
+          "weightPounds": 1,
+          "tradeUnits": 2
+        },
+        {
+          "item": "Can opener",
+          "size": "Small",
+          "weightPounds": 0.5,
+          "tradeUnits": 3
+        },
+        {
+          "item": "Candle",
+          "size": "Tiny",
+          "weightPounds": null,
+          "tradeUnits": 1
+        },
+        {
+          "item": "Cigarette lighter",
+          "size": "Diminutive",
+          "weightPounds": null,
+          "tradeUnits": 2
+        },
+        {
+          "item": "Concertina wire (20 ft.)",
+          "size": "Large",
+          "weightPounds": 15,
+          "tradeUnits": 6
+        },
+        {
+          "item": "Electrical generator",
+          "size": "Large",
+          "weightPounds": 25,
+          "tradeUnits": 15
+        },
+        {
+          "item": "Small ethanol still",
+          "size": "Large",
+          "weightPounds": 20,
+          "tradeUnits": 8
+        },
+        {
+          "item": "Large ethanol still",
+          "size": "Huge",
+          "weightPounds": 40,
+          "tradeUnits": 12
+        },
+        {
+          "item": "Geiger counter¹",
+          "size": "Small",
+          "weightPounds": 1,
+          "tradeUnits": 10
+        },
+        {
+          "item": "Lead-lined box (10 lb. capacity)",
+          "size": "Medium",
+          "weightPounds": 15,
+          "tradeUnits": 16
+        },
+        {
+          "item": "Lead-lined box (40 lb. capacity)",
+          "size": "Large",
+          "weightPounds": 20,
+          "tradeUnits": 20
+        },
+        {
+          "item": "Lead-lined box (75 lb. capacity)",
+          "size": "Large",
+          "weightPounds": 30,
+          "tradeUnits": 25
+        },
+        {
+          "item": "Motion detector¹",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "tradeUnits": 6
+        },
+        {
+          "item": "Donkey mount",
+          "size": "Large²",
+          "weightPounds": 350,
+          "tradeUnits": 9
+        },
+        {
+          "item": "Combat horse mount",
+          "size": "Large²",
+          "weightPounds": 1200,
+          "tradeUnits": 18
+        },
+        {
+          "item": "Riding horse mount",
+          "size": "Large²",
+          "weightPounds": 1000,
+          "tradeUnits": 14
+        },
+        {
+          "item": "Saddle and tack",
+          "size": "Large",
+          "weightPounds": 15,
+          "tradeUnits": 5
+        },
+        {
+          "item": "Shell casings (10)",
+          "size": "Tiny",
+          "weightPounds": 1,
+          "tradeUnits": 1
+        },
+        {
+          "item": "Toiletries kit",
+          "size": "Medium",
+          "weightPounds": 1,
+          "tradeUnits": 12
+        },
+        {
+          "item": "Torch",
+          "size": "Medium",
+          "weightPounds": 1,
+          "tradeUnits": 1
+        },
+        {
+          "item": "Wire (100 ft.)",
+          "size": "Small",
+          "weightPounds": 4,
+          "tradeUnits": 1
+        }
+      ],
+      "notes": [
+        "¹ Uses batteries. ² Size is as a creature."
+      ]
+    },
+    {
+      "id": "apocalypse.equipment.battery-use",
+      "kind": "equipment",
+      "name": "Battery use",
+      "source": {
+        "section": "Battery use",
+        "pdfPages": [
+          27,
+          28
+        ],
+        "printedPages": [
+          27,
+          28
+        ]
+      },
+      "notes": [
+        "Bartered battery-powered gear comes charged. Scavenged gear comes discharged. Roll 1d20 on each use; on a 1 recharge or replace before use. Changing batteries is a provoking move action. Recharge in one hour at a power source."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.ammunition-kit-and-shell-casings",
+      "kind": "equipment",
+      "name": "Ammunition kit and shell casings",
+      "source": {
+        "section": "Ammunition kit and shell casings",
+        "pdfPages": [
+          27,
+          28,
+          29
+        ],
+        "printedPages": [
+          27,
+          28,
+          29
+        ]
+      },
+      "notes": [
+        "Reloading ammunition requires shell casings and the appropriate Craft skill. Search DC 10 recovers fired casings after battle; failure recovers half."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.candle",
+      "kind": "equipment",
+      "name": "Candle",
+      "source": {
+        "section": "Candle",
+        "pdfPages": [
+          28
+        ],
+        "printedPages": [
+          28
+        ]
+      },
+      "notes": [
+        "Dim light in a 5-foot radius for four hours."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.cigarette-lighter",
+      "kind": "equipment",
+      "name": "Cigarette lighter",
+      "source": {
+        "section": "Cigarette lighter",
+        "pdfPages": [
+          28
+        ],
+        "printedPages": [
+          28
+        ]
+      },
+      "notes": [
+        "Produces a flame as a move action."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.concertina-wire",
+      "kind": "equipment",
+      "name": "Concertina wire",
+      "source": {
+        "section": "Concertina wire",
+        "pdfPages": [
+          28
+        ],
+        "printedPages": [
+          28
+        ]
+      },
+      "notes": [
+        "Crossing each 2-foot section deals 1d6, Reflex DC 15 half. Hardness 2 and 5 HP. Slashing weapons and suitable cutters can damage it."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.electrical-generator",
+      "kind": "equipment",
+      "name": "Electrical generator",
+      "source": {
+        "section": "Electrical generator",
+        "pdfPages": [
+          28
+        ],
+        "printedPages": [
+          28
+        ]
+      },
+      "notes": [
+        "Powers a small household, consuming one gallon per six hours."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.ethanol-still",
+      "kind": "equipment",
+      "name": "Ethanol still",
+      "source": {
+        "section": "Ethanol still",
+        "pdfPages": [
+          28
+        ],
+        "printedPages": [
+          28
+        ]
+      },
+      "notes": [
+        "Small and large sizes yield 12 and 36 gallons per batch. Trade food yields 3 gallons per pound, with a 24-hour process. Plant roughage yields 1 gallon per pound, with a 48-hour process plus 30 minutes of preparation per pound."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.geiger-counter",
+      "kind": "equipment",
+      "name": "Geiger counter",
+      "source": {
+        "section": "Geiger counter",
+        "pdfPages": [
+          28
+        ],
+        "printedPages": [
+          28
+        ]
+      },
+      "notes": [
+        "Measures irradiated-area intensity or the strength of a nearby radiation source."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.lead-lined-box",
+      "kind": "equipment",
+      "name": "Lead-lined box",
+      "source": {
+        "section": "Lead-lined box",
+        "pdfPages": [
+          28,
+          29
+        ],
+        "printedPages": [
+          28,
+          29
+        ]
+      },
+      "notes": [
+        "Closed box reduces radiation by two categories. Light and moderate sources inside have no detectable effect."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.motion-detector",
+      "kind": "equipment",
+      "name": "Motion detector",
+      "source": {
+        "section": "Motion detector",
+        "pdfPages": [
+          29
+        ],
+        "printedPages": [
+          29
+        ]
+      },
+      "notes": [
+        "Detects a Tiny or larger creature within 30 feet. Can switch on attached equipment."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.riding-equipment",
+      "kind": "equipment",
+      "name": "Riding equipment",
+      "source": {
+        "section": "Riding equipment",
+        "pdfPages": [
+          29
+        ],
+        "printedPages": [
+          29
+        ]
+      },
+      "notes": [
+        "A saddle and tack allow comfortable riding. A combat horse is trained for combat; a riding horse is not. A donkey carries heavy loads and can enter threatening locations."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.toiletries-kit",
+      "kind": "equipment",
+      "name": "Toiletries kit",
+      "source": {
+        "section": "Toiletries kit",
+        "pdfPages": [
+          29
+        ],
+        "printedPages": [
+          29
+        ]
+      },
+      "notes": [
+        "Five uses. Half an hour grants +2 circumstance on all Diplomacy checks for 12 hours."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.torch",
+      "kind": "equipment",
+      "name": "Torch",
+      "source": {
+        "section": "Torch",
+        "pdfPages": [
+          29
+        ],
+        "printedPages": [
+          29
+        ]
+      },
+      "notes": [
+        "Burns one hour. Bright light 20 feet, shadowy light 40 feet. One-handed improvised weapon for 1d4 bludgeoning plus 1 fire."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.wire",
+      "kind": "equipment",
+      "name": "Wire",
+      "source": {
+        "section": "Wire",
+        "pdfPages": [
+          29
+        ],
+        "printedPages": [
+          29
+        ]
+      },
+      "notes": [
+        "Can tie objects or connect electrically. Cannot be used as a climbing rope."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.table.table-2-15-new-vehicles",
+      "kind": "table",
+      "name": "Table 2-15 — New Vehicles",
+      "source": {
+        "section": "Table 2-15 — New Vehicles",
+        "pdfPages": [
+          29
+        ],
+        "printedPages": [
+          29
+        ]
+      },
+      "columns": [
+        "vehicle",
+        "crew",
+        "passengers",
+        "cargoPounds",
+        "initiative",
+        "maneuver",
+        "topSpeedFeet",
+        "topSpeedSquares",
+        "defense",
+        "hardness",
+        "hitPoints",
+        "size",
+        "tradeUnits",
+        "fuelCapacity",
+        "mileage",
+        "spaceSquares",
+        "cover"
+      ],
+      "rows": [
+        {
+          "vehicle": "Dune buggy",
+          "crew": 1,
+          "passengers": 3,
+          "cargoPounds": 300,
+          "initiative": -1,
+          "maneuver": -1,
+          "topSpeedFeet": 190,
+          "topSpeedSquares": 19,
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 28,
+          "size": "Huge",
+          "tradeUnits": 55,
+          "fuelCapacity": 12,
+          "mileage": 30,
+          "spaceSquares": "2×3",
+          "cover": "One-quarter"
+        },
+        {
+          "vehicle": "Range Rover",
+          "crew": 1,
+          "passengers": 4,
+          "cargoPounds": 500,
+          "initiative": -2,
+          "maneuver": 0,
+          "topSpeedFeet": 175,
+          "topSpeedSquares": 17,
+          "defense": 8,
+          "hardness": 5,
+          "hitPoints": 38,
+          "size": "Huge",
+          "tradeUnits": 75,
+          "fuelCapacity": 20,
+          "mileage": 15,
+          "spaceSquares": "2×4",
+          "cover": "Three-quarters"
+        },
+        {
+          "vehicle": "Ultralight trike",
+          "crew": 1,
+          "passengers": 1,
+          "cargoPounds": 100,
+          "initiative": -4,
+          "maneuver": -4,
+          "topSpeedFeet": 70,
+          "topSpeedSquares": 7,
+          "defense": 6,
+          "hardness": 5,
+          "hitPoints": 20,
+          "size": "Huge",
+          "tradeUnits": 125,
+          "fuelCapacity": 5,
+          "mileage": 50,
+          "spaceSquares": "6×2",
+          "cover": "None"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "apocalypse.table.table-2-16-vehicles-and-fuel",
+      "kind": "table",
+      "name": "Table 2-16 — Vehicles and Fuel",
+      "source": {
+        "section": "Table 2-16 — Vehicles and Fuel",
+        "pdfPages": [
+          30
+        ],
+        "printedPages": [
+          30
+        ]
+      },
+      "columns": [
+        "vehicle",
+        "fuelCapacity",
+        "mileage"
+      ],
+      "rows": [
+        {
+          "vehicle": "Bell Jet Ranger",
+          "fuelCapacity": 90,
+          "mileage": 5
+        },
+        {
+          "vehicle": "Bell Model 212",
+          "fuelCapacity": 110,
+          "mileage": 4
+        },
+        {
+          "vehicle": "Cessna 172 Skyhawk",
+          "fuelCapacity": 24,
+          "mileage": 20
+        },
+        {
+          "vehicle": "Learjet Model 45",
+          "fuelCapacity": 400,
+          "mileage": 10
+        },
+        {
+          "vehicle": "Acura 3.2 TL",
+          "fuelCapacity": 14,
+          "mileage": 30
+        },
+        {
+          "vehicle": "Aston-Martin Vanquish",
+          "fuelCapacity": 22,
+          "mileage": 20
+        },
+        {
+          "vehicle": "BMW M3",
+          "fuelCapacity": 16,
+          "mileage": 30
+        },
+        {
+          "vehicle": "Chevrolet Cavalier",
+          "fuelCapacity": 11,
+          "mileage": 35
+        },
+        {
+          "vehicle": "Chevrolet Corvette",
+          "fuelCapacity": 16,
+          "mileage": 20
+        },
+        {
+          "vehicle": "Dodge Neon",
+          "fuelCapacity": 12,
+          "mileage": 35
+        },
+        {
+          "vehicle": "Ford Crown Victoria",
+          "fuelCapacity": 15,
+          "mileage": 15
+        },
+        {
+          "vehicle": "Jaguar XJS",
+          "fuelCapacity": 19,
+          "mileage": 25
+        },
+        {
+          "vehicle": "Lamborghini Diablo",
+          "fuelCapacity": 16,
+          "mileage": 15
+        },
+        {
+          "vehicle": "Mercedes E55 AMG",
+          "fuelCapacity": 17,
+          "mileage": 25
+        },
+        {
+          "vehicle": "Volkswagen Jetta",
+          "fuelCapacity": 12,
+          "mileage": 25
+        },
+        {
+          "vehicle": "Ducati 998R",
+          "fuelCapacity": 3,
+          "mileage": 65
+        },
+        {
+          "vehicle": "Harley Davidson FLSTF",
+          "fuelCapacity": 4,
+          "mileage": 50
+        },
+        {
+          "vehicle": "Yamaha YZ250F",
+          "fuelCapacity": 2,
+          "mileage": 70
+        },
+        {
+          "vehicle": "AM General Hummer",
+          "fuelCapacity": 25,
+          "mileage": 10
+        },
+        {
+          "vehicle": "Chevrolet Suburban",
+          "fuelCapacity": 31,
+          "mileage": 20
+        },
+        {
+          "vehicle": "Dodge Caravan",
+          "fuelCapacity": 17,
+          "mileage": 25
+        },
+        {
+          "vehicle": "Ford Escape XLT",
+          "fuelCapacity": 13,
+          "mileage": 25
+        },
+        {
+          "vehicle": "Ford F-150 XL",
+          "fuelCapacity": 25,
+          "mileage": 20
+        },
+        {
+          "vehicle": "Toyota Tacoma Xtracab",
+          "fuelCapacity": 15,
+          "mileage": 20
+        },
+        {
+          "vehicle": "Bayliner 1802 Capri",
+          "fuelCapacity": 23,
+          "mileage": 5
+        },
+        {
+          "vehicle": "Fairline Targa 30",
+          "fuelCapacity": 43,
+          "mileage": 5
+        },
+        {
+          "vehicle": "Sea-Doo XP",
+          "fuelCapacity": 14,
+          "mileage": 10
+        },
+        {
+          "vehicle": "Armored Truck",
+          "fuelCapacity": 50,
+          "mileage": 10
+        },
+        {
+          "vehicle": "Honda TRX400FW",
+          "fuelCapacity": 5,
+          "mileage": 35
+        },
+        {
+          "vehicle": "Limousine",
+          "fuelCapacity": 25,
+          "mileage": 15
+        },
+        {
+          "vehicle": "Moving Truck",
+          "fuelCapacity": 25,
+          "mileage": 15
+        },
+        {
+          "vehicle": "NABI Model 40LFW",
+          "fuelCapacity": 60,
+          "mileage": 10
+        },
+        {
+          "vehicle": "BMP-2",
+          "fuelCapacity": 110,
+          "mileage": 3
+        },
+        {
+          "vehicle": "M1A2 Abrams",
+          "fuelCapacity": 450,
+          "mileage": 1
+        },
+        {
+          "vehicle": "M2A2 Bradley",
+          "fuelCapacity": 165,
+          "mileage": 2
+        },
+        {
+          "vehicle": "M113A1 Gavin",
+          "fuelCapacity": 95,
+          "mileage": 3
+        },
+        {
+          "vehicle": "UH-60 Black Hawk",
+          "fuelCapacity": 340,
+          "mileage": 5
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "apocalypse.rule.making-and-fixing-items",
+      "kind": "rule",
+      "name": "Making and fixing items",
+      "source": {
+        "section": "Making and fixing items",
+        "pdfPages": [
+          30,
+          31
+        ],
+        "printedPages": [
+          30,
+          31
+        ]
+      },
+      "notes": [
+        "Use mechanical or electrical parts appropriate to the task. Have at least enough parts to pay the listed expenditure, then roll d20 plus matching parts on hand against parts DC before the skill check. On failure retry only after obtaining an additional part. On success expend the listed parts as part of the following Repair or Craft check."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.table.table-2-17-repair-and-craft-checks",
+      "kind": "table",
+      "name": "Table 2-17 — Repair and Craft Checks",
+      "source": {
+        "section": "Table 2-17 — Repair and Craft Checks",
+        "pdfPages": [
+          30
+        ],
+        "printedPages": [
+          30
+        ]
+      },
+      "columns": [
+        "task",
+        "complexity",
+        "partsDC",
+        "partsExpended"
+      ],
+      "rows": [
+        {
+          "task": "Repair",
+          "complexity": "Simple",
+          "partsDC": 10,
+          "partsExpended": 1
+        },
+        {
+          "task": "Repair",
+          "complexity": "Moderate",
+          "partsDC": 20,
+          "partsExpended": 3
+        },
+        {
+          "task": "Repair",
+          "complexity": "Complex",
+          "partsDC": 30,
+          "partsExpended": 6
+        },
+        {
+          "task": "Repair",
+          "complexity": "Advanced",
+          "partsDC": 40,
+          "partsExpended": 10
+        },
+        {
+          "task": "Craft",
+          "complexity": "Simple",
+          "partsDC": 15,
+          "partsExpended": 3
+        },
+        {
+          "task": "Craft",
+          "complexity": "Moderate",
+          "partsDC": 25,
+          "partsExpended": 5
+        },
+        {
+          "task": "Craft",
+          "complexity": "Complex",
+          "partsDC": 35,
+          "partsExpended": 10
+        },
+        {
+          "task": "Craft",
+          "complexity": "Advanced",
+          "partsDC": 50,
+          "partsExpended": 20
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "apocalypse.rule.sidebar-why-use-parts",
+      "kind": "rule",
+      "name": "Sidebar — Why Use Parts?",
+      "source": {
+        "section": "Sidebar — Why Use Parts?",
+        "pdfPages": [
+          31
+        ],
+        "printedPages": [
+          31
+        ]
+      },
+      "notes": [
+        "Generic mechanical and electrical parts abstract salvage and repair supplies, making parts interchangeable within each category."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.rule.modifying-vehicles",
+      "kind": "rule",
+      "name": "Modifying vehicles",
+      "source": {
+        "section": "Modifying vehicles",
+        "pdfPages": [
+          31,
+          32,
+          33,
+          34
+        ],
+        "printedPages": [
+          31,
+          32,
+          33,
+          34
+        ]
+      },
+      "notes": [
+        "Most modifications apply to ground vehicles and only one per type is allowed. Make the listed parts and Craft (mechanical) checks; vehicle is unavailable during work. Subtract load from cargo. If needed reduce passenger capacity, gaining 100 lb. cargo per lost passenger. Maneuver modifiers stack with the vehicle modifier. Apply gas adjustments to mileage, dividing the penalty by five when original mileage is 5 or lower. Minimum mileage is 1."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.table.table-2-18-vehicle-modifications",
+      "kind": "table",
+      "name": "Table 2-18 — Vehicle Modifications",
+      "source": {
+        "section": "Table 2-18 — Vehicle Modifications",
+        "pdfPages": [
+          33
+        ],
+        "printedPages": [
+          33
+        ]
+      },
+      "columns": [
+        "modification",
+        "loadPounds",
+        "maneuver",
+        "gasMileage",
+        "partsDC",
+        "partsUsed",
+        "craftDC",
+        "hours"
+      ],
+      "rows": [
+        {
+          "modification": "Armor, body",
+          "loadPounds": 150,
+          "maneuver": -4,
+          "gasMileage": -5,
+          "partsDC": 15,
+          "partsUsed": 4,
+          "craftDC": 15,
+          "hours": 4
+        },
+        {
+          "modification": "Armor, wheel",
+          "loadPounds": 40,
+          "maneuver": -2,
+          "gasMileage": null,
+          "partsDC": 15,
+          "partsUsed": 2,
+          "craftDC": 15,
+          "hours": 4
+        },
+        {
+          "modification": "Armor, window",
+          "loadPounds": 60,
+          "maneuver": -3,
+          "gasMileage": null,
+          "partsDC": 15,
+          "partsUsed": 2,
+          "craftDC": 15,
+          "hours": 2
+        },
+        {
+          "modification": "Body spikes",
+          "loadPounds": 60,
+          "maneuver": -1,
+          "gasMileage": null,
+          "partsDC": 15,
+          "partsUsed": 4,
+          "craftDC": 15,
+          "hours": 2
+        },
+        {
+          "modification": "Booby trap",
+          "loadPounds": 10,
+          "maneuver": null,
+          "gasMileage": null,
+          "partsDC": "20¹",
+          "partsUsed": 3,
+          "craftDC": 15,
+          "hours": 2
+        },
+        {
+          "modification": "Engine, supercharger",
+          "loadPounds": 20,
+          "maneuver": null,
+          "gasMileage": -5,
+          "partsDC": 35,
+          "partsUsed": 12,
+          "craftDC": 20,
+          "hours": 12
+        },
+        {
+          "modification": "Engine, upsize",
+          "loadPounds": 80,
+          "maneuver": 1,
+          "gasMileage": -10,
+          "partsDC": 40,
+          "partsUsed": 15,
+          "craftDC": 25,
+          "hours": 24
+        },
+        {
+          "modification": "Ethanol conversion, standard",
+          "loadPounds": null,
+          "maneuver": null,
+          "gasMileage": null,
+          "partsDC": 20,
+          "partsUsed": 4,
+          "craftDC": 15,
+          "hours": 4
+        },
+        {
+          "modification": "Ethanol conversion, switchable",
+          "loadPounds": 20,
+          "maneuver": null,
+          "gasMileage": null,
+          "partsDC": 20,
+          "partsUsed": 6,
+          "craftDC": 20,
+          "hours": 8
+        },
+        {
+          "modification": "Extra fuel tank",
+          "loadPounds": 100,
+          "maneuver": -1,
+          "gasMileage": null,
+          "partsDC": 15,
+          "partsUsed": 4,
+          "craftDC": 20,
+          "hours": 8
+        },
+        {
+          "modification": "Off-road tires",
+          "loadPounds": 40,
+          "maneuver": "−1¹",
+          "gasMileage": null,
+          "partsDC": 30,
+          "partsUsed": 8,
+          "craftDC": 10,
+          "hours": 1
+        },
+        {
+          "modification": "Oversized brakes",
+          "loadPounds": 20,
+          "maneuver": null,
+          "gasMileage": null,
+          "partsDC": 30,
+          "partsUsed": 8,
+          "craftDC": 15,
+          "hours": 4
+        },
+        {
+          "modification": "Ram plate, standard",
+          "loadPounds": 80,
+          "maneuver": -1,
+          "gasMileage": null,
+          "partsDC": 15,
+          "partsUsed": 4,
+          "craftDC": 15,
+          "hours": 2
+        },
+        {
+          "modification": "Ram plate, spiked",
+          "loadPounds": 100,
+          "maneuver": -1,
+          "gasMileage": null,
+          "partsDC": 15,
+          "partsUsed": 4,
+          "craftDC": 15,
+          "hours": 2
+        },
+        {
+          "modification": "Stripped frame",
+          "loadPounds": -100,
+          "maneuver": "+1¹",
+          "gasMileage": 5,
+          "partsDC": null,
+          "partsUsed": "+1d4¹",
+          "craftDC": 10,
+          "hours": 4
+        },
+        {
+          "modification": "Suspension, monster truck",
+          "loadPounds": 200,
+          "maneuver": "−2¹",
+          "gasMileage": -5,
+          "partsDC": 35,
+          "partsUsed": 12,
+          "craftDC": 30,
+          "hours": 24
+        },
+        {
+          "modification": "Suspension, off-road",
+          "loadPounds": 20,
+          "maneuver": "+1¹",
+          "gasMileage": null,
+          "partsDC": 25,
+          "partsUsed": 8,
+          "craftDC": 20,
+          "hours": 12
+        },
+        {
+          "modification": "Suspension, street",
+          "loadPounds": 20,
+          "maneuver": "+1¹",
+          "gasMileage": null,
+          "partsDC": 20,
+          "partsUsed": 8,
+          "craftDC": 20,
+          "hours": 12
+        },
+        {
+          "modification": "Suspension, variable",
+          "loadPounds": 40,
+          "maneuver": 1,
+          "gasMileage": null,
+          "partsDC": 30,
+          "partsUsed": 8,
+          "craftDC": 25,
+          "hours": 12
+        },
+        {
+          "modification": "Weapon mount",
+          "loadPounds": "20²",
+          "maneuver": null,
+          "gasMileage": null,
+          "partsDC": 20,
+          "partsUsed": 4,
+          "craftDC": 15,
+          "hours": 4
+        },
+        {
+          "modification": "Wire guide",
+          "loadPounds": 5,
+          "maneuver": null,
+          "gasMileage": null,
+          "partsDC": 10,
+          "partsUsed": 2,
+          "craftDC": 15,
+          "hours": 2
+        }
+      ],
+      "notes": [
+        "¹ See modification description. ² Mount weight excludes the weapon."
+      ]
+    },
+    {
+      "id": "apocalypse.equipment.vehicle-body-armor",
+      "kind": "equipment",
+      "name": "Vehicle body armor",
+      "source": {
+        "section": "Vehicle body armor",
+        "pdfPages": [
+          32
+        ],
+        "printedPages": [
+          32
+        ]
+      },
+      "notes": [
+        "Gives hardness 10 unless vehicle already has 10 or higher. Cannot equip motorcycles."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.vehicle-wheel-armor",
+      "kind": "equipment",
+      "name": "Vehicle wheel armor",
+      "source": {
+        "section": "Vehicle wheel armor",
+        "pdfPages": [
+          32
+        ],
+        "printedPages": [
+          32
+        ]
+      },
+      "notes": [
+        "Wheels gain at least half cover, +4 to Defense."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.vehicle-window-armor",
+      "kind": "equipment",
+      "name": "Vehicle window armor",
+      "source": {
+        "section": "Vehicle window armor",
+        "pdfPages": [
+          32
+        ],
+        "printedPages": [
+          32
+        ]
+      },
+      "notes": [
+        "Raise occupant cover from three-quarters to nine-tenths. Cannot install on vehicles with lower existing cover."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.vehicle-body-spikes",
+      "kind": "equipment",
+      "name": "Vehicle body spikes",
+      "source": {
+        "section": "Vehicle body spikes",
+        "pdfPages": [
+          32
+        ],
+        "printedPages": [
+          32
+        ]
+      },
+      "notes": [
+        "Add one die to damage dealt to collision targets. Does not stack with spiked ram plate. Jumping onto the vehicle requires Reflex DC 15 or take 1d6."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.vehicle-booby-trap",
+      "kind": "equipment",
+      "name": "Vehicle booby trap",
+      "source": {
+        "section": "Vehicle booby trap",
+        "pdfPages": [
+          32
+        ],
+        "printedPages": [
+          32
+        ]
+      },
+      "notes": [
+        "Fictional vehicle modification. Search DC 15 finds the disarm control. Activation normally disables the engine, requiring a complex Repair check. The alternate in-game effect uses Demolitions DC 15 and the chosen explosive’s damage statistics."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.engine-upgrades",
+      "kind": "equipment",
+      "name": "Engine upgrades",
+      "source": {
+        "section": "Engine upgrades",
+        "pdfPages": [
+          32
+        ],
+        "printedPages": [
+          32
+        ]
+      },
+      "notes": [
+        "Supercharger gives +4 vehicle initiative and +2 Drive on dash stunts. Upsize changes maneuver and fuel use per the table."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.ethanol-conversion",
+      "kind": "equipment",
+      "name": "Ethanol conversion",
+      "source": {
+        "section": "Ethanol conversion",
+        "pdfPages": [
+          32
+        ],
+        "printedPages": [
+          32
+        ]
+      },
+      "notes": [
+        "Standard conversion uses only ethanol. Removal takes original Craft checks, time and parts. Switchable uses one type at a time; with the extra fuel tank switching is a move action. An extra tank increases capacity by 20 gallons."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.off-road-tires-and-brakes",
+      "kind": "equipment",
+      "name": "Off-road tires and brakes",
+      "source": {
+        "section": "Off-road tires and brakes",
+        "pdfPages": [
+          32
+        ],
+        "printedPages": [
+          32
+        ]
+      },
+      "notes": [
+        "Off-road tires give −1 maneuver on roads or +2 off-road. Oversized brakes grant +2 Drive for hard brake."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.ram-plates",
+      "kind": "equipment",
+      "name": "Ram plates",
+      "source": {
+        "section": "Ram plates",
+        "pdfPages": [
+          32,
+          33
+        ],
+        "printedPages": [
+          32,
+          33
+        ]
+      },
+      "notes": [
+        "Either ram plate gives hardness 15 against frontal collisions, if an improvement. Spiked adds two dice to damage dealt to the target. Only one plate. Motorcycles excluded."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.stripped-frame",
+      "kind": "equipment",
+      "name": "Stripped frame",
+      "source": {
+        "section": "Stripped frame",
+        "pdfPages": [
+          33
+        ],
+        "printedPages": [
+          33
+        ]
+      },
+      "notes": [
+        "Description increases cargo by 200 lb., but the table’s −100 lb. load implies a 100 lb. increase. Mileage +5. Generates 1d4 mechanical parts. Occupants gain only one-quarter cover and hardness falls by 5 to minimum 5. Incompatible with body/window armor and unavailable to motorcycles, aircraft, watercraft, dune buggies, or Honda TRX400FW."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.suspension-upgrades",
+      "kind": "equipment",
+      "name": "Suspension upgrades",
+      "source": {
+        "section": "Suspension upgrades",
+        "pdfPages": [
+          33,
+          34
+        ],
+        "printedPages": [
+          33,
+          34
+        ]
+      },
+      "notes": [
+        "Monster truck requires upsize engine, increases length and width one square, and uses a −2 maneuver adjustment off-road or −6 on normal surfaces. Tires hardness 5, HP 20, Large; cannot add wheel armor. Off-road suspension applies +1 off-road and −2 on roads. Street suspension applies +1 on roads and −2 off-road. Variable suspension switches between settings as a move action."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.weapon-mount",
+      "kind": "equipment",
+      "name": "Weapon mount",
+      "source": {
+        "section": "Weapon mount",
+        "pdfPages": [
+          34
+        ],
+        "printedPages": [
+          34
+        ]
+      },
+      "notes": [
+        "Each carries one weapon through Huge and 80 pounds. Most vehicles can fit mounts up to passenger capacity."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.equipment.wire-guide",
+      "kind": "equipment",
+      "name": "Wire guide",
+      "source": {
+        "section": "Wire guide",
+        "pdfPages": [
+          34
+        ],
+        "printedPages": [
+          34
+        ]
+      },
+      "notes": [
+        "Motorcycles or Honda TRX400FW only. Rider gets +4 Reflex against a clotheslining hazard."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.rule.overloading-vehicles",
+      "kind": "rule",
+      "name": "Overloading vehicles",
+      "source": {
+        "section": "Overloading vehicles",
+        "pdfPages": [
+          34
+        ],
+        "printedPages": [
+          34
+        ]
+      },
+      "notes": [
+        "Up to 150% cargo capacity gives −4 on initiative and Drive. Between 150% and 200% gives −8 on initiative and Drive and halves top speed."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.rule.jumping-onto-moving-vehicles",
+      "kind": "rule",
+      "name": "Jumping onto moving vehicles",
+      "source": {
+        "section": "Jumping onto moving vehicles",
+        "pdfPages": [
+          34,
+          35
+        ],
+        "printedPages": [
+          34,
+          35
+        ]
+      },
+      "notes": [
+        "Use Jump DC by distance, modified by fastest vehicle’s speed and relative direction. The originating vehicle’s normal speed-category modifier also applies to the roll. Within 45 degrees of the same direction is parallel, within 45 degrees of opposite is opposite, and other angles are perpendicular. Failure allows Reflex DC 15 including normal speed modifier. Success on that save leaves character prone holding the vehicle, dropping held items. Failure causes a fall. If someone lands on a motorcycle, its driver also checks Drive DC 15 modified by the comparative Jump DC modifier or loses control."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.table.table-2-19-vehicle-speed-and-jumping",
+      "kind": "table",
+      "name": "Table 2-19 — Vehicle Speed and Jumping",
+      "source": {
+        "section": "Table 2-19 — Vehicle Speed and Jumping",
+        "pdfPages": [
+          35
+        ],
+        "printedPages": [
+          35
+        ]
+      },
+      "columns": [
+        "speed",
+        "jumpDCModifier"
+      ],
+      "rows": [
+        {
+          "speed": "Stationary",
+          "jumpDCModifier": null
+        },
+        {
+          "speed": "Alley",
+          "jumpDCModifier": 2
+        },
+        {
+          "speed": "Street",
+          "jumpDCModifier": 4
+        },
+        {
+          "speed": "Highway",
+          "jumpDCModifier": 8
+        },
+        {
+          "speed": "All-out",
+          "jumpDCModifier": 10
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "apocalypse.table.relative-direction-and-jump-dc",
+      "kind": "table",
+      "name": "Relative direction and Jump DC",
+      "source": {
+        "section": "Relative direction and Jump DC",
+        "pdfPages": [
+          35
+        ],
+        "printedPages": [
+          35
+        ]
+      },
+      "columns": [
+        "direction",
+        "speedCategoriesAdded"
+      ],
+      "rows": [
+        {
+          "direction": "Perpendicular",
+          "speedCategoriesAdded": 1
+        },
+        {
+          "direction": "Opposite",
+          "speedCategoriesAdded": 2
+        }
+      ],
+      "notes": [
+        "¹ The increase cannot go past all-out speed."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.movement-and-combat-on-a-vehicle",
+      "kind": "rule",
+      "name": "Movement and combat on a vehicle",
+      "source": {
+        "section": "Movement and combat on a vehicle",
+        "pdfPages": [
+          35
+        ],
+        "printedPages": [
+          35
+        ]
+      },
+      "notes": [
+        "Move at up to half speed on top of a moving vehicle. Each move or attack action requires Balance DC 10 with the speed modifier. Failure allows Reflex DC 15 with the same modifier. A successful save leaves you prone holding the vehicle and dropping held items. On failure you fall."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.rule.sidebar-new-stunt-shake-off",
+      "kind": "rule",
+      "name": "Sidebar — New Stunt: Shake Off",
+      "source": {
+        "section": "Sidebar — New Stunt: Shake Off",
+        "pdfPages": [
+          35
+        ],
+        "printedPages": [
+          35
+        ]
+      },
+      "notes": [
+        "Drive DC 15. Reduce speed by one category; exterior riders roll Balance DC 20 or fall. Failure turns the vehicle 45 degrees and requires Drive DC 15 to regain control."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.rule.shaking-off-intruders",
+      "kind": "rule",
+      "name": "Shaking off intruders",
+      "source": {
+        "section": "Shaking off intruders",
+        "pdfPages": [
+          35
+        ],
+        "printedPages": [
+          35
+        ]
+      },
+      "notes": [
+        "Exterior riders, including passengers in an open bed, must make a Balance check when the driver attempts a stunt. A failed check causes a fall."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.table.table-2-20-shaking-off-intruders",
+      "kind": "table",
+      "name": "Table 2-20 — Shaking off Intruders",
+      "source": {
+        "section": "Table 2-20 — Shaking off Intruders",
+        "pdfPages": [
+          35
+        ],
+        "printedPages": [
+          35
+        ]
+      },
+      "columns": [
+        "stunt",
+        "balanceDC"
+      ],
+      "rows": [
+        {
+          "stunt": "Avoid hazard",
+          "balanceDC": "Stunt Drive DC"
+        },
+        {
+          "stunt": "Bootleg turn",
+          "balanceDC": "Stunt Drive DC"
+        },
+        {
+          "stunt": "Collision",
+          "balanceDC": "20 + half damage to vehicle"
+        },
+        {
+          "stunt": "Dash",
+          "balanceDC": 15
+        },
+        {
+          "stunt": "Hard brake",
+          "balanceDC": 15
+        },
+        {
+          "stunt": "Hard turn",
+          "balanceDC": 15
+        },
+        {
+          "stunt": "Jump",
+          "balanceDC": "Stunt Drive DC"
+        },
+        {
+          "stunt": "Out of control — roll",
+          "balanceDC": null
+        },
+        {
+          "stunt": "Out of control — spin",
+          "balanceDC": "20 + Drive failure margin"
+        },
+        {
+          "stunt": "Shake off²",
+          "balanceDC": 20
+        },
+        {
+          "stunt": "Sideswipe",
+          "balanceDC": "Stunt Drive DC"
+        }
+      ],
+      "notes": [
+        "¹ On a roll, riders automatically fall and take damage as if the vehicle collided with them. ² New stunt in the sidebar."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.falling-from-a-vehicle",
+      "kind": "rule",
+      "name": "Falling from a vehicle",
+      "source": {
+        "section": "Falling from a vehicle",
+        "pdfPages": [
+          36
+        ],
+        "printedPages": [
+          36
+        ]
+      },
+      "notes": [
+        "Use Core collision damage by character size; Tumble DC 15 halves damage."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.rule.clotheslining-hazard",
+      "kind": "rule",
+      "name": "Clotheslining hazard",
+      "source": {
+        "section": "Clotheslining hazard",
+        "pdfPages": [
+          36
+        ],
+        "printedPages": [
+          36
+        ]
+      },
+      "notes": [
+        "An approaching rider can spot it at Spot DC 15 for rope or 20 for wire, with speed modifiers. Observing it gives +5 on Reflex if unable to avoid it. A rider that crosses it must succeed on Reflex DC 15 or take 1d6 per speed category. A horse at full speed uses street speed, or highway speed while running. A Huge or larger vehicle breaks the line."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.rule.off-road-travel",
+      "kind": "rule",
+      "name": "Off-road travel",
+      "source": {
+        "section": "Off-road travel",
+        "pdfPages": [
+          36
+        ],
+        "printedPages": [
+          36
+        ]
+      },
+      "notes": [
+        "Double normal speed-category check and roll modifiers. Drivers take an additional penalty by off-road terrain."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.table.table-2-21-off-road-travel",
+      "kind": "table",
+      "name": "Table 2-21 — Off-Road Travel",
+      "source": {
+        "section": "Table 2-21 — Off-Road Travel",
+        "pdfPages": [
+          36
+        ],
+        "printedPages": [
+          36
+        ]
+      },
+      "columns": [
+        "terrain",
+        "drivePenalty"
+      ],
+      "rows": [
+        {
+          "terrain": "Smooth",
+          "drivePenalty": -2
+        },
+        {
+          "terrain": "Rough",
+          "drivePenalty": -4
+        },
+        {
+          "terrain": "Rugged",
+          "drivePenalty": -6
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "apocalypse.rule.long-distance-travel",
+      "kind": "rule",
+      "name": "Long-distance travel",
+      "source": {
+        "section": "Long-distance travel",
+        "pdfPages": [
+          36,
+          37
+        ],
+        "printedPages": [
+          36,
+          37
+        ]
+      },
+      "notes": [
+        "One travel day is eight hours. Multiply applicable travel rate by the terrain factor. Use highway condition to determine effective route type."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.rule.sidebar-only-30-miles-per-hour",
+      "kind": "rule",
+      "name": "Sidebar — Only 30 Miles per Hour?",
+      "source": {
+        "section": "Sidebar — Only 30 Miles per Hour?",
+        "pdfPages": [
+          37
+        ],
+        "printedPages": [
+          37
+        ]
+      },
+      "notes": [
+        "Long-haul rates account for cautious travel past unexpected damage and abandoned obstacles. Over short stretches a vehicle can travel more quickly."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.table.table-2-22-travel-and-overland-movement",
+      "kind": "table",
+      "name": "Table 2-22 — Travel and Overland Movement",
+      "source": {
+        "section": "Table 2-22 — Travel and Overland Movement",
+        "pdfPages": [
+          37
+        ],
+        "printedPages": [
+          37
+        ]
+      },
+      "columns": [
+        "mode",
+        "milesPerHour",
+        "milesPerDay"
+      ],
+      "rows": [
+        {
+          "mode": "Foot",
+          "milesPerHour": 3,
+          "milesPerDay": 24
+        },
+        {
+          "mode": "Horseback",
+          "milesPerHour": 6,
+          "milesPerDay": 48
+        },
+        {
+          "mode": "Vehicle highway",
+          "milesPerHour": 30,
+          "milesPerDay": 240
+        },
+        {
+          "mode": "Vehicle trail",
+          "milesPerHour": 15,
+          "milesPerDay": 120
+        },
+        {
+          "mode": "Vehicle trackless",
+          "milesPerHour": 10,
+          "milesPerDay": 80
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "apocalypse.table.overland-terrain-multipliers",
+      "kind": "table",
+      "name": "Overland terrain multipliers",
+      "source": {
+        "section": "Overland terrain multipliers",
+        "pdfPages": [
+          37
+        ],
+        "printedPages": [
+          37
+        ]
+      },
+      "columns": [
+        "terrain",
+        "highway",
+        "trail",
+        "trackless"
+      ],
+      "rows": [
+        {
+          "terrain": "Sandy desert",
+          "highway": 1,
+          "trail": 0.5,
+          "trackless": 0.5
+        },
+        {
+          "terrain": "Forest",
+          "highway": 1,
+          "trail": "1¹",
+          "trackless": "0.5¹"
+        },
+        {
+          "terrain": "Hills",
+          "highway": 1,
+          "trail": 0.75,
+          "trackless": 0.5
+        },
+        {
+          "terrain": "Jungle",
+          "highway": 1,
+          "trail": "0.75¹",
+          "trackless": 0.25
+        },
+        {
+          "terrain": "Moor",
+          "highway": 1,
+          "trail": 1,
+          "trackless": 0.75
+        },
+        {
+          "terrain": "Mountains",
+          "highway": 1,
+          "trail": "0.75¹",
+          "trackless": "0.5¹"
+        },
+        {
+          "terrain": "Plains",
+          "highway": 1,
+          "trail": 1,
+          "trackless": 0.75
+        },
+        {
+          "terrain": "Swamp",
+          "highway": 1,
+          "trail": 0.75,
+          "trackless": 0.5
+        },
+        {
+          "terrain": "Frozen tundra",
+          "highway": 1,
+          "trail": 0.75,
+          "trackless": 0.75
+        }
+      ],
+      "notes": [
+        "¹ Vehicles two squares wide or wider reduce the listed multiplier by another quarter on marked routes."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.highway-conditions",
+      "kind": "rule",
+      "name": "Highway conditions",
+      "source": {
+        "section": "Highway conditions",
+        "pdfPages": [
+          37,
+          38
+        ],
+        "printedPages": [
+          37,
+          38
+        ]
+      },
+      "notes": [
+        "Clear roads have normal rates. Minor damage imposes −2 Drive. Major damage also gives −2 Drive and counts as a trail. Severe damage gives −4 Drive and counts as a trail. Destroyed routes count as trackless and rough off-road terrain."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.table.table-2-23-road-conditions",
+      "kind": "table",
+      "name": "Table 2-23 — Road Conditions",
+      "source": {
+        "section": "Table 2-23 — Road Conditions",
+        "pdfPages": [
+          37
+        ],
+        "printedPages": [
+          37
+        ]
+      },
+      "columns": [
+        "road",
+        "aftermath",
+        "generationZero",
+        "darkAges",
+        "newWorld"
+      ],
+      "rows": [
+        {
+          "road": "Interstate",
+          "aftermath": "Clear",
+          "generationZero": "Minor",
+          "darkAges": "Major",
+          "newWorld": "Severe"
+        },
+        {
+          "road": "Federal highway (4 lanes)",
+          "aftermath": "Clear",
+          "generationZero": "Major",
+          "darkAges": "Severe",
+          "newWorld": "Destroyed"
+        },
+        {
+          "road": "Federal highway (2 lanes)",
+          "aftermath": "Minor",
+          "generationZero": "Major",
+          "darkAges": "Severe",
+          "newWorld": "Destroyed"
+        },
+        {
+          "road": "Major road",
+          "aftermath": "Minor",
+          "generationZero": "Severe",
+          "darkAges": "Severe",
+          "newWorld": "Destroyed"
+        },
+        {
+          "road": "Secondary road",
+          "aftermath": "Minor",
+          "generationZero": "Severe",
+          "darkAges": "Destroyed",
+          "newWorld": "Destroyed"
+        },
+        {
+          "road": "Unpaved road",
+          "aftermath": "Severe",
+          "generationZero": "Destroyed",
+          "darkAges": "Destroyed",
+          "newWorld": "Destroyed"
+        }
+      ],
+      "notes": [
+        "Increase damage by one step in a damage zone, two in a destruction zone and three in a devastation zone."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.sidebar-road-realities",
+      "kind": "rule",
+      "name": "Sidebar — Road Realities",
+      "source": {
+        "section": "Sidebar — Road Realities",
+        "pdfPages": [
+          38
+        ],
+        "printedPages": [
+          38
+        ]
+      },
+      "notes": [
+        "Major obstacles, settlements and encounters can reduce travel distances beyond the normal road damage rates."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.rule.horses-in-combat",
+      "kind": "rule",
+      "name": "Horses in combat",
+      "source": {
+        "section": "Horses in combat",
+        "pdfPages": [
+          38
+        ],
+        "printedPages": [
+          38
+        ]
+      },
+      "notes": [
+        "An untrained riding horse requires Ride DC 20 each round as a move action to control. Success leaves a standard action; failure consumes a full-round action. The mount acts on the rider’s initiative and uses its own actions to move. A horse occupies a 10-foot space shared with the rider."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.rule.combat-while-mounted",
+      "kind": "rule",
+      "name": "Combat while mounted",
+      "source": {
+        "section": "Combat while mounted",
+        "pdfPages": [
+          38,
+          39
+        ],
+        "printedPages": [
+          38,
+          39
+        ]
+      },
+      "notes": [
+        "Ride DC 5 as a free action guides with knees. Melee attacks against a creature smaller than the mount gain +1 for higher ground. If the mount moves over 5 feet, only one melee attack is possible. Charging affects rider Defense and a melee attack at the charge’s end. Ranged attacks are allowed after the mount completes movement, at −4 for double move or −8 when running. A ranged full attack and move actions are otherwise permitted."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.rule.mounted-fx-and-falls",
+      "kind": "rule",
+      "name": "Mounted FX and falls",
+      "source": {
+        "section": "Mounted FX and falls",
+        "pdfPages": [
+          39
+        ],
+        "printedPages": [
+          39
+        ]
+      },
+      "notes": [
+        "Use FX normally when the mount moves up to its speed only before or after the effect. When it moves both before and after, make Concentration DC 10 plus spell or power level. On a running mount use the effect when it completes twice its speed with DC 15 plus level. If the mount falls, Ride DC 15 prevents 1d6 damage. An unconscious rider has a 50% chance to remain aboard; otherwise falls for 1d6 damage. An unguided mount avoids combat."
+      ],
+      "effects": []
+    }
+  ]
+}

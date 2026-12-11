@@ -1,0 +1,1732 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "d20_Apocalypse.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Player-facing hazards, mutations and illness, physical PDF 39–55."
+  },
+  "records": [
+    {
+      "id": "apocalypse.rule.acid-rain",
+      "name": "Acid Rain",
+      "kind": "rule",
+      "source": {
+        "section": "Acid Rain",
+        "pdfPages": [
+          39
+        ],
+        "printedPages": [
+          39
+        ]
+      },
+      "notes": [
+        "Requires five Survival ranks to attempt Spot DC 10. Success warns 20 minutes before arrival, plus two minutes per point above the DC. Lasts 3d6 minutes. Exposure deals 1d3−1 damage, minimum zero, in round two and every exposed round thereafter. Ordinary rain cover protects."
+      ],
+      "effects": [],
+      "parameters": {
+        "encounterLevel": 1,
+        "survivalRanks": 5,
+        "spotDC": 10,
+        "warningMinutes": 20,
+        "minutesPerExcess": 2,
+        "durationMinutes": "3d6",
+        "damage": "1d3-1",
+        "damageBeginsRound": 2
+      }
+    },
+    {
+      "id": "apocalypse.rule.fallout-cloud",
+      "name": "Fallout Cloud",
+      "kind": "rule",
+      "source": {
+        "section": "Fallout Cloud",
+        "pdfPages": [
+          39,
+          40
+        ],
+        "printedPages": [
+          39,
+          40
+        ]
+      },
+      "notes": [
+        "Requires five Survival ranks to attempt Spot DC 15. Success warns ten minutes before arrival, plus one minute per point above the DC. Roll for duration, radius, and resulting irradiation using Table 2-24. Use the radiation exposure and sickness rules for affected characters."
+      ],
+      "effects": [],
+      "parameters": {
+        "encounterLevel": 2,
+        "survivalRanks": 5,
+        "spotDC": 15,
+        "warningMinutes": 10,
+        "minutesPerExcess": 1
+      }
+    },
+    {
+      "id": "apocalypse.table.table-2-24-fallout-duration-and-area",
+      "name": "Table 2-24 — Fallout duration and area",
+      "kind": "table",
+      "source": {
+        "section": "Table 2-24 — Fallout duration and area",
+        "pdfPages": [
+          40
+        ],
+        "printedPages": [
+          40
+        ]
+      },
+      "columns": [
+        "roll",
+        "durationRounds",
+        "areaRadius"
+      ],
+      "rows": [
+        {
+          "roll": "01–50",
+          "durationRounds": "1d4",
+          "areaRadius": "250 ft."
+        },
+        {
+          "roll": "51–75",
+          "durationRounds": "2d6",
+          "areaRadius": "½ mile"
+        },
+        {
+          "roll": "76–90",
+          "durationRounds": "3d8",
+          "areaRadius": "1 mile"
+        },
+        {
+          "roll": "91–100",
+          "durationRounds": "4d10",
+          "areaRadius": "5 miles"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "apocalypse.table.table-2-24-fallout-irradiation",
+      "name": "Table 2-24 — Fallout irradiation",
+      "kind": "table",
+      "source": {
+        "section": "Table 2-24 — Fallout irradiation",
+        "pdfPages": [
+          40
+        ],
+        "printedPages": [
+          40
+        ]
+      },
+      "columns": [
+        "durationRounds",
+        "irradiation",
+        "attenuation"
+      ],
+      "rows": [
+        {
+          "durationRounds": "0–10",
+          "irradiation": "light",
+          "attenuation": "1 day"
+        },
+        {
+          "durationRounds": "11–20",
+          "irradiation": "moderate",
+          "attenuation": "1 week"
+        },
+        {
+          "durationRounds": "21+",
+          "irradiation": "severe",
+          "attenuation": "1 month"
+        }
+      ],
+      "notes": [
+        "¹ Attenuation is the time before the affected area drops one degree of irradiation."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.ghost-storm",
+      "name": "Ghost Storm",
+      "kind": "rule",
+      "source": {
+        "section": "Ghost Storm",
+        "pdfPages": [
+          40
+        ],
+        "printedPages": [
+          40
+        ]
+      },
+      "notes": [
+        "Optional supernatural hazard. Spot DC 15 warns 20 minutes ahead plus two minutes per point above DC. Each exposed round requires Fortitude DC 15 or 1d3−1 Constitution damage, minimum zero. Rain cover protects. Lasts 4d6 rounds."
+      ],
+      "effects": [],
+      "parameters": {
+        "encounterLevel": 3,
+        "spotDC": 15,
+        "warningMinutes": 20,
+        "minutesPerExcess": 2,
+        "fortitudeDC": 15,
+        "constitutionDamage": "1d3-1",
+        "durationRounds": "4d6"
+      }
+    },
+    {
+      "id": "apocalypse.rule.joy-buzzer",
+      "name": "Joy Buzzer",
+      "kind": "rule",
+      "source": {
+        "section": "Joy Buzzer",
+        "pdfPages": [
+          40
+        ],
+        "printedPages": [
+          40
+        ]
+      },
+      "notes": [
+        "Spot DC 10 warns ten minutes ahead plus one minute per point above DC. Lasts 2d8 rounds. Each round has a 50% chance of targeting a random exposed or lightly covered creature for 6d6 damage, Reflex DC 15 half. In large areas roll per 100-foot square. Buildings protect. When a vehicle occupant is targeted, the vehicle takes full damage and the occupant takes half."
+      ],
+      "effects": [],
+      "parameters": {
+        "encounterLevel": 4,
+        "spotDC": 10,
+        "warningMinutes": 10,
+        "minutesPerExcess": 1,
+        "durationRounds": "2d8",
+        "strikeChance": 0.5,
+        "damage": "6d6",
+        "reflexDC": 15,
+        "areaSideFeet": 100
+      }
+    },
+    {
+      "id": "apocalypse.rule.sidebar-more-realistic-mutations",
+      "name": "Sidebar — More Realistic Mutations",
+      "kind": "rule",
+      "source": {
+        "section": "Sidebar — More Realistic Mutations",
+        "pdfPages": [
+          40
+        ],
+        "printedPages": [
+          40
+        ]
+      },
+      "notes": [
+        "A grounded campaign can limit player mutations to cosmetic changes or permit plausible beneficial mutations in place of a feat. The printed sidebar describes non-player background outcomes and leaves the choice to the GM."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.rule.fantastic-mutation-rewards-and-templates",
+      "name": "Fantastic mutation rewards and templates",
+      "kind": "rule",
+      "source": {
+        "section": "Fantastic mutation rewards and templates",
+        "pdfPages": [
+          40,
+          41,
+          42
+        ],
+        "printedPages": [
+          40,
+          41,
+          42
+        ]
+      },
+      "notes": [
+        "Use the [Future mutation rules](future-player-mutations.md) and agree on which characters may start mutated or gain mutations in play. As a reward, distribute half the usual Wealth bonus in MP, rounded down as in the example. Players may spend MP, combine it with points from drawbacks, or buy a bonus feat for 5 MP or an ability increase for 10 MP per point. The optional mutation template gives 8 MP per +1 effective level."
+      ],
+      "effects": [],
+      "parameters": {
+        "featCostMP": 5,
+        "abilityPointCostMP": 10,
+        "templateMPPerLevelAdjustment": 8,
+        "rewardWealthFraction": 0.5
+      }
+    },
+    {
+      "id": "apocalypse.table.table-2-25-mutations",
+      "name": "Table 2-25 — Mutations",
+      "kind": "table",
+      "source": {
+        "section": "Table 2-25 — Mutations",
+        "pdfPages": [
+          41
+        ],
+        "printedPages": [
+          41
+        ]
+      },
+      "columns": [
+        "roll",
+        "mutation",
+        "printedTier",
+        "costMP"
+      ],
+      "rows": [
+        {
+          "roll": "01–02",
+          "mutation": "Extra digits",
+          "printedTier": "Cosmetic",
+          "costMP": 0
+        },
+        {
+          "roll": "03–04",
+          "mutation": "Fins",
+          "printedTier": "Cosmetic",
+          "costMP": 0
+        },
+        {
+          "roll": "05–06",
+          "mutation": "Forked tongue",
+          "printedTier": "Cosmetic",
+          "costMP": 0
+        },
+        {
+          "roll": "07–08",
+          "mutation": "Horns",
+          "printedTier": "Cosmetic",
+          "costMP": 0
+        },
+        {
+          "roll": "09–10",
+          "mutation": "Scaly skin",
+          "printedTier": "Cosmetic",
+          "costMP": 0
+        },
+        {
+          "roll": "11–12",
+          "mutation": "Thin fur coat",
+          "printedTier": "Cosmetic",
+          "costMP": 0
+        },
+        {
+          "roll": "13–14",
+          "mutation": "Unnatural eyes",
+          "printedTier": "Cosmetic",
+          "costMP": 0
+        },
+        {
+          "roll": "15–16",
+          "mutation": "Unnatural hair",
+          "printedTier": "Cosmetic",
+          "costMP": 0
+        },
+        {
+          "roll": "17–18",
+          "mutation": "Unnatural skin",
+          "printedTier": "Cosmetic",
+          "costMP": 0
+        },
+        {
+          "roll": "19–20",
+          "mutation": "Unnatural voice",
+          "printedTier": "Cosmetic",
+          "costMP": 0
+        },
+        {
+          "roll": "21–22",
+          "mutation": "Acidic saliva",
+          "printedTier": "Minor",
+          "costMP": 1
+        },
+        {
+          "roll": "23",
+          "mutation": "Adrenaline jolt",
+          "printedTier": "Minor",
+          "costMP": 3
+        },
+        {
+          "roll": "24",
+          "mutation": "Chameleon skin¹",
+          "printedTier": "Minor",
+          "costMP": 1
+        },
+        {
+          "roll": "25–26",
+          "mutation": "Claws",
+          "printedTier": "Minor",
+          "costMP": 1
+        },
+        {
+          "roll": "27",
+          "mutation": "Darkvision",
+          "printedTier": "Minor",
+          "costMP": 3
+        },
+        {
+          "roll": "28",
+          "mutation": "Direction sense¹",
+          "printedTier": "Minor",
+          "costMP": 1
+        },
+        {
+          "roll": "29–30",
+          "mutation": "Energy diffusion",
+          "printedTier": "Minor",
+          "costMP": 2
+        },
+        {
+          "roll": "31–32",
+          "mutation": "Fangs",
+          "printedTier": "Minor",
+          "costMP": 1
+        },
+        {
+          "roll": "33–34",
+          "mutation": "Force barrier",
+          "printedTier": "Minor",
+          "costMP": 3
+        },
+        {
+          "roll": "35–36",
+          "mutation": "Gill",
+          "printedTier": "Minor",
+          "costMP": 2
+        },
+        {
+          "roll": "37–38",
+          "mutation": "Great horns",
+          "printedTier": "Minor",
+          "costMP": 1
+        },
+        {
+          "roll": "39",
+          "mutation": "Hypersensitivity",
+          "printedTier": "Minor",
+          "costMP": 3
+        },
+        {
+          "roll": "40",
+          "mutation": "Leaper",
+          "printedTier": "Minor",
+          "costMP": 1
+        },
+        {
+          "roll": "41",
+          "mutation": "Living furnace¹",
+          "printedTier": "Minor",
+          "costMP": 3
+        },
+        {
+          "roll": "42",
+          "mutation": "Psionic talent, minor¹",
+          "printedTier": "Major",
+          "costMP": 2
+        },
+        {
+          "roll": "43",
+          "mutation": "Radiation resistance¹",
+          "printedTier": "Minor",
+          "costMP": 3
+        },
+        {
+          "roll": "44",
+          "mutation": "Scaly armor",
+          "printedTier": "Minor",
+          "costMP": 3
+        },
+        {
+          "roll": "45–46",
+          "mutation": "Scent",
+          "printedTier": "Minor",
+          "costMP": 2
+        },
+        {
+          "roll": "47–48",
+          "mutation": "Second wind",
+          "printedTier": "Minor",
+          "costMP": 2
+        },
+        {
+          "roll": "49–50",
+          "mutation": "Smokescreen",
+          "printedTier": "Minor",
+          "costMP": 1
+        },
+        {
+          "roll": "51",
+          "mutation": "Tail",
+          "printedTier": "Minor",
+          "costMP": 1
+        },
+        {
+          "roll": "52",
+          "mutation": "Thick fur coat",
+          "printedTier": "Minor",
+          "costMP": 1
+        },
+        {
+          "roll": "53",
+          "mutation": "Thick hide¹",
+          "printedTier": "Major",
+          "costMP": 3
+        },
+        {
+          "roll": "54",
+          "mutation": "Trip attack¹",
+          "printedTier": "Minor",
+          "costMP": 3
+        },
+        {
+          "roll": "55–56",
+          "mutation": "Ultra immune system",
+          "printedTier": "Minor",
+          "costMP": 2
+        },
+        {
+          "roll": "57",
+          "mutation": "Wall crawler",
+          "printedTier": "Minor",
+          "costMP": 2
+        },
+        {
+          "roll": "58",
+          "mutation": "Webbed digits",
+          "printedTier": "Minor",
+          "costMP": 1
+        },
+        {
+          "roll": "59",
+          "mutation": "Adaptive body¹",
+          "printedTier": "Major",
+          "costMP": 6
+        },
+        {
+          "roll": "60",
+          "mutation": "Blindsight¹",
+          "printedTier": "Major",
+          "costMP": 5
+        },
+        {
+          "roll": "61",
+          "mutation": "Danger sense¹",
+          "printedTier": "Major",
+          "costMP": 6
+        },
+        {
+          "roll": "62",
+          "mutation": "Dual brains¹",
+          "printedTier": "Major",
+          "costMP": 5
+        },
+        {
+          "roll": "64",
+          "mutation": "Echolocator",
+          "printedTier": "Major",
+          "costMP": 5
+        },
+        {
+          "roll": "64",
+          "mutation": "Elasticity",
+          "printedTier": "Major",
+          "costMP": 5
+        },
+        {
+          "roll": "65–66",
+          "mutation": "Energy absorption",
+          "printedTier": "Major",
+          "costMP": 4
+        },
+        {
+          "roll": "67–68",
+          "mutation": "Enlarged form",
+          "printedTier": "Major",
+          "costMP": 6
+        },
+        {
+          "roll": "69–70",
+          "mutation": "Exoskeleton",
+          "printedTier": "Major",
+          "costMP": 5
+        },
+        {
+          "roll": "71",
+          "mutation": "Extra arms",
+          "printedTier": "Major",
+          "costMP": 6
+        },
+        {
+          "roll": "72–73",
+          "mutation": "Gazing eye",
+          "printedTier": "Major",
+          "costMP": 4
+        },
+        {
+          "roll": "74",
+          "mutation": "Pheromone attraction",
+          "printedTier": "Major",
+          "costMP": 6
+        },
+        {
+          "roll": "75",
+          "mutation": "Plant traits¹",
+          "printedTier": "Major",
+          "costMP": 5
+        },
+        {
+          "roll": "76",
+          "mutation": "Prehensile tail",
+          "printedTier": "Major",
+          "costMP": 4
+        },
+        {
+          "roll": "77",
+          "mutation": "Prickly pear",
+          "printedTier": "Major",
+          "costMP": 4
+        },
+        {
+          "roll": "78–79",
+          "mutation": "Psionic talent, major¹",
+          "printedTier": "Major",
+          "costMP": 6
+        },
+        {
+          "roll": "80",
+          "mutation": "Psionic talent, moderate¹",
+          "printedTier": "Major",
+          "costMP": 4
+        },
+        {
+          "roll": "81",
+          "mutation": "Quadruped¹",
+          "printedTier": "Major",
+          "costMP": 4
+        },
+        {
+          "roll": "82",
+          "mutation": "Radioactive",
+          "printedTier": "Major",
+          "costMP": 5
+        },
+        {
+          "roll": "83",
+          "mutation": "Shocker¹",
+          "printedTier": "Major",
+          "costMP": 4
+        },
+        {
+          "roll": "84",
+          "mutation": "Skeletal reinforcement",
+          "printedTier": "Major",
+          "costMP": 5
+        },
+        {
+          "roll": "85–86",
+          "mutation": "Stinger",
+          "printedTier": "Major",
+          "costMP": 4
+        },
+        {
+          "roll": "87–88",
+          "mutation": "Telekinetic mind",
+          "printedTier": "Major",
+          "costMP": 5
+        },
+        {
+          "roll": "89–90",
+          "mutation": "Telepathy",
+          "printedTier": "Major",
+          "costMP": 5
+        },
+        {
+          "roll": "91–92",
+          "mutation": "Tentacle",
+          "printedTier": "Major",
+          "costMP": 6
+        },
+        {
+          "roll": "93",
+          "mutation": "Venomous bite",
+          "printedTier": "Major",
+          "costMP": 4
+        },
+        {
+          "roll": "94",
+          "mutation": "Very thick hide¹",
+          "printedTier": "Major",
+          "costMP": 6
+        },
+        {
+          "roll": "95–96",
+          "mutation": "Vexing voice",
+          "printedTier": "Major",
+          "costMP": 4
+        },
+        {
+          "roll": "97–98",
+          "mutation": "Wings",
+          "printedTier": "Major",
+          "costMP": 6
+        },
+        {
+          "roll": "99–100",
+          "mutation": "X-Ray vision",
+          "printedTier": "Major",
+          "costMP": 6
+        }
+      ],
+      "notes": [
+        "¹ Indicates an entry marked as new in this chapter. The printed list assigns both Echolocator and Elasticity to 64, leaving 63 unassigned. It labels Minor Psionic Talent and Thick Hide as Major even though their descriptions say Minor. It marks Trip Attack but provides no matching description."
+      ]
+    },
+    {
+      "id": "apocalypse.table.table-2-26-drawbacks",
+      "name": "Table 2-26 — Drawbacks",
+      "kind": "table",
+      "source": {
+        "section": "Table 2-26 — Drawbacks",
+        "pdfPages": [
+          42
+        ],
+        "printedPages": [
+          42
+        ]
+      },
+      "columns": [
+        "roll",
+        "drawback",
+        "valueMP"
+      ],
+      "rows": [
+        {
+          "roll": "01–03",
+          "drawback": "Ability decay",
+          "valueMP": 4
+        },
+        {
+          "roll": "04–05",
+          "drawback": "Achilles heel¹",
+          "valueMP": 2
+        },
+        {
+          "roll": "06–10",
+          "drawback": "Blood hunger",
+          "valueMP": 1
+        },
+        {
+          "roll": "11–15",
+          "drawback": "Brittle bones",
+          "valueMP": 4
+        },
+        {
+          "roll": "16–20",
+          "drawback": "Combat fear",
+          "valueMP": 4
+        },
+        {
+          "roll": "21–25",
+          "drawback": "Cybernetic dependency",
+          "valueMP": 6
+        },
+        {
+          "roll": "26–30",
+          "drawback": "Festering sores",
+          "valueMP": 2
+        },
+        {
+          "roll": "31–35",
+          "drawback": "Frailty",
+          "valueMP": 3
+        },
+        {
+          "roll": "36–40",
+          "drawback": "Heat/cold susceptibility",
+          "valueMP": 1
+        },
+        {
+          "roll": "41–45",
+          "drawback": "Lethargy",
+          "valueMP": 2
+        },
+        {
+          "roll": "46–50",
+          "drawback": "Light sensitivity",
+          "valueMP": 1
+        },
+        {
+          "roll": "51–55",
+          "drawback": "Lost arm",
+          "valueMP": 3
+        },
+        {
+          "roll": "56–58",
+          "drawback": "Mindslave",
+          "valueMP": 2
+        },
+        {
+          "roll": "59–60",
+          "drawback": "Monocular vision¹",
+          "valueMP": 2
+        },
+        {
+          "roll": "61–65",
+          "drawback": "Neutrad dependency",
+          "valueMP": 5
+        },
+        {
+          "roll": "66–70",
+          "drawback": "Pheromone repulsion",
+          "valueMP": 1
+        },
+        {
+          "roll": "71–75",
+          "drawback": "Poisonous blood",
+          "valueMP": 6
+        },
+        {
+          "roll": "76–79",
+          "drawback": "Rapid aging",
+          "valueMP": 2
+        },
+        {
+          "roll": "80–85",
+          "drawback": "Reduced speed",
+          "valueMP": 3
+        },
+        {
+          "roll": "86–90",
+          "drawback": "Thin skin",
+          "valueMP": 5
+        },
+        {
+          "roll": "91–95",
+          "drawback": "Ultraviolet allergy",
+          "valueMP": 3
+        },
+        {
+          "roll": "96–100",
+          "drawback": "Weak immune system",
+          "valueMP": 1
+        }
+      ],
+      "notes": [
+        "¹ Indicates a drawback described in this chapter."
+      ]
+    },
+    {
+      "id": "apocalypse.trait.achilles-heel",
+      "name": "Achilles Heel",
+      "kind": "trait",
+      "source": {
+        "section": "Achilles Heel",
+        "pdfPages": [
+          42
+        ],
+        "printedPages": [
+          42
+        ]
+      },
+      "notes": [
+        "Drawback, 2 MP gained. Attacks confirming a critical against this character gain +4 circumstance. Characters immune to critical hits cannot select it."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "incomingAttack.confirmCritical",
+          "value": 4,
+          "bonusType": "circumstance"
+        },
+        {
+          "op": "add",
+          "target": "character.mutationPoints",
+          "value": 2,
+          "when": "selected"
+        }
+      ],
+      "parameters": {
+        "valueMP": 2,
+        "tier": "Drawback"
+      }
+    },
+    {
+      "id": "apocalypse.trait.adaptive-body",
+      "name": "Adaptive Body",
+      "kind": "trait",
+      "source": {
+        "section": "Adaptive Body",
+        "pdfPages": [
+          43
+        ],
+        "printedPages": [
+          43
+        ]
+      },
+      "notes": [
+        "Major, 6 MP cost. Choose DR 2/ballistic, /bludgeoning, /piercing or /slashing. As a free action at turn start, change the type until the next turn starts."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "character.mutationPoints",
+          "value": -6,
+          "when": "selected"
+        }
+      ],
+      "parameters": {
+        "costMP": 6,
+        "tier": "Major"
+      }
+    },
+    {
+      "id": "apocalypse.trait.blindsight",
+      "name": "Blindsight",
+      "kind": "trait",
+      "source": {
+        "section": "Blindsight",
+        "pdfPages": [
+          43
+        ],
+        "printedPages": [
+          43
+        ]
+      },
+      "notes": [
+        "Major, 5 MP cost. Gain blindsight to 15 feet."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "sense.blindsightFeet",
+          "value": 15
+        },
+        {
+          "op": "add",
+          "target": "character.mutationPoints",
+          "value": -5,
+          "when": "selected"
+        }
+      ],
+      "parameters": {
+        "costMP": 5,
+        "tier": "Major"
+      }
+    },
+    {
+      "id": "apocalypse.trait.chameleon-skin",
+      "name": "Chameleon Skin",
+      "kind": "trait",
+      "source": {
+        "section": "Chameleon Skin",
+        "pdfPages": [
+          43
+        ],
+        "printedPages": [
+          43
+        ]
+      },
+      "notes": [
+        "Minor, 1 MP cost. Gain +4 mutation Hide, reduced to +2 while wearing clothes or armor."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.hide",
+          "value": 4,
+          "when": "unclothed and unarmored",
+          "bonusType": "mutation"
+        },
+        {
+          "op": "add",
+          "target": "skill.hide",
+          "value": 2,
+          "when": "wearing clothing or armor",
+          "bonusType": "mutation"
+        },
+        {
+          "op": "add",
+          "target": "character.mutationPoints",
+          "value": -1,
+          "when": "selected"
+        }
+      ],
+      "parameters": {
+        "costMP": 1,
+        "tier": "Minor"
+      }
+    },
+    {
+      "id": "apocalypse.trait.danger-sense",
+      "name": "Danger Sense",
+      "kind": "trait",
+      "source": {
+        "section": "Danger Sense",
+        "pdfPages": [
+          43
+        ],
+        "printedPages": [
+          43
+        ]
+      },
+      "notes": [
+        "Major, 6 MP cost. When surprised at combat start, Wisdom DC 10 allows action in the surprise round."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "character.mutationPoints",
+          "value": -6,
+          "when": "selected"
+        }
+      ],
+      "parameters": {
+        "costMP": 6,
+        "tier": "Major"
+      }
+    },
+    {
+      "id": "apocalypse.trait.direction-sense",
+      "name": "Direction Sense",
+      "kind": "trait",
+      "source": {
+        "section": "Direction Sense",
+        "pdfPages": [
+          43
+        ],
+        "printedPages": [
+          43
+        ]
+      },
+      "notes": [
+        "Minor, 1 MP cost. An awake character knows true north."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "character.mutationPoints",
+          "value": -1,
+          "when": "selected"
+        }
+      ],
+      "parameters": {
+        "costMP": 1,
+        "tier": "Minor"
+      }
+    },
+    {
+      "id": "apocalypse.trait.dual-brains",
+      "name": "Dual Brains",
+      "kind": "trait",
+      "source": {
+        "section": "Dual Brains",
+        "pdfPages": [
+          43
+        ],
+        "printedPages": [
+          43
+        ]
+      },
+      "notes": [
+        "Major, 5 MP cost. Roll twice for every Will save and take the higher roll. Reduce two-weapon fighting penalties by one."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "combat.twoWeaponPenalty",
+          "value": 1
+        },
+        {
+          "op": "add",
+          "target": "character.mutationPoints",
+          "value": -5,
+          "when": "selected"
+        }
+      ],
+      "parameters": {
+        "costMP": 5,
+        "tier": "Major"
+      }
+    },
+    {
+      "id": "apocalypse.trait.living-furnace",
+      "name": "Living Furnace",
+      "kind": "trait",
+      "source": {
+        "section": "Living Furnace",
+        "pdfPages": [
+          43
+        ],
+        "printedPages": [
+          43
+        ]
+      },
+      "notes": [
+        "Minor, 3 MP cost. Successful unarmed or natural attacks deal +1 fire. A free action three times per day increases the extra damage to 2d6. Gain +4 mutation Fortitude against extreme heat, without fire resistance."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "save.fortitude",
+          "value": 4,
+          "when": "against extreme heat",
+          "bonusType": "mutation"
+        },
+        {
+          "op": "add",
+          "target": "character.mutationPoints",
+          "value": -3,
+          "when": "selected"
+        }
+      ],
+      "parameters": {
+        "costMP": 3,
+        "tier": "Minor"
+      }
+    },
+    {
+      "id": "apocalypse.trait.monocular-vision",
+      "name": "Monocular Vision",
+      "kind": "trait",
+      "source": {
+        "section": "Monocular Vision",
+        "pdfPages": [
+          43
+        ],
+        "printedPages": [
+          43
+        ]
+      },
+      "notes": [
+        "Drawback, 2 MP gained. Halve all range increments, including those for Spot."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "range.incrementMultiplier",
+          "value": 0.5
+        },
+        {
+          "op": "add",
+          "target": "character.mutationPoints",
+          "value": 2,
+          "when": "selected"
+        }
+      ],
+      "parameters": {
+        "valueMP": 2,
+        "tier": "Drawback"
+      }
+    },
+    {
+      "id": "apocalypse.trait.plant-traits",
+      "name": "Plant Traits",
+      "kind": "trait",
+      "source": {
+        "section": "Plant Traits",
+        "pdfPages": [
+          43
+        ],
+        "printedPages": [
+          43
+        ]
+      },
+      "notes": [
+        "Major, 5 MP cost. Gain low-light vision and +2 mutation to saves against sleep, paralysis, stunning and mind-influencing effects."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "save",
+          "value": 2,
+          "when": "against sleep, paralysis, stunning or mind-influencing effects",
+          "bonusType": "mutation"
+        },
+        {
+          "op": "add",
+          "target": "character.mutationPoints",
+          "value": -5,
+          "when": "selected"
+        }
+      ],
+      "parameters": {
+        "costMP": 5,
+        "tier": "Major"
+      }
+    },
+    {
+      "id": "apocalypse.trait.psionic-talent-major",
+      "name": "Psionic Talent, Major",
+      "kind": "trait",
+      "source": {
+        "section": "Psionic Talent, Major",
+        "pdfPages": [
+          43
+        ],
+        "printedPages": [
+          43
+        ]
+      },
+      "notes": [
+        "Major, 6 MP cost. Choose a level-two power, once per day at no power point cost. Manifester level is half character level. Repeat for an extra use or different power."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "character.mutationPoints",
+          "value": -6,
+          "when": "selected"
+        }
+      ],
+      "parameters": {
+        "costMP": 6,
+        "tier": "Major"
+      }
+    },
+    {
+      "id": "apocalypse.trait.psionic-talent-minor",
+      "name": "Psionic Talent, Minor",
+      "kind": "trait",
+      "source": {
+        "section": "Psionic Talent, Minor",
+        "pdfPages": [
+          43
+        ],
+        "printedPages": [
+          43
+        ]
+      },
+      "notes": [
+        "Minor, 2 MP cost. Choose a level-zero power, three times per day at no power point cost. Manifester level is half character level. Repeat for extra uses or a different power."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "character.mutationPoints",
+          "value": -2,
+          "when": "selected"
+        }
+      ],
+      "parameters": {
+        "costMP": 2,
+        "tier": "Minor"
+      }
+    },
+    {
+      "id": "apocalypse.trait.psionic-talent-moderate",
+      "name": "Psionic Talent, Moderate",
+      "kind": "trait",
+      "source": {
+        "section": "Psionic Talent, Moderate",
+        "pdfPages": [
+          43,
+          44
+        ],
+        "printedPages": [
+          43,
+          44
+        ]
+      },
+      "notes": [
+        "Major, 4 MP cost. Choose a level-one power, three times per day at no power point cost. Manifester level is half character level. Repeat for extra uses or a different power."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "character.mutationPoints",
+          "value": -4,
+          "when": "selected"
+        }
+      ],
+      "parameters": {
+        "costMP": 4,
+        "tier": "Major"
+      }
+    },
+    {
+      "id": "apocalypse.trait.quadruped",
+      "name": "Quadruped",
+      "kind": "trait",
+      "source": {
+        "section": "Quadruped",
+        "pdfPages": [
+          44
+        ],
+        "printedPages": [
+          44
+        ]
+      },
+      "notes": [
+        "Major, 4 MP cost. Gain +10 feet base land speed while moving on all fours. Hands must be free to run on all fours."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "speed.landFeet",
+          "value": 10,
+          "when": "moving on all fours"
+        },
+        {
+          "op": "add",
+          "target": "character.mutationPoints",
+          "value": -4,
+          "when": "selected"
+        }
+      ],
+      "parameters": {
+        "costMP": 4,
+        "tier": "Major"
+      }
+    },
+    {
+      "id": "apocalypse.trait.radiation-resistance",
+      "name": "Radiation Resistance",
+      "kind": "trait",
+      "source": {
+        "section": "Radiation Resistance",
+        "pdfPages": [
+          44
+        ],
+        "printedPages": [
+          44
+        ]
+      },
+      "notes": [
+        "Minor, 3 MP cost. Treat radiation as two exposure degrees lower. Mild and low exposure have no effect."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "radiation.exposureDegree",
+          "value": -2
+        },
+        {
+          "op": "add",
+          "target": "character.mutationPoints",
+          "value": -3,
+          "when": "selected"
+        }
+      ],
+      "parameters": {
+        "costMP": 3,
+        "tier": "Minor"
+      }
+    },
+    {
+      "id": "apocalypse.trait.shocker",
+      "name": "Shocker",
+      "kind": "trait",
+      "source": {
+        "section": "Shocker",
+        "pdfPages": [
+          44
+        ],
+        "printedPages": [
+          44
+        ]
+      },
+      "notes": [
+        "Major, 4 MP cost. Once per day as a standard action, make a 30-foot by 5-foot or 15-foot by 10-foot electricity line dealing 5d6. Reflex DC 10 + character level + Charisma modifier halves damage. Barriers stop the line unless the damage breaks them. This grants no electricity resistance."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "character.mutationPoints",
+          "value": -4,
+          "when": "selected"
+        }
+      ],
+      "parameters": {
+        "costMP": 4,
+        "tier": "Major"
+      }
+    },
+    {
+      "id": "apocalypse.trait.thick-hide",
+      "name": "Thick Hide",
+      "kind": "trait",
+      "source": {
+        "section": "Thick Hide",
+        "pdfPages": [
+          44
+        ],
+        "printedPages": [
+          44
+        ]
+      },
+      "notes": [
+        "Minor, 3 MP cost. Gain +2 natural armor Defense. Incompatible with thin skin, very or extremely thick hide, and scaly armor."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.naturalArmor",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "character.mutationPoints",
+          "value": -3,
+          "when": "selected"
+        }
+      ],
+      "parameters": {
+        "costMP": 3,
+        "tier": "Minor"
+      }
+    },
+    {
+      "id": "apocalypse.trait.very-thick-hide",
+      "name": "Very Thick Hide",
+      "kind": "trait",
+      "source": {
+        "section": "Very Thick Hide",
+        "pdfPages": [
+          44
+        ],
+        "printedPages": [
+          44
+        ]
+      },
+      "notes": [
+        "Major, 6 MP cost. Gain +4 natural armor Defense. Incompatible with thin skin, thick or extremely thick hide, and scaly armor."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "defense.naturalArmor",
+          "value": 4
+        },
+        {
+          "op": "add",
+          "target": "character.mutationPoints",
+          "value": -6,
+          "when": "selected"
+        }
+      ],
+      "parameters": {
+        "costMP": 6,
+        "tier": "Major"
+      }
+    },
+    {
+      "id": "apocalypse.rule.virulence",
+      "name": "Virulence",
+      "kind": "rule",
+      "source": {
+        "section": "Virulence",
+        "pdfPages": [
+          53,
+          54
+        ],
+        "printedPages": [
+          53,
+          54
+        ]
+      },
+      "notes": [
+        "Use these fictional game conditions after the GM establishes exposure. Make the listed Fortitude save and apply the printed dice and conditions after incubation. Recover after two consecutive successful daily saves and gain immunity to the original form. The chapter supplies a carrier rule for marked conditions. When the initial save succeeds by five or fewer, apply the listed carrier duration after incubation."
+      ],
+      "effects": [],
+      "parameters": {
+        "recoveryConsecutiveDailySaves": 2,
+        "carrierSuccessMarginMax": 5
+      }
+    },
+    {
+      "id": "apocalypse.rule.sidebar-superviruses-in-play",
+      "name": "Sidebar — Superviruses in Play",
+      "kind": "rule",
+      "source": {
+        "section": "Sidebar — Superviruses in Play",
+        "pdfPages": [
+          54
+        ],
+        "printedPages": [
+          54
+        ]
+      },
+      "notes": [
+        "Use illness as a story obstacle with warning and opportunities to counter it, such as a time-limited search for an in-game remedy."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.condition.brain-blast",
+      "name": "Brain Blast",
+      "kind": "condition",
+      "source": {
+        "section": "Brain Blast",
+        "pdfPages": [
+          54
+        ],
+        "printedPages": [
+          54
+        ]
+      },
+      "notes": [
+        "Fortitude DC 22. Incubation 1d4 days. Carrier duration 1d6 days. Every 1d8 hours, roll on the psionic power table. Manifest at level 10 with no point cost and take 1d6 Intelligence drain. Intelligence zero puts the character in a coma."
+      ],
+      "effects": [],
+      "parameters": {
+        "fortitudeDC": 22,
+        "incubation": "1d4 days",
+        "carrierDuration": "1d6 days"
+      }
+    },
+    {
+      "id": "apocalypse.condition.ebola-game-profile",
+      "name": "Ebola game profile",
+      "kind": "condition",
+      "source": {
+        "section": "Ebola game profile",
+        "pdfPages": [
+          54
+        ],
+        "printedPages": [
+          54
+        ]
+      },
+      "notes": [
+        "Fortitude DC 21. Incubation 2d10 days. Carrier duration 2d4 days. Shaken for 24 hours. Thereafter nauseated and 2d4 Constitution damage each day until recovery or death."
+      ],
+      "effects": [],
+      "parameters": {
+        "fortitudeDC": 21,
+        "incubation": "2d10 days",
+        "carrierDuration": "2d4 days"
+      }
+    },
+    {
+      "id": "apocalypse.condition.the-rot",
+      "name": "The Rot",
+      "kind": "condition",
+      "source": {
+        "section": "The Rot",
+        "pdfPages": [
+          54,
+          55
+        ],
+        "printedPages": [
+          54,
+          55
+        ]
+      },
+      "notes": [
+        "Fortitude DC 19. Incubation 1d4 days. Carrier duration none. Shaken and 1d6 Constitution damage per day."
+      ],
+      "effects": [],
+      "parameters": {
+        "fortitudeDC": 19,
+        "incubation": "1d4 days",
+        "carrierDuration": null
+      }
+    },
+    {
+      "id": "apocalypse.condition.lassa-fever-game-profile",
+      "name": "Lassa Fever game profile",
+      "kind": "condition",
+      "source": {
+        "section": "Lassa Fever game profile",
+        "pdfPages": [
+          55
+        ],
+        "printedPages": [
+          55
+        ]
+      },
+      "notes": [
+        "Fortitude DC 25. Incubation 2d10 days. Carrier duration none. Nauseated and 1d3 Strength drain per day. At Strength zero, Constitution drain begins. The source does not give a distinct Constitution drain amount."
+      ],
+      "effects": [],
+      "parameters": {
+        "fortitudeDC": 25,
+        "incubation": "2d10 days",
+        "carrierDuration": null
+      }
+    },
+    {
+      "id": "apocalypse.condition.miry-virus",
+      "name": "Miry Virus",
+      "kind": "condition",
+      "source": {
+        "section": "Miry Virus",
+        "pdfPages": [
+          55
+        ],
+        "printedPages": [
+          55
+        ]
+      },
+      "notes": [
+        "Fortitude DC 5 + character age. Incubation 1d4 days. Carrier duration 2d10 days. One point of Intelligence drain per day. Intelligence zero puts the character in a coma."
+      ],
+      "effects": [],
+      "parameters": {
+        "fortitudeDC": "5 + character age",
+        "incubation": "1d4 days",
+        "carrierDuration": "2d10 days"
+      }
+    },
+    {
+      "id": "apocalypse.condition.smallpox-game-profile",
+      "name": "Smallpox game profile",
+      "kind": "condition",
+      "source": {
+        "section": "Smallpox game profile",
+        "pdfPages": [
+          55
+        ],
+        "printedPages": [
+          55
+        ]
+      },
+      "notes": [
+        "Fortitude DC 20. Incubation 2d8 days. Carrier duration 2d6 days. 1d3 Constitution damage per day for 4d4 days. Survivors then recover."
+      ],
+      "effects": [],
+      "parameters": {
+        "fortitudeDC": 20,
+        "incubation": "2d8 days",
+        "carrierDuration": "2d6 days"
+      }
+    },
+    {
+      "id": "apocalypse.condition.super-flu",
+      "name": "Super Flu",
+      "kind": "condition",
+      "source": {
+        "section": "Super Flu",
+        "pdfPages": [
+          55
+        ],
+        "printedPages": [
+          55
+        ]
+      },
+      "notes": [
+        "Fortitude DC 24. Incubation 2 days. Carrier duration 1d6 days. Exhausted, without improvement from rest, and 1d4 Constitution damage per day."
+      ],
+      "effects": [],
+      "parameters": {
+        "fortitudeDC": 24,
+        "incubation": "2 days",
+        "carrierDuration": "1d6 days"
+      }
+    },
+    {
+      "id": "apocalypse.table.brain-blast-psionic-powers",
+      "name": "Brain Blast — Psionic powers",
+      "kind": "table",
+      "source": {
+        "section": "Brain Blast — Psionic powers",
+        "pdfPages": [
+          54
+        ],
+        "printedPages": [
+          54
+        ]
+      },
+      "columns": [
+        "roll",
+        "power"
+      ],
+      "rows": [
+        {
+          "roll": "01–15",
+          "power": "Lightning strike"
+        },
+        {
+          "roll": "16–35",
+          "power": "Concussion"
+        },
+        {
+          "roll": "36–50",
+          "power": "Levitate"
+        },
+        {
+          "roll": "51–70",
+          "power": "Mind darts"
+        },
+        {
+          "roll": "71–85",
+          "power": "Fire bolt"
+        },
+        {
+          "roll": "86–100",
+          "power": "Brain lock"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "apocalypse.rule.secondary-infections",
+      "name": "Secondary infections",
+      "kind": "rule",
+      "source": {
+        "section": "Secondary infections",
+        "pdfPages": [
+          55
+        ],
+        "printedPages": [
+          55
+        ]
+      },
+      "notes": [
+        "Characters immune to the original form get +5 to Fortitude saves against the secondary form. Characters without immunity use the original form’s effects."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "save.fortitude",
+          "value": 5,
+          "when": "immune to the primary form and resisting a secondary infection"
+        }
+      ]
+    },
+    {
+      "id": "apocalypse.table.table-2-27-supervirus-secondary-infections",
+      "name": "Table 2-27 — Supervirus Secondary Infections",
+      "kind": "table",
+      "source": {
+        "section": "Table 2-27 — Supervirus Secondary Infections",
+        "pdfPages": [
+          55
+        ],
+        "printedPages": [
+          55
+        ]
+      },
+      "columns": [
+        "roll",
+        "effect",
+        "gameRules"
+      ],
+      "rows": [
+        {
+          "roll": "01–20",
+          "effect": "Blindness",
+          "gameRules": "Blinded for 1d4 days."
+        },
+        {
+          "roll": "21–40",
+          "effect": "Chills",
+          "gameRules": "1d4 each Strength, Constitution and Wisdom damage. Fatigued for 1d4 days without relief from rest."
+        },
+        {
+          "roll": "41–60",
+          "effect": "Hemophilia",
+          "gameRules": "For 1d10 days, each wound adds 1 cumulative HP loss per round. Treat Injury DC 15 stops one wound; healing FX stops all bleeding."
+        },
+        {
+          "roll": "61–80",
+          "effect": "Lesions",
+          "gameRules": "For 1d6 days, shaken when wearing restrictive clothes or armor. Successful attacks against the character deal +1 damage."
+        },
+        {
+          "roll": "81–100",
+          "effect": "Vomiting",
+          "gameRules": "Nauseated for 2d4 days."
+        }
+      ],
+      "notes": []
+    }
+  ]
+}

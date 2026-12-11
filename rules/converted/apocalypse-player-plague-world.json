@@ -1,0 +1,1139 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "d20_Apocalypse.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Plague World, physical PDF 86–96. Includes campaign variants, faction and bunker options, fictional encounter effects on heroes, and the Evolutionary."
+  },
+  "records": [
+    {
+      "id": "apocalypse.rule.plague-world-setting",
+      "kind": "rule",
+      "name": "Plague World campaign choices",
+      "source": {
+        "section": "Plague World campaign choices",
+        "pdfPages": [
+          86,
+          87,
+          88,
+          89
+        ],
+        "printedPages": [
+          86,
+          87,
+          88,
+          89
+        ]
+      },
+      "notes": [
+        "Plague World takes place in the New World era after the collapse of human and alien civilization. A party can play Rip Van sleepers, local survivors or a mix. Sleepers may start with prewar training and equipment; supplies are hard to replenish. Barter normally reaches PL 4 and prewar salvage generally reaches PL 5. Rare PL 6–7 technology can be introduced at the GM’s discretion. Use the Apocalypse rules except the page 39 environmental hazards section. Radioactive areas can occur but are not pervasive. Magic is unavailable; psionic mutations are rare and psionic classes are allowed."
+      ],
+      "effects": [],
+      "campaign": "plague-world",
+      "era": "New World",
+      "commonBarterProgressLevel": 4,
+      "prewarSalvageProgressLevel": 5,
+      "exceptionalProgressLevels": [
+        6,
+        7
+      ],
+      "environmentalHazardsVariant": false,
+      "magicAllowed": false,
+      "psionicClassesAllowed": true
+    },
+    {
+      "id": "apocalypse.rule.plague-world-department-7",
+      "kind": "rule",
+      "name": "Rip Van origin and Department-7",
+      "source": {
+        "section": "Rip Van origin and Department-7",
+        "pdfPages": [
+          88
+        ],
+        "printedPages": [
+          88
+        ]
+      },
+      "notes": [
+        "Department-7 organized Rip Van teams to awaken and help recover civilization. Heroes can awaken unaware of the agency’s role. Local heroes can join as scouts or guides. Other bunkers may still contain food, fuel, or equipment."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.reference.adeptus-dei",
+      "kind": "reference",
+      "name": "Adeptus Dei",
+      "source": {
+        "section": "Adeptus Dei",
+        "pdfPages": [
+          89,
+          90
+        ],
+        "printedPages": [
+          89,
+          90
+        ]
+      },
+      "campaign": "plague-world",
+      "agenda": "Preserve knowledge and seek cooperation between humans and spanthi.",
+      "organization": "Pseudo-religious brotherhood",
+      "symbol": "the Vitruvian Man",
+      "commonAllegiance": "independent explorers",
+      "notes": [
+        "Recoverable artifacts can be sold at the Cathedral of Science. The order accepts different faiths."
+      ]
+    },
+    {
+      "id": "apocalypse.reference.the-kin",
+      "kind": "reference",
+      "name": "The Kin",
+      "source": {
+        "section": "The Kin",
+        "pdfPages": [
+          90,
+          91
+        ],
+        "printedPages": [
+          90,
+          91
+        ]
+      },
+      "campaign": "plague-world",
+      "agenda": "Amass resources and favor mutant family members.",
+      "organization": "Familial clan",
+      "symbol": "two crossed hand axes",
+      "commonAllegiance": "Tyrannis",
+      "notes": [
+        "Its villages largely reject modern technology and are hostile to outsiders."
+      ]
+    },
+    {
+      "id": "apocalypse.reference.tyrannis",
+      "kind": "reference",
+      "name": "Tyrannis",
+      "source": {
+        "section": "Tyrannis",
+        "pdfPages": [
+          91
+        ],
+        "printedPages": [
+          91
+        ]
+      },
+      "campaign": "plague-world",
+      "agenda": "Build an empire with reclaimed equipment and eliminate the spanthi.",
+      "organization": "Feudal kingdom",
+      "symbol": "a crown",
+      "commonAllegiance": "The Kin",
+      "notes": [
+        "An imperial remnant centered around former Charleston, West Virginia."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.plague-world-reaver-poison",
+      "kind": "rule",
+      "name": "Spanthi reaver bite — character exposure",
+      "source": {
+        "section": "Spanthi reaver bite — character exposure",
+        "pdfPages": [
+          91
+        ],
+        "printedPages": [
+          91
+        ]
+      },
+      "notes": [
+        "A character damaged by a reaver bite makes Fortitude DC 15. Initial failure deals 1d8 Strength damage and 2d6 Dexterity damage. Secondary failure causes paralysis for 2d4 minutes. This is a fictional encounter effect."
+      ],
+      "effects": [],
+      "fortitudeDC": 15,
+      "initialDamage": {
+        "strength": "1d8",
+        "dexterity": "2d6"
+      },
+      "secondaryParalysisMinutes": "2d4"
+    },
+    {
+      "id": "apocalypse.rule.plague-world-rip-van-chamber",
+      "kind": "rule",
+      "name": "Cryogenic chamber",
+      "source": {
+        "section": "Cryogenic chamber",
+        "pdfPages": [
+          93,
+          94
+        ],
+        "printedPages": [
+          93,
+          94
+        ]
+      },
+      "notes": [
+        "The default starting bunker has been looted outside the sealed chamber. The chamber has eight cold-sleep modules, each of which indefinitely supports one Medium or smaller creature. Map scale is 5 feet per square. The GM may leave other equipment or clues to another cache."
+      ],
+      "effects": [],
+      "modules": 8,
+      "maximumOccupantSize": "Medium",
+      "mapFeetPerSquare": 5
+    },
+    {
+      "id": "apocalypse.rule.plague-world-rip-van-lockers",
+      "kind": "rule",
+      "name": "Rip Van footlockers",
+      "source": {
+        "section": "Rip Van footlockers",
+        "pdfPages": [
+          93
+        ],
+        "printedPages": [
+          93
+        ]
+      },
+      "notes": [
+        "Each of eight footlockers has a Glock-17, one spare magazine and 34 rounds, fatigues, tool belt, fatigue jacket, parka, multipurpose tool and personal items. Four have a Mossberg shotgun, 50 12-gauge shells and duct tape. One has a medical kit and 12 MREs. One has night vision goggles and an eight-person dome tent. One has a basic electrical and basic mechanical kit. One has two climbing kits, battery flood flashlight and 150 feet of rope."
+      ],
+      "effects": [],
+      "lockerCount": 8,
+      "eachLocker": {
+        "Glock-17": 1,
+        "spare magazine": 1,
+        "rounds": 34,
+        "fatigues": 1,
+        "tool belt": 1,
+        "fatigue jacket": 1,
+        "parka": 1,
+        "multipurpose tool": 1
+      },
+      "additionalLockerContents": [
+        {
+          "lockers": 4,
+          "contents": {
+            "Mossberg shotgun": 1,
+            "12-gauge shells": 50,
+            "duct tape": 1
+          }
+        },
+        {
+          "lockers": 1,
+          "contents": {
+            "medical kit": 1,
+            "MRE": 12
+          }
+        },
+        {
+          "lockers": 1,
+          "contents": {
+            "night vision goggles": 1,
+            "eight-person dome tent": 1
+          }
+        },
+        {
+          "lockers": 1,
+          "contents": {
+            "basic electrical kit": 1,
+            "basic mechanical kit": 1
+          }
+        },
+        {
+          "lockers": 1,
+          "contents": {
+            "climbing gear set": 2,
+            "battery flood flashlight": 1,
+            "rope feet": 150
+          }
+        }
+      ]
+    },
+    {
+      "id": "apocalypse.rule.plague-world-optional-cache",
+      "kind": "rule",
+      "name": "Optional intact bunker cache",
+      "source": {
+        "section": "Optional intact bunker cache",
+        "pdfPages": [
+          93
+        ],
+        "printedPages": [
+          93
+        ]
+      },
+      "notes": [
+        "If intact, the garage has two Humvees, two hydraulic lifts, a tool bay and 500 gallons of fuel. The armory has 12 Glock-17s, 8 HK MP5s, 4 Beretta M3Ps, 8 metal batons, 8 knives, 2 stun guns, 6 hatchets and 6 machetes. It includes 50 rounds per firearm. The dry store has a bolt cutter, satellite phone, four night vision goggles, electrical kit, ten first aid kits, 250 zip ties, portable stove, 12 sleeping bags, eight backpacks, pharmacist kit, search-and-rescue kit, 360 MREs, seeds, and farm hand tools. The communications center has long-range radio and TV equipment. The medical bay has a surgery kit and table."
+      ],
+      "effects": [],
+      "assumesIntact": true,
+      "vehicleCount": 2,
+      "garageFuelGallons": 500,
+      "roundsPerFirearm": 50,
+      "mealCount": 360
+    },
+    {
+      "id": "apocalypse.rule.plague-world-class-availability",
+      "kind": "rule",
+      "name": "Plague World advanced classes",
+      "source": {
+        "section": "Plague World advanced classes",
+        "pdfPages": [
+          93
+        ],
+        "printedPages": [
+          93
+        ]
+      },
+      "notes": [
+        "The chapter identifies these classes as usable without changes: Bodyguard, Daredevil, Dreadnought, Explorer, Field Officer, Gunslinger, Helix Warrior, Infiltrator, Martial Artist, Negotiator, Road Warrior, Salvager, Soldier, Swindler. Field Scientist, Field Medic, Engineer, Techie suit Rip Van team members. The Evolutionary is introduced here."
+      ],
+      "effects": [],
+      "unchangedClassNames": [
+        "Bodyguard",
+        "Daredevil",
+        "Dreadnought",
+        "Explorer",
+        "Field Officer",
+        "Gunslinger",
+        "Helix Warrior",
+        "Infiltrator",
+        "Martial Artist",
+        "Negotiator",
+        "Road Warrior",
+        "Salvager",
+        "Soldier",
+        "Swindler"
+      ],
+      "ripVanClassNames": [
+        "Field Scientist",
+        "Field Medic",
+        "Engineer",
+        "Techie"
+      ]
+    },
+    {
+      "id": "apocalypse.class.evolutionary",
+      "kind": "class",
+      "name": "Evolutionary",
+      "source": {
+        "section": "Evolutionary",
+        "pdfPages": [
+          95,
+          96
+        ],
+        "printedPages": [
+          95,
+          96
+        ]
+      },
+      "hitDie": "1d10",
+      "classSkills": [
+        "balance",
+        "climb",
+        "concentration",
+        "escape-artist",
+        "hide",
+        "intimidate",
+        "jump",
+        "listen",
+        "move-silently",
+        "search",
+        "sense-motive",
+        "sleight-of-hand",
+        "spot",
+        "survival",
+        "swim",
+        "tumble"
+      ],
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              2
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.concentration.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "character.mutationCount"
+              },
+              2
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "character.mutationPointsSpent"
+              },
+              8
+            ]
+          }
+        ]
+      },
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Development",
+            "featureIds": [
+              "apocalypse.rule.evolutionary-development"
+            ]
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Additional mutation",
+            "featureIds": [
+              "apocalypse.rule.evolutionary-additional-mutation"
+            ]
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat",
+            "featureIds": [
+              "apocalypse.rule.evolutionary-bonus-feat"
+            ]
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Development",
+            "featureIds": [
+              "apocalypse.rule.evolutionary-development"
+            ]
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Additional mutation",
+            "featureIds": [
+              "apocalypse.rule.evolutionary-additional-mutation"
+            ]
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat",
+            "featureIds": [
+              "apocalypse.rule.evolutionary-bonus-feat"
+            ]
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Development",
+            "featureIds": [
+              "apocalypse.rule.evolutionary-development"
+            ]
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Additional mutation",
+            "featureIds": [
+              "apocalypse.rule.evolutionary-additional-mutation"
+            ]
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat",
+            "featureIds": [
+              "apocalypse.rule.evolutionary-bonus-feat"
+            ]
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              7
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Development, additional feat",
+            "featureIds": [
+              "apocalypse.rule.evolutionary-development",
+              "apocalypse.rule.evolutionary-additional-mutation"
+            ]
+          }
+        ]
+      },
+      "progressionTableId": "apocalypse.table.evolutionary",
+      "notes": [
+        "Requirements: base attack bonus +2, Concentration 6 ranks, and two or more mutations totaling at least 8 MP."
+      ],
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "character.hitPoints",
+          "value": "1d10 + Constitution modifier"
+        },
+        {
+          "op": "grant",
+          "target": "character.actionPoints",
+          "value": "6 + floor(character level / 2)"
+        },
+        {
+          "op": "grant",
+          "target": "character.skillPoints",
+          "value": "5 + Intelligence modifier"
+        }
+      ],
+      "manualResolution": [
+        {
+          "condition": "resolve progression table and feature text conflict",
+          "reason": "Table 6–1 prints “Development, additional feat” at level 10. The feature text grants Additional Mutation at level 10 and limits Bonus Feat to levels 3, 6, and 9. The modeled feature links follow the latter wording."
+        }
+      ]
+    },
+    {
+      "id": "apocalypse.rule.evolutionary-development",
+      "kind": "rule",
+      "name": "Development",
+      "source": {
+        "section": "Development",
+        "pdfPages": [
+          95,
+          96
+        ],
+        "printedPages": [
+          95,
+          96
+        ]
+      },
+      "notes": [
+        "Choose a development at levels 1, 4, 7, and 10. A choice cannot be changed."
+      ],
+      "effects": [],
+      "choicesList": [
+        "conceal-mutations",
+        "damaging-mutation",
+        "focus-mutation",
+        "re-evolution"
+      ],
+      "classLevels": [
+        1,
+        4,
+        7,
+        10
+      ]
+    },
+    {
+      "id": "apocalypse.rule.evolutionary-conceal-mutations",
+      "kind": "rule",
+      "name": "Conceal Mutations",
+      "source": {
+        "section": "Conceal Mutations",
+        "pdfPages": [
+          95
+        ],
+        "printedPages": [
+          95
+        ]
+      },
+      "notes": [
+        "Spend a move action to conceal all obvious mutations for Constitution-score minutes. Concealed mutations do not function and Sense Mutation cannot detect them. End concealment for a mutation as a free action."
+      ],
+      "effects": [],
+      "durationMinutes": "Constitution score",
+      "activation": "move",
+      "earlyEndActivation": "free"
+    },
+    {
+      "id": "apocalypse.rule.evolutionary-damaging-mutation",
+      "kind": "rule",
+      "name": "Damaging Mutation",
+      "source": {
+        "section": "Damaging Mutation",
+        "pdfPages": [
+          95,
+          96
+        ],
+        "printedPages": [
+          95,
+          96
+        ]
+      },
+      "notes": [
+        "Select a damaging mutation. It deals +1d6 damage each time it is used to deal damage."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "selectedMutation.damage",
+          "value": "1d6",
+          "when": "selected mutation deals damage"
+        }
+      ]
+    },
+    {
+      "id": "apocalypse.rule.evolutionary-focus-mutation",
+      "kind": "rule",
+      "name": "Focus Mutation",
+      "source": {
+        "section": "Focus Mutation",
+        "pdfPages": [
+          96
+        ],
+        "printedPages": [
+          96
+        ]
+      },
+      "notes": [
+        "Select a mutation. If it has an attack roll, add +1 to that roll. If it has a save DC, increase the DC by 1. Repeat only for different mutations; the effects do not stack on the same mutation."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "selectedMutation.attackRoll",
+          "value": 1,
+          "when": "mutation requires an attack roll"
+        },
+        {
+          "op": "add",
+          "target": "selectedMutation.saveDC",
+          "value": 1,
+          "when": "mutation has a save DC"
+        }
+      ],
+      "repeatableForDistinctMutations": true
+    },
+    {
+      "id": "apocalypse.rule.evolutionary-re-evolution",
+      "kind": "rule",
+      "name": "Re-Evolution",
+      "source": {
+        "section": "Re-Evolution",
+        "pdfPages": [
+          96
+        ],
+        "printedPages": [
+          96
+        ]
+      },
+      "notes": [
+        "Replace up to three mutations with up to three costing the same total MP or less. The player may also remove one drawback, deducting its MP value from the replacement budget. This development cannot be taken if it was the previous development."
+      ],
+      "effects": [],
+      "maximumMutationsRemoved": 3,
+      "maximumMutationsAdded": 3,
+      "maximumDrawbacksRemoved": 1
+    },
+    {
+      "id": "apocalypse.rule.evolutionary-additional-mutation",
+      "kind": "rule",
+      "name": "Additional Mutation",
+      "source": {
+        "section": "Additional Mutation",
+        "pdfPages": [
+          96
+        ],
+        "printedPages": [
+          96
+        ]
+      },
+      "notes": [
+        "Gain four extra mutation points at levels 2, 5, 8, and 10. Bank unused points. At each new character level, the Evolutionary may spend remaining MP to buy one mutation at most."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "character.mutationPoints",
+          "value": 4,
+          "when": "gains the listed Evolutionary level"
+        }
+      ],
+      "maximumPurchasesPerCharacterLevel": 1,
+      "classLevels": [
+        2,
+        5,
+        8,
+        10
+      ]
+    },
+    {
+      "id": "apocalypse.rule.evolutionary-bonus-feat",
+      "kind": "rule",
+      "name": "Evolutionary Bonus Feat",
+      "source": {
+        "section": "Evolutionary Bonus Feat",
+        "pdfPages": [
+          96
+        ],
+        "printedPages": [
+          96
+        ]
+      },
+      "notes": [
+        "At levels 3, 6, and 9 select one feat whose prerequisites are met: Action Boost, Acrobatic, Alertness, Animal Affinity, Athletic, Attentive, Blind-Fight, Builder, Cautious, Confident, Creative, Deceptive, Dodge, Endurance, Focused, Frightful Presence, Gearhead, Great Fortitude, Guide, Heroic Surge, Improved Damage Threshold, Improved Initiative, Iron Will, Lightning Reflexes, Low Profile, Medical Expert, Meticulous, Mutation Damage Boost, Nimble, Renown, Run, Sense Mutation, Stealthy, Toughness, Trustworthy, Weapon Finesse. Mutation Damage Boost and Sense Mutation are described in Chapter 3."
+      ],
+      "effects": [
+        {
+          "op": "grant",
+          "target": "character.bonusFeatChoice",
+          "value": 1
+        }
+      ],
+      "allowedFeats": [
+        "Action Boost",
+        "Acrobatic",
+        "Alertness",
+        "Animal Affinity",
+        "Athletic",
+        "Attentive",
+        "Blind-Fight",
+        "Builder",
+        "Cautious",
+        "Confident",
+        "Creative",
+        "Deceptive",
+        "Dodge",
+        "Endurance",
+        "Focused",
+        "Frightful Presence",
+        "Gearhead",
+        "Great Fortitude",
+        "Guide",
+        "Heroic Surge",
+        "Improved Damage Threshold",
+        "Improved Initiative",
+        "Iron Will",
+        "Lightning Reflexes",
+        "Low Profile",
+        "Medical Expert",
+        "Meticulous",
+        "Mutation Damage Boost",
+        "Nimble",
+        "Renown",
+        "Run",
+        "Sense Mutation",
+        "Stealthy",
+        "Toughness",
+        "Trustworthy",
+        "Weapon Finesse"
+      ],
+      "classLevels": [
+        3,
+        6,
+        9
+      ]
+    }
+  ]
+}

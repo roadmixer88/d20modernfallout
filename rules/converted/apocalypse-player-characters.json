@@ -1,0 +1,3066 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "d20_Apocalypse.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Chapter 3, Character Options, PDF 56–63. Class progression tables 3–1 and 3–2 are linked to the reviewed existing Apocalypse class tables."
+  },
+  "records": [
+    {
+      "id": "apocalypse.rule.occupation-era",
+      "kind": "rule",
+      "name": "Occupation eligibility by era",
+      "source": {
+        "section": "Occupation eligibility by era",
+        "pdfPages": [
+          56
+        ],
+        "printedPages": [
+          56
+        ]
+      },
+      "parameters": {
+        "unavailableInLaterEras": [
+          "creative",
+          "emergency-services",
+          "entrepreneur",
+          "investigative",
+          "student",
+          "white-collar"
+        ]
+      },
+      "notes": [
+        "In the Aftermath era, survivors old enough to have lived before the cataclysm can choose any Core occupation. In later eras, Creative, Emergency Services, Entrepreneur, Investigative, Student and White Collar are unavailable. Academic, Adventurer, Athlete and Law Enforcement may represent related backgrounds."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.rule.occupation-academic",
+      "kind": "rule",
+      "name": "Academic occupation adjustment",
+      "source": {
+        "section": "Academic occupation adjustment",
+        "pdfPages": [
+          56,
+          57
+        ],
+        "printedPages": [
+          56,
+          57
+        ]
+      },
+      "parameters": {
+        "occupation": "academic",
+        "minimumAge": 18
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "occupation.minimumAge",
+          "value": 18,
+          "when": "checking Apocalypse Academic eligibility"
+        }
+      ],
+      "notes": [
+        "Often a scholar, archivist or adviser."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.occupation-adventurer",
+      "kind": "rule",
+      "name": "Adventurer occupation adjustment",
+      "source": {
+        "section": "Adventurer occupation adjustment",
+        "pdfPages": [
+          57
+        ],
+        "printedPages": [
+          57
+        ]
+      },
+      "parameters": {
+        "occupation": "adventurer",
+        "minimumAge": 12
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "occupation.minimumAge",
+          "value": 12,
+          "when": "checking Apocalypse Adventurer eligibility"
+        }
+      ],
+      "notes": [
+        "Someone often outside the safety of a settlement."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.occupation-blue-collar",
+      "kind": "rule",
+      "name": "Blue Collar occupation adjustment",
+      "source": {
+        "section": "Blue Collar occupation adjustment",
+        "pdfPages": [
+          57
+        ],
+        "printedPages": [
+          57
+        ]
+      },
+      "parameters": {
+        "occupation": "blue-collar",
+        "minimumAge": 12
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "occupation.minimumAge",
+          "value": 12,
+          "when": "checking Apocalypse Blue Collar eligibility"
+        }
+      ],
+      "notes": [
+        "Represents manual skills gained from keeping a community functioning."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.occupation-dilettante",
+      "kind": "rule",
+      "name": "Dilettante occupation adjustment",
+      "source": {
+        "section": "Dilettante occupation adjustment",
+        "pdfPages": [
+          57
+        ],
+        "printedPages": [
+          57
+        ]
+      },
+      "parameters": {
+        "occupation": "dilettante",
+        "minimumAge": 15,
+        "allowedKnowledgeSpecialty": "any"
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "occupation.minimumAge",
+          "value": 15,
+          "when": "checking Apocalypse Dilettante eligibility"
+        }
+      ],
+      "notes": [
+        "May select any Knowledge specialty as a permanent class skill."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.occupation-law-enforcement",
+      "kind": "rule",
+      "name": "Law Enforcement occupation adjustment",
+      "source": {
+        "section": "Law Enforcement occupation adjustment",
+        "pdfPages": [
+          57
+        ],
+        "printedPages": [
+          57
+        ]
+      },
+      "parameters": {
+        "occupation": "law-enforcement",
+        "minimumAge": 15
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "occupation.minimumAge",
+          "value": 15,
+          "when": "checking Apocalypse Law Enforcement eligibility"
+        }
+      ],
+      "notes": [
+        "Includes watchkeepers, vigilantes and settlement law officers."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.occupation-religious",
+      "kind": "rule",
+      "name": "Religious occupation adjustment",
+      "source": {
+        "section": "Religious occupation adjustment",
+        "pdfPages": [
+          57,
+          58
+        ],
+        "printedPages": [
+          57,
+          58
+        ]
+      },
+      "parameters": {
+        "occupation": "religious",
+        "minimumAge": 23
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "occupation.minimumAge",
+          "value": 23,
+          "when": "checking Apocalypse Religious eligibility"
+        }
+      ],
+      "notes": [
+        "Requires age 23 because of the education and experience expected."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.occupation-rural",
+      "kind": "rule",
+      "name": "Rural occupation adjustment",
+      "source": {
+        "section": "Rural occupation adjustment",
+        "pdfPages": [
+          58
+        ],
+        "printedPages": [
+          58
+        ]
+      },
+      "parameters": {
+        "occupation": "rural",
+        "minimumAge": 12
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "occupation.minimumAge",
+          "value": 12,
+          "when": "checking Apocalypse Rural eligibility"
+        }
+      ],
+      "notes": [
+        "Includes characters who earn a living or support their settlement from the land."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.barter-diplomacy",
+      "kind": "rule",
+      "name": "Diplomacy",
+      "source": {
+        "section": "Diplomacy",
+        "pdfPages": [
+          58
+        ],
+        "printedPages": [
+          58
+        ]
+      },
+      "notes": [
+        "Merchants normally begin indifferent. Use the Core attitude rules to improve the barter terms under the Apocalypse trade rules on PDF 23."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.rule.parts-craft-and-repair",
+      "kind": "rule",
+      "name": "Craft and Repair",
+      "source": {
+        "section": "Craft and Repair",
+        "pdfPages": [
+          58
+        ],
+        "printedPages": [
+          58
+        ]
+      },
+      "parameters": {
+        "craftPartType": {
+          "electronic": "electrical",
+          "mechanical": "mechanical",
+          "structural": "mechanical"
+        }
+      },
+      "notes": [
+        "Use parts checks in place of Wealth checks for electronic, mechanical or structural Craft, and for Repair. Use electrical parts for electronic work and mechanical parts for mechanical or structural work. The type for Repair follows the predominant components. Chemical and pharmaceutical Craft are generally unavailable because the supplies and facilities are scarce. Consult the making and fixing rules on PDF 30."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.rule.craft-ammunition",
+      "kind": "rule",
+      "name": "Craft (mechanical) — tabletop ammunition crafting",
+      "source": {
+        "section": "Craft (mechanical) — tabletop ammunition crafting",
+        "pdfPages": [
+          58
+        ],
+        "printedPages": [
+          58
+        ]
+      },
+      "parameters": {
+        "complexity": "moderate",
+        "maximumOutputPerCheck": 10,
+        "ordinaryAmmunitionOnly": true
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.craft.mechanical",
+          "value": -4,
+          "when": "making ammunition without the ammunition kit"
+        }
+      ],
+      "notes": [
+        "A moderate Craft task uses the campaign’s abstract mechanical parts and casing inventory. One successful check yields up to ten ordinary ammunition units of the inventory’s type, capped by the number of casings spent. Ammunition with a burst radius or special damage is ineligible. A character without the ammunition kit takes −4."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.research-scarcity",
+      "kind": "rule",
+      "name": "Research",
+      "source": {
+        "section": "Research",
+        "pdfPages": [
+          58,
+          59
+        ],
+        "printedPages": [
+          58,
+          59
+        ]
+      },
+      "notes": [
+        "Without at least a substantial book collection, Research is unavailable. Restrictions for setting the base DC refer to when the information was originally documented. Reliable information on events after the apocalypse is rarely available."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.table.research-access",
+      "kind": "table",
+      "name": "Research access modifiers",
+      "source": {
+        "section": "Research access modifiers",
+        "pdfPages": [
+          58
+        ],
+        "printedPages": [
+          58
+        ]
+      },
+      "columns": [
+        "resource",
+        "dcModifier"
+      ],
+      "rows": [
+        {
+          "resource": "None",
+          "dcModifier": null
+        },
+        {
+          "resource": "Book collection (few hundred books)",
+          "dcModifier": 20
+        },
+        {
+          "resource": "Small town library",
+          "dcModifier": 15
+        },
+        {
+          "resource": "Major branch library",
+          "dcModifier": 10
+        },
+        {
+          "resource": "Major library (central university or large city branch)",
+          "dcModifier": 5
+        }
+      ],
+      "notes": [
+        "A null modifier for no resources means no check is allowed."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.cover-tracks",
+      "kind": "rule",
+      "name": "Survival — Cover Tracks",
+      "source": {
+        "section": "Survival — Cover Tracks",
+        "pdfPages": [
+          59
+        ],
+        "printedPages": [
+          59
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "tracking.targetDC",
+          "value": {
+            "op": "sum",
+            "args": [
+              5,
+              {
+                "ref": "ability.wis.modifier"
+              }
+            ]
+          },
+          "when": "successful Cover Tracks check"
+        },
+        {
+          "op": "set",
+          "target": "movement.overlandMultiplier",
+          "value": 0.5,
+          "when": "covering tracks"
+        }
+      ],
+      "notes": [
+        "On foot or mounted, make one Survival check per mile and move at half overland speed. A success adds 5 + your Wisdom modifier to the DC to track you. A vehicle cannot use this option. You cannot retry or trailblaze simultaneously."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.trailblazing",
+      "kind": "rule",
+      "name": "Survival — Trailblazing",
+      "source": {
+        "section": "Survival — Trailblazing",
+        "pdfPages": [
+          59
+        ],
+        "printedPages": [
+          59
+        ]
+      },
+      "notes": [
+        "Hold a light slashing weapon in one hand to clear underbrush, tall grasses or weeds. Roll each round. Success allows normal movement without damage, including a double move, instead of the usual half speed. No retries. Cannot cover tracks at the same time."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.table.trailblazing-foliage",
+      "kind": "table",
+      "name": "Trailblazing foliage DCs",
+      "source": {
+        "section": "Trailblazing foliage DCs",
+        "pdfPages": [
+          59
+        ],
+        "printedPages": [
+          59
+        ]
+      },
+      "columns": [
+        "foliage",
+        "survivalDC"
+      ],
+      "rows": [
+        {
+          "foliage": "Thorns and briars",
+          "survivalDC": 25
+        },
+        {
+          "foliage": "Bushes and small trees",
+          "survivalDC": 20
+        },
+        {
+          "foliage": "Dense weeds",
+          "survivalDC": 15
+        },
+        {
+          "foliage": "Tall grass",
+          "survivalDC": 12
+        }
+      ]
+    },
+    {
+      "id": "apocalypse.feat.expert-scrounger",
+      "kind": "feat",
+      "name": "Expert Scrounger",
+      "source": {
+        "section": "Expert Scrounger",
+        "pdfPages": [
+          59
+        ],
+        "printedPages": [
+          59
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "skill.search.ranks"
+          },
+          8
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.search",
+          "value": 5,
+          "when": "scavenging"
+        }
+      ],
+      "notes": [
+        "Requires 8 Search ranks. Gain +5 on Search checks for scavenging."
+      ],
+      "choices": []
+    },
+    {
+      "id": "apocalypse.feat.fight-with-anything",
+      "kind": "feat",
+      "name": "Fight with Anything",
+      "source": {
+        "section": "Fight with Anything",
+        "pdfPages": [
+          59
+        ],
+        "printedPages": [
+          59
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "attack.base"
+          },
+          4
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "attack.improvisedWeaponPenalty",
+          "value": 0,
+          "when": "using an improvised weapon"
+        }
+      ],
+      "notes": [
+        "Requires base attack bonus +4. Ignore the usual −4 penalty on attack rolls with improvised weapons."
+      ],
+      "choices": []
+    },
+    {
+      "id": "apocalypse.feat.mounted-combat",
+      "kind": "feat",
+      "name": "Mounted Combat",
+      "source": {
+        "section": "Mounted Combat",
+        "pdfPages": [
+          59
+        ],
+        "printedPages": [
+          59
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "skill.ride.ranks"
+          },
+          1
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "action.mountedCombatUsesPerRound",
+          "value": 1
+        }
+      ],
+      "parameters": {
+        "negateOn": "Ride result greater than attack roll"
+      },
+      "notes": [
+        "Requires 1 Ride rank. Once per round, when a mounted character's mount is hit in combat, react with a Ride check. Negate the hit if the Ride result is strictly greater than the attack roll."
+      ],
+      "choices": []
+    },
+    {
+      "id": "apocalypse.feat.mutation-damage-boost",
+      "kind": "feat",
+      "name": "Mutation Damage Boost",
+      "source": {
+        "section": "Mutation Damage Boost",
+        "pdfPages": [
+          59
+        ],
+        "printedPages": [
+          59
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.con.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "present",
+            "args": [
+              {
+                "ref": "mutation.dealsHitPointDamage"
+              }
+            ]
+          }
+        ]
+      },
+      "parameters": {
+        "choice": "damage-dealing mutation",
+        "repeatable": true,
+        "duplicateChoice": false
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "mutation.attackDamage",
+          "value": {
+            "op": "roll",
+            "args": [
+              "1d6"
+            ]
+          },
+          "when": "declared use hits with selected mutation"
+        },
+        {
+          "op": "set",
+          "target": "feat.mutationDamageBoost.usesPerDay",
+          "value": {
+            "op": "sum",
+            "args": [
+              1,
+              {
+                "op": "max",
+                "args": [
+                  0,
+                  {
+                    "ref": "ability.con.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "notes": [
+        "Requires Constitution 13 and a mutation that deals HP damage. Pick one damaging mutation per selection. Declare before the attack roll. A hit deals +1d6 damage and a miss still expends the use. Uses per day are 1 + Constitution bonus. May be selected again for a different mutation. Effects do not stack."
+      ],
+      "choices": []
+    },
+    {
+      "id": "apocalypse.feat.mutation-immunity",
+      "kind": "feat",
+      "name": "Mutation Immunity",
+      "source": {
+        "section": "Mutation Immunity",
+        "pdfPages": [
+          59
+        ],
+        "printedPages": [
+          59
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "great-fortitude"
+            ]
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "present",
+                "args": [
+                  {
+                    "ref": "character.mutations"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "character.mutationImmunity",
+          "value": true
+        },
+        {
+          "op": "set",
+          "target": "character.canGainMutationDrawbacks",
+          "value": false
+        }
+      ],
+      "notes": [
+        "Requires Great Fortitude. A character with a mutation cannot select it. Gain immunity to mutations and never gain mutations or drawbacks."
+      ],
+      "choices": []
+    },
+    {
+      "id": "apocalypse.feat.rad-soaker",
+      "kind": "feat",
+      "name": "Rad Soaker",
+      "source": {
+        "section": "Rad Soaker",
+        "pdfPages": [
+          59
+        ],
+        "printedPages": [
+          59
+        ]
+      },
+      "prerequisites": {
+        "op": "has",
+        "args": [
+          {
+            "ref": "character.feats"
+          },
+          "great-fortitude"
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "radiation.exposureDegree",
+          "value": -1,
+          "stacking": "does not stack with the Apocalypse radiation resistance mutation"
+        }
+      ],
+      "notes": [
+        "Requires Great Fortitude. When determining radiation exposure, treat an area or source as one degree weaker. Mild exposure has no effect. This feat does not stack with the radiation resistance mutation in this book."
+      ],
+      "choices": []
+    },
+    {
+      "id": "apocalypse.feat.sense-mutation",
+      "kind": "feat",
+      "name": "Sense Mutation",
+      "source": {
+        "section": "Sense Mutation",
+        "pdfPages": [
+          59,
+          60
+        ],
+        "printedPages": [
+          59,
+          60
+        ]
+      },
+      "prerequisites": true,
+      "parameters": {
+        "rangeFeet": 30,
+        "otherSpeciesDisguiseBonus": 5,
+        "cosmeticMargin": 5,
+        "allMargin": 10,
+        "retryBlockedMargin": 5,
+        "retryBlockedHours": 24
+      },
+      "notes": [
+        "Spend a full-round action observing a creature within 30 feet. Roll Spot opposed by its Disguise check. The creature gains +5 when it is a different species. A win detects whether it is mutated. Win by 5 or more to identify its cosmetic mutations and drawbacks. Win by 10 or more to also identify minor and major mutations. Losing by 5 or more prevents another attempt against that creature for 24 hours."
+      ],
+      "effects": [],
+      "choices": []
+    },
+    {
+      "id": "apocalypse.feat.shrewd-bargainer",
+      "kind": "feat",
+      "name": "Shrewd Bargainer",
+      "source": {
+        "section": "Shrewd Bargainer",
+        "pdfPages": [
+          60
+        ],
+        "printedPages": [
+          60
+        ]
+      },
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "skill.diplomacy.ranks"
+          },
+          4
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.diplomacy",
+          "value": {
+            "ref": "ability.int.modifier"
+          },
+          "when": "when bartering and applying Shrewd Bargainer"
+        }
+      ],
+      "notes": [
+        "Requires 4 Diplomacy ranks. When bartering, you may also apply your Intelligence modifier, if any, to the Diplomacy check."
+      ],
+      "choices": []
+    },
+    {
+      "id": "apocalypse.feat.thrifty-mechanic",
+      "kind": "feat",
+      "name": "Thrifty Mechanic",
+      "source": {
+        "section": "Thrifty Mechanic",
+        "pdfPages": [
+          60
+        ],
+        "printedPages": [
+          60
+        ]
+      },
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "ability.int.score"
+              },
+              13
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.repair.ranks"
+              },
+              8
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "craft.partsConsumed",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "ref": "craft.partsRequired"
+                  },
+                  {
+                    "op": "multiply",
+                    "args": [
+                      -1,
+                      {
+                        "op": "max",
+                        "args": [
+                          0,
+                          {
+                            "ref": "ability.int.modifier"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "when": "building, fixing or modifying equipment"
+        }
+      ],
+      "notes": [
+        "Requires Intelligence 13 and 8 Repair ranks. Reduce the parts consumed to build, fix or modify equipment by your Intelligence bonus, to a minimum of one part."
+      ],
+      "choices": []
+    },
+    {
+      "id": "apocalypse.rule.core-class-availability",
+      "kind": "rule",
+      "name": "Core class availability",
+      "source": {
+        "section": "Core class availability",
+        "pdfPages": [
+          60
+        ],
+        "printedPages": [
+          60
+        ]
+      },
+      "notes": [
+        "Soldier, Martial Artist, Gunslinger, Infiltrator, Daredevil, Bodyguard and Negotiator are explicitly unchanged for Apocalypse. The next three Core classes have contextual adjustments."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.rule.techie-parts",
+      "kind": "rule",
+      "name": "Techie",
+      "source": {
+        "section": "Techie",
+        "pdfPages": [
+          60
+        ],
+        "printedPages": [
+          60
+        ]
+      },
+      "notes": [
+        "When modifying equipment or building robots, expend the mechanical or electrical parts appropriate to the device. See making and fixing items on PDF 30."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.rule.investigator-contacts",
+      "kind": "rule",
+      "name": "Investigator",
+      "source": {
+        "section": "Investigator",
+        "pdfPages": [
+          60
+        ],
+        "printedPages": [
+          60
+        ]
+      },
+      "notes": [
+        "Contacts remain available. Adapt contact roles to the setting, such as scavengers, nomads, militia, tribal communities or settlers."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.rule.personality-unlimited-access",
+      "kind": "rule",
+      "name": "Personality",
+      "source": {
+        "section": "Personality",
+        "pdfPages": [
+          60
+        ],
+        "printedPages": [
+          60
+        ]
+      },
+      "notes": [
+        "The class's reputation spreads without mass media. Interpret Unlimited Access in terms of an improved local service or barter transaction. Use these example Diplomacy DCs."
+      ],
+      "effects": []
+    },
+    {
+      "id": "apocalypse.table.personality-upgrades",
+      "kind": "table",
+      "name": "Example Unlimited Access upgrades",
+      "source": {
+        "section": "Example Unlimited Access upgrades",
+        "pdfPages": [
+          60
+        ],
+        "printedPages": [
+          60
+        ]
+      },
+      "columns": [
+        "upgrade",
+        "diplomacyDC"
+      ],
+      "rows": [
+        {
+          "upgrade": "Cleaner or safer living quarters",
+          "diplomacyDC": 10
+        },
+        {
+          "upgrade": "Additional food",
+          "diplomacyDC": 15
+        },
+        {
+          "upgrade": "Better quality equipment",
+          "diplomacyDC": 20
+        },
+        {
+          "upgrade": "Ask for the bargainer’s last item",
+          "diplomacyDC": 25
+        }
+      ]
+    },
+    {
+      "id": "apocalypse.class.road-warrior",
+      "kind": "class",
+      "name": "Road Warrior",
+      "source": {
+        "section": "Road Warrior",
+        "pdfPages": [
+          60,
+          61,
+          62
+        ],
+        "printedPages": [
+          60,
+          61,
+          62
+        ]
+      },
+      "hitDie": "1d8",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              2
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.craft.mechanical.ranks"
+              },
+              4
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.drive.ranks"
+              },
+              6
+            ]
+          }
+        ]
+      },
+      "classSkills": [
+        "balance",
+        "craft.mechanical",
+        "demolitions",
+        "drive",
+        "intimidate",
+        "jump",
+        "knowledge.current-events",
+        "knowledge.tactics",
+        "listen",
+        "navigate",
+        "pilot",
+        "read-write-language.*",
+        "ride",
+        "speak-language.*",
+        "spot",
+        "survival"
+      ],
+      "progressionTableId": "apocalypse.table.road-warrior",
+      "features": [
+        "apocalypse.rule.road-warrior-improved-vehicle-modification",
+        "apocalypse.rule.road-warrior-improved-retain-control",
+        "apocalypse.rule.road-warrior-bonus-feat",
+        "apocalypse.rule.road-warrior-shot-on-the-move",
+        "apocalypse.rule.road-warrior-skillful-boarding",
+        "apocalypse.rule.road-warrior-off-roader",
+        "apocalypse.rule.road-warrior-collision-control",
+        "apocalypse.rule.road-warrior-free-driving"
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Improved vehicle modification"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Improved retain control"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat"
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Shot on the move"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Skillful boarding"
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat"
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Off-roader"
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Collision control"
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat"
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              7
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Free driving"
+          }
+        ]
+      },
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d8"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  5,
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "parameters": {
+        "baseSkillPoints": 5,
+        "actionPointsPerLevel": {
+          "op": "sum",
+          "args": [
+            6,
+            {
+              "op": "floor",
+              "args": [
+                {
+                  "op": "divide",
+                  "args": [
+                    {
+                      "ref": "character.level.after"
+                    },
+                    2
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Requires base attack bonus +2, Craft (mechanical) 4 ranks and Drive 6 ranks."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.road-warrior-improved-vehicle-modification",
+      "kind": "rule",
+      "name": "Improved Vehicle Modification",
+      "source": {
+        "section": "Improved Vehicle Modification",
+        "pdfPages": [
+          61
+        ],
+        "printedPages": [
+          61
+        ]
+      },
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.road-warrior.level"
+          },
+          1
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.craft.mechanical",
+          "value": {
+            "op": "floor",
+            "args": [
+              {
+                "op": "divide",
+                "args": [
+                  {
+                    "ref": "class.road-warrior.level"
+                  },
+                  2
+                ]
+              }
+            ]
+          },
+          "when": "modifying a vehicle",
+          "bonusType": "competence"
+        }
+      ],
+      "parameters": {},
+      "notes": [
+        "Gain a competence bonus equal to half Road Warrior level, rounded down, on Craft (mechanical) checks to modify vehicles."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.road-warrior-improved-retain-control",
+      "kind": "rule",
+      "name": "Improved Retain Control",
+      "source": {
+        "section": "Improved Retain Control",
+        "pdfPages": [
+          61
+        ],
+        "printedPages": [
+          61
+        ]
+      },
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.road-warrior.level"
+          },
+          2
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.drive",
+          "value": 2,
+          "when": "retaining vehicle control",
+          "bonusType": "competence"
+        }
+      ],
+      "parameters": {},
+      "notes": [
+        "Gain +2 competence on Drive checks to retain control of the vehicle."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.road-warrior-bonus-feat",
+      "kind": "rule",
+      "name": "Bonus Feat",
+      "source": {
+        "section": "Bonus Feat",
+        "pdfPages": [
+          61
+        ],
+        "printedPages": [
+          61
+        ]
+      },
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.road-warrior.level"
+          },
+          3
+        ]
+      },
+      "effects": [],
+      "parameters": {
+        "levels": [
+          3,
+          6,
+          9
+        ],
+        "requiresPrerequisites": true,
+        "featOptions": [
+          "Advanced Firearms Proficiency",
+          "Aircraft Operation",
+          "Archaic Weapons Proficiency",
+          "Armor Proficiency (light)",
+          "Armor Proficiency (medium)",
+          "Brawl",
+          "Burst Fire",
+          "Cleave",
+          "Combat Reflexes",
+          "Double Tap",
+          "Expert Scrounger",
+          "Far Shot",
+          "Great Cleave",
+          "Improved Brawl",
+          "Improved Knockout Punch",
+          "Mutation Immunity",
+          "Power Attack",
+          "Rad Soaker",
+          "Thrifty Mechanic",
+          "Vehicle Dodge",
+          "Vehicle Expert"
+        ],
+        "chapterFeatOptions": [
+          "Expert Scrounger",
+          "Mutation Immunity",
+          "Rad Soaker",
+          "Thrifty Mechanic"
+        ]
+      },
+      "notes": [
+        "At levels 3, 6 and 9 choose a feat for which you qualify: Advanced Firearms Proficiency, Aircraft Operation, Archaic Weapons Proficiency, Armor Proficiency (light), Armor Proficiency (medium), Brawl, Burst Fire, Cleave, Combat Reflexes, Double Tap, Expert Scrounger*, Far Shot, Great Cleave, Improved Brawl, Improved Knockout Punch, Mutation Immunity*, Power Attack, Rad Soaker*, Thrifty Mechanic*, Vehicle Dodge, Vehicle Expert. An asterisk marks a feat described in this chapter."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.road-warrior-shot-on-the-move",
+      "kind": "rule",
+      "name": "Shot on the Move",
+      "source": {
+        "section": "Shot on the Move",
+        "pdfPages": [
+          61
+        ],
+        "printedPages": [
+          61
+        ]
+      },
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.road-warrior.level"
+          },
+          4
+        ]
+      },
+      "effects": [],
+      "parameters": {},
+      "notes": [
+        "Take an attack action at any point during your vehicle’s movement."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.road-warrior-skillful-boarding",
+      "kind": "rule",
+      "name": "Skillful Boarding",
+      "source": {
+        "section": "Skillful Boarding",
+        "pdfPages": [
+          61,
+          62
+        ],
+        "printedPages": [
+          61,
+          62
+        ]
+      },
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.road-warrior.level"
+          },
+          5
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.jump",
+          "value": {
+            "ref": "class.road-warrior.level"
+          },
+          "when": "jumping between moving vehicles"
+        }
+      ],
+      "parameters": {},
+      "notes": [
+        "Add your Road Warrior class level to Jump checks to move between moving vehicles."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.road-warrior-off-roader",
+      "kind": "rule",
+      "name": "Off-Roader",
+      "source": {
+        "section": "Off-Roader",
+        "pdfPages": [
+          62
+        ],
+        "printedPages": [
+          62
+        ]
+      },
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.road-warrior.level"
+          },
+          7
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "vehicle.offRoadSpeedCategoryModifierMultiplier",
+          "value": 1,
+          "when": "Road Warrior driving off-road"
+        }
+      ],
+      "parameters": {},
+      "notes": [
+        "Do not double the check or roll modifier for the vehicle’s speed category when driving off-road. The terrain’s separate Drive penalty still applies."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.road-warrior-collision-control",
+      "kind": "rule",
+      "name": "Collision Control",
+      "source": {
+        "section": "Collision Control",
+        "pdfPages": [
+          62
+        ],
+        "printedPages": [
+          62
+        ]
+      },
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.road-warrior.level"
+          },
+          8
+        ]
+      },
+      "effects": [],
+      "parameters": {
+        "availableSizeCategoryAdjustments": [
+          -1,
+          0,
+          1
+        ]
+      },
+      "notes": [
+        "At your discretion, treat the smallest vehicle in the collision as one size larger or smaller for collision damage. You can apply this even when you did not initiate the collision."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.road-warrior-free-driving",
+      "kind": "rule",
+      "name": "Free Driving",
+      "source": {
+        "section": "Free Driving",
+        "pdfPages": [
+          62
+        ],
+        "printedPages": [
+          62
+        ]
+      },
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.road-warrior.level"
+          },
+          10
+        ]
+      },
+      "effects": [],
+      "parameters": {},
+      "notes": [
+        "Drive a ground vehicle as a free action. A Drive check for a second stunt requires a move action."
+      ]
+    },
+    {
+      "id": "apocalypse.class.salvager",
+      "kind": "class",
+      "name": "Salvager",
+      "source": {
+        "section": "Salvager",
+        "pdfPages": [
+          62,
+          63
+        ],
+        "printedPages": [
+          62,
+          63
+        ]
+      },
+      "hitDie": "1d6",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.disable-device.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.repair.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.search.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "expert-scrounger"
+            ]
+          }
+        ]
+      },
+      "classSkills": [
+        "computer-use",
+        "craft.electronic",
+        "craft.mechanical",
+        "decipher-script",
+        "diplomacy",
+        "disable-device",
+        "drive",
+        "knowledge.current-events",
+        "knowledge.earth-and-life-sciences",
+        "knowledge.physical-sciences",
+        "knowledge.technology",
+        "navigate",
+        "read-write-language.*",
+        "repair",
+        "search",
+        "speak-language.*",
+        "spot",
+        "survival"
+      ],
+      "progressionTableId": "apocalypse.table.salvager",
+      "features": [
+        "apocalypse.rule.salvager-bargainer",
+        "apocalypse.rule.salvager-jury-rig",
+        "apocalypse.rule.salvager-scavenger",
+        "apocalypse.rule.salvager-mishap-sense",
+        "apocalypse.rule.salvager-bonus-feat",
+        "apocalypse.rule.salvager-treasure-from-trash",
+        "apocalypse.rule.salvager-master-scavenger"
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": null,
+                "when": false
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": null,
+                "when": false
+              }
+            ],
+            "featureChoice": "Bargainer, jury-rig +1"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": null,
+                "when": false
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": null,
+                "when": false
+              }
+            ],
+            "featureChoice": "Scavenger, mishap sense +1"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": null,
+                "when": false
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": null,
+                "when": false
+              }
+            ],
+            "featureChoice": "Bonus feat"
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": null,
+                "when": false
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": null,
+                "when": false
+              }
+            ],
+            "featureChoice": "Jury-rig +2"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": null,
+                "when": false
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": null,
+                "when": false
+              }
+            ],
+            "featureChoice": "Mishap sense +2"
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": null,
+                "when": false
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": null,
+                "when": false
+              }
+            ],
+            "featureChoice": "Bonus feat"
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": null,
+                "when": false
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": null,
+                "when": false
+              }
+            ],
+            "featureChoice": "Jury-rig +3, treasure from trash"
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              6,
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": null,
+                "when": false
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": null,
+                "when": false
+              }
+            ],
+            "featureChoice": "Mishap sense +3"
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              6,
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": null,
+                "when": false
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": null,
+                "when": false
+              }
+            ],
+            "featureChoice": "Bonus feat"
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              7,
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": null,
+                "when": false
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": null,
+                "when": false
+              }
+            ],
+            "featureChoice": "Jury-rig +4, master scavenger"
+          }
+        ]
+      },
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d6"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  7,
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "parameters": {
+        "baseSkillPoints": 7,
+        "actionPointsPerLevel": {
+          "op": "sum",
+          "args": [
+            6,
+            {
+              "op": "floor",
+              "args": [
+                {
+                  "op": "divide",
+                  "args": [
+                    {
+                      "ref": "character.level.after"
+                    },
+                    2
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "manualResolution": [
+        {
+          "condition": "determine unspecified progression",
+          "reason": "The printed table omits class Defense and Reputation. Those contributions need a ruling before automating the Salvager."
+        }
+      ],
+      "notes": [
+        "Requires Disable Device, Repair, and Search 6 ranks each and the Expert Scrounger feat. Smart Hero is the suggested route."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.salvager-bargainer",
+      "kind": "rule",
+      "name": "Bargainer",
+      "source": {
+        "section": "Bargainer",
+        "pdfPages": [
+          62
+        ],
+        "printedPages": [
+          62
+        ]
+      },
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.salvager.level"
+          },
+          1
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.diplomacy",
+          "value": 2,
+          "when": "changing the attitude of the NPC you are bartering with",
+          "bonusType": "competence"
+        }
+      ],
+      "parameters": {},
+      "notes": [
+        "Gain +2 competence on Diplomacy checks to change an NPC’s attitude when bartering with that NPC."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.salvager-jury-rig",
+      "kind": "rule",
+      "name": "Jury-Rig",
+      "source": {
+        "section": "Jury-Rig",
+        "pdfPages": [
+          62,
+          63
+        ],
+        "printedPages": [
+          62,
+          63
+        ]
+      },
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.salvager.level"
+          },
+          1
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.repair",
+          "value": {
+            "op": "sum",
+            "args": [
+              1,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "op": "sum",
+                        "args": [
+                          {
+                            "ref": "class.salvager.level"
+                          },
+                          -1
+                        ]
+                      },
+                      3
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "when": "performing temporary or jury-rigged repairs",
+          "bonusType": "competence"
+        }
+      ],
+      "parameters": {},
+      "notes": [
+        "Gain +1 competence on Repair checks for temporary or jury-rigged repairs. The bonus is +2 at level 4, +3 at level 7 and +4 at level 10."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.salvager-scavenger",
+      "kind": "rule",
+      "name": "Scavenger",
+      "source": {
+        "section": "Scavenger",
+        "pdfPages": [
+          63
+        ],
+        "printedPages": [
+          63
+        ]
+      },
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.salvager.level"
+          },
+          2
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.search",
+          "value": {
+            "op": "floor",
+            "args": [
+              {
+                "op": "divide",
+                "args": [
+                  {
+                    "ref": "class.salvager.level"
+                  },
+                  2
+                ]
+              }
+            ]
+          },
+          "when": "scavenging"
+        }
+      ],
+      "parameters": {},
+      "notes": [
+        "Add half your Salvager level, rounded down, to all Search checks when scavenging."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.salvager-mishap-sense",
+      "kind": "rule",
+      "name": "Mishap Sense",
+      "source": {
+        "section": "Mishap Sense",
+        "pdfPages": [
+          63
+        ],
+        "printedPages": [
+          63
+        ]
+      },
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.salvager.level"
+          },
+          2
+        ]
+      },
+      "effects": [
+        {
+          "op": "add",
+          "target": "save.reflex",
+          "value": {
+            "op": "sum",
+            "args": [
+              1,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "op": "sum",
+                        "args": [
+                          {
+                            "ref": "class.salvager.level"
+                          },
+                          -2
+                        ]
+                      },
+                      3
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "when": "avoiding mishaps inside damaged structures",
+          "stacking": "stacks with trap sense"
+        }
+      ],
+      "parameters": {},
+      "notes": [
+        "Gain +1 on Reflex saves to avoid mishaps in damaged structures. This increases to +2 at level 5 and +3 at level 8. Trap sense applies and stacks."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.salvager-bonus-feat",
+      "kind": "rule",
+      "name": "Bonus Feats",
+      "source": {
+        "section": "Bonus Feats",
+        "pdfPages": [
+          63
+        ],
+        "printedPages": [
+          63
+        ]
+      },
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.salvager.level"
+          },
+          3
+        ]
+      },
+      "effects": [],
+      "parameters": {
+        "levels": [
+          3,
+          6,
+          9
+        ],
+        "requiresPrerequisites": true,
+        "featOptions": [
+          "Alertness",
+          "Archaic Weapon Proficiency",
+          "Builder",
+          "Endurance",
+          "Exotic Weapon Proficiency",
+          "Fight with Anything",
+          "Gearhead",
+          "Great Fortitude",
+          "Lightning Reflexes",
+          "Low Profile",
+          "Meticulous",
+          "Personal Firearms Proficiency",
+          "Renown",
+          "Shrewd Bargainer",
+          "Thrifty Mechanic",
+          "Surface Vehicle Operation"
+        ],
+        "chapterFeatOptions": [
+          "Fight with Anything",
+          "Shrewd Bargainer",
+          "Thrifty Mechanic"
+        ]
+      },
+      "notes": [
+        "At levels 3, 6 and 9 choose a feat for which you qualify: Alertness, Archaic Weapon Proficiency, Builder, Endurance, Exotic Weapon Proficiency, Fight with Anything*, Gearhead, Great Fortitude, Lightning Reflexes, Low Profile, Meticulous, Personal Firearms Proficiency, Renown, Shrewd Bargainer*, Thrifty Mechanic*, Surface Vehicle Operation. An asterisk marks a feat described in this chapter."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.salvager-treasure-from-trash",
+      "kind": "rule",
+      "name": "Treasure from Trash",
+      "source": {
+        "section": "Treasure from Trash",
+        "pdfPages": [
+          63
+        ],
+        "printedPages": [
+          63
+        ]
+      },
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.salvager.level"
+          },
+          7
+        ]
+      },
+      "effects": [],
+      "parameters": {
+        "actionPointCost": 1
+      },
+      "notes": [
+        "Spend one action point when rolling Repair on improvised or jury-rigged equipment to make the repair permanent."
+      ]
+    },
+    {
+      "id": "apocalypse.rule.salvager-master-scavenger",
+      "kind": "rule",
+      "name": "Master Scavenger",
+      "source": {
+        "section": "Master Scavenger",
+        "pdfPages": [
+          63
+        ],
+        "printedPages": [
+          63
+        ]
+      },
+      "appliesWhen": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "class.salvager.level"
+          },
+          10
+        ]
+      },
+      "effects": [
+        {
+          "op": "set",
+          "target": "class.salvager.masterScavengerUsesPerDay",
+          "value": 1
+        }
+      ],
+      "parameters": {
+        "replacementTableId": "apocalypse.table.master-scavenger"
+      },
+      "notes": [
+        "Once per day, upon finding miscellaneous items while scavenging, choose to roll on the table below instead of the normal miscellaneous-items table."
+      ]
+    },
+    {
+      "id": "apocalypse.table.master-scavenger",
+      "kind": "table",
+      "name": "Master Scavenger miscellaneous items",
+      "source": {
+        "section": "Master Scavenger miscellaneous items",
+        "pdfPages": [
+          63
+        ],
+        "printedPages": [
+          63
+        ]
+      },
+      "columns": [
+        "roll",
+        "item",
+        "chapterTwoItem"
+      ],
+      "rows": [
+        {
+          "roll": "01–05",
+          "item": "Ammunition kit",
+          "chapterTwoItem": true
+        },
+        {
+          "roll": "06–08",
+          "item": "Beretta 92F",
+          "chapterTwoItem": false
+        },
+        {
+          "roll": "09–15",
+          "item": "Chainsaw",
+          "chapterTwoItem": false
+        },
+        {
+          "roll": "16–22",
+          "item": "Climbing gear",
+          "chapterTwoItem": false
+        },
+        {
+          "roll": "23–25",
+          "item": "Colt M1911",
+          "chapterTwoItem": false
+        },
+        {
+          "roll": "26–28",
+          "item": "Colt Python",
+          "chapterTwoItem": false
+        },
+        {
+          "roll": "29–31",
+          "item": "Concealable vest",
+          "chapterTwoItem": false
+        },
+        {
+          "roll": "32–36",
+          "item": "Deluxe electrical tool kit",
+          "chapterTwoItem": false
+        },
+        {
+          "roll": "37–41",
+          "item": "Deluxe mechanical tool kit",
+          "chapterTwoItem": false
+        },
+        {
+          "roll": "42–44",
+          "item": "Electrical generator",
+          "chapterTwoItem": true
+        },
+        {
+          "roll": "45–49",
+          "item": "Electro-optical binoculars",
+          "chapterTwoItem": false
+        },
+        {
+          "roll": "50–52",
+          "item": "Glock 17",
+          "chapterTwoItem": false
+        },
+        {
+          "roll": "53–57",
+          "item": "Laser sight",
+          "chapterTwoItem": false
+        },
+        {
+          "roll": "58–60",
+          "item": "Light-duty vest",
+          "chapterTwoItem": false
+        },
+        {
+          "roll": "61–67",
+          "item": "Lockpick set",
+          "chapterTwoItem": false
+        },
+        {
+          "roll": "68–70",
+          "item": "M16A2",
+          "chapterTwoItem": false
+        },
+        {
+          "roll": "71–73",
+          "item": "Night-vision goggles",
+          "chapterTwoItem": false
+        },
+        {
+          "roll": "74–80",
+          "item": "Portable stove",
+          "chapterTwoItem": false
+        },
+        {
+          "roll": "81–87",
+          "item": "Standard scope",
+          "chapterTwoItem": false
+        },
+        {
+          "roll": "88–94",
+          "item": "Surgery kit",
+          "chapterTwoItem": false
+        },
+        {
+          "roll": "95–97",
+          "item": "Toiletries kit",
+          "chapterTwoItem": true
+        },
+        {
+          "roll": "98–100",
+          "item": "Undercover vest",
+          "chapterTwoItem": false
+        }
+      ],
+      "notes": [
+        "¹ The ammunition kit, electrical generator and toiletries kit are described in Chapter 2. The two printed column pairs are combined into one ordered lookup."
+      ]
+    }
+  ]
+}
