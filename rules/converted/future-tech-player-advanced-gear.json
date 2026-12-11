@@ -597,7 +597,7 @@
         ]
       },
       "notes": [
-        "Program a handgun or longarm round for one listed material. It inflicts no damage on impact and instead applies the matching damage for 1d3+1 rounds. Add 4 to base ammunition purchase DC as shown in Table 1-9; the prose calls out Table 1-10."
+        "Program a handgun or longarm round for one listed material. It inflicts no damage on impact and instead applies the matching damage for 1d3+1 rounds. Add +4 to the base ammunition Purchase DC as shown in Table 1-9."
       ],
       "effects": [
         {
@@ -2225,7 +2225,7 @@
           "damage": "Special [1]",
           "critical": null,
           "damageType": null,
-          "rangeIncrementFeet": 50,
+          "rangeIncrementFeet": null,
           "rateOfFire": "S",
           "magazine": "10 int.",
           "size": "Large",
@@ -2333,7 +2333,7 @@
         ]
       },
       "notes": [
-        "The description uses a melee touch attack or self-use. On a failed DC 15 Reflex save, the target vanishes for 1d6 rounds and cannot act. It reappears in its prior square or a randomly picked adjacent square if occupied, with unchanged initiative. Table 1-17 instead lists a 50-ft. ranged increment."
+        "Use a melee touch attack or self-use. On a failed DC 15 Reflex save, the target vanishes for 1d6 rounds and cannot act. It reappears in its prior square or a randomly picked adjacent square if occupied, with unchanged initiative. Printed Table 1-17 lists a 50-ft. ranged increment, which is omitted from the playable entry."
       ],
       "effects": [
         {

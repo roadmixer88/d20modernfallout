@@ -53,21 +53,22 @@
           "ghoul",
           "deathclaw"
         ],
-        "abilityGenerationDice": "3d6",
+        "abilityPointBuyBudget": 30,
+        "allowManualRolledAbilityScores": true,
         "startingGeneralFeats": 2,
         "traitChoices": {
           "minimum": 0,
           "maximum": 2
         },
         "startingHitPointsComponents": [
-          "maximum basic class Hit Die",
+          "maximum applicable starting Hit Die",
           "Constitution modifier",
-          "Constitution score"
+          "other eligible adjustments"
         ],
         "backgroundForHuman": true
       },
       "notes": [
-        "Preserve the printed 3d6 and extra Constitution score as Fallout alternatives. The Core-precedence decision applies when campaigns do not explicitly select these Fallout variants. PDF 7 calls Smart Hero Intelligent.",
+        "FALLOUT-10 uses Core point-buy costs with a 30-point budget or manual entry of rolled scores, and Core first-level HP. The printed 3d6 default and extra Constitution score are source reference. PDF 7 calls Smart Hero Intelligent.",
         "PDF 6 discusses later access to barred skills and feats after encountering equipment. Starting at character level 2 or later generally opens up technological choices, except Drive/Pilot-based feats. Apply the more specific background or species restrictions when supplied."
       ]
     },
@@ -190,7 +191,7 @@
       "bonusFeats": [
         "toughness"
       ],
-      "startingExtraFeats": 1,
+      "startingFeatChoices": 2,
       "ordinaryFeatLevels": "every third level",
       "nativeLanguage": "deathclaw",
       "literacy": false,
@@ -266,7 +267,20 @@
           "windfall"
         ],
         "barredOccupations": [],
-        "startingEquipment": [],
+        "startingEquipment": [
+          {
+            "item": "carrying harness or sling",
+            "quantity": 1
+          },
+          {
+            "item": "water skin",
+            "quantity": 1
+          },
+          {
+            "item": "week of suitable food",
+            "quantity": 1
+          }
+        ],
         "noOccupations": true,
         "permanentlyBarredSkills": [
           "drive",
@@ -368,7 +382,8 @@
             "quantity": 1
           },
           {
-            "item": "conventional nonautomatic firearm excluding machine guns",
+            "item": "one eligible nonautomatic firearm chosen directly from local trade or salvage",
+            "weaponPoolId": "fallout.trait.background-vault-dweller",
             "quantity": 1
           },
           {
@@ -493,7 +508,28 @@
           "dilettante",
           "student"
         ],
-        "startingEquipment": [],
+        "startingEquipment": [
+          {
+            "item": "Pipe Automatic Rifle or Bolt-Action Hunting Rifle (three-round internal magazine); both PL 4 and Large",
+            "quantity": 1
+          },
+          {
+            "item": "reload for the chosen rifle",
+            "quantity": 1
+          },
+          {
+            "item": "canteen of water",
+            "quantity": 1
+          },
+          {
+            "item": "week of rations",
+            "quantity": 1
+          },
+          {
+            "item": "stimpak",
+            "quantity": 1
+          }
+        ],
         "equipmentAlternatives": [
           {
             "sourcePdfPage": 13,
@@ -605,7 +641,7 @@
             "quantity": 1
           },
           {
-            "item": "body armor, usually tanned leather",
+            "item": "Leather Armor",
             "quantity": 1
           },
           {
@@ -613,7 +649,7 @@
             "quantity": 1
           },
           {
-            "item": "sidearm",
+            "item": "Browning High Power, conventional revolver, or Colt 6520, subject to faction stock",
             "quantity": 1
           },
           {
@@ -645,13 +681,16 @@
         "longarmOptions": [
           {
             "percent": 70,
-            "type": "rifle or shotgun"
+            "type": "rifle or shotgun",
+            "choices": ["Medium Bolt-Action Hunting Rifle", "M1 Garand", "conventional pump shotgun"]
           },
           {
             "percent": 30,
-            "type": "submachine gun or assault rifle"
+            "type": "submachine gun or assault rifle",
+            "choices": ["Thompson M1928", "AK112 (selected PL 5)"]
           }
-        ]
+        ],
+        "longarmSelection": "Roll the category, then choose an eligible weapon from faction stock."
       }
     },
     {
@@ -703,7 +742,8 @@
             "quantity": 1
           },
           {
-            "item": "one conventional firearm",
+            "item": "one eligible conventional firearm chosen from local stock without an issue roll",
+            "choices": ["Browning High Power", "conventional revolver", "Pipe Rifle", "Medium Bolt-Action Hunting Rifle", "Winchester 94", "conventional pump shotgun", "sawed-off shotgun", "Colt 6520 (selected PL 5)"],
             "quantity": 1
           },
           {
@@ -789,11 +829,14 @@
             "quantity": 1
           },
           {
-            "item": "Pipboy",
+            "item": "Pip-Boy",
+            "progressLevel": 6,
+            "access": "vault stock",
             "quantity": 1
           },
           {
-            "item": "conventional nonautomatic ranged weapon",
+            "item": "one eligible nonautomatic firearm chosen directly from vault stock",
+            "choices": ["Browning High Power", "conventional revolver", "Medium Bolt-Action Hunting Rifle", "M1 Garand", "conventional pump shotgun", "Colt 6520 (selected PL 5)"],
             "quantity": 1
           },
           {
@@ -911,11 +954,16 @@
         ],
         "animalAffinityBonusMultiplier": 0.5,
         "startingWeapon": {
+          "energySourceRequirement": "Established PL 6 faction stock, vault stock, or rare salvage before rolling",
           "energyChance": 45,
           "energyPistolConditionalChance": 75,
+          "energyPistol": "Wattz 1000",
           "energyRifleConditionalChance": 25,
+          "energyRifle": "Wattz 2000 (standard)",
           "energyReloads": 2,
-          "otherwise": "pistol, revolver, nonassault rifle or shotgun with three reloads"
+          "otherwise": "Choose one eligible firearm from the approved Outsider pool with three spare reloads.",
+          "conventionalPoolId": "fallout.trait.background-outsider",
+          "conventionalReloads": 3
         }
       }
     },
@@ -997,14 +1045,15 @@
         "alwaysCrossClass": "technology-related skills",
         "startingWeapon": {
           "firearmChance": 40,
+          "firearmRollRequirement": "Eligible local stock available through trade or salvage",
           "firearmOptions": [
-            "pistol",
-            "revolver",
-            "rifle other than assault rifle",
-            "shotgun"
+            "conventional revolver",
+            "Pipe Rifle",
+            "Medium Bolt-Action Hunting Rifle",
+            "conventional shotgun"
           ],
           "firearmReloads": 2,
-          "otherwise": "melee weapon"
+          "otherwise": "Choose a club, knife, or spear."
         },
         "animalAffinityBonusMultiplier": 2
       },
@@ -1046,9 +1095,16 @@
       "species": "human",
       "inherits": "fallout.trait.background-beastlord",
       "companionOverride": "none",
+      "startingWeaponOverride": {
+        "firearmChance": 40,
+        "firearmRollRequirement": "Eligible local stock available through trade or salvage",
+        "firearmOptions": ["conventional revolver", "Pipe Rifle", "Medium Bolt-Action Hunting Rifle", "Winchester 94", "conventional shotgun"],
+        "firearmReloads": 2,
+        "otherwise": "Choose a club, spear, or hand axe."
+      },
       "alwaysFindsWayAroundHomeTerritory": true,
       "notes": [
-        "The source says start like Beastlords with the companion exception, then lists the Survival bonus. Whether this replaces inherited free Handle Animal ranks needs adjudication. Do not assume both."
+        "The Tribal's 3 Survival ranks replace the inherited Beastlord Handle Animal grant. Inherit the Beastlord's clothing, water or milk, and week of scavenged food. Use the Tribal starting weapon override."
       ]
     },
     {
@@ -1081,7 +1137,7 @@
           "change": "Subtract 1d4 Intelligence"
         },
         {
-          "rollMin": 20,
+          "rollMin": 21,
           "rollMax": 85,
           "change": "Subtract 2 Intelligence"
         },
@@ -1092,7 +1148,7 @@
         }
       ],
       "notes": [
-        "The two ranges overlap at 20. Do not select a result for exactly 20 pending adjudication."
+        "FALLOUT-09 assigns 20 to the 11–20 result and starts the subtract-2 result at 21."
       ]
     },
     {

@@ -394,9 +394,10 @@
         ],
         "printedPages": []
       },
-      "effectText": "+2 INT +1 CHA +2 Spot,Listen,Search 24 HR",
+      "effectText": "+2 INT, +2 enhancement to CHA, +2 Spot, Listen, Search for 24 hours",
       "withdrawalText": "-2 INT 12 HR awake or 8 HR of sleep",
       "addictionChanceAsPrinted": "20",
+      "addictionChancePercent": 20,
       "reuseCompulsionAsPrinted": "1 WEEK",
       "effects": [
         {
@@ -416,7 +417,8 @@
         {
           "op": "add",
           "target": "ability.charisma.score",
-          "value": 1,
+          "value": 2,
+          "bonusType": "enhancement",
           "when": {
             "op": "eq",
             "args": [
@@ -500,12 +502,6 @@
       "intake": "pill",
       "reuseIntervalHours": 168,
       "addictionRuleId": "drugs.rule.addiction",
-      "manualResolution": [
-        {
-          "condition": "parse addiction chance",
-          "reason": "The addiction cell prints 20 without a percent sign. The reuse interval is one week."
-        }
-      ],
       "chemFamilies": [
         "mentats"
       ]
@@ -524,6 +520,7 @@
       "effectText": "+2 WIS +2 INT +1 CHA +2 Spot,Listen,Search 24 HR",
       "withdrawalText": "-2 WIS -2 INT 12 HR awake or 8 HR of sleep",
       "addictionChanceAsPrinted": "40",
+      "addictionChancePercent": 40,
       "reuseCompulsionAsPrinted": "1 WEEK",
       "effects": [
         {
@@ -655,12 +652,6 @@
       "intake": "pill",
       "reuseIntervalHours": 168,
       "addictionRuleId": "drugs.rule.addiction",
-      "manualResolution": [
-        {
-          "condition": "parse addiction chance",
-          "reason": "The addiction cell prints 40 without a percent sign. The reuse interval is one week."
-        }
-      ],
       "chemFamilies": [
         "mentats"
       ]
@@ -866,7 +857,7 @@
             ]
           },
           "scope": {
-            "bypassAsPrinted": "*"
+            "damageType": "all"
           }
         }
       ],
@@ -878,12 +869,7 @@
       "intake": "injector or suppository",
       "reuseIntervalHours": 24,
       "addictionRuleId": "drugs.rule.addiction",
-      "manualResolution": [
-        {
-          "condition": "resolve damage reduction bypass",
-          "reason": "The PDF prints DR 5/* without defining the asterisk."
-        }
-      ],
+      "notes": ["DRUGS-04 applies DR 5 to each HP damage instance of any type. Use the highest applicable flat reduction."],
       "chemFamilies": [
         "psycho"
       ]
@@ -1018,12 +1004,9 @@
         }
       ],
       "intake": "pill",
-      "manualResolution": [
-        {
-          "condition": "resolve duration",
-          "reason": "Each dose adds +2 to radiation Fortitude saves up to +10, but no duration is printed."
-        }
-      ]
+      "phaseDurations": {
+        "active": "1 hour per dose"
+      }
     },
     {
       "id": "drugs.drug.stimpack",
@@ -1482,12 +1465,8 @@
         "withdrawal": "1 hour"
       },
       "intake": "pasty drink",
-      "manualResolution": [
-        {
-          "condition": "resolve addiction and reuse",
-          "reason": "The two cells are blank; the same table uses dashes where an entry explicitly lists no value."
-        }
-      ]
+      "addictionChancePercent": 0,
+      "reuseIntervalHours": null
     },
     {
       "id": "drugs.craft.after-burner",
@@ -1672,6 +1651,33 @@
       "setup": "--"
     },
     {
+      "id": "drugs.drug.chamelion",
+      "kind": "drug",
+      "name": "Chamelion",
+      "source": {
+        "section": "Crafting (recipe baseline; effect approved for the campaign)",
+        "pdfPages": [3],
+        "printedPages": []
+      },
+      "progressLevel": 5,
+      "stockSources": ["specialist chem traders", "equipped settlements", "faction stores", "prewar salvage"],
+      "effectText": "On consumption, gain a +4 competence bonus on Hide checks for 10 minutes. Grants no concealment or miss chance.",
+      "activeDurationMinutes": 10,
+      "addictive": false,
+      "addictionChancePercent": 0,
+      "effectTrigger": "on consumption",
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.hide.check",
+          "value": 4,
+          "bonusType": "competence",
+          "when": { "op": "eq", "args": [{ "ref": "drug.phase" }, "active"] }
+        }
+      ],
+      "recipeId": "drugs.craft.chamelion"
+    },
+    {
       "id": "drugs.craft.chamelion",
       "kind": "crafting-recipe",
       "name": "Chamelion",
@@ -1683,7 +1689,9 @@
         "printedPages": []
       },
       "craftDc": 20,
-      "setup": "Lab"
+      "setup": "Lab",
+      "ingredients": ["copper oxide", "refined hubflower", "vodka"],
+      "outputDrugId": "drugs.drug.chamelion"
     },
     {
       "id": "drugs.craft.cherry-mentates",
@@ -1822,7 +1830,7 @@
         },
         {
           "op": "set",
-          "target": "drug.recovery.days",
+          "target": "drug.recovery.successesRequired",
           "value": 5,
           "when": "attempting cold-turkey recovery"
         },
@@ -1841,22 +1849,9 @@
       ],
       "notes": [
         "Use the item's 24-hour or one-week interval. This campaign uses the approved addiction timing and withdrawal rule for missed doses.",
-        "The PDF names cold turkey, medical attention, Addictol and Fixer. The approved expansion supplies Addictol's procedure.",
+        "Five successful daily saves are required. Only reuse resets progress. Successful DC 20 Treat Injury lowers that day's recovery save to DC 25.",
+        "Fixer suppresses withdrawal penalties for 24 hours while the withdrawal timer continues. Addictol ends one chosen addiction and its withdrawal.",
         "The Will save on exposure to the drug applies to currently addicted and recovered characters at their respective DCs."
-      ],
-      "manualResolution": [
-        {
-          "condition": "select applicable supplement",
-          "reason": "Fallout d20 Rules PDF 52 gives different reuse, recovery and Will-save values."
-        },
-        {
-          "condition": "resolve failed recovery check",
-          "reason": "The five-day instruction does not say whether failure restarts the full count or has another consequence."
-        },
-        {
-          "condition": "resolve alternative recovery",
-          "reason": "The PDF gives no procedure for medical attention or Fixer. The approved expansion defines Addictol."
-        }
       ],
       "policyRuleId": "drugs.rule.addiction-timing"
     },
@@ -1967,9 +1962,26 @@
       "effects": []
     },
     {
+      "id": "drugs.drug.fixer",
+      "kind": "drug",
+      "name": "Fixer",
+      "progressLevel": 5,
+      "stockSources": ["clinics", "medical traders", "medical salvage"],
+      "source": {
+        "section": "Addiction (approved DRUGS-02 campaign effect)",
+        "pdfPages": [1],
+        "printedPages": []
+      },
+      "effectText": "Suppresses withdrawal penalties for 24 hours. Withdrawal time continues. It does not end addiction or advance recovery.",
+      "activeDurationMinutes": 1440,
+      "recoveryRuleId": "drugs.rule.addiction"
+    },
+    {
       "id": "drugs.drug.med-x",
       "kind": "drug",
       "name": "Med-X",
+      "progressLevel": 5,
+      "stockSources": ["clinics", "faction medical stores", "specialist medical traders", "prewar medical salvage"],
       "source": {
         "section": "Approved Fallout chem expansion (PDF pages are baseline references)",
         "pdfPages": [
@@ -2050,6 +2062,8 @@
       "id": "drugs.drug.berry-mentats",
       "kind": "drug",
       "name": "Berry Mentats",
+      "progressLevel": 5,
+      "stockSources": ["specialist chem traders", "equipped settlements with the formula and inputs", "occasional prewar chem salvage"],
       "source": {
         "section": "Approved Fallout chem expansion (PDF pages are baseline references)",
         "pdfPages": [
@@ -2140,6 +2154,8 @@
       "id": "drugs.drug.addictol",
       "kind": "drug",
       "name": "Addictol",
+      "progressLevel": 5,
+      "stockSources": ["clinics", "medical traders", "medical salvage"],
       "source": {
         "section": "Approved Fallout chem expansion (PDF pages are baseline references)",
         "pdfPages": [
@@ -2214,13 +2230,13 @@
         "status": "approved",
         "source": "Fallout chem expansion"
       },
-      "effectText": "+1 Charisma and +2 on Diplomacy, Gather Information and Barter checks for 6 hours.",
-      "withdrawalText": "−1 Charisma and −2 on those checks for 8 hours.",
+      "effectText": "+2 enhancement bonus to Charisma and +2 on Diplomacy, Gather Information and Barter checks for 6 hours.",
+      "withdrawalText": "−2 Charisma and −2 on those checks for 8 hours.",
       "effects": [
         {
           "op": "add",
           "target": "ability.charisma.score",
-          "value": 1,
+          "value": 2,
           "when": {
             "op": "eq",
             "args": [
@@ -2234,7 +2250,7 @@
         {
           "op": "add",
           "target": "ability.charisma.score",
-          "value": -1,
+          "value": -2,
           "when": {
             "op": "eq",
             "args": [

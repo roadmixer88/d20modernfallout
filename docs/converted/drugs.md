@@ -107,8 +107,10 @@ Roll addiction once per dose for chems with a listed chance. Track each named dr
 
 | Chem | Effect | Addiction and reuse | Withdrawal | Recipe |
 | --- | --- | --- | --- | --- |
+| Chamelion | +4 competence on Hide checks for 10 minutes after consumption. Grants no concealment or miss chance. | None | None. | DC 20, Lab. Use the existing Chamelion recipe. |
+| Fixer | Suppress withdrawal penalties for 24 hours. Withdrawal time continues. Addiction and recovery progress retain their current state. | — | — | — |
 | Med-X | Reduce physical weapon damage by 3 per hit for 1 hour. Use the highest applicable flat damage reduction. | 20%, 24 hours | Until reuse or recovery, −1 Dexterity and −2 Fortitude. | DC 20, Lab. Medical stock and a sealed injector. |
 | Berry Mentats | +2 Intelligence and +2 Spot against living creatures within 30 feet for 1 hour. The Spot bonus offsets up to 2 points of dim light or partial concealment penalties. Total cover blocks detection. | 20%, weekly | −2 Intelligence for 12 hours awake or 8 hours asleep. | DC 20, Lab. One Mentats dose and a berry reagent. |
 | Addictol | End one chosen current chem addiction and its withdrawal. The character counts as recovered for that drug's Will save when it is present. | None | None. | DC 25, Lab. Rare medical stock and a recovered Addictol formula. |
-| Cherry Mentats | +1 Charisma and +2 on Diplomacy, Gather Information and Barter checks for 6 hours. | 20%, weekly | −1 Charisma and −2 on those checks for 8 hours. | DC 20, Lab. Mentats, tar berry extract and horse cherries. |
+| Cherry Mentats | +2 enhancement bonus to Charisma and +2 on Diplomacy, Gather Information and Barter checks for 6 hours. | 20%, weekly | −2 Charisma and −2 on those checks for 8 hours. | DC 20, Lab. Mentats, tar berry extract and horse cherries. |
 | Psychobuff | +3 Strength, +2 Constitution and 1d8 temporary HP for 1 hour. Apply the normal rules for changes in Constitution. | 40%, 24 hours | −2 Strength and −2 Constitution for 8 hours. | DC 25, Lab. One Buffout dose, one Psycho dose and purified water. |

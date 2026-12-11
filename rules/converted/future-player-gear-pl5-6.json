@@ -115,9 +115,9 @@
         "damage",
         "critical",
         "damageType",
-        "entryUnderRangeIncrement",
-        "entryUnderRateOfFire",
-        "entryUnderMagazine",
+        "burstRadiusFeet",
+        "reflexDC",
+        "rangeIncrementFeet",
         "size",
         "weightPounds",
         "purchaseDC",
@@ -129,9 +129,9 @@
           "damage": "5d6",
           "critical": null,
           "damageType": "Slashing",
-          "entryUnderRangeIncrement": "20 ft.",
-          "entryUnderRateOfFire": 15,
-          "entryUnderMagazine": "10 ft.",
+          "burstRadiusFeet": 20,
+          "reflexDC": 15,
+          "rangeIncrementFeet": 10,
           "size": "Tiny",
           "weightPounds": 1,
           "purchaseDC": 18,
@@ -142,9 +142,9 @@
           "damage": "3d6 nonlethal plus special¹",
           "critical": null,
           "damageType": "Sonic",
-          "entryUnderRangeIncrement": "15 ft.",
-          "entryUnderRateOfFire": 12,
-          "entryUnderMagazine": "10 ft.",
+          "burstRadiusFeet": 15,
+          "reflexDC": 12,
+          "rangeIncrementFeet": 10,
           "size": "Tiny",
           "weightPounds": 1,
           "purchaseDC": 15,
@@ -153,13 +153,7 @@
       ],
       "notes": [
         "¹ See the weapon description for details.",
-        "The source headers for the three middle columns appear to come from a ranged weapon table. The entries align with burst radius, Reflex DC and range increment in Table 3-8. The values are preserved under the printed headings pending adjudication."
-      ],
-      "manualResolution": [
-        {
-          "condition": "interpret explosive columns",
-          "reason": "Range Increment, Rate of Fire and Magazine contain values consistent with Burst Radius, Reflex DC and Range Increment."
-        }
+        "The printed table labels these columns Range Increment, Rate of Fire, and Magazine. The corrected headings follow the layout of Table 3-8 and retain the printed values."
       ]
     },
     {
@@ -196,7 +190,7 @@
         ]
       },
       "notes": [
-        "Its blast deals 5d6 slashing damage. Table 3-2 preserves the source’s mislabeled columns."
+        "Its blast deals 5d6 slashing damage. See Table 3-2 for burst radius, Reflex DC, and range increment."
       ],
       "effects": []
     },

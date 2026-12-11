@@ -59,6 +59,8 @@ PDF pages 58–59. Negotiation or competing advocacy can use opposed Diplomacy c
 
 PDF pages 59–60. Trained only. The GM rolls secretly. Use the appropriate kit for the game task. Missing appropriate tools gives −4 and Cautious gives +2 with at least 1 rank. A lock release gun automatically opens a cheap or average mechanical lock under its game rules.
 
+**Fallout campaign rule.** Use Intelligence for Disable Device by default. The GM may call for Dexterity instead when the character's approach relies primarily on manual precision. For example, use Intelligence to work out how a trap functions and identify a way to disable it, or Dexterity to carefully manipulate a delicate component. In either case, use the character's Disable Device ranks and the ability modifier the GM selects for that check.
+
 | Lock quality | DC |
 | --- | ---: |
 | Cheap | 20 |

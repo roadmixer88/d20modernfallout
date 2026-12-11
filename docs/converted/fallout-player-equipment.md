@@ -20,7 +20,7 @@ On PDF 48, **Currency in the Wastes** continues from the bottom left to the top 
 | Vault Jumpsuit | — | Vault clothing, usually with a PIPBoy. Little or no weather protection. | 49 |
 | Reaver Clothing | — | Can incorporate technology similar in function to a PIPBoy. | 49 |
 | NBC Suit | — | Sealed complete suit protects against radiation, airborne contagion, and chemical gas in-game. After the wearer takes five points of damage, protection stops until repaired. | 49–50 |
-| Autodoc | — | Requires a trained operator. Treats up to twice the operator’s Treat Injury skill (the source is unclear about ranks versus modifier). Treating each patient takes 15 minutes. Halve check DCs and round up. Restore Hit Points heals 2d4, and Surgery heals 1d6 extra. Halve surgery time for patients below 0 HP and round down. Postoperative fatigue is 20 hours minus 2 hours per point above the DC, minimum 6 hours. A character cannot obtain the full effects while operating it alone on themself. | 50 |
+| Autodoc | — | Requires a trained operator. Treats up to twice the operator’s Treat Injury ranks per session (FALLOUT-23). Treating each patient takes 15 minutes. Halve check DCs and round up. Restore Hit Points heals 2d4, and Surgery heals 1d6 extra. Halve surgery time for patients below 0 HP and round down. Postoperative fatigue is 20 hours minus 2 hours per point above the DC, minimum 6 hours. A character cannot obtain the full effects while operating it alone on themself. | 50 |
 | Attribute Enhancement | — | One-time +1 to the enhanced ability. Price 3,000–7,000, recovery 2–8 weeks. Facilities and availability depend on GM. | 50 |
 | Dermal Impact Armor | — | DR 2 against ballistic attacks. +2 Reflex against the printed explosive and flame weapon categories. | 51 |
 | Dermal Impact Assault Enhancements | — | Requires Dermal Impact Armor. Additional DR 2 against ballistic attacks and additional +2 Reflex against the printed categories. Charisma −1. | 51 |
@@ -72,7 +72,7 @@ PDF 62 (printed 15). Proficiency: Personal Firearms Proficiency.
 | Browning HP | 2d6 | 20 | Bal | 40 | S | 13 box (9mm) | Medium | 2 | 2300 |
 | Calico M950 | 2d6 | 20 | Bal | 50 | S | 50 box (9mm) | Medium | 3 | 1800 |
 | Casull | 2d8 | 20 | Bal | 40 | S | 6 cyl (.44) | Medium | 4 | 1200 |
-| Colt 6250 | 2d6 | 20 | Bal | 30 | S | 12 box (10mm) | Small | 4 | 250 |
+| Colt 6520 | 2d6 | 20 | Bal | 30 | S | 12 box (10mm) | Small | 4 | 250 |
 | Desert Eagle | 2d8 | 20 | Bal | 40 | S | 9 box (.44) | Medium | 4 | 2750 |
 | HSI Mauser | 2d6 | 20 | Bal | 30 | S | 7 box (9mm) | Medium | 3 | 1000 |
 | Sig Sauer 14mm | 2d8-1 | 20 | Bal | 40 | S | 6 box (14mm) | Medium | 5 | 1100 |
@@ -81,7 +81,7 @@ PDF 62 (printed 15). Proficiency: Personal Firearms Proficiency.
 
 - Needler: applies an existing game poison effect as its payload.
 - SIG Sauer 14mm ignores 2 points of Defense and DR with the printed AP round.
-- Description on PDF 55 calls the Colt 6520, while table calls it 6250.
+- FALLOUT-19 uses Colt 6520 from PDF 55, correcting the printed table's 6250.
 
 ### Table 5-2 · Conventional Longarms
 
@@ -113,6 +113,18 @@ PDF 63 (printed 16). Proficiency: Personal Firearms Proficiency.
 | Winchester City Killer | 2d8 | 20 | Bal | 40 | S,A | 10 int (12 ga.) | Medium | 11 | 3000 |
 
 - AK112 uses 5mm in the table and 5.56mm in prose on PDF 55.
+
+#### Approved Fallout campaign longarms
+
+These longarms use Personal Firearms Proficiency. Both bolt-action profiles use the Single rate of fire and the normal full-round internal-magazine reload.
+
+| Weapon | PL | Damage | Crit | Type | Range (ft.) | Rate | Magazine | Size | Weight (lb.) | Price |
+| --- | ---: | --- | ---: | --- | ---: | --- | --- | --- | ---: | ---: |
+| Pipe Automatic Rifle | 4 | 2d4 | 20 | Ballistic | 20 | S, A | 20 box (10mm) | Large | 9 | 600 |
+| Bolt-Action Hunting Rifle | 4 | 2d8 | 20 | Ballistic | 80 | Single | 3 int. (7.62mm) | Large | 8 | 900 |
+| Medium Bolt-Action Hunting Rifle | 4 | 2d8 | 20 | Ballistic | 70 | Single | 3 int. (7.62mm) | Medium | 7 | 800 |
+
+Use the Medium profile in eligible Human and Ghoul starting pools. Super Mutants use the Large profile and receive one spare reload if they choose it.
 
 ### Table 5-3 · Miniguns
 
@@ -165,14 +177,14 @@ PDF 65 (printed 18). Proficiency: Exotic Weapons Proficiency (energy weapon).
 | Weapon | Damage | Crit | Type | Range (ft.) | Rate | Magazine | Size | Weight (lb.) | Price |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Wattz 2000 | 3d8+2 | 20 | Las | 100 | S | 12 MFC | Large | 17 | 6000 |
-| Wattz 2000 Expanded Capacity | 3d8+2 | 20 | Las | 100 | S | 12 SEC* | Large | 17 | 6500 |
+| Wattz 2000 Expanded Capacity | 3d8+2 | 20 | Las | 100 | S | 24 MFC | Large | 17 | 6500 |
 | P94 | 3d10+2 | 20 | En | 60 | S | 10 MFC | Large | 12 | 10000 |
 | Turbo | 3d10+4 | 20 | En | 60 | S | 10 MFC | Large | 19 | 11000 |
 | YK42B | 3d12 | (18) 20 | En | 70 | S | 12 MFC | Large | 9 | 10000 |
 | M72 | 3d10+5 | 20 | Bal | 130 | S | 20 (EC 2mm) | Large | 9 | 12000 |
 
 - Laser ignores 3 DR. Plasma ignores 6 DR. Pulse against electronics threatens 18–20 and adds one damage die. Gauss gets +1 against natural, medium, heavy or powered armor and ignores 7 DR.
-- Expanded Wattz has a maximum 24 shots per full charge. Prose mentions MFC; its table shows SEC.
+- FALLOUT-19 uses MFC and 24 shots per full charge for the expanded Wattz, correcting the printed SEC entry.
 
 ### Table 5-7 · Other Ranged Weapons
 
@@ -239,12 +251,12 @@ PDF 66 (printed 19).
 | 40mm Grenade | 3d6 | Slash | 10 | 15 | — | Small | 1 | — |
 | Acid | 2d6 | Acid | 10 | 15 | 10 | Small | 3 | 300 |
 | Boom Bugs | 2d6 | Fire | 5 | 10 | 10 | Small | 2 | 100 |
-| Incendiary | 3d6 | Fire | 20 | 15 | 10 | Small | 3 | 350 |
+| Incendiary | 2d6 | Fire | 20 | 15 | 10 | Small | 3 | 350 |
 | Powder Bag | 1d6 | — | 5 | 15 | 10 | Small | 1 | 30 |
 | Plasma | 5d6 | En | 20 | 15 | 10 | Small | 1 | 300 |
 | Pulse | 5d6 | En | 20 | 18 | 10 | Small | 1 | 250 |
 
-- Acid adds 1d6 per round for 1d6 rounds or until removed in-game. Incendiary note says initial 2d6 then 1d6 until Reflex DC 15 succeeds, conflicting with 3d6 table value. Powder Bag requires Fort DC 15 or stun 1d4 rounds. Pulse harms electronics only.
+- Acid adds 1d6 per round for 1d6 rounds or until removed in-game. FALLOUT-20 uses 2d6 initial Incendiary damage, then 1d6 per round until a DC 15 Reflex save succeeds. Powder Bag requires Fort DC 15 or stun 1d4 rounds. Pulse harms electronics only.
 
 ### Table 5-12 · Traps and Landmines
 
@@ -260,6 +272,15 @@ PDF 67 (printed 20).
 | T45SE | 6d6 | Conc | 10 | 20 | — | Small | 3 | 1250 |
 
 - Claymore abstract game damage: 6d6 in the cone, 2d6 outside the cone but inside the burst, Reflex halves. EMP deals 1d6 to living targets. Gas Trap uses the selected Core game poison. T06 Acid adds 1d6 for 1d6 rounds or until removed in-game. Footnote 4 gives 10 ignored hardness/DR without a table row marker. T45SE ignores 5 hardness/DR. T45LE is described on PDF 62 (price 1500) without its own table row.
+
+#### Approved Fallout campaign equipment
+
+| Item | Damage | Area or target | Save | Size | Weight | Price | Special |
+| --- | --- | --- | --- | --- | --- | ---: | --- |
+| Salvage Cutter | 4d6 energy | One object or construct within reach | — | Small | 4 lb. | 1,250 | Single-use. Ignore up to 10 hardness or DR, whichever applies. |
+| T45LE | 6d6 concussion | 15-ft. burst | Reflex DC 20 half | Small | 4 lb. | 1,500 | Single-use. Apply normal hardness and DR. |
+
+The Salvage Cutter is original campaign equipment. The T45LE's name and price come from PDF 62, and its game stats were approved for the campaign. Table 5-12 footnote 4 remains unassigned.
 
 ### Table 5-13 · Ammunition Types
 

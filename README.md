@@ -2,6 +2,10 @@
 
 Local development foundation for a d20 Modern character sheet and a structured Fallout rules compendium. Feature PRDs will define character editing, multiclass progression, compendium schemas, and persistence.
 
+## Campaign rules
+
+See the [consolidated Fallout ruleset](docs/fallout-ruleset.md) for the 2277 campaign, character creation, equipment access, and encounter procedures. The [adjudication record](docs/rules-adjudication-questions.md) preserves individual rulings and source pages.
+
 ## Local development
 
 Requires Node.js 24 or newer and npm. Run `npm ci` from this directory. Start the processes in separate terminals.

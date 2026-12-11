@@ -71,7 +71,7 @@ Extend the disposable pistol as a move action. On a hit at 20 ft. or more, its w
 ### Nanoround
 *PDF 20, 21*
 
-Program a handgun or longarm round for one listed material. It inflicts no damage on impact and instead applies the matching damage for 1d3+1 rounds. Add 4 to base ammunition purchase DC as shown in Table 1-9; the prose calls out Table 1-10.
+Program a handgun or longarm round for one listed material. It inflicts no damage on impact and instead applies the matching damage for 1d3+1 rounds. Add +4 to the base ammunition Purchase DC as shown in Table 1-9.
 
 ### Nanoround programming settings
 *PDF 21*
@@ -301,7 +301,7 @@ Mindlink telepathy connects only attuned units (500-ft. maximum). To pair units,
 | weapon | damage | critical | damage type | range increment feet | rate of fire | magazine | size | weight lb | purchase DC | restriction |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Antimatter launcher | 8d12 [1] | 20 | Energy | 80 | S | 12 int. | Large | 16 | 24 | Mil (+3) |
-| Displacement wand | Special [1] | — | — | 50 | S | 10 int. | Large | 14 | 22 | Res (+2) |
+| Displacement wand | Special [1] | — | — | — | S | 10 int. | Large | 14 | 22 | Res (+2) |
 | Pulsemaser | 3d8 [1] | 20 | Energy | 100 | S, A | 24 int. | Large | 14.5 | 25 | Res (+2) |
 
 1. See the individual description.
@@ -321,7 +321,7 @@ Deals 8d12 on a normal hit and 5d12 splash damage to anything in an adjacent squ
 ### Displacement wand
 *PDF 27*
 
-The description uses a melee touch attack or self-use. On a failed DC 15 Reflex save, the target vanishes for 1d6 rounds and cannot act. It reappears in its prior square or a randomly picked adjacent square if occupied, with unchanged initiative. Table 1-17 instead lists a 50-ft. ranged increment.
+Use a melee touch attack or self-use. On a failed DC 15 Reflex save, the target vanishes for 1d6 rounds and cannot act. It reappears in its prior square or a randomly picked adjacent square if occupied, with unchanged initiative. Printed Table 1-17 lists a 50-ft. ranged increment, which is omitted from the playable entry.
 
 ### Pulsemaser
 *PDF 27*

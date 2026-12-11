@@ -12,7 +12,7 @@ Bracing continues at the top right of PDF 17. Drunken Master crosses to PDF 18, 
 | 17 | Powered Melee Weapon Proficiency | — | Removes the −4 nonproficiency penalty when attacking with powered melee weapons. |
 | 17 | Adrenaline Rush | Str below 17 | +1 Strength below half maximum HP. |
 | 17 | Better Criticals | BAB +6, Dex 13, unavailable to mutants | Add 1d6 damage on confirmed critical hits. Do not multiply it. |
-| 17 | Bonsai | Ghoul, Knowledge (earth and life sciences) 5 ranks, Craft (chemical) 4 ranks | The character’s tree produces 1d4 fruits. The source gives no frequency. |
+| 17 | Bonsai | Ghoul, Knowledge (earth and life sciences) 5 ranks, Craft (chemical) 4 ranks | The tree produces 1d4 fruits every 7 in-game days, starting 7 days after taking Bonsai. Roll once per tree per harvest. The interval is an approved campaign ruling. |
 | 17 | Bracing | BAB +6, Con 13 | Count as one size larger for firing guns from a standing position. |
 | 17 | Brutish Hulk | Deathclaw, Str 16, Con 9 | Double the usual HP gained when leveling. |
 | 17 | Cancerous Growth | Ghoul, Str below 14 | +2 HP from natural healing and regenerate broken limbs. |
@@ -112,6 +112,10 @@ On PDF 22’s right column, add the Charisma-based Barter skill. Oppose the merc
 | 20 | 29 | 20 |
 | 30 | 39 | 25 |
 | 40 | — | 30 |
+
+**Trade Units (TU).** The GM can value trade goods in TU using local prices. Use the Fallout Barter check above by default for a negotiated TU exchange and apply its percentage adjustment to the TU price. For example, winning by 5 on a trade priced at 40 TU lowers the price to 36 TU. Community Support grants expressed in TU represent goods of that value.
+
+Resolve each trade with one procedure. For an abstract exchange, the GM can use [opposed Wealth](future-player-campaigns.md#the-wasteland-barter). If using the [Apocalypse barter variant](apocalypse-player-ruins-trade.md#bartering), its merchant-attitude multipliers are an alternative procedure. See [Trade Units, starting gear, and Wealth](apocalypse-player-ruins-trade.md#trade-units-starting-gear-and-wealth) for valuation benchmarks and the broader optional economy.
 
 ## Prestige classes
 

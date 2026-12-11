@@ -283,4 +283,4 @@ Level 10. Once per day for up to ten minutes, gain +5 enhancement to Strength, C
 | 8 | 4 | 5 | 20 | 5d6 | 5 |
 | 10 | 4 | 5 | 20 | 6d6 | 6 |
 
-The ready-to-use Sorcerer lists four daily breath uses at 10th level. The class table lists six. Use the class table provisionally.
+**Corrected ready-to-use example (PDF 54).** The level-10 Sorcerer's Drakebreath deals 6d6 damage and can be used six times per day. The printed example lists four uses.

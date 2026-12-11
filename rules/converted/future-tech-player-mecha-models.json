@@ -1324,6 +1324,14 @@
       ],
       "rows": [
         {
+          "originalSlots": 0,
+          "newSlots": 1,
+          "craftMechanicalDC": 20,
+          "timeHours": 6,
+          "rawMaterialsPurchaseDC": 18,
+          "provenance": "Approved campaign row. Applies only to an existing body part."
+        },
+        {
           "originalSlots": 1,
           "newSlots": 2,
           "craftMechanicalDC": 25,

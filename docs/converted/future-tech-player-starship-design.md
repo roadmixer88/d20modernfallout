@@ -30,7 +30,7 @@ Pick the ship’s Hit Dice within the entry’s range. Each Hit Die grants 20 hi
 
 ### Table 2-1: Starship Type
 
-| Type | Size | Hit Dice | Minimum crew | Minimum passenger | Max. systems | Defense systems | Weapon base purchase DC |
+| Type | Size | Hit Dice | Minimum crew | Maximum passengers | Max. systems | Defense systems | Weapon base purchase DC |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Ultralight | Large¹ | 1–3 | 0 | 4 | 0–1 | 0–1 | 36 |
 | Ultralight | Huge | 3–6 | 1 | 8 | 1–2 | 1–2 | 40 |
@@ -46,7 +46,7 @@ Pick the ship’s Hit Dice within the entry’s range. Each Hit Die grants 20 hi
 
 ¹ Large starships are rare, and most are unmanned drones.
 
-The source column reads “Minimum Passenger.” The passenger rules describe a maximum. The final three headings are visibly split as “Max Systems,” “Defense Systems,” and “Weapon Base Purchase DC.” The rules on physical page 38 give the same Hit Dice divisor for weapons and defenses. The table preserves the two range columns in their printed order.
+The source column reads “Minimum Passenger.” The adjudicated heading reflects the maximum described in the passenger rules. The final three headings are visibly split as “Max Systems,” “Defense Systems,” and “Weapon Base Purchase DC.” The rules on physical page 38 give the same Hit Dice divisor for weapons and defenses. The table preserves the two range columns in their printed order.
 
 ### Table 2-2: Starship Sizes
 

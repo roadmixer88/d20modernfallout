@@ -21,14 +21,14 @@ Weapons, armor and gear of each era remain available at later progress levels. E
 
 ### Table 3-2 — Progress Level 5 Explosives and Splash Weapons
 
-| Weapon | Damage | Critical | Damage type | Range increment (printed) | Rate of fire (printed) | Magazine (printed) | Size | Weight (lb.) | Purchase DC | Restriction |
+| Weapon | Damage | Critical | Damage type | Burst Radius | Reflex DC | Range Increment | Size | Weight (lb.) | Purchase DC | Restriction |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Grenade, shrapnel | 5d6 | — | Slashing | 20 ft. | 15 | 10 ft. | Tiny | 1 | 18 | Mil (+3) |
 | Grenade, sonic pulse | 3d6 nonlethal plus special¹ | — | Sonic | 15 ft. | 12 | 10 ft. | Tiny | 1 | 15 | Res (+2) |
 
 ¹ See the weapon description for details.
 
-The source headers for the three middle columns appear to come from a ranged weapon table. The entries align with burst radius, Reflex DC and range increment in Table 3-8. The values are preserved under the printed headings pending adjudication.
+The printed table labels these columns Range Increment, Rate of Fire, and Magazine. The corrected headings follow the layout of Table 3-8 and retain the printed values.
 
 #### Falcon .45
 
@@ -36,7 +36,7 @@ An automatic-capable pistol with the statistics in Table 3-1.
 
 #### Shrapnel grenade
 
-Its blast deals 5d6 slashing damage. Table 3-2 preserves the source’s mislabeled columns.
+Its blast deals 5d6 slashing damage. See Table 3-2 for burst radius, Reflex DC, and range increment.
 
 #### Sonic pulse grenade
 

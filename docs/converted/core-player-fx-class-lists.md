@@ -41,7 +41,7 @@ PDF page 364.
 | 2 | Brain Lock (Cha), Clairaudience/Clairvoyance (Wis), Detect Thoughts (Cha), Inflict Pain (Cha), Levitate (Dex), Sensitivity to Psychic Impressions (Wis), Suggestion (Cha) |
 | 3 | False Sensory Input (Cha), Lesser Domination (Cha), Mental Blast (Cha), Mindlink (Cha), Negate Psionics (Con) |
 | 4 | Domination (Cha), Forced Mindlink (Cha), Tailor Memory (Cha), Telekinesis (Con) |
-| 5 | Mindprobe (Cha), Power Resistance (Wis), Sending (Dex) |
+| 5 | Mindprobe (Cha), Power Resistance (Wis, grants 12 + the manifesting Telepath's class level), Sending (Dex) |
 
 ## Battle Mind powers by level
 

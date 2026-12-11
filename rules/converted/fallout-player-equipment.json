@@ -440,7 +440,7 @@
         ]
       },
       "price": null,
-      "description": "Requires a trained operator. Treats up to twice the operator’s Treat Injury skill (the source is unclear about ranks versus modifier). Treating each patient takes 15 minutes. Halve check DCs and round up. Restore Hit Points heals 2d4, and Surgery heals 1d6 extra. Halve surgery time for patients below 0 HP and round down. Postoperative fatigue is 20 hours minus 2 hours per point above the DC, minimum 6 hours. A character cannot obtain the full effects while operating it alone on themself.",
+      "description": "Requires a trained operator. Treats up to twice the operator’s Treat Injury ranks per session. Treating each patient takes 15 minutes. Halve check DCs and round up. Restore Hit Points heals 2d4, and Surgery heals 1d6 extra. Halve surgery time for patients below 0 HP and round down. Postoperative fatigue is 20 hours minus 2 hours per point above the DC, minimum 6 hours. A character cannot obtain the full effects while operating it alone on themself.",
       "effects": []
     },
     {
@@ -1239,7 +1239,7 @@
           "price": 1200
         },
         {
-          "weapon": "Colt 6250",
+          "weapon": "Colt 6520",
           "damage": "2d6",
           "critical": "20",
           "damageType": "Bal",
@@ -1314,7 +1314,7 @@
       "notes": [
         "Needler: applies an existing game poison effect as its payload.",
         "SIG Sauer 14mm ignores 2 points of Defense and DR with the printed AP round.",
-        "Description on PDF 55 calls the Colt 6520, while table calls it 6250."
+        "FALLOUT-19 uses Colt 6520 from PDF 55, correcting the printed table's 6250."
       ],
       "proficiency": "Personal Firearms Proficiency",
       "priceSource": "Item entries on physical pages 54–62 where given."
@@ -1974,7 +1974,7 @@
           "damageType": "Las",
           "rangeFeet": 100,
           "rate": "S",
-          "magazine": "12 SEC*",
+          "magazine": "24 MFC",
           "size": "Large",
           "weightLb": 17,
           "price": 6500
@@ -2030,7 +2030,7 @@
       ],
       "notes": [
         "Laser ignores 3 DR. Plasma ignores 6 DR. Pulse against electronics threatens 18–20 and adds one damage die. Gauss gets +1 against natural, medium, heavy or powered armor and ignores 7 DR.",
-        "Expanded Wattz has a maximum 24 shots per full charge. Prose mentions MFC; its table shows SEC."
+        "FALLOUT-19 uses MFC and 24 shots per full charge for the expanded Wattz, correcting the printed SEC entry."
       ],
       "proficiency": "Exotic Weapons Proficiency (energy weapon)",
       "priceSource": "Item entries on physical pages 54–62 where given."
@@ -2467,7 +2467,7 @@
         },
         {
           "weapon": "Incendiary",
-          "damage": "3d6",
+          "damage": "2d6",
           "damageType": "Fire",
           "areaFeet": 20,
           "reflexDC": 15,
@@ -2511,7 +2511,7 @@
         }
       ],
       "notes": [
-        "Acid adds 1d6 per round for 1d6 rounds or until removed in-game. Incendiary note says initial 2d6 then 1d6 until Reflex DC 15 succeeds, conflicting with 3d6 table value. Powder Bag requires Fort DC 15 or stun 1d4 rounds. Pulse harms electronics only."
+        "Acid adds 1d6 per round for 1d6 rounds or until removed in-game. FALLOUT-20 uses 2d6 initial Incendiary damage, then 1d6 per round until a DC 15 Reflex save succeeds. Powder Bag requires Fort DC 15 or stun 1d4 rounds. Pulse harms electronics only."
       ]
     },
     {
@@ -2608,6 +2608,111 @@
       ],
       "notes": [
         "Claymore abstract game damage: 6d6 in the cone, 2d6 outside the cone but inside the burst, Reflex halves. EMP deals 1d6 to living targets. Gas Trap uses the selected Core game poison. T06 Acid adds 1d6 for 1d6 rounds or until removed in-game. Footnote 4 gives 10 ignored hardness/DR without a table row marker. T45SE ignores 5 hardness/DR. T45LE is described on PDF 62 (price 1500) without its own table row."
+      ]
+    },
+    {
+      "id": "fallout.table.approved-campaign-longarms",
+      "kind": "table",
+      "name": "Approved Fallout campaign longarms",
+      "source": {
+        "section": "Fallout starting equipment consolidation (PDF page is the baseline reference)",
+        "pdfPages": [63],
+        "printedPages": [16]
+      },
+      "columns": ["id", "name", "progressLevel", "damage", "critical", "damageType", "rangeIncrementFeet", "rateOfFire", "magazineCapacity", "magazineType", "ammunition", "size", "weightLb", "price", "action"],
+      "rows": [
+        {
+          "id": "fallout.equipment.pipe-automatic-rifle",
+          "name": "Pipe Automatic Rifle",
+          "progressLevel": 4,
+          "damage": "2d4",
+          "critical": 20,
+          "damageType": "ballistic",
+          "rangeIncrementFeet": 20,
+          "rateOfFire": "S, A",
+          "magazineCapacity": 20,
+          "magazineType": "box",
+          "ammunition": "10mm",
+          "size": "Large",
+          "weightLb": 9,
+          "price": 600
+        },
+        {
+          "id": "fallout.equipment.bolt-action-hunting-rifle",
+          "name": "Bolt-Action Hunting Rifle",
+          "progressLevel": 4,
+          "damage": "2d8",
+          "critical": 20,
+          "damageType": "ballistic",
+          "rangeIncrementFeet": 80,
+          "rateOfFire": "Single",
+          "magazineCapacity": 3,
+          "magazineType": "internal",
+          "ammunition": "7.62mm",
+          "size": "Large",
+          "weightLb": 8,
+          "price": 900,
+          "action": "bolt-action"
+        },
+        {
+          "id": "fallout.equipment.medium-bolt-action-hunting-rifle",
+          "name": "Medium Bolt-Action Hunting Rifle",
+          "progressLevel": 4,
+          "damage": "2d8",
+          "critical": 20,
+          "damageType": "ballistic",
+          "rangeIncrementFeet": 70,
+          "rateOfFire": "Single",
+          "magazineCapacity": 3,
+          "magazineType": "internal",
+          "ammunition": "7.62mm",
+          "size": "Medium",
+          "weightLb": 7,
+          "price": 800,
+          "action": "bolt-action"
+        }
+      ],
+      "notes": ["These approved campaign longarms use Personal Firearms Proficiency. Use the Medium hunting rifle in eligible Human and Ghoul pools and retain the Large hunting rifle in the Super Mutant package."]
+    },
+    {
+      "id": "fallout.table.approved-campaign-equipment",
+      "kind": "table",
+      "name": "Approved Fallout campaign equipment",
+      "source": {
+        "section": "Campaign adjudication FALLOUT-22 (PDF pages are baseline references)",
+        "pdfPages": [62, 67],
+        "printedPages": []
+      },
+      "columns": ["id", "name", "damage", "damageType", "target", "areaFeet", "save", "size", "weightLb", "price", "singleUse", "special"],
+      "rows": [
+        {
+          "id": "fallout.equipment.salvage-cutter",
+          "name": "Salvage Cutter",
+          "damage": "4d6",
+          "damageType": "energy",
+          "target": "One object or construct within reach",
+          "size": "Small",
+          "weightLb": 4,
+          "price": 1250,
+          "singleUse": true,
+          "special": "Ignore up to 10 hardness or DR, whichever applies."
+        },
+        {
+          "id": "fallout.equipment.t45le",
+          "name": "T45LE",
+          "damage": "6d6",
+          "damageType": "concussion",
+          "areaFeet": 15,
+          "save": "Reflex DC 20 half",
+          "size": "Small",
+          "weightLb": 4,
+          "price": 1500,
+          "singleUse": true,
+          "special": "Apply normal hardness and DR."
+        }
+      ],
+      "notes": [
+        "The Salvage Cutter is original campaign equipment. The T45LE name and price are sourced from PDF 62; its other statistics are campaign rules. Table 5-12 footnote 4 remains unassigned."
       ]
     },
     {
@@ -3586,7 +3691,8 @@
         {
           "name": "Scouter",
           "crew": 1,
-          "passengers": 0,
+          "passengers": 1,
+          "passengerRequiresReplacingCargo": true,
           "cargo": 250,
           "initiative": -2,
           "maneuver": 1,
@@ -3627,7 +3733,7 @@
         }
       ],
       "notes": [
-        "Cover values from the descriptions on PDF 78–79. Buggy prose says 45 mph, while table gives game top speed 80(8). Scouter table gives zero passengers while its prose allows a passenger instead of cargo."
+        "FALLOUT-18 uses Buggy game top speed 80(8) and allows one Scouter passenger in place of cargo. Cover values come from PDF 78–79."
       ]
     },
     {

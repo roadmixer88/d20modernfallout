@@ -42,6 +42,8 @@ The PDF 7 checklist moves from step 7 at the bottom of the left column to step 8
 
 PDF 8 introduces the species. PDF 9 lists player traits down the left column and resumes skill and feat restrictions underneath the right-column language sidebar. Deathclaws use their own language and are initially illiterate. They cannot use weapons, take occupations or begin with the listed technology and knowledge skills. Drive, Pilot, Profession, Research and Ride remain barred. The table below compares the three natural attacks. Fire deals an additional 1d6 damage. They receive one extra starting feat and new feats every third level. The listed starting feat exclusions include proficiency, combat, technology and vehicle options. Educated and Studious are explicitly learnable later.
 
+**Fallout campaign starting equipment.** A Deathclaw starts with a carrying harness or sling, a water skin, and one week of suitable food. The package grants no manufactured weapon.
+
 | Attack | Damage | Threat |
 | --- | --- | --- |
 | Claw or bite | 1d10 | 18–20 |
@@ -54,9 +56,13 @@ PDF 8 introduces the species. PDF 9 lists player traits down the left column and
 
 PDF 10 gives the background and traits. Playable Ghouls begin with worn clothes, one conventional firearm from the listed nonautomatic options, two reloads, water, a week of food and a utility knife. The text bars Knowledge (arcane lore) and later says Ghouls can have any skill or feat. Keep the specific exclusion visible.
 
+**Fallout campaign equipment.** Choose one eligible nonautomatic firearm directly from local trade or salvage, with two spare reloads. Use the [Vault Dweller weapon list](#vault-dweller) with local availability, including the Colt 6520 as selected PL 5 gear where stocked.
+
 ### Super Mutant
 
 The traits begin in the right column of PDF 13 and continue above Robots on PDF 14. The player options allow large or bigger ranged weapons and medium or bigger melee weapons. First-level Drive, Pilot and four vehicle feats are barred, with later use tied to a suitably large vehicle. Windfall stays barred. The barred occupations are Athlete, Celebrity, Creative, Dilettante and Student.
+
+**Fallout campaign starting equipment.** Choose one PL 4 Large longarm: a Pipe Automatic Rifle sized for Super Mutants or a Bolt-Action Hunting Rifle with a three-round internal magazine. Add one reload for the chosen weapon, a canteen of water, one week of rations, and one stimpak. Use the normal firearms proficiency rules. [Campaign starting equipment](../design/fallout-starting-equipment.md#super-mutant-weapon-choices)
 
 | d100 | Intelligence change |
 | ---: | --- |
@@ -78,7 +84,7 @@ Read Paramilitary, Outsider and Vault Dweller on PDF 11, then finish the Vault D
 | Vault Dweller | 3 ranks in Computer Use. Vault suit, Pipboy, ranged weapon with three reloads, two flares, two stimpaks, water and food. | Several Survival-adjacent and vehicle skills are initially barred. Arcane Lore remains barred. The specific feat list includes Windfall among choices that can be learned later. |
 | Reaver | 3 ranks in one Intelligence skill. Clothes with electronics, two stimpaks, water, food and one weapon. | Handle Animal is always cross-class. Animal Affinity gives half its usual bonus. Weapon is 45% likely to be energy, then 75% pistol or 25% rifle. Energy option gives two reloads and the conventional option gives three. |
 | Beastlord | 3 ranks in Handle Animal and the animal companion option. Clothing, water or milk, food and a weapon. | Technology-related skills are always cross-class. Animal Affinity has twice its usual bonus. Only Religious and Rural occupations allowed. A weapon has a 40% chance of being a firearm with two reloads. |
-| Tribal | 3 ranks in Survival and the character knows the lands around their home well enough to avoid getting lost there. | The text otherwise starts them like Beastlords but removes animal companion access. It is unclear whether the 3 Survival ranks also replace the Beastlord Handle Animal ranks. |
+| Tribal | 3 ranks in Survival in place of Handle Animal, and the character knows the lands around their home well enough to avoid getting lost there. Start with clothing, a skin of water or milk, and a week of scavenged food. | No animal companion. If eligible local stock is available, roll a 40% chance to choose a stocked conventional revolver, Pipe Rifle, Medium Bolt-Action Hunting Rifle, Winchester 94, or conventional shotgun with two spare reloads. Otherwise choose a club, spear, or hand axe. |
 
 Beastlords may teach three tricks or tasks per companion Intelligence point. The total companion Hit Dice cannot exceed twice the character's level. Companions can be dismissed to obtain others and must be treated as companions. Exact occupation, feat, and skill lists and all loadout details are in the JSON. The four vehicle feat exclusions referred to above are Aircraft Operation, Drive-By Attack, Surface Vehicle Operation and Vehicle Expert. Windfall is the fifth and is permanently barred where the specific text says so.
 
@@ -112,6 +118,8 @@ Beastlords may teach three tricks or tasks per companion Intelligence point. The
 
 ### Paramilitary
 
+**Fallout campaign issue.** Start with Leather Armor. Choose a stocked Browning High Power, conventional revolver, or Colt 6520. Roll for the longarm category and choose from the eligible weapons the faction stocks: 70% Medium Bolt-Action Hunting Rifle, M1 Garand, or conventional pump shotgun; 30% Thompson M1928 or AK112 as a selected PL 5 option. The package grants Personal Firearms Proficiency, fatigues, a utility knife, three spare reloads per weapon, a canteen, and one week of food.
+
 **Initially barred skills.** Knowledge (arcane lore), Pilot, Ride.
 
 **Initially barred feats.** Aircraft Operation, Drive By Attack, Surface Vehicle Operation, Vehicle Expert, Windfall.
@@ -124,6 +132,8 @@ Beastlords may teach three tricks or tasks per companion Intelligence point. The
 
 ### Outsider
 
+**Fallout campaign equipment.** Choose one eligible firearm from local stock without an issue roll: Browning High Power, conventional revolver, Pipe Rifle, Medium Bolt-Action Hunting Rifle, Winchester 94, conventional pump shotgun, or sawed-off shotgun. The Colt 6520 is a selected PL 5 option where stocked. The package includes two spare reloads for the chosen firearm.
+
 **Initially barred skills.** Computer Use, Drive, Knowledge (arcane lore), Pilot, Swim.
 
 **Initially barred feats.** Aircraft Operation, Drive By Attack, Surface Vehicle Operation, Vehicle Expert, Windfall.
@@ -135,6 +145,8 @@ Beastlords may teach three tricks or tasks per companion Intelligence point. The
 **Barred occupations.** Emergency Services.
 
 ### Vault Dweller
+
+**Fallout campaign issue.** Choose one eligible nonautomatic firearm directly from vault stock: Browning High Power, conventional revolver, Medium Bolt-Action Hunting Rifle, M1 Garand, or conventional pump shotgun. The Colt 6520 is a selected PL 5 option where stocked. The chosen weapon comes with three spare reloads. The issued Pip-Boy is a PL 6 vault-stock exception.
 
 **Initially barred skills.** Demolitions, Drive, Handle Animal, Knowledge (arcane lore), Knowledge (current events), Knowledge (streetwise), Pilot, Ride, Swim.
 
@@ -154,7 +166,7 @@ Beastlords may teach three tricks or tasks per companion Intelligence point. The
 
 **Barred occupations.** Athlete, Celebrity, Dilettante, Investigative.
 
-**Equipment remainder.** If no energy weapon is rolled, select a pistol, revolver, nonassault rifle or shotgun with three reloads. An energy option supplies two reloads instead.
+**Fallout campaign equipment.** Choose from the approved Outsider firearm pool with three spare reloads unless an energy weapon is rolled. An established PL 6 source (faction stock, vault stock, or rare salvage) is required before making the 45% energy-weapon roll. On an energy result, roll 75% for a Wattz 1000 pistol or 25% for a standard Wattz 2000 rifle. Either energy weapon comes with two spare reloads. Functioning PL 6 clothing electronics require an established PL 6 source.
 
 ### Beastlord
 
@@ -166,4 +178,4 @@ Beastlords may teach three tricks or tasks per companion Intelligence point. The
 
 **Only allowed occupations.** Religious, Rural.
 
-**Equipment remainder.** The firearm choices are a pistol, revolver, nonassault rifle or shotgun, with two reloads. Otherwise start with a melee weapon.
+**Fallout campaign equipment.** If eligible local stock is available through trade or salvage, roll a 40% chance to choose a stocked conventional revolver, Pipe Rifle, Medium Bolt-Action Hunting Rifle, or conventional shotgun with two spare reloads. Otherwise choose a club, knife, or spear. Keep clothing, a skin of water or milk, and one week of scavenged food.

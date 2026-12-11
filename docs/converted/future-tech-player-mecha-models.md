@@ -282,12 +282,15 @@ When altering an existing mecha or building one from scratch, use the base model
 
 | Original slots | New slots | Craft (mechanical) DC | Time (hours) | Raw materials purchase DC |
 | --- | --- | --- | --- | --- |
+| 0¹ | 1 | 20 | 6 | 18 |
 | 1 | 2 | 25 | 12 | 20 |
 | 2 | 3 | 30 | 24 | 22 |
 | 3 | 4 | 35 | 36 | 26 |
 | 4 | 5 | 40 | 48 | 30 |
 | 5 | 6 | 45 | 72 | 34 |
 | 6 | 7 | 50 | 96 | 40 |
+
+¹ Approved campaign row. Applies only to an existing body part.
 
 ### Transforming Mecha
 

@@ -242,7 +242,7 @@ Fortitude DC 19. Incubation 1d4 days. Carrier duration none. Shaken and 1d6 Cons
 
 ## Lassa Fever game profile
 
-Fortitude DC 25. Incubation 2d10 days. Carrier duration none. Nauseated and 1d3 Strength drain per day. At Strength zero, Constitution drain begins. The source does not give a distinct Constitution drain amount.
+Fortitude DC 25. Incubation 2d10 days. Carrier duration none. Nauseated, with 1d3 Strength drain per failed daily save. At Strength 0, the creature cannot move and is effectively in a coma. After Strength reaches 0, each subsequent failed daily save drains 1d3 Constitution instead. The Constitution drain amount is an approved campaign rule.
 
 ## Miry Virus
 

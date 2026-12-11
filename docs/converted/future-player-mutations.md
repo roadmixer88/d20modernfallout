@@ -14,6 +14,8 @@ The transformations in this chapter are fictional tabletop effects. Real-life ra
 
 Begin with zero MP; drawbacks add MP, beneficial mutations spend MP. Spending cannot exceed the amount acquired from drawbacks. Unspent points may be carried over. Cosmetic changes cost zero, minor mutations 1–3, major mutations at least 4. Mutation special abilities are extraordinary and normally free actions unless the entry says otherwise. Use entries for individual costs and exclusions.
 
+**Corrected example (PDF 204).** Ability Decay (4 MP), Light Sensitivity (1 MP), and Mindslave (2 MP) grant 7 MP. Enlarged Form costs 6 MP, leaving 1 MP unspent.
+
 ### Sidebar — Mutation Bonuses
 
 Mutation bonuses stack with other bonus types, but two mutation bonuses do not stack with each other.
@@ -100,7 +102,7 @@ Elasticity’s descriptive entry gives MP 4; the table prints 5.
 | 91–95 | Ultraviolet Allergy | 3 |
 | 96–100 | Weak Immune System | 1 |
 
-¹ Can be selected multiple times; effects stack. The Ability Decay worked example says 3 MP and both the table and description give 4. Neutrad Dependency’s descriptive entry gives 6 rather than the table’s 5.
+¹ Can be selected multiple times; effects stack. The printed Ability Decay example uses 3 MP. The corrected example uses the 4 MP listed in the table and description. Neutrad Dependency’s descriptive entry gives 6 rather than the table’s 5.
 
 ### Sidebar — Hiding Physical Deformities
 

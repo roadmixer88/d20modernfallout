@@ -235,16 +235,16 @@
         ]
       },
       "printedPrerequisites": "Ghoul, Knowledge (earth and life sciences) 5 ranks, Craft (chemical) 4 ranks",
-      "description": "The character’s tree produces 1d4 fruits. The source gives no frequency.",
+      "description": "The tree produces 1d4 fruits every 7 in-game days, starting 7 days after taking Bonsai. Roll once per tree per harvest.",
       "effects": [],
       "choices": [],
       "maximumSelections": 1,
-      "manualResolution": [
-        {
-          "condition": "Apply this feat",
-          "reason": "The source gives no harvest rate."
-        }
-      ]
+      "harvest": {
+        "fruitDice": "1d4",
+        "intervalDays": 7,
+        "firstHarvestDelayDays": 7,
+        "rollsPerTreePerHarvest": 1
+      }
     },
     {
       "id": "fallout.feat.bracing",
@@ -3411,7 +3411,8 @@
       "outcomes": "fallout.table.barter-check-difference",
       "notes": [
         "Bring goods or money roughly equal in value to the desired goods. The check winner adjusts the price in their favor. At a five-point margin and a 400-point asking price, the hero pays 360 when winning or 440 when losing. The hero may decline the deal.",
-        "The table omits ties."
+        "The table omits ties.",
+        "Trade Units are an optional way to value goods at GM-set local prices. Use Fallout Barter by default for negotiated TU trades and apply its percentage adjustment to the TU price. Resolve each trade once using the chosen procedure. See APOCALYPSE-11 and FUTURE-21 in the adjudication log for the optional Apocalypse barter and opposed Wealth procedures."
       ]
     },
     {
