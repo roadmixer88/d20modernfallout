@@ -1,0 +1,2574 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Past.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Historical technology, occupations, skills, feats and Explorer. PDF 5–20 before Equipment and 35–36 from Explorer."
+  },
+  "records": [
+    {
+      "id": "past.rule.historical-technology-availability",
+      "kind": "rule",
+      "name": "Historical technology availability",
+      "source": {
+        "section": "Historical technology availability",
+        "pdfPages": [
+          5,
+          6,
+          13,
+          16
+        ],
+        "printedPages": [
+          4,
+          5,
+          12,
+          15
+        ]
+      },
+      "notes": [
+        "A Progress Level describes the technology available in a society or particular field. A single settlement can vary across technologies. Industrial or archaic equipment can still be used in a higher-PL Fallout campaign. Campaign history and historical example characters provide context for availability."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.occupation.aristocrat",
+      "kind": "occupation",
+      "name": "Aristocrat",
+      "source": {
+        "section": "Aristocrat",
+        "pdfPages": [
+          14
+        ],
+        "printedPages": [
+          13
+        ]
+      },
+      "notes": [
+        "Minimum age 18. Choose 1 permanent class skill(s) from Diplomacy, Gamble, Intimidate, Knowledge (current events), Knowledge (popular culture), Perform (any), Ride, Speak Language (new). An already-class skill gives a +1 competence bonus instead. Wealth +6. Reputation +2. The book uses Aristocrat in place of Dilettante in its historical setting."
+      ],
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          18
+        ]
+      },
+      "choices": [
+        {
+          "id": "skills",
+          "count": 1,
+          "distinct": true,
+          "options": [
+            "diplomacy",
+            "gamble",
+            "intimidate",
+            "knowledge.current-events",
+            "knowledge.popular-culture",
+            "perform.any",
+            "ride",
+            "speak-language.new"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              },
+              "op": "grant"
+            }
+          ]
+        }
+      ],
+      "onSelect": [
+        {
+          "target": "wealth.current",
+          "value": 6,
+          "op": "add"
+        },
+        {
+          "target": "reputation.bonus",
+          "value": 2,
+          "op": "add"
+        }
+      ],
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      }
+    },
+    {
+      "id": "past.occupation.cloistered",
+      "kind": "occupation",
+      "name": "Cloistered",
+      "source": {
+        "section": "Cloistered",
+        "pdfPages": [
+          14
+        ],
+        "printedPages": [
+          13
+        ]
+      },
+      "notes": [
+        "Minimum age 22. Choose 2 permanent class skill(s) from Concentration, Decipher Script, Knowledge (arcane lore), Knowledge (art), Knowledge (behavioral sciences), Knowledge (history), Knowledge (theology and philosophy), Research, Sense Motive. An already-class skill gives a +1 competence bonus instead. Wealth +2. Choose one bonus feat from Acrobatic, Archaic Weapons Proficiency, Athletic, Blind-Fight, Combat Martial Arts, Creative, Defensive Martial Arts, Educated, Exotic Melee Weapon Proficiency, Focused, Nimble, Stealthy, Studious. Represents training in an isolated community."
+      ],
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          22
+        ]
+      },
+      "choices": [
+        {
+          "id": "skills",
+          "count": 2,
+          "distinct": true,
+          "options": [
+            "concentration",
+            "decipher-script",
+            "knowledge.arcane-lore",
+            "knowledge.art",
+            "knowledge.behavioral-sciences",
+            "knowledge.history",
+            "knowledge.theology-and-philosophy",
+            "research",
+            "sense-motive"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              },
+              "op": "grant"
+            }
+          ]
+        },
+        {
+          "id": "bonus-feat",
+          "count": 1,
+          "options": [
+            "acrobatic",
+            "archaic-weapons-proficiency",
+            "athletic",
+            "blind-fight",
+            "combat-martial-arts",
+            "creative",
+            "defensive-martial-arts",
+            "educated",
+            "exotic-melee-weapon-proficiency",
+            "focused",
+            "nimble",
+            "stealthy",
+            "studious"
+          ],
+          "perChoice": [
+            {
+              "target": "character.feats",
+              "value": {
+                "ref": "choice.feat"
+              },
+              "op": "grant"
+            }
+          ]
+        }
+      ],
+      "onSelect": [
+        {
+          "target": "wealth.current",
+          "value": 2,
+          "op": "add"
+        }
+      ],
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      }
+    },
+    {
+      "id": "past.occupation.cosmopolitan",
+      "kind": "occupation",
+      "name": "Cosmopolitan",
+      "source": {
+        "section": "Cosmopolitan",
+        "pdfPages": [
+          14,
+          15
+        ],
+        "printedPages": [
+          13,
+          14
+        ]
+      },
+      "notes": [
+        "Minimum age 25. Choose 2 permanent class skill(s) from Bluff, Drive, Gamble, Gather Information, Knowledge (civics), Knowledge (current events), Knowledge (history), Navigate, Survival. An already-class skill gives a +1 competence bonus instead. Wealth +4. Choose one bonus feat from Attentive, Confident, Educated, Guide, Renown, Trustworthy. Speak, read and write two additional languages."
+      ],
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          25
+        ]
+      },
+      "choices": [
+        {
+          "id": "skills",
+          "count": 2,
+          "distinct": true,
+          "options": [
+            "bluff",
+            "drive",
+            "gamble",
+            "gather-information",
+            "knowledge.civics",
+            "knowledge.current-events",
+            "knowledge.history",
+            "navigate",
+            "survival"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              },
+              "op": "grant"
+            }
+          ]
+        },
+        {
+          "id": "bonus-feat",
+          "count": 1,
+          "options": [
+            "attentive",
+            "confident",
+            "educated",
+            "guide",
+            "renown",
+            "trustworthy"
+          ],
+          "perChoice": [
+            {
+              "target": "character.feats",
+              "value": {
+                "ref": "choice.feat"
+              },
+              "op": "grant"
+            }
+          ]
+        },
+        {
+          "id": "extra-languages",
+          "count": 2,
+          "distinct": true,
+          "perChoice": [
+            {
+              "target": "character.languages.speak",
+              "value": {
+                "ref": "choice.language"
+              },
+              "op": "grant"
+            },
+            {
+              "target": "character.languages.readWrite",
+              "value": {
+                "ref": "choice.language"
+              },
+              "op": "grant"
+            }
+          ]
+        }
+      ],
+      "onSelect": [
+        {
+          "target": "wealth.current",
+          "value": 4,
+          "op": "add"
+        }
+      ],
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      }
+    },
+    {
+      "id": "past.occupation.impoverished",
+      "kind": "occupation",
+      "name": "Impoverished",
+      "source": {
+        "section": "Impoverished",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          14
+        ]
+      },
+      "notes": [
+        "Minimum age 12. Choose 3 permanent class skill(s) from Bluff, Diplomacy, Disguise, Escape Artist, Gamble, Gather Information, Hide, Knowledge (streetwise), Move Silently, Sleight of Hand. An already-class skill gives a +1 competence bonus instead. Wealth +0. Choose one bonus feat from Brawl, Personal Firearms Proficiency. Represents a background with very few material resources."
+      ],
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          12
+        ]
+      },
+      "choices": [
+        {
+          "id": "skills",
+          "count": 3,
+          "distinct": true,
+          "options": [
+            "bluff",
+            "diplomacy",
+            "disguise",
+            "escape-artist",
+            "gamble",
+            "gather-information",
+            "hide",
+            "knowledge.streetwise",
+            "move-silently",
+            "sleight-of-hand"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              },
+              "op": "grant"
+            }
+          ]
+        },
+        {
+          "id": "bonus-feat",
+          "count": 1,
+          "options": [
+            "brawl",
+            "personal-firearms-proficiency"
+          ],
+          "perChoice": [
+            {
+              "target": "character.feats",
+              "value": {
+                "ref": "choice.feat"
+              },
+              "op": "grant"
+            }
+          ]
+        }
+      ],
+      "onSelect": [
+        {
+          "target": "wealth.current",
+          "value": 0,
+          "op": "add"
+        }
+      ],
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      }
+    },
+    {
+      "id": "past.occupation.on-the-run",
+      "kind": "occupation",
+      "name": "On the Run",
+      "source": {
+        "section": "On the Run",
+        "pdfPages": [
+          15
+        ],
+        "printedPages": [
+          14
+        ]
+      },
+      "notes": [
+        "Minimum age 20. Choose 3 permanent class skill(s) from Bluff, Disguise, Escape Artist, Forgery, Gather Information, Hide, Knowledge (streetwise), Move Silently, Sense Motive. An already-class skill gives a +1 competence bonus instead. Wealth +1. Choose one bonus feat from Brawl, Dodge, Low Profile, Personal Firearms Proficiency, Stealthy. Represents a fugitive background."
+      ],
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          20
+        ]
+      },
+      "choices": [
+        {
+          "id": "skills",
+          "count": 3,
+          "distinct": true,
+          "options": [
+            "bluff",
+            "disguise",
+            "escape-artist",
+            "forgery",
+            "gather-information",
+            "hide",
+            "knowledge.streetwise",
+            "move-silently",
+            "sense-motive"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              },
+              "op": "grant"
+            }
+          ]
+        },
+        {
+          "id": "bonus-feat",
+          "count": 1,
+          "options": [
+            "brawl",
+            "dodge",
+            "low-profile",
+            "personal-firearms-proficiency",
+            "stealthy"
+          ],
+          "perChoice": [
+            {
+              "target": "character.feats",
+              "value": {
+                "ref": "choice.feat"
+              },
+              "op": "grant"
+            }
+          ]
+        }
+      ],
+      "onSelect": [
+        {
+          "target": "wealth.current",
+          "value": 1,
+          "op": "add"
+        }
+      ],
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      }
+    },
+    {
+      "id": "past.occupation.primitive",
+      "kind": "occupation",
+      "name": "Primitive",
+      "source": {
+        "section": "Primitive",
+        "pdfPages": [
+          15,
+          16
+        ],
+        "printedPages": [
+          14,
+          15
+        ]
+      },
+      "notes": [
+        "Minimum age 15. Choose 3 permanent class skill(s) from Balance, Climb, Concentration, Handle Animal, Jump, Survival, Swim. An already-class skill gives a +1 competence bonus instead. Wealth +0. Gain Archaic Weapons Proficiency and Track."
+      ],
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          15
+        ]
+      },
+      "choices": [
+        {
+          "id": "skills",
+          "count": 3,
+          "distinct": true,
+          "options": [
+            "balance",
+            "climb",
+            "concentration",
+            "handle-animal",
+            "jump",
+            "survival",
+            "swim"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              },
+              "op": "grant"
+            }
+          ]
+        }
+      ],
+      "onSelect": [
+        {
+          "target": "wealth.current",
+          "value": 0,
+          "op": "add"
+        },
+        {
+          "target": "character.feats",
+          "value": "archaic-weapons-proficiency",
+          "op": "grant"
+        },
+        {
+          "target": "character.feats",
+          "value": "track",
+          "op": "grant"
+        }
+      ],
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      }
+    },
+    {
+      "id": "past.occupation.servant",
+      "kind": "occupation",
+      "name": "Servant",
+      "source": {
+        "section": "Servant",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "notes": [
+        "Minimum age 12. Choose 3 permanent class skill(s) from Diplomacy, Drive, Gather Information, Handle Animal, Knowledge (streetwise), Pilot, Repair. An already-class skill gives a +1 competence bonus instead. Wealth +1. Represents domestic, household or service work."
+      ],
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          12
+        ]
+      },
+      "choices": [
+        {
+          "id": "skills",
+          "count": 3,
+          "distinct": true,
+          "options": [
+            "diplomacy",
+            "drive",
+            "gather-information",
+            "handle-animal",
+            "knowledge.streetwise",
+            "pilot",
+            "repair"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              },
+              "op": "grant"
+            }
+          ]
+        }
+      ],
+      "onSelect": [
+        {
+          "target": "wealth.current",
+          "value": 1,
+          "op": "add"
+        }
+      ],
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      }
+    },
+    {
+      "id": "past.occupation.slave",
+      "kind": "occupation",
+      "name": "Slave",
+      "source": {
+        "section": "Slave",
+        "pdfPages": [
+          16
+        ],
+        "printedPages": [
+          15
+        ]
+      },
+      "notes": [
+        "Minimum age 12. Choose 3 permanent class skill(s) from Bluff, Climb, Craft (mechanical), Craft (structural), Disguise, Escape Artist, Gather Information, Handle Animal, Hide, Jump, Move Silently, Repair, Sleight of Hand, Survival, Swim. An already-class skill gives a +1 competence bonus instead. Wealth +0. Choose one bonus feat from Brawl, Endurance, Personal Firearms Proficiency, Toughness. Printed occupation name. The heroic character is generally assumed to have gained freedom or escaped."
+      ],
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.ageYears"
+          },
+          12
+        ]
+      },
+      "choices": [
+        {
+          "id": "skills",
+          "count": 3,
+          "distinct": true,
+          "options": [
+            "bluff",
+            "climb",
+            "craft.mechanical",
+            "craft.structural",
+            "disguise",
+            "escape-artist",
+            "gather-information",
+            "handle-animal",
+            "hide",
+            "jump",
+            "move-silently",
+            "repair",
+            "sleight-of-hand",
+            "survival",
+            "swim"
+          ],
+          "perChoice": [
+            {
+              "op": "add",
+              "target": "skill.check",
+              "value": 1,
+              "bonusType": "competence",
+              "stacking": "highest",
+              "scope": {
+                "skill": {
+                  "ref": "choice.specializedSkillKey"
+                }
+              },
+              "when": {
+                "op": "has",
+                "args": [
+                  {
+                    "ref": "character.classSkills.beforeSelection"
+                  },
+                  {
+                    "ref": "choice.specializedSkillKey"
+                  }
+                ]
+              }
+            },
+            {
+              "target": "class-skills.permanent",
+              "value": {
+                "ref": "choice.specializedSkillKey"
+              },
+              "op": "grant"
+            }
+          ]
+        },
+        {
+          "id": "bonus-feat",
+          "count": 1,
+          "options": [
+            "brawl",
+            "endurance",
+            "personal-firearms-proficiency",
+            "toughness"
+          ],
+          "perChoice": [
+            {
+              "target": "character.feats",
+              "value": {
+                "ref": "choice.feat"
+              },
+              "op": "grant"
+            }
+          ]
+        }
+      ],
+      "onSelect": [
+        {
+          "target": "wealth.current",
+          "value": 0,
+          "op": "add"
+        }
+      ],
+      "selection": {
+        "event": "character-creation",
+        "maxInstances": 1
+      }
+    },
+    {
+      "id": "past.rule.core-occupation-adjustments",
+      "kind": "rule",
+      "name": "Core occupation adjustments",
+      "source": {
+        "section": "Core occupation adjustments",
+        "pdfPages": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "printedPages": [
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "notes": [
+        "Keep Core effects for historical occupations without a new stat block. Past replaces Dilettante with Aristocrat in its historical setting. The historical Doctor before the twentieth century chooses two among Craft (chemical), Knowledge (earth and life sciences or theology and philosophy), Research, Search, Treat Injury, and a new Read/Write or Speak Language. The historical Military occupation can select Archaic Weapons Proficiency as a bonus feat before the twentieth century. Access to Emergency Services, Law Enforcement and Technician depends on the settlement supporting equivalent organizations or professions. Apply any such restriction only in a low-technology character-origin profile."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.skill-access-in-low-technology-settings",
+      "kind": "rule",
+      "name": "Skill access in low-technology settings",
+      "source": {
+        "section": "Skill access in low-technology settings",
+        "pdfPages": [
+          16,
+          17
+        ],
+        "printedPages": [
+          15,
+          16
+        ]
+      },
+      "notes": [
+        "Available technology limits Craft, Computer Use, medical equipment, Investigate and vehicle checks. Characters may still Search for clues without forensic facilities. The GM determines what a local facility can analyze. Historical knowledge can reflect the discoveries available to a character. Knowledge (theology and philosophy) covers early behavioral questions, and Profession covers early trade practices. In Fallout, apply equivalent resource limits to the specific task or settlement. Existing ranks remain available when appropriate equipment is found."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.historical-drive-and-pilot",
+      "kind": "rule",
+      "name": "Historical Drive and Pilot",
+      "source": {
+        "section": "Historical Drive and Pilot",
+        "pdfPages": [
+          17
+        ],
+        "printedPages": [
+          16
+        ]
+      },
+      "notes": [
+        "Drive has no penalty for small watercraft or ordinary automobiles. Apply −4 to Drive for a large watercraft, steamship or locomotive without the relevant Surface Vehicle Operation feat. Apply −4 to Pilot for an airship, autogyro, helicopter or heavy aircraft without the relevant Aircraft Operation feat. Free balloons use Pilot. Use modern vehicle rules when the vehicle is a modern equivalent."
+      ],
+      "effects": [
+        {
+          "target": "skill.drive",
+          "value": -4,
+          "op": "add",
+          "when": "controlling a large watercraft, steamship or locomotive without the appropriate class proficiency"
+        },
+        {
+          "target": "skill.pilot",
+          "value": -4,
+          "op": "add",
+          "when": "controlling a specialized aircraft without the appropriate class proficiency"
+        }
+      ]
+    },
+    {
+      "id": "past.rule.historical-feat-availability-and-surgery",
+      "kind": "rule",
+      "name": "Historical feat availability and Surgery",
+      "source": {
+        "section": "Historical feat availability and Surgery",
+        "pdfPages": [
+          17,
+          18,
+          19,
+          20
+        ],
+        "printedPages": [
+          16,
+          17,
+          18,
+          19
+        ]
+      },
+      "notes": [
+        "Historical technology limits Advanced Firearms Proficiency, Burst Fire and Strafe to personal autofire, and Double Tap to eligible semiautomatic equipment. Aircraft Operation depends on aircraft classes. Drive-By Attack, Force Stop and Vehicle Dodge assume maneuverable vehicles. Before personal autofire, Exotic Firearms Proficiency for the printed cannon and heavy-machine-gun categories requires Personal Firearms Proficiency only. The text excludes Gearhead from historical play and makes Medical Expert a twentieth-century option. Treat Injury surgery without Surgery incurs −4, and missing the surgery kit incurs another −4. Keep Core availability and prerequisites in Fallout unless an alternate technology profile is selected."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.table.aircraft-operation-classes",
+      "kind": "table",
+      "name": "Aircraft Operation classes",
+      "source": {
+        "section": "Aircraft Operation classes",
+        "pdfPages": [
+          18
+        ],
+        "printedPages": [
+          17
+        ]
+      },
+      "notes": [],
+      "columns": [
+        "year",
+        "vehicleClass"
+      ],
+      "rows": [
+        {
+          "year": 1900,
+          "vehicleClass": "Airship"
+        },
+        {
+          "year": 1923,
+          "vehicleClass": "Helicopter or autogyro"
+        },
+        {
+          "year": 1935,
+          "vehicleClass": "Heavy aircraft"
+        }
+      ]
+    },
+    {
+      "id": "past.table.surface-vehicle-operation-classes",
+      "kind": "table",
+      "name": "Surface Vehicle Operation classes",
+      "source": {
+        "section": "Surface Vehicle Operation classes",
+        "pdfPages": [
+          20
+        ],
+        "printedPages": [
+          19
+        ]
+      },
+      "notes": [],
+      "columns": [
+        "year",
+        "vehicleClass"
+      ],
+      "rows": [
+        {
+          "year": "Before 1800",
+          "vehicleClass": "Seagoing ships"
+        },
+        {
+          "year": 1807,
+          "vehicleClass": "Steamships"
+        },
+        {
+          "year": 1822,
+          "vehicleClass": "Locomotives"
+        },
+        {
+          "year": 1900,
+          "vehicleClass": "Heavy wheeled vehicles"
+        },
+        {
+          "year": 1922,
+          "vehicleClass": "Powerboats"
+        },
+        {
+          "year": 1925,
+          "vehicleClass": "Tracked vehicles"
+        }
+      ]
+    },
+    {
+      "id": "past.feat.find-clues",
+      "kind": "feat",
+      "name": "Find Clues",
+      "source": {
+        "section": "Find Clues",
+        "pdfPages": [
+          19
+        ],
+        "printedPages": [
+          18
+        ]
+      },
+      "notes": [
+        "Requires Search 6 ranks. Passing within five feet of a clue allows a Search check without the usual full-round active search."
+      ],
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "skill.search.ranks"
+          },
+          6
+        ]
+      },
+      "choices": [],
+      "effects": [
+        {
+          "target": "search.passiveClueCheckFeet",
+          "value": 5,
+          "op": "set"
+        }
+      ]
+    },
+    {
+      "id": "past.feat.minions",
+      "kind": "feat",
+      "name": "Minions",
+      "source": {
+        "section": "Minions",
+        "pdfPages": [
+          19
+        ],
+        "printedPages": [
+          18
+        ]
+      },
+      "notes": [
+        "Requires 6th level. Attract followers by leader score. They are generally loyal and refuse obviously suicidal orders. Replace followers who leave or die within a month. Leader score equals character level + Reputation + Charisma modifier, adjusted by the leader table."
+      ],
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.level"
+          },
+          6
+        ]
+      },
+      "choices": [],
+      "effects": []
+    },
+    {
+      "id": "past.feat.obscure-knowledge",
+      "kind": "feat",
+      "name": "Obscure Knowledge",
+      "source": {
+        "section": "Obscure Knowledge",
+        "pdfPages": [
+          19
+        ],
+        "printedPages": [
+          18
+        ]
+      },
+      "notes": [
+        "Requires Gather Information 6 ranks. Roll using character level + Intelligence modifier once per subject. Taking 10 or 20 is unavailable. The check gives relevant information about people, places or items, potentially a hint about a mystery."
+      ],
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "skill.gather-information.ranks"
+          },
+          6
+        ]
+      },
+      "choices": [],
+      "effects": []
+    },
+    {
+      "id": "past.feat.secret-identity",
+      "kind": "feat",
+      "name": "Secret Identity",
+      "source": {
+        "section": "Secret Identity",
+        "pdfPages": [
+          19,
+          20
+        ],
+        "printedPages": [
+          18,
+          19
+        ]
+      },
+      "notes": [
+        "Choose which identity keeps accrued Reputation. The other starts at zero. A distinctive public costume or moniker grants +2 Reputation once. The identities typically remain separate unless evidence links them."
+      ],
+      "prerequisites": true,
+      "choices": [
+        {
+          "id": "identity-retaining-reputation",
+          "count": 1,
+          "options": [
+            "private",
+            "public"
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "target": "reputation.bonus",
+          "value": 2,
+          "op": "add",
+          "when": "public identity has a distinctive style or moniker, once"
+        }
+      ]
+    },
+    {
+      "id": "past.feat.sidekick",
+      "kind": "feat",
+      "name": "Sidekick",
+      "source": {
+        "section": "Sidekick",
+        "pdfPages": [
+          20
+        ],
+        "printedPages": [
+          19
+        ]
+      },
+      "notes": [
+        "Requires 6th level. Gain one follower based on leader score, limited to at least one level below the hero. Replacing one who dies or leaves takes about three months."
+      ],
+      "prerequisites": {
+        "op": "gte",
+        "args": [
+          {
+            "ref": "character.level"
+          },
+          6
+        ]
+      },
+      "choices": [],
+      "effects": []
+    },
+    {
+      "id": "past.rule.quick-reload-with-historical-weapons",
+      "kind": "rule",
+      "name": "Quick Reload with historical weapons",
+      "source": {
+        "section": "Quick Reload with historical weapons",
+        "pdfPages": [
+          19
+        ],
+        "printedPages": [
+          18
+        ]
+      },
+      "notes": [
+        "Apply this use of Core Quick Reload to historical weapons. Wheel lock, snaplock, matchlock and blunderbuss reload in one full-round action instead of two. A crossbow reloads as a free action instead of a move action. A heavy crossbow reloads as a move action instead of a full-round action."
+      ],
+      "effects": [
+        {
+          "target": "combat.reload.action",
+          "value": "full-round",
+          "op": "set",
+          "scope": {
+            "loadingMethods": [
+              "wheel-lock",
+              "snaplock",
+              "matchlock",
+              "blunderbuss"
+            ]
+          }
+        },
+        {
+          "target": "combat.reload.action",
+          "value": "free",
+          "op": "set",
+          "scope": {
+            "loadingMethods": [
+              "crossbow"
+            ]
+          }
+        },
+        {
+          "target": "combat.reload.action",
+          "value": "move",
+          "op": "set",
+          "scope": {
+            "loadingMethods": [
+              "heavy-crossbow"
+            ]
+          }
+        }
+      ],
+      "parentId": "core.feat.quick-reload",
+      "prerequisites": {
+        "op": "has",
+        "args": [
+          {
+            "ref": "character.feats"
+          },
+          "quick-reload"
+        ]
+      }
+    },
+    {
+      "id": "past.table.table-2-1-minion-table",
+      "kind": "table",
+      "name": "Table 2-1 — Minion Table",
+      "source": {
+        "section": "Table 2-1 — Minion Table",
+        "pdfPages": [
+          19
+        ],
+        "printedPages": [
+          18
+        ]
+      },
+      "notes": [
+        "A zero represents a printed dash."
+      ],
+      "columns": [
+        "leaderScore",
+        "level1",
+        "level2",
+        "level3",
+        "level4",
+        "level5",
+        "level6"
+      ],
+      "rows": [
+        {
+          "leaderScore": "1 or less",
+          "level1": 0,
+          "level2": 0,
+          "level3": 0,
+          "level4": 0,
+          "level5": 0,
+          "level6": 0
+        },
+        {
+          "leaderScore": 2,
+          "level1": 0,
+          "level2": 0,
+          "level3": 0,
+          "level4": 0,
+          "level5": 0,
+          "level6": 0
+        },
+        {
+          "leaderScore": 3,
+          "level1": 0,
+          "level2": 0,
+          "level3": 0,
+          "level4": 0,
+          "level5": 0,
+          "level6": 0
+        },
+        {
+          "leaderScore": 4,
+          "level1": 0,
+          "level2": 0,
+          "level3": 0,
+          "level4": 0,
+          "level5": 0,
+          "level6": 0
+        },
+        {
+          "leaderScore": 5,
+          "level1": 0,
+          "level2": 0,
+          "level3": 0,
+          "level4": 0,
+          "level5": 0,
+          "level6": 0
+        },
+        {
+          "leaderScore": 6,
+          "level1": 0,
+          "level2": 0,
+          "level3": 0,
+          "level4": 0,
+          "level5": 0,
+          "level6": 0
+        },
+        {
+          "leaderScore": 7,
+          "level1": 0,
+          "level2": 0,
+          "level3": 0,
+          "level4": 0,
+          "level5": 0,
+          "level6": 0
+        },
+        {
+          "leaderScore": 8,
+          "level1": 0,
+          "level2": 0,
+          "level3": 0,
+          "level4": 0,
+          "level5": 0,
+          "level6": 0
+        },
+        {
+          "leaderScore": 9,
+          "level1": 0,
+          "level2": 0,
+          "level3": 0,
+          "level4": 0,
+          "level5": 0,
+          "level6": 0
+        },
+        {
+          "leaderScore": 10,
+          "level1": 5,
+          "level2": 0,
+          "level3": 0,
+          "level4": 0,
+          "level5": 0,
+          "level6": 0
+        },
+        {
+          "leaderScore": 11,
+          "level1": 6,
+          "level2": 0,
+          "level3": 0,
+          "level4": 0,
+          "level5": 0,
+          "level6": 0
+        },
+        {
+          "leaderScore": 12,
+          "level1": 8,
+          "level2": 0,
+          "level3": 0,
+          "level4": 0,
+          "level5": 0,
+          "level6": 0
+        },
+        {
+          "leaderScore": 13,
+          "level1": 10,
+          "level2": 1,
+          "level3": 0,
+          "level4": 0,
+          "level5": 0,
+          "level6": 0
+        },
+        {
+          "leaderScore": 14,
+          "level1": 15,
+          "level2": 1,
+          "level3": 0,
+          "level4": 0,
+          "level5": 0,
+          "level6": 0
+        },
+        {
+          "leaderScore": 15,
+          "level1": 20,
+          "level2": 2,
+          "level3": 1,
+          "level4": 0,
+          "level5": 0,
+          "level6": 0
+        },
+        {
+          "leaderScore": 16,
+          "level1": 25,
+          "level2": 2,
+          "level3": 1,
+          "level4": 0,
+          "level5": 0,
+          "level6": 0
+        },
+        {
+          "leaderScore": 17,
+          "level1": 30,
+          "level2": 3,
+          "level3": 1,
+          "level4": 1,
+          "level5": 0,
+          "level6": 0
+        },
+        {
+          "leaderScore": 18,
+          "level1": 35,
+          "level2": 3,
+          "level3": 1,
+          "level4": 1,
+          "level5": 0,
+          "level6": 0
+        },
+        {
+          "leaderScore": 19,
+          "level1": 40,
+          "level2": 4,
+          "level3": 2,
+          "level4": 1,
+          "level5": 1,
+          "level6": 0
+        },
+        {
+          "leaderScore": 20,
+          "level1": 50,
+          "level2": 5,
+          "level3": 3,
+          "level4": 2,
+          "level5": 1,
+          "level6": 0
+        },
+        {
+          "leaderScore": 21,
+          "level1": 60,
+          "level2": 6,
+          "level3": 3,
+          "level4": 2,
+          "level5": 1,
+          "level6": 1
+        },
+        {
+          "leaderScore": 22,
+          "level1": 75,
+          "level2": 7,
+          "level3": 4,
+          "level4": 2,
+          "level5": 2,
+          "level6": 1
+        },
+        {
+          "leaderScore": 23,
+          "level1": 90,
+          "level2": 9,
+          "level3": 5,
+          "level4": 3,
+          "level5": 2,
+          "level6": 1
+        },
+        {
+          "leaderScore": 24,
+          "level1": 110,
+          "level2": 11,
+          "level3": 6,
+          "level4": 3,
+          "level5": 2,
+          "level6": 1
+        },
+        {
+          "leaderScore": "25+",
+          "level1": 135,
+          "level2": 13,
+          "level3": 7,
+          "level4": 4,
+          "level5": 2,
+          "level6": 2
+        }
+      ]
+    },
+    {
+      "id": "past.table.leader-attributes-for-minions-and-sidekick",
+      "kind": "table",
+      "name": "Leader attributes for Minions and Sidekick",
+      "source": {
+        "section": "Leader attributes for Minions and Sidekick",
+        "pdfPages": [
+          19
+        ],
+        "printedPages": [
+          18
+        ]
+      },
+      "notes": [
+        "The source repeats these modifiers on physical page 20."
+      ],
+      "columns": [
+        "attribute",
+        "modifier"
+      ],
+      "rows": [
+        {
+          "attribute": "Fair and generous",
+          "modifier": 1
+        },
+        {
+          "attribute": "Displays special power",
+          "modifier": 1
+        },
+        {
+          "attribute": "Well-publicized failure",
+          "modifier": -1
+        },
+        {
+          "attribute": "Aloof or cruel",
+          "modifier": -1
+        },
+        {
+          "attribute": "Unsurpassed megalomania",
+          "modifier": 3
+        },
+        {
+          "attribute": "Secret base",
+          "modifier": 2
+        },
+        {
+          "attribute": "Moves around frequently",
+          "modifier": -1
+        },
+        {
+          "attribute": "Provides uniforms",
+          "modifier": 1
+        }
+      ]
+    },
+    {
+      "id": "past.table.obscure-knowledge-difficulties",
+      "kind": "table",
+      "name": "Obscure Knowledge difficulties",
+      "source": {
+        "section": "Obscure Knowledge difficulties",
+        "pdfPages": [
+          19
+        ],
+        "printedPages": [
+          18
+        ]
+      },
+      "notes": [],
+      "columns": [
+        "dc",
+        "availability"
+      ],
+      "rows": [
+        {
+          "dc": 10,
+          "availability": "Common among locals"
+        },
+        {
+          "dc": 20,
+          "availability": "Uncommon but known by several locals"
+        },
+        {
+          "dc": 30,
+          "availability": "Known by very few people"
+        },
+        {
+          "dc": 40,
+          "availability": "Nearly or completely forgotten"
+        }
+      ]
+    },
+    {
+      "id": "past.table.sidekick-level-lookup",
+      "kind": "table",
+      "name": "Sidekick level lookup",
+      "source": {
+        "section": "Sidekick level lookup",
+        "pdfPages": [
+          20
+        ],
+        "printedPages": [
+          19
+        ]
+      },
+      "notes": [],
+      "columns": [
+        "leaderScore",
+        "sidekickLevel"
+      ],
+      "rows": [
+        {
+          "leaderScore": "1 or less",
+          "sidekickLevel": null
+        },
+        {
+          "leaderScore": "2",
+          "sidekickLevel": 1
+        },
+        {
+          "leaderScore": "3",
+          "sidekickLevel": 2
+        },
+        {
+          "leaderScore": "4",
+          "sidekickLevel": 3
+        },
+        {
+          "leaderScore": "5",
+          "sidekickLevel": 3
+        },
+        {
+          "leaderScore": "6",
+          "sidekickLevel": 4
+        },
+        {
+          "leaderScore": "7",
+          "sidekickLevel": 5
+        },
+        {
+          "leaderScore": "8",
+          "sidekickLevel": 5
+        },
+        {
+          "leaderScore": "9",
+          "sidekickLevel": 6
+        },
+        {
+          "leaderScore": "10",
+          "sidekickLevel": 7
+        },
+        {
+          "leaderScore": "11",
+          "sidekickLevel": 7
+        },
+        {
+          "leaderScore": "12",
+          "sidekickLevel": 8
+        },
+        {
+          "leaderScore": "13",
+          "sidekickLevel": 9
+        },
+        {
+          "leaderScore": "14",
+          "sidekickLevel": 10
+        },
+        {
+          "leaderScore": "15",
+          "sidekickLevel": 10
+        },
+        {
+          "leaderScore": "16",
+          "sidekickLevel": 11
+        },
+        {
+          "leaderScore": "17",
+          "sidekickLevel": 12
+        },
+        {
+          "leaderScore": "18",
+          "sidekickLevel": 12
+        },
+        {
+          "leaderScore": "19",
+          "sidekickLevel": 13
+        },
+        {
+          "leaderScore": "20",
+          "sidekickLevel": 14
+        },
+        {
+          "leaderScore": "21",
+          "sidekickLevel": 15
+        },
+        {
+          "leaderScore": "22",
+          "sidekickLevel": 15
+        },
+        {
+          "leaderScore": "23",
+          "sidekickLevel": 16
+        },
+        {
+          "leaderScore": "24",
+          "sidekickLevel": 17
+        },
+        {
+          "leaderScore": "25+",
+          "sidekickLevel": 17
+        }
+      ]
+    },
+    {
+      "id": "past.table.table-2-16-the-explorer",
+      "kind": "table",
+      "name": "Table 2-16 — The Explorer",
+      "source": {
+        "section": "Table 2-16 — The Explorer",
+        "pdfPages": [
+          35
+        ],
+        "printedPages": [
+          34
+        ]
+      },
+      "notes": [
+        "The table prints Sweep at levels 1 and 2, Defense +6 at levels 8–9 and +5 at 10, and Reputation +4 at levels 7–9 and +7 at 10."
+      ],
+      "columns": [
+        "level",
+        "attack",
+        "fortitude",
+        "reflex",
+        "will",
+        "defense",
+        "reputation",
+        "features"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "attack": 0,
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 0,
+          "defense": 1,
+          "reputation": 2,
+          "features": "Track, sweep"
+        },
+        {
+          "level": 2,
+          "attack": 1,
+          "fortitude": 3,
+          "reflex": 3,
+          "will": 0,
+          "defense": 2,
+          "reputation": 2,
+          "features": "Trailblazing, sweep"
+        },
+        {
+          "level": 3,
+          "attack": 2,
+          "fortitude": 3,
+          "reflex": 3,
+          "will": 1,
+          "defense": 2,
+          "reputation": 2,
+          "features": "Endurance, bonus language"
+        },
+        {
+          "level": 4,
+          "attack": 3,
+          "fortitude": 4,
+          "reflex": 4,
+          "will": 1,
+          "defense": 3,
+          "reputation": 3,
+          "features": "Bonus feat"
+        },
+        {
+          "level": 5,
+          "attack": 3,
+          "fortitude": 4,
+          "reflex": 4,
+          "will": 1,
+          "defense": 4,
+          "reputation": 3,
+          "features": "Uncanny dodge"
+        },
+        {
+          "level": 6,
+          "attack": 4,
+          "fortitude": 5,
+          "reflex": 5,
+          "will": 2,
+          "defense": 4,
+          "reputation": 3,
+          "features": "Bonus language"
+        },
+        {
+          "level": 7,
+          "attack": 5,
+          "fortitude": 5,
+          "reflex": 5,
+          "will": 2,
+          "defense": 5,
+          "reputation": 4,
+          "features": "Skill mastery"
+        },
+        {
+          "level": 8,
+          "attack": 6,
+          "fortitude": 6,
+          "reflex": 6,
+          "will": 2,
+          "defense": 6,
+          "reputation": 4,
+          "features": "Bonus feat"
+        },
+        {
+          "level": 9,
+          "attack": 6,
+          "fortitude": 6,
+          "reflex": 6,
+          "will": 3,
+          "defense": 6,
+          "reputation": 4,
+          "features": "Bonus language"
+        },
+        {
+          "level": 10,
+          "attack": 7,
+          "fortitude": 7,
+          "reflex": 7,
+          "will": 3,
+          "defense": 5,
+          "reputation": 7,
+          "features": "Sidekick"
+        }
+      ]
+    },
+    {
+      "id": "past.class.explorer",
+      "kind": "class",
+      "name": "Explorer",
+      "source": {
+        "section": "Explorer",
+        "pdfPages": [
+          35,
+          36
+        ],
+        "printedPages": [
+          34,
+          35
+        ]
+      },
+      "notes": [
+        "Historical Explorer. Distinct from the advanced class printed under the same name in d20 Future."
+      ],
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              2
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.spot.ranks"
+              },
+              4
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.survival.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "guide"
+            ]
+          }
+        ]
+      },
+      "classSkills": [
+        "balance",
+        "climb",
+        "decipher-script",
+        "disable-device",
+        "drive",
+        "gather-information",
+        "handle-animal",
+        "hide",
+        "jump",
+        "knowledge.art",
+        "knowledge.current-events",
+        "knowledge.history",
+        "knowledge.popular-culture",
+        "listen",
+        "move-silently",
+        "navigate",
+        "pilot",
+        "profession",
+        "read-write-language.*",
+        "ride",
+        "search",
+        "speak-language.*",
+        "spot",
+        "survival",
+        "swim",
+        "treat-injury"
+      ],
+      "hitDie": "1d8",
+      "skillPoints": 7,
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "target": "attack.base",
+                "value": 0,
+                "op": "add"
+              },
+              {
+                "target": "save.fortitude",
+                "value": 2,
+                "op": "add"
+              },
+              {
+                "target": "save.reflex",
+                "value": 2,
+                "op": "add"
+              },
+              {
+                "target": "save.will",
+                "value": 0,
+                "op": "add"
+              },
+              {
+                "target": "defense.class",
+                "value": 1,
+                "op": "add"
+              },
+              {
+                "target": "reputation.bonus",
+                "value": 2,
+                "op": "add"
+              }
+            ],
+            "featureChoice": "Track, sweep"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "target": "attack.base",
+                "value": 1,
+                "op": "add"
+              },
+              {
+                "target": "save.fortitude",
+                "value": 3,
+                "op": "add"
+              },
+              {
+                "target": "save.reflex",
+                "value": 3,
+                "op": "add"
+              },
+              {
+                "target": "save.will",
+                "value": 0,
+                "op": "add"
+              },
+              {
+                "target": "defense.class",
+                "value": 2,
+                "op": "add"
+              },
+              {
+                "target": "reputation.bonus",
+                "value": 2,
+                "op": "add"
+              }
+            ],
+            "featureChoice": "Trailblazing, sweep"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "target": "attack.base",
+                "value": 2,
+                "op": "add"
+              },
+              {
+                "target": "save.fortitude",
+                "value": 3,
+                "op": "add"
+              },
+              {
+                "target": "save.reflex",
+                "value": 3,
+                "op": "add"
+              },
+              {
+                "target": "save.will",
+                "value": 1,
+                "op": "add"
+              },
+              {
+                "target": "defense.class",
+                "value": 2,
+                "op": "add"
+              },
+              {
+                "target": "reputation.bonus",
+                "value": 2,
+                "op": "add"
+              }
+            ],
+            "featureChoice": "Endurance, bonus language"
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "target": "attack.base",
+                "value": 3,
+                "op": "add"
+              },
+              {
+                "target": "save.fortitude",
+                "value": 4,
+                "op": "add"
+              },
+              {
+                "target": "save.reflex",
+                "value": 4,
+                "op": "add"
+              },
+              {
+                "target": "save.will",
+                "value": 1,
+                "op": "add"
+              },
+              {
+                "target": "defense.class",
+                "value": 3,
+                "op": "add"
+              },
+              {
+                "target": "reputation.bonus",
+                "value": 3,
+                "op": "add"
+              }
+            ],
+            "featureChoice": "Bonus feat"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "target": "attack.base",
+                "value": 3,
+                "op": "add"
+              },
+              {
+                "target": "save.fortitude",
+                "value": 4,
+                "op": "add"
+              },
+              {
+                "target": "save.reflex",
+                "value": 4,
+                "op": "add"
+              },
+              {
+                "target": "save.will",
+                "value": 1,
+                "op": "add"
+              },
+              {
+                "target": "defense.class",
+                "value": 4,
+                "op": "add"
+              },
+              {
+                "target": "reputation.bonus",
+                "value": 3,
+                "op": "add"
+              }
+            ],
+            "featureChoice": "Uncanny dodge"
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "target": "attack.base",
+                "value": 4,
+                "op": "add"
+              },
+              {
+                "target": "save.fortitude",
+                "value": 5,
+                "op": "add"
+              },
+              {
+                "target": "save.reflex",
+                "value": 5,
+                "op": "add"
+              },
+              {
+                "target": "save.will",
+                "value": 2,
+                "op": "add"
+              },
+              {
+                "target": "defense.class",
+                "value": 4,
+                "op": "add"
+              },
+              {
+                "target": "reputation.bonus",
+                "value": 3,
+                "op": "add"
+              }
+            ],
+            "featureChoice": "Bonus language"
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "target": "attack.base",
+                "value": 5,
+                "op": "add"
+              },
+              {
+                "target": "save.fortitude",
+                "value": 5,
+                "op": "add"
+              },
+              {
+                "target": "save.reflex",
+                "value": 5,
+                "op": "add"
+              },
+              {
+                "target": "save.will",
+                "value": 2,
+                "op": "add"
+              },
+              {
+                "target": "defense.class",
+                "value": 5,
+                "op": "add"
+              },
+              {
+                "target": "reputation.bonus",
+                "value": 4,
+                "op": "add"
+              }
+            ],
+            "featureChoice": "Skill mastery"
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "target": "attack.base",
+                "value": 6,
+                "op": "add"
+              },
+              {
+                "target": "save.fortitude",
+                "value": 6,
+                "op": "add"
+              },
+              {
+                "target": "save.reflex",
+                "value": 6,
+                "op": "add"
+              },
+              {
+                "target": "save.will",
+                "value": 2,
+                "op": "add"
+              },
+              {
+                "target": "defense.class",
+                "value": 6,
+                "op": "add"
+              },
+              {
+                "target": "reputation.bonus",
+                "value": 4,
+                "op": "add"
+              }
+            ],
+            "featureChoice": "Bonus feat"
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "target": "attack.base",
+                "value": 6,
+                "op": "add"
+              },
+              {
+                "target": "save.fortitude",
+                "value": 6,
+                "op": "add"
+              },
+              {
+                "target": "save.reflex",
+                "value": 6,
+                "op": "add"
+              },
+              {
+                "target": "save.will",
+                "value": 3,
+                "op": "add"
+              },
+              {
+                "target": "defense.class",
+                "value": 6,
+                "op": "add"
+              },
+              {
+                "target": "reputation.bonus",
+                "value": 4,
+                "op": "add"
+              }
+            ],
+            "featureChoice": "Bonus language"
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              7
+            ],
+            "effects": [
+              {
+                "target": "attack.base",
+                "value": 7,
+                "op": "add"
+              },
+              {
+                "target": "save.fortitude",
+                "value": 7,
+                "op": "add"
+              },
+              {
+                "target": "save.reflex",
+                "value": 7,
+                "op": "add"
+              },
+              {
+                "target": "save.will",
+                "value": 3,
+                "op": "add"
+              },
+              {
+                "target": "defense.class",
+                "value": 5,
+                "op": "add"
+              },
+              {
+                "target": "reputation.bonus",
+                "value": 7,
+                "op": "add"
+              }
+            ],
+            "featureChoice": "Sidekick"
+          }
+        ]
+      },
+      "onGainLevel": [
+        {
+          "target": "hitPoints",
+          "value": "1d8 + Constitution modifier",
+          "op": "add"
+        },
+        {
+          "target": "actionPoints",
+          "value": "6 + floor(character level / 2)",
+          "op": "add"
+        }
+      ]
+    },
+    {
+      "id": "past.rule.explorer-track",
+      "kind": "rule",
+      "name": "Explorer Track",
+      "source": {
+        "section": "Explorer Track",
+        "pdfPages": [
+          35
+        ],
+        "printedPages": [
+          34
+        ]
+      },
+      "notes": [
+        "Gain Track as a bonus feat."
+      ],
+      "effects": [
+        {
+          "target": "feat",
+          "value": "track",
+          "op": "grant"
+        }
+      ]
+    },
+    {
+      "id": "past.rule.explorer-trailblazing",
+      "kind": "rule",
+      "name": "Explorer Trailblazing",
+      "source": {
+        "section": "Explorer Trailblazing",
+        "pdfPages": [
+          35
+        ],
+        "printedPages": [
+          34
+        ]
+      },
+      "notes": [
+        "In poor weather or difficult terrain, Survival 15 reduces long-distance travel by 25%, and 25 by 50%, for the Explorer and companions nearby. Taking 10 is allowed. Taking 20 is unavailable. This applies to long-distance travel."
+      ],
+      "effects": [
+        {
+          "target": "travel.timeMultiplier",
+          "value": 0.75,
+          "op": "set",
+          "when": "Survival 15–24"
+        },
+        {
+          "target": "travel.timeMultiplier",
+          "value": 0.5,
+          "op": "set",
+          "when": "Survival 25+"
+        }
+      ]
+    },
+    {
+      "id": "past.rule.explorer-sweep",
+      "kind": "rule",
+      "name": "Explorer Sweep",
+      "source": {
+        "section": "Explorer Sweep",
+        "pdfPages": [
+          35,
+          36
+        ],
+        "printedPages": [
+          34,
+          35
+        ]
+      },
+      "notes": [
+        "At the start of an encounter, check terrain and objects of interest within 30 feet in front or to the sides with +4 circumstance Spot. Spot DC 10 finds obvious targets. Concealed targets use the result of their Hide check. The progression prints Sweep at both levels 1 and 2 without describing a second benefit."
+      ],
+      "effects": [
+        {
+          "target": "skill.spot",
+          "value": 4,
+          "op": "add",
+          "when": "Sweep at start of encounter",
+          "bonusType": "circumstance"
+        }
+      ]
+    },
+    {
+      "id": "past.rule.explorer-endurance",
+      "kind": "rule",
+      "name": "Explorer Endurance",
+      "source": {
+        "section": "Explorer Endurance",
+        "pdfPages": [
+          36
+        ],
+        "printedPages": [
+          35
+        ]
+      },
+      "notes": [
+        "Gain Endurance at 3rd level."
+      ],
+      "effects": [
+        {
+          "target": "feat",
+          "value": "endurance",
+          "op": "grant"
+        }
+      ]
+    },
+    {
+      "id": "past.rule.explorer-bonus-language",
+      "kind": "rule",
+      "name": "Explorer Bonus Language",
+      "source": {
+        "section": "Explorer Bonus Language",
+        "pdfPages": [
+          36
+        ],
+        "printedPages": [
+          35
+        ]
+      },
+      "notes": [
+        "At levels 3, 6 and 9, gain one spoken language and the ability to read it if it has a written form."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.explorer-bonus-feat",
+      "kind": "rule",
+      "name": "Explorer Bonus Feat",
+      "source": {
+        "section": "Explorer Bonus Feat",
+        "pdfPages": [
+          36
+        ],
+        "printedPages": [
+          35
+        ]
+      },
+      "notes": [
+        "At levels 4 and 8 choose Aircraft Operation, Alertness, Animal Affinity, Cautious, Educated, Exotic Melee Weapon Proficiency, Force Stop, Renown, Studious, Vehicle Dodge, Vehicle Expert or Windfall. Meet all prerequisites."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.explorer-uncanny-dodge",
+      "kind": "rule",
+      "name": "Explorer Uncanny Dodge",
+      "source": {
+        "section": "Explorer Uncanny Dodge",
+        "pdfPages": [
+          36
+        ],
+        "printedPages": [
+          35
+        ]
+      },
+      "notes": [
+        "At level 5 retain Dexterity to Defense while flat-footed or attacked by a hidden foe except while immobilized. Existing Uncanny Dodge 1 instead upgrades to Uncanny Dodge 2."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.explorer-skill-mastery",
+      "kind": "rule",
+      "name": "Explorer Skill Mastery",
+      "source": {
+        "section": "Explorer Skill Mastery",
+        "pdfPages": [
+          36
+        ],
+        "printedPages": [
+          35
+        ]
+      },
+      "notes": [
+        "At level 7 select 3 + Intelligence modifier class skills. Take 10 in those skills even under stress or distraction."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.explorer-sidekick",
+      "kind": "rule",
+      "name": "Explorer Sidekick",
+      "source": {
+        "section": "Explorer Sidekick",
+        "pdfPages": [
+          36
+        ],
+        "printedPages": [
+          35
+        ]
+      },
+      "notes": [
+        "Gain Sidekick at level 10."
+      ],
+      "effects": [
+        {
+          "target": "feat",
+          "value": "sidekick",
+          "op": "grant"
+        }
+      ]
+    }
+  ]
+}

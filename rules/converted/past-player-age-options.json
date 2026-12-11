@@ -1,0 +1,3151 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Past.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Age of Adventure physical PDF 37–60, shared player options and three classes."
+  },
+  "records": [
+    {
+      "id": "past.rule.age-of-adventure-campaign-class-profile",
+      "name": "Age of Adventure campaign class profile",
+      "kind": "rule",
+      "source": {
+        "section": "Age of Adventure campaign class profile",
+        "pdfPages": [
+          38
+        ],
+        "printedPages": [
+          37
+        ]
+      },
+      "notes": [
+        "The historical Age of Adventure profile excludes Field Medic, Gunslinger and Techie. Musketeer, Shaman and Sorcerer are the profile’s class additions. Apply these availability limits only when using that historical profile."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.sidebar-by-hook-or-by-crook",
+      "name": "Sidebar — By Hook or by Crook",
+      "kind": "rule",
+      "source": {
+        "section": "Sidebar — By Hook or by Crook",
+        "pdfPages": [
+          38
+        ],
+        "printedPages": [
+          37
+        ]
+      },
+      "notes": [
+        "A Charismatic hero with Favor can borrow a ship from a Helpful contact who has one. Favor check DC 30, with terms set by the GM. An agency member can use Core requisition procedures for a ship; equivalent checks may represent securing patronage, which can entail a share of profits. Unauthorized seizure has campaign consequences."
+      ],
+      "effects": [],
+      "parameters": {
+        "borrowFavorDC": 30,
+        "requiredAttitude": "helpful"
+      }
+    },
+    {
+      "id": "past.table.table-3-1-musketeer",
+      "kind": "table",
+      "name": "Table 3-1 — Musketeer",
+      "source": {
+        "section": "Table 3-1 — Musketeer",
+        "pdfPages": [
+          48
+        ],
+        "printedPages": [
+          47
+        ]
+      },
+      "columns": [
+        "level",
+        "attack",
+        "fortitude",
+        "reflex",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "attack": 1,
+          "fortitude": 0,
+          "reflex": 2,
+          "will": 0,
+          "special": "Insightful strike",
+          "defense": 1,
+          "reputation": 2
+        },
+        {
+          "level": 2,
+          "attack": 2,
+          "fortitude": 0,
+          "reflex": 3,
+          "will": 0,
+          "special": "Acrobatic charge",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 3,
+          "attack": 3,
+          "fortitude": 1,
+          "reflex": 3,
+          "will": 1,
+          "special": "Uncanny dodge 1",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 4,
+          "attack": 4,
+          "fortitude": 1,
+          "reflex": 4,
+          "will": 1,
+          "special": "Acrobatic skill mastery",
+          "defense": 3,
+          "reputation": 3
+        },
+        {
+          "level": 5,
+          "attack": 5,
+          "fortitude": 1,
+          "reflex": 4,
+          "will": 1,
+          "special": "Flurry of steel",
+          "defense": 4,
+          "reputation": 3
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "past.rule.musketeer-insightful-strike",
+      "kind": "rule",
+      "name": "Musketeer — Insightful Strike",
+      "source": {
+        "section": "Insightful Strike",
+        "pdfPages": [
+          48
+        ],
+        "printedPages": [
+          47
+        ]
+      },
+      "classLevels": [
+        1
+      ],
+      "notes": [
+        "Add positive Intelligence modifier to damage in addition to Strength when using an eligible finesse weapon. Creatures immune to sneak attack or critical hits ignore it. Requires light or no armor and a light load."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.damage",
+          "value": {
+            "ref": "ability.int.modifier"
+          },
+          "when": "positive modifier and eligible finesse attack"
+        }
+      ]
+    },
+    {
+      "id": "past.rule.musketeer-acrobatic-charge",
+      "kind": "rule",
+      "name": "Musketeer — Acrobatic Charge",
+      "source": {
+        "section": "Acrobatic Charge",
+        "pdfPages": [
+          48
+        ],
+        "printedPages": [
+          47
+        ]
+      },
+      "classLevels": [
+        2
+      ],
+      "notes": [
+        "Charge through difficult terrain or over obstacles, subject to necessary Jump or Tumble checks. Requires light or no armor and a light load."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.musketeer-uncanny-dodge",
+      "kind": "rule",
+      "name": "Musketeer — Uncanny Dodge",
+      "source": {
+        "section": "Uncanny Dodge",
+        "pdfPages": [
+          48
+        ],
+        "printedPages": [
+          47
+        ]
+      },
+      "classLevels": [
+        3
+      ],
+      "notes": [
+        "Retain Dexterity Defense while flat-footed or against a hidden attacker, except while immobilized. If already possessing uncanny dodge 1, gain uncanny dodge 2."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.musketeer-acrobatic-skill-mastery",
+      "kind": "rule",
+      "name": "Musketeer — Acrobatic Skill Mastery",
+      "source": {
+        "section": "Acrobatic Skill Mastery",
+        "pdfPages": [
+          48
+        ],
+        "printedPages": [
+          47
+        ]
+      },
+      "classLevels": [
+        4
+      ],
+      "notes": [
+        "Always take 10 on Jump and Tumble, including under stress or distraction."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.musketeer-flurry-of-steel",
+      "kind": "rule",
+      "name": "Musketeer — Flurry of Steel",
+      "source": {
+        "section": "Flurry of Steel",
+        "pdfPages": [
+          48,
+          49
+        ],
+        "printedPages": [
+          47,
+          48
+        ]
+      },
+      "classLevels": [
+        5
+      ],
+      "notes": [
+        "Full attack with a rapier grants an extra attack at the highest BAB. All attacks that round take −2. Requires light or no armor and a light load."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.fullAttack.extraAttacks",
+          "value": 1,
+          "when": "using Flurry of Steel"
+        },
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": -2,
+          "when": "using Flurry of Steel"
+        }
+      ]
+    },
+    {
+      "id": "past.class.musketeer",
+      "kind": "class",
+      "name": "Musketeer",
+      "source": {
+        "section": "Musketeer",
+        "pdfPages": [
+          47,
+          48,
+          49
+        ],
+        "printedPages": [
+          46,
+          47,
+          48
+        ]
+      },
+      "requirementsText": "BAB +6; Jump 5, Knowledge (history) 3, Knowledge (tactics) 3 and Tumble 5 ranks. Archaic Weapons Proficiency, Personal Firearms Proficiency, Weapon Finesse (rapier), Weapon Focus (musket) and Weapon Focus (rapier). Evasion talent and weapon specialization with the rapier.",
+      "classSkills": [
+        "Balance",
+        "Gamble",
+        "Intimidate",
+        "Jump",
+        "Knowledge (current events, history, popular culture, streetwise, tactics)",
+        "Listen",
+        "Move Silently",
+        "Navigate",
+        "Profession",
+        "Read/Write Language",
+        "Sleight of Hand",
+        "Speak Language",
+        "Spot",
+        "Survival",
+        "Swim",
+        "Tumble"
+      ],
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.jump.ranks"
+              },
+              5
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.knowledge.history.ranks"
+              },
+              3
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.knowledge.tactics.ranks"
+              },
+              3
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.tumble.ranks"
+              },
+              5
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "archaic-weapons-proficiency"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "personal-firearms-proficiency"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "weapon-finesse-rapier"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "weapon-focus-musket"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "weapon-focus-rapier"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.features"
+              },
+              "evasion"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.features"
+              },
+              "weapon-specialization-rapier"
+            ]
+          }
+        ]
+      },
+      "hitDie": "1d10",
+      "skillPoints": 7,
+      "actionPointsBase": 7,
+      "progressionTableId": "past.table.table-3-1-musketeer",
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hitPoints",
+          "value": "1d10 + Constitution modifier"
+        },
+        {
+          "op": "add",
+          "target": "actionPoints",
+          "value": "7 + floor(character level / 2)"
+        }
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 2
+              }
+            ],
+            "featureChoice": "Insightful strike"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 2
+              }
+            ],
+            "featureChoice": "Acrobatic charge"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 2
+              }
+            ],
+            "featureChoice": "Uncanny dodge 1"
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 3
+              }
+            ],
+            "featureChoice": "Acrobatic skill mastery"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 3
+              }
+            ],
+            "featureChoice": "Flurry of steel"
+          }
+        ]
+      },
+      "featureIds": [
+        "past.rule.musketeer-insightful-strike",
+        "past.rule.musketeer-acrobatic-charge",
+        "past.rule.musketeer-uncanny-dodge",
+        "past.rule.musketeer-acrobatic-skill-mastery",
+        "past.rule.musketeer-flurry-of-steel"
+      ],
+      "notes": [
+        "BAB +6; Jump 5, Knowledge (history) 3, Knowledge (tactics) 3 and Tumble 5 ranks. Archaic Weapons Proficiency, Personal Firearms Proficiency, Weapon Finesse (rapier), Weapon Focus (musket) and Weapon Focus (rapier). Evasion talent and weapon specialization with the rapier."
+      ]
+    },
+    {
+      "id": "past.table.table-3-2-shaman",
+      "kind": "table",
+      "name": "Table 3-2 — Shaman",
+      "source": {
+        "section": "Table 3-2 — Shaman",
+        "pdfPages": [
+          50
+        ],
+        "printedPages": [
+          49
+        ]
+      },
+      "columns": [
+        "level",
+        "attack",
+        "fortitude",
+        "reflex",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "attack": 0,
+          "fortitude": 2,
+          "reflex": 0,
+          "will": 2,
+          "special": "Divine skills, spells, animal companion, animal empathy",
+          "defense": 1,
+          "reputation": 2
+        },
+        {
+          "level": 2,
+          "attack": 1,
+          "fortitude": 3,
+          "reflex": 0,
+          "will": 3,
+          "special": "Woodland stride, divine spells",
+          "defense": 1,
+          "reputation": 2
+        },
+        {
+          "level": 3,
+          "attack": 2,
+          "fortitude": 3,
+          "reflex": 1,
+          "will": 3,
+          "special": "Bonus feat, divine spells",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 4,
+          "attack": 3,
+          "fortitude": 4,
+          "reflex": 1,
+          "will": 4,
+          "special": "Brew potion, divine spells",
+          "defense": 2,
+          "reputation": 3
+        },
+        {
+          "level": 5,
+          "attack": 3,
+          "fortitude": 4,
+          "reflex": 1,
+          "will": 4,
+          "special": "Combat casting, divine spells",
+          "defense": 3,
+          "reputation": 3
+        },
+        {
+          "level": 6,
+          "attack": 4,
+          "fortitude": 5,
+          "reflex": 2,
+          "will": 5,
+          "special": "Bonus feat, divine spells",
+          "defense": 3,
+          "reputation": 3
+        },
+        {
+          "level": 7,
+          "attack": 5,
+          "fortitude": 5,
+          "reflex": 2,
+          "will": 5,
+          "special": "Command or rebuke magical beast, divine spells",
+          "defense": 4,
+          "reputation": 4
+        },
+        {
+          "level": 8,
+          "attack": 6,
+          "fortitude": 6,
+          "reflex": 2,
+          "will": 6,
+          "special": "Spiritmeld 1/day, divine spells",
+          "defense": 4,
+          "reputation": 4
+        },
+        {
+          "level": 9,
+          "attack": 6,
+          "fortitude": 6,
+          "reflex": 3,
+          "will": 6,
+          "special": "Bonus feat, divine spells",
+          "defense": 4,
+          "reputation": 4
+        },
+        {
+          "level": 10,
+          "attack": 7,
+          "fortitude": 7,
+          "reflex": 3,
+          "will": 7,
+          "special": "Spiritmeld 3/day, divine spells",
+          "defense": 5,
+          "reputation": 5
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "past.rule.shaman-divine-skills",
+      "kind": "rule",
+      "name": "Shaman — Divine Skills",
+      "source": {
+        "section": "Divine Skills",
+        "pdfPages": [
+          49,
+          50
+        ],
+        "printedPages": [
+          48,
+          49
+        ]
+      },
+      "classLevels": [
+        1
+      ],
+      "notes": [
+        "Concentration and Spellcraft are class skills. Gain +2 Knowledge (earth and life sciences) and Survival."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.knowledge.earth-and-life-sciences",
+          "value": 2
+        },
+        {
+          "op": "add",
+          "target": "skill.survival",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "past.rule.shaman-divine-spells",
+      "kind": "rule",
+      "name": "Shaman — Divine Spells",
+      "source": {
+        "section": "Divine Spells",
+        "pdfPages": [
+          50
+        ],
+        "printedPages": [
+          49
+        ]
+      },
+      "classLevels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "notes": [
+        "One hour of daily meditation prepares divine spells from the appendix list. Minimum Wisdom 10 + spell level; save DC 10 + spell level + Wisdom modifier. Use higher slots for lower-level spells. Wisdom determines bonus slots."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.shaman-animal-companion",
+      "kind": "rule",
+      "name": "Shaman — Animal Companion",
+      "source": {
+        "section": "Animal Companion",
+        "pdfPages": [
+          50,
+          51
+        ],
+        "printedPages": [
+          49,
+          50
+        ]
+      },
+      "classLevels": [
+        1
+      ],
+      "notes": [
+        "Spend an action point and a full-round action to bond with a friendly, spiritually significant animal. One companion at a time; its initial HD cannot exceed character level. Eligible animals include ape, bear, big cat, boar, crocodile, deinonychus, Medium dog, elephant, herd animal, horse, porpoise, shark, snake, tiger and wolf. Release recovers the spent action point; death does not. Wait 24 hours before selecting another."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.shaman-animal-empathy",
+      "kind": "rule",
+      "name": "Shaman — Animal Empathy",
+      "source": {
+        "section": "Animal Empathy",
+        "pdfPages": [
+          50
+        ],
+        "printedPages": [
+          49
+        ]
+      },
+      "classLevels": [
+        1
+      ],
+      "notes": [
+        "Use Handle Animal as Diplomacy within 30 feet of an animal. Magical beasts take a −4 check penalty. Vermin are excluded."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.shaman-woodland-stride",
+      "kind": "rule",
+      "name": "Shaman — Woodland Stride",
+      "source": {
+        "section": "Woodland Stride",
+        "pdfPages": [
+          50,
+          51
+        ],
+        "printedPages": [
+          49,
+          50
+        ]
+      },
+      "classLevels": [
+        2
+      ],
+      "notes": [
+        "Move through natural undergrowth without slowing or taking damage. Magical hindrances still apply. Leave no trail in natural surroundings unless desired."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.shaman-bonus-feat",
+      "kind": "rule",
+      "name": "Shaman — Bonus Feat",
+      "source": {
+        "section": "Bonus Feat",
+        "pdfPages": [
+          51
+        ],
+        "printedPages": [
+          50
+        ]
+      },
+      "classLevels": [
+        3,
+        6,
+        9
+      ],
+      "notes": [
+        "Choose a feat from the class list and meet its prerequisites."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.shaman-brew-potion",
+      "kind": "rule",
+      "name": "Shaman — Brew Potion",
+      "source": {
+        "section": "Brew Potion",
+        "pdfPages": [
+          51
+        ],
+        "printedPages": [
+          50
+        ]
+      },
+      "classLevels": [
+        4
+      ],
+      "notes": [
+        "Use the Core Mage’s brew potion procedure."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.shaman-combat-casting",
+      "kind": "rule",
+      "name": "Shaman — Combat Casting",
+      "source": {
+        "section": "Combat Casting",
+        "pdfPages": [
+          51
+        ],
+        "printedPages": [
+          50
+        ]
+      },
+      "classLevels": [
+        5
+      ],
+      "notes": [
+        "+4 Concentration when casting defensively."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.concentration",
+          "value": 4,
+          "when": "casting defensively"
+        }
+      ]
+    },
+    {
+      "id": "past.rule.shaman-command-or-rebuke-magical-beast",
+      "kind": "rule",
+      "name": "Shaman — Command or Rebuke Magical Beast",
+      "source": {
+        "section": "Command or Rebuke Magical Beast",
+        "pdfPages": [
+          51
+        ],
+        "printedPages": [
+          50
+        ]
+      },
+      "classLevels": [
+        7
+      ],
+      "notes": [
+        "Spend an action point to apply the Core Acolyte’s turning, commanding or rebuking procedure to magical beasts."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.shaman-spiritmeld",
+      "kind": "rule",
+      "name": "Shaman — Spiritmeld",
+      "source": {
+        "section": "Spiritmeld",
+        "pdfPages": [
+          51,
+          52
+        ],
+        "printedPages": [
+          50,
+          51
+        ]
+      },
+      "classLevels": [
+        8,
+        10
+      ],
+      "notes": [
+        "Merge with companion. Combine HP, become one size category larger than the animal and count as a magical beast for targeted effects. Physical ability scores use the animal’s score plus the Shaman’s corresponding modifier; mental scores stay the Shaman’s. Keep both sets of special qualities, speak normally, cast spells and communicate with similar animals. Once per day at 8, three at 10."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.class.shaman",
+      "kind": "class",
+      "name": "Shaman",
+      "source": {
+        "section": "Shaman",
+        "pdfPages": [
+          49,
+          50,
+          51,
+          52
+        ],
+        "printedPages": [
+          48,
+          49,
+          50,
+          51
+        ]
+      },
+      "requirementsText": "BAB +2; Concentration, Sense Motive and Survival 6 ranks each.",
+      "classSkills": [
+        "Concentration",
+        "Craft (visual arts)",
+        "Diplomacy",
+        "Handle Animal",
+        "Listen",
+        "Perform",
+        "Ride",
+        "Sense Motive",
+        "Speak Language",
+        "Spellcraft",
+        "Spot",
+        "Survival",
+        "Swim",
+        "Treat Injury"
+      ],
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              2
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.concentration.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.sense-motive.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.survival.ranks"
+              },
+              6
+            ]
+          }
+        ]
+      },
+      "hitDie": "1d6",
+      "skillPoints": 5,
+      "actionPointsBase": 6,
+      "progressionTableId": "past.table.table-3-2-shaman",
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hitPoints",
+          "value": "1d6 + Constitution modifier"
+        },
+        {
+          "op": "add",
+          "target": "actionPoints",
+          "value": "6 + floor(character level / 2)"
+        }
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 2
+              }
+            ],
+            "featureChoice": "Divine skills, spells, animal companion, animal empathy"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 2
+              }
+            ],
+            "featureChoice": "Woodland stride, divine spells"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 2
+              }
+            ],
+            "featureChoice": "Bonus feat, divine spells"
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 3
+              }
+            ],
+            "featureChoice": "Brew potion, divine spells"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 3
+              }
+            ],
+            "featureChoice": "Combat casting, divine spells"
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 5
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 5
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 3
+              }
+            ],
+            "featureChoice": "Bonus feat, divine spells"
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 5
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 5
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 4
+              }
+            ],
+            "featureChoice": "Command or rebuke magical beast, divine spells"
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 6
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 6
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 4
+              }
+            ],
+            "featureChoice": "Spiritmeld 1/day, divine spells"
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 6
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 6
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 4
+              }
+            ],
+            "featureChoice": "Bonus feat, divine spells"
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              7
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 7
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 7
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 7
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 5
+              }
+            ],
+            "featureChoice": "Spiritmeld 3/day, divine spells"
+          }
+        ]
+      },
+      "featureIds": [
+        "past.rule.shaman-divine-skills",
+        "past.rule.shaman-divine-spells",
+        "past.rule.shaman-animal-companion",
+        "past.rule.shaman-animal-empathy",
+        "past.rule.shaman-woodland-stride",
+        "past.rule.shaman-bonus-feat",
+        "past.rule.shaman-brew-potion",
+        "past.rule.shaman-combat-casting",
+        "past.rule.shaman-command-or-rebuke-magical-beast",
+        "past.rule.shaman-spiritmeld"
+      ],
+      "notes": [
+        "BAB +2; Concentration, Sense Motive and Survival 6 ranks each.",
+        "Alertness, Animal Affinity, Archaic Weapons Proficiency, Athletics, Dodge, Endurance, Exotic Melee Weapon Proficiency, Focused, Frightful Presence, Guide, Improved Damage Threshold, Iron Will, Run, Track."
+      ]
+    },
+    {
+      "id": "past.table.shaman-spells-per-day",
+      "kind": "table",
+      "name": "Shaman — Spells per day",
+      "source": {
+        "section": "Shaman — Spells per day",
+        "pdfPages": [
+          50
+        ],
+        "printedPages": [
+          49
+        ]
+      },
+      "columns": [
+        "level",
+        "spell0",
+        "spell1",
+        "spell2",
+        "spell3",
+        "spell4",
+        "spell5"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "spell0": 3,
+          "spell1": 2,
+          "spell2": null,
+          "spell3": null,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "level": 2,
+          "spell0": 4,
+          "spell1": 3,
+          "spell2": null,
+          "spell3": null,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "level": 3,
+          "spell0": 4,
+          "spell1": 3,
+          "spell2": 2,
+          "spell3": null,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "level": 4,
+          "spell0": 5,
+          "spell1": 4,
+          "spell2": 2,
+          "spell3": null,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "level": 5,
+          "spell0": 5,
+          "spell1": 4,
+          "spell2": 3,
+          "spell3": 2,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "level": 6,
+          "spell0": 5,
+          "spell1": 4,
+          "spell2": 4,
+          "spell3": 3,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "level": 7,
+          "spell0": 6,
+          "spell1": 5,
+          "spell2": 4,
+          "spell3": 3,
+          "spell4": 2,
+          "spell5": null
+        },
+        {
+          "level": 8,
+          "spell0": 6,
+          "spell1": 5,
+          "spell2": 4,
+          "spell3": 4,
+          "spell4": 3,
+          "spell5": null
+        },
+        {
+          "level": 9,
+          "spell0": 6,
+          "spell1": 5,
+          "spell2": 5,
+          "spell3": 4,
+          "spell4": 3,
+          "spell5": 2
+        },
+        {
+          "level": 10,
+          "spell0": 6,
+          "spell1": 5,
+          "spell2": 5,
+          "spell3": 4,
+          "spell4": 4,
+          "spell5": 3
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "past.table.shaman-wisdom-bonus-spells",
+      "kind": "table",
+      "name": "Shaman — Wisdom bonus spells",
+      "source": {
+        "section": "Shaman — Wisdom bonus spells",
+        "pdfPages": [
+          50
+        ],
+        "printedPages": [
+          49
+        ]
+      },
+      "columns": [
+        "abilityScore",
+        "spell0",
+        "spell1",
+        "spell2",
+        "spell3",
+        "spell4",
+        "spell5"
+      ],
+      "rows": [
+        {
+          "abilityScore": "12–13",
+          "spell0": null,
+          "spell1": 1,
+          "spell2": null,
+          "spell3": null,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "abilityScore": "14–15",
+          "spell0": null,
+          "spell1": 1,
+          "spell2": 1,
+          "spell3": null,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "abilityScore": "16–17",
+          "spell0": null,
+          "spell1": 1,
+          "spell2": 1,
+          "spell3": 1,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "abilityScore": "18–19",
+          "spell0": null,
+          "spell1": 1,
+          "spell2": 1,
+          "spell3": 1,
+          "spell4": 1,
+          "spell5": null
+        },
+        {
+          "abilityScore": "20–21",
+          "spell0": null,
+          "spell1": 2,
+          "spell2": 1,
+          "spell3": 1,
+          "spell4": 1,
+          "spell5": 1
+        },
+        {
+          "abilityScore": "22–23",
+          "spell0": null,
+          "spell1": 2,
+          "spell2": 2,
+          "spell3": 1,
+          "spell4": 1,
+          "spell5": 1
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "past.rule.sidebar-animal-companions",
+      "name": "Sidebar — Animal Companions",
+      "kind": "rule",
+      "source": {
+        "section": "Sidebar — Animal Companions",
+        "pdfPages": [
+          51
+        ],
+        "printedPages": [
+          50
+        ]
+      },
+      "notes": [
+        "Companion gains d8 HD, natural armor, Strength, Dexterity and bonus tricks by Shaman class level. BAB is three-quarters total HD and Fortitude and Reflex are good saves. Bonus HD grant no skill points or feats. Link allows free-action Handle Animal or move-action Push and +4 circumstance on companion checks. Share Spells requires the companion within 5 feet when casting; continuing effects stop if it leaves that distance. Devotion gives +4 morale versus enchantment. Multiattack grants the feat if eligible or a second primary natural attack at −5. Evasion and Improved Evasion follow their normal Reflex-save effects."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.table.animal-companion-advancement",
+      "kind": "table",
+      "name": "Animal companion advancement",
+      "source": {
+        "section": "Animal companion advancement",
+        "pdfPages": [
+          51
+        ],
+        "printedPages": [
+          50
+        ]
+      },
+      "columns": [
+        "classLevel",
+        "bonusHD",
+        "naturalArmor",
+        "strengthDexterity",
+        "bonusTricks",
+        "special"
+      ],
+      "rows": [
+        {
+          "classLevel": "1–2",
+          "bonusHD": 0,
+          "naturalArmor": 0,
+          "strengthDexterity": 0,
+          "bonusTricks": 1,
+          "special": "Link, share spells"
+        },
+        {
+          "classLevel": "3–4",
+          "bonusHD": 2,
+          "naturalArmor": 2,
+          "strengthDexterity": 1,
+          "bonusTricks": 2,
+          "special": "Evasion"
+        },
+        {
+          "classLevel": "5–6",
+          "bonusHD": 4,
+          "naturalArmor": 4,
+          "strengthDexterity": 2,
+          "bonusTricks": 3,
+          "special": "Devotion"
+        },
+        {
+          "classLevel": "7–8",
+          "bonusHD": 6,
+          "naturalArmor": 6,
+          "strengthDexterity": 3,
+          "bonusTricks": 4,
+          "special": "Multiattack"
+        },
+        {
+          "classLevel": "9–10",
+          "bonusHD": 8,
+          "naturalArmor": 8,
+          "strengthDexterity": 4,
+          "bonusTricks": 5,
+          "special": "Improved evasion"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "past.table.table-3-3-sorcerer",
+      "kind": "table",
+      "name": "Table 3-3 — Sorcerer",
+      "source": {
+        "section": "Table 3-3 — Sorcerer",
+        "pdfPages": [
+          53
+        ],
+        "printedPages": [
+          52
+        ]
+      },
+      "columns": [
+        "level",
+        "attack",
+        "fortitude",
+        "reflex",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "attack": 0,
+          "fortitude": 0,
+          "reflex": 0,
+          "will": 2,
+          "special": "Arcane skills, arcane spells, summon familiar, fire focus",
+          "defense": 0,
+          "reputation": 2
+        },
+        {
+          "level": 2,
+          "attack": 1,
+          "fortitude": 0,
+          "reflex": 0,
+          "will": 3,
+          "special": "Drakeskin, arcane spells",
+          "defense": 1,
+          "reputation": 2
+        },
+        {
+          "level": 3,
+          "attack": 1,
+          "fortitude": 1,
+          "reflex": 1,
+          "will": 3,
+          "special": "Bonus feat, arcane spells",
+          "defense": 1,
+          "reputation": 2
+        },
+        {
+          "level": 4,
+          "attack": 2,
+          "fortitude": 1,
+          "reflex": 1,
+          "will": 4,
+          "special": "Drakebreath, arcane spells",
+          "defense": 1,
+          "reputation": 3
+        },
+        {
+          "level": 5,
+          "attack": 2,
+          "fortitude": 1,
+          "reflex": 1,
+          "will": 4,
+          "special": "Combat casting, arcane spells",
+          "defense": 2,
+          "reputation": 3
+        },
+        {
+          "level": 6,
+          "attack": 3,
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 5,
+          "special": "Bonus feat, arcane spells",
+          "defense": 2,
+          "reputation": 3
+        },
+        {
+          "level": 7,
+          "attack": 3,
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 5,
+          "special": "Drakesight, arcane spells",
+          "defense": 2,
+          "reputation": 4
+        },
+        {
+          "level": 8,
+          "attack": 4,
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 6,
+          "special": "Drakeflight, arcane spells",
+          "defense": 3,
+          "reputation": 4
+        },
+        {
+          "level": 9,
+          "attack": 4,
+          "fortitude": 3,
+          "reflex": 3,
+          "will": 6,
+          "special": "Bonus feat, arcane spells",
+          "defense": 3,
+          "reputation": 4
+        },
+        {
+          "level": 10,
+          "attack": 5,
+          "fortitude": 3,
+          "reflex": 3,
+          "will": 7,
+          "special": "Drakemight, arcane spells",
+          "defense": 3,
+          "reputation": 5
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "past.rule.sorcerer-arcane-skills",
+      "kind": "rule",
+      "name": "Sorcerer — Arcane Skills",
+      "source": {
+        "section": "Arcane Skills",
+        "pdfPages": [
+          52,
+          53
+        ],
+        "printedPages": [
+          51,
+          52
+        ]
+      },
+      "classLevels": [
+        1
+      ],
+      "notes": [
+        "Spellcraft and the arcane uses of Concentration and Craft (chemical) are class skills."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.sorcerer-arcane-spells",
+      "kind": "rule",
+      "name": "Sorcerer — Arcane Spells",
+      "source": {
+        "section": "Arcane Spells",
+        "pdfPages": [
+          52,
+          53
+        ],
+        "printedPages": [
+          51,
+          52
+        ]
+      },
+      "classLevels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "notes": [
+        "Cast a known spell spontaneously with an available daily slot. Use the Core Mage spell list. Recover spells after eight hours of rest and 15 minutes of concentration. Spend an action point on gaining a Sorcerer level to exchange one known spell for another of the same level. DC 10 + level + Charisma modifier. Armor failure applies to spells with somatic components."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.sorcerer-summon-familiar",
+      "kind": "rule",
+      "name": "Sorcerer — Summon Familiar",
+      "source": {
+        "section": "Summon Familiar",
+        "pdfPages": [
+          53
+        ],
+        "printedPages": [
+          52
+        ]
+      },
+      "classLevels": [
+        1
+      ],
+      "notes": [
+        "Summon a dragonet using the Core Mage familiar benefits."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.sorcerer-fire-focus",
+      "kind": "rule",
+      "name": "Sorcerer — Fire Focus",
+      "source": {
+        "section": "Fire Focus",
+        "pdfPages": [
+          53
+        ],
+        "printedPages": [
+          52
+        ]
+      },
+      "classLevels": [
+        1
+      ],
+      "notes": [
+        "+2 save DC for fire-descriptor spells."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "spell.saveDC",
+          "value": 2,
+          "when": "spell has fire descriptor"
+        }
+      ]
+    },
+    {
+      "id": "past.rule.sorcerer-drakeskin",
+      "kind": "rule",
+      "name": "Sorcerer — Drakeskin",
+      "source": {
+        "section": "Drakeskin",
+        "pdfPages": [
+          53
+        ],
+        "printedPages": [
+          52
+        ]
+      },
+      "classLevels": [
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "notes": [
+        "For 30 minutes gain natural armor and fire resistance by level. Read uses and bonuses from the table."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.sorcerer-bonus-feat",
+      "kind": "rule",
+      "name": "Sorcerer — Bonus Feat",
+      "source": {
+        "section": "Bonus Feat",
+        "pdfPages": [
+          53,
+          54
+        ],
+        "printedPages": [
+          52,
+          53
+        ]
+      },
+      "classLevels": [
+        3,
+        6,
+        9
+      ],
+      "notes": [
+        "Choose a class bonus feat whose prerequisites are met."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.sorcerer-drakebreath",
+      "kind": "rule",
+      "name": "Sorcerer — Drakebreath",
+      "source": {
+        "section": "Drakebreath",
+        "pdfPages": [
+          53,
+          54
+        ],
+        "printedPages": [
+          52,
+          53
+        ]
+      },
+      "classLevels": [
+        4,
+        6,
+        8,
+        10
+      ],
+      "notes": [
+        "Attack action, 30-foot cone. Damage and daily uses follow the class table. Reflex DC 10 + Sorcerer level + Charisma modifier halves damage. Immune to own breath."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.sorcerer-combat-casting",
+      "kind": "rule",
+      "name": "Sorcerer — Combat Casting",
+      "source": {
+        "section": "Combat Casting",
+        "pdfPages": [
+          54
+        ],
+        "printedPages": [
+          53
+        ]
+      },
+      "classLevels": [
+        5
+      ],
+      "notes": [
+        "+4 Concentration when casting defensively."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "skill.concentration",
+          "value": 4,
+          "when": "casting defensively"
+        }
+      ]
+    },
+    {
+      "id": "past.rule.sorcerer-drakesight",
+      "kind": "rule",
+      "name": "Sorcerer — Drakesight",
+      "source": {
+        "section": "Drakesight",
+        "pdfPages": [
+          54
+        ],
+        "printedPages": [
+          53
+        ]
+      },
+      "classLevels": [
+        7
+      ],
+      "notes": [
+        "See four times human distance in both low and normal light. Darkvision 60 feet."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "sense.darkvisionFeet",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "id": "past.rule.sorcerer-drakeflight",
+      "kind": "rule",
+      "name": "Sorcerer — Drakeflight",
+      "source": {
+        "section": "Drakeflight",
+        "pdfPages": [
+          54
+        ],
+        "printedPages": [
+          53
+        ]
+      },
+      "classLevels": [
+        8
+      ],
+      "notes": [
+        "Grow or dismiss wings as an attack action. Fly speed 100 feet, average maneuverability, up to five hours per day, carrying at most a light load."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "speed.flyFeet",
+          "value": 100,
+          "when": "wings active"
+        }
+      ]
+    },
+    {
+      "id": "past.rule.sorcerer-drakemight",
+      "kind": "rule",
+      "name": "Sorcerer — Drakemight",
+      "source": {
+        "section": "Drakemight",
+        "pdfPages": [
+          54
+        ],
+        "printedPages": [
+          53
+        ]
+      },
+      "classLevels": [
+        10
+      ],
+      "notes": [
+        "Once per day for up to ten minutes, gain +5 enhancement to Strength, Constitution and Charisma, +4 natural armor and immunity to sleep, hold and paralysis."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "ability.str",
+          "value": 5,
+          "when": "Drakemight active",
+          "bonusType": "enhancement"
+        },
+        {
+          "op": "add",
+          "target": "ability.con",
+          "value": 5,
+          "when": "Drakemight active",
+          "bonusType": "enhancement"
+        },
+        {
+          "op": "add",
+          "target": "ability.cha",
+          "value": 5,
+          "when": "Drakemight active",
+          "bonusType": "enhancement"
+        },
+        {
+          "op": "add",
+          "target": "defense.naturalArmor",
+          "value": 4,
+          "when": "Drakemight active"
+        }
+      ]
+    },
+    {
+      "id": "past.class.sorcerer",
+      "kind": "class",
+      "name": "Sorcerer",
+      "source": {
+        "section": "Sorcerer",
+        "pdfPages": [
+          52,
+          53,
+          54
+        ],
+        "printedPages": [
+          51,
+          52,
+          53
+        ]
+      },
+      "requirementsText": "Bluff 6, Intimidate 6, Knowledge (arcane lore) 6 and Perform (any) 6 ranks.",
+      "classSkills": [
+        "Bluff",
+        "Concentration",
+        "Craft (chemical, writing)",
+        "Diplomacy",
+        "Intimidate",
+        "Knowledge (arcane lore, current events, popular culture, streetwise)",
+        "Profession",
+        "Read/Write Language",
+        "Speak Language",
+        "Spellcraft"
+      ],
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.bluff.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.intimidate.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.knowledge.arcane-lore.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.perform.any.ranks"
+              },
+              6
+            ]
+          }
+        ]
+      },
+      "hitDie": "1d6",
+      "skillPoints": 3,
+      "actionPointsBase": 6,
+      "progressionTableId": "past.table.table-3-3-sorcerer",
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hitPoints",
+          "value": "1d6 + Constitution modifier"
+        },
+        {
+          "op": "add",
+          "target": "actionPoints",
+          "value": "6 + floor(character level / 2)"
+        }
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 2
+              }
+            ],
+            "featureChoice": "Arcane skills, arcane spells, summon familiar, fire focus"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 2
+              }
+            ],
+            "featureChoice": "Drakeskin, arcane spells"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 2
+              }
+            ],
+            "featureChoice": "Bonus feat, arcane spells"
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 3
+              }
+            ],
+            "featureChoice": "Drakebreath, arcane spells"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 3
+              }
+            ],
+            "featureChoice": "Combat casting, arcane spells"
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 5
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 3
+              }
+            ],
+            "featureChoice": "Bonus feat, arcane spells"
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 5
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 4
+              }
+            ],
+            "featureChoice": "Drakesight, arcane spells"
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 6
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 4
+              }
+            ],
+            "featureChoice": "Drakeflight, arcane spells"
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 6
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 4
+              }
+            ],
+            "featureChoice": "Bonus feat, arcane spells"
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 7
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 5
+              }
+            ],
+            "featureChoice": "Drakemight, arcane spells"
+          }
+        ]
+      },
+      "featureIds": [
+        "past.rule.sorcerer-arcane-skills",
+        "past.rule.sorcerer-arcane-spells",
+        "past.rule.sorcerer-summon-familiar",
+        "past.rule.sorcerer-fire-focus",
+        "past.rule.sorcerer-drakeskin",
+        "past.rule.sorcerer-bonus-feat",
+        "past.rule.sorcerer-drakebreath",
+        "past.rule.sorcerer-combat-casting",
+        "past.rule.sorcerer-drakesight",
+        "past.rule.sorcerer-drakeflight",
+        "past.rule.sorcerer-drakemight"
+      ],
+      "notes": [
+        "Bluff 6, Intimidate 6, Knowledge (arcane lore) 6 and Perform (any) 6 ranks.",
+        "Attentive, Archaic Weapons Proficiency, Combat Expertise, Educated, Frightful Presence, Low Profile, Nimble, Studious."
+      ]
+    },
+    {
+      "id": "past.table.sorcerer-arcane-failure",
+      "kind": "table",
+      "name": "Sorcerer — Arcane failure",
+      "source": {
+        "section": "Sorcerer — Arcane failure",
+        "pdfPages": [
+          52
+        ],
+        "printedPages": [
+          51
+        ]
+      },
+      "columns": [
+        "armor",
+        "proficientPercent",
+        "nonproficientPercent"
+      ],
+      "rows": [
+        {
+          "armor": "Light",
+          "proficientPercent": 10,
+          "nonproficientPercent": 20
+        },
+        {
+          "armor": "Medium",
+          "proficientPercent": 20,
+          "nonproficientPercent": 30
+        },
+        {
+          "armor": "Heavy",
+          "proficientPercent": 30,
+          "nonproficientPercent": 40
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "past.table.sorcerer-spells-per-day",
+      "kind": "table",
+      "name": "Sorcerer — Spells per day",
+      "source": {
+        "section": "Sorcerer — Spells per day",
+        "pdfPages": [
+          53
+        ],
+        "printedPages": [
+          52
+        ]
+      },
+      "columns": [
+        "level",
+        "spell0",
+        "spell1",
+        "spell2",
+        "spell3",
+        "spell4",
+        "spell5"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "spell0": 5,
+          "spell1": 2,
+          "spell2": null,
+          "spell3": null,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "level": 2,
+          "spell0": 6,
+          "spell1": 3,
+          "spell2": null,
+          "spell3": null,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "level": 3,
+          "spell0": 6,
+          "spell1": 4,
+          "spell2": null,
+          "spell3": null,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "level": 4,
+          "spell0": 6,
+          "spell1": 5,
+          "spell2": 2,
+          "spell3": null,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "level": 5,
+          "spell0": 6,
+          "spell1": 6,
+          "spell2": 3,
+          "spell3": null,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "level": 6,
+          "spell0": 6,
+          "spell1": 6,
+          "spell2": 4,
+          "spell3": 2,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "level": 7,
+          "spell0": 6,
+          "spell1": 6,
+          "spell2": 5,
+          "spell3": 3,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "level": 8,
+          "spell0": 6,
+          "spell1": 6,
+          "spell2": 6,
+          "spell3": 4,
+          "spell4": 2,
+          "spell5": null
+        },
+        {
+          "level": 9,
+          "spell0": 6,
+          "spell1": 6,
+          "spell2": 6,
+          "spell3": 5,
+          "spell4": 3,
+          "spell5": null
+        },
+        {
+          "level": 10,
+          "spell0": 6,
+          "spell1": 6,
+          "spell2": 6,
+          "spell3": 6,
+          "spell4": 4,
+          "spell5": 2
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "past.table.sorcerer-charisma-bonus-spells",
+      "kind": "table",
+      "name": "Sorcerer — Charisma bonus spells",
+      "source": {
+        "section": "Sorcerer — Charisma bonus spells",
+        "pdfPages": [
+          53
+        ],
+        "printedPages": [
+          52
+        ]
+      },
+      "columns": [
+        "abilityScore",
+        "spell0",
+        "spell1",
+        "spell2",
+        "spell3",
+        "spell4",
+        "spell5"
+      ],
+      "rows": [
+        {
+          "abilityScore": "12–13",
+          "spell0": null,
+          "spell1": 1,
+          "spell2": null,
+          "spell3": null,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "abilityScore": "14–15",
+          "spell0": null,
+          "spell1": 1,
+          "spell2": 1,
+          "spell3": null,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "abilityScore": "16–17",
+          "spell0": null,
+          "spell1": 1,
+          "spell2": 1,
+          "spell3": 1,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "abilityScore": "18–19",
+          "spell0": null,
+          "spell1": 1,
+          "spell2": 1,
+          "spell3": 1,
+          "spell4": 1,
+          "spell5": null
+        },
+        {
+          "abilityScore": "20–21",
+          "spell0": null,
+          "spell1": 2,
+          "spell2": 1,
+          "spell3": 1,
+          "spell4": 1,
+          "spell5": 1
+        },
+        {
+          "abilityScore": "22–23",
+          "spell0": null,
+          "spell1": 2,
+          "spell2": 2,
+          "spell3": 1,
+          "spell4": 1,
+          "spell5": 1
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "past.table.sorcerer-spells-known",
+      "kind": "table",
+      "name": "Sorcerer — Spells known",
+      "source": {
+        "section": "Sorcerer — Spells known",
+        "pdfPages": [
+          53
+        ],
+        "printedPages": [
+          52
+        ]
+      },
+      "columns": [
+        "level",
+        "spell0",
+        "spell1",
+        "spell2",
+        "spell3",
+        "spell4",
+        "spell5"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "spell0": 4,
+          "spell1": 2,
+          "spell2": null,
+          "spell3": null,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "level": 2,
+          "spell0": 5,
+          "spell1": 2,
+          "spell2": null,
+          "spell3": null,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "level": 3,
+          "spell0": 5,
+          "spell1": 3,
+          "spell2": null,
+          "spell3": null,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "level": 4,
+          "spell0": 6,
+          "spell1": 3,
+          "spell2": 1,
+          "spell3": null,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "level": 5,
+          "spell0": 6,
+          "spell1": 4,
+          "spell2": 2,
+          "spell3": null,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "level": 6,
+          "spell0": 7,
+          "spell1": 4,
+          "spell2": 2,
+          "spell3": 1,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "level": 7,
+          "spell0": 7,
+          "spell1": 5,
+          "spell2": 3,
+          "spell3": 2,
+          "spell4": null,
+          "spell5": null
+        },
+        {
+          "level": 8,
+          "spell0": 8,
+          "spell1": 5,
+          "spell2": 3,
+          "spell3": 2,
+          "spell4": 1,
+          "spell5": null
+        },
+        {
+          "level": 9,
+          "spell0": 8,
+          "spell1": 5,
+          "spell2": 4,
+          "spell3": 3,
+          "spell4": 2,
+          "spell5": null
+        },
+        {
+          "level": 10,
+          "spell0": 8,
+          "spell1": 5,
+          "spell2": 4,
+          "spell3": 3,
+          "spell4": 2,
+          "spell5": 1
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "past.table.sorcerer-drakeskin-and-drakebreath",
+      "kind": "table",
+      "name": "Sorcerer — Drakeskin and Drakebreath",
+      "source": {
+        "section": "Sorcerer — Drakeskin and Drakebreath",
+        "pdfPages": [
+          53
+        ],
+        "printedPages": [
+          52
+        ]
+      },
+      "columns": [
+        "level",
+        "skinUses",
+        "naturalArmor",
+        "fireResistance",
+        "breathDamage",
+        "breathUses"
+      ],
+      "rows": [
+        {
+          "level": 2,
+          "skinUses": 1,
+          "naturalArmor": 3,
+          "fireResistance": 5,
+          "breathDamage": null,
+          "breathUses": null
+        },
+        {
+          "level": 4,
+          "skinUses": 2,
+          "naturalArmor": 3,
+          "fireResistance": 10,
+          "breathDamage": "3d6",
+          "breathUses": 3
+        },
+        {
+          "level": 6,
+          "skinUses": 3,
+          "naturalArmor": 4,
+          "fireResistance": 15,
+          "breathDamage": "4d6",
+          "breathUses": 4
+        },
+        {
+          "level": 8,
+          "skinUses": 4,
+          "naturalArmor": 5,
+          "fireResistance": 20,
+          "breathDamage": "5d6",
+          "breathUses": 5
+        },
+        {
+          "level": 10,
+          "skinUses": 4,
+          "naturalArmor": 5,
+          "fireResistance": 20,
+          "breathDamage": "6d6",
+          "breathUses": 6
+        }
+      ],
+      "notes": []
+    }
+  ]
+}

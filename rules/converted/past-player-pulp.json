@@ -1,0 +1,4279 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Past.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Pulp Heroes PC options and reusable rules, physical PDF 77–92, and New FX appendix 92–97. Back cover 98 and appended bibliography 99–101 reviewed as publication matter."
+  },
+  "records": [
+    {
+      "id": "past.rule.pulp-hero-options",
+      "kind": "rule",
+      "name": "Pulp Heroes character options",
+      "source": {
+        "section": "Pulp Heroes character options",
+        "pdfPages": [
+          78
+        ],
+        "printedPages": [
+          77
+        ]
+      },
+      "notes": [
+        "The Pulp Heroes model permits the Core Wild Talent feat and Telepath class. It offers the Flying Ace prestige class, Gangster advanced class, and Scientist advanced class. Within that model the Scientist replaces Field Scientist, and Techie is unavailable. The Scientist can use Core Mage and Acolyte spell lists and the Past Shaman list as discoveries. Campaign selection controls these changes."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.table.invention-name-patterns",
+      "kind": "table",
+      "name": "Table 5-1 — Naming inventions by pattern",
+      "source": {
+        "section": "Table 5-1 — Naming inventions by pattern",
+        "pdfPages": [
+          79
+        ],
+        "printedPages": [
+          78
+        ]
+      },
+      "columns": [
+        "roll",
+        "pattern"
+      ],
+      "rows": [
+        {
+          "roll": "01–12",
+          "pattern": "Catalyst I / Function I"
+        },
+        {
+          "roll": "13–25",
+          "pattern": "Catalyst I / Catalyst II / Function I"
+        },
+        {
+          "roll": "26–37",
+          "pattern": "Catalyst I / Prefix / Function I"
+        },
+        {
+          "roll": "38–50",
+          "pattern": "Prefix / Catalyst II / Function II"
+        },
+        {
+          "roll": "51–62",
+          "pattern": "Catalyst I / Prefix / Function I / Function II"
+        },
+        {
+          "roll": "63–75",
+          "pattern": "Catalyst I / Catalyst II / Function I / Prefix / Function II"
+        },
+        {
+          "roll": "76–88",
+          "pattern": "Catalyst I / Catalyst II / Function I / Function II"
+        },
+        {
+          "roll": "89–100",
+          "pattern": "Catalyst I / Prefix / Catalyst II / Function I / Function II"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "past.table.invention-name-words",
+      "kind": "table",
+      "name": "Table 5-2 — Naming inventions by word",
+      "source": {
+        "section": "Table 5-2 — Naming inventions by word",
+        "pdfPages": [
+          79
+        ],
+        "printedPages": [
+          78
+        ]
+      },
+      "columns": [
+        "roll",
+        "prefix",
+        "catalystI",
+        "catalystII",
+        "functionI",
+        "functionII"
+      ],
+      "rows": [
+        {
+          "roll": "01–05",
+          "prefix": "incini",
+          "catalystI": "Gaussian",
+          "catalystII": "wave",
+          "functionI": "converter",
+          "functionII": "gun"
+        },
+        {
+          "roll": "06–10",
+          "prefix": "nova",
+          "catalystI": "zortillium",
+          "catalystII": "particle",
+          "functionI": "transformer",
+          "functionII": "sphere"
+        },
+        {
+          "roll": "11–15",
+          "prefix": "auto",
+          "catalystI": "mu-particle",
+          "catalystII": "beam",
+          "functionI": "launcher",
+          "functionII": "unit"
+        },
+        {
+          "roll": "16–20",
+          "prefix": "micro",
+          "catalystI": "microwave",
+          "catalystII": "field",
+          "functionI": "spectralyzer",
+          "functionII": "machine"
+        },
+        {
+          "roll": "21–25",
+          "prefix": "neo",
+          "catalystI": "infrared",
+          "catalystII": "alloy",
+          "functionI": "capacitor",
+          "functionII": "array"
+        },
+        {
+          "roll": "26–30",
+          "prefix": "aero",
+          "catalystI": "ultraviolet",
+          "catalystII": "vestor",
+          "functionI": "reflector",
+          "functionII": "rocket"
+        },
+        {
+          "roll": "31–35",
+          "prefix": "cryo",
+          "catalystI": "full-spectrum",
+          "catalystII": "plasma",
+          "functionI": "focus",
+          "functionII": "compound"
+        },
+        {
+          "roll": "36–40",
+          "prefix": "nega",
+          "catalystI": "polarity",
+          "catalystII": "pulse",
+          "functionI": "enhancer",
+          "functionII": "antenna"
+        },
+        {
+          "roll": "41–45",
+          "prefix": "multi",
+          "catalystI": "dark matter",
+          "catalystII": "radiation",
+          "functionI": "charger",
+          "functionII": "engine"
+        },
+        {
+          "roll": "46–50",
+          "prefix": "electro",
+          "catalystI": "positron",
+          "catalystII": "flux",
+          "functionI": "targeter",
+          "functionII": "drive"
+        },
+        {
+          "roll": "51–55",
+          "prefix": "hydro",
+          "catalystI": "gamma-ray",
+          "catalystII": "reaction",
+          "functionI": "emitter",
+          "functionII": "network"
+        },
+        {
+          "roll": "56–60",
+          "prefix": "infini",
+          "catalystI": "neutron",
+          "catalystII": "vapor",
+          "functionI": "transmitter",
+          "functionII": "weapon"
+        },
+        {
+          "roll": "61–65",
+          "prefix": "magneto",
+          "catalystI": "electron",
+          "catalystII": "element",
+          "functionI": "transporter",
+          "functionII": "probe"
+        },
+        {
+          "roll": "66–70",
+          "prefix": "omni",
+          "catalystI": "atomic",
+          "catalystII": "molecule",
+          "functionI": "energy",
+          "functionII": "robot"
+        },
+        {
+          "roll": "71–75",
+          "prefix": "porta",
+          "catalystI": "Kirlian",
+          "catalystII": "atom",
+          "functionI": "matter",
+          "functionII": "craft"
+        },
+        {
+          "roll": "76–80",
+          "prefix": "mega",
+          "catalystI": "jet",
+          "catalystII": "spectrum",
+          "functionI": "prismator",
+          "functionII": "bomb"
+        },
+        {
+          "roll": "81–85",
+          "prefix": "uni",
+          "catalystI": "martellium",
+          "catalystII": "phase",
+          "functionI": "reactor",
+          "functionII": "suit"
+        },
+        {
+          "roll": "86–90",
+          "prefix": "hyper",
+          "catalystI": "space",
+          "catalystII": "laser",
+          "functionI": "reverser",
+          "functionII": "armor"
+        },
+        {
+          "roll": "91–95",
+          "prefix": "nano",
+          "catalystI": "inertial",
+          "catalystII": "ray",
+          "functionI": "negator",
+          "functionII": "shield"
+        },
+        {
+          "roll": "96–100",
+          "prefix": "anti",
+          "catalystI": "quantum",
+          "catalystII": "force",
+          "functionI": "neutralizer",
+          "functionII": "construct"
+        }
+      ],
+      "notes": [
+        "Roll once on Table 5-1, then roll separately for each element using its column in Table 5-2. Prefixes attach to the following word. The result is a name only."
+      ]
+    },
+    {
+      "id": "past.table.flying-ace-progression",
+      "kind": "table",
+      "name": "Table 5-3 — Flying Ace progression",
+      "source": {
+        "section": "Table 5-3 — Flying Ace progression",
+        "pdfPages": [
+          81
+        ],
+        "printedPages": [
+          80
+        ]
+      },
+      "columns": [
+        "level",
+        "baseAttack",
+        "fortitude",
+        "reflex",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "baseAttack": 1,
+          "fortitude": 1,
+          "reflex": 2,
+          "will": 1,
+          "special": "Aircraft dodge, fearless",
+          "defense": 1,
+          "reputation": 2
+        },
+        {
+          "level": 2,
+          "baseAttack": 2,
+          "fortitude": 2,
+          "reflex": 3,
+          "will": 2,
+          "special": "Improved autofire, bonus feat",
+          "defense": 1,
+          "reputation": 2
+        },
+        {
+          "level": 3,
+          "baseAttack": 3,
+          "fortitude": 2,
+          "reflex": 3,
+          "will": 2,
+          "special": "Jump free, agile piloting",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 4,
+          "baseAttack": 4,
+          "fortitude": 2,
+          "reflex": 4,
+          "will": 2,
+          "special": "Action boost, bonus feat",
+          "defense": 2,
+          "reputation": 3
+        },
+        {
+          "level": 5,
+          "baseAttack": 5,
+          "fortitude": 3,
+          "reflex": 4,
+          "will": 3,
+          "special": "Adrenaline rush",
+          "defense": 3,
+          "reputation": 3
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "past.class.flying-ace",
+      "kind": "class",
+      "name": "Flying Ace",
+      "source": {
+        "section": "Flying Ace",
+        "pdfPages": [
+          81,
+          82
+        ],
+        "printedPages": [
+          80,
+          81
+        ]
+      },
+      "notes": [
+        "Requires BAB +6, Pilot 12 ranks, Tumble 7 ranks, Advanced Firearms Proficiency, Exotic Firearms Proficiency (heavy machine guns), Personal Firearms Proficiency, Vehicle Expert, and a record of shooting down at least five enemy aircraft."
+      ],
+      "classType": "Prestige class",
+      "hitDie": "1d8",
+      "actionPointBase": 7,
+      "skillPointsBase": 7,
+      "requirements": "Requires BAB +6, Pilot 12 ranks, Tumble 7 ranks, Advanced Firearms Proficiency, Exotic Firearms Proficiency (heavy machine guns), Personal Firearms Proficiency, Vehicle Expert, and a record of shooting down at least five enemy aircraft.",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.pilot.ranks"
+              },
+              12
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.tumble.ranks"
+              },
+              7
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "advanced-firearms-proficiency"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "exotic-firearms-proficiency.heavy-machine-guns"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "personal-firearms-proficiency"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "vehicle-expert"
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "character.enemyAircraftShotDown"
+              },
+              5
+            ]
+          }
+        ]
+      },
+      "classSkills": [
+        "balance",
+        "demolitions",
+        "drive",
+        "escape-artist",
+        "gamble",
+        "jump",
+        "knowledge.current-events",
+        "knowledge.history",
+        "knowledge.tactics",
+        "navigate",
+        "pilot",
+        "profession",
+        "read-write-language",
+        "repair",
+        "ride",
+        "speak-language",
+        "spot",
+        "survival",
+        "tumble"
+      ],
+      "progressionTable": "past.table.flying-ace-progression",
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Aircraft dodge, fearless"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Improved autofire, bonus feat"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Jump free, agile piloting"
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Action boost, bonus feat"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Adrenaline rush"
+          }
+        ]
+      },
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d8"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              7,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  7,
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "past.rule.aircraft-dodge",
+      "kind": "rule",
+      "name": "Flying Ace — Aircraft Dodge",
+      "source": {
+        "section": "Flying Ace — Aircraft Dodge",
+        "pdfPages": [
+          81
+        ],
+        "printedPages": [
+          80
+        ]
+      },
+      "notes": [
+        "At 1st level, gain the benefits of Vehicle Dodge while piloting an aircraft."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "feat.vehicleDodge",
+          "value": true,
+          "when": "while piloting an aircraft"
+        }
+      ]
+    },
+    {
+      "id": "past.rule.flying-ace-fearless",
+      "kind": "rule",
+      "name": "Flying Ace — Fearless",
+      "source": {
+        "section": "Flying Ace — Fearless",
+        "pdfPages": [
+          81
+        ],
+        "printedPages": [
+          80
+        ]
+      },
+      "notes": [
+        "At 1st level, gain +4 morale on Will saves against fear and level checks opposing Intimidate."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "save.will",
+          "value": 4,
+          "when": "against fear",
+          "bonusType": "morale"
+        },
+        {
+          "op": "add",
+          "target": "character.levelCheck",
+          "value": 4,
+          "when": "opposing Intimidate",
+          "bonusType": "morale"
+        }
+      ]
+    },
+    {
+      "id": "past.rule.improved-autofire",
+      "kind": "rule",
+      "name": "Flying Ace — Improved Autofire",
+      "source": {
+        "section": "Flying Ace — Improved Autofire",
+        "pdfPages": [
+          81
+        ],
+        "printedPages": [
+          80
+        ]
+      },
+      "notes": [
+        "Beginning at 2nd level, increase the Reflex save DC for the Ace’s autofire by 4, to DC 19 under the standard rule."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "autofire.targetReflexDC",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "past.rule.flying-ace-bonus-feats",
+      "kind": "rule",
+      "name": "Flying Ace — Bonus feats",
+      "source": {
+        "section": "Flying Ace — Bonus feats",
+        "pdfPages": [
+          82
+        ],
+        "printedPages": [
+          81
+        ]
+      },
+      "notes": [
+        "At 2nd and 4th level choose one eligible feat from Acrobatic, Aircraft Operation, Blind-Fight, Drive-By Attack, Far Shot, Focused, Point Blank Shot, Renown, Shot on the Run, Strafe, Vehicle Dodge."
+      ],
+      "effects": [],
+      "selectionLevels": [
+        2,
+        4
+      ],
+      "eligibleFeats": [
+        "Acrobatic",
+        "Aircraft Operation",
+        "Blind-Fight",
+        "Drive-By Attack",
+        "Far Shot",
+        "Focused",
+        "Point Blank Shot",
+        "Renown",
+        "Shot on the Run",
+        "Strafe",
+        "Vehicle Dodge"
+      ]
+    },
+    {
+      "id": "past.rule.flying-ace-jump-free",
+      "kind": "rule",
+      "name": "Flying Ace — Jump Free",
+      "source": {
+        "section": "Flying Ace — Jump Free",
+        "pdfPages": [
+          82
+        ],
+        "printedPages": [
+          81
+        ]
+      },
+      "notes": [
+        "At 3rd level, a successful Reflex save for half collision damage instead prevents the Ace’s damage. With Evasion, a failed save causes half damage instead."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.agile-piloting",
+      "kind": "rule",
+      "name": "Flying Ace — Agile Piloting",
+      "source": {
+        "section": "Flying Ace — Agile Piloting",
+        "pdfPages": [
+          82
+        ],
+        "printedPages": [
+          81
+        ]
+      },
+      "notes": [
+        "From 3rd level add the Ace’s Dexterity bonus, if positive, to the Defense of aircraft they pilot."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "aircraft.defense",
+          "value": "positive Dexterity modifier",
+          "when": "piloted by the Flying Ace"
+        }
+      ]
+    },
+    {
+      "id": "past.rule.flying-ace-action-boost",
+      "kind": "rule",
+      "name": "Flying Ace — Action Boost",
+      "source": {
+        "section": "Flying Ace — Action Boost",
+        "pdfPages": [
+          82
+        ],
+        "printedPages": [
+          81
+        ]
+      },
+      "notes": [
+        "At 4th level the Ace may spend two action points in one round. After seeing the first action point’s result, the Ace can spend the second before learning the outcome."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "character.actionPoints.perRoundCap",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "past.rule.adrenaline-rush",
+      "kind": "rule",
+      "name": "Flying Ace — Adrenaline Rush",
+      "source": {
+        "section": "Flying Ace — Adrenaline Rush",
+        "pdfPages": [
+          82
+        ],
+        "printedPages": [
+          81
+        ]
+      },
+      "notes": [
+        "At 5th level, spend one action point and choose two of Strength, Dexterity, and Constitution. Increase them by 1d4+1 for five rounds, then become fatigued for 1d4+1 rounds."
+      ],
+      "effects": [],
+      "parameters": {
+        "actionPoints": 1,
+        "boostedAbilities": 2,
+        "bonus": "1d4+1",
+        "durationRounds": 5,
+        "fatigueRounds": "1d4+1"
+      }
+    },
+    {
+      "id": "past.table.gangster-progression",
+      "kind": "table",
+      "name": "Table 5-4 — Gangster progression",
+      "source": {
+        "section": "Table 5-4 — Gangster progression",
+        "pdfPages": [
+          83
+        ],
+        "printedPages": [
+          82
+        ]
+      },
+      "columns": [
+        "level",
+        "baseAttack",
+        "fortitude",
+        "reflex",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "baseAttack": 0,
+          "fortitude": 1,
+          "reflex": 2,
+          "will": 0,
+          "special": "Sneak attack +1d6, infamy",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 2,
+          "baseAttack": 1,
+          "fortitude": 2,
+          "reflex": 3,
+          "will": 0,
+          "special": "Underworld contact",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 3,
+          "baseAttack": 2,
+          "fortitude": 2,
+          "reflex": 3,
+          "will": 1,
+          "special": "Opportunist",
+          "defense": 2,
+          "reputation": 1
+        },
+        {
+          "level": 4,
+          "baseAttack": 3,
+          "fortitude": 2,
+          "reflex": 4,
+          "will": 1,
+          "special": "Sneak attack +2d6, underworld contact",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 5,
+          "baseAttack": 3,
+          "fortitude": 3,
+          "reflex": 4,
+          "will": 1,
+          "special": "Bonus feat",
+          "defense": 3,
+          "reputation": 2
+        },
+        {
+          "level": 6,
+          "baseAttack": 4,
+          "fortitude": 3,
+          "reflex": 5,
+          "will": 2,
+          "special": "Underworld contact",
+          "defense": 3,
+          "reputation": 2
+        },
+        {
+          "level": 7,
+          "baseAttack": 5,
+          "fortitude": 4,
+          "reflex": 5,
+          "will": 2,
+          "special": "Sneak attack +3d6",
+          "defense": 4,
+          "reputation": 3
+        },
+        {
+          "level": 8,
+          "baseAttack": 6,
+          "fortitude": 4,
+          "reflex": 6,
+          "will": 2,
+          "special": "Underworld contact",
+          "defense": 4,
+          "reputation": 3
+        },
+        {
+          "level": 9,
+          "baseAttack": 6,
+          "fortitude": 4,
+          "reflex": 6,
+          "will": 3,
+          "special": "Crippling strike",
+          "defense": 5,
+          "reputation": 3
+        },
+        {
+          "level": 10,
+          "baseAttack": 7,
+          "fortitude": 5,
+          "reflex": 7,
+          "will": 3,
+          "special": "Sneak attack +4d6, underworld contact",
+          "defense": 5,
+          "reputation": 4
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "past.class.gangster",
+      "kind": "class",
+      "name": "Gangster",
+      "source": {
+        "section": "Gangster",
+        "pdfPages": [
+          82,
+          83,
+          84
+        ],
+        "printedPages": [
+          81,
+          82,
+          83
+        ]
+      },
+      "notes": [
+        "Requires BAB +2, Intimidate 6 ranks, and Personal Firearms Proficiency."
+      ],
+      "classType": "Advanced class",
+      "hitDie": "1d8",
+      "actionPointBase": 6,
+      "skillPointsBase": 7,
+      "requirements": "Requires BAB +2, Intimidate 6 ranks, and Personal Firearms Proficiency.",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              2
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.intimidate.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "personal-firearms-proficiency"
+            ]
+          }
+        ]
+      },
+      "classSkills": [
+        "bluff",
+        "craft.chemical",
+        "craft.mechanical",
+        "craft.structural",
+        "diplomacy",
+        "disable-device",
+        "disguise",
+        "drive",
+        "escape-artist",
+        "forgery",
+        "gamble",
+        "gather-information",
+        "hide",
+        "intimidate",
+        "knowledge.current-events",
+        "knowledge.streetwise",
+        "move-silently",
+        "read-write-language",
+        "sense-motive",
+        "sleight-of-hand",
+        "speak-language"
+      ],
+      "progressionTable": "past.table.gangster-progression",
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Sneak attack +1d6, infamy"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Underworld contact"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Opportunist"
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Sneak attack +2d6, underworld contact"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Bonus feat"
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Underworld contact"
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Sneak attack +3d6"
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Underworld contact"
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              6
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Crippling strike"
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              7
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 4,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Sneak attack +4d6, underworld contact"
+          }
+        ]
+      },
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d8"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  7,
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "past.rule.gangster-sneak-attack",
+      "kind": "rule",
+      "name": "Gangster — Sneak Attack",
+      "source": {
+        "section": "Gangster — Sneak Attack",
+        "pdfPages": [
+          83
+        ],
+        "printedPages": [
+          82
+        ]
+      },
+      "notes": [
+        "Add the class’s sneak attack dice if the target is flanked or denied its Dexterity bonus to Defense. Ranged attacks qualify only within 30 feet. The target must have discernible anatomy."
+      ],
+      "effects": [],
+      "parameters": {
+        "damageByLevel": {
+          "1": "1d6",
+          "4": "2d6",
+          "7": "3d6",
+          "10": "4d6"
+        },
+        "rangedMaximumFeet": 30
+      }
+    },
+    {
+      "id": "past.rule.gangster-infamy",
+      "kind": "rule",
+      "name": "Gangster — Infamy",
+      "source": {
+        "section": "Gangster — Infamy",
+        "pdfPages": [
+          83
+        ],
+        "printedPages": [
+          82
+        ]
+      },
+      "notes": [
+        "At 1st level, reputation is infamous and can grow from notorious acts. Reputation awards for good conduct reduce infamy to zero, at which point normal reputation growth resumes. Secret Identity allows separate infamous and legitimate reputations."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.gangster-underworld-contact",
+      "kind": "rule",
+      "name": "Gangster — Underworld Contact",
+      "source": {
+        "section": "Gangster — Underworld Contact",
+        "pdfPages": [
+          83
+        ],
+        "printedPages": [
+          82
+        ]
+      },
+      "notes": [
+        "At levels 2, 4, 6, 8 and 10, develop a Helpful underworld contact. While treated well, the contact risks livelihood to help but does not risk their life."
+      ],
+      "effects": [],
+      "parameters": {
+        "acquisitionLevels": [
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "attitude": "Helpful"
+      }
+    },
+    {
+      "id": "past.rule.gangster-opportunist",
+      "kind": "rule",
+      "name": "Gangster — Opportunist",
+      "source": {
+        "section": "Gangster — Opportunist",
+        "pdfPages": [
+          83
+        ],
+        "printedPages": [
+          82
+        ]
+      },
+      "notes": [
+        "At 3rd level spend one action point to make an attack of opportunity against a foe just struck for melee damage by another character. The attack uses the normal opportunity attack allotment and the feature can be used once per round, including with Combat Reflexes."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.gangster-bonus-feat",
+      "kind": "rule",
+      "name": "Gangster — Bonus Feat",
+      "source": {
+        "section": "Gangster — Bonus Feat",
+        "pdfPages": [
+          83
+        ],
+        "printedPages": [
+          82
+        ]
+      },
+      "notes": [
+        "At 5th level choose one eligible feat from Alertness, Brawl, Confident, Deceptive, Drive-By Attack, Frightful Presence, Improved Brawl, Improved Feint, Improved Knockout Punch, Knockout Punch, Low Profile, Minions, Quick Draw, Renown, Stealthy, Streetfighting, Windfall. The source marks Minions as a Chapter Two feat."
+      ],
+      "effects": [],
+      "selectionLevels": [
+        5
+      ],
+      "eligibleFeats": [
+        "Alertness",
+        "Brawl",
+        "Confident",
+        "Deceptive",
+        "Drive-By Attack",
+        "Frightful Presence",
+        "Improved Brawl",
+        "Improved Feint",
+        "Improved Knockout Punch",
+        "Knockout Punch",
+        "Low Profile",
+        "Minions",
+        "Quick Draw",
+        "Renown",
+        "Stealthy",
+        "Streetfighting",
+        "Windfall"
+      ]
+    },
+    {
+      "id": "past.rule.gangster-crippling-strike",
+      "kind": "rule",
+      "name": "Gangster — Crippling Strike",
+      "source": {
+        "section": "Gangster — Crippling Strike",
+        "pdfPages": [
+          83
+        ],
+        "printedPages": [
+          82
+        ]
+      },
+      "notes": [
+        "At 9th level a target damaged by the Gangster’s sneak attack takes 2 Strength damage. Ability damage recovers at 1 point per day for each affected ability."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "target.strengthDamage",
+          "value": 2,
+          "when": "damaged by Gangster sneak attack"
+        }
+      ]
+    },
+    {
+      "id": "past.table.scientist-progression",
+      "kind": "table",
+      "name": "Table 5-5 — Scientist progression",
+      "source": {
+        "section": "Table 5-5 — Scientist progression",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          84
+        ]
+      },
+      "columns": [
+        "level",
+        "baseAttack",
+        "fortitude",
+        "reflex",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "baseAttack": 0,
+          "fortitude": 1,
+          "reflex": 0,
+          "will": 2,
+          "special": "Scientific improvisation, discoveries",
+          "defense": 0,
+          "reputation": 0
+        },
+        {
+          "level": 2,
+          "baseAttack": 1,
+          "fortitude": 2,
+          "reflex": 0,
+          "will": 3,
+          "special": "Discoveries",
+          "defense": 1,
+          "reputation": 0
+        },
+        {
+          "level": 3,
+          "baseAttack": 1,
+          "fortitude": 2,
+          "reflex": 1,
+          "will": 3,
+          "special": "Discoveries",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 4,
+          "baseAttack": 2,
+          "fortitude": 2,
+          "reflex": 1,
+          "will": 4,
+          "special": "Class feature, discoveries",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 5,
+          "baseAttack": 2,
+          "fortitude": 3,
+          "reflex": 1,
+          "will": 4,
+          "special": "Discoveries",
+          "defense": 2,
+          "reputation": 1
+        },
+        {
+          "level": 6,
+          "baseAttack": 3,
+          "fortitude": 3,
+          "reflex": 2,
+          "will": 5,
+          "special": "Discoveries",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 7,
+          "baseAttack": 3,
+          "fortitude": 4,
+          "reflex": 2,
+          "will": 5,
+          "special": "Class feature, discoveries",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 8,
+          "baseAttack": 4,
+          "fortitude": 4,
+          "reflex": 2,
+          "will": 6,
+          "special": "Discoveries",
+          "defense": 3,
+          "reputation": 2
+        },
+        {
+          "level": 9,
+          "baseAttack": 4,
+          "fortitude": 4,
+          "reflex": 3,
+          "will": 6,
+          "special": "Discoveries",
+          "defense": 3,
+          "reputation": 3
+        },
+        {
+          "level": 10,
+          "baseAttack": 5,
+          "fortitude": 5,
+          "reflex": 3,
+          "will": 7,
+          "special": "Class feature, discoveries",
+          "defense": 3,
+          "reputation": 3
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "past.class.scientist",
+      "kind": "class",
+      "name": "Scientist",
+      "source": {
+        "section": "Scientist",
+        "pdfPages": [
+          84,
+          85,
+          86
+        ],
+        "printedPages": [
+          83,
+          84,
+          85
+        ]
+      },
+      "notes": [
+        "Requires Craft (chemical) or Craft (electronic) 6 ranks; one of Knowledge (behavioral sciences), Knowledge (earth and life sciences), or Knowledge (physical sciences) 6 ranks; and Research 6 ranks."
+      ],
+      "classType": "Advanced class",
+      "hitDie": "1d6",
+      "actionPointBase": 6,
+      "skillPointsBase": 7,
+      "requirements": "Requires Craft (chemical) or Craft (electronic) 6 ranks; one of Knowledge (behavioral sciences), Knowledge (earth and life sciences), or Knowledge (physical sciences) 6 ranks; and Research 6 ranks.",
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "gte",
+                        "args": [
+                          {
+                            "ref": "skill.craft.chemical.ranks"
+                          },
+                          6
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "gte",
+                        "args": [
+                          {
+                            "ref": "skill.craft.electronic.ranks"
+                          },
+                          6
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "gte",
+                        "args": [
+                          {
+                            "ref": "skill.knowledge.behavioral-sciences.ranks"
+                          },
+                          6
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "gte",
+                        "args": [
+                          {
+                            "ref": "skill.knowledge.earth-and-life-sciences.ranks"
+                          },
+                          6
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "not",
+                    "args": [
+                      {
+                        "op": "gte",
+                        "args": [
+                          {
+                            "ref": "skill.knowledge.physical-sciences.ranks"
+                          },
+                          6
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.research.ranks"
+              },
+              6
+            ]
+          }
+        ]
+      },
+      "classSkills": [
+        "craft.chemical",
+        "craft.electronic",
+        "craft.mechanical",
+        "craft.pharmaceutical",
+        "decipher-script",
+        "demolitions",
+        "disable-device",
+        "drive",
+        "investigate",
+        "knowledge.behavioral-sciences",
+        "knowledge.earth-and-life-sciences",
+        "knowledge.physical-sciences",
+        "knowledge.technology",
+        "navigate",
+        "pilot",
+        "profession",
+        "read-write-language",
+        "research",
+        "search",
+        "speak-language"
+      ],
+      "progressionTable": "past.table.scientist-progression",
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Scientific improvisation, discoveries"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 0,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 0,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Discoveries"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Discoveries"
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Class feature, discoveries"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 1,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 1,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Discoveries"
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Discoveries"
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Class feature, discoveries"
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 2,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 2,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Discoveries"
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 4,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 6,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Discoveries"
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude.base",
+                "value": 5,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.reflex.base",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "save.will.base",
+                "value": 7,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3,
+                "stacking": "sum"
+              },
+              {
+                "op": "add",
+                "target": "reputation.base",
+                "value": 3,
+                "stacking": "sum"
+              }
+            ],
+            "featureChoice": "Class feature, discoveries"
+          }
+        ]
+      },
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hit-points.maximum",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "roll",
+                    "args": [
+                      "1d6"
+                    ]
+                  },
+                  {
+                    "ref": "ability.constitution.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "action-points.current",
+          "value": {
+            "op": "sum",
+            "args": [
+              6,
+              {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "divide",
+                    "args": [
+                      {
+                        "ref": "character.level.after"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "target": "skill-points.available",
+          "value": {
+            "op": "max",
+            "args": [
+              1,
+              {
+                "op": "sum",
+                "args": [
+                  7,
+                  {
+                    "ref": "ability.intelligence.modifier"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "past.table.scientist-discovery-capacity",
+      "kind": "table",
+      "name": "Scientist discoveries made",
+      "source": {
+        "section": "Scientist discoveries made",
+        "pdfPages": [
+          84
+        ],
+        "printedPages": [
+          83
+        ]
+      },
+      "columns": [
+        "level",
+        "discovery0",
+        "discovery1",
+        "discovery2",
+        "discovery3",
+        "discovery4",
+        "discovery5"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "discovery0": 5,
+          "discovery1": 2,
+          "discovery2": null,
+          "discovery3": null,
+          "discovery4": null,
+          "discovery5": null
+        },
+        {
+          "level": 2,
+          "discovery0": 5,
+          "discovery1": 3,
+          "discovery2": null,
+          "discovery3": null,
+          "discovery4": null,
+          "discovery5": null
+        },
+        {
+          "level": 3,
+          "discovery0": 6,
+          "discovery1": 3,
+          "discovery2": 1,
+          "discovery3": null,
+          "discovery4": null,
+          "discovery5": null
+        },
+        {
+          "level": 4,
+          "discovery0": 6,
+          "discovery1": 4,
+          "discovery2": 2,
+          "discovery3": null,
+          "discovery4": null,
+          "discovery5": null
+        },
+        {
+          "level": 5,
+          "discovery0": 7,
+          "discovery1": 4,
+          "discovery2": 2,
+          "discovery3": 1,
+          "discovery4": null,
+          "discovery5": null
+        },
+        {
+          "level": 6,
+          "discovery0": 7,
+          "discovery1": 5,
+          "discovery2": 3,
+          "discovery3": 2,
+          "discovery4": null,
+          "discovery5": null
+        },
+        {
+          "level": 7,
+          "discovery0": 8,
+          "discovery1": 5,
+          "discovery2": 3,
+          "discovery3": 2,
+          "discovery4": 1,
+          "discovery5": null
+        },
+        {
+          "level": 8,
+          "discovery0": 8,
+          "discovery1": 5,
+          "discovery2": 4,
+          "discovery3": 3,
+          "discovery4": 2,
+          "discovery5": null
+        },
+        {
+          "level": 9,
+          "discovery0": 9,
+          "discovery1": 5,
+          "discovery2": 4,
+          "discovery3": 3,
+          "discovery4": 2,
+          "discovery5": 1
+        },
+        {
+          "level": 10,
+          "discovery0": 9,
+          "discovery1": 5,
+          "discovery2": 5,
+          "discovery3": 4,
+          "discovery4": 3,
+          "discovery5": 2
+        }
+      ],
+      "notes": [
+        "The first printed row shifts left after the level label. The accompanying example confirms five level-zero discoveries and two level-one discoveries."
+      ]
+    },
+    {
+      "id": "past.rule.scientist-discoveries",
+      "kind": "rule",
+      "name": "Scientist — Discoveries and inventions",
+      "source": {
+        "section": "Scientist — Discoveries and inventions",
+        "pdfPages": [
+          84,
+          85
+        ],
+        "printedPages": [
+          83,
+          84
+        ]
+      },
+      "notes": [
+        "Discoveries emulate approved Mage, Acolyte, or Past Shaman spells. Building an invention costs 30 XP × discovery level × Scientist level and usually takes five days × both levels. A Wealth check at DC 20, 25, or 30 can reduce the time multiplier to four, three, or two days respectively. The Scientist may use a lower Scientist level to reduce cost, locking that level into the invention. An invention functions 50 times and the Scientist normally operates it personally. Knowledge (technology) identifies its effects. An invention weighs 10 pounds per discovery level and normally takes two body slots, chosen from the Core item slot list with GM approval."
+      ],
+      "effects": [],
+      "parameters": {
+        "xpFactor": 30,
+        "daysByWealthDC": {
+          "normal": 5,
+          "20": 4,
+          "25": 3,
+          "30": 2
+        },
+        "uses": 50,
+        "poundsPerDiscoveryLevel": 10,
+        "bodySlots": 2
+      }
+    },
+    {
+      "id": "past.rule.scientific-improvisation",
+      "kind": "rule",
+      "name": "Scientist — Scientific Improvisation",
+      "source": {
+        "section": "Scientist — Scientific Improvisation",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          84
+        ]
+      },
+      "notes": [
+        "At 1st level, spend an action point and a full-round action, using common objects and a suitable Craft check at DC 5 + the purchase DC of an item approximating the function. The improvised game item must have a normally reusable analogue. It functions for a number of rounds equal to Scientist level or until the encounter ends, then breaks permanently."
+      ],
+      "effects": [],
+      "parameters": {
+        "actionPoints": 1,
+        "craftDCBase": 5,
+        "constructionAction": "full-round action"
+      }
+    },
+    {
+      "id": "past.rule.scientist-feature-selection",
+      "kind": "rule",
+      "name": "Scientist — Class feature selection",
+      "source": {
+        "section": "Scientist — Class feature selection",
+        "pdfPages": [
+          85,
+          86
+        ],
+        "printedPages": [
+          84,
+          85
+        ]
+      },
+      "notes": [
+        "At levels 4, 7, and 10 choose one Scientist class feature. The class lists Major Breakthrough, Extreme Machine, Smart Defense, Smart Survival, Smart Weapon, and a Bonus Invention Feat."
+      ],
+      "effects": [],
+      "parameters": {
+        "selectionLevels": [
+          4,
+          7,
+          10
+        ]
+      }
+    },
+    {
+      "id": "past.rule.major-breakthrough",
+      "kind": "rule",
+      "name": "Scientist — Major Breakthrough",
+      "source": {
+        "section": "Scientist — Major Breakthrough",
+        "pdfPages": [
+          85
+        ],
+        "printedPages": [
+          84
+        ]
+      },
+      "notes": [
+        "Gain +5 Wealth. Choose behavioral sciences, earth and life sciences, physical sciences, or technology. Gain +4 on Reputation checks dealing with characters who have at least one rank in that same skill, or +2 with someone having at least one rank in any of the listed specialties."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "character.wealthBonus",
+          "value": 5
+        },
+        {
+          "op": "add",
+          "target": "character.reputationCheck",
+          "value": 4,
+          "when": "counterpart has at least one rank in the chosen Knowledge specialty"
+        },
+        {
+          "op": "add",
+          "target": "character.reputationCheck",
+          "value": 2,
+          "when": "counterpart has a different qualifying Knowledge specialty"
+        }
+      ]
+    },
+    {
+      "id": "past.rule.extreme-machine",
+      "kind": "rule",
+      "name": "Scientist — Extreme Machine",
+      "source": {
+        "section": "Scientist — Extreme Machine",
+        "pdfPages": [
+          85,
+          86
+        ],
+        "printedPages": [
+          84,
+          85
+        ]
+      },
+      "notes": [
+        "Spend one action point and one hour, pick a single improvement for a mechanical or electronic device, and attempt Craft (mechanical) at the listed DC, without taking 10 or 20. On success the improvement lasts one minute per Scientist level from first use. After it expires, the item reverts and the listed percentile check determines if repairs are needed before reuse."
+      ],
+      "effects": [],
+      "parameters": {
+        "actionPoints": 1,
+        "workHours": 1,
+        "minutesPerScientistLevel": 1
+      }
+    },
+    {
+      "id": "past.table.extreme-machine-improvements",
+      "kind": "table",
+      "name": "Extreme Machine improvements",
+      "source": {
+        "section": "Extreme Machine improvements",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "columns": [
+        "itemType",
+        "improvement",
+        "craftDC",
+        "repairChancePercent"
+      ],
+      "rows": [
+        {
+          "itemType": "Ranged weapon",
+          "improvement": "+1 damage",
+          "craftDC": 15,
+          "repairChancePercent": 25
+        },
+        {
+          "itemType": "Ranged weapon",
+          "improvement": "+2 damage",
+          "craftDC": 20,
+          "repairChancePercent": 50
+        },
+        {
+          "itemType": "Ranged weapon",
+          "improvement": "+3 damage",
+          "craftDC": 25,
+          "repairChancePercent": 75
+        },
+        {
+          "itemType": "Ranged weapon",
+          "improvement": "+5 feet range increment",
+          "craftDC": 15,
+          "repairChancePercent": 25
+        },
+        {
+          "itemType": "Ranged weapon",
+          "improvement": "+10 feet range increment",
+          "craftDC": 25,
+          "repairChancePercent": 50
+        },
+        {
+          "itemType": "Vehicle",
+          "improvement": "+1 initiative",
+          "craftDC": 20,
+          "repairChancePercent": 25
+        },
+        {
+          "itemType": "Vehicle",
+          "improvement": "+1 maneuver",
+          "craftDC": 25,
+          "repairChancePercent": 50
+        },
+        {
+          "itemType": "Vehicle",
+          "improvement": "+2 maneuver",
+          "craftDC": 30,
+          "repairChancePercent": 75
+        },
+        {
+          "itemType": "Vehicle",
+          "improvement": "+10 feet top speed",
+          "craftDC": 20,
+          "repairChancePercent": 25
+        },
+        {
+          "itemType": "Vehicle",
+          "improvement": "+20 feet top speed",
+          "craftDC": 25,
+          "repairChancePercent": 50
+        },
+        {
+          "itemType": "Vehicle",
+          "improvement": "+30 feet top speed",
+          "craftDC": 30,
+          "repairChancePercent": 75
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "past.rule.smart-defense",
+      "kind": "rule",
+      "name": "Scientist — Smart Defense",
+      "source": {
+        "section": "Scientist — Smart Defense",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "notes": [
+        "Add Intelligence modifier and Dexterity modifier to Defense. Losing the Dexterity bonus also denies the Intelligence bonus."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "character.defense",
+          "value": "Intelligence modifier",
+          "when": "Dexterity bonus to Defense is allowed"
+        }
+      ]
+    },
+    {
+      "id": "past.rule.smart-survival",
+      "kind": "rule",
+      "name": "Scientist — Smart Survival",
+      "source": {
+        "section": "Scientist — Smart Survival",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "notes": [
+        "Spend one action point to reduce damage from one attack or effect by 5."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "character.damageTaken",
+          "value": -5,
+          "when": "one action point spent on the attack or effect"
+        }
+      ]
+    },
+    {
+      "id": "past.rule.smart-weapon",
+      "kind": "rule",
+      "name": "Scientist — Smart Weapon",
+      "source": {
+        "section": "Scientist — Smart Weapon",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "notes": [
+        "Choose one proficient one-handed weapon. Use Intelligence modifier instead of Strength or Dexterity on attacks with it."
+      ],
+      "effects": [
+        {
+          "op": "set",
+          "target": "weapon.attackAbility",
+          "value": "Intelligence",
+          "when": "using the selected weapon"
+        }
+      ]
+    },
+    {
+      "id": "past.rule.scientist-bonus-invention-feat",
+      "kind": "rule",
+      "name": "Scientist — Bonus Invention Feat",
+      "source": {
+        "section": "Scientist — Bonus Invention Feat",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "notes": [
+        "Gain one listed invention feat. The feature names Durable Invention, Extend Invention, Improved Invention, Miniature Invention, and Simplified Invention. Durable Invention lacks a feature description here."
+      ],
+      "effects": [],
+      "namedChoices": [
+        "Durable Invention",
+        "Extend Invention",
+        "Improved Invention",
+        "Miniature Invention",
+        "Simplified Invention"
+      ]
+    },
+    {
+      "id": "past.feat.miniature-invention",
+      "kind": "feat",
+      "name": "Miniature Invention",
+      "source": {
+        "section": "Miniature Invention",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "notes": [
+        "Increase the discovery’s effective level by 1. Use one slot from the printed list instead of two, and weigh five pounds per discovery level."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "invention.effectiveDiscoveryLevel",
+          "value": 1
+        }
+      ],
+      "inventionProperties": {
+        "bodySlots": 1,
+        "poundsPerDiscoveryLevel": 5,
+        "slots": [
+          "head",
+          "eyes",
+          "back",
+          "torso",
+          "forearms",
+          "left hand",
+          "right hand",
+          "belt",
+          "cape",
+          "legs",
+          "boots"
+        ]
+      },
+      "prerequisites": true,
+      "choices": []
+    },
+    {
+      "id": "past.feat.simplified-invention",
+      "kind": "feat",
+      "name": "Simplified Invention",
+      "source": {
+        "section": "Simplified Invention",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "notes": [
+        "Increase the discovery’s effective level by 2. Other characters can operate the invention. Normally a user other than the inventor must succeed at a Use Invention check."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "invention.effectiveDiscoveryLevel",
+          "value": 2
+        }
+      ],
+      "inventionProperties": {
+        "othersCanUse": true
+      },
+      "prerequisites": true,
+      "choices": []
+    },
+    {
+      "id": "past.feat.improved-invention",
+      "kind": "feat",
+      "name": "Improved Invention",
+      "source": {
+        "section": "Improved Invention",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "notes": [
+        "Increase the discovery’s effective level by 2. Build an invention from an undiscovered effect of a discovery level already accessible to the Scientist."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "invention.effectiveDiscoveryLevel",
+          "value": 2
+        }
+      ],
+      "inventionProperties": {
+        "undiscoveredEffectsAllowed": true
+      },
+      "prerequisites": true,
+      "choices": []
+    },
+    {
+      "id": "past.feat.extend-invention",
+      "kind": "feat",
+      "name": "Extend Invention",
+      "source": {
+        "section": "Extend Invention",
+        "pdfPages": [
+          86
+        ],
+        "printedPages": [
+          85
+        ]
+      },
+      "notes": [
+        "Increase the discovery’s effective level by 3. The invention has unlimited uses instead of breaking after 50."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "invention.effectiveDiscoveryLevel",
+          "value": 3
+        }
+      ],
+      "inventionProperties": {
+        "unlimitedUses": true
+      },
+      "prerequisites": true,
+      "choices": []
+    },
+    {
+      "id": "past.rule.fountain-of-youth",
+      "kind": "rule",
+      "name": "Optional location effect — Fountain of Youth",
+      "source": {
+        "section": "Optional location effect — Fountain of Youth",
+        "pdfPages": [
+          92
+        ],
+        "printedPages": [
+          91
+        ]
+      },
+      "notes": [
+        "As a reusable campaign reward, drinking directly at the spring restores 1d4 HP per round and removes poison, paralysis, and disease. Drinking daily prevents aging. Removed water loses the effect."
+      ],
+      "effects": [],
+      "parameters": {
+        "healingPerRound": "1d4",
+        "requiresDirectConsumption": true,
+        "dailyUsePreventsAging": true
+      }
+    },
+    {
+      "id": "past.table.shaman-spell-list",
+      "kind": "table",
+      "name": "Shaman spell list, PDF 92–93",
+      "source": {
+        "section": "Shaman spell list, PDF 92–93",
+        "pdfPages": [
+          92,
+          93
+        ],
+        "printedPages": [
+          91,
+          92
+        ]
+      },
+      "columns": [
+        "level",
+        "spells"
+      ],
+      "rows": [
+        {
+          "level": 0,
+          "spells": "Create Water; Cure Minor Wounds; Detect Magical Aura; Know Direction*; Light; Resistance; Virtue"
+        },
+        {
+          "level": 1,
+          "spells": "Calm Animals*; Charm Animal*; Cure Light Wounds; Entangle*; Faerie Fire†; Goodberry*; Hide from Animals*; Obscuring Mist†; Pass without Trace*; Spirit Club*; Speak with Animals"
+        },
+        {
+          "level": 2,
+          "spells": "Animal Messenger*; Animal Trance*; Barkskin*; Daylight†; Delay Poison; Enhance Ability; Fog Cloud*; Gust of Wind*; Hold Animal*; Lesser Restoration; Resist Energy; Spider Climb; Warp Wood*"
+        },
+        {
+          "level": 3,
+          "spells": "Call Lightning*; Contagion*; Cure Moderate Wounds; Dominate Animal*; Magic Circle†; Neutralize Poison; Plant Growth*; Remove Disease; Shadowmoth*; Sleet Storm*; Speak with Plants*; Water Breathing"
+        },
+        {
+          "level": 4,
+          "spells": "Command Plants*; Control Water*; Crawling Carpet*; Cure Serious Wounds; Dispel Magic; Divination†; Flaming Wrath; Freedom of Movement; Ice Storm; Rusting Grasp*; Spike Stones*"
+        },
+        {
+          "level": 5,
+          "spells": "Awaken*; Call Lightning Storm*; Cure Critical Wounds; Insect Plague; Rage of Bees†; Scrying; Stoneskin; Tree Stride*; Wall of Fire"
+        }
+      ],
+      "notes": [
+        "* is printed as a Past appendix entry. † points to Urban Arcana. The rest refer to Core. Two * spells, Shadowmoth and Crawling Carpet, have no description in the appendix."
+      ]
+    },
+    {
+      "id": "past.spell.animal-messenger",
+      "kind": "spell",
+      "name": "Animal Messenger",
+      "source": {
+        "section": "Animal Messenger",
+        "pdfPages": [
+          93
+        ],
+        "printedPages": [
+          92
+        ]
+      },
+      "notes": [
+        "Attract a suitable animal with food and direct it to a place it knows or an obvious landmark. It carries a small object, waits at the destination for the duration, permits retrieval, and then resumes normal activity. It cannot speak or identify the note’s intended recipient."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 2,
+        "school": "Enchantment (mind-affecting)",
+        "components": "V, S, M",
+        "castingTime": "attack action",
+        "range": "close (25 feet + 5 feet per two levels)",
+        "target": "One unowned Tiny animal",
+        "duration": "one day per level",
+        "savingThrow": "none",
+        "spellResistance": "yes"
+      }
+    },
+    {
+      "id": "past.spell.animal-trance",
+      "kind": "spell",
+      "name": "Animal Trance",
+      "source": {
+        "section": "Animal Trance",
+        "pdfPages": [
+          93
+        ],
+        "printedPages": [
+          92
+        ]
+      },
+      "notes": [
+        "Fascinate up to 2d6 HD, closest targets first and skipping any remaining target that exceeds the capacity. Magical beasts, dire animals, and animals trained to attack or guard may save. Other eligible animals do not save."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 2,
+        "school": "Enchantment (mind-affecting, sonic)",
+        "components": "V, S",
+        "castingTime": "attack action",
+        "range": "close (25 feet + 5 feet per two levels)",
+        "target": "Animals or magical beasts with Intelligence 1 or 2",
+        "duration": "concentration",
+        "savingThrow": "Will negates when allowed",
+        "spellResistance": "yes",
+        "targetHD": "2d6"
+      }
+    },
+    {
+      "id": "past.spell.awaken",
+      "kind": "spell",
+      "name": "Awaken",
+      "source": {
+        "section": "Awaken",
+        "pdfPages": [
+          93,
+          94
+        ],
+        "printedPages": [
+          92,
+          93
+        ]
+      },
+      "notes": [
+        "The caster makes a Will save at DC 10 + the animal’s current HD or the tree’s post-awakening HD. The awakened creature is friendly, learns the caster’s language and one more per positive Intelligence modifier. Trees gain animated-object movement, plant type, and 3d6 each Intelligence, Wisdom and Charisma. Animals gain 3d6 Intelligence, +1d3 Charisma and +2 HD, become augmented magical beasts, and cannot serve as an animal companion, familiar, or special mount."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 5,
+        "school": "Transmutation",
+        "components": "V, S, DF, XP",
+        "castingTime": "24 hours",
+        "range": "touch",
+        "target": "Animal or tree",
+        "duration": "instantaneous",
+        "savingThrow": "Will negates",
+        "spellResistance": "yes",
+        "xpCost": 250
+      }
+    },
+    {
+      "id": "past.spell.barkskin",
+      "kind": "spell",
+      "name": "Barkskin",
+      "source": {
+        "section": "Barkskin",
+        "pdfPages": [
+          94
+        ],
+        "printedPages": [
+          93
+        ]
+      },
+      "notes": [
+        "Enhance existing natural armor by +2, plus one per three caster levels beyond 3rd, up to +4 at 9th as Past prints. Treat no natural armor as +0. This stacks with natural armor itself, with standard enhancement stacking."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 2,
+        "school": "Transmutation",
+        "components": "V, S, DF",
+        "castingTime": "attack action",
+        "range": "touch",
+        "target": "One living creature",
+        "duration": "10 minutes per level",
+        "savingThrow": "none",
+        "spellResistance": "yes (harmless)",
+        "baseEnhancement": 2,
+        "maximumEnhancement": 4
+      }
+    },
+    {
+      "id": "past.spell.call-lightning",
+      "kind": "spell",
+      "name": "Call Lightning",
+      "source": {
+        "section": "Call Lightning",
+        "pdfPages": [
+          94
+        ],
+        "printedPages": [
+          93
+        ]
+      },
+      "notes": [
+        "Call one bolt on completion and one per round thereafter, for up to one bolt per caster level capped at ten. Each deals 3d6 electricity, or 3d10 outdoors in stormy conditions. Later bolts take a standard action. Usable indoors and underground, with no underwater use."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 3,
+        "school": "Evocation (electricity)",
+        "components": "V, S",
+        "castingTime": "one round",
+        "range": "medium (100 feet + 10 feet per level)",
+        "target": "One or more bolts in 5-foot-wide, 30-foot-long vertical lines",
+        "duration": "one minute per level",
+        "savingThrow": "Reflex half",
+        "spellResistance": "yes",
+        "damage": "3d6",
+        "stormDamage": "3d10",
+        "maximumBolts": 10
+      }
+    },
+    {
+      "id": "past.spell.call-lightning-storm",
+      "kind": "spell",
+      "name": "Call Lightning Storm",
+      "source": {
+        "section": "Call Lightning Storm",
+        "pdfPages": [
+          94
+        ],
+        "printedPages": [
+          93
+        ]
+      },
+      "notes": [
+        "As Call Lightning, with 5d6 electricity damage per bolt or 5d10 outdoors in stormy conditions and at most 15 bolts."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 5,
+        "school": "Evocation (electricity)",
+        "components": "as Call Lightning",
+        "castingTime": "as Call Lightning",
+        "range": "long (400 feet + 40 feet per level)",
+        "target": "As Call Lightning",
+        "duration": "as Call Lightning",
+        "savingThrow": "Reflex half",
+        "spellResistance": "yes",
+        "damage": "5d6",
+        "stormDamage": "5d10",
+        "maximumBolts": 15
+      }
+    },
+    {
+      "id": "past.spell.calm-animals",
+      "kind": "spell",
+      "name": "Calm Animals",
+      "source": {
+        "section": "Calm Animals",
+        "pdfPages": [
+          94
+        ],
+        "printedPages": [
+          93
+        ]
+      },
+      "notes": [
+        "Calm up to 2d4 + caster level HD of ordinary animals with Intelligence 1 or 2. Dire animals and trained guards or attack animals may save. Targets stay in place, defend themselves normally, and are freed if threatened."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 1,
+        "school": "Enchantment (mind-affecting)",
+        "components": "V, S",
+        "castingTime": "attack action",
+        "range": "close (25 feet + 5 feet per two levels)",
+        "target": "Ordinary animals of one kind within 30 feet of each other",
+        "duration": "one minute per level",
+        "savingThrow": "Will negates when allowed",
+        "spellResistance": "yes",
+        "targetHD": "2d4 + caster level"
+      }
+    },
+    {
+      "id": "past.spell.charm-animal",
+      "kind": "spell",
+      "name": "Charm Animal",
+      "source": {
+        "section": "Charm Animal",
+        "pdfPages": [
+          94
+        ],
+        "printedPages": [
+          93
+        ]
+      },
+      "notes": [
+        "Treat the animal as friendly. A threatened or attacked animal gets +5 to its save. Oppose Charisma to obtain behavior outside its usual inclination, with no retries. Harm by the caster or apparent allies breaks the effect. Commands require communication or pantomime."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 1,
+        "school": "Enchantment (mind-affecting)",
+        "components": "V, S",
+        "castingTime": "attack action",
+        "range": "close (25 feet + 5 feet per two levels)",
+        "target": "One animal",
+        "duration": "one hour per level",
+        "savingThrow": "Will negates",
+        "spellResistance": "yes"
+      }
+    },
+    {
+      "id": "past.spell.command-plants",
+      "kind": "spell",
+      "name": "Command Plants",
+      "source": {
+        "section": "Command Plants",
+        "pdfPages": [
+          94
+        ],
+        "printedPages": [
+          93
+        ]
+      },
+      "notes": [
+        "Treat affected plants as friendly and able to understand commands. Opposed Charisma persuades a plant to go beyond usual behavior. Retries are barred. Exceptionally dangerous orders may convince a plant when sufficiently justified, while suicidal orders are refused."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 4,
+        "school": "Transmutation",
+        "components": "V",
+        "castingTime": "attack action",
+        "range": "close (25 feet + 5 feet per two levels)",
+        "target": "Plant creatures within 30 feet of one another, total up to twice caster level in HD",
+        "duration": "one day per level",
+        "savingThrow": "Will negates",
+        "spellResistance": "yes"
+      }
+    },
+    {
+      "id": "past.spell.contagion",
+      "kind": "spell",
+      "name": "Contagion",
+      "source": {
+        "section": "Contagion",
+        "pdfPages": [
+          94,
+          95
+        ],
+        "printedPages": [
+          93,
+          94
+        ]
+      },
+      "notes": [
+        "A touched creature that fails the spell save suffers a selected tabletop disease immediately. Use the listed DC for later game saves. The Core disease rules govern repeated saves and recovery."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 3,
+        "school": "Necromancy (evil)",
+        "components": "V, S",
+        "castingTime": "attack action",
+        "range": "touch",
+        "target": "One living creature",
+        "duration": "instantaneous",
+        "savingThrow": "Fortitude negates",
+        "spellResistance": "yes"
+      }
+    },
+    {
+      "id": "past.table.contagion-disease-effects",
+      "kind": "table",
+      "name": "Contagion subsequent save and game damage",
+      "source": {
+        "section": "Contagion subsequent save and game damage",
+        "pdfPages": [
+          95
+        ],
+        "printedPages": [
+          94
+        ]
+      },
+      "columns": [
+        "disease",
+        "fortitudeDC",
+        "damage"
+      ],
+      "rows": [
+        {
+          "disease": "Anthrax",
+          "fortitudeDC": 16,
+          "damage": "1d4 Constitution"
+        },
+        {
+          "disease": "Smallpox",
+          "fortitudeDC": 15,
+          "damage": "1d2 Strength and 1d2 Constitution"
+        },
+        {
+          "disease": "Pneumonia",
+          "fortitudeDC": 12,
+          "damage": "1d3 Strength and 1d3 Constitution"
+        },
+        {
+          "disease": "Hantavirus",
+          "fortitudeDC": 14,
+          "damage": "1d2 Strength and 1d2 Constitution"
+        },
+        {
+          "disease": "Necrotizing fasciitis",
+          "fortitudeDC": 13,
+          "damage": "1d3 Constitution"
+        },
+        {
+          "disease": "West Nile virus",
+          "fortitudeDC": 12,
+          "damage": "1d2 Dexterity and 1d2 Constitution"
+        },
+        {
+          "disease": "Salmonellosis",
+          "fortitudeDC": 13,
+          "damage": "1 Strength and 1d3 Dexterity"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "past.spell.control-water",
+      "kind": "spell",
+      "name": "Control Water",
+      "source": {
+        "section": "Control Water",
+        "pdfPages": [
+          95
+        ],
+        "printedPages": [
+          94
+        ]
+      },
+      "notes": [
+        "Raise or lower the water as much as two feet per caster level. Lowering cannot leave less than one inch and can form a whirlpool in deep water that impedes boats. Raising can spill water onto dry land. Either version may halve one horizontal dimension and double the other. Against a water elemental or water-based creature, lowering acts as Slow (Will negates)."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 4,
+        "school": "Transmutation",
+        "components": "V, S, DF",
+        "castingTime": "attack action",
+        "range": "long (400 feet + 40 feet per level)",
+        "target": "Water in a volume of 10 feet × 10 feet × 2 feet per caster level dimensions",
+        "duration": "10 minutes per level",
+        "savingThrow": "none (see text)",
+        "spellResistance": "no"
+      }
+    },
+    {
+      "id": "past.spell.dominate-animal",
+      "kind": "spell",
+      "name": "Dominate Animal",
+      "source": {
+        "section": "Dominate Animal",
+        "pdfPages": [
+          95
+        ],
+        "printedPages": [
+          94
+        ]
+      },
+      "notes": [
+        "Direct an animal with simple, silent mental commands within range. It rejects suicidal orders, which include attacking foes at least two sizes larger. Change or replace a command as a move action. The caster knows the animal’s experience but gains no sensory feed."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 3,
+        "school": "Enchantment (mind-affecting)",
+        "components": "V, S",
+        "castingTime": "attack action",
+        "range": "close (25 feet + 5 feet per two levels)",
+        "target": "One animal",
+        "duration": "one round per level",
+        "savingThrow": "Will negates",
+        "spellResistance": "yes"
+      }
+    },
+    {
+      "id": "past.spell.entangle",
+      "kind": "spell",
+      "name": "Entangle",
+      "source": {
+        "section": "Entangle",
+        "pdfPages": [
+          95
+        ],
+        "printedPages": [
+          94
+        ]
+      },
+      "notes": [
+        "Plants entangle entrants and targets in the area. Strength or Escape Artist DC 20 as a full-round action permits normal movement. Successful Reflex allows half speed without entanglement. Each caster turn plants attempt to entangle eligible creatures again."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 1,
+        "school": "Transmutation",
+        "components": "V, S, DF",
+        "castingTime": "attack action",
+        "range": "long (400 feet + 40 feet per level)",
+        "target": "Plants in a 40-foot-radius spread",
+        "duration": "one minute per level (dismissible)",
+        "savingThrow": "Reflex partial",
+        "spellResistance": "no",
+        "escapeDC": 20,
+        "areaRadiusFeet": 40
+      }
+    },
+    {
+      "id": "past.spell.fog-cloud",
+      "kind": "spell",
+      "name": "Fog Cloud",
+      "source": {
+        "section": "Fog Cloud",
+        "pdfPages": [
+          95
+        ],
+        "printedPages": [
+          94
+        ]
+      },
+      "notes": [
+        "Obscure sight, including darkvision, beyond five feet. Adjacent creatures have 20% concealment and more distant targets have 50% concealment and cannot be located by sight. Moderate wind disperses the fog in four rounds, strong wind in one. No underwater use."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 2,
+        "school": "Conjuration (creation)",
+        "components": "V, S",
+        "castingTime": "attack action",
+        "range": "medium (100 feet + 10 feet per level)",
+        "target": "Fog spreads 20 feet in radius and 20 feet high",
+        "duration": "10 minutes per level",
+        "savingThrow": "none",
+        "spellResistance": "no"
+      }
+    },
+    {
+      "id": "past.spell.goodberry",
+      "kind": "spell",
+      "name": "Goodberry",
+      "source": {
+        "section": "Goodberry",
+        "pdfPages": [
+          95
+        ],
+        "printedPages": [
+          94
+        ]
+      },
+      "notes": [
+        "Affected berries each provide one normal meal of nourishment and restore one HP, up to eight HP per creature in 24 hours. A caster or Shaman of at least 3rd level recognizes the affected berries."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 1,
+        "school": "Transmutation",
+        "components": "V, S, DF",
+        "castingTime": "attack action",
+        "range": "touch",
+        "target": "2d4 freshly picked berries",
+        "duration": "one day per level",
+        "savingThrow": "none",
+        "spellResistance": "yes",
+        "healingCapPerDay": 8
+      }
+    },
+    {
+      "id": "past.spell.gust-of-wind",
+      "kind": "spell",
+      "name": "Gust of Wind",
+      "source": {
+        "section": "Gust of Wind",
+        "pdfPages": [
+          95,
+          96
+        ],
+        "printedPages": [
+          94,
+          95
+        ]
+      },
+      "notes": [
+        "On a failed save, ground Tiny or smaller targets fall and roll 1d4×10 feet, losing 1d4 nonlethal HP per ten feet. Airborne Tiny or smaller targets move 2d6×10 feet and take 2d6 nonlethal. Small targets fall or, when flying, move 1d6×10 feet. Medium ground targets cannot move forward and flying targets move 1d6×5 feet. Large or larger creatures move normally. The line gives −4 on ranged attacks and Listen checks, extinguishes unprotected flames and has a 50% chance to extinguish protected flames. Movement stops at the range limit."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 2,
+        "school": "Evocation",
+        "components": "V, S",
+        "castingTime": "attack action",
+        "range": "60 feet",
+        "target": "Line from the caster to range limit",
+        "duration": "one round",
+        "savingThrow": "Fortitude negates",
+        "spellResistance": "yes",
+        "attackOrListenPenalty": -4
+      }
+    },
+    {
+      "id": "past.spell.hide-from-animals",
+      "kind": "spell",
+      "name": "Hide from Animals",
+      "source": {
+        "section": "Hide from Animals",
+        "pdfPages": [
+          96
+        ],
+        "printedPages": [
+          95
+        ]
+      },
+      "notes": [
+        "Animals cannot sense warded creatures, including with extraordinary or supernatural senses. Touching an animal or attacking a creature ends the spell for every recipient."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 1,
+        "school": "Abjuration",
+        "components": "S, DF",
+        "castingTime": "attack action",
+        "range": "touch",
+        "target": "One creature touched per level",
+        "duration": "10 minutes per level (dismissible)",
+        "savingThrow": "Will negates (harmless)",
+        "spellResistance": "yes"
+      }
+    },
+    {
+      "id": "past.spell.hold-animal",
+      "kind": "spell",
+      "name": "Hold Animal",
+      "source": {
+        "section": "Hold Animal",
+        "pdfPages": [
+          96
+        ],
+        "printedPages": [
+          95
+        ]
+      },
+      "notes": [
+        "As Core Hold Person, applied to an animal."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 2,
+        "school": "Enchantment (mind-affecting)",
+        "components": "V, S",
+        "castingTime": "attack action",
+        "range": "medium (100 feet + 10 feet per level)",
+        "target": "One animal",
+        "duration": "one round per level (dismissible)",
+        "savingThrow": "Will negates",
+        "spellResistance": "yes"
+      }
+    },
+    {
+      "id": "past.spell.know-direction",
+      "kind": "spell",
+      "name": "Know Direction",
+      "source": {
+        "section": "Know Direction",
+        "pdfPages": [
+          96
+        ],
+        "printedPages": [
+          95
+        ]
+      },
+      "notes": [
+        "Know true north from the current position when cast."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 0,
+        "school": "Divination",
+        "components": "V, S",
+        "castingTime": "attack action",
+        "range": "personal",
+        "target": "Caster",
+        "duration": "instantaneous",
+        "savingThrow": "none",
+        "spellResistance": "no"
+      }
+    },
+    {
+      "id": "past.spell.pass-without-trace",
+      "kind": "spell",
+      "name": "Pass without Trace",
+      "source": {
+        "section": "Pass without Trace",
+        "pdfPages": [
+          96,
+          97
+        ],
+        "printedPages": [
+          95,
+          96
+        ]
+      },
+      "notes": [
+        "Affected creatures leave neither scent nor footprints, preventing tracking by nonmagical means."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 1,
+        "school": "Transmutation",
+        "components": "V, S, DF",
+        "castingTime": "attack action",
+        "range": "touch",
+        "target": "One creature touched per level",
+        "duration": "one hour per level (dismissible)",
+        "savingThrow": "Will negates (harmless)",
+        "spellResistance": "yes (harmless)"
+      }
+    },
+    {
+      "id": "past.spell.plant-growth",
+      "kind": "spell",
+      "name": "Plant Growth",
+      "source": {
+        "section": "Plant Growth",
+        "pdfPages": [
+          96
+        ],
+        "printedPages": [
+          95
+        ]
+      },
+      "notes": [
+        "Overgrowth thickens existing vegetation within long range, reducing movement to five feet, or ten feet for Large or greater creatures. Choose a 100-foot-radius circle, 150-foot semicircle, or 200-foot quarter circle and optionally exempt areas. Enrichment makes plants within half a mile yield one-third more the following year. Plant creatures are unaffected."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 3,
+        "school": "Transmutation",
+        "components": "V, S, DF",
+        "castingTime": "attack action",
+        "range": "varies",
+        "target": "Target or area depends on the chosen mode",
+        "duration": "instantaneous",
+        "savingThrow": "none",
+        "spellResistance": "no"
+      }
+    },
+    {
+      "id": "past.spell.rusting-grasp",
+      "kind": "spell",
+      "name": "Rusting Grasp",
+      "source": {
+        "section": "Rusting Grasp",
+        "pdfPages": [
+          96
+        ],
+        "printedPages": [
+          95
+        ]
+      },
+      "notes": [
+        "Destroy touched nonmagical ferrous material up to a three-foot-radius volume. A melee touch attack damages worn metal armor’s Defense by 1d6. A weapon must be touched directly, provoking an attack of opportunity unless already incidental to a hit with a metal melee weapon. On a ferrous creature deal 3d6 plus caster level (maximum +15), with one melee touch attack allowed per round for the spell duration."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 4,
+        "school": "Transmutation",
+        "components": "V, S, DF",
+        "castingTime": "attack action",
+        "range": "touch",
+        "target": "One nonmagical ferrous object within the specified volume, or a ferrous creature",
+        "duration": "instantaneous on objects or one round per level on creatures",
+        "savingThrow": "none",
+        "spellResistance": "no",
+        "armorDefenseLost": "1d6",
+        "ferrousCreatureDamage": "3d6 + caster level",
+        "maxCasterDamageBonus": 15
+      }
+    },
+    {
+      "id": "past.spell.sleet-storm",
+      "kind": "spell",
+      "name": "Sleet Storm",
+      "source": {
+        "section": "Sleet Storm",
+        "pdfPages": [
+          96,
+          97
+        ],
+        "printedPages": [
+          95,
+          96
+        ]
+      },
+      "notes": [
+        "Blocks all sight and coats the ground with ice. Balance DC 10 permits half-speed movement. Failure prevents movement and failure by five or more makes the creature fall. Extinguishes torches and small fires."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 3,
+        "school": "Conjuration (creation, cold)",
+        "components": "V, S, DF",
+        "castingTime": "attack action",
+        "range": "long (400 feet + 40 feet per level)",
+        "target": "Cylinder with 40-foot radius and 20-foot height",
+        "duration": "one round per level",
+        "savingThrow": "none",
+        "spellResistance": "no",
+        "balanceDC": 10
+      }
+    },
+    {
+      "id": "past.spell.speak-with-plants",
+      "kind": "spell",
+      "name": "Speak with Plants",
+      "source": {
+        "section": "Speak with Plants",
+        "pdfPages": [
+          97
+        ],
+        "printedPages": [
+          96
+        ]
+      },
+      "notes": [
+        "Communicate with normal plants or plant creatures. Answers depend on local awareness and the creature's knowledge and friendliness. Communication alone does not improve attitude or cooperation."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 3,
+        "school": "Divination",
+        "components": "V, S",
+        "castingTime": "attack action",
+        "range": "personal",
+        "target": "Caster",
+        "duration": "one minute per level",
+        "savingThrow": "none",
+        "spellResistance": "no"
+      }
+    },
+    {
+      "id": "past.spell.spike-stones",
+      "kind": "spell",
+      "name": "Spike Stones",
+      "source": {
+        "section": "Spike Stones",
+        "pdfPages": [
+          97
+        ],
+        "printedPages": [
+          96
+        ]
+      },
+      "notes": [
+        "Half speed through affected rocky ground. Creatures moving on foot take 1d8 piercing per five feet moved. A failed Reflex save after damage halves the creature’s speed for 24 hours or until a cure spell restores lost HP. Ten minutes and a Heal check against the spell save DC also remove the penalty. Search DC 29 finds the area. Disable Device cannot disarm it."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 4,
+        "school": "Transmutation (earth)",
+        "components": "V, S, DF",
+        "castingTime": "attack action",
+        "range": "medium (100 feet + 10 feet per level)",
+        "target": "One 20-foot square per caster level",
+        "duration": "one hour per level (dismissible)",
+        "savingThrow": "Reflex partial",
+        "spellResistance": "yes",
+        "damagePerFiveFeet": "1d8",
+        "searchDC": 29
+      }
+    },
+    {
+      "id": "past.spell.spirit-club",
+      "kind": "spell",
+      "name": "Spirit Club",
+      "source": {
+        "section": "Spirit Club",
+        "pdfPages": [
+          97
+        ],
+        "printedPages": [
+          96
+        ]
+      },
+      "notes": [
+        "While wielded by the caster, the weapon gains +1 enhancement to attacks and damage and deals the base damage of a weapon two size categories larger. Both ends of a quarterstaff benefit."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 1,
+        "school": "Transmutation",
+        "components": "V, S, DF",
+        "castingTime": "attack action",
+        "range": "touch",
+        "target": "One touched nonmagical club or quarterstaff",
+        "duration": "one minute per level",
+        "savingThrow": "Will negates (object)",
+        "spellResistance": "yes (object)",
+        "enhancement": 1,
+        "damageSizeCategories": 2
+      }
+    },
+    {
+      "id": "past.spell.tree-stride",
+      "kind": "spell",
+      "name": "Tree Stride",
+      "source": {
+        "section": "Tree Stride",
+        "pdfPages": [
+          97
+        ],
+        "printedPages": [
+          96
+        ]
+      },
+      "notes": [
+        "Enter a living tree at least as wide around as the caster, learn eligible destinations in range, and exit into a living tree of the same kind. Up to one tree per caster level, counting the initial entry and charging each transport a full-round action. The spell ends on voluntary exit, duration, or exhaustion. Remaining in a tree when destroyed kills the caster if escape fails."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 5,
+        "school": "Conjuration (teleporting)",
+        "components": "V, S, DF",
+        "castingTime": "attack action",
+        "range": "personal",
+        "target": "Caster",
+        "duration": "one hour per level or until expended",
+        "savingThrow": "none",
+        "spellResistance": "no"
+      }
+    },
+    {
+      "id": "past.table.tree-stride-ranges",
+      "kind": "table",
+      "name": "Tree Stride transport range",
+      "source": {
+        "section": "Tree Stride transport range",
+        "pdfPages": [
+          97
+        ],
+        "printedPages": [
+          96
+        ]
+      },
+      "columns": [
+        "tree",
+        "rangeFeet"
+      ],
+      "rows": [
+        {
+          "tree": "Oak, ash, yew",
+          "rangeFeet": 3000
+        },
+        {
+          "tree": "Elm, linden",
+          "rangeFeet": 2000
+        },
+        {
+          "tree": "Other deciduous",
+          "rangeFeet": 1500
+        },
+        {
+          "tree": "Any coniferous",
+          "rangeFeet": 1000
+        },
+        {
+          "tree": "Other trees",
+          "rangeFeet": 500
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "past.spell.warp-wood",
+      "kind": "spell",
+      "name": "Warp Wood",
+      "source": {
+        "section": "Warp Wood",
+        "pdfPages": [
+          97
+        ],
+        "printedPages": [
+          96
+        ]
+      },
+      "notes": [
+        "Warp or straighten wood. A warped door can spring open or stick, wood vessels can leak, and warped ranged weapons are unusable while warped melee weapons take −4 to attacks. Small object equivalents for Medium through Colossal are 2, 4, 8, 16 and 32. Multiple casts can accumulate for larger objects but produce no effect until the full size is covered."
+      ],
+      "spell": {
+        "castingClass": "Shaman",
+        "spellLevel": 2,
+        "school": "Transmutation",
+        "components": "V, S",
+        "castingTime": "attack action",
+        "range": "close (25 feet + 5 feet per two levels)",
+        "target": "One Small object per level or equivalents within 20 feet",
+        "duration": "instantaneous",
+        "savingThrow": "Will negates (object)",
+        "spellResistance": "yes (object)",
+        "smallEquivalentsBySize": [
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "warpedMeleeAttackPenalty": -4
+      }
+    }
+  ]
+}

@@ -210,4 +210,20 @@ Use this list for the adjudication session after conversion. PDF page numbers ar
 | APOCALYPSE-10 | Does a Stripped Frame add 100 or 200 pounds of available load? | Apocalypse PDF 33 Table 2-18 reduces displayed load by 100 pounds, while the description explicitly increases cargo capacity by 200 pounds. [Reviewed rules](converted/apocalypse-player-equipment-travel.md) |
 | APOCALYPSE-11 | When should a Fallout campaign use Trade Units and how do they interact with Fallout currency and Barter? | Apocalypse PDF 23–24 introduces Trade Units as its postapocalyptic economy. Fallout PDF 48 leaves usable currency and exchange values to the campaign and has its own Barter skill. The Apocalypse economy is an optional module pending a ruling. [Reviewed rules](converted/apocalypse-player-ruins-trade.md) |
 
+## Past
+
+| ID | Question | Sources and current treatment |
+| --- | --- | --- |
+| PAST-01 | Does the Past Explorer gain a second benefit from Sweep at level 2? | Past PDF 35 Table 2-16 lists Sweep in levels 1 and 2. PDF 36 gives the feature at level 1 without a separate second-level improvement. [Reviewed rules](converted/past-player-options.md) |
+| PAST-02 | Are the Past Explorer’s 10th-level Defense +5 and Reputation +7 intentional? | Past PDF 35 prints both values after Defense +6 and Reputation +4 at level 9. [Reviewed rules](converted/past-player-options.md) |
+| PAST-03 | Which Explorer class variants should a Fallout campaign offer? | Past and Future each define an Explorer with its own progression and features. The data keeps source-qualified IDs. [Reviewed rules](converted/past-player-options.md) |
+| PAST-04 | Should the Past Shaman be selectable alongside the Fallout Shaman? | Past PDF 49–52 presents a distinct divine spellcaster and animal companion class. The Fallout class uses a separate progression and features. [Reviewed rules](converted/past-player-age-options.md) |
+| PAST-05 | How many daily Drakebreath uses does a 10th-level Sorcerer have? | Past PDF 53 gives six uses in the class feature table. The ready-to-use example on PDF 54 lists four. The class data follows six. [Reviewed rules](converted/past-player-age-options.md) |
+| PAST-06 | Which check result cuts exactly two grappling lines? | Past PDF 33 prints 15–29 for two, overlapping rows beginning at 20 and 25. The table retains the printed range. [Reviewed rules](converted/past-player-equipment-travel.md) |
+| PAST-07 | How should Alley speed and Dash interact with a ship’s printed speed? | Past PDF 32 says ships cannot exceed Alley speed and generally describes up to 10 character squares. Table 2-12 includes ships with 15–25 squares of speed. [Reviewed rules](converted/past-player-equipment-travel.md) |
+| PAST-08 | What does Durable Invention grant, and how is a Use Invention check made? | Past PDF 86 lists Durable Invention without a feat definition and mentions Use Invention without a skill or check DC. [Reviewed rules](converted/past-player-pulp.md) |
+| PAST-09 | Which rules define Shadowmoth and Crawling Carpet? | Past PDF 92–93 flags both to the appendix. The reviewed appendix has neither spell description. [Reviewed rules](converted/past-player-pulp.md) |
+| PAST-10 | Which skill should Spike Stones use for its recovery check? | Past PDF 97 says Heal. Core names the skill Treat Injury. [Reviewed rules](converted/past-player-pulp.md) |
+| PAST-11 | Should the Scientist’s first availability row follow the shifted table or the worked example? | Past PDF 84 misaligns the opening row. The adjacent example explicitly gives five level-zero discoveries and two first-level discoveries. [Reviewed rules](converted/past-player-pulp.md) |
+
 When a ruling is made, record its decision and any affected rule IDs alongside the question.

@@ -1,0 +1,2396 @@
+{
+  "schemaVersion": "0.2.0",
+  "sourcePdf": "D20 Modern - Past.pdf",
+  "precedence": {
+    "crossSource": [
+      "core",
+      "other"
+    ],
+    "withinSource": "specific-over-general"
+  },
+  "coverage": {
+    "status": "partial",
+    "scope": "Shadow Stalkers physical PDF 61–76, player-facing prestige and advanced classes."
+  },
+  "records": [
+    {
+      "id": "past.rule.shadow-stalkers-campaign-class-profile",
+      "name": "Shadow Stalkers campaign class profile",
+      "kind": "rule",
+      "source": {
+        "section": "Shadow Stalkers campaign class profile",
+        "pdfPages": [
+          62
+        ],
+        "printedPages": [
+          61
+        ]
+      },
+      "notes": [
+        "The historical Shadow Stalkers profile excludes Techie and Wild Talent. Shadow Slayer and Occultist are available alongside Frontier Marshal, Mesmerist and Spiritualist when the campaign permits the relevant FX."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.table.table-4-1-frontier-marshal",
+      "kind": "table",
+      "name": "Table 4-1 — Frontier Marshal",
+      "source": {
+        "section": "Table 4-1 — Frontier Marshal",
+        "pdfPages": [
+          66
+        ],
+        "printedPages": [
+          65
+        ]
+      },
+      "columns": [
+        "level",
+        "attack",
+        "fortitude",
+        "reflex",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "attack": 0,
+          "fortitude": 0,
+          "reflex": 1,
+          "will": 1,
+          "special": "Sharp-shooting",
+          "defense": 1,
+          "reputation": 2
+        },
+        {
+          "level": 2,
+          "attack": 1,
+          "fortitude": 0,
+          "reflex": 2,
+          "will": 2,
+          "special": "Unflappable calm, bonus feat",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 3,
+          "attack": 2,
+          "fortitude": 1,
+          "reflex": 2,
+          "will": 2,
+          "special": "Favored enemy",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 4,
+          "attack": 3,
+          "fortitude": 1,
+          "reflex": 2,
+          "will": 2,
+          "special": "Greater weapon focus, bonus feat",
+          "defense": 3,
+          "reputation": 3
+        },
+        {
+          "level": 5,
+          "attack": 3,
+          "fortitude": 1,
+          "reflex": 3,
+          "will": 3,
+          "special": "Improved sharp-shooting",
+          "defense": 4,
+          "reputation": 3
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "past.rule.frontier-marshal-sharp-shooting",
+      "kind": "rule",
+      "name": "Frontier Marshal — Sharp-Shooting",
+      "source": {
+        "section": "Sharp-Shooting",
+        "pdfPages": [
+          67
+        ],
+        "printedPages": [
+          66
+        ]
+      },
+      "classLevels": [
+        1
+      ],
+      "notes": [
+        "With a personal firearm reduce target’s Defense cover bonus by 2 for partial through nine-tenths cover."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "target.coverDefense",
+          "value": -2,
+          "when": "eligible cover and Personal Firearm"
+        }
+      ]
+    },
+    {
+      "id": "past.rule.frontier-marshal-unflappable-calm",
+      "kind": "rule",
+      "name": "Frontier Marshal — Unflappable Calm",
+      "source": {
+        "section": "Unflappable Calm",
+        "pdfPages": [
+          67
+        ],
+        "printedPages": [
+          66
+        ]
+      },
+      "classLevels": [
+        2
+      ],
+      "notes": [
+        "Immune to fear. May always take 10 on Demolitions, Drive, Gamble, Ride and Tumble."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.frontier-marshal-bonus-feat",
+      "kind": "rule",
+      "name": "Frontier Marshal — Bonus Feat",
+      "source": {
+        "section": "Bonus Feat",
+        "pdfPages": [
+          67
+        ],
+        "printedPages": [
+          66
+        ]
+      },
+      "classLevels": [
+        2,
+        4
+      ],
+      "notes": [
+        "Choose a class feat whose prerequisites are met."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.frontier-marshal-favored-enemy",
+      "kind": "rule",
+      "name": "Frontier Marshal — Favored Enemy",
+      "source": {
+        "section": "Favored Enemy",
+        "pdfPages": [
+          67
+        ],
+        "printedPages": [
+          66
+        ]
+      },
+      "classLevels": [
+        3
+      ],
+      "notes": [
+        "Choose a creature type or a specific group of humans. +2 on Bluff, Listen, Search, Sense Motive and Spot involving that enemy, and +2 weapon damage against it. If eliminated, select a replacement at the next character level."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.damage",
+          "value": 2,
+          "when": "against favored enemy"
+        },
+        {
+          "op": "add",
+          "target": "skill.bluff",
+          "value": 2,
+          "when": "against favored enemy"
+        },
+        {
+          "op": "add",
+          "target": "skill.listen",
+          "value": 2,
+          "when": "against favored enemy"
+        },
+        {
+          "op": "add",
+          "target": "skill.search",
+          "value": 2,
+          "when": "against favored enemy"
+        },
+        {
+          "op": "add",
+          "target": "skill.sense-motive",
+          "value": 2,
+          "when": "against favored enemy"
+        },
+        {
+          "op": "add",
+          "target": "skill.spot",
+          "value": 2,
+          "when": "against favored enemy"
+        }
+      ]
+    },
+    {
+      "id": "past.rule.frontier-marshal-greater-weapon-focus",
+      "kind": "rule",
+      "name": "Frontier Marshal — Greater Weapon Focus",
+      "source": {
+        "section": "Greater Weapon Focus",
+        "pdfPages": [
+          67
+        ],
+        "printedPages": [
+          66
+        ]
+      },
+      "classLevels": [
+        4
+      ],
+      "notes": [
+        "+1 competence attack with one firearm covered by Weapon Focus. Stacks with Weapon Focus and Greater Weapon Focus from another class."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "attack.roll",
+          "value": 1,
+          "when": "chosen firearm",
+          "bonusType": "competence",
+          "stacking": "stacks with Weapon Focus and other class Greater Weapon Focus"
+        }
+      ]
+    },
+    {
+      "id": "past.rule.frontier-marshal-improved-sharp-shooting",
+      "kind": "rule",
+      "name": "Frontier Marshal — Improved Sharp-Shooting",
+      "source": {
+        "section": "Improved Sharp-Shooting",
+        "pdfPages": [
+          67
+        ],
+        "printedPages": [
+          66
+        ]
+      },
+      "classLevels": [
+        5
+      ],
+      "notes": [
+        "Personal firearm attacks ignore all cover and concealment short of total. When shooting a grappling opponent, the shot automatically goes to the intended target."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.class.frontier-marshal",
+      "kind": "class",
+      "name": "Frontier Marshal",
+      "source": {
+        "section": "Frontier Marshal",
+        "pdfPages": [
+          66,
+          67
+        ],
+        "printedPages": [
+          65,
+          66
+        ]
+      },
+      "requirementsText": "BAB +6; Knowledge (civics) 4, Sleight of Hand 6 and Tumble 6 ranks. Personal Firearms Proficiency, Point Blank Shot, Precise Shot, Quick Draw, Shot on the Run and Weapon Focus with any personal firearm. Reputation +5; Second Wind talent and Close Combat Shot class feature.",
+      "classSkills": [
+        "Demolitions",
+        "Drive",
+        "Escape Artist",
+        "Gamble",
+        "Intimidate",
+        "Knowledge (civics, current events, popular culture, streetwise)",
+        "Profession",
+        "Read/Write Language",
+        "Ride",
+        "Sleight of Hand",
+        "Speak Language",
+        "Spot",
+        "Survival",
+        "Tumble"
+      ],
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "attack.base"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.knowledge.civics.ranks"
+              },
+              4
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.sleight-of-hand.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.tumble.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "reputation.bonus"
+              },
+              5
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "personal-firearms-proficiency"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "point-blank-shot"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "precise-shot"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "quick-draw"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "shot-on-the-run"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "weapon-focus-any-personal-firearm"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.features"
+              },
+              "second-wind"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.features"
+              },
+              "close-combat-shot"
+            ]
+          }
+        ]
+      },
+      "hitDie": "1d10",
+      "skillPoints": 5,
+      "actionPointsBase": 7,
+      "progressionTableId": "past.table.table-4-1-frontier-marshal",
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hitPoints",
+          "value": "1d10 + Constitution modifier"
+        },
+        {
+          "op": "add",
+          "target": "actionPoints",
+          "value": "7 + floor(character level / 2)"
+        }
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 2
+              }
+            ],
+            "featureChoice": "Sharp-shooting"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 2
+              }
+            ],
+            "featureChoice": "Unflappable calm, bonus feat"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 2
+              }
+            ],
+            "featureChoice": "Favored enemy"
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 3
+              }
+            ],
+            "featureChoice": "Greater weapon focus, bonus feat"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 3
+              }
+            ],
+            "featureChoice": "Improved sharp-shooting"
+          }
+        ]
+      },
+      "featureIds": [
+        "past.rule.frontier-marshal-sharp-shooting",
+        "past.rule.frontier-marshal-unflappable-calm",
+        "past.rule.frontier-marshal-bonus-feat",
+        "past.rule.frontier-marshal-favored-enemy",
+        "past.rule.frontier-marshal-greater-weapon-focus",
+        "past.rule.frontier-marshal-improved-sharp-shooting"
+      ],
+      "notes": [
+        "BAB +6; Knowledge (civics) 4, Sleight of Hand 6 and Tumble 6 ranks. Personal Firearms Proficiency, Point Blank Shot, Precise Shot, Quick Draw, Shot on the Run and Weapon Focus with any personal firearm. Reputation +5; Second Wind talent and Close Combat Shot class feature.",
+        "Advanced Two-Weapon Fighting, Brawl, Confident, Dead Aim, Double Tap, Far Shot, Find Clues, Improved Brawl, Improved Knockout Punch, Improved Two-Weapon Fighting, Knockout Punch, Minions, Quick Reload, Renown, Sidekick, Skip Shot, Two-Weapon Fighting."
+      ]
+    },
+    {
+      "id": "past.table.table-4-2-mesmerist",
+      "kind": "table",
+      "name": "Table 4-2 — Mesmerist",
+      "source": {
+        "section": "Table 4-2 — Mesmerist",
+        "pdfPages": [
+          68
+        ],
+        "printedPages": [
+          67
+        ]
+      },
+      "columns": [
+        "level",
+        "attack",
+        "fortitude",
+        "reflex",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "attack": 0,
+          "fortitude": 0,
+          "reflex": 0,
+          "will": 2,
+          "special": "Psionic skills",
+          "defense": 0,
+          "reputation": 1
+        },
+        {
+          "level": 2,
+          "attack": 1,
+          "fortitude": 0,
+          "reflex": 0,
+          "will": 3,
+          "special": "Psionic powers",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 3,
+          "attack": 1,
+          "fortitude": 1,
+          "reflex": 1,
+          "will": 3,
+          "special": "Bonus feat, psionic powers",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 4,
+          "attack": 2,
+          "fortitude": 1,
+          "reflex": 1,
+          "will": 4,
+          "special": "Psionic powers",
+          "defense": 1,
+          "reputation": 2
+        },
+        {
+          "level": 5,
+          "attack": 2,
+          "fortitude": 1,
+          "reflex": 1,
+          "will": 4,
+          "special": "Psionic powers",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 6,
+          "attack": 3,
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 5,
+          "special": "Bonus feat, psionic powers",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 7,
+          "attack": 3,
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 5,
+          "special": "Psionic powers",
+          "defense": 2,
+          "reputation": 3
+        },
+        {
+          "level": 8,
+          "attack": 4,
+          "fortitude": 2,
+          "reflex": 2,
+          "will": 6,
+          "special": "Psionic powers",
+          "defense": 3,
+          "reputation": 3
+        },
+        {
+          "level": 9,
+          "attack": 4,
+          "fortitude": 3,
+          "reflex": 3,
+          "will": 6,
+          "special": "Bonus feat, psionic powers",
+          "defense": 3,
+          "reputation": 3
+        },
+        {
+          "level": 10,
+          "attack": 5,
+          "fortitude": 3,
+          "reflex": 3,
+          "will": 7,
+          "special": "Psionic powers",
+          "defense": 3,
+          "reputation": 4
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "past.rule.mesmerist-psionic-skills",
+      "kind": "rule",
+      "name": "Mesmerist — Psionic Skills",
+      "source": {
+        "section": "Psionic Skills",
+        "pdfPages": [
+          68
+        ],
+        "printedPages": [
+          67
+        ]
+      },
+      "classLevels": [
+        1
+      ],
+      "notes": [
+        "Autohypnosis and Concentration are class skills."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.mesmerist-psionic-powers",
+      "kind": "rule",
+      "name": "Mesmerist — Psionic Powers",
+      "source": {
+        "section": "Psionic Powers",
+        "pdfPages": [
+          68,
+          69
+        ],
+        "printedPages": [
+          67,
+          68
+        ]
+      },
+      "classLevels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "notes": [
+        "Learn two level-zero powers at level 2, then learn additional powers by the cumulative table. Use the appendix list and the Core psionic cost rules, including for level-zero powers. Key score must be at least 10 + power level. Saving throw DC 10 + power level + key ability modifier. No preparatory spells or armor failure. Wild Talent is unavailable in Shadow Stalkers."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.mesmerist-bonus-feat",
+      "kind": "rule",
+      "name": "Mesmerist — Bonus Feat",
+      "source": {
+        "section": "Bonus Feat",
+        "pdfPages": [
+          69
+        ],
+        "printedPages": [
+          68
+        ]
+      },
+      "classLevels": [
+        3,
+        6,
+        9
+      ],
+      "notes": [
+        "Choose a class feat whose prerequisites are met."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.class.mesmerist",
+      "kind": "class",
+      "name": "Mesmerist",
+      "source": {
+        "section": "Mesmerist",
+        "pdfPages": [
+          68,
+          69
+        ],
+        "printedPages": [
+          67,
+          68
+        ]
+      },
+      "requirementsText": "Bluff, Diplomacy and Gather Information 6 ranks each; Iron Will and Trustworthy.",
+      "classSkills": [
+        "Craft (visual arts, writing)",
+        "Decipher Script",
+        "Escape Artist",
+        "Forgery",
+        "Investigate",
+        "Knowledge (arcane lore, history, theology and philosophy)",
+        "Profession",
+        "Read/Write Language",
+        "Research",
+        "Sleight of Hand",
+        "Speak Language",
+        "Use Magic Device"
+      ],
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.bluff.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.diplomacy.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.gather-information.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "iron-will"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "trustworthy"
+            ]
+          }
+        ]
+      },
+      "hitDie": "1d6",
+      "skillPoints": 5,
+      "actionPointsBase": 6,
+      "progressionTableId": "past.table.table-4-2-mesmerist",
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hitPoints",
+          "value": "1d6 + Constitution modifier"
+        },
+        {
+          "op": "add",
+          "target": "actionPoints",
+          "value": "6 + floor(character level / 2)"
+        }
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 1
+              }
+            ],
+            "featureChoice": "Psionic skills"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 1
+              }
+            ],
+            "featureChoice": "Psionic powers"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 1
+              }
+            ],
+            "featureChoice": "Bonus feat, psionic powers"
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 2
+              }
+            ],
+            "featureChoice": "Psionic powers"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 2
+              }
+            ],
+            "featureChoice": "Psionic powers"
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 5
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 2
+              }
+            ],
+            "featureChoice": "Bonus feat, psionic powers"
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 5
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 3
+              }
+            ],
+            "featureChoice": "Psionic powers"
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 6
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 3
+              }
+            ],
+            "featureChoice": "Psionic powers"
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 6
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 3
+              }
+            ],
+            "featureChoice": "Bonus feat, psionic powers"
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 7
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 4
+              }
+            ],
+            "featureChoice": "Psionic powers"
+          }
+        ]
+      },
+      "featureIds": [
+        "past.rule.mesmerist-psionic-skills",
+        "past.rule.mesmerist-psionic-powers",
+        "past.rule.mesmerist-bonus-feat"
+      ],
+      "notes": [
+        "Bluff, Diplomacy and Gather Information 6 ranks each; Iron Will and Trustworthy.",
+        "Alertness, Animal Affinity, Archaic Weapons Proficiency, Attentive, Blind-Fight, Confident, Creative, Deceptive, Educated, Focused, Frightful Presence, Personal Firearms Proficiency, Studious."
+      ]
+    },
+    {
+      "id": "past.table.mesmerist-power-points-and-powers-discovered",
+      "kind": "table",
+      "name": "Mesmerist — Power points and powers discovered",
+      "source": {
+        "section": "Mesmerist — Power points and powers discovered",
+        "pdfPages": [
+          69
+        ],
+        "printedPages": [
+          68
+        ]
+      },
+      "columns": [
+        "level",
+        "pointsPerDay",
+        "power0",
+        "power1",
+        "power2",
+        "power3"
+      ],
+      "rows": [
+        {
+          "level": 2,
+          "pointsPerDay": 0,
+          "power0": 2,
+          "power1": null,
+          "power2": null,
+          "power3": null
+        },
+        {
+          "level": 3,
+          "pointsPerDay": 1,
+          "power0": 2,
+          "power1": null,
+          "power2": null,
+          "power3": null
+        },
+        {
+          "level": 4,
+          "pointsPerDay": 2,
+          "power0": 3,
+          "power1": 1,
+          "power2": null,
+          "power3": null
+        },
+        {
+          "level": 5,
+          "pointsPerDay": 3,
+          "power0": 3,
+          "power1": 2,
+          "power2": null,
+          "power3": null
+        },
+        {
+          "level": 6,
+          "pointsPerDay": 5,
+          "power0": 3,
+          "power1": 2,
+          "power2": 1,
+          "power3": null
+        },
+        {
+          "level": 7,
+          "pointsPerDay": 7,
+          "power0": 3,
+          "power1": 3,
+          "power2": 1,
+          "power3": null
+        },
+        {
+          "level": 8,
+          "pointsPerDay": 10,
+          "power0": 3,
+          "power1": 3,
+          "power2": 2,
+          "power3": 1
+        },
+        {
+          "level": 9,
+          "pointsPerDay": 13,
+          "power0": 3,
+          "power1": 3,
+          "power2": 3,
+          "power3": 2
+        },
+        {
+          "level": 10,
+          "pointsPerDay": 15,
+          "power0": 4,
+          "power1": 3,
+          "power2": 3,
+          "power3": 3
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "past.table.table-4-3-spiritualist",
+      "kind": "table",
+      "name": "Table 4-3 — Spiritualist",
+      "source": {
+        "section": "Table 4-3 — Spiritualist",
+        "pdfPages": [
+          70
+        ],
+        "printedPages": [
+          69
+        ]
+      },
+      "columns": [
+        "level",
+        "attack",
+        "fortitude",
+        "reflex",
+        "will",
+        "special",
+        "defense",
+        "reputation"
+      ],
+      "rows": [
+        {
+          "level": 1,
+          "attack": 0,
+          "fortitude": 1,
+          "reflex": 0,
+          "will": 1,
+          "special": "Death ward, divine skills",
+          "defense": 0,
+          "reputation": 0
+        },
+        {
+          "level": 2,
+          "attack": 1,
+          "fortitude": 2,
+          "reflex": 0,
+          "will": 1,
+          "special": "Spiritual research (scrolls)",
+          "defense": 1,
+          "reputation": 0
+        },
+        {
+          "level": 3,
+          "attack": 1,
+          "fortitude": 2,
+          "reflex": 1,
+          "will": 2,
+          "special": "Bonus feat",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 4,
+          "attack": 2,
+          "fortitude": 2,
+          "reflex": 1,
+          "will": 2,
+          "special": "Turn or rebuke undead",
+          "defense": 1,
+          "reputation": 1
+        },
+        {
+          "level": 5,
+          "attack": 2,
+          "fortitude": 3,
+          "reflex": 1,
+          "will": 3,
+          "special": "Séance 1/week",
+          "defense": 2,
+          "reputation": 1
+        },
+        {
+          "level": 6,
+          "attack": 3,
+          "fortitude": 3,
+          "reflex": 2,
+          "will": 3,
+          "special": "Bonus feat",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 7,
+          "attack": 3,
+          "fortitude": 4,
+          "reflex": 2,
+          "will": 4,
+          "special": "Spiritual research (items)",
+          "defense": 2,
+          "reputation": 2
+        },
+        {
+          "level": 8,
+          "attack": 4,
+          "fortitude": 4,
+          "reflex": 2,
+          "will": 4,
+          "special": "Séance 3/week",
+          "defense": 3,
+          "reputation": 2
+        },
+        {
+          "level": 9,
+          "attack": 4,
+          "fortitude": 4,
+          "reflex": 3,
+          "will": 4,
+          "special": "Bonus feat",
+          "defense": 3,
+          "reputation": 3
+        },
+        {
+          "level": 10,
+          "attack": 5,
+          "fortitude": 5,
+          "reflex": 3,
+          "will": 5,
+          "special": "Spirit projection",
+          "defense": 3,
+          "reputation": 3
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "past.rule.spiritualist-death-ward",
+      "kind": "rule",
+      "name": "Spiritualist — Death Ward",
+      "source": {
+        "section": "Death Ward",
+        "pdfPages": [
+          70
+        ],
+        "printedPages": [
+          69
+        ]
+      },
+      "classLevels": [
+        1
+      ],
+      "notes": [
+        "A death, energy drain or other negative-energy effect targeting the Spiritualist must overcome special spell resistance at DC 5 + class level. This also applies to effects normally ignoring spell resistance."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.spiritualist-divine-skills",
+      "kind": "rule",
+      "name": "Spiritualist — Divine Skills",
+      "source": {
+        "section": "Divine Skills",
+        "pdfPages": [
+          70
+        ],
+        "printedPages": [
+          69
+        ]
+      },
+      "classLevels": [
+        1
+      ],
+      "notes": [
+        "Concentration and Use Magic Device are class skills."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.spiritualist-spiritual-research-scrolls",
+      "kind": "rule",
+      "name": "Spiritualist — Spiritual Research Scrolls",
+      "source": {
+        "section": "Spiritual Research Scrolls",
+        "pdfPages": [
+          70,
+          71
+        ],
+        "printedPages": [
+          69,
+          70
+        ]
+      },
+      "classLevels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "notes": [
+        "On gaining each class level from 2 onward, obtain the free divine scrolls in that level’s row. The Spiritualist chooses the listed count, with the GM selecting the others. Use Acolyte spells and Use Magic Device for activation."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.spiritualist-bonus-feat",
+      "kind": "rule",
+      "name": "Spiritualist — Bonus Feat",
+      "source": {
+        "section": "Bonus Feat",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          70
+        ]
+      },
+      "classLevels": [
+        3,
+        6,
+        9
+      ],
+      "notes": [
+        "Choose a class feat whose prerequisites are met."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.spiritualist-turn-or-rebuke-undead",
+      "kind": "rule",
+      "name": "Spiritualist — Turn or Rebuke Undead",
+      "source": {
+        "section": "Turn or Rebuke Undead",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          70
+        ]
+      },
+      "classLevels": [
+        4
+      ],
+      "notes": [
+        "Apply the Core Acolyte rules at class level −3. Allegiance determines positive or negative energy."
+      ],
+      "effects": [
+        {
+          "op": "add",
+          "target": "turnUndead.effectiveLevelModifier",
+          "value": -3
+        }
+      ]
+    },
+    {
+      "id": "past.rule.spiritualist-s-ance",
+      "kind": "rule",
+      "name": "Spiritualist — Séance",
+      "source": {
+        "section": "Séance",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          70
+        ]
+      },
+      "classLevels": [
+        5,
+        8
+      ],
+      "notes": [
+        "Circle with at least two others and enter trance with Concentration DC 20. Ask up to the lower of class level or the number of people present. Responses can be misleading or incomplete. Once per week at level 5 and three times at 8."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.spiritualist-spiritual-research-items",
+      "kind": "rule",
+      "name": "Spiritualist — Spiritual Research Items",
+      "source": {
+        "section": "Spiritual Research Items",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          70
+        ]
+      },
+      "classLevels": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "notes": [
+        "One free magic item at each new level. GM chooses a wondrous item, divine wand, magic weapon or magic armor. Use Magic Device activates it."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.rule.spiritualist-spirit-projection",
+      "kind": "rule",
+      "name": "Spiritualist — Spirit Projection",
+      "source": {
+        "section": "Spirit Projection",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          70
+        ]
+      },
+      "classLevels": [
+        10
+      ],
+      "notes": [
+        "Meditate one hour, then project up to ten minutes with any range and nearly instant travel. See and hear while the body is helpless. Return as a full-round action, voluntarily or in response to injury. The spirit is invisible, immune to physical attacks, and can pass through ordinary solid matter but not a wall of force. Detect magical aura senses it, see invisibility reveals it and a successful dispel returns it."
+      ],
+      "effects": []
+    },
+    {
+      "id": "past.class.spiritualist",
+      "kind": "class",
+      "name": "Spiritualist",
+      "source": {
+        "section": "Spiritualist",
+        "pdfPages": [
+          69,
+          70,
+          71
+        ],
+        "printedPages": [
+          68,
+          69,
+          70
+        ]
+      },
+      "requirementsText": "Knowledge (arcane lore) 6, Knowledge (theology and philosophy) 4, Research 6 ranks; Educated and Studious.",
+      "classSkills": [
+        "Craft (visual arts, writing)",
+        "Decipher Script",
+        "Escape Artist",
+        "Forgery",
+        "Investigate",
+        "Knowledge (arcane lore, history, theology and philosophy)",
+        "Profession",
+        "Read/Write Language",
+        "Research",
+        "Speak Language",
+        "Use Magic Device"
+      ],
+      "prerequisites": {
+        "op": "all",
+        "args": [
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.knowledge.arcane-lore.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.knowledge.theology-and-philosophy.ranks"
+              },
+              4
+            ]
+          },
+          {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "skill.research.ranks"
+              },
+              6
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "educated"
+            ]
+          },
+          {
+            "op": "has",
+            "args": [
+              {
+                "ref": "character.feats"
+              },
+              "studious"
+            ]
+          }
+        ]
+      },
+      "hitDie": "1d8",
+      "skillPoints": 5,
+      "actionPointsBase": 6,
+      "progressionTableId": "past.table.table-4-3-spiritualist",
+      "onGainLevel": [
+        {
+          "op": "add",
+          "target": "hitPoints",
+          "value": "1d8 + Constitution modifier"
+        },
+        {
+          "op": "add",
+          "target": "actionPoints",
+          "value": "6 + floor(character level / 2)"
+        }
+      ],
+      "progression": {
+        "mode": "current-class-level-row",
+        "rows": [
+          {
+            "level": 1,
+            "printedAttack": [
+              0
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 0
+              }
+            ],
+            "featureChoice": "Death ward, divine skills"
+          },
+          {
+            "level": 2,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 0
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 0
+              }
+            ],
+            "featureChoice": "Spiritual research (scrolls)"
+          },
+          {
+            "level": 3,
+            "printedAttack": [
+              1
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 1
+              }
+            ],
+            "featureChoice": "Bonus feat"
+          },
+          {
+            "level": 4,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 1
+              }
+            ],
+            "featureChoice": "Turn or rebuke undead"
+          },
+          {
+            "level": 5,
+            "printedAttack": [
+              2
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 1
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 1
+              }
+            ],
+            "featureChoice": "Séance 1/week"
+          },
+          {
+            "level": 6,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 2
+              }
+            ],
+            "featureChoice": "Bonus feat"
+          },
+          {
+            "level": 7,
+            "printedAttack": [
+              3
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 2
+              }
+            ],
+            "featureChoice": "Spiritual research (items)"
+          },
+          {
+            "level": 8,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 2
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 2
+              }
+            ],
+            "featureChoice": "Séance 3/week"
+          },
+          {
+            "level": 9,
+            "printedAttack": [
+              4
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 4
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 3
+              }
+            ],
+            "featureChoice": "Bonus feat"
+          },
+          {
+            "level": 10,
+            "printedAttack": [
+              5
+            ],
+            "effects": [
+              {
+                "op": "add",
+                "target": "attack.base",
+                "value": 5
+              },
+              {
+                "op": "add",
+                "target": "save.fortitude",
+                "value": 5
+              },
+              {
+                "op": "add",
+                "target": "save.reflex",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "save.will",
+                "value": 5
+              },
+              {
+                "op": "add",
+                "target": "defense.class",
+                "value": 3
+              },
+              {
+                "op": "add",
+                "target": "reputation.bonus",
+                "value": 3
+              }
+            ],
+            "featureChoice": "Spirit projection"
+          }
+        ]
+      },
+      "featureIds": [
+        "past.rule.spiritualist-death-ward",
+        "past.rule.spiritualist-divine-skills",
+        "past.rule.spiritualist-spiritual-research-scrolls",
+        "past.rule.spiritualist-bonus-feat",
+        "past.rule.spiritualist-turn-or-rebuke-undead",
+        "past.rule.spiritualist-s-ance",
+        "past.rule.spiritualist-spiritual-research-items",
+        "past.rule.spiritualist-spirit-projection"
+      ],
+      "notes": [
+        "Knowledge (arcane lore) 6, Knowledge (theology and philosophy) 4, Research 6 ranks; Educated and Studious.",
+        "Alertness, Archaic Weapons Proficiency, Attentive, Deceptive, Defensive Martial Arts, Focused, Frightful Presence, Iron Will, Personal Firearms Proficiency, Point Blank Shot."
+      ]
+    },
+    {
+      "id": "past.table.spiritualist-scrolls-by-level",
+      "kind": "table",
+      "name": "Spiritualist — Scrolls by level",
+      "source": {
+        "section": "Spiritualist — Scrolls by level",
+        "pdfPages": [
+          71
+        ],
+        "printedPages": [
+          70
+        ]
+      },
+      "columns": [
+        "level",
+        "spell1",
+        "spell2",
+        "spell3",
+        "spell4",
+        "choose"
+      ],
+      "rows": [
+        {
+          "level": 2,
+          "spell1": 3,
+          "spell2": null,
+          "spell3": null,
+          "spell4": null,
+          "choose": 1
+        },
+        {
+          "level": 3,
+          "spell1": 4,
+          "spell2": null,
+          "spell3": null,
+          "spell4": null,
+          "choose": 2
+        },
+        {
+          "level": 4,
+          "spell1": 5,
+          "spell2": 2,
+          "spell3": null,
+          "spell4": null,
+          "choose": 3
+        },
+        {
+          "level": 5,
+          "spell1": 5,
+          "spell2": 3,
+          "spell3": null,
+          "spell4": null,
+          "choose": 4
+        },
+        {
+          "level": 6,
+          "spell1": 5,
+          "spell2": 4,
+          "spell3": null,
+          "spell4": null,
+          "choose": 5
+        },
+        {
+          "level": 7,
+          "spell1": 6,
+          "spell2": 5,
+          "spell3": 2,
+          "spell4": null,
+          "choose": 6
+        },
+        {
+          "level": 8,
+          "spell1": 6,
+          "spell2": 5,
+          "spell3": 3,
+          "spell4": null,
+          "choose": 7
+        },
+        {
+          "level": 9,
+          "spell1": 6,
+          "spell2": 5,
+          "spell3": 4,
+          "spell4": null,
+          "choose": 8
+        },
+        {
+          "level": 10,
+          "spell1": 7,
+          "spell2": 6,
+          "spell3": 5,
+          "spell4": 2,
+          "choose": 9
+        }
+      ],
+      "notes": []
+    }
+  ]
+}

@@ -160,6 +160,22 @@ Atomic Sunrise and Plague World are the selected campaign models for Fallout. Sh
 
 The [class progression bundle](../../rules/converted/apocalypse-class-tables.json) supplies the four printed advancement tables referenced by the class rules. The [adjudication tracker](../rules-adjudication-questions.md) records remaining Fallout applicability decisions.
 
+## Past player-facing review
+
+Historical occupations, skills, equipment, vehicles and class options are available for Fallout review. Technology-era restrictions apply when the relevant equipment or campaign profile is active. Supernatural classes, psionics, spells and pulp gadgets require campaign approval. The historical settings supply context for portable player rules.
+
+| Physical PDF pages | Reviewed rules | Rules JSON |
+| --- | --- | --- |
+| 5–20 before Equipment, and 35–36 from Explorer | [Occupations, historical skills and feats, and Explorer](past-player-options.md) | [JSON](../../rules/converted/past-player-options.json) |
+| 20–35, Equipment through Winds | [Equipment, vehicles and sailing](past-player-equipment-travel.md) | [JSON](../../rules/converted/past-player-equipment-travel.json) |
+| 37–60 | [Age of Adventure player options](past-player-age-options.md) | [JSON](../../rules/converted/past-player-age-options.json) |
+| 61–76 | [Shadow Stalkers player options](past-player-shadow-options.md) | [JSON](../../rules/converted/past-player-shadow-options.json) |
+| 77–97 | [Pulp Heroes and optional FX](past-player-pulp.md) | [JSON](../../rules/converted/past-player-pulp.json) |
+
+Player rules end on physical PDF 97. PDF 98 is the cover and 99–101 are bibliography pages.
+
+The [reviewed armor extract](past-armor.md) and its [JSON](../../rules/converted/past-armor.json) retain Table 2-11. The [adjudication tracker](../rules-adjudication-questions.md) records applicability and source conflicts.
+
 ## Validated rules
 
 The [JSON Schema](../../rules/converted/rules.schema.json) applies to the new files below. The pilot retains its own schema version. A file can pass schema validation and still cover only part of its PDF. Each new bundle declares its scope in `coverage`.
