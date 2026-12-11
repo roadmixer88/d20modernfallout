@@ -1,5 +1,7 @@
 # d20 Modern Fallout
 
+Use `C:\Users\brent\OneDrive\Documents\ChatGPT\d20modernfallout` as the canonical Git repository for application code, tests, design docs, and finalized rules output. Use `C:\Users\brent\OneDrive\Documents\ChatGPT\D20 Modern Fallout` for scans, OCR drafts, and review artifacts. Verify the working directory and Git root before editing repository files.
+
 The main Codex conversation coordinates delivery. Use [the agent workflow](docs/agent-workflow.md) to delegate scoped tasks, exchange handoffs, and report acceptance evidence. Project custom agents are defined in `.codex/agents/`.
 
 Use the user's approved requirements and cited rules references as inputs. Raise ambiguities that affect rules behavior or scope to the coordinator. The user owns feature requirements and decisions about ambiguous rules interpretations.

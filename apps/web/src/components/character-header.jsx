@@ -1,0 +1,31 @@
+import React from 'react'
+import { Disclosure } from './disclosure.jsx'
+import { EditField } from './edit-field.jsx'
+
+export function CharacterHeader({ character, onNavigate, onEdit }) {
+  const { name, player, level, classes, occupation, occupationOptions, appearance } = character
+  const classSummary = classes.map(entry => `${entry.name} ${entry.levels}`).join(', ')
+
+  return (
+    <header className="character-header">
+      <div className="identity">
+        <p className="brand">d20 Modern Fallout</p>
+        <h1>{name}</h1>
+        <p className="sample-label">Sample character · Illustrative values</p>
+        <button type="button" className="text-button" onClick={() => onNavigate('progression')}>
+          Level {level} / {classSummary}
+        </button>
+      </div>
+      <div className="character-meta">
+        <p>Player {player || 'Not recorded'}</p>
+        <Disclosure label="Character details" summary={occupation}>
+          <EditField field="name" label="Character name" value={name} required onEdit={onEdit} />
+          <EditField field="player" label="Player" value={player} onEdit={onEdit} />
+          <EditField field="occupation" label="Starting occupation" value={occupation}
+            options={[...new Set([occupation, ...occupationOptions])]} onEdit={onEdit} />
+          <EditField field="appearance" label="Appearance" value={appearance} type="textarea" onEdit={onEdit} />
+        </Disclosure>
+      </div>
+    </header>
+  )
+}

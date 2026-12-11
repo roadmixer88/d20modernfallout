@@ -1,0 +1,64 @@
+import { sampleCharacter } from './sample.js'
+
+const storageKey = 'd20-modern-fallout-rowan-v1'
+const editableFields = ['name', 'player', 'occupation', 'appearance', 'hp', 'actionPoints', 'notes']
+
+export function browserStorage() {
+  try {
+    return window.localStorage
+  } catch {
+    return null
+  }
+}
+
+export function applyCharacterEdit(character, key, rawValue) {
+  const value = rawValue.trim()
+  if (key === 'hp' || key === 'actionPoints') {
+    if (!value || !Number.isSafeInteger(Number(value))) return 'Enter a whole number.'
+    character[key] = Number(value)
+  } else if (key.startsWith('temporary-')) {
+    const ability = key.slice('temporary-'.length)
+    if (!character.abilities.some(({ key }) => key === ability)) return 'Unknown ability.'
+    if (value && !Number.isSafeInteger(Number(value))) return 'Enter a whole number or leave blank.'
+    character.temporary[ability] = value ? Number(value) : null
+  } else if (key === 'occupation') {
+    if (!character.occupationOptions.includes(value)) return 'Choose an occupation from the list.'
+    character.occupation = value
+  } else if (editableFields.includes(key)) {
+    if (key === 'name' && !value) return 'Enter a character name.'
+    character[key] = key === 'appearance' || key === 'notes' ? rawValue : value
+  } else {
+    return 'Unknown character field.'
+  }
+  return ''
+}
+
+export function loadCharacter(storage) {
+  const character = structuredClone(sampleCharacter)
+  try {
+    const saved = JSON.parse(storage?.getItem(storageKey) ?? 'null')
+    for (const key of editableFields) {
+      if (typeof saved?.[key] === 'string' || typeof saved?.[key] === 'number') {
+        applyCharacterEdit(character, key, String(saved[key]))
+      }
+    }
+    for (const { key } of character.abilities) {
+      const score = saved?.temporary?.[key]
+      if (typeof score === 'number') applyCharacterEdit(character, `temporary-${key}`, String(score))
+    }
+  } catch {
+    // Keep the sample usable when storage is unavailable.
+  }
+  return character
+}
+
+export function saveCharacter(storage, character) {
+  if (!storage) return 'Saved for this session. Browser storage is unavailable.'
+  try {
+    const fields = Object.fromEntries(editableFields.map(field => [field, character[field]]))
+    storage.setItem(storageKey, JSON.stringify({ ...fields, temporary: character.temporary }))
+    return 'Saved.'
+  } catch {
+    return 'Saved for this session. Browser storage is unavailable.'
+  }
+}
