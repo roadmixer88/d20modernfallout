@@ -56,6 +56,9 @@ export const basicClasses = recordsOf('class', corePilot, classFeatures).map(rec
     reflex: bonuses['save.reflex.base'],
     will: bonuses['save.will.base'],
     defense: bonuses['defense.class'],
+    defenseByLevel: Object.fromEntries(record.progression.rows.map(row => [
+      row.level, row.effects.find(effect => effect.target === 'defense.class')?.value,
+    ])),
     reputation: bonuses['reputation.base'],
     talents: talentOptions.map(talent => talent.name),
     talentOptions,

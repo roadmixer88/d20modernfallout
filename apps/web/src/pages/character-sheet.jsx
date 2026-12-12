@@ -1,5 +1,7 @@
 import React, { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
 import { CharacterHeader } from '../components/character-header.jsx'
+import { RollHistory } from '../components/rolls.jsx'
+import { rollDice } from '../../../../packages/rules/dice.js'
 import { SectionNav } from '../components/section-nav.jsx'
 import { Campaign } from '../views/campaign.jsx'
 import { Combat } from '../views/combat.jsx'
@@ -9,6 +11,8 @@ import { Progression } from '../views/progression.jsx'
 import { applyCharacterEdit, browserStorage, loadCharacter, saveCharacter, savedCharacters } from '../character-storage.js'
 import { carriedWeight, prepareInventoryRow } from '../character-inventory.js'
 import { fetchEquipmentCatalog } from '../equipment-catalog.js'
+import { equipmentLoadout, equipmentSelection } from '../equipment.js'
+import { useEquipmentCatalog } from '../views/equipment-catalog.jsx'
 import { CharacterCreation } from './character-creation.jsx'
 
 const Skills = lazy(() => import('../views/skills.jsx').then(module => ({ default: module.Skills })))
@@ -30,8 +34,14 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
   const [creating, setCreating] = useState(false)
   const [creationStatus, setCreationStatus] = useState('')
   const [roster, setRoster] = useState(() => savedCharacters(storage))
+  const [rolls, setRolls] = useState(() => new Map())
+  const rollId = useRef(0)
   const sheet = useRef(null)
   const View = views[location.section]
+  const needsCatalog = location.section === 'gear' || character.inventory.some(item =>
+    item.catalogId && item.stockUnit !== 'finished-dose')
+  const catalog = useEquipmentCatalog(needsCatalog && !creating ? loadCatalog : undefined)
+  const equipment = equipmentLoadout(character, catalog.items)
 
   useLayoutEffect(() => {
     if (creating || !location.target || !sheet.current) return
@@ -56,6 +66,20 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     navigate('skills', 'skill-search')
   }
 
+  function recordRoll({ label, dice, modifier, rows, minimum }) {
+    const roll = rollDice(dice, modifier)
+    if (!roll) return
+    const entry = {
+      id: ++rollId.current, label, roll, rows, minimum,
+      result: minimum == null ? roll.total : Math.max(minimum, roll.total),
+    }
+    setRolls(previous => {
+      const next = new Map(previous)
+      next.set(character.id, [entry, ...(previous.get(character.id) ?? [])])
+      return next
+    })
+  }
+
   function edit(key, rawValue) {
     const updated = { ...character, temporary: { ...character.temporary } }
     const problem = applyCharacterEdit(updated, key, rawValue)
@@ -70,7 +94,21 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
   }
 
   function saveInventory(inventory) {
-    const updated = { ...character, inventory, carriedWeight: carriedWeight(inventory) }
+    const updated = { ...character, inventory, carriedWeight: carriedWeight(inventory),
+      equipped: equipmentSelection(character, inventory) }
+    setCharacter(updated)
+    const message = saveCharacter(storage, updated)
+    return { ok: true, message: message === 'Saved.' ? undefined : message }
+  }
+
+  function toggleEquipment(id, kind) {
+    const entry = equipment[kind]?.find(entry => entry.item.id === id)
+    if (!entry || entry.blocked || entry.item.quantity === 0) return { ok: false, message: 'This item cannot be equipped.' }
+    const equipped = equipmentSelection(character)
+    if (kind === 'armor') equipped.armorId = entry.equipped ? null : id
+    else equipped.weaponIds = entry.equipped ? equipped.weaponIds.filter(weaponId => weaponId !== id)
+      : [...equipped.weaponIds, id]
+    const updated = { ...character, equipped }
     setCharacter(updated)
     const message = saveCharacter(storage, updated)
     return { ok: true, message: message === 'Saved.' ? undefined : message }
@@ -132,14 +170,19 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
         {creationStatus && <span className="status" role="status">{creationStatus}</span>}
       </div>
       <SectionNav active={location.section} onNavigate={navigate} />
-      <main>
-        <Suspense fallback={<p className="panel" role="status">Loading skills…</p>}>
-          <View character={character} onNavigate={navigate} onEdit={edit} onPreviewSearch={searchFromPreview}
-            query={query} filter={filter} onSearch={setQuery} onFilter={setFilter} skillsLocation={location}
-            loadCatalog={loadCatalog} onAddInventory={addInventory}
-            onEditInventory={editInventory} onRemoveInventory={removeInventory} onSaveSkillModifiers={saveSkillModifiers} />
-        </Suspense>
-      </main>
+      <div className="sheet-content">
+        <RollHistory entries={rolls.get(character.id) ?? []} />
+        <main>
+          <Suspense fallback={<p className="panel" role="status">Loading skills…</p>}>
+            <View character={character} onNavigate={navigate} onEdit={edit} onPreviewSearch={searchFromPreview}
+              query={query} filter={filter} onSearch={setQuery} onFilter={setFilter} skillsLocation={location}
+              loadCatalog={loadCatalog} onAddInventory={addInventory}
+              onEditInventory={editInventory} onRemoveInventory={removeInventory} onSaveSkillModifiers={saveSkillModifiers}
+              equipment={{ ...equipment, catalog }} activeArmor={equipment.activeArmor} onToggleEquipment={toggleEquipment}
+              onRoll={recordRoll} />
+          </Suspense>
+        </main>
+      </div>
     </div>
   )
 }

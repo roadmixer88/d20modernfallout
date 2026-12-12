@@ -37,6 +37,7 @@ function coreCatalogSkill(row) {
   const record = coreSkills.get(id === 'core.skill.jump' ? 'core.skill.jump-opening' : id)
     ?? coreSkills.get(`core.skill.${slug(family)}`)
   const exception = record?.untrainedException
+  const untrainedTask = exception?.task ?? exception
   const contextualArmorPenalty = record?.effects?.some(effect => effect.value?.ref === 'armor.checkPenalty')
   return {
     id,
@@ -44,7 +45,9 @@ function coreCatalogSkill(row) {
     ability: row.ability.toUpperCase(),
     classSkills: row.classSkills,
     trainedOnly: record?.trainedOnly ?? !row.untrained,
-    untrainedUse: untrainedUseLabels[exception?.task ?? exception],
+    untrainedUse: untrainedUseLabels[untrainedTask],
+    untrainedTask,
+    untrainedMustTake10: exception?.mustTake10,
     armorPenalty: Boolean(record?.armorPenalty || row.armorPenaltyMarker || contextualArmorPenalty),
     armorNote: id === 'core.skill.ride' ? 'Applies to fast mount or dismount when the armor nonproficiency penalty applies' : undefined,
     source: sourceLabel(record ?? coreSkillTable),

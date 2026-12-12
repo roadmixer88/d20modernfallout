@@ -76,6 +76,7 @@ export function loadCharacter(storage) {
   try {
     const saved = JSON.parse(storage?.getItem(storageKey) ?? 'null')
     inventory = saved?.inventory
+    if (saved?.equipped && typeof saved.equipped === 'object') character.equipped = saved.equipped
     character.skillModifiers = restoreSkillModifiers(saved?.skillModifiers)
     for (const key of editableFields) {
       if (typeof saved?.[key] === 'string' || typeof saved?.[key] === 'number') {
@@ -110,6 +111,7 @@ export function saveCharacter(storage, character) {
       ...fields,
       temporary: character.temporary,
       inventory: character.inventory,
+      equipped: character.equipped,
       skillModifiers: character.skillModifiers,
     }))
     return 'Saved.'

@@ -1,11 +1,15 @@
 import fallout from '../../rules/converted/fallout-player-equipment.json' with { type: 'json' }
 import core from '../../rules/converted/core-equipment-part-2.json' with { type: 'json' }
+import coreMelee from '../../rules/converted/core-equipment-part-3.json' with { type: 'json' }
+import pastEquipment from '../../rules/converted/past-player-equipment-travel.json' with { type: 'json' }
 
 function table(bundle, id) {
   return bundle.records.find(record => record.id === id)
 }
 
 const coreWeapons = table(core, 'core.table.ranged-weapons')
+const meleeWeapons = table(coreMelee, 'core.table.melee-weapons')
+const pastMeleeWeapons = table(pastEquipment, 'past.table.table-2-10-melee-weapons')
 const falloutWeapons = ['5-1', '5-2', '5-5', '5-6'].map(id => table(fallout, 'fallout.table.' + id))
 const longarms = table(fallout, 'fallout.table.approved-campaign-longarms')
 
@@ -18,6 +22,8 @@ function coreWeapon(listedName, name, ammunition) {
   return {
     name, capacity: row.magazineCapacity, ammunition, magazineType: row.magazineType,
     progressLevel: 4, weight: row.loadedWeightLb + ' lb', source: source(core, coreWeapons),
+    damage: row.damage, damageType: row.damageType, critical: row.critical,
+    attackType: 'Ranged', proficiency: 'Personal Firearms Proficiency',
   }
 }
 
@@ -29,6 +35,9 @@ function falloutWeapon(listedName, name, progressLevel) {
     name, progressLevel, capacity: Number(count), ammunition: caliber ?? feed,
     magazineType: { box: 'box', int: 'internal', cyl: 'cylinder', SEC: 'cell', MFC: 'cell' }[feed],
     weight: row.weightLb + ' lb', source: source(fallout, record),
+    damage: row.damage, damageType: row.damageType, critical: row.critical,
+    attackType: 'Ranged', proficiency: progressLevel === 6
+      ? 'Exotic Weapon Proficiency (Energy Weapons)' : 'Personal Firearms Proficiency',
   }
 }
 
@@ -38,6 +47,17 @@ function campaignLongarm(slug, name) {
     name, capacity: row.magazineCapacity, ammunition: row.ammunition, magazineType: row.magazineType,
     progressLevel: row.progressLevel, weight: row.weightLb + ' lb', catalogId: row.id,
     source: source(fallout, longarms),
+    damage: row.damage, damageType: row.damageType, critical: row.critical,
+    attackType: 'Ranged', proficiency: 'Personal Firearms Proficiency',
+  }
+}
+
+function meleeWeapon(name, record = meleeWeapons, bundle = coreMelee, listedName = name) {
+  const row = record.rows.find(item => item.name === listedName)
+  return {
+    name, source: source(bundle, record),
+    damage: row.damage, damageType: row.damageType, critical: row.critical, size: row.size, attackType: 'Melee',
+    proficiency: `${row.group ?? row.proficiency} Weapons Proficiency`,
   }
 }
 
@@ -61,10 +81,10 @@ export const STARTING_GEAR_ITEMS = {
   'medium-bolt-action-hunting-rifle': campaignLongarm('medium-bolt-action-hunting-rifle', 'Medium Bolt-Action Hunting Rifle'),
   'pipe-automatic-rifle': campaignLongarm('pipe-automatic-rifle', 'Large Pipe Automatic Rifle'),
   'bolt-action-hunting-rifle': campaignLongarm('bolt-action-hunting-rifle', 'Large Bolt-Action Hunting Rifle'),
-  club: { name: 'Club' },
-  knife: { name: 'Knife' },
-  spear: { name: 'Spear' },
-  'hand-axe': { name: 'Hand axe' },
+  club: meleeWeapon('Club'),
+  knife: meleeWeapon('Knife'),
+  spear: meleeWeapon('Spear'),
+  'hand-axe': meleeWeapon('Hand axe', pastMeleeWeapons, pastEquipment, 'Hatchet, hand axe, tomahawk'),
   canteen: { name: 'Canteen of water' },
   'water-flask': { name: 'Water flask' },
   'water-skin': { name: 'Skin of water' },

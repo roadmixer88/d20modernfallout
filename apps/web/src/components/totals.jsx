@@ -14,14 +14,14 @@ export function Breakdown({ rows, source }) {
   )
 }
 
-export function Total({ stat }) {
+export function Total({ stat, actions }) {
   const [label, value, rows] = stat
   const displayedValue = value ?? 'Not recorded'
   return rows ? (
-    <Disclosure label={label} summary={displayedValue}>
+    <Disclosure label={label} summary={displayedValue} actions={actions}>
       <Breakdown rows={rows} />
     </Disclosure>
   ) : (
-    <div className="total"><span>{label}</span><strong>{displayedValue}</strong></div>
+    <div className="total"><span>{label}</span><strong>{displayedValue}</strong>{actions}</div>
   )
 }

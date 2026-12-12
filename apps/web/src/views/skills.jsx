@@ -1,11 +1,34 @@
 import React, { useLayoutEffect, useRef } from 'react'
 import { Breakdown } from '../components/totals.jsx'
 import { Disclosure } from '../components/disclosure.jsx'
+import { RollButton } from '../components/rolls.jsx'
 import { SkillModifiers } from './skill-modifiers.jsx'
 import { characterSkills, skillAbilityChecks } from '../../../../packages/compendium/skills.js'
 import { signedModifier, skillCheck } from '../../../../packages/rules/skill-check.js'
+import { getAbilityCheck } from '../../../../packages/rules/ability-check.js'
 
-export function Skills({ character, query = '', filter = 'all', onSearch, onFilter, onSaveSkillModifiers, skillsLocation }) {
+const poweredMovementSkills = new Set(['Drive', 'Pilot', 'Ride', 'Swim'])
+
+function armorSkillRules(skill, armor) {
+  const ride = skill.id === 'core.skill.ride'
+  const poweredNonproficiency = armor?.powered && !armor.proficient
+  const applies = poweredNonproficiency
+    ? skill.armorPenalty || poweredMovementSkills.has(skill.name)
+    : skill.armorPenalty && !ride && !(armor?.powered && skill.id === 'core.skill.balance')
+  const modifiers = []
+  if (applies && armor?.armorPenalty) modifiers.push([`Armor penalty (${armor.name})`, armor.armorPenalty])
+  if (skill.id === 'core.skill.move-silently' && armor?.moveSilentlyPenalty) {
+    modifiers.push([`Movement noise (${armor.name})`, armor.moveSilentlyPenalty])
+  }
+  const fastMountPenalty = ride && !armor?.powered ? armor?.armorPenalty : null
+  let note = 'Does not apply'
+  if (skill.armorPenalty) note = armor === undefined ? skill.armorNote ?? 'May apply' : 'No active penalty'
+  if (fastMountPenalty) note = skill.armorNote
+  if (modifiers.length) note = 'Applies'
+  return { modifiers, fastMountPenalty, note }
+}
+
+export function Skills({ character, query = '', filter = 'all', onSearch, onFilter, onSaveSkillModifiers, onRoll, skillsLocation, activeArmor }) {
   const heading = useRef(null)
   const searchInput = useRef(null)
   useLayoutEffect(() => {
@@ -14,10 +37,11 @@ export function Skills({ character, query = '', filter = 'all', onSearch, onFilt
   }, [skillsLocation])
   const { class: classCap, crossClass } = character.rankCaps
   const search = query.trim().toLowerCase()
-  const matches = characterSkills(character).filter(skill => skill.name.toLowerCase().includes(search) && (
+  const matches = characterSkills(character).map(skill => ({ skill, armorRules: armorSkillRules(skill, activeArmor) }))
+    .filter(({ skill, armorRules }) => skill.name.toLowerCase().includes(search) && (
     filter === 'all' || (filter === 'trained' && skill.trainedOnly && !skill.untrainedUse)
-      || (filter === 'armor' && (skill.armorPenalty || skill.armorNote))
-  ))
+      || (filter === 'armor' && (skill.armorPenalty || armorRules.modifiers.length))
+    ))
   const abilityChecks = filter === 'all'
     ? skillAbilityChecks(character).filter(check => check.name.toLowerCase().includes(search))
     : []
@@ -45,27 +69,40 @@ export function Skills({ character, query = '', filter = 'all', onSearch, onFilt
       }}>Clear search and filter</button>}
       <p>Advancement rank caps · Class {classCap} / Cross-class {crossClass}</p>
       <div>
-        {matches.length ? matches.map(skill => {
+        {matches.length ? matches.map(({ skill, armorRules }) => {
           const entries = character.skillModifiers?.[skill.id] ?? []
-          const check = skillCheck(skill, entries)
+          const ability = getAbilityCheck(character, skill.ability, activeArmor)
+          const adjustments = [...ability.rows.slice(1), ...armorRules.modifiers]
+          const check = skillCheck(skill, entries, adjustments)
+          const fastMount = armorRules.fastMountPenalty ? skillCheck(skill, entries, [
+            ...adjustments, [`Armor penalty (${activeArmor.name})`, armorRules.fastMountPenalty],
+          ]) : null
           const training = skill.untrainedUse ?? (skill.trainedOnly ? 'Trained only' : 'Untrained use allowed')
           const eligibility = skill.untrainedUse || (skill.trainedOnly ? 'Trained only' : '')
           const summary = [`${skill.ranks} ranks`, check.total, eligibility].filter(Boolean).join(' · ')
+          const rollLabel = skill.ranks <= 0 && skill.untrainedTask === 'jury-rig' ? `${skill.name} (jury-rig)` : skill.name
+          const actions = skill.ranks <= 0 && skill.untrainedMustTake10 ? undefined : (
+            <RollButton onRoll={onRoll} label={rollLabel} modifier={check.total} rows={check.rollRows} />
+          )
           return (
-            <Disclosure key={skill.id} label={skill.name} summary={summary}>
+            <Disclosure key={skill.id} label={skill.name} summary={summary} actions={actions}>
               <Breakdown source={skill.source} rows={[
                 ['Check modifier', check.total],
                 ['Ranks', skill.ranks],
                 ['Rank contribution', signedModifier(check.ranks)],
                 ['Key ability', skill.ability],
                 ['Ability modifier', skill.abilityMod],
+                ...adjustments.map(([label, amount]) => [label, signedModifier(amount)]),
                 ['Class-skill context', skill.classContext],
                 ['Training', training],
-                ['Armor penalty', skill.armorNote ?? (skill.armorPenalty ? 'May apply' : 'Does not apply')],
+                ['Armor penalty', armorRules.note],
+                ...(fastMount ? [['Fast mount or dismount modifier', fastMount.total]] : []),
                 ...(skill.useNote ? [['Check requirements', skill.useNote]] : []),
                 ...check.rows,
                 ...entries.map(({ source, amount }, index) => [source, signedModifier(amount), `manual-${index}`]),
               ]} />
+              {fastMount && <RollButton onRoll={onRoll} label="Ride (fast mount or dismount)"
+                modifier={fastMount.total} rows={fastMount.rollRows}>Roll fast mount or dismount</RollButton>}
               {onSaveSkillModifiers && <SkillModifiers skill={skill} entries={entries}
                 onSave={updated => onSaveSkillModifiers(skill.id, updated)} />}
             </Disclosure>
@@ -75,12 +112,16 @@ export function Skills({ character, query = '', filter = 'all', onSearch, onFilt
       {abilityChecks.length > 0 && (
         <section aria-labelledby="untrained-checks">
           <h3 id="untrained-checks">Untrained ability checks</h3>
-          {abilityChecks.map(({ id, name, ability, abilityMod, use, source }) => (
-            <Disclosure key={id} label={name} summary={`${ability} check · ${abilityMod ?? 'Not recorded'}`}>
-              <p>{use}</p>
-              {source && <p className="source">{source}</p>}
-            </Disclosure>
-          ))}
+          {abilityChecks.map(({ id, name, ability, use, source }) => {
+            const { modifier, rows } = getAbilityCheck(character, ability, activeArmor)
+            return (
+              <Disclosure key={id} label={name} summary={`${ability} check · ${signedModifier(modifier)}`}
+                actions={<RollButton onRoll={onRoll} label={`${name} (${ability} check)`} modifier={modifier} rows={rows} />}>
+                <p>{use}</p>
+                {source && <p className="source">{source}</p>}
+              </Disclosure>
+            )
+          })}
         </section>
       )}
       <span className="sr-only" role="status">

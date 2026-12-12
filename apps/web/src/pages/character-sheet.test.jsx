@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import React, { act } from 'react'
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import { changeValue, click, render } from '../test-dom.js'
 import { sections } from '../sample.js'
 import { CharacterSheet } from './character-sheet.jsx'
@@ -58,7 +58,7 @@ test('carries overview search into Skills and retains filters during navigation'
   expect(sheet.querySelector('#skill-filter').value).toBe('armor')
 })
 
-test('opens and focuses an equipped item from Gear and returns focus after disclosure closes', () => {
+test('opens and focuses an equipped item from Gear and closes it with the summary', () => {
   const sheet = render(<CharacterSheet />)
   click(tab(sheet, 'Gear'))
   const inventoryRow = summary(sheet, 'Leather jacket')
@@ -67,7 +67,7 @@ test('opens and focuses an equipped item from Gear and returns focus after discl
   const item = sheet.querySelector('#equipment-jacket')
   expect(item.open).toBe(true)
   expect(document.activeElement).toBe(item.querySelector('summary'))
-  click(item.querySelector('button'))
+  click(item.querySelector('summary'))
   expect(item.open).toBe(false)
   expect(document.activeElement).toBe(item.querySelector('summary'))
 })
@@ -86,6 +86,38 @@ test('restores saved HP, temporary scores and notes after remounting', () => {
   expect(summary(sheet, 'Strength (STR)').textContent).toContain('Temp 16')
   click(tab(sheet, 'Campaign & notes'))
   expect(sheet.querySelector('#edit-notes').value).toBe('  field notes\n')
+})
+
+test('records ability, save, skill and weapon rolls with their modifier breakdowns', async () => {
+  const sheet = render(<CharacterSheet loadCatalog={async () => []} />)
+  const buttons = pattern => [...sheet.querySelectorAll('main button.roll-button')]
+    .find(button => pattern.test(button.getAttribute('aria-label')))
+  const entries = () => [...sheet.querySelectorAll('.roll-entry')]
+  expect(sheet.querySelector('.roll-history').textContent).toContain('No rolls yet.')
+  click(summary(sheet, 'Strength (STR)'))
+  save(sheet, '#edit-temporary-STR', '16')
+  const random = vi.spyOn(Math, 'random').mockReturnValue(0.5)
+  try {
+    click(buttons(/^Roll Strength/))
+    expect(entries()[0].querySelector('strong').textContent).toBe('14')
+    expect(entries()[0].textContent).toMatch(/Temporary Strength.*\+1/)
+    click(buttons(/^Roll Fortitude/))
+    expect(entries()[0].querySelector('strong').textContent).toBe('15')
+    await openSkills(tab(sheet, 'Skills'))
+    click(buttons(/^Roll Search$/))
+    expect(entries()[0].querySelector('strong').textContent).toBe('17')
+    await act(async () => tab(sheet, 'Combat').click())
+    click(buttons(/Club.*attack/i))
+    expect(entries()[0].querySelector('strong').textContent).toBe('16')
+    click(buttons(/Club.*damage/i))
+    expect(entries()[0].querySelector('strong').textContent).toBe('7')
+    expect(entries()[0].querySelector('.roll-breakdown').textContent).toContain('1d6')
+    expect(entries()).toHaveLength(5)
+    click(entries()[0].querySelector('summary'))
+    expect(entries()[0].querySelector('details').open).toBe(true)
+  } finally {
+    random.mockRestore()
+  }
 })
 
 test('restores sourced skill modifiers when Rowan’s sheet reloads', async () => {

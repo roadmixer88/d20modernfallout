@@ -22,7 +22,7 @@ export function prepareInventoryRow(fields, existing) {
     if (typeof fields[key] === 'string') row[key] = fields[key].trim()
   }
   if (!existing && typeof fields.catalogId === 'string' && fields.catalogId) row.catalogId = fields.catalogId
-  if (!existing && row.catalogId && ['finished-dose', 'weapon'].includes(fields.stockUnit)) {
+  if (!existing && row.catalogId && ['finished-dose', 'weapon', 'armor'].includes(fields.stockUnit)) {
     row.stockUnit = fields.stockUnit
   }
   if (!existing && (row.catalogId || capacity !== undefined) && typeof fields.ammunition === 'string') {

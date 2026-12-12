@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react'
 import { Disclosure } from '../components/disclosure.jsx'
 import { Total } from '../components/totals.jsx'
 import { EquipmentCatalog, EquipmentDetails, useEquipmentCatalog } from './equipment-catalog.jsx'
+import { equipmentLoadout } from '../equipment.js'
 
 const stockTypes = {
   ingredient: 'Ingredients',
@@ -131,11 +132,17 @@ function InventoryEditor({ item, onEdit, onRemove }) {
   )
 }
 
-export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEditInventory, onRemoveInventory }) {
-  const catalog = useEquipmentCatalog(loadCatalog)
+export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEditInventory, onRemoveInventory,
+  equipment, onToggleEquipment }) {
+  const localCatalog = useEquipmentCatalog(equipment ? undefined : loadCatalog)
+  const catalog = equipment?.catalog ?? localCatalog
+  const loadout = equipment ?? equipmentLoadout(character, catalog.items)
   const heading = useRef(null)
   const [removalStatus, setRemovalStatus] = useState('')
+  const [equipStatus, setEquipStatus] = useState('')
   const catalogItems = new Map(catalog.items.map(item => [item.id, item]))
+  const classified = new Set([...loadout.weapons, ...loadout.armor].map(entry => entry.item))
+  const generalInventory = character.inventory.filter(item => !classified.has(item))
 
   function removeItem(id) {
     const result = onRemoveInventory(id)
@@ -146,40 +153,57 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
     return result
   }
 
+  function inventoryRow(item, entry, kind) {
+    const { id, name, weight, note, stockUnit, stockType, capacity, ammunition } = item
+    const quantity = item.quantity ?? 1
+    const stock = stockUnit === 'finished-dose'
+      ? `${quantity} ${quantity === 1 ? 'dose' : 'doses'}`
+      : `×${quantity}`
+    const summary = [entry?.equipped && 'Equipped', stock, weight && `${weight}${quantity > 1 ? ' each' : ''}`]
+      .filter(Boolean).join(' · ')
+    const record = entry?.profile ?? catalogItems.get(item.catalogId)
+    const target = entry?.legacyId ?? item.equipment ?? `inventory-${id}`
+    const action = entry?.equipped ? 'Unequip' : 'Equip'
+    const actions = entry && onToggleEquipment && (
+      <button type="button" aria-label={`${action} ${name}`} disabled={quantity === 0 || Boolean(entry.blocked)}
+        onClick={() => {
+          const result = onToggleEquipment(id, kind)
+          setEquipStatus(result.message || (result.ok ? `${name} ${entry.equipped ? 'unequipped' : 'equipped'}.` : 'Equipment could not be changed.'))
+        }}>
+        {action}
+      </button>
+    )
+    return (
+      <Disclosure key={id ?? name} label={name} summary={summary} actions={actions}>
+        {entry?.equipped && (
+          <button type="button" onClick={() => onNavigate('combat', `equipment-${target}`)}>
+            View equipped details
+          </button>
+        )}
+        {entry?.blocked && <p>{entry.blocked}</p>}
+        {stockType && <p>Stock type: {stockTypes[stockType]}</p>}
+        {!record && !item.catalogId && <p>{note || 'Not recorded'}</p>}
+        {capacity != null && (
+          <p>{item.loaded ?? 0}/{capacity} {ammunition && `${ammunition} `}rounds loaded</p>
+        )}
+        {record && <EquipmentDetails item={record} />}
+        {onEditInventory && <InventoryEditor item={item} onEdit={onEditInventory} onRemove={removeItem} />}
+      </Disclosure>
+    )
+  }
+
   return (
     <section className="panel" aria-labelledby="section-heading">
       <h2 id="section-heading" tabIndex={-1}>Gear</h2>
-      <Total stat={character.carriedWeight} />
+      <h3>Weapons</h3>
+      {loadout.weapons.length ? loadout.weapons.map(entry => inventoryRow(entry.item, entry, 'weapons')) : <p>No weapons recorded.</p>}
+      <h3>Armor</h3>
+      {loadout.armor.length ? loadout.armor.map(entry => inventoryRow(entry.item, entry, 'armor')) : <p>No armor recorded.</p>}
+      <p className="status gear-equip-status" role="status">{equipStatus}</p>
       <h3 tabIndex={-1} ref={heading}>Inventory</h3>
+      <Total stat={character.carriedWeight} />
       {removalStatus && <p className="status" role="status">{removalStatus}</p>}
-      {character.inventory.length ? character.inventory.map(item => {
-        const { id, name, weight, equipment, note, stockUnit, stockType, capacity, ammunition } = item
-        const quantity = item.quantity ?? 1
-        const stock = stockUnit === 'finished-dose'
-          ? `${quantity} ${quantity === 1 ? 'dose' : 'doses'}`
-          : `×${quantity}`
-        const summary = [stock, weight && `${weight}${quantity > 1 ? ' each' : ''}`].filter(Boolean).join(' · ')
-        const record = catalogItems.get(item.catalogId)
-
-        return (
-          <Disclosure key={id ?? name} label={name} summary={summary}>
-            {equipment && (
-              <button type="button" onClick={() => onNavigate('combat', `equipment-${equipment}`)}>
-                View equipped details
-              </button>
-            )}
-            {stockType && <p>Stock type: {stockTypes[stockType]}</p>}
-            {!equipment && !item.catalogId && <p>{note || 'Not recorded'}</p>}
-            {capacity != null && (
-              <p>{item.loaded ?? 0}/{capacity} {ammunition && `${ammunition} `}rounds loaded</p>
-            )}
-            {record && <EquipmentDetails item={record} />}
-            {onEditInventory && (
-              <InventoryEditor item={item} onEdit={onEditInventory} onRemove={removeItem} />
-            )}
-          </Disclosure>
-        )
-      }) : <p>No inventory recorded.</p>}
+      {generalInventory.length ? generalInventory.map(item => inventoryRow(item)) : <p>No other inventory recorded.</p>}
       {onAddInventory && (
         <div className="gear-add">
           {loadCatalog && <EquipmentCatalog catalog={catalog} onAdd={onAddInventory} />}

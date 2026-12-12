@@ -1,0 +1,73 @@
+import { listCampaignEquipment } from '../../../packages/compendium/campaign-equipment.js'
+import { startingSpecies } from '../../../packages/compendium/character-creation.js'
+import { STARTING_GEAR_ITEMS } from '../../../packages/compendium/starting-equipment.js'
+
+const campaign = listCampaignEquipment().filter(item => ['armor', 'weapon'].includes(item.stockUnit))
+const startingWeapons = Object.values(STARTING_GEAR_ITEMS).filter(item => item.attackType)
+const nameKey = name => name?.trim().toLowerCase()
+
+function isLinked(item, profile) {
+  return Boolean((item.equipment && item.equipment === profile.id) || (item.id && item.id === profile.inventoryId))
+}
+
+export function equipmentSelection(character, inventory = character.inventory) {
+  const owned = (inventory ?? []).filter(item => item.quantity !== 0 && item.id)
+  const saved = character.equipped
+  const weaponIds = Array.isArray(saved?.weaponIds)
+    ? owned.filter(item => saved.weaponIds.includes(item.id)).map(item => item.id)
+    : owned.filter(item => character.attacks?.some(attack => isLinked(item, attack))).map(item => item.id)
+  const armorId = saved
+    ? owned.find(item => item.id === saved.armorId)?.id
+    : owned.find(item => character.armor?.some(armor => isLinked(item, armor)))?.id
+  return { weaponIds, armorId: armorId ?? null }
+}
+
+export function equipmentLoadout(character, catalogItems = []) {
+  const selected = equipmentSelection(character)
+  const catalog = new Map([...campaign, ...catalogItems].map(profile => [profile.id, profile]))
+  const recognizedArmor = [...catalog.values()].filter(item => item.stockUnit === 'armor')
+  const species = startingSpecies.find(item => item.name === character.species)
+  const weapons = []
+  const armor = []
+  for (const item of character.inventory ?? []) {
+    if (item.stockType || item.stockUnit === 'finished-dose') continue
+    const record = catalog.get(item.catalogId)
+    const legacyArmor = character.armor?.find(armor => isLinked(item, armor))
+    const armorProfile = record?.stockUnit === 'armor' ? record
+      : recognizedArmor.find(profile => nameKey(profile.name) === nameKey(item.name))
+    if (armorProfile) {
+      const blocked = ['Deathclaw', 'Super Mutant'].includes(species?.name) && !legacyArmor
+        ? 'Requires fitted armor.' : undefined
+      armor.push({ item, profile: armorProfile, legacyId: legacyArmor?.id, blocked,
+        equipped: !blocked && selected.armorId === item.id })
+      continue
+    }
+    const legacy = character.attacks?.find(attack => isLinked(item, attack))
+    const starter = startingWeapons.find(weapon => (weapon.catalogId && weapon.catalogId === item.catalogId)
+      || nameKey(weapon.name) === nameKey(item.name))
+    const profile = legacy ?? (record?.stockUnit === 'weapon' ? { attackType: 'Ranged', ...record } : starter)
+    if (!profile) continue
+    const blocked = species?.weaponsAllowed === false ? 'This species cannot use weapons.' : undefined
+    weapons.push({ item, profile, legacyId: legacy?.id, blocked, equipped: !blocked && selected.weaponIds.includes(item.id) })
+  }
+
+  const worn = armor.find(entry => entry.equipped)
+  return { weapons, armor, activeArmor: worn ? armorEffects(character, worn) : null }
+}
+
+function armorEffects(character, { item, profile, legacyId }) {
+  const legacyArmor = character.armor?.find(armor => armor.id === legacyId)
+  const proficient = Boolean(profile.proficiency && character.feats?.some(feat => nameKey(feat.name) === nameKey(profile.proficiency))
+    || legacyArmor?.details?.some(([label, value]) => label === 'Proficient' && value === 'Yes'))
+  const powered = profile.category === 'powered'
+  const poweredPenalty = powered && !proficient ? -4 : 0
+  return {
+    ...profile,
+    id: item.id, legacyId, name: item.name, proficient, powered,
+    equipmentBonus: proficient ? profile.equipmentBonus : profile.nonproficientBonus,
+    armorPenalty: poweredPenalty || (!proficient || powered ? profile.armorPenalty : 0),
+    attackPenalty: poweredPenalty,
+    abilityScorePenalty: poweredPenalty,
+    strengthScoreBonus: proficient ? profile.strengthBonus : 0,
+  }
+}
