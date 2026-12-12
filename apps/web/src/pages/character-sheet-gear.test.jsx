@@ -80,7 +80,8 @@ test('adds both rifle profiles and separate dose and ingredient stocks, then rel
 
   const inventory = savedInventory()
   const linked = inventory.filter(row => row.catalogId)
-  expect(linked.map(row => row.catalogId)).toEqual([mediumRifle.id, largeRifle.id, medX.id, berryMentats.id, medX.id])
+  expect(linked.map(row => row.catalogId)).toEqual([mediumRifle.id, largeRifle.id, medX.id, berryMentats.id])
+  expect(linked[2].quantity).toBe(2)
   expect(new Set(inventory.map(row => row.id)).size).toBe(inventory.length)
   expect(linked.every(row => row.id !== row.catalogId)).toBe(true)
   expect(inventory.some(row => row.name === 'berry reagent')).toBe(false)
@@ -95,7 +96,7 @@ test('adds both rifle profiles and separate dose and ingredient stocks, then rel
   click(firstDose.querySelector('summary'))
   changeValue(field(firstDose, 'Finished doses'), '3')
   click(button(firstDose, 'Save'))
-  expect(savedInventory().filter(row => row.catalogId === medX.id).map(row => row.quantity)).toEqual([3, 1])
+  expect(savedInventory().filter(row => row.catalogId === medX.id).map(row => row.quantity)).toEqual([3])
 
   const custom = disclosure(sheet, 'Add free-form item')
   const addCustom = (name, quantity, stockType) => {
@@ -128,14 +129,15 @@ test('adds both rifle profiles and separate dose and ingredient stocks, then rel
   click(reloadedDose.querySelector('summary'))
   changeValue(field(reloadedDose, 'Finished doses'), '0')
   click(button(reloadedDose, 'Save'))
-  expect(savedInventory().filter(row => row.catalogId === medX.id).map(row => row.quantity)).toEqual([0, 1])
+  expect(savedInventory().filter(row => row.catalogId === medX.id).map(row => row.quantity)).toEqual([0])
   click(button(reloadedDose, 'Remove item'))
   click(button(reloadedDose, 'Keep item'))
-  expect(savedInventory().filter(row => row.catalogId === medX.id)).toHaveLength(2)
+  expect(savedInventory().filter(row => row.catalogId === medX.id)).toHaveLength(1)
   click(button(reloadedDose, 'Remove item'))
   click(button(reloadedDose, 'Confirm removal'))
   const remainingDose = savedInventory().filter(row => row.catalogId === medX.id)
-  expect(remainingDose.map(row => row.id)).toEqual([linked.at(-1).id])
+  expect(remainingDose).toHaveLength(0)
+  expect(savedInventory().find(row => row.catalogId === berryMentats.id).id).toBe(linked.at(-1).id)
 })
 
 test('handles loading, an HTTP failure, retry and a catalog search with no results', async () => {
@@ -238,7 +240,12 @@ test('uses consumables and tracks, suppresses, treats and dismisses withdrawal c
   const use = label => click(sheet.querySelector(`[aria-label="Use ${label}"]`))
   const dismiss = label => click(sheet.querySelector(`[aria-label="Dismiss ${label}"]`))
   await go('Gear')
-  use('Berry Mentats')
+  const percentile = vi.spyOn(Math, 'random').mockReturnValue(0.99)
+  try {
+    use('Berry Mentats')
+  } finally {
+    percentile.mockRestore()
+  }
   expect(savedInventory().find(item => item.id === berryMentats.id).quantity).toBe(0)
   expect(sheet.querySelector('[aria-label="Use Berry Mentats"]').disabled).toBe(true)
   const random = vi.spyOn(Math, 'random').mockReturnValue(0)
@@ -270,7 +277,7 @@ test('uses consumables and tracks, suppresses, treats and dismisses withdrawal c
   await go('Gear')
   const treatment = disclosure(sheet, 'Addictol')
   click(treatment.querySelector('summary'))
-  const target = field(treatment, 'Withdrawal to treat')
+  const target = field(treatment, 'Addiction or withdrawal to treat')
   changeValue(target, target.options[1].value)
   click(button(treatment, 'Use Addictol'))
   await go('Overview')

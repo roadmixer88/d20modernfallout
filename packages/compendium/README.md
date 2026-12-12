@@ -1,12 +1,29 @@
-# Compendium
+# Fallout campaign compendium
 
-The initial Fallout equipment catalog publishes the approved campaign longarms and selected approved chems from the structured records. It uses a limited list of known campaign entries because the converted records also contain source-only material and values superseded by adjudication.
+The API publishes the reviewed 2277 campaign. Start it from the repository with `npm run dev:api`. Restart it after editing the campaign Markdown. Both collection endpoints return complete records in `{ items }`. The detail endpoints return `{ item }` or HTTP 404.
 
-- `GET /api/compendium/equipment` returns `{ items }`.
-- `GET /api/compendium/equipment/:id` returns `{ item }` for a published ID.
-- Each finished chem dose has its own item ID. Crafting inputs are listed under its recipe and have separate stock from finished doses. A published stock source describes where a dose can come from. Actual availability depends on the settlement or faction.
+| Collection | Detail |
+| --- | --- |
+| `GET /api/compendium/equipment` | `GET /api/compendium/equipment/:id` |
+| `GET /api/compendium/rules` | `GET /api/compendium/rules/:id` |
 
-The campaign rules catalog exposes curated overrides alongside the equipment catalog. Records retain their source ID and PDF page metadata and list the campaign adjudications applied. Eligibility describes access to the option. Normal prerequisites still apply.
+## Publication
 
-- `GET /api/compendium/rules` returns `{ items }`.
-- `GET /api/compendium/rules/:id` returns `{ item }` for a published ID.
+- [Setting references](setting-reference.js) read the [approved ruleset](../../docs/fallout-ruleset.md) on the server. Include that file in deployments. Chapter slugs provide stable lookup keys. The [adjudication log](../../docs/rules-adjudication-questions.md) stays in the project documentation. Apply its decisions directly to the relevant entries and retain ruling IDs for provenance.
+- [Character options](setting-options.js) and [campaign overrides](campaign-rules.js) select reviewed conversions and apply campaign decisions. Source corrections do not grant eligibility. Check prerequisites, permitted species and faction, and campaign unlocks separately.
+- [Inventory profiles](inventory-profiles.js) retain the original loadout and consumable data bundled for the sheet. [Additional profiles](setting-profiles.js) and the availability guides are loaded through the server. New profiles should use stable IDs and include their source PDF and physical pages where available.
+
+## Inventory
+
+Only profiles with an inventory unit appear in the Gear picker. Actual access depends on the local trade, faction, or salvage source. Adding stock never grants proficiency, permission, or an equip selection.
+
+| Stock unit | Meaning |
+| --- | --- |
+| `weapon`, `armor` | Supported by the existing equipment controls, subject to fitting and character restrictions. |
+| `item` | General inventory. A listed pack is one inventory unit. Special actions and effects are resolved manually. |
+| `finished-dose` | Identical catalog IDs share one row, including after depletion and reload. Ingredients and other formulations remain separate. Gear spends a dose and applies its profile. Overview tracks the resulting in-game deadlines and recovery progress independently of inventory. |
+| `reference` | Lookup only, including access guides, vehicles, implants and services. |
+
+Each item with a magazine has a separate inventory row and starts unloaded. Reserves and cells remain separate. Reference guides cover grouped stock, facilities, services and faction assets without assigning undocumented individual stats.
+
+Run `npm test` to check record lookup, rendering, source coverage, campaign decisions, inventory restoration, filters and navigation.

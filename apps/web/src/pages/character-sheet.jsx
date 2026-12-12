@@ -1,8 +1,10 @@
 import React, { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
+import { useCatalog } from '../catalog.js'
 import { CharacterHeader } from '../components/character-header.jsx'
 import { RollHistory } from '../components/rolls.jsx'
-import { checkModifier, rollDice } from '../../../../packages/rules/dice.js'
-import { conditionHitPointAdjustment } from '../../../../packages/rules/ability-check.js'
+import { rollDice } from '../../../../packages/rules/dice.js'
+import { addictionEvent, changeConditions, endDose, startWithdrawal, takeDose, maximumHp } from '../../../../packages/rules/chem-effects.js'
+import { spendTemporaryHp } from '../../../../packages/rules/damage.js'
 import { SectionNav } from '../components/section-nav.jsx'
 import { Campaign } from '../views/campaign.jsx'
 import { Combat } from '../views/combat.jsx'
@@ -10,11 +12,12 @@ import { Gear } from '../views/gear.jsx'
 import { Overview } from '../views/overview.jsx'
 import { Progression } from '../views/progression.jsx'
 import { applyCharacterEdit, browserStorage, loadCharacter, saveCharacter, savedCharacters } from '../character-storage.js'
-import { carriedWeight, prepareInventoryRow } from '../character-inventory.js'
+import { carriedWeight, combineDoses, prepareInventoryRow } from '../character-inventory.js'
 import { fetchEquipmentCatalog } from '../equipment-catalog.js'
 import { equipmentLoadout, equipmentSelection } from '../equipment.js'
-import { consumableProfile, consumableProfiles, createCondition } from '../consumables.js'
-import { useEquipmentCatalog } from '../views/equipment-catalog.jsx'
+import { consumableProfile, consumableProfiles } from '../consumables.js'
+import { Catalog } from '../views/equipment-catalog.jsx'
+import { RulesCompendium } from '../views/rules-compendium.jsx'
 import { CharacterCreation } from './character-creation.jsx'
 
 const Skills = lazy(() => import('../views/skills.jsx').then(module => ({ default: module.Skills })))
@@ -26,6 +29,8 @@ const views = {
   gear: Gear,
   progression: Progression,
   campaign: Campaign,
+  catalog: Catalog,
+  rules: RulesCompendium,
 }
 
 export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetchEquipmentCatalog } = {}) {
@@ -40,9 +45,9 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
   const rollId = useRef(0)
   const sheet = useRef(null)
   const View = views[location.section]
-  const needsCatalog = location.section === 'gear' || character.inventory.some(item =>
+  const needsCatalog = ['gear', 'catalog'].includes(location.section) || character.inventory.some(item =>
     item.catalogId && item.stockUnit !== 'finished-dose')
-  const catalog = useEquipmentCatalog(needsCatalog && !creating ? loadCatalog : undefined)
+  const catalog = useCatalog(needsCatalog && !creating ? loadCatalog : undefined)
   const equipment = equipmentLoadout(character, catalog.items)
   const consumables = consumableProfiles(catalog.items)
 
@@ -89,6 +94,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     const problem = applyCharacterEdit(updated, key, rawValue)
     if (problem) return { ok: false, message: problem }
 
+    if (key === 'temporary-CON') updated.hp += maximumHp(updated) - maximumHp(character)
     setCharacter(updated)
     return {
       ok: true,
@@ -105,71 +111,55 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     return { ok: true, message: message === 'Saved.' ? undefined : message }
   }
 
-  function saveConditions(conditions) {
-    const updated = { ...character, conditions }
+  function saveEffect({ conditions, hp, message, error }) {
+    if (error) return { ok: false, message: error }
+    if (!conditions) return { ok: true, message }
+    const updated = { ...character, conditions, hp }
     setCharacter(updated)
-    const message = saveCharacter(storage, updated)
-    return { ok: true, message: message === 'Saved.' ? undefined : message }
+    const status = saveCharacter(storage, updated)
+    return { ok: true, message: status === 'Saved.' ? message : status }
   }
 
   function dismissCondition(id) {
-    return saveConditions((character.conditions ?? []).filter(condition => condition?.id !== id))
+    const ending = character.conditions.find(c => c.id === id)
+    return saveEffect(endDose(character, ending, recordRoll, equipment.activeArmor))
+  }
+
+  function updateTemporaryHp(id, rawValue) {
+    const amount = Number(rawValue)
+    const current = character.conditions ?? []
+    const dose = current.find(condition => condition.id === id)
+    if (!rawValue.trim() || !Number.isSafeInteger(amount) || amount < 0 || dose?.temporaryHp == null || amount > dose.temporaryHp) {
+      return { ok: false, message: `Enter a whole number from 0 to ${dose?.temporaryHp ?? 0}.` }
+    }
+    const result = saveEffect(changeConditions(character, spendTemporaryHp(current, id, dose.temporaryHp - amount)))
+    return { ...result, value: amount, message: result.message ?? 'Saved.' }
   }
 
   function addWithdrawal(sourceId) {
     const profile = consumables.find(profile => profile.id === sourceId)
-    if (!profile?.withdrawal || /^none\.?$/i.test(profile.withdrawal)) return { ok: false, message: 'Choose a chem with a withdrawal effect.' }
-    const current = character.conditions ?? []
-    if (current.some(condition => condition?.sourceId === sourceId && condition.kind === 'withdrawal')) {
-      return { ok: false, message: 'That withdrawal is already tracked.' }
-    }
-    return saveConditions([...current, createCondition(profile, 'withdrawal')])
+    return saveEffect(startWithdrawal(character, profile, recordRoll))
   }
 
-  function useConsumable(id, recoveryId) {
+  function handleAddiction(id, event, treated) {
+    const condition = character.conditions.find(c => c.id === id)
+    if (event === 'withdraw') return addWithdrawal(condition.sourceId)
+    return saveEffect(addictionEvent(character, condition, event, treated, recordRoll))
+  }
+
+  function useConsumable(id, recoveryId, herbal) {
     const item = character.inventory.find(item => item.id === id)
     const profile = item && consumableProfile(item, consumables)
     if (!profile || !item.quantity) return { ok: false, message: 'No units of this consumable are available.' }
     if (profile.kind === 'chem' && character.specialAbilities?.some(({ name }) => name === 'Rabid')) {
       return { ok: false, message: 'Chems have no effect on this character because of Rabid.' }
     }
-    const current = character.conditions ?? []
-    const recovery = profile.conditionAction === 'recover'
-      ? current.find(condition => condition?.id === recoveryId && condition.kind === 'withdrawal')
-      : undefined
-    if (profile.conditionAction === 'recover' && !recovery) {
-      return { ok: false, message: 'Choose the tracked withdrawal to treat.' }
-    }
-
-    const condition = profile.conditionAction === 'tracking-only' ? null : recovery
-      ? { ...createCondition(profile, 'recovery'), name: `Recovered from ${recovery.name.replace(/ withdrawal$/, '')}`,
-          sourceId: recovery.sourceId, description: profile.effect, effects: [] }
-      : createCondition(profile)
-    const conditions = current.filter(existing => existing && existing.id !== recovery?.id && (
-      !condition || existing.sourceId !== profile.id || existing.kind === 'recovery'
-    ))
-    if (condition && (!recovery || !conditions.some(existing => existing.kind === 'recovery' && existing.sourceId === recovery.sourceId))) {
-      conditions.push(condition)
-    }
-
-    let hp = character.hp
-    let healing = 0
-    for (const effect of profile.instantEffects ?? []) {
-      if (effect.op !== 'add' || effect.target !== 'hp.current') continue
-      healing += effect.value?.op === 'roll'
-        ? (recordRoll({ label: `${profile.name} healing`, dice: effect.value.args[0], rows: [] }) ?? 0)
-        : (Number.isSafeInteger(effect.value) ? effect.value : 0)
-    }
-    if (healing) {
-      const recorded = checkModifier(character.play.find(([label]) => label === 'Max HP')?.[1])
-      const max = recorded === null ? null : Math.max(character.level ?? 1,
-        recorded + conditionHitPointAdjustment({ ...character, conditions }))
-      hp = max === null ? hp + healing : hp + Math.min(healing, Math.max(0, max - hp))
-    }
+    const { conditions, hp, error, message } = takeDose(character, profile, recordRoll, recoveryId, herbal)
+    if (error) return { ok: false, message: error }
     const result = saveInventory(character.inventory.map(row => row.id === id
       ? { ...row, quantity: row.quantity - 1 }
       : row), { conditions, hp })
-    return { ...result, message: result.message ?? (healing ? `Restored ${hp - character.hp} HP.` : undefined) }
+    return { ...result, message: result.message ?? message }
   }
 
   function toggleEquipment(id, kind) {
@@ -189,7 +179,9 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     const { row, message } = prepareInventoryRow(fields)
     if (!row) return { ok: false, message }
     const id = globalThis.crypto.randomUUID()
-    return saveInventory([...character.inventory, { ...row, id }])
+    const inventory = combineDoses([...character.inventory, { ...row, id }])
+    if (!inventory) return { ok: false, message: 'The combined dose quantity is too large.' }
+    return saveInventory(inventory)
   }
 
   function editInventory(id, fields) {
@@ -251,7 +243,8 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
               onEditInventory={editInventory} onRemoveInventory={removeInventory} onSaveSkillModifiers={saveSkillModifiers}
               equipment={{ ...equipment, catalog }} activeArmor={equipment.activeArmor} onToggleEquipment={toggleEquipment}
               consumables={consumables} onUseConsumable={useConsumable} onAddWithdrawal={addWithdrawal} onDismissCondition={dismissCondition}
-              onRoll={recordRoll} />
+              onDamageChange={(conditions, hp) => saveEffect(changeConditions(character, conditions, hp))}
+              onAddictionEvent={handleAddiction} onUpdateTemporaryHp={updateTemporaryHp} onRoll={recordRoll} />
           </Suspense>
         </main>
       </div>

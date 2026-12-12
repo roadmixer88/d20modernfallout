@@ -1,7 +1,8 @@
 import React, { useRef, useState } from 'react'
+import { useCatalog } from '../catalog.js'
 import { Disclosure } from '../components/disclosure.jsx'
 import { Total } from '../components/totals.jsx'
-import { EquipmentCatalog, EquipmentDetails, useEquipmentCatalog } from './equipment-catalog.jsx'
+import { EquipmentCatalog, EquipmentDetails } from './equipment-catalog.jsx'
 import { equipmentLoadout } from '../equipment.js'
 import { consumableProfile, consumableProfiles, consumableTargets } from '../consumables.js'
 
@@ -91,7 +92,7 @@ function FreeFormItem({ onAdd }) {
   )
 }
 
-function InventoryEditor({ item, onEdit, onRemove }) {
+function InventoryEditor({ item, record, onEdit, onRemove }) {
   const [feedback, setFeedback] = useState('')
   const [confirming, setConfirming] = useState(false)
   const [revision, setRevision] = useState(0)
@@ -122,8 +123,8 @@ function InventoryEditor({ item, onEdit, onRemove }) {
         {!item.catalogId && <CustomFields key={`${item.stockType ?? ''}:${revision}`} item={item} />}
         {item.capacity == null ? (
           <label>
-            {item.stockUnit === 'finished-dose' ? 'Finished doses' : 'Quantity'}
-            <input name="quantity" defaultValue={item.quantity ?? 1} type="number" min="0" step="1" required />
+            {item.stockUnit === 'finished-dose' ? 'Finished doses' : record?.packQuantity > 1 ? 'Packs' : 'Quantity'}
+            <input key={item.quantity} name="quantity" defaultValue={item.quantity ?? 1} type="number" min="0" step="1" required />
           </label>
         ) : (
           <label>
@@ -156,7 +157,7 @@ function InventoryEditor({ item, onEdit, onRemove }) {
 
 export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEditInventory, onRemoveInventory,
   equipment, onToggleEquipment, consumables, onUseConsumable, onAddWithdrawal }) {
-  const localCatalog = useEquipmentCatalog(equipment ? undefined : loadCatalog)
+  const localCatalog = useCatalog(equipment ? undefined : loadCatalog)
   const catalog = equipment?.catalog ?? localCatalog
   const loadout = equipment ?? equipmentLoadout(character, catalog.items)
   const heading = useRef(null)
@@ -164,8 +165,12 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
   const [equipStatus, setEquipStatus] = useState('')
   const [useStatus, setUseStatus] = useState('')
   const profiles = consumables ?? consumableProfiles(catalog.items)
-  const withdrawals = (character.conditions ?? []).filter(condition => condition?.kind === 'withdrawal')
-  const withdrawalProfiles = profiles.filter(profile => profile.withdrawal && !/^none\.?$/i.test(profile.withdrawal))
+  const current = character.conditions ?? []
+  const withdrawals = current.filter(c => c.kind === 'withdrawal')
+  const treatments = [...withdrawals, ...current.filter(c => c.kind === 'addiction'
+    && !withdrawals.some(w => w.sourceId === c.sourceId))]
+  const withdrawalProfiles = profiles.filter(profile => profile.conditionAction !== 'tracking-only'
+    && profile.withdrawal && !/^none\.?$/i.test(profile.withdrawal))
   const catalogItems = new Map(catalog.items.map(item => [item.id, item]))
   const classified = new Set([...loadout.weapons, ...loadout.armor].map(entry => entry.item))
   const supplies = character.inventory.flatMap(item => {
@@ -185,8 +190,8 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
     return result
   }
 
-  function useItem(item, recoveryId) {
-    const result = onUseConsumable(item.id, recoveryId)
+  function useItem(item, recoveryId, herbal) {
+    const result = onUseConsumable(item.id, recoveryId, herbal)
     setUseStatus(result.message || (result.ok ? `Used ${item.name}.` : 'Consumable could not be used.'))
   }
 
@@ -196,9 +201,10 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
     const stock = stockUnit === 'finished-dose'
       ? `${quantity} ${quantity === 1 ? 'dose' : 'doses'}`
       : `×${quantity}`
-    const summary = [entry?.equipped && 'Equipped', stock, weight && `${weight}${quantity > 1 ? ' each' : ''}`]
-      .filter(Boolean).join(' · ')
     const record = entry?.profile ?? catalogItems.get(item.catalogId)
+    const units = record?.packQuantity > 1 ? `${quantity} × ${record.packQuantity} pack` : stock
+    const summary = [entry?.equipped && 'Equipped', units, weight && `${weight}${quantity > 1 ? ' each' : ''}`]
+      .filter(Boolean).join(' · ')
     const target = entry?.legacyId ?? item.equipment ?? `inventory-${id}`
     const action = entry?.equipped ? 'Unequip' : 'Equip'
     const equipAction = entry && onToggleEquipment && (
@@ -231,21 +237,26 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
           <p>{item.loaded ?? 0}/{capacity} {ammunition && `${ammunition} `}rounds loaded</p>
         )}
         {record && <EquipmentDetails item={record} />}
+        {consumable?.id === 'drugs.drug.healing-powder' && onUseConsumable && <>
+          <p>After a successful Treat Injury check by a Herbal Master, restore 1d8 HP without the penalty. Once per patient per 24 hours.</p>
+          <button type="button" disabled={!quantity || current.some(c => c.kind === 'herbal')}
+            onClick={() => useItem(item, undefined, true)}>Use with Herbal Master</button>
+        </>}
         {treatment && onUseConsumable && (
-          withdrawals.length ? <form className="gear-form" onSubmit={event => {
+          treatments.length ? <form className="gear-form" onSubmit={event => {
             event.preventDefault()
             useItem(item, new FormData(event.currentTarget).get('recovery'))
           }}>
-            <label>Withdrawal to treat
+            <label>Addiction or withdrawal to treat
               <select name="recovery" defaultValue="" required>
-                <option value="" disabled>Choose withdrawal</option>
-                {withdrawals.map(condition => <option key={condition.id} value={condition.id}>{condition.name}</option>)}
+                <option value="" disabled>Choose addiction or withdrawal</option>
+                {treatments.map(condition => <option key={condition.id} value={condition.id}>{condition.name}</option>)}
               </select>
             </label>
             <button type="submit" disabled={quantity === 0}>Use {name}</button>
-          </form> : <p>Add a withdrawal condition before using {name}.</p>
+          </form> : <p>Track an addiction or withdrawal before using {name}.</p>
         )}
-        {onEditInventory && <InventoryEditor item={item} onEdit={onEditInventory} onRemove={removeItem} />}
+        {onEditInventory && <InventoryEditor item={item} record={record} onEdit={onEditInventory} onRemove={removeItem} />}
       </Disclosure>
     )
   }
@@ -253,6 +264,7 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
   return (
     <section className="panel" aria-labelledby="section-heading">
       <h2 id="section-heading" tabIndex={-1}>Gear</h2>
+      {onNavigate && onAddInventory && <button type="button" onClick={() => onNavigate('catalog')}>Browse equipment catalog</button>}
       <h3>Weapons</h3>
       {loadout.weapons.length ? loadout.weapons.map(entry => inventoryRow(entry.item, entry, 'weapons')) : <p>No weapons recorded.</p>}
       <h3>Armor</h3>

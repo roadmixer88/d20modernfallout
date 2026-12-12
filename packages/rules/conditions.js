@@ -2,20 +2,72 @@ export function withdrawalSuppressed(character) {
   return character.conditions?.some(condition => condition.action === 'suppress-withdrawal') ?? false
 }
 
+function familiesFor(condition) {
+  // Older saved doses carry a single family. Voodoo variants share bonuses
+  // even in saves made before family metadata was recorded.
+  if (['drugs.drug.voodoo', 'drugs.drug.voodoo-plus'].includes(condition.sourceId)) return ['voodoo']
+  if (condition.families?.length) return condition.families
+  return condition.family ? [condition.family] : []
+}
+
+function overlaps(a, b) {
+  return (a.sourceId && a.sourceId === b.sourceId)
+    || (a.effect.bonusType && a.effect.bonusType === b.effect.bonusType)
+    || a.families.some(family => b.families.includes(family))
+}
+
+function stackEffects(matches) {
+  // Drugs in the Wasteland, campaign stacking and combinations. Compare
+  // bonuses only after scope checks, once per statistic. On a tie, prefer
+  // the combination dose so both of its parent families are represented.
+  const bonuses = matches.filter(({ effect }) => effect.value > 0)
+    .sort((a, b) => b.effect.value - a.effect.value || b.families.length - a.families.length)
+  const accepted = []
+  let radX = 0
+  for (const candidate of bonuses) {
+    const { effect, sourceId } = candidate
+    if (sourceId === 'drugs.drug.rad-x' || effect.target === 'save.fortitude.bonusFromRadX') {
+      // FALLOUT-23, Fallout d20 Rules pp. 52–53. Each dose retains its own
+      // clock. Recalculate the capped contribution when a dose expires.
+      if (radX >= 10) continue
+      effect.value = Math.min(effect.value, 10 - radX)
+      radX += effect.value
+    } else if (accepted.some(other => effect.target === other.effect.target && overlaps(candidate, other))) {
+      continue
+    }
+    accepted.push(candidate)
+  }
+
+  const penalties = new Set()
+  return matches.filter(candidate => {
+    const { effect, sourceId, kind } = candidate
+    if (effect.value > 0) return accepted.includes(candidate)
+    if (!sourceId || kind !== 'consumable') return true
+    const key = `${sourceId}:${effect.target}:${effect.value}`
+    if (penalties.has(key)) return false
+    penalties.add(key)
+    return true
+  }).map(candidate => candidate.effect)
+}
+
 export function conditionEffects(character, targets, scopeMatches = () => false) {
   const suppressed = withdrawalSuppressed(character)
   const matches = (character.conditions ?? []).flatMap(condition => {
     if (suppressed && condition.kind === 'withdrawal') return []
-    return (condition.effects ?? []).filter(effect => {
+    return (condition.effects ?? []).flatMap(effect => {
+      // Legacy Berry Mentats used skill.check with a scoped skill slug.
+      const target = effect.target === 'skill.check' && effect.scope?.skill
+        ? `skill.${effect.scope.skill}.check` : effect.target
+      if (!targets.includes(target) || effect.op !== 'add' || !Number.isSafeInteger(effect.value)) return []
       const contextual = Object.keys(effect.scope ?? {}).some(key => !key.startsWith('duration'))
-      return targets.includes(effect.target) && effect.op === 'add' && Number.isSafeInteger(effect.value)
-        && (!contextual || scopeMatches(effect.scope))
-    }).map(effect => ({ ...effect, source: condition.name }))
+      if (contextual && !scopeMatches(effect.scope)) return []
+      return [{
+        sourceId: condition.sourceId, kind: condition.kind, families: familiesFor(condition),
+        effect: { ...effect, target, source: condition.name },
+      }]
+    })
   })
-  return matches.filter((effect, index) => !effect.bonusType || effect.value <= 0 || !matches.some((other, otherIndex) => (
-    other.target === effect.target && other.bonusType === effect.bonusType
-      && (other.value > effect.value || (other.value === effect.value && otherIndex < index))
-  )))
+  return stackEffects(matches)
 }
 
 export function conditionRows(character, targets, scopeMatches) {

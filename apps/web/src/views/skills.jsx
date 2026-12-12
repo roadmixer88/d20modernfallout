@@ -4,30 +4,10 @@ import { Disclosure } from '../components/disclosure.jsx'
 import { RollButton } from '../components/rolls.jsx'
 import { SkillModifiers } from './skill-modifiers.jsx'
 import { characterSkills, skillAbilityChecks } from '../../../../packages/compendium/skills.js'
-import { signedModifier, skillCheck } from '../../../../packages/rules/skill-check.js'
+import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { getAbilityCheck } from '../../../../packages/rules/ability-check.js'
-import { conditionEffects, d20ConditionRows } from '../../../../packages/rules/conditions.js'
-
-const poweredMovementSkills = new Set(['Drive', 'Pilot', 'Ride', 'Swim'])
-
-function armorSkillRules(skill, armor) {
-  const ride = skill.id === 'core.skill.ride'
-  const poweredNonproficiency = armor?.powered && !armor.proficient
-  const applies = poweredNonproficiency
-    ? skill.armorPenalty || poweredMovementSkills.has(skill.name)
-    : skill.armorPenalty && !ride && !(armor?.powered && skill.id === 'core.skill.balance')
-  const modifiers = []
-  if (applies && armor?.armorPenalty) modifiers.push([`Armor penalty (${armor.name})`, armor.armorPenalty])
-  if (skill.id === 'core.skill.move-silently' && armor?.moveSilentlyPenalty) {
-    modifiers.push([`Movement noise (${armor.name})`, armor.moveSilentlyPenalty])
-  }
-  const fastMountPenalty = ride && !armor?.powered ? armor?.armorPenalty : null
-  let note = 'Does not apply'
-  if (skill.armorPenalty) note = armor === undefined ? skill.armorNote ?? 'May apply' : 'No active penalty'
-  if (fastMountPenalty) note = skill.armorNote
-  if (modifiers.length) note = 'Applies'
-  return { modifiers, fastMountPenalty, note }
-}
+import { armorSkillRules, skillTotals } from '../skill-totals.js'
+import { d20ConditionRows } from '../../../../packages/rules/conditions.js'
 
 export function Skills({ character, query = '', filter = 'all', onSearch, onFilter, onSaveSkillModifiers, onRoll, skillsLocation, activeArmor }) {
   const heading = useRef(null)
@@ -71,23 +51,7 @@ export function Skills({ character, query = '', filter = 'all', onSearch, onFilt
       <p>Advancement rank caps · Class {classCap} / Cross-class {crossClass}</p>
       <div>
         {matches.length ? matches.map(({ skill, armorRules }) => {
-          const entries = character.skillModifiers?.[skill.id] ?? []
-          const ability = getAbilityCheck(character, skill.ability, activeArmor)
-          const adjustments = [...ability.rows.slice(1), ...armorRules.modifiers]
-          const id = skill.id.split('.').at(-1)
-          const targets = ['skill.check', `skill.${id}.check`, 'roll.all', 'roll.d20']
-          const effects = conditionEffects(character, targets, scope => scope.skill === id && Object.keys(scope).length === 1)
-          const bonuses = effects.map(({ source, value, bonusType }) => ({ source, amount: value, type: bonusType }))
-          const check = skillCheck(skill, entries, adjustments, bonuses)
-          const fastMount = armorRules.fastMountPenalty ? skillCheck(skill, entries, [
-            ...adjustments, [`Armor penalty (${activeArmor.name})`, armorRules.fastMountPenalty],
-          ], bonuses) : null
-          const livingSpotEffects = id === 'spot' ? conditionEffects(character, ['skill.check'], scope => (
-            scope.skill === 'spot' && scope.target === 'living creature' && scope.maxDistanceFeet === 30
-          )).filter(effect => effect.scope?.target === 'living creature') : []
-          const livingSpot = livingSpotEffects.length ? skillCheck(skill, entries, [
-            ...adjustments, ...livingSpotEffects.map(({ source, value }) => [source, value]),
-          ], bonuses) : null
+          const { entries, adjustments, check, fastMount, livingSpot } = skillTotals(character, skill, activeArmor, armorRules)
           const training = skill.untrainedUse ?? (skill.trainedOnly ? 'Trained only' : 'Untrained use allowed')
           const eligibility = skill.untrainedUse || (skill.trainedOnly ? 'Trained only' : '')
           const summary = [`${skill.ranks} ranks`, check.total, eligibility].filter(Boolean).join(' · ')

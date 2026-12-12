@@ -1,8 +1,8 @@
-import { listCampaignEquipment } from '../../../packages/compendium/campaign-equipment.js'
+import { inventoryProfiles } from '../../../packages/compendium/inventory-profiles.js'
 import { startingSpecies } from '../../../packages/compendium/character-creation.js'
 import { STARTING_GEAR_ITEMS } from '../../../packages/compendium/starting-equipment.js'
 
-const campaign = listCampaignEquipment().filter(item => ['armor', 'weapon'].includes(item.stockUnit))
+const campaign = inventoryProfiles().filter(item => ['armor', 'weapon'].includes(item.stockUnit))
 const startingWeapons = Object.values(STARTING_GEAR_ITEMS).filter(item => item.attackType)
 const nameKey = name => name?.trim().toLowerCase()
 
@@ -30,7 +30,7 @@ export function equipmentLoadout(character, catalogItems = []) {
   const weapons = []
   const armor = []
   for (const item of character.inventory ?? []) {
-    if (item.stockType || item.stockUnit === 'finished-dose') continue
+    if (item.stockType || item.stockUnit === 'finished-dose' || item.stockUnit === 'item') continue
     const record = catalog.get(item.catalogId)
     const legacyArmor = character.armor?.find(armor => isLinked(item, armor))
     const armorProfile = record?.stockUnit === 'armor' ? record

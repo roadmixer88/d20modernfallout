@@ -1,3 +1,6 @@
+import { settingRules } from './setting-reference.js'
+import { settingOptions } from './setting-options.js'
+import { withSkillSummary } from './skill-summaries.js'
 import classTables from '../../rules/converted/core-basic-class-tables.json' with { type: 'json' }
 import classFeatures from '../../rules/converted/core-basic-class-features.json' with { type: 'json' }
 import coreFeats1 from '../../rules/converted/core-feats-part-1.json' with { type: 'json' }
@@ -108,6 +111,7 @@ const catalog = [
   }),
 ]
 
+catalog.push(...settingRules, ...settingOptions(catalog).map(withSkillSummary))
 const byId = new Map(catalog.map(record => [record.id, record]))
 
 export function listCampaignRules() {

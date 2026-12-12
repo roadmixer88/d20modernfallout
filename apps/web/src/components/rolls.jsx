@@ -2,6 +2,7 @@ import React, { useId, useState } from 'react'
 import { checkModifier, diceFormula } from '../../../../packages/rules/dice.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { Breakdown } from './totals.jsx'
+import { Disclosure } from './disclosure.jsx'
 
 export function RollButton({ onRoll, label, dice = '1d20', modifier = 0, rows = [], minimum, children = 'Roll' }) {
   if (!onRoll) return null
@@ -29,7 +30,8 @@ function RollEntry({ entry }) {
     <li className="roll-entry">
       <details>
         <summary aria-describedby={description}>
-          <span>{label}</span><strong>{entry.result}</strong>
+          <span className="roll-result">Result <strong>{entry.result}</strong></span>
+          <span className="roll-label">{label}</span>
         </summary>
       </details>
       <div className="roll-breakdown" id={description}>
@@ -85,7 +87,11 @@ export function RollHistory({ entries, onRoll }) {
         </button>
       </div>
       <div id={body} hidden={!expanded}>
-        {onRoll && <GeneralRoller onRoll={onRoll} />}
+        {onRoll && (
+          <Disclosure label="Custom roll">
+            <GeneralRoller onRoll={onRoll} />
+          </Disclosure>
+        )}
         {latest ? (
           <ol className="roll-list">
             {entries.map(entry => <RollEntry key={entry.id} entry={entry} />)}
@@ -94,7 +100,7 @@ export function RollHistory({ entries, onRoll }) {
       </div>
       {!expanded && latest && <p className="roll-latest" aria-hidden="true" title={latest.label}>{latest.result}</p>}
       <p className="sr-only" role="status">
-        {latest && `Roll ${entries.length}, ${latest.label}, result ${latest.result}.`}
+        {latest && `Roll ${entries.length}, result ${latest.result}, ${latest.label}.`}
       </p>
     </aside>
   )

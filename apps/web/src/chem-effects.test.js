@@ -1,0 +1,50 @@
+import { expect, test } from 'vitest'
+import { sampleCharacter } from './sample.js'
+import { inventoryProfiles } from '../../../packages/compendium/inventory-profiles.js'
+import { endDose, startWithdrawal, takeDose } from '../../../packages/rules/chem-effects.js'
+import { getAbilityCheck } from '../../../packages/rules/ability-check.js'
+
+const profiles = inventoryProfiles()
+const profile = name => profiles.find(item => item.name === name)
+const withTrait = name => ({ ...sampleCharacter, specialAbilities: [{ name }] })
+
+test('Chemical Reliant caps Jet addiction, halves withdrawal and separates mixed timed penalties', () => {
+  const character = withTrait('Chemical Reliant')
+  const jet = takeDose(character, profile('Jet'), () => 100)
+  expect(jet.conditions).toMatchObject([{ kind: 'addiction' }, { name: 'Jet', durationMinutes: 300 }])
+  const withdrawal = startWithdrawal(character, profile('Jet'))
+  expect(withdrawal.conditions.at(-1).durationMinutes).toBe(30)
+  const active = { ...character, ...takeDose(character, profile('Psycho'), () => 100) }
+  expect(active.conditions.map(c => c.durationMinutes)).toEqual([360, 180])
+  expect(getAbilityCheck(active, 'INT').effectiveScore).toBe(11)
+  const later = { ...active, ...endDose(active, active.conditions[1]) }
+  expect(getAbilityCheck(later, 'INT').effectiveScore).toBe(14)
+  expect(getAbilityCheck(later, 'STR').effectiveScore).toBe(17)
+  expect(endDose(active, active.conditions[0]).conditions).toEqual([])
+})
+
+test('Chemical Resistance halves addiction chance and durations, preserving instant effects', () => {
+  const character = withTrait('Chemical Resistance')
+  const jet = takeDose(character, profile('Jet'), () => 46)
+  expect(jet.conditions).toMatchObject([{ name: 'Jet', durationMinutes: 150 }])
+  const voodoo = takeDose(character, profile('Voodoo Plus'), () => 14)
+  expect(voodoo.conditions).toMatchObject([{ temporaryHp: 14, durationMinutes: 15, crash: { durationMinutes: 30 } }])
+})
+
+test('Herbal Master skips the powder penalty once per patient in 24 hours', () => {
+  const treat = c => takeDose(c, profile('Healing Powder'), () => 2, undefined, true)
+  const patient = { ...sampleCharacter, ...treat(sampleCharacter) }
+  expect(patient.hp).toBe(20)
+  expect(patient.conditions).toMatchObject([{ kind: 'herbal', durationMinutes: 1440, effects: [] }])
+  expect(treat(patient).error).toMatch(/24/)
+  expect(treat({ ...patient, ...endDose(patient, patient.conditions[0]) }).hp).toBe(22)
+})
+
+test('two Ultra doses remember actual healing independently, including odd amounts and failed saves', () => {
+  const first = { ...sampleCharacter, ...takeDose({ ...sampleCharacter, hp: 15 }, profile('Ultra Stimpack'), () => 2) }
+  const second = { ...first, ...takeDose({ ...first, hp: 21 }, profile('Ultra Stimpack'), () => 3) }
+  expect(second.conditions.map(c => [c.healed, c.durationMinutes])).toEqual([[9, 120], [3, 180]])
+  const failed = { ...second, ...endDose(second, second.conditions[1], () => 5) }
+  expect(failed.hp).toBe(21)
+  expect(endDose(failed, failed.conditions[0], () => 21).hp).toBe(17)
+})

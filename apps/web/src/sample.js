@@ -5,6 +5,8 @@ export const sections = {
   gear: 'Gear',
   progression: 'Progression',
   campaign: 'Campaign & notes',
+  catalog: 'Equipment catalog',
+  rules: 'Rules compendium',
 };
 
 // Static values illustrate the sheet. They are not a character calculation.

@@ -1,4 +1,5 @@
 import React from 'react'
+import { useCatalog } from '../catalog.js'
 import { Disclosure } from '../components/disclosure.jsx'
 import { RollButton } from '../components/rolls.jsx'
 import { Breakdown, Total } from '../components/totals.jsx'
@@ -8,7 +9,7 @@ import { conditionRows, d20ConditionRows } from '../../../../packages/rules/cond
 import { checkModifier } from '../../../../packages/rules/dice.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { equipmentLoadout } from '../equipment.js'
-import { useEquipmentCatalog } from './equipment-catalog.jsx'
+import { Damage } from './damage.jsx'
 
 const abilityForAttack = { Melee: 'STR', Ranged: 'DEX', Grapple: 'STR' }
 const sizes = ['tiny', 'small', 'medium', 'large', 'huge']
@@ -141,9 +142,9 @@ function ActiveArmor({ activeArmor, profile }) {
   </Disclosure>
 }
 
-export function Combat({ character, onRoll, loadCatalog, equipment }) {
+export function Combat({ character, onRoll, loadCatalog, equipment, onDamageChange }) {
   const species = startingSpecies.find(species => species.name === character.species)
-  const fallbackCatalog = useEquipmentCatalog(equipment ? undefined : loadCatalog)
+  const fallbackCatalog = useCatalog(equipment ? undefined : loadCatalog)
   const { weapons, armor, activeArmor, catalog = fallbackCatalog } = equipment ?? equipmentLoadout(character, fallbackCatalog.items)
   const linkedIds = new Set(weapons.flatMap(({ item, profile }) => [item.equipment, profile.id]).filter(Boolean))
   const standalone = character.attacks.filter(attack => !linkedIds.has(attack.id) && !attack.inventoryId && !attack.catalogId)
@@ -172,6 +173,7 @@ export function Combat({ character, onRoll, loadCatalog, equipment }) {
       )}
       <h3 id="armor" tabIndex={-1}>Armor and protective items</h3>
       {activeArmor ? <ActiveArmor activeArmor={activeArmor} profile={armorProfile} /> : <p>No armor equipped.</p>}
+      {onDamageChange && <Damage character={character} activeArmor={activeArmor} onDamageChange={onDamageChange} />}
     </section>
   )
 }

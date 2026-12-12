@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { Disclosure } from '../components/disclosure.jsx'
+import { CatalogBrowser, ReferenceText } from './catalog-browser.jsx'
 
 export function equipmentName(item) {
   return item.id === 'fallout.equipment.bolt-action-hunting-rifle'
@@ -7,44 +8,25 @@ export function equipmentName(item) {
     : item.name
 }
 
-export function useEquipmentCatalog(loadCatalog) {
-  const [state, setState] = useState({ status: 'loading', items: [] })
-  const [attempt, setAttempt] = useState(0)
-
-  useEffect(() => {
-    if (!loadCatalog) return
-    const controller = new AbortController()
-
-    async function load() {
-      try {
-        const items = await loadCatalog(controller.signal)
-        if (!controller.signal.aborted) setState({ status: 'ready', items })
-      } catch {
-        if (!controller.signal.aborted) setState({ status: 'error', items: [] })
-      }
-    }
-
-    load()
-    return () => controller.abort()
-  }, [loadCatalog, attempt])
-
-  function retry() {
-    setState({ status: 'loading', items: [] })
-    setAttempt(attempt + 1)
-  }
-
-  return { ...state, retry }
-}
-
-export function EquipmentDetails({ item }) {
+function equipmentFields(item) {
   const details = [
     ['Progress Level', item.progressLevel],
+    ['Armor category', item.category],
+    ['Armor type', item.type],
+    ['Proficient Strength bonus', item.strengthBonus ? `+${item.strengthBonus}` : null],
+    ['Move Silently penalty', item.moveSilentlyPenalty || null],
+    ['Action', item.action],
     ['Size', item.size],
-    ['Damage', item.damage && `${item.damage} ${item.damageType}`],
+    ['Damage', [item.damage, item.damageType].filter(Boolean).join(' ')],
+    ['Special', item.special],
+    ['Target', item.target],
+    ['Area', item.areaFeet != null ? `${item.areaFeet} ft` : null],
+    ['Reflex DC', item.reflexDC],
+    ['Pack quantity', item.packQuantity],
     ['Critical', item.critical],
     ['Range increment', item.rangeIncrementFeet && `${item.rangeIncrementFeet} ft`],
     ['Rate of fire', item.rateOfFire],
-    ['Magazine', item.magazineCapacity && `${item.magazineCapacity}-round ${item.magazineType}`],
+    ['Magazine', item.magazineCapacity && `${item.magazineCapacity}-round ${item.magazineType ?? ''}`],
     ['Ammunition', item.ammunition],
     ['Weight', item.weightLb != null ? `${item.weightLb} lb` : null],
     ['Price', item.price],
@@ -52,13 +34,20 @@ export function EquipmentDetails({ item }) {
     ['Defense bonus', item.equipmentBonus == null ? null : `+${item.equipmentBonus}`],
     ['Nonproficient Defense bonus', item.nonproficientBonus == null ? null : `+${item.nonproficientBonus}`],
     ['Maximum Dexterity bonus', item.maxDexBonus],
-    ['Armor check penalty', item.armorPenalty],
+    [item.category === 'powered' ? 'Proficient armor check penalty' : 'Armor check penalty', item.armorPenalty],
+    ['Without powered armor proficiency', item.category === 'powered'
+      ? 'No Strength bonus. Apply −4 to Strength and Dexterity, and a flat −4 penalty to attacks and movement-related skill checks. See FALLOUT-35, Fallout d20 Rules.pdf, pp. 17, 75.'
+      : null],
     ['Speed', item.speedFeet == null ? null : `${item.speedFeet} ft`],
     ['Damage reduction', item.dr],
     ['Effect', item.effect],
     ['Duration', item.durationMinutes != null ? `${item.durationMinutes} minutes` : null],
     ['Addiction chance', item.addictionChancePercent != null ? `${item.addictionChancePercent}%` : null],
+    ['Chem family', item.families?.join(', ') || item.family],
+    ['Reuse interval', item.reuseIntervalHours != null ? `${item.reuseIntervalHours} hours` : null],
     ['Withdrawal', item.withdrawal],
+    ['Crash', item.crash?.description],
+    ['Repeat use', item.repeatUse],
     ['Stock sources', item.stockSources?.join(', ')],
   ]
   if (item.recipe) {
@@ -66,15 +55,29 @@ export function EquipmentDetails({ item }) {
     details.push(['Crafting', `DC ${item.recipe.craftDc} · ${item.recipe.setup}`])
   }
 
+  return details.filter(([, value]) => value != null && value !== '')
+}
+
+export function EquipmentDetails({ item }) {
   return (
     <>
+      {item.description && <p>{item.description}</p>}
+      {item.conditionAction === 'tracking-only' && <p>Use removes one dose. Resolve its effects manually.</p>}
+      {item.entries && <ReferenceText item={item} />}
       <dl className="breakdown">
-        {details.filter(([, value]) => value != null && value !== '').map(([label, value]) => (
+        {equipmentFields(item).map(([label, value]) => (
           <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
         ))}
       </dl>
       {item.source && (
-        <p className="source">{item.source.file} · PDF p. {item.source.pdfPages?.join(', ')}</p>
+        <p className="source">
+          {item.source.file}
+          {item.source.pdfPages?.length > 0 && ` · PDF p${item.source.pdfPages.length > 1 ? 'p' : ''}. ${item.source.pdfPages.join(', ')}`}
+          {item.source.section && <><br />{item.source.section}</>}
+        </p>
+      )}
+      {item.recipe?.source?.pdfPages?.length > 0 && (
+        <p className="source">Recipe · {item.recipe.source.file} · PDF p. {item.recipe.source.pdfPages.join(', ')}</p>
       )}
     </>
   )
@@ -83,26 +86,8 @@ export function EquipmentDetails({ item }) {
 export function EquipmentCatalog({ catalog, onAdd }) {
   const [query, setQuery] = useState('')
   const [selectedId, setSelectedId] = useState('')
-  const [feedback, setFeedback] = useState('')
-  const items = catalog.items.filter(item => equipmentName(item).toLowerCase().includes(query.trim().toLowerCase()))
+  const items = catalog.items.filter(item => item.stockUnit !== 'reference' && equipmentName(item).toLowerCase().includes(query.trim().toLowerCase()))
   const selected = items.find(item => item.id === selectedId)
-
-  function add(event) {
-    event.preventDefault()
-    if (!selected) return
-
-    const result = onAdd({
-      catalogId: selected.id,
-      name: equipmentName(selected),
-      quantity: selected.magazineCapacity != null ? 1 : Number(new FormData(event.currentTarget).get('quantity')),
-      stockUnit: selected.stockUnit,
-      weight: selected.weightLb == null ? undefined : `${selected.weightLb} lb`,
-      capacity: selected.magazineCapacity,
-      ammunition: selected.ammunition,
-    })
-    setFeedback(result.message || (result.ok ? `Added ${equipmentName(selected)}.` : 'Could not add item.'))
-    if (result.ok) event.currentTarget.reset()
-  }
 
   return (
     <Disclosure label="Equipment catalog">
@@ -138,22 +123,92 @@ export function EquipmentCatalog({ catalog, onAdd }) {
             <>
               <h3>{equipmentName(selected)}</h3>
               <EquipmentDetails item={selected} />
-              <form key={selected.id} className="gear-form" onSubmit={add}>
-                {selected.magazineCapacity == null && (
-                  <div className="gear-fields">
-                    <label>
-                      {selected.stockUnit === 'finished-dose' ? 'Finished doses' : 'Quantity'}
-                      <input name="quantity" type="number" min="1" step="1" defaultValue="1" required />
-                    </label>
-                  </div>
-                )}
-                <button type="submit">Add catalog item</button>
-              </form>
+              <AddEquipment selected={selected} key={selected.id} onAdd={onAdd} />
             </>
           )}
         </>
       ) : <p role="status">No equipment is published.</p>)}
-      <p className="status" role="status">{feedback}</p>
     </Disclosure>
+  )
+}
+
+function AddEquipment({ selected, onAdd, onNavigate }) {
+  const [feedback, setFeedback] = useState('')
+
+  if (selected.stockUnit === 'reference') return null
+
+  function add(event) {
+    event.preventDefault()
+
+    const result = onAdd({
+      catalogId: selected.id,
+      name: equipmentName(selected),
+      quantity: selected.magazineCapacity != null ? 1 : Number(new FormData(event.currentTarget).get('quantity')),
+      stockUnit: selected.stockUnit,
+      weight: selected.weightLb == null ? undefined : `${selected.weightLb} lb`,
+      capacity: selected.magazineCapacity,
+      ammunition: selected.ammunition,
+    })
+    setFeedback(result.message || (result.ok ? `Added ${equipmentName(selected)} to Gear.` : 'Could not add item.'))
+    if (result.ok) event.currentTarget.reset()
+  }
+
+  return (
+    <form className="gear-form" onSubmit={add}>
+      {selected.magazineCapacity == null && (
+        <div className="gear-fields">
+          <label>
+            {selected.stockUnit === 'finished-dose' ? 'Finished doses' : selected.packQuantity > 1 ? 'Packs' : 'Quantity'}
+            <input name="quantity" type="number" min="1" step="1" defaultValue="1" required />
+          </label>
+        </div>
+      )}
+      <button type="submit">{onNavigate ? 'Add to Gear' : 'Add catalog item'}</button>
+      {onNavigate && <button type="button" onClick={() => onNavigate('gear')}>View Gear</button>}
+      <p className="status" role="status">{feedback}</p>
+    </form>
+  )
+}
+
+const category = item => item.kind[0].toUpperCase() + item.kind.slice(1)
+const filters = [
+  { label: 'Category', value: category },
+  { label: 'Gear', value: item => item.stockUnit === 'reference' ? 'Reference only' : 'Can add' },
+  { label: 'Progress Level', value: item => item.progressLevel != null ? `PL ${item.progressLevel}` : '' },
+]
+
+function equipmentSubtitle(item) {
+  const summary = [category(item)]
+  if (item.kind === 'armor') summary.push(item.category, `Defense +${item.equipmentBonus}`, `DR ${item.dr}`)
+  if (item.kind === 'chem') summary.push('Finished dose')
+  if (item.damage) summary.push(item.damage)
+  if (item.packQuantity > 1) summary.push(`Pack of ${item.packQuantity}`)
+  if (item.ammunition) summary.push(item.ammunition)
+  if (item.progressLevel != null) summary.push(`PL ${item.progressLevel}`)
+  if (item.stockUnit === 'reference') summary.push('Reference only')
+  return summary.join(' · ')
+}
+
+function searchText(item) {
+  return [item.source?.file, item.description, ...equipmentFields(item).map(([, value]) => value)].join(' ')
+}
+
+function gearHint(item) {
+  if (item.stockUnit === 'reference') return 'Reference only · Check campaign access with the GM'
+  if (item.stockUnit === 'finished-dose') return item.conditionAction === 'tracking-only'
+    ? 'Finished doses · Resolve effects manually' : 'Finished doses only'
+  if (item.stockUnit === 'item') return 'Inventory only · Resolve special rules manually'
+  return item.magazineCapacity != null ? 'One unloaded item per row' : 'Equip separately in Gear'
+}
+
+export function Catalog({ equipment, onAddInventory, onNavigate, character }) {
+  return (
+    <CatalogBrowser catalog={equipment.catalog} title="Equipment catalog" noun="equipment"
+      filters={filters} name={equipmentName} subtitle={equipmentSubtitle} searchText={searchText}
+      detail={item => <>
+        <p className="status">{category(item)} · {character.name} · {gearHint(item)}</p>
+        <AddEquipment selected={item} onAdd={onAddInventory} onNavigate={onNavigate} />
+        <EquipmentDetails item={item} />
+      </>} />
   )
 }

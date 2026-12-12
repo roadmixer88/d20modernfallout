@@ -22,7 +22,7 @@ export function prepareInventoryRow(fields, existing) {
     if (typeof fields[key] === 'string') row[key] = fields[key].trim()
   }
   if (!existing && typeof fields.catalogId === 'string' && fields.catalogId) row.catalogId = fields.catalogId
-  if (!existing && row.catalogId && ['finished-dose', 'weapon', 'armor', 'consumable'].includes(fields.stockUnit)) {
+  if (!existing && row.catalogId && ['finished-dose', 'weapon', 'armor', 'consumable', 'item'].includes(fields.stockUnit)) {
     row.stockUnit = fields.stockUnit
   }
   if (!existing && (row.catalogId || capacity !== undefined) && typeof fields.ammunition === 'string') {
@@ -45,10 +45,33 @@ export function prepareInventoryRow(fields, existing) {
   return { row }
 }
 
+// A dose stack belongs to one formulation. Never merge by display name.
+export function combineDoses(rows) {
+  const inventory = []
+  const stacks = new Map()
+  for (const row of rows) {
+    if (row.stockUnit !== 'finished-dose' || !row.catalogId || row.capacity != null || row.stockType) {
+      inventory.push(row)
+      continue
+    }
+    const index = stacks.get(row.catalogId)
+    if (index === undefined) {
+      stacks.set(row.catalogId, inventory.length)
+      inventory.push(row)
+      continue
+    }
+    const existing = inventory[index]
+    const quantity = existing.quantity + row.quantity
+    if (!Number.isSafeInteger(quantity)) return null
+    inventory[index] = { ...existing, quantity }
+  }
+  return inventory
+}
+
 export function restoreInventory(saved, fallback) {
   const rows = Array.isArray(saved) ? saved : fallback
   const ids = new Set()
-  return rows.flatMap((entry, index) => {
+  const restored = rows.flatMap((entry, index) => {
     if (!entry || typeof entry !== 'object') return []
     const { row } = prepareInventoryRow(entry)
     if (!row) return []
@@ -57,6 +80,7 @@ export function restoreInventory(saved, fallback) {
     ids.add(id)
     return [{ ...row, id, ...(typeof entry.equipment === 'string' && { equipment: entry.equipment }) }]
   })
+  return combineDoses(restored) ?? restored
 }
 
 export function carriedWeight(inventory) {

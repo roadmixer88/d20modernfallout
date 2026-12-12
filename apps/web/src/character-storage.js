@@ -58,18 +58,19 @@ function createdSave(storage) {
 }
 
 export function savedCharacters(storage) {
-  return createdSave(storage).characters
+  return createdSave(storage).characters.map(restoreCreatedCharacter)
+}
+
+function restoreCreatedCharacter(created) {
+  const inventory = restoreInventory(created.inventory, [])
+  return { ...created, inventory, carriedWeight: carriedWeight(inventory),
+    skillModifiers: restoreSkillModifiers(created.skillModifiers) }
 }
 
 export function loadCharacter(storage) {
   const { activeId, characters } = createdSave(storage)
   const created = characters.find(record => record.id === activeId)
-  if (created) {
-    created.inventory = restoreInventory(created.inventory, [])
-    created.carriedWeight = carriedWeight(created.inventory)
-    created.skillModifiers = restoreSkillModifiers(created.skillModifiers)
-    return created
-  }
+  if (created) return restoreCreatedCharacter(created)
   const character = structuredClone(sampleCharacter)
   character.skillModifiers = {}
   let inventory
@@ -100,7 +101,7 @@ export function saveCharacter(storage, character) {
   if (!storage) return 'Saved for this session. Browser storage is unavailable.'
   try {
     if (character.created) {
-      const roster = savedCharacters(storage)
+      const roster = createdSave(storage).characters
       const index = roster.findIndex(record => record.id === character.id)
       if (index === -1) roster.push(character)
       else roster[index] = character

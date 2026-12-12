@@ -31,3 +31,16 @@ test('restores valid saved fields and falls back safely when storage fails', () 
     'Saved for this session. Browser storage is unavailable.',
   )
 })
+
+test('restores matching doses as one row, keeping the original ID, variants and ingredients separate', () => {
+  const dose = { name: 'Voodoo', stockUnit: 'finished-dose', catalogId: 'drugs.drug.voodoo' }
+  const inventory = [
+    { ...dose, id: 'first', quantity: 0 },
+    { ...dose, id: 'later', quantity: 2 },
+    { ...dose, id: 'last', quantity: 3 },
+    { ...dose, id: 'plus', name: 'Voodoo Plus', catalogId: 'drugs.drug.voodoo-plus', quantity: 1 },
+    { id: 'other', name: 'Voodoo', stockType: 'ingredient', quantity: 7 },
+  ]
+  const storage = { getItem: () => JSON.stringify({ inventory }) }
+  expect(loadCharacter(storage).inventory).toEqual([{ ...inventory[0], quantity: 5 }, ...inventory.slice(3)])
+})

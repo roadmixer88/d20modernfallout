@@ -5,7 +5,7 @@ import { changeValue, click, render } from '../test-dom.js'
 import { sections } from '../sample.js'
 import { SectionNav } from './section-nav.jsx'
 
-test('offers all six sections on desktop and mobile and exposes the active section', () => {
+test('offers all sections on desktop and mobile and exposes the active section', () => {
   const onNavigate = vi.fn()
   const nav = render(<SectionNav active="skills" onNavigate={onNavigate} />)
   const buttons = [...nav.querySelectorAll('button')]
