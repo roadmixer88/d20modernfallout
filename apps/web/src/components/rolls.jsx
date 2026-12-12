@@ -1,4 +1,4 @@
-import React, { useId } from 'react'
+import React, { useId, useState } from 'react'
 import { checkModifier, diceFormula } from '../../../../packages/rules/dice.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { Breakdown } from './totals.jsx'
@@ -39,16 +39,60 @@ function RollEntry({ entry }) {
   )
 }
 
-export function RollHistory({ entries }) {
-  const latest = entries[0]
+function GeneralRoller({ onRoll }) {
+  const [expression, setExpression] = useState('1d20')
+  const [error, setError] = useState('')
+  const hint = useId()
+
+  function submit(event) {
+    event.preventDefault()
+    if (!diceFormula(expression)) {
+      setError('Enter a dice formula such as 1d20 or 2d6+3. Use 1–100 dice.')
+      return
+    }
+    setError('')
+    const dice = expression.replace(/\s/g, '').toLowerCase()
+    onRoll({ label: dice, dice, rows: [] })
+  }
+
   return (
-    <aside className="panel roll-history" aria-labelledby="roll-history-heading">
-      <h2 id="roll-history-heading">Roll history</h2>
-      {latest ? (
-        <ol className="roll-list">
-          {entries.map(entry => <RollEntry key={entry.id} entry={entry} />)}
-        </ol>
-      ) : <p>No rolls yet.</p>}
+    <form className="general-roller" onSubmit={submit}>
+      <label htmlFor={hint + '-dice'}>Dice formula</label>
+      <div className="general-roller-controls">
+        <input id={hint + '-dice'} value={expression} autoComplete="off" spellCheck={false}
+          aria-describedby={hint} aria-invalid={error ? true : undefined}
+          onChange={event => { setExpression(event.target.value); setError('') }} />
+        <button type="submit" className="roll-button">Roll</button>
+      </div>
+      <p className="status" id={hint} role={error ? 'alert' : undefined}>{error || 'Example: 2d6+3'}</p>
+    </form>
+  )
+}
+
+export function RollHistory({ entries, onRoll }) {
+  const latest = entries[0]
+  const [expanded, setExpanded] = useState(true)
+  const body = useId()
+  return (
+    <aside className={`panel roll-history${expanded ? '' : ' roll-history-collapsed'}`} aria-labelledby="roll-history-heading">
+      <div className="roll-history-header">
+        <h2 id="roll-history-heading">Roll history</h2>
+        <button type="button" aria-controls={body} aria-expanded={expanded}
+          aria-label={expanded ? 'Collapse roll history' : 'Expand roll history'}
+          title={expanded ? 'Collapse roll history' : 'Expand roll history'}
+          onClick={() => setExpanded(value => !value)}>
+          <span aria-hidden="true">{expanded ? '−' : '+'}</span>
+        </button>
+      </div>
+      <div id={body} hidden={!expanded}>
+        {onRoll && <GeneralRoller onRoll={onRoll} />}
+        {latest ? (
+          <ol className="roll-list">
+            {entries.map(entry => <RollEntry key={entry.id} entry={entry} />)}
+          </ol>
+        ) : <p className="roll-empty">No rolls yet.</p>}
+      </div>
+      {!expanded && latest && <p className="roll-latest" aria-hidden="true" title={latest.label}>{latest.result}</p>}
       <p className="sr-only" role="status">
         {latest && `Roll ${entries.length}, ${latest.label}, result ${latest.result}.`}
       </p>

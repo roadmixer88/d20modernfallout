@@ -1,7 +1,8 @@
 import React, { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
 import { CharacterHeader } from '../components/character-header.jsx'
 import { RollHistory } from '../components/rolls.jsx'
-import { rollDice } from '../../../../packages/rules/dice.js'
+import { checkModifier, rollDice } from '../../../../packages/rules/dice.js'
+import { conditionHitPointAdjustment } from '../../../../packages/rules/ability-check.js'
 import { SectionNav } from '../components/section-nav.jsx'
 import { Campaign } from '../views/campaign.jsx'
 import { Combat } from '../views/combat.jsx'
@@ -12,6 +13,7 @@ import { applyCharacterEdit, browserStorage, loadCharacter, saveCharacter, saved
 import { carriedWeight, prepareInventoryRow } from '../character-inventory.js'
 import { fetchEquipmentCatalog } from '../equipment-catalog.js'
 import { equipmentLoadout, equipmentSelection } from '../equipment.js'
+import { consumableProfile, consumableProfiles, createCondition } from '../consumables.js'
 import { useEquipmentCatalog } from '../views/equipment-catalog.jsx'
 import { CharacterCreation } from './character-creation.jsx'
 
@@ -42,6 +44,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     item.catalogId && item.stockUnit !== 'finished-dose')
   const catalog = useEquipmentCatalog(needsCatalog && !creating ? loadCatalog : undefined)
   const equipment = equipmentLoadout(character, catalog.items)
+  const consumables = consumableProfiles(catalog.items)
 
   useLayoutEffect(() => {
     if (creating || !location.target || !sheet.current) return
@@ -78,6 +81,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
       next.set(character.id, [entry, ...(previous.get(character.id) ?? [])])
       return next
     })
+    return entry.result
   }
 
   function edit(key, rawValue) {
@@ -93,12 +97,79 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     }
   }
 
-  function saveInventory(inventory) {
-    const updated = { ...character, inventory, carriedWeight: carriedWeight(inventory),
+  function saveInventory(inventory, changes = {}) {
+    const updated = { ...character, ...changes, inventory, carriedWeight: carriedWeight(inventory),
       equipped: equipmentSelection(character, inventory) }
     setCharacter(updated)
     const message = saveCharacter(storage, updated)
     return { ok: true, message: message === 'Saved.' ? undefined : message }
+  }
+
+  function saveConditions(conditions) {
+    const updated = { ...character, conditions }
+    setCharacter(updated)
+    const message = saveCharacter(storage, updated)
+    return { ok: true, message: message === 'Saved.' ? undefined : message }
+  }
+
+  function dismissCondition(id) {
+    return saveConditions((character.conditions ?? []).filter(condition => condition?.id !== id))
+  }
+
+  function addWithdrawal(sourceId) {
+    const profile = consumables.find(profile => profile.id === sourceId)
+    if (!profile?.withdrawal || /^none\.?$/i.test(profile.withdrawal)) return { ok: false, message: 'Choose a chem with a withdrawal effect.' }
+    const current = character.conditions ?? []
+    if (current.some(condition => condition?.sourceId === sourceId && condition.kind === 'withdrawal')) {
+      return { ok: false, message: 'That withdrawal is already tracked.' }
+    }
+    return saveConditions([...current, createCondition(profile, 'withdrawal')])
+  }
+
+  function useConsumable(id, recoveryId) {
+    const item = character.inventory.find(item => item.id === id)
+    const profile = item && consumableProfile(item, consumables)
+    if (!profile || !item.quantity) return { ok: false, message: 'No units of this consumable are available.' }
+    if (profile.kind === 'chem' && character.specialAbilities?.some(({ name }) => name === 'Rabid')) {
+      return { ok: false, message: 'Chems have no effect on this character because of Rabid.' }
+    }
+    const current = character.conditions ?? []
+    const recovery = profile.conditionAction === 'recover'
+      ? current.find(condition => condition?.id === recoveryId && condition.kind === 'withdrawal')
+      : undefined
+    if (profile.conditionAction === 'recover' && !recovery) {
+      return { ok: false, message: 'Choose the tracked withdrawal to treat.' }
+    }
+
+    const condition = profile.conditionAction === 'tracking-only' ? null : recovery
+      ? { ...createCondition(profile, 'recovery'), name: `Recovered from ${recovery.name.replace(/ withdrawal$/, '')}`,
+          sourceId: recovery.sourceId, description: profile.effect, effects: [] }
+      : createCondition(profile)
+    const conditions = current.filter(existing => existing && existing.id !== recovery?.id && (
+      !condition || existing.sourceId !== profile.id || existing.kind === 'recovery'
+    ))
+    if (condition && (!recovery || !conditions.some(existing => existing.kind === 'recovery' && existing.sourceId === recovery.sourceId))) {
+      conditions.push(condition)
+    }
+
+    let hp = character.hp
+    let healing = 0
+    for (const effect of profile.instantEffects ?? []) {
+      if (effect.op !== 'add' || effect.target !== 'hp.current') continue
+      healing += effect.value?.op === 'roll'
+        ? (recordRoll({ label: `${profile.name} healing`, dice: effect.value.args[0], rows: [] }) ?? 0)
+        : (Number.isSafeInteger(effect.value) ? effect.value : 0)
+    }
+    if (healing) {
+      const recorded = checkModifier(character.play.find(([label]) => label === 'Max HP')?.[1])
+      const max = recorded === null ? null : Math.max(character.level ?? 1,
+        recorded + conditionHitPointAdjustment({ ...character, conditions }))
+      hp = max === null ? hp + healing : hp + Math.min(healing, Math.max(0, max - hp))
+    }
+    const result = saveInventory(character.inventory.map(row => row.id === id
+      ? { ...row, quantity: row.quantity - 1 }
+      : row), { conditions, hp })
+    return { ...result, message: result.message ?? (healing ? `Restored ${hp - character.hp} HP.` : undefined) }
   }
 
   function toggleEquipment(id, kind) {
@@ -171,7 +242,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
       </div>
       <SectionNav active={location.section} onNavigate={navigate} />
       <div className="sheet-content">
-        <RollHistory entries={rolls.get(character.id) ?? []} />
+        <RollHistory entries={rolls.get(character.id) ?? []} onRoll={recordRoll} />
         <main>
           <Suspense fallback={<p className="panel" role="status">Loading skills…</p>}>
             <View character={character} onNavigate={navigate} onEdit={edit} onPreviewSearch={searchFromPreview}
@@ -179,6 +250,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
               loadCatalog={loadCatalog} onAddInventory={addInventory}
               onEditInventory={editInventory} onRemoveInventory={removeInventory} onSaveSkillModifiers={saveSkillModifiers}
               equipment={{ ...equipment, catalog }} activeArmor={equipment.activeArmor} onToggleEquipment={toggleEquipment}
+              consumables={consumables} onUseConsumable={useConsumable} onAddWithdrawal={addWithdrawal} onDismissCondition={dismissCondition}
               onRoll={recordRoll} />
           </Suspense>
         </main>

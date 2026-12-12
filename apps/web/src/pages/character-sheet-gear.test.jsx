@@ -38,6 +38,11 @@ function savedInventory() {
   return JSON.parse(localStorage.getItem(storageKey)).inventory
 }
 
+function defenseRow(sheet) {
+  return [...sheet.querySelectorAll('.overview-row')].find(row =>
+    [...row.querySelectorAll('.overview-row-summary span')].some(label => label.textContent === 'Defense'))
+}
+
 function openGear(sheet) {
   click(button(sheet.querySelector('.tabs'), 'Gear'))
 }
@@ -174,12 +179,12 @@ test('equips armor and weapons, updates Defense and roll actions, and restores t
     if (label === 'Skills') await act(async () => { await import('../views/skills.jsx') })
   }
   const named = label => sheet.querySelector(`[aria-label="${label}"]`)
-  const defense = () => disclosure(sheet, 'Defense').querySelector('strong').textContent
+  const defense = () => defenseRow(sheet).querySelector('strong').textContent
   expect(defense()).toBe('15')
 
   await go('Gear')
-  expect([...sheet.querySelectorAll('main h3')].slice(0, 3).map(node => node.textContent))
-    .toEqual(['Weapons', 'Armor', 'Inventory'])
+  expect([...sheet.querySelectorAll('main h3')].slice(0, 4).map(node => node.textContent))
+    .toEqual(['Weapons', 'Armor', 'Consumables', 'Inventory'])
   click(named('Unequip Club'))
   const picker = await openCatalog(sheet)
   changeValue(field(picker, 'Catalog item'), armor.id)
@@ -190,7 +195,7 @@ test('equips armor and weapons, updates Defense and roll actions, and restores t
 
   await go('Overview')
   expect(defense()).toBe('16')
-  expect(disclosure(sheet, 'Defense').textContent).toContain('Equipment bonus (Combat Armor, nonproficient)+2')
+  expect(defenseRow(sheet).textContent).toContain('Equipment bonus (Combat Armor, nonproficient)+2')
   await go('Skills')
   click(named('Roll Tumble'))
   expect(sheet.querySelector('.roll-entry').textContent).toContain('Combat Armor')
@@ -216,4 +221,62 @@ test('equips armor and weapons, updates Defense and roll actions, and restores t
   expect(defense()).toBe('14')
   await go('Combat')
   expect(named('Roll Club attack')).toBeNull()
+})
+
+test('uses consumables and tracks, suppresses, treats and dismisses withdrawal conditions', async () => {
+  const fixer = catalog.find(item => item.name === 'Fixer')
+  const addictol = catalog.find(item => item.name === 'Addictol')
+  const inventory = [
+    ...[berryMentats, fixer, addictol].map(({ id, name }) => ({ id, name, catalogId: id, stockUnit: 'finished-dose', quantity: 1 })),
+    { id: 'first-aid', name: 'Stimpack', quantity: 1 },
+  ]
+  localStorage.setItem(storageKey, JSON.stringify({ hp: 12, inventory }))
+  const sheet = render(<CharacterSheet key="supplied" loadCatalog={async () => []} />)
+  const go = async label => act(async () => button(sheet.querySelector('.tabs'), label).click())
+  const conditions = () => sheet.querySelector('.conditions')
+  const defense = () => defenseRow(sheet).querySelector('strong').textContent
+  const use = label => click(sheet.querySelector(`[aria-label="Use ${label}"]`))
+  const dismiss = label => click(sheet.querySelector(`[aria-label="Dismiss ${label}"]`))
+  await go('Gear')
+  use('Berry Mentats')
+  expect(savedInventory().find(item => item.id === berryMentats.id).quantity).toBe(0)
+  expect(sheet.querySelector('[aria-label="Use Berry Mentats"]').disabled).toBe(true)
+  const random = vi.spyOn(Math, 'random').mockReturnValue(0)
+  try {
+    use('Stimpack')
+  } finally {
+    random.mockRestore()
+  }
+  const withdrawal = disclosure(sheet, 'Track withdrawal')
+  click(withdrawal.querySelector('summary'))
+  changeValue(field(withdrawal, 'Chem'), medX.id)
+  click(button(withdrawal, 'Add withdrawal'))
+
+  await go('Overview')
+  expect(conditions().textContent).toContain('Berry Mentats')
+  expect(conditions().textContent).toContain('Med-X withdrawal')
+  expect(sheet.querySelector('#edit-hp').value).toBe('14')
+  expect(defense()).toBe('13')
+  await go('Gear')
+  use('Fixer')
+  await go('Overview')
+  expect(defense()).toBe('14')
+  expect(conditions().textContent).toContain('Suppressed')
+
+  render(<CharacterSheet key="continued" loadCatalog={async () => []} />)
+  expect(defense()).toBe('14')
+  dismiss('Fixer')
+  expect(defense()).toBe('13')
+  await go('Gear')
+  const treatment = disclosure(sheet, 'Addictol')
+  click(treatment.querySelector('summary'))
+  const target = field(treatment, 'Withdrawal to treat')
+  changeValue(target, target.options[1].value)
+  click(button(treatment, 'Use Addictol'))
+  await go('Overview')
+  expect(defense()).toBe('14')
+  expect(conditions().textContent).toContain('Recovered from Med-X')
+  dismiss('Berry Mentats')
+  expect(conditions().textContent).not.toContain('Berry Mentats')
+  expect(sheet.querySelector('#edit-hp').value).toBe('14')
 })

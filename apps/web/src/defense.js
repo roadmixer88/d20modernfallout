@@ -1,5 +1,6 @@
 import { basicClasses, startingSpecies, startingTraits } from '../../../packages/compendium/character-creation.js'
 import { getAbilityCheck } from '../../../packages/rules/ability-check.js'
+import { conditionRows } from '../../../packages/rules/conditions.js'
 import { checkModifier } from '../../../packages/rules/dice.js'
 import { signedModifier } from '../../../packages/rules/skill-check.js'
 
@@ -65,12 +66,13 @@ export function defenseTotal(character, stat, activeArmor) {
 
   const dexterity = getAbilityCheck(character, 'DEX', activeArmor)
   rows.push(...dexterity.rows.slice(1))
+  rows.push(...conditionRows(character, ['defense.total']))
   const cap = checkModifier(activeArmor?.maxDexBonus)
   if (cap !== null && dexterity.modifier !== null && dexterity.modifier > cap) {
     rows.push([`Maximum Dexterity bonus (${activeArmor.name})`, cap - dexterity.modifier])
   }
   const effective = rows.reduce((sum, [, amount]) => sum + (checkModifier(amount) ?? 0), 0)
-  return [label, effective, rows.map(([name, amount, id]) => [
-    name, name === 'Base' || checkModifier(amount) === null ? amount : signedModifier(checkModifier(amount)), id,
+  return [label, effective, rows.map(([name, amount, id], index) => [
+    name, name === 'Base' || checkModifier(amount) === null ? amount : signedModifier(checkModifier(amount)), id ?? index,
   ])]
 }

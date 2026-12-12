@@ -1,5 +1,6 @@
 import { abilityModifier } from './character-creation.js'
 import { checkModifier } from './dice.js'
+import { conditionRows } from './conditions.js'
 
 export function getAbilityCheck(character, key, activeArmor) {
   const ability = character.abilities?.find(ability => ability.key === key)
@@ -13,11 +14,27 @@ export function getAbilityCheck(character, key, activeArmor) {
   const armorAdjustment = Number.isSafeInteger(score) && scoreAdjustment
     ? abilityModifier(score + scoreAdjustment) - abilityModifier(score)
     : 0
-  const modifier = temporaryModifier === null ? null : temporaryModifier + armorAdjustment
-  const adjustment = base === null || modifier === null ? null : modifier - base
   const name = ability?.name ?? key
   const rows = [[`${name} modifier`, base ?? temporaryModifier]]
   if (base !== null && temporaryModifier !== base) rows.push([`Temporary ${name} score`, temporaryModifier - base])
   if (armorAdjustment) rows.push([`${activeArmor.name} (${name} score)`, armorAdjustment])
-  return { base, modifier, adjustment, armorAdjustment, rows }
+  let effectiveScore = Number.isSafeInteger(score) ? score + scoreAdjustment : null
+  const scoreEffects = conditionRows(character, [`ability.${name.toLowerCase()}.score`])
+  let conditionAdjustment = 0
+  if (effectiveScore !== null) {
+    for (const [source, amount] of scoreEffects) {
+      const delta = abilityModifier(effectiveScore + amount) - abilityModifier(effectiveScore)
+      effectiveScore += amount
+      conditionAdjustment += delta
+      rows.push([`${source} (${name} score)`, delta])
+    }
+  }
+  const modifier = temporaryModifier === null ? null : temporaryModifier + armorAdjustment + conditionAdjustment
+  const adjustment = base === null || modifier === null ? null : modifier - base
+  return { base, modifier, adjustment, armorAdjustment, conditionAdjustment, effectiveScore, rows }
+}
+
+export function conditionHitPointAdjustment(character) {
+  const { conditionAdjustment } = getAbilityCheck(character, 'CON')
+  return conditionAdjustment * (character.level ?? 1)
 }

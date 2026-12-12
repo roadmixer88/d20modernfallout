@@ -4,6 +4,7 @@ import { RollButton } from '../components/rolls.jsx'
 import { Breakdown, Total } from '../components/totals.jsx'
 import { startingSpecies } from '../../../../packages/compendium/character-creation.js'
 import { getAbilityCheck } from '../../../../packages/rules/ability-check.js'
+import { conditionRows, d20ConditionRows } from '../../../../packages/rules/conditions.js'
 import { checkModifier } from '../../../../packages/rules/dice.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { equipmentLoadout } from '../equipment.js'
@@ -31,7 +32,9 @@ function attackCheck(character, species, activeArmor, type, recorded, recordedRo
   rows.push(...ability.rows.slice(1))
   const armorPenalty = activeArmor?.attackPenalty ?? 0
   if (armorPenalty) rows.push([`Armor attack penalty (${activeArmor.name})`, armorPenalty])
-  return { modifier: base + (ability.adjustment ?? 0) + armorPenalty, rows }
+  const conditions = d20ConditionRows(character, ['attack.roll'])
+  rows.push(...conditions)
+  return { modifier: base + (ability.adjustment ?? 0) + armorPenalty + conditions.reduce((sum, [, amount]) => sum + amount, 0), rows }
 }
 
 function liveCombatStat(stat, attack) {
@@ -91,6 +94,9 @@ function damageCheck(character, activeArmor, weapon, type) {
     rows.push(['Heavy Handed', 2])
     if (modifier !== null) modifier += 2
   }
+  const conditions = conditionRows(character, ['roll.all', 'damage.roll'])
+  rows.push(...conditions)
+  if (modifier !== null) modifier += conditions.reduce((sum, [, amount]) => sum + amount, 0)
   return { modifier, rows }
 }
 

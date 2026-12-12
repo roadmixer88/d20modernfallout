@@ -5,6 +5,11 @@ import { changeValue, click, render } from '../test-dom.js'
 import { sampleCharacter } from '../sample.js'
 import { Overview } from './overview.jsx'
 
+function statRow(sheet, label) {
+  return [...sheet.querySelectorAll('.overview-row-summary')].find(node =>
+    [...node.querySelectorAll('span')].some(span => span.textContent === label))
+}
+
 test('puts play stats before previews, shows temporary score controls and links to full sections', () => {
   const onNavigate = vi.fn()
   const onPreviewSearch = vi.fn()
@@ -14,7 +19,11 @@ test('puts play stats before previews, shows temporary score controls and links 
   expect(mainPanel.nextElementSibling.tagName).toBe('ASIDE')
   expect(mainPanel.querySelector('#edit-hp').value).toBe('18')
   expect(mainPanel.querySelectorAll('[id^="edit-temporary-"]')).toHaveLength(6)
-  expect(mainPanel.querySelector('.abilities strong').textContent).toBe('14 (+2) · Temp 16')
+  const strength = statRow(mainPanel, 'Strength (STR)')
+  expect(strength.querySelector('strong').textContent).toBe('16 (+3)')
+  click(strength)
+  expect(strength.parentElement.textContent).toContain('Base score14')
+  expect(strength.parentElement.textContent).toContain('Temporary score16')
   expect(mainPanel.querySelector('#edit-actionPoints').value).toBe('4')
   const previews = sheet.querySelector('aside')
   const links = [...previews.querySelectorAll('.text-button')]
@@ -29,7 +38,7 @@ test('puts play stats before previews, shows temporary score controls and links 
 test('includes temporary scores in ability and saving throw rolls', () => {
   const onRoll = vi.fn()
   const sheet = render(<Overview character={{ ...sampleCharacter, temporary: { STR: 16, CON: 8 } }} onRoll={onRoll} />)
-  expect(sheet.querySelectorAll('.roll-button')).toHaveLength(9)
+  expect(sheet.querySelectorAll('.roll-button')).toHaveLength(10)
   click(sheet.querySelector('[aria-label="Roll Strength"]'))
   click(sheet.querySelector('[aria-label="Roll Fortitude"]'))
   expect(onRoll).toHaveBeenNthCalledWith(1, expect.objectContaining({
@@ -40,12 +49,43 @@ test('includes temporary scores in ability and saving throw rolls', () => {
   }))
 })
 
+test('rolls Initiative with the displayed modifier and records its breakdown', () => {
+  const onRoll = vi.fn()
+  const character = { ...sampleCharacter, temporary: { DEX: 18 }, conditions: [{
+    name: 'On alert', effects: [{ op: 'add', target: 'initiative.check', value: 1 }],
+  }] }
+  const sheet = render(<Overview character={character} onRoll={onRoll} />)
+  expect(statRow(sheet, 'Initiative').querySelector('strong').textContent).toBe('+5')
+  click(sheet.querySelector('[aria-label="Roll Initiative"]'))
+  expect(onRoll).toHaveBeenCalledWith(expect.objectContaining({
+    label: 'Initiative', dice: '1d20', modifier: 5,
+    rows: expect.arrayContaining([
+      ['Dexterity', '+2'], ['Temporary Dexterity score', '+2', 'initiative-0'], ['On alert', '+1', 'initiative-1'],
+    ]),
+  }))
+})
+
+test('expands Initiative even for a saved sheet with only a recorded total', () => {
+  const character = { ...sampleCharacter, play: [['Initiative', '+7']],
+    feats: [{ name: 'Improved Initiative' }] }
+  const sheet = render(<Overview character={character} />)
+  const initiative = statRow(sheet, 'Initiative')
+  expect(initiative.getAttribute('aria-expanded')).toBe('false')
+  click(initiative)
+  const detail = document.getElementById(initiative.getAttribute('aria-controls'))
+  expect(detail.hidden).toBe(false)
+  expect(detail.textContent).toContain('Dexterity+2')
+  expect(detail.textContent).toContain('Improved Initiative+4')
+  expect(detail.textContent).toContain('Other recorded initiative modifiers+1')
+})
+
 test('expands Defense to show recorded equipment, class and the active Dexterity adjustment', () => {
   const sheet = render(<Overview character={{ ...sampleCharacter, temporary: { DEX: 8 } }} />)
-  const defense = [...sheet.querySelectorAll('summary')].find(node => node.querySelector('span').textContent === 'Defense')
+  const defense = statRow(sheet, 'Defense')
   expect(defense.querySelector('strong').textContent).toBe('12')
   click(defense)
-  expect(defense.parentElement.open).toBe(true)
+  expect(defense.getAttribute('aria-expanded')).toBe('true')
+  expect(defense.parentElement.querySelector('.overview-row-detail').hidden).toBe(false)
   expect(defense.parentElement.textContent).toContain('Equipment bonus (Leather jacket)+1')
   expect(defense.parentElement.textContent).toContain('Class bonus (Strong 2)+2')
   expect(defense.parentElement.textContent).toContain('Temporary Dexterity score−3')
@@ -62,7 +102,7 @@ test('explains a previously saved Defense with no breakdown without counting car
     play: [['Defense', 17]],
   }
   const sheet = render(<Overview character={character} />)
-  const defense = sheet.querySelector('.stats summary')
+  const defense = statRow(sheet, 'Defense')
   click(defense)
   const rows = [...defense.parentElement.querySelectorAll('.breakdown div')]
   const modifiers = rows.map(row => Number(row.querySelector('dd').textContent.replace('−', '-')))
@@ -81,7 +121,7 @@ test('replaces the recorded jacket with equipped armor and caps Defense Dexterit
     abilityScorePenalty: -4, attackPenalty: -4, speedFeet: 25,
   }
   const sheet = render(<Overview character={character} activeArmor={activeArmor} onRoll={onRoll} />)
-  const stat = label => [...sheet.querySelectorAll('summary')].find(node => node.querySelector('span').textContent === label)
+  const stat = label => statRow(sheet, label)
   const defense = stat('Defense')
   expect(defense.querySelector('strong').textContent).toBe('14')
   expect(defense.parentElement.textContent).toContain('Equipment bonus (Power Armor, nonproficient)+2')
@@ -102,4 +142,27 @@ test('replaces the recorded jacket with equipped armor and caps Defense Dexterit
   expect(onRoll).toHaveBeenLastCalledWith(expect.objectContaining({ modifier: 4 }))
   render(<Overview character={character} activeArmor={null} />)
   expect(stat('Defense').querySelector('strong').textContent).toBe('16')
+})
+
+test('shows conditions, applies withdrawal modifiers and disables them under Fixer', () => {
+  const onRoll = vi.fn()
+  const onDismissCondition = vi.fn()
+  const withdrawal = { id: 'med-x', name: 'Med-X withdrawal', kind: 'withdrawal', description: '−1 Dexterity and −2 Fortitude.', effects: [
+    { op: 'add', target: 'ability.dexterity.score', value: -1 }, { op: 'add', target: 'save.fortitude', value: -2 },
+  ] }
+  const character = { ...sampleCharacter, conditions: [withdrawal] }
+  const sheet = render(<Overview character={character} onRoll={onRoll} onDismissCondition={onDismissCondition} />)
+  click(sheet.querySelector('[aria-label="Roll Fortitude"]'))
+  expect(onRoll).toHaveBeenLastCalledWith(expect.objectContaining({ modifier: 2, rows: expect.arrayContaining([['Med-X withdrawal', -2]]) }))
+  click(sheet.querySelector('[aria-label="Roll Reflex"]'))
+  expect(onRoll).toHaveBeenLastCalledWith(expect.objectContaining({ modifier: 2 }))
+  click(sheet.querySelector('[aria-label="Dismiss Med-X withdrawal"]'))
+  expect(onDismissCondition).toHaveBeenCalledWith('med-x')
+
+  render(<Overview character={{ ...character, conditions: [withdrawal, {
+    id: 'fixer', name: 'Fixer', action: 'suppress-withdrawal', kind: 'consumable', durationMinutes: 1440, effects: [],
+  }] }} onRoll={onRoll} />)
+  click(sheet.querySelector('[aria-label="Roll Fortitude"]'))
+  expect(onRoll).toHaveBeenLastCalledWith(expect.objectContaining({ modifier: 4 }))
+  expect(sheet.querySelector('.condition-list').textContent).toContain('Suppressed')
 })

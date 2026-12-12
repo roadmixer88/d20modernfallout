@@ -86,6 +86,26 @@ test('combines powered armor score penalties with its movement penalty, includin
   expect(sheet.querySelector('[aria-label="Roll Ride (fast mount or dismount)"]')).toBeNull()
 })
 
+test('applies Chamelion to Hide and keeps Berry Mentats Spot scoped to eligible targets', () => {
+  const onRoll = vi.fn()
+  const character = { ...sampleCharacter, conditions: [
+    { name: 'Chamelion', effects: [{ op: 'add', target: 'skill.hide.check', value: 4, bonusType: 'competence' }] },
+    { name: 'Berry Mentats', effects: [
+      { op: 'add', target: 'ability.intelligence.score', value: 2 },
+      { op: 'add', target: 'skill.check', value: 2, scope: { skill: 'spot', target: 'living creature', maxDistanceFeet: 30, excludesTotalCover: true } },
+    ] },
+  ] }
+  const sheet = render(<Skills character={character} onRoll={onRoll} />)
+  click(sheet.querySelector('[aria-label="Roll Hide"]'))
+  expect(onRoll).toHaveBeenLastCalledWith(expect.objectContaining({ modifier: '+6', rows: expect.arrayContaining([['Chamelion', 4]]) }))
+  click(sheet.querySelector('[aria-label="Roll Search"]'))
+  expect(onRoll).toHaveBeenLastCalledWith(expect.objectContaining({ modifier: '+7' }))
+  click(sheet.querySelector('[aria-label="Roll Spot"]'))
+  expect(onRoll).toHaveBeenLastCalledWith(expect.objectContaining({ modifier: '+0' }))
+  click(sheet.querySelector('[aria-label="Roll Spot (living creature within 30 ft)"]'))
+  expect(onRoll).toHaveBeenLastCalledWith(expect.objectContaining({ modifier: '+2' }))
+})
+
 test('preserves fractional ranks and combines text search with training and armor flags', () => {
   const sheet = render(<Skills character={sampleCharacter} query="  SURVIVAL " />)
   expect(sheet.querySelector('summary strong').textContent).toBe('1.5 ranks · +1')

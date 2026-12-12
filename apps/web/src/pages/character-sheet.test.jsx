@@ -18,6 +18,11 @@ function summary(sheet, label) {
   return [...sheet.querySelectorAll('summary')].find(node => node.querySelector('span').textContent === label)
 }
 
+function overviewRow(sheet, label) {
+  return [...sheet.querySelectorAll('.overview-row-summary')].find(node =>
+    [...node.querySelectorAll('span')].some(span => span.textContent === label))
+}
+
 function save(sheet, id, value) {
   const control = sheet.querySelector(id)
   changeValue(control, value)
@@ -74,16 +79,17 @@ test('opens and focuses an equipped item from Gear and closes it with the summar
 
 test('restores saved HP, temporary scores and notes after remounting', () => {
   const sheet = render(<CharacterSheet key="first" />)
+  click(overviewRow(sheet, 'Current HP'))
   save(sheet, '#edit-hp', '-2')
   expect(sheet.querySelector('#edit-hp').form.querySelector('[role="status"]').textContent).toBe('Saved.')
-  click(summary(sheet, 'Strength (STR)'))
+  click(overviewRow(sheet, 'Strength (STR)'))
   save(sheet, '#edit-temporary-STR', '16')
-  expect(summary(sheet, 'Strength (STR)').textContent).toContain('Temp 16')
+  expect(overviewRow(sheet, 'Strength (STR)').textContent).toContain('16 (+3)')
   click(tab(sheet, 'Campaign & notes'))
   save(sheet, '#edit-notes', '  field notes\n')
   render(<CharacterSheet key="second" />)
   expect(sheet.querySelector('#edit-hp').value).toBe('-2')
-  expect(summary(sheet, 'Strength (STR)').textContent).toContain('Temp 16')
+  expect(overviewRow(sheet, 'Strength (STR)').textContent).toContain('16 (+3)')
   click(tab(sheet, 'Campaign & notes'))
   expect(sheet.querySelector('#edit-notes').value).toBe('  field notes\n')
 })
@@ -94,7 +100,7 @@ test('records ability, save, skill and weapon rolls with their modifier breakdow
     .find(button => pattern.test(button.getAttribute('aria-label')))
   const entries = () => [...sheet.querySelectorAll('.roll-entry')]
   expect(sheet.querySelector('.roll-history').textContent).toContain('No rolls yet.')
-  click(summary(sheet, 'Strength (STR)'))
+  click(overviewRow(sheet, 'Strength (STR)'))
   save(sheet, '#edit-temporary-STR', '16')
   const random = vi.spyOn(Math, 'random').mockReturnValue(0.5)
   try {
@@ -115,6 +121,38 @@ test('records ability, save, skill and weapon rolls with their modifier breakdow
     expect(entries()).toHaveLength(5)
     click(entries()[0].querySelector('summary'))
     expect(entries()[0].querySelector('details').open).toBe(true)
+  } finally {
+    random.mockRestore()
+  }
+})
+
+test('rolls a general formula and keeps recording when history is collapsed', () => {
+  const sheet = render(<CharacterSheet />)
+  const history = sheet.querySelector('.roll-history')
+  const toggle = history.querySelector('[aria-expanded]')
+  const body = document.getElementById(toggle.getAttribute('aria-controls'))
+  const formula = history.querySelector('input')
+  const submit = history.querySelector('[type="submit"]')
+  changeValue(formula, 'd0')
+  click(submit)
+  expect(history.querySelector('[role="alert"]').textContent).toContain('Enter a dice formula')
+  expect(history.querySelectorAll('.roll-entry')).toHaveLength(0)
+
+  const random = vi.spyOn(Math, 'random').mockReturnValue(0.5)
+  try {
+    changeValue(formula, '2d6 + 3')
+    click(submit)
+    expect(history.querySelector('.roll-entry strong').textContent).toBe('11')
+    expect(history.querySelector('.roll-breakdown').textContent).toContain('Formula modifier+3')
+    click(toggle)
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+    expect(body.hidden).toBe(true)
+    click(sheet.querySelector('[aria-label="Roll Strength"]'))
+    expect(history.querySelector('[role="status"]').textContent).toContain('Strength')
+    click(toggle)
+    expect(body.hidden).toBe(false)
+    expect(history.querySelectorAll('.roll-entry')).toHaveLength(2)
+    expect(formula.value).toBe('2d6 + 3')
   } finally {
     random.mockRestore()
   }

@@ -6,6 +6,7 @@ import { SkillModifiers } from './skill-modifiers.jsx'
 import { characterSkills, skillAbilityChecks } from '../../../../packages/compendium/skills.js'
 import { signedModifier, skillCheck } from '../../../../packages/rules/skill-check.js'
 import { getAbilityCheck } from '../../../../packages/rules/ability-check.js'
+import { conditionEffects, d20ConditionRows } from '../../../../packages/rules/conditions.js'
 
 const poweredMovementSkills = new Set(['Drive', 'Pilot', 'Ride', 'Swim'])
 
@@ -73,10 +74,20 @@ export function Skills({ character, query = '', filter = 'all', onSearch, onFilt
           const entries = character.skillModifiers?.[skill.id] ?? []
           const ability = getAbilityCheck(character, skill.ability, activeArmor)
           const adjustments = [...ability.rows.slice(1), ...armorRules.modifiers]
-          const check = skillCheck(skill, entries, adjustments)
+          const id = skill.id.split('.').at(-1)
+          const targets = ['skill.check', `skill.${id}.check`, 'roll.all', 'roll.d20']
+          const effects = conditionEffects(character, targets, scope => scope.skill === id && Object.keys(scope).length === 1)
+          const bonuses = effects.map(({ source, value, bonusType }) => ({ source, amount: value, type: bonusType }))
+          const check = skillCheck(skill, entries, adjustments, bonuses)
           const fastMount = armorRules.fastMountPenalty ? skillCheck(skill, entries, [
             ...adjustments, [`Armor penalty (${activeArmor.name})`, armorRules.fastMountPenalty],
-          ]) : null
+          ], bonuses) : null
+          const livingSpotEffects = id === 'spot' ? conditionEffects(character, ['skill.check'], scope => (
+            scope.skill === 'spot' && scope.target === 'living creature' && scope.maxDistanceFeet === 30
+          )).filter(effect => effect.scope?.target === 'living creature') : []
+          const livingSpot = livingSpotEffects.length ? skillCheck(skill, entries, [
+            ...adjustments, ...livingSpotEffects.map(({ source, value }) => [source, value]),
+          ], bonuses) : null
           const training = skill.untrainedUse ?? (skill.trainedOnly ? 'Trained only' : 'Untrained use allowed')
           const eligibility = skill.untrainedUse || (skill.trainedOnly ? 'Trained only' : '')
           const summary = [`${skill.ranks} ranks`, check.total, eligibility].filter(Boolean).join(' · ')
@@ -92,7 +103,7 @@ export function Skills({ character, query = '', filter = 'all', onSearch, onFilt
                 ['Rank contribution', signedModifier(check.ranks)],
                 ['Key ability', skill.ability],
                 ['Ability modifier', skill.abilityMod],
-                ...adjustments.map(([label, amount]) => [label, signedModifier(amount)]),
+                ...adjustments.map(([label, amount], index) => [label, signedModifier(amount), `adjustment-${index}`]),
                 ['Class-skill context', skill.classContext],
                 ['Training', training],
                 ['Armor penalty', armorRules.note],
@@ -103,6 +114,11 @@ export function Skills({ character, query = '', filter = 'all', onSearch, onFilt
               ]} />
               {fastMount && <RollButton onRoll={onRoll} label="Ride (fast mount or dismount)"
                 modifier={fastMount.total} rows={fastMount.rollRows}>Roll fast mount or dismount</RollButton>}
+              {livingSpot && <div>
+                <p>For a living target within 30 ft without total cover.</p>
+                <RollButton onRoll={onRoll} label="Spot (living creature within 30 ft)"
+                  modifier={livingSpot.total} rows={livingSpot.rollRows}>Roll Spot with chem bonus</RollButton>
+              </div>}
               {onSaveSkillModifiers && <SkillModifiers skill={skill} entries={entries}
                 onSave={updated => onSaveSkillModifiers(skill.id, updated)} />}
             </Disclosure>
@@ -114,9 +130,11 @@ export function Skills({ character, query = '', filter = 'all', onSearch, onFilt
           <h3 id="untrained-checks">Untrained ability checks</h3>
           {abilityChecks.map(({ id, name, ability, use, source }) => {
             const { modifier, rows } = getAbilityCheck(character, ability, activeArmor)
+            const effects = d20ConditionRows(character)
+            const total = modifier === null ? null : modifier + effects.reduce((sum, [, amount]) => sum + amount, 0)
             return (
-              <Disclosure key={id} label={name} summary={`${ability} check · ${signedModifier(modifier)}`}
-                actions={<RollButton onRoll={onRoll} label={`${name} (${ability} check)`} modifier={modifier} rows={rows} />}>
+              <Disclosure key={id} label={name} summary={`${ability} check · ${signedModifier(total)}`}
+                actions={<RollButton onRoll={onRoll} label={`${name} (${ability} check)`} modifier={total} rows={[...rows, ...effects]} />}>
                 <p>{use}</p>
                 {source && <p className="source">{source}</p>}
               </Disclosure>

@@ -11,11 +11,12 @@ function stackingGroup(effect) {
   return effect.type
 }
 
-export function skillCheck(skill, manualEntries = [], adjustments = []) {
+export function skillCheck(skill, manualEntries = [], adjustments = [], additionalEffects = []) {
   const ranks = Math.floor(skill.ranks)
   const ability = checkModifier(skill.abilityMod)
   const supplied = skill.modifiers ?? []
-  const effects = supplied.filter(entry => !Array.isArray(entry))
+  const suppliedEffects = supplied.filter(entry => !Array.isArray(entry))
+  const effects = [...suppliedEffects, ...additionalEffects]
   const highest = new Map()
   for (const effect of effects) {
     const group = stackingGroup(effect)
@@ -28,11 +29,11 @@ export function skillCheck(skill, manualEntries = [], adjustments = []) {
   const appliedEffects = []
   let base = ability === null ? null : ranks + ability
   const suppliedTotal = checkModifier(skill.total)
-  if (suppliedTotal !== null && effects.length === 0) base = suppliedTotal
-  const rows = supplied.map((entry, index) => {
+  if (suppliedTotal !== null && suppliedEffects.length === 0) base = suppliedTotal
+  const rows = [...supplied, ...additionalEffects].map((entry, index) => {
     if (Array.isArray(entry)) {
       const amount = checkModifier(entry[1])
-      if (amount !== null && (suppliedTotal === null || effects.length === 0)) appliedEffects.push([entry[0], amount])
+      if (amount !== null && (suppliedTotal === null || suppliedEffects.length === 0)) appliedEffects.push([entry[0], amount])
       if (base !== null && suppliedTotal === null) base += amount ?? 0
       return [entry[0], entry[1], `supplied-${index}`]
     }

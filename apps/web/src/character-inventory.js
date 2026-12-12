@@ -1,4 +1,4 @@
-const stockTypes = new Set(['ingredient', 'SEC', 'MFC', 'ammunition'])
+const stockTypes = new Set(['ingredient', 'SEC', 'MFC', 'ammunition', 'consumable'])
 
 function wholeNumber(value) {
   if (typeof value === 'string' && /^\d+$/.test(value.trim())) value = Number(value)
@@ -22,7 +22,7 @@ export function prepareInventoryRow(fields, existing) {
     if (typeof fields[key] === 'string') row[key] = fields[key].trim()
   }
   if (!existing && typeof fields.catalogId === 'string' && fields.catalogId) row.catalogId = fields.catalogId
-  if (!existing && row.catalogId && ['finished-dose', 'weapon', 'armor'].includes(fields.stockUnit)) {
+  if (!existing && row.catalogId && ['finished-dose', 'weapon', 'armor', 'consumable'].includes(fields.stockUnit)) {
     row.stockUnit = fields.stockUnit
   }
   if (!existing && (row.catalogId || capacity !== undefined) && typeof fields.ammunition === 'string') {
@@ -31,6 +31,15 @@ export function prepareInventoryRow(fields, existing) {
   if (!row.catalogId && 'stockType' in fields) {
     delete row.stockType
     if (stockTypes.has(fields.stockType)) row.stockType = fields.stockType
+  }
+  if (!row.catalogId && 'effectTarget' in fields) {
+    delete row.effectTarget
+    delete row.effectAmount
+    if (row.stockType === 'consumable' && typeof fields.effectTarget === 'string' && fields.effectTarget) {
+      const amount = Number(fields.effectAmount)
+      if (!Number.isSafeInteger(amount) || amount === 0) return { message: 'Enter a nonzero whole modifier.' }
+      Object.assign(row, { effectTarget: fields.effectTarget, effectAmount: amount })
+    }
   }
   if (capacity !== undefined) Object.assign(row, { capacity, loaded })
   return { row }
