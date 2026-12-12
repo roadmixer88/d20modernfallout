@@ -83,10 +83,16 @@ function isPermanentlyBarred(origins, id) {
   return origins.some(origin => origin.creation?.permanentlyBarredSkills?.some(name => matchesSkill(name, id)))
 }
 
+function isAlwaysCrossClass(origins, skill) {
+  return origins.some(origin => {
+    const inherited = falloutOrigins.records.find(record => record.id === origin.inherits)
+    const rule = (origin.creation ?? inherited?.creation)?.alwaysCrossClass
+    return Array.isArray(rule) && rule.some(name => matchesSkill(name, skill.id))
+  })
+}
+
 function classContext(character, origins, skill, saved) {
-  const alwaysCrossClass = origins.some(({ creation }) => Array.isArray(creation?.alwaysCrossClass)
-    && creation.alwaysCrossClass.some(name => matchesSkill(name, skill.id)))
-  if (alwaysCrossClass) return 'Cross-class'
+  if (isAlwaysCrossClass(origins, skill)) return 'Cross-class'
   if (saved?.classContext) return saved.classContext
   const classes = (character.classes ?? []).filter(({ id, name }) => {
     const key = id?.split('.').at(-1) ?? slug(name)
@@ -118,6 +124,17 @@ export function characterSkills(character) {
       useNote: vehicleUse ? 'Requires a suitably large vehicle' : undefined,
     }]
   })
+}
+
+export function startingSkillOptions(character) {
+  const origins = characterOrigins(character)
+  const restrictions = origins.flatMap(origin => {
+    const inherited = falloutOrigins.records.find(record => record.id === origin.inherits)
+    const creation = origin.creation ?? inherited?.creation
+    return [...(creation?.firstLevelBarredSkills ?? []), ...(creation?.permanentlyBarredSkills ?? [])]
+  })
+  return catalog.filter(skill => !restrictions.some(name => matchesSkill(name, skill.id)))
+    .map(skill => ({ ...skill, classContext: classContext(character, origins, skill), alwaysCrossClass: isAlwaysCrossClass(origins, skill) }))
 }
 
 export function skillAbilityChecks(character) {

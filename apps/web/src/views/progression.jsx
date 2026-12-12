@@ -16,6 +16,7 @@ export function Progression({ character }) {
       <h2 id="section-heading" tabIndex={-1}>Progression</h2>
       <div className="stats">
         <Total stat={['Character level', character.level]} />
+        {character.created && <Total stat={['Effective character level', character.effectiveLevel]} />}
         <Total stat={['Experience points', character.xp]} />
       </div>
       <h3>Classes</h3>

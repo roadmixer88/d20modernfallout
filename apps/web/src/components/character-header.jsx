@@ -11,7 +11,9 @@ export function CharacterHeader({ character, onNavigate, onEdit }) {
       <div className="identity">
         <p className="brand">d20 Modern Fallout</p>
         <h1>{name}</h1>
-        <p className="sample-label">Sample character · Illustrative values</p>
+        {character.created
+          ? <p className="sample-label">{[character.species, character.background, character.origin].filter(Boolean).join(' · ')}</p>
+          : <p className="sample-label">Sample character · Illustrative values</p>}
         <button type="button" className="text-button" onClick={() => onNavigate('progression')}>
           Level {level} / {classSummary}
         </button>
@@ -21,8 +23,10 @@ export function CharacterHeader({ character, onNavigate, onEdit }) {
         <Disclosure label="Character details" summary={occupation}>
           <EditField field="name" label="Character name" value={name} required onEdit={onEdit} />
           <EditField field="player" label="Player" value={player} onEdit={onEdit} />
-          <EditField field="occupation" label="Starting occupation" value={occupation}
-            options={[...new Set([occupation, ...occupationOptions])]} onEdit={onEdit} />
+          {character.created
+            ? <p>Starting occupation · {occupation || 'None'}{character.age ? ' · Age ' + character.age : ''}</p>
+            : <EditField field="occupation" label="Starting occupation" value={occupation}
+              options={[...new Set([occupation, ...occupationOptions])]} onEdit={onEdit} />}
           <EditField field="appearance" label="Appearance" value={appearance} type="textarea" onEdit={onEdit} />
         </Disclosure>
       </div>

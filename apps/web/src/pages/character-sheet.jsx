@@ -6,9 +6,10 @@ import { Combat } from '../views/combat.jsx'
 import { Gear } from '../views/gear.jsx'
 import { Overview } from '../views/overview.jsx'
 import { Progression } from '../views/progression.jsx'
-import { applyCharacterEdit, browserStorage, loadCharacter, saveCharacter } from '../character-storage.js'
+import { applyCharacterEdit, browserStorage, loadCharacter, saveCharacter, savedCharacters } from '../character-storage.js'
 import { carriedWeight, prepareInventoryRow } from '../character-inventory.js'
 import { fetchEquipmentCatalog } from '../equipment-catalog.js'
+import { CharacterCreation } from './character-creation.jsx'
 
 const Skills = lazy(() => import('../views/skills.jsx').then(module => ({ default: module.Skills })))
 
@@ -26,21 +27,24 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
   const [location, setLocation] = useState({ section: 'overview' })
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('all')
+  const [creating, setCreating] = useState(false)
+  const [creationStatus, setCreationStatus] = useState('')
+  const [roster, setRoster] = useState(() => savedCharacters(storage))
   const sheet = useRef(null)
   const View = views[location.section]
 
   useLayoutEffect(() => {
-    if (!location.target) return
-    if (location.section === 'skills' && location.target !== 'section') return
+    if (creating || !location.target || !sheet.current) return
+    if (location.section === 'skills' && !['section', 'create-character'].includes(location.target)) return
     const destination = sheet.current.querySelector(`[id="${location.target}"]`)
       ?? sheet.current.querySelector('#section-heading')
-    if (destination.matches('details')) {
+    if (destination?.matches('details')) {
       destination.open = true
       destination.querySelector('summary').focus()
     } else {
-      destination.focus()
+      destination?.focus()
     }
-  }, [location])
+  }, [location, creating])
 
   function navigate(section, target = 'section-heading') {
     setLocation({ section, target })
@@ -97,9 +101,36 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     return saveCharacter(storage, updated)
   }
 
+  if (creating) return <CharacterCreation onCancel={() => {
+    setCreating(false)
+    setLocation({ section: location.section, target: 'create-character' })
+  }} onCreate={created => {
+    setCreationStatus(saveCharacter(storage, created))
+    setRoster(previous => [...previous.map(record => record.id === character.id ? character : record), created])
+    setCharacter(created)
+    setQuery('')
+    setFilter('all')
+    setCreating(false)
+    navigate('overview')
+  }} />
+
   return (
     <div className="sheet" ref={sheet}>
       <CharacterHeader character={character} onNavigate={navigate} onEdit={edit} />
+      <div className="creation-entry">
+        <button id="create-character" type="button" onClick={() => setCreating(true)}>Create character</button>
+        {roster.length > 1 && <label>Active character <select value={character.id ?? ''} onChange={event => {
+          const next = roster.find(record => record.id === event.target.value)
+          if (!next) return
+          setRoster(previous => previous.map(record => record.id === character.id ? character : record))
+          setCharacter(next)
+          setCreationStatus(saveCharacter(storage, next))
+          navigate('overview')
+        }}>
+          {roster.map(record => <option key={record.id} value={record.id}>{record.id === character.id ? character.name : record.name}</option>)}
+        </select></label>}
+        {creationStatus && <span className="status" role="status">{creationStatus}</span>}
+      </div>
       <SectionNav active={location.section} onNavigate={navigate} />
       <main>
         <Suspense fallback={<p className="panel" role="status">Loading skills…</p>}>

@@ -25,7 +25,9 @@ export function prepareInventoryRow(fields, existing) {
   if (!existing && row.catalogId && ['finished-dose', 'weapon'].includes(fields.stockUnit)) {
     row.stockUnit = fields.stockUnit
   }
-  if (!existing && row.catalogId && typeof fields.ammunition === 'string') row.ammunition = fields.ammunition
+  if (!existing && (row.catalogId || capacity !== undefined) && typeof fields.ammunition === 'string') {
+    row.ammunition = fields.ammunition
+  }
   if (!row.catalogId && 'stockType' in fields) {
     delete row.stockType
     if (stockTypes.has(fields.stockType)) row.stockType = fields.stockType

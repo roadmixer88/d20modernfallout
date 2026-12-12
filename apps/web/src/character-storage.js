@@ -2,6 +2,7 @@ import { sampleCharacter } from './sample.js'
 import { carriedWeight, restoreInventory } from './character-inventory.js'
 
 const storageKey = 'd20-modern-fallout-rowan-v1'
+const createdKey = 'd20-modern-fallout-created-v1'
 const editableFields = ['name', 'player', 'occupation', 'appearance', 'hp', 'actionPoints', 'notes']
 
 function restoreSkillModifiers(saved) {
@@ -44,7 +45,31 @@ export function applyCharacterEdit(character, key, rawValue) {
   return ''
 }
 
+function createdSave(storage) {
+  try {
+    const save = JSON.parse(storage?.getItem(createdKey) ?? 'null')
+    const characters = Array.isArray(save?.characters) ? save.characters.filter(record =>
+      record?.created === true && typeof record.id === 'string' && Array.isArray(record.abilities)
+      && Array.isArray(record.classes) && Array.isArray(record.inventory)) : []
+    return { activeId: save?.activeId, characters }
+  } catch {
+    return { characters: [] }
+  }
+}
+
+export function savedCharacters(storage) {
+  return createdSave(storage).characters
+}
+
 export function loadCharacter(storage) {
+  const { activeId, characters } = createdSave(storage)
+  const created = characters.find(record => record.id === activeId)
+  if (created) {
+    created.inventory = restoreInventory(created.inventory, [])
+    created.carriedWeight = carriedWeight(created.inventory)
+    created.skillModifiers = restoreSkillModifiers(created.skillModifiers)
+    return created
+  }
   const character = structuredClone(sampleCharacter)
   character.skillModifiers = {}
   let inventory
@@ -72,6 +97,14 @@ export function loadCharacter(storage) {
 export function saveCharacter(storage, character) {
   if (!storage) return 'Saved for this session. Browser storage is unavailable.'
   try {
+    if (character.created) {
+      const roster = savedCharacters(storage)
+      const index = roster.findIndex(record => record.id === character.id)
+      if (index === -1) roster.push(character)
+      else roster[index] = character
+      storage.setItem(createdKey, JSON.stringify({ activeId: character.id, characters: roster }))
+      return 'Saved.'
+    }
     const fields = Object.fromEntries(editableFields.map(field => [field, character[field]]))
     storage.setItem(storageKey, JSON.stringify({
       ...fields,
