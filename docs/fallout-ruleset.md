@@ -62,12 +62,14 @@ For Super Mutant Intelligence, apply the species roll exactly once: 1–10 repla
 
 | Option | Campaign access |
 | --- | --- |
-| Human | Standard player species. Choose Paramilitary, Outsider, Vault Dweller, Reaver, Beastlord, or Tribal and use the approved starting package. The character's origin supplies the local or faction stock used by the package. |
+| Human | Standard player species. Choose Paramilitary, Wastelander, Vault Dweller, Reaver, Beastlord, or Tribal and use the approved starting package. The character's origin supplies the local or faction stock used by the package. |
 | Ghoul | Standard player species. Use the approved Ghoul package and keep the Knowledge (arcane lore) restriction. |
 | Super Mutant | Standard player species with the existing +2 level adjustment. Use the approved Intelligence bands and choose either campaign starting rifle with one spare reload. |
 | Deathclaw | Standard player species with the existing +3 level adjustment. Start with Toughness and two starting feat choices. Use the approved travel kit. The Enclave Enhanced Deathclaw remains a separate class path. |
 | Robots | Available as NPCs under the approved robotics access rules. Robot hero rules are reference only for this pass, following the Fallout source's player-species restriction. |
 | Moreaus, Weren, and other imported species | Reference only by default. Review a specific species if it fills a Fallout role and has a suitable origin and balanced entry. |
+
+**Wastelander** covers scavengers and settlers alike. Both receive the same 3 Survival ranks, restrictions and starting package under the campaign name for the Human background on *Fallout d20 Rules*, PDF p. 11.
 
 Apply the approved 30-point buy or allow players to enter their rolled scores. Use the Core HP calculation and apply the character's applicable Hit Die. Keep adjudicated starting benefits, including the Tribal's 3 Survival ranks. Keep background availability and item access local to the character's origin.
 
@@ -113,6 +115,8 @@ Keep Expedition Explorer and Ruins Explorer as separate classes, with their own 
 | Gear-linked feats | Keep proficiencies and other eligible feats for approved gear, including powered armor. Training and feat eligibility follow the listed requirements and any existing background restrictions. Access to the equipment follows its own PL and stock rules. |
 | Spacecraft and magic FX feats | Reference only for this pass. |
 | Psionic FX feats | Selectable when unlocked through player progression and the character meets the feat's normal prerequisites. |
+
+Scribe and Master Tech share Exotic Weapon Proficiency (Energy Weapons). Personal Firearms Proficiency is its only prerequisite (FALLOUT-37, *Fallout d20 Rules*, PDF pp. 26, 37 and 63). Salvager can spend one bonus feat on either qualifying Core exotic proficiency family (APOCALYPSE-12, *d20 Apocalypse*, PDF p. 63 and *D20 Modern Core Rulebook*, PDF pp. 83–84). These class lists do not expand the general feat pool.
 
 For a class bonus feat, use the intersection of the class list and the campaign's eligible feats. Keep the approved class-specific rulings, including the two Explorer lists. Shared faction allegiance can satisfy applicable prerequisites where the character actually holds that allegiance. Exclude choices that require an alignment the campaign does not use.
 
@@ -272,9 +276,9 @@ Keep each background's listed supplies, reload count, skills, and feats. Choose 
 | Background or species | Weapon and armor choices | Supplies and exceptions |
 | --- | --- | --- |
 | Paramilitary (approved) | Leather Armor. Choose a Browning High Power, a conventional revolver, or a Colt 6520 where stocked. Roll for the longarm category: 70% Medium Bolt-Action Hunting Rifle, M1 Garand, or conventional pump shotgun; 30% Thompson M1928 or AK112 (selected PL 5). Choose from the eligible weapons the faction stocks. | Fatigues, utility knife, three spare reloads per weapon, a canteen, and one week of food. |
-| Outsider (approved) | Choose one eligible firearm from local stock without an issue roll: Browning High Power, conventional revolver, Pipe Rifle, Medium Bolt-Action Hunting Rifle, Winchester 94, conventional pump shotgun, or sawed-off shotgun. The Colt 6520 is a selected PL 5 option where stocked. | Worn clothes, utility knife, two spare reloads for the chosen weapon, a canteen or water flask, and one week of food. |
+| Wastelander (approved) | Choose one eligible firearm from local stock without an issue roll: Browning High Power, conventional revolver, Pipe Rifle, Medium Bolt-Action Hunting Rifle, Winchester 94, conventional pump shotgun, or sawed-off shotgun. The Colt 6520 is a selected PL 5 option where stocked. | Worn clothes, utility knife, two spare reloads for the chosen weapon, a canteen or water flask, and one week of food. |
 | Vault Dweller (approved) | Choose one eligible firearm directly from vault stock: Browning High Power, conventional revolver, Medium Bolt-Action Hunting Rifle, M1 Garand, or conventional pump shotgun. The Colt 6520 is a selected PL 5 option where stocked. | Vault suit, Pip-Boy, three spare reloads for the chosen firearm, two flares, two stimpaks, a canteen, and one week of rations. The issued Pip-Boy is a PL 6 vault-stock exception. |
-| Reaver (approved) | Use the approved Outsider firearm pool with three spare reloads. An established PL 6 source allows a 45% energy-weapon roll. On an energy result, roll 75% for a Wattz 1000 or 25% for a standard Wattz 2000. An energy weapon comes with two spare reloads. | Clothing incorporating salvaged electronics, two stimpaks, a canteen, and one week of food. Functioning PL 6 clothing electronics require an established PL 6 source. |
+| Reaver (approved) | Use the approved Wastelander firearm pool with three spare reloads. An established PL 6 source allows a 45% energy-weapon roll. On an energy result, roll 75% for a Wattz 1000 or 25% for a standard Wattz 2000. An energy weapon comes with two spare reloads. | Clothing incorporating salvaged electronics, two stimpaks, a canteen, and one week of food. Functioning PL 6 clothing electronics require an established PL 6 source. |
 | Beastlord (approved) | If local trade or salvage provides an eligible firearm, roll a 40% chance to choose a stocked conventional revolver, Pipe Rifle, Medium Bolt-Action Hunting Rifle, or conventional shotgun with two spare reloads. Otherwise choose a club, knife, or spear. | Clothing, a skin of water or milk, and one week of scavenged food. The animal companion follows the background rules. |
 | Tribal (approved) | If eligible local stock is available, roll a 40% chance to choose a stocked conventional revolver, Pipe Rifle, Medium Bolt-Action Hunting Rifle, Winchester 94, or conventional shotgun with two spare reloads. Otherwise choose a club, spear, or hand axe. | Clothing, a skin of water or milk, and one week of scavenged food. The background grants 3 Survival ranks and its familiar-terrain benefit. |
 | Ghoul (approved) | Choose one eligible nonautomatic firearm directly from local trade or salvage, using the Vault Dweller weapon list and its selected PL 5 Colt 6520 option where stocked. | Worn clothes, two spare reloads for the chosen firearm, a canteen, one week of food, and a utility knife. |
@@ -305,7 +309,7 @@ Both profiles are approved and recorded in the [campaign equipment catalog](conv
 | ---: | --- | --- | --- | --- | --- | --- | --- | ---: | ---: |
 | 4 | 2d8 | 20 | Ballistic | 70 ft. | Single | 3-round internal (7.62mm) | Medium | 7 lb. | 800 |
 
-Use Personal Firearms Proficiency and the normal internal-magazine reload rules. Use this profile wherever the Human and Ghoul starting pools already list a Bolt-Action Hunting Rifle, including the Reaver's conventional option through the Outsider pool. Keep existing stock requirements, issue rolls, and spare reload counts. Each spare reload supplies three rounds. Super Mutants retain their approved Large profile and one spare reload.
+Use Personal Firearms Proficiency and the normal internal-magazine reload rules. Use this profile wherever the Human and Ghoul starting pools already list a Bolt-Action Hunting Rifle, including the Reaver's conventional option through the Wastelander pool. Keep existing stock requirements, issue rolls, and spare reload counts. Each spare reload supplies three rounds. Super Mutants retain their approved Large profile and one spare reload.
 
 The Medium rifle matches the Large rifle's damage and capacity with a shorter range increment. It deals more damage and holds more rounds than the Pipe Rifle. [Approved Large rifle and Pipe Rifle](converted/fallout-player-equipment.md#weapons-and-ammunition) · [Core internal-magazine reload](converted/core-combat-actions.md)
 

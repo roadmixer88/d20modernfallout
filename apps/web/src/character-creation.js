@@ -1,19 +1,23 @@
+import { startingTalents } from '../../../packages/rules/talent-preview.js'
+import { startingOccupationOptions } from '../../../packages/rules/occupation-options.js'
 import { basicClasses, startingOccupations, startingSpecies, startingBackgrounds, startingFeats, startingTraits } from '../../../packages/compendium/character-creation.js'
 import { startingSkillOptions } from '../../../packages/compendium/skills.js'
-import { ABILITY_KEYS, POINT_BUY_BUDGET, pointBuyTotal, deriveLevelOne } from '../../../packages/rules/character-creation.js'
+import { startingTraitOptions } from '../../../packages/compendium/trait-options.js'
+import { ABILITY_KEYS, abilityNames, POINT_BUY_BUDGET, pointBuyTotal, deriveLevelOne, startingSkillTerms,
+  creationScores, invalidSkillPurchase, originModifiers, startingTraitSkillModifiers } from '../../../packages/rules/character-creation.js'
 import { signedModifier } from '../../../packages/rules/skill-check.js'
-import { parseStartingFeat, startingFeatProblem } from '../../../packages/rules/starting-feats.js'
+import { parseStartingFeat, startingFeatOption, startingFeatProblem } from '../../../packages/rules/starting-feats.js'
 import { resolveStartingEquipment } from '../../../packages/rules/starting-equipment.js'
 import { carriedWeight, restoreInventory } from './character-inventory.js'
 
-export const abilityNames = ['Strength', 'Dexterity', 'Constitution', 'Intelligence', 'Wisdom', 'Charisma']
+export { abilityNames }
 export const steps = ['Identity & origin', 'Ability scores', 'First class', 'Occupation', 'Starting choices', 'Review']
 export const initialDraft = {
   name: '', player: '', age: '', appearance: '', origin: '', species: 'Human', background: '',
   method: 'buy', buy: Object.fromEntries(ABILITY_KEYS.map(key => [key, 8])), rolled: {},
   mutantIntelligence: '', className: '', talent: '', talentOption: '', occupation: '', occupationSkills: [],
   occupationFeat: '', traits: [], featOne: '', featTwo: '', featThree: '', ranks: {}, reaverSkill: '',
-  groundTransport: false,
+  groundTransport: false, membershipConfirmed: false,
   goodNaturedFeat: '', techWizardSkill: '',
   languages: '', literacy: '', gear: '', startingGear: null, startingGearDraft: null, wealthRoll: '', allegiance: '', notes: '',
 }
@@ -35,67 +39,62 @@ export function creationContext(draft) {
   const background = draft.species === 'Human' ? startingBackgrounds.find(item => item.name === draft.background) : undefined
   const origins = [originCreation(species), originCreation(background)].filter(Boolean)
   const heroClass = basicClasses.find(item => item.name === draft.className)
+  const talentOptions = startingTalents(heroClass, [...lines(draft.languages), ...lines(draft.literacy)], draft.membershipConfirmed)
   const talent = heroClass?.talentOptions.find(item => item.name === draft.talent)
-  const allowedTraits = startingTraits.filter(trait => !trait.prerequisites
-    || trait.prerequisites.args[1] === slug(draft.species))
-  const traits = allowedTraits.filter(trait => draft.traits.includes(trait.name))
-  const traitAdjustment = target => traits.flatMap(trait => trait.effects)
-    .filter(effect => effect.op === 'add' && effect.target === target && !effect.scope)
-    .reduce((total, effect) => total + effect.value, 0)
+  const talentStatus = talentOptions.find(item => item.id === talent?.id)?.status
+  const traitOptions = startingTraitOptions(draft.species)
+  const allowedTraits = startingTraits.filter(trait => traitOptions.some(option => option.id === trait.id && option.status === 'available'))
+  const traits = [...new Set(draft.traits)].map(name => allowedTraits.find(trait => trait.name === name))
+    .filter(Boolean).slice(0, 2)
   const base = draft[draft.method]
   const validScores = ABILITY_KEYS.every(key => Number.isInteger(base[key]) && base[key] >= 3 && base[key] <= 18)
-  const speciesStats = {
-    abilityAdjustments: Object.fromEntries((species?.effects ?? []).flatMap(effect => {
-      const index = abilityNames.findIndex(name => effect.target === 'ability.' + name.toLowerCase() + '.score')
-      return index >= 0 ? [[ABILITY_KEYS[index], effect.value]] : []
-    })),
-    levelAdjustment: species?.effectiveCharacterLevelAdjustment,
-    hitDie: species?.hitDieOverride && Number(species.hitDieOverride.split('d')[1]),
-    naturalDefense: species?.effects.find(effect => effect.target === 'defense.natural-armor')?.value,
-    sizeModifier: species?.sizeConsequences?.attack,
-    grappleModifier: species?.sizeConsequences?.grapple,
-    speed: species?.speedFeet,
-    intelligenceOverride: species?.name === 'Super Mutant' && draft.mutantIntelligence !== ''
-      ? Number(draft.mutantIntelligence) : undefined,
-  }
-  const scores = Object.fromEntries(ABILITY_KEYS.map((key, index) => {
-    const adjusted = key === 'INT' && speciesStats.intelligenceOverride !== undefined
-      ? speciesStats.intelligenceOverride : base[key] + (speciesStats.abilityAdjustments[key] ?? 0)
-    return [key, adjusted + traitAdjustment('ability.' + abilityNames[index].toLowerCase() + '.score')]
-  }))
+  const speciesStats = originModifiers(species, traits, draft.mutantIntelligence)
+  const scores = creationScores(base, speciesStats)
   const skills = startingSkillOptions({
-    species: draft.species, background: draft.background, classes: [{ name: draft.className }],
+    species: draft.species, background: background?.name, classes: [{ name: draft.className }],
   })
-  const banned = origins.flatMap(item => item.barredOccupations ?? [])
   const barredFeats = origins.flatMap(item => [...(item.firstLevelBarredFeats ?? []), ...(item.permanentlyBarredFeats ?? [])])
   const featAllowed = name => !barredFeats.some(restriction => matchesOption(restriction, name))
-  const allow = origins.find(item => item.requiredOccupations)?.requiredOccupations
-  const occupations = origins.some(item => item.noOccupations) ? [] : startingOccupations.map(item => ({
-    ...item, feats: item.feats.filter(name => name && featAllowed(name)
-      && !(draft.background === 'Paramilitary' && name === 'Personal Firearms Proficiency')),
-  })).filter(item =>
-    !banned.includes(item.id) && (!allow || allow.includes(item.id))
-    && (item.name !== 'Transporter' || draft.groundTransport)
-    && (!item.minimumAge || Number(draft.age) >= item.minimumAge)
-    && (!item.minimumAthleteAbility || Math.max(scores.STR, scores.DEX) >= item.minimumAthleteAbility)
-    && item.feats.length >= item.featCount
-    && skills.filter(skill => !skill.alwaysCrossClass && item.skills.includes(skill.name)).length >= item.skillCount)
+  const smartySkill = talent?.name === 'Smarty Pants 1' ? draft.talentOption : undefined
+  const occupationOptions = startingOccupationOptions({
+    origins, species: draft.species, background: background?.name, age: draft.age, groundTransport: draft.groundTransport,
+    heroClass, scores, skills, featAllowed, smartySkill,
+  })
+  const occupations = occupationOptions.filter(item => item.status === 'available').map(item => ({
+    ...startingOccupations.find(record => record.id === item.id), skills: item.skills, feats: item.listedFeats,
+  }))
   const occupation = occupations.find(item => item.name === draft.occupation)
-  const occupationSkills = skills.filter(skill => !skill.alwaysCrossClass && occupation?.skills.includes(skill.name))
+  const selected = occupationOptions.find(item => item.name === occupation?.name)
+  const occupationSkills = skills.filter(skill => selected?.skills.includes(skill.name))
+  const activeOccupationSkills = [...new Set(draft.occupationSkills.filter(name => selected?.skills.includes(name)))]
+  const activeOccupationFeat = selected?.feats.includes(draft.occupationFeat) ? draft.occupationFeat : ''
+  // Expose every checked row for correction without granting an excess skill.
+  const permanentSkills = activeOccupationSkills.length > occupation?.skillCount ? [] : activeOccupationSkills
   const goodNatured = !origins.some(item => item.noOccupations) && traits.find(trait => trait.name === 'Good Natured')
   const goodNaturedFeats = goodNatured ? startingFeats.filter(feat =>
     goodNatured.choices[0].options.includes(feat.id.split('.').at(-1)) && featAllowed(feat.name)).map(feat => feat.name) : []
-  const replacement = goodNaturedFeats.includes(parseStartingFeat(draft.goodNaturedFeat).feat?.name) ? draft.goodNaturedFeat : ''
+  // Keep unfinished or inactive secondary choices in the draft only. The full
+  // combination (including conflicts with other feat slots) is checked on Continue.
+  const exchange = parseStartingFeat(draft.goodNaturedFeat)
+  const candidate = goodNaturedFeats.includes(exchange.feat?.name) && startingFeatOption(draft.goodNaturedFeat, {
+    feats: [], featAllowed, character: { species: draft.species, className: draft.className, purchases: [] },
+  })
+  const replacement = candidate?.canApply && (!exchange.option || candidate.details.parameter) ? draft.goodNaturedFeat : ''
   const techWizard = traits.find(trait => trait.name === 'Tech Wizard')
   const techWizardSkills = techWizard ? skills.filter(skill =>
     techWizard.choices[0].options.some(option => matchesOption(option, skill.name))).map(skill => skill.name) : []
+  const activeTraits = traits.map(({ name }) => ({
+    name,
+    option: name === 'Tech Wizard' && techWizardSkills.includes(draft.techWizardSkill) ? draft.techWizardSkill
+      : name === 'Good Natured' && replacement ? replacement : undefined,
+  }))
   const extraFeat = traits.some(trait => trait.name === 'Fear the Reaper')
   const feats = [
     ...(!origins.some(item => item.noOccupations) ? [replacement ? [replacement, 'Good Natured'] : ['Simple Weapons Proficiency', 'Class']] : []),
     ...(species?.bonusFeats ?? []).filter(id => id === 'toughness').map(() => ['Toughness', draft.species]),
     ...(background?.name === 'Paramilitary' ? [['Personal Firearms Proficiency', draft.background]] : []),
     ...(traits.some(trait => trait.name === 'Ham Fisted') ? [['Brawl', 'Ham Fisted']] : []),
-    ...(occupation?.feats.includes(draft.occupationFeat) ? [[draft.occupationFeat, draft.occupation]] : []),
+    ...(activeOccupationFeat ? [[activeOccupationFeat, occupation.name]] : []),
     ...[draft.featOne, draft.featTwo, ...(extraFeat ? [draft.featThree] : [])]
       .filter(name => name.trim()).map(name => {
         const { feat, option } = parseStartingFeat(name)
@@ -103,36 +102,31 @@ export function creationContext(draft) {
       }),
   ]
   const stats = validScores && heroClass ? deriveLevelOne({
-    scores, heroClass, species: {
-      ...speciesStats, abilityAdjustments: {}, intelligenceOverride: undefined,
-      naturalDefense: (speciesStats.naturalDefense ?? 0) + traitAdjustment('defense.total'),
+    scores: base, heroClass, species: {
+      ...speciesStats,
       speed: (speciesStats.speed ?? 30) + (draft.talent === 'Increased Speed' ? 5 : 0),
     },
+    bigBully: talent?.name === 'Big Bully 1',
     extraHitPoints: feats.filter(([name]) => slug(name) === 'toughness').length * 3 + Number(draft.talent === 'Robust'),
-    extraInitiative: traitAdjustment('initiative') + (feats.some(([name]) => slug(name) === 'improved-initiative') ? 4 : 0),
+    extraInitiative: feats.some(([name]) => slug(name) === 'improved-initiative') ? 4 : 0,
     occupationReputation: occupation?.reputation ?? 0,
     occupationWealth: occupation?.wealth ?? 0,
     wealthRoll: draft.wealthRoll === '' ? null : Number(draft.wealthRoll),
   }) : null
   const granted = {
-    Outsider: 'Survival', Tribal: 'Survival', 'Vault Dweller': 'Computer Use', Beastlord: 'Handle Animal',
+    Wastelander: 'Survival', Tribal: 'Survival', 'Vault Dweller': 'Computer Use', Beastlord: 'Handle Animal',
     Reaver: draft.reaverSkill,
   }[background?.name]
   const purchases = skills.map(skill => {
-    const permanent = draft.occupationSkills.includes(skill.name) && occupationSkills.some(option => option.id === skill.id)
-    const classSkill = skill.classContext !== 'Cross-class'
+    const permanent = permanentSkills.includes(skill.name)
     const ranks = Number(draft.ranks[skill.id] ?? 0)
     const grantedRanks = skill.name === granted ? 3 : 0
-    return {
-      ...skill, ranks, grantedRanks, cost: classSkill || permanent ? 1 : 2,
-      cap: classSkill || permanent ? 4 : 2,
-      classContext: permanent ? 'Class skill (occupation)' : skill.classContext,
-      occupationBonus: permanent && classSkill ? 1 : 0,
-    }
+    return { ...skill, ranks, grantedRanks, ...startingSkillTerms(skill, smartySkill, permanent) }
   })
   const skillSpent = purchases.reduce((total, skill) => total + skill.ranks * skill.cost, 0)
   const talentChoices = talent?.choices?.[0]
   const talentSkills = talentChoices?.id === 'skill' ? skills
+    .filter(skill => talent.name !== 'Smarty Pants 1' || !skill.alwaysCrossClass)
     .filter(skill => !talentChoices.options || talentChoices.options.some(option => matchesOption(option, skill.name))) : []
   const unavailableRanks = startingSkillOptions({}).filter(skill =>
     draft.ranks[skill.id] && !purchases.some(option => option.id === skill.id))
@@ -140,13 +134,55 @@ export function creationContext(draft) {
   const startingGear = draft.startingGear && resolveStartingEquipment({
     ...draft.startingGear, species: draft.species, background: draft.background,
   })
-  return { species, heroClass, occupations, occupation, occupationSkills, purchases, skillSpent, validScores, stats, scores, feats,
-    talent, talentSkills, allowedTraits, extraFeat, featAllowed, unavailableRanks, goodNatured, goodNaturedFeats,
-    techWizard, techWizardSkills, startingGear }
+  return { species, heroClass, occupations, occupation, occupationSkills, smartySkill, purchases, skillSpent, validScores, stats, scores, feats,
+    occupationOptions, activeOccupationSkills, activeOccupationFeat,
+    talent, talentOptions, talentStatus, talentSkills, allowedTraits, extraFeat, featAllowed, unavailableRanks, goodNatured, goodNaturedFeats,
+    traitOptions, activeTraits, techWizard, techWizardSkills, startingGear }
+}
+
+export function occupationFeatOptions(draft, { occupation, feats, featAllowed, stats, purchases }) {
+  const rules = {
+    feats, featAllowed, occupation: occupation.name,
+    excludeIndex: feats.findIndex(([, source]) => source === occupation.name),
+    character: { species: draft.species, className: draft.className, stats, purchases },
+  }
+  return occupation.feats.map(name => {
+    const option = startingFeatOption(name, rules)
+    if (option.status !== 'owned') return option
+    // Returning from Review must not lock the wizard if a later choice already
+    // occupies this feat. Keep mandatory grants and defer the conflict to Starting choices.
+    const prior = feats.filter(([, source]) => ![occupation.name, 'Starting feat', 'Good Natured', 'Ham Fisted'].includes(source))
+    const earlier = startingFeatOption(name, { ...rules, feats: prior, excludeIndex: undefined })
+    if (!earlier.canApply) return option
+    return { ...option, status: 'conditional', canApply: true,
+      reason: 'Already chosen in Starting choices. Change that choice before saving.' }
+  })
+}
+
+export function featWarnings(draft, next) {
+  const warnings = []
+  const rules = {
+    feats: next.feats, occupation: next.occupation?.name, featAllowed: next.featAllowed,
+    slotCount: next.extraFeat ? 3 : 2,
+    character: { species: draft.species, className: draft.className, stats: next.stats, purchases: next.purchases },
+  }
+  next.feats.forEach(([name, source], excludeIndex) => {
+    if (!['Starting feat', 'Good Natured', rules.occupation].includes(source)) return
+    const option = startingFeatOption(name, { ...rules, excludeIndex })
+    if (!option || option.status !== 'available' || !option.canApply) {
+      warnings.push(name + ' · ' + (option?.reason || 'Check this feat in Starting choices.'))
+    }
+  })
+  return warnings
+}
+
+export function pendingIntelligence(draft) {
+  return draft.species === 'Super Mutant' && (!/^\d+$/.test(draft.mutantIntelligence)
+    || Number(draft.mutantIntelligence) < 1 || Number(draft.mutantIntelligence) > 22)
 }
 
 export function stepProblem(index, draft, context) {
-  const { validScores, heroClass, occupations, occupation, occupationSkills } = context
+  const { validScores, heroClass, occupations, occupation, activeOccupationSkills, activeOccupationFeat } = context
   switch (index) {
     case 0:
       if (!draft.name.trim()) return 'Enter a character name.'
@@ -159,15 +195,15 @@ export function stepProblem(index, draft, context) {
         if (spent === null) return 'Choose scores from 8 to 18.'
         if (spent !== POINT_BUY_BUDGET) return budgetProblem('ability', spent, POINT_BUY_BUDGET)
       } else if (!validScores) return 'Enter all six rolled scores from 3 to 18.'
-      if (draft.species === 'Super Mutant' && (!/^\d+$/.test(draft.mutantIntelligence)
-        || Number(draft.mutantIntelligence) < 1 || Number(draft.mutantIntelligence) > 22)) {
+      if (pendingIntelligence(draft)) {
         return 'Enter Intelligence after applying the Super Mutant roll.'
       }
       if (Object.values(context.scores).some(score => score < 1)) return 'Each adjusted ability score must be at least 1.'
       return ''
     }
     case 2:
-      if (!heroClass?.talents.includes(draft.talent)) return 'Choose a basic class and one of its starting talents.'
+      if (!context.talent || !['available', 'conditional'].includes(context.talentStatus)) return 'Choose a basic class and one of its starting talents.'
+      if (draft.talent === 'Hellfire and Brimstone 1' && !draft.membershipConfirmed) return 'Confirm qualifying membership with your GM.'
       if (context.talent?.choices?.length && !draft.talentOption.trim()) return 'Complete the starting talent choice.'
       if (context.talent?.choices?.[0]?.id === 'skill' && !context.talentSkills.some(skill => skill.name === draft.talentOption)) {
         return 'Choose an eligible skill for the starting talent.'
@@ -176,9 +212,11 @@ export function stepProblem(index, draft, context) {
     case 3:
       if (!occupations.length) return draft.species === 'Deathclaw' ? '' : 'Enter an eligible age or review your origin and ability scores.'
       if (!occupation) return 'Choose an eligible starting occupation.'
-      if (draft.occupationSkills.length !== occupation.skillCount
-        || draft.occupationSkills.some(name => !occupationSkills.some(skill => skill.name === name))) return 'Choose the required eligible occupation skills.'
-      if (occupation.featCount && !occupation.feats.includes(draft.occupationFeat)) return 'Choose an occupation feat.'
+      if (activeOccupationSkills.length !== occupation.skillCount
+        || draft.occupationSkills.filter(name => activeOccupationSkills.includes(name)).length !== occupation.skillCount) {
+        return 'Choose ' + occupation.skillCount + ' distinct eligible occupation ' + (occupation.skillCount === 1 ? 'skill.' : 'skills.')
+      }
+      if (occupation.featCount && !activeOccupationFeat) return 'Choose an eligible occupation feat.'
       return ''
     case 4: return Object.values(startingChoiceProblems(draft, context)).find(Boolean) ?? ''
     default: return ''
@@ -188,22 +226,24 @@ export function stepProblem(index, draft, context) {
 export function startingChoiceProblems(draft, context) {
   const { occupation, purchases, skillSpent, stats, unavailableRanks } = context
   const problems = {}
-  const barredTrait = draft.traits.find(name => name && !context.allowedTraits.some(trait => trait.name === name))
-  if (barredTrait) problems.traits = barredTrait + ' is unavailable to your species. Remove or replace it.'
+  const picked = draft.traits.filter(Boolean)
+  const barredTrait = picked.find(name => !context.allowedTraits.some(trait => trait.name === name))
+  if (picked.length > 2) problems.traits = 'Choose no more than two traits.'
+  else if (new Set(picked).size !== picked.length) problems.traits = 'Choose each trait only once.'
+  else if (barredTrait) problems.traits = barredTrait + ' is unavailable to your species. Remove or replace it.'
   else if (context.techWizard && !context.techWizardSkills.includes(draft.techWizardSkill)) {
     problems.traits = 'Choose the skill improved by Tech Wizard.'
   } else if (context.goodNatured && draft.goodNaturedFeat
-    && !context.goodNaturedFeats.includes(parseStartingFeat(draft.goodNaturedFeat).feat?.name)) {
-    problems.traits = 'Choose an eligible Good Natured feat or keep Simple Weapons Proficiency.'
+    && !context.activeTraits.some(trait => trait.name === 'Good Natured' && trait.option)) {
+    problems.traits = 'Complete the Good Natured feat choice or keep Simple Weapons Proficiency.'
   }
-  const invalidRank = purchases.find(skill => !Number.isInteger(skill.ranks * skill.cost) || skill.ranks < 0
-    || skill.ranks > Math.max(0, skill.cap - skill.grantedRanks))
+  const invalidRank = purchases.find(invalidSkillPurchase)
   if (unavailableRanks.length) problems.skills = 'Remove assigned ranks from skills unavailable to this origin.'
   else if (invalidRank) problems.skills = 'Adjust purchased ranks for ' + invalidRank.name + ' to fit its current cap and cost.'
   else if (draft.species === 'Human' && draft.background === 'Reaver'
     && !purchases.some(skill => skill.name === draft.reaverSkill && skill.ability === 'INT')) {
     problems.skills = 'Choose the Intelligence skill granted by Reaver.'
-  } else if (draft.talent === 'Linguist' && new Set([...lines(draft.languages), ...lines(draft.literacy)]).size < 3) {
+  } else if (draft.talent === 'Linguist' && context.talentStatus !== 'available') {
     problems.skills = 'Linguist requires training in three different languages.'
   } else if (stats && skillSpent !== stats.skillPoints) problems.skills = budgetProblem('skill', skillSpent, stats.skillPoints)
   if (!draft.featOne.trim() || !draft.featTwo.trim()) problems.feats = 'Record both starting feats.'
@@ -228,23 +268,33 @@ function budgetProblem(kind, spent, budget) {
     : 'Remove ' + points + ' to reach the ' + budget + '-point budget.'
 }
 
+export function creationSkillModifiers(draft, context) {
+  const { purchases } = context
+  const skillModifiers = Object.fromEntries(purchases.filter(skill => skill.occupationBonus)
+    .map(skill => [skill.id, [{ source: 'Occupation competence bonus', amount: skill.occupationBonus }]]))
+  const specialized = context.talentSkills.find(skill => skill.name === draft.talentOption)
+  if (specialized && ['Savant', 'Skill Emphasis'].includes(draft.talent)) {
+    const amount = draft.talent === 'Savant' ? 1 : 3
+    skillModifiers[specialized.id] = [...(skillModifiers[specialized.id] ?? []), { source: draft.talent, amount }]
+  }
+  if (draft.talent === 'Wheel and Deal 1') {
+    const barter = 'fallout.skill.barter'
+    skillModifiers[barter] = [...(skillModifiers[barter] ?? []), { source: draft.talent, amount: 1 }]
+  }
+  for (const skill of purchases) {
+    const modifiers = startingTraitSkillModifiers(context.activeTraits, skill)
+    if (modifiers.length) skillModifiers[skill.id] = [...(skillModifiers[skill.id] ?? []), ...modifiers]
+  }
+  return skillModifiers
+}
+
 export function buildCharacter(draft, context) {
   const { stats, feats, occupation, purchases } = context
   const mod = signedModifier
   const inventory = restoreInventory([
     ...(context.startingGear?.inventory ?? []), ...lines(draft.gear).map(name => ({ name })),
   ], [])
-  const skillModifiers = Object.fromEntries(purchases.filter(skill => skill.occupationBonus)
-    .map(skill => [skill.id, [{ source: 'Occupation competence bonus', amount: skill.occupationBonus }]]))
-  const specialized = context.talentSkills.find(skill => skill.name === draft.talentOption)
-  if (specialized) {
-    const amount = draft.talent === 'Savant' ? 1 : 3
-    skillModifiers[specialized.id] = [...(skillModifiers[specialized.id] ?? []), { source: draft.talent, amount }]
-  }
-  const technicalSkill = context.techWizard && purchases.find(skill => skill.name === draft.techWizardSkill)
-  if (technicalSkill) {
-    skillModifiers[technicalSkill.id] = [...(skillModifiers[technicalSkill.id] ?? []), { source: 'Tech Wizard', amount: 2 }]
-  }
+  const skillModifiers = creationSkillModifiers(draft, context)
   return {
     created: true, id: globalThis.crypto.randomUUID(), name: draft.name.trim(), player: draft.player.trim(), appearance: draft.appearance.trim(),
     age: draft.age ? Number(draft.age) : null, origin: draft.origin.trim(), species: draft.species,
@@ -265,7 +315,8 @@ export function buildCharacter(draft, context) {
       ['Wealth', stats.wealth == null ? null : mod(stats.wealth)],
     ],
     combat: [['Melee', mod(stats.melee)], ['Ranged', mod(stats.ranged)], ['Grapple', mod(stats.grapple)]],
-    skills: purchases.filter(skill => skill.ranks || skill.grantedRanks || draft.occupationSkills.includes(skill.name))
+    skills: purchases.filter(skill => skill.ranks || skill.grantedRanks || skill.permanent
+      || (draft.talent === 'Smarty Pants 1' && skill.name === draft.talentOption))
       .map(({ id, name, ability, classContext, ranks, grantedRanks }) => ({
         id, name, ability, classContext, ranks: ranks + grantedRanks, purchasedRanks: ranks, grantedRanks,
       })),
@@ -275,9 +326,13 @@ export function buildCharacter(draft, context) {
     feats: [...new Set(feats.map(([name]) => name))].map(name => ({
       name, details: [['Source', feats.filter(entry => entry[0] === name).map(entry => entry[1]).join(', ')]],
     })),
-    talents: [{ name: draft.talent, option: draft.talentOption || undefined, details: [['Class', draft.className]] }],
-    specialAbilities: draft.traits.filter(Boolean).map(name => ({
-      name, option: name === 'Tech Wizard' ? draft.techWizardSkill : name === 'Good Natured' ? draft.goodNaturedFeat : undefined,
+    talents: [{ name: draft.talent, option: draft.talentOption || undefined, details: [
+      ['Class', draft.className],
+      ...(draft.talent === 'Hellfire and Brimstone 1' ? [['Membership', 'Confirmed by GM']] : []),
+      ...(context.talent?.tier ? [['Benefit', context.talent.description]] : []),
+    ] }],
+    specialAbilities: context.activeTraits.map(({ name, option }) => ({
+      name, option,
       details: [['Source', 'Fallout starting trait']],
     })),
     fx: [], notes: draft.notes,

@@ -4,7 +4,7 @@
 
 | Option | Campaign access |
 | --- | --- |
-| Human | Standard player species. Choose Paramilitary, Outsider, Vault Dweller, Reaver, Beastlord, or Tribal and use the approved starting package. The character's origin supplies the local or faction stock used by the package. |
+| Human | Standard player species. Choose Paramilitary, Wastelander, Vault Dweller, Reaver, Beastlord, or Tribal and use the approved starting package. The character's origin supplies the local or faction stock used by the package. |
 | Ghoul | Standard player species. Use the approved Ghoul package and keep the Knowledge (arcane lore) restriction. |
 | Super Mutant | Standard player species with the existing +2 level adjustment. Use the approved Intelligence bands and choose either campaign starting rifle with one spare reload. |
 | Deathclaw | Standard player species with the existing +3 level adjustment. Start with Toughness and two starting feat choices. Use the approved travel kit. The Enclave Enhanced Deathclaw remains a separate class path. |

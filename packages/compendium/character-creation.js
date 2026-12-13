@@ -1,3 +1,4 @@
+import { classTalents } from './talent-options.js'
 import corePilot from '../../rules/core-pilot.json' with { type: 'json' }
 import classFeatures from '../../rules/converted/core-basic-class-features.json' with { type: 'json' }
 import coreOccupations from '../../rules/converted/core-occupations.json' with { type: 'json' }
@@ -35,28 +36,48 @@ export const creationSkills = [
 ].sort((a, b) => a.name.localeCompare(b.name))
 
 const firstLevelSkillPoints = { Strong: 3, Fast: 5, Tough: 3, Smart: 9, Dedicated: 5, Charismatic: 7 }
-const talents = new Map(recordsOf('talent', corePilot, classFeatures).map(record => [record.id, record]))
+const talents = new Map(recordsOf('talent', corePilot, classFeatures, falloutPerks).map(record => [record.id, record]))
+export const startingFeats = recordsOf('feat', corePilot, coreFeats1, coreFeats2, falloutPerks)
+  .sort((a, b) => a.name.localeCompare(b.name))
 
 export const basicClasses = recordsOf('class', corePilot, classFeatures).map(record => {
   const name = record.name.replace(/ Hero$/, '')
-  const firstLevel = record.progression.rows.find(row => row.level === 1)
+  const progression = structuredClone(record.progression)
+  // CORE-02, Core PDF p. 23. Keep the source table unchanged.
+  if (record.id === 'core.class.fast-hero') {
+    progression.rows.find(row => row.level === 7).effects.find(effect => effect.target === 'defense.class').value = 6
+  }
+  const firstLevel = progression.rows.find(row => row.level === 1)
   const bonuses = Object.fromEntries(firstLevel.effects.map(({ target, value }) => [target, value]))
   const talentChoices = record.featureChoiceLists.talent
+  const bonus = record.featureChoiceLists.bonusFeat ?? record.featureChoiceLists['bonus-feat']
+  const bonusFeats = bonus.options.map(option => {
+    const id = option.startsWith('core.feat.') ? option : 'core.feat.' + option
+    return { id, name: startingFeats.find(feat => feat.id === id).name }
+  })
   const talentOptions = (talentChoices.firstLevelOptions ?? talentChoices.options)
     .map(id => talents.get(id))
     .filter(talent => talentChoices.firstLevelOptions || !talent.prerequisites)
+  for (const talent of talents.values()) {
+    if (talent.classRef !== record.id || talent.tier !== 1) continue
+    talentOptions.push(talent.id === 'fallout.talent.smarty-pants-1'
+      ? { ...talent, choices: [{ id: 'skill', count: 1 }] } : talent)
+  }
   return {
     id: record.id,
     name,
     keyAbility: record.keyAbility.slice(0, 3).toUpperCase(),
     hitDie: Number(record.hitDie.slice(2)),
     skillPoints: firstLevelSkillPoints[name],
+    progression,
+    // Core PDF pp. 20–32, 41 and CORE-03. Later levels use the unmultiplied base.
+    advancement: { actionBase: 5, skillBase: firstLevelSkillPoints[name], bonusFeats, talents: classTalents(record, talents) },
     bab: bonuses['attack.base'],
     fortitude: bonuses['save.fortitude.base'],
     reflex: bonuses['save.reflex.base'],
     will: bonuses['save.will.base'],
     defense: bonuses['defense.class'],
-    defenseByLevel: Object.fromEntries(record.progression.rows.map(row => [
+    defenseByLevel: Object.fromEntries(progression.rows.map(row => [
       row.level, row.effects.find(effect => effect.target === 'defense.class')?.value,
     ])),
     reputation: bonuses['reputation.base'],
@@ -68,9 +89,6 @@ export const basicClasses = recordsOf('class', corePilot, classFeatures).map(rec
     sourcePdf: record.sourcePdf,
   }
 })
-
-export const startingFeats = recordsOf('feat', corePilot, coreFeats1, coreFeats2, falloutPerks)
-  .sort((a, b) => a.name.localeCompare(b.name))
 
 const availableFutureOccupations = new Set(['Drifter', 'Gladiator', 'Outcast', 'Scavenger', 'Transporter'])
 const featLabels = new Map(startingFeats.map(record => [record.id.split('.').at(-1), record.name]))

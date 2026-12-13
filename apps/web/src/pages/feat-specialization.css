@@ -1,0 +1,30 @@
+.exchange-slot {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  padding: .8rem; border: 1px solid var(--border); border-radius: .45rem;
+  background: #181b14; overflow-wrap: anywhere;
+}
+.exchange-slot strong { color: var(--accent); }
+.exchange-slot p { margin: .35rem 0; }
+.feat-buttons { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.creation-option-dialog .feat-actions { grid-template-columns: minmax(0, 1fr); }
+.feat-actions > [aria-live] { max-height: 20dvh; overflow: auto; }
+.creation-option-dialog:has(.feat-actions) .embedded-options > .disclosure-body:not(:has(.option-filters)) {
+  grid-template-rows: minmax(0, 1fr);
+}
+.creation-option-dialog:has(.feat-actions) .option-filters:not(:has(.available-only)) {
+  grid-template-columns: 1fr;
+}
+.creation-option-dialog:has(.feat-actions) .option-filters:not(:has(.available-only)) p { grid-column: 1; }
+@media (max-width: 26rem) {
+  .feat-actions .feat-buttons button { font-size: .9rem; padding-inline: .5rem; }
+}
+@media (max-height: 30rem) and (min-width: 40rem) {
+  .creation-option-dialog[open]:has(.feat-actions) {
+    display: grid; grid-template-columns: 3fr 2fr; grid-template-rows: auto minmax(0, 1fr);
+    width: calc(100% - 1rem); height: calc(100dvh - 1rem);
+  }
+  .creation-option-dialog:has(.feat-actions) .creation-option-header { grid-column: 1 / -1; }
+  .creation-option-dialog:has(.feat-actions) .option-picker { overflow-y: auto; }
+  .creation-option-dialog .feat-actions { position: static; min-height: 0; grid-template-rows: minmax(0, 1fr) auto; }
+  .feat-actions > [aria-live] { max-height: 100%; }
+}

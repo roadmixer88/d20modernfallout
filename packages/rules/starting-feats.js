@@ -1,4 +1,5 @@
 import { startingFeats } from '../compendium/character-creation.js'
+import { campaignFeatText, featCorrections } from '../compendium/feat-options.js'
 import meleeEquipment from '../../rules/converted/core-equipment-part-3.json' with { type: 'json' }
 import rangedEquipment from '../../rules/converted/core-equipment-part-2.json' with { type: 'json' }
 
@@ -55,6 +56,11 @@ function hasRangedProficiency(known, proficiency) {
   return known.has('core.feat.' + type + '-proficiency')
 }
 
+function purchaseFor(ref, character) {
+  const skillKey = ref.slice(6, -6).replaceAll('.', '-')
+  return character.purchases.find(skill => key(skill.name) === skillKey)
+}
+
 function resolve(ref, character, known, selection) {
   if (ref === 'character.feats') return known
   if (ref === 'character.level') return character.stats.level
@@ -68,9 +74,8 @@ function resolve(ref, character, known, selection) {
   const [type, name] = ref.split('.')
   if (type === 'ability') return character.stats.scores[abilities[name]]
   if (type === 'skill') {
-    const skillKey = ref.slice(6, -6).replaceAll('.', '-')
-    const skill = character.purchases.find(skill => key(skill.name) === skillKey)
-    return skill ? skill.ranks + skill.grantedRanks : 0
+    const skill = purchaseFor(ref, character)
+    return skill ? skill.ranks + (skill.grantedRanks ?? 0) : 0
   }
 }
 
@@ -157,12 +162,20 @@ function meetsFeat(item, character, known) {
     || meets(item.feat.prerequisites, character, known, item)
 }
 
+export function featLimit(feat) {
+  return feat.selection?.maxInstances ?? feat.maximumSelections ?? (feat.selection?.repeatable ? Infinity : 1)
+}
+
+export function featSpecialization(feat) {
+  return feat.choices?.map(choice => persistentChoiceLabels[choice.id]).find(Boolean)
+}
+
 function selectionProblem(item, featAllowed, seen) {
   if (!item.feat) return 'Choose a listed feat instead of “' + item.name + '”.'
   const { feat, option } = item
   if (!featAllowed(feat.name)) return feat.name + ' is barred by your origin.'
   if (weaponFeats.has(feat.id) && !option) return feat.name + ' needs a weapon in parentheses after the feat name.'
-  const maximum = feat.selection?.maxInstances ?? feat.maximumSelections ?? (feat.selection?.repeatable ? Infinity : 1)
+  const maximum = featLimit(feat)
   const distinctOption = feat.selection?.uniqueBy || feat.selection?.distinctBy
   const previous = seen.get(feat.id) ?? { count: 0, options: new Set() }
   const selected = distinctOption ? selectionOptions(option) : []
@@ -173,9 +186,9 @@ function selectionProblem(item, featAllowed, seen) {
   return ''
 }
 
-function parameterProblem(item, character, known) {
+function parameterProblem(item, character, known, parameter) {
   if (weaponFeats.has(item.feat.id)) return '' // Proficiency and weapon eligibility form a prerequisite.
-  const parameter = parameterFor(item.feat, character, known)
+  parameter ??= parameterFor(item.feat, character, known)
   if (!parameter) return ''
   const selected = selectionOptions(item.option)
   if (selected.length !== parameter.count || new Set(selected).size !== selected.length
@@ -213,30 +226,142 @@ function resolveSelections({ feats, occupation, character, featAllowed, excludeI
   return { known, seen, problems, pending }
 }
 
-function requirementsFor(item, character, known, onlyUnmet) {
-  if (item.feat.id === martialArts) {
-    return onlyUnmet && meetsFeat(item, character, known) ? [] : ['base attack bonus +1 or a Fast Hero level']
+// A missing record is unknown, especially for the negative prerequisite
+// on Mutation Immunity (d20 Apocalypse PDF p. 59).
+function campaignCheck(rule, { allegiances, mutations }) {
+  if (rule.ref === 'character.hasDeclaredAllegiance') {
+    return { text: 'a declared allegiance', met: allegiances?.some(name => name.trim()) }
   }
-  const rule = item.feat.prerequisites
-  if (typeof rule === 'boolean') return rule ? [] : ['this feat is unavailable']
-  const clauses = rule.op === 'all' ? rule.args : [rule]
-  return clauses.filter(clause => !onlyUnmet || !meets(clause, character, known, item)).map(readable)
+  if (rule.op === 'not' && rule.args[0].op === 'present' && rule.args[0].args[0].ref === 'character.mutations') {
+    return { text: 'no mutations', met: mutations == null ? undefined : mutations.length === 0 }
+  }
+  if (rule.op === 'present' && rule.args[0].ref === 'mutation.dealsHitPointDamage') {
+    const met = mutations?.some(mutation => mutation.dealsHitPointDamage === true)
+    const unknown = mutations?.some(mutation => typeof mutation.dealsHitPointDamage !== 'boolean')
+    return { text: 'a mutation that deals hit point damage', met: !met && unknown ? undefined : met }
+  }
 }
 
-export function startingFeatDetails(value, options) {
+export function prerequisiteChecks(item, character, known) {
+  if (item.feat.id === martialArts) {
+    return [{ text: 'base attack bonus +1 or a Fast Hero level', met: meetsFeat(item, character, known) }]
+  }
+  const rule = item.feat.prerequisites
+  if (typeof rule === 'boolean') return rule ? [] : [{ text: 'this feat is unavailable', met: false }]
+  const clauses = rule.op === 'all' ? rule.args : [rule]
+  return clauses.map(rule => {
+    const campaign = campaignCheck(rule, character)
+    if (campaign) return campaign
+    if (!['all', 'not', 'gte', 'lt', 'eq', 'has'].includes(rule.op)) {
+      return { text: 'a prerequisite the preview cannot check', reviewKind: 'implementation' }
+    }
+    const [left, value] = rule.args
+    const ref = left.ref ?? left.args?.[0]?.ref ?? ''
+    const ability = ref.startsWith('ability.') ? abilities[ref.split('.')[1]] : undefined
+    return { ref, value, ability, text: readable(rule), met: meets(rule, character, known, item) }
+  })
+}
+
+function requirementsFor(item, character, known, onlyUnmet) {
+  return prerequisiteChecks(item, character, known).filter(check => !onlyUnmet || !check.met).map(check => check.text)
+}
+
+function inspectStartingFeat(value, options) {
   const item = { name: value, ...parseStartingFeat(value) }
-  if (!item.feat) return { requirements: [], unmet: [], selectedOptions: [] }
+  if (!item.feat) return { details: { requirements: [], unmet: [], selectedOptions: [] } }
   const { character, featAllowed } = options
   const { known, seen } = resolveSelections(options)
+  const previous = seen.get(item.feat.id)
   const parameter = parameterFor(item.feat, character, known)
-  const problem = selectionProblem(item, featAllowed, seen) || parameterProblem(item, character, known)
-  return {
+  if (parameter && previous?.options.size) {
+    parameter.options = parameter.options.filter(name => !previous.options.has(normalize(name)))
+  }
+  const problem = selectionProblem(item, featAllowed, seen) || parameterProblem(item, character, known, parameter)
+  const checks = prerequisiteChecks(item, character, known)
+  const details = {
     feat: item.feat,
-    requirements: requirementsFor(item, character, known, false),
-    unmet: [...(problem ? [problem] : []), ...requirementsFor(item, character, known, true)],
+    requirements: checks.map(check => check.text),
+    unmet: [...(problem ? [problem] : []), ...checks.filter(check => !check.met).map(check => check.text)],
     parameter,
     selectedOptions: selectionOptions(item.option),
   }
+  return { details, previous, checks, known, problem }
+}
+
+export function startingFeatDetails(value, options) {
+  return inspectStartingFeat(value, options).details
+}
+
+// Report the rank clauses independently. Meeting one does not imply that
+// the character meets the feat's other prerequisites (Core PDF pp. 77–78).
+export function startingFeatRankChecks(options) {
+  const { feats, occupation, character } = options
+  const { known } = resolveSelections(options)
+  return feats.flatMap(([name, source]) => {
+    if (!['Starting feat', 'Good Natured', occupation].includes(source)) return []
+    const item = parseStartingFeat(name)
+    if (!item.feat) return []
+    return prerequisiteChecks(item, character, known)
+      .filter(check => check.ref?.startsWith('skill.'))
+      .map(check => ({ ...check, feat: name, skill: purchaseFor(check.ref, character) }))
+  })
+}
+
+// Core PDF pp. 77–78. Another starting feat or a later skill purchase can
+// satisfy a prerequisite, but the completed selection must pass startingFeatProblem.
+function canComplete(checks, options, known, pending = new Set()) {
+  const { character, featAllowed, slotCount = 2 } = options
+  return checks.every(({ met, ref, value }) => {
+    if (met) return true
+    if (ref?.startsWith('skill.')) {
+      const skill = purchaseFor(ref, character)
+      return skill && value <= skill.cap
+    }
+    if (ref !== 'character.feats') return false
+    if (pending.has(value)) return true
+    const name = namesById.get(value)
+    if (!name || !featAllowed(name) || pending.size >= slotCount - 1) return false
+    pending.add(value)
+    const item = parseStartingFeat(name)
+    return canComplete(prerequisiteChecks(item, character, known), options, known, pending)
+  })
+}
+
+export function startingFeatOption(value, options) {
+  const { details, checks, previous, known, problem } = inspectStartingFeat(value, options)
+  const { feat, parameter } = details
+  if (!feat) return
+  const { id, name, sourcePdf, source } = feat
+  const result = {
+    id, name, details, requirements: details.requirements.join(', ') || 'None listed',
+    benefit: campaignFeatText(feat),
+    source: [sourcePdf, 'PDF ' + source.pdfPages.join(', '), featCorrections[name]?.[0]].filter(Boolean).join(' · '),
+  }
+  const status = (status, reason, canApply = false) => ({ ...result, status, reason, canApply })
+  if (!options.featAllowed(name)) return status('blocked', problem)
+  if (previous && previous.count >= featLimit(feat)) return status('owned', 'Already granted or chosen in another slot.')
+  if (parameter && parameter.options.length < parameter.count) {
+    return status('blocked', 'Too few eligible choices for ' + parameter.label.toLowerCase() + '.')
+  }
+  // The parameter picker shows only proficient choices. Missing specialization
+  // is a prompt to choose one, never a reason to disable the entire entry.
+  const missing = checks.filter(check => !check.met && check.ref !== 'character.weaponProficiencies')
+  const needs = missing.length ? 'Needs ' + missing.map(check => check.text).join(', ') + '.' : ''
+  if (missing.length) {
+    // Count the whole chain against the number of other slots. A granted
+    // prerequisite is free, while a prerequisite in another starting slot is not.
+    const granted = new Set(known)
+    for (const [choice, source] of options.feats) {
+      if (source === 'Starting feat') granted.delete(parseStartingFeat(choice).feat?.id)
+    }
+    const required = prerequisiteChecks(parseStartingFeat(value), options.character, granted)
+      .filter(check => check.ref !== 'character.weaponProficiencies')
+    if (!canComplete(required, options, granted)) return status('blocked', needs)
+  }
+  const incomplete = parameter && (problem || checks.some(check => !check.met && check.ref === 'character.weaponProficiencies'))
+  const prompt = incomplete ? 'Choose ' + parameter.count + ' eligible ' + parameter.label.toLowerCase()
+    + (parameter.count > 1 ? ' options.' : '.') : ''
+  return status(missing.length ? 'conditional' : 'available', [needs, prompt].filter(Boolean).join(' '), !incomplete)
 }
 
 export function startingFeatProblem(options) {

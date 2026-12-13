@@ -1,34 +1,49 @@
 import React, { useLayoutEffect, useRef, useState } from 'react'
-import { basicClasses, startingBackgrounds, startingSpecies } from '../../../../packages/compendium/character-creation.js'
+import { startingBackgrounds } from '../../../../packages/compendium/character-creation.js'
+import { SpeciesPicker } from './species-picker.jsx'
+import { BackgroundPicker, backgroundSummary } from './background-picker.jsx'
+import { speciesStats } from '../species-change.js'
 import { ABILITY_KEYS, POINT_BUY_BUDGET, POINT_BUY_COSTS, pointBuyTotal } from '../../../../packages/rules/character-creation.js'
-import { abilityNames, buildCharacter, creationContext, initialDraft, startingChoiceProblems, stepProblem, steps } from '../character-creation.js'
+import { abilityNames, buildCharacter, creationContext, initialDraft, occupationFeatOptions, pendingIntelligence, startingChoiceProblems, stepProblem, steps } from '../character-creation.js'
 import { StartingChoices } from './starting-choices.jsx'
-
-function SelectField({ label, value, options, onChange, placeholder = 'Choose…' }) {
-  return <label>{label}<select value={value} onChange={event => onChange(event.target.value)}>
-    <option value="">{placeholder}</option>
-    {options.map(name => <option key={name}>{name}</option>)}
-  </select></label>
-}
+import { OccupationPicker, OccupationReview } from './occupation-picker.jsx'
+import { ClassPicker, ClassReview } from './class-picker.jsx'
+import { CharacterOptions } from '../components/character-options.jsx'
+import { SkillSpecialization } from './skill-specialization.jsx'
+import { OccupationSkills } from './occupation-skills.jsx'
 
 function Source({ record }) {
   return record && <p className="source">{record.sourcePdf}, PDF pp. {record.source.pdfPages.join(', ')}</p>
 }
 
+function OccupationFeats({ draft, context, onChange }) {
+  const { occupation } = context
+  const options = occupationFeatOptions(draft, context)
+  const selected = options.find(option => option.name === context.activeOccupationFeat)
+  return <>
+    {draft.occupationFeat && !selected && <p role="status" className="source">
+      {draft.occupationFeat} is inactive for {occupation.name}.
+      {options.length > 0 && ' Choose a replacement below.'}
+      <button type="button" className="text-button" onClick={() => onChange('')}>Remove inactive feat</button>
+    </p>}
+    {options.length > 0 && <CharacterOptions key={occupation.id} compact title="Occupation bonus feat"
+      description="Choose one. Expand a feat to see its requirements and benefit."
+      options={options} selectedId={selected?.id} onSelect={option => onChange(option.name)} />}
+  </>
+}
+
 const stepTarget = index => ['identity', 'abilities', 'class', 'occupation'][index]
-const withPrevious = (options, current) => current && !options.includes(current) ? [current, ...options] : options
 
 export function CharacterCreation({ onCancel, onCreate }) {
   const [draft, setDraft] = useState(initialDraft)
   const [step, setStep] = useState(0)
   const [attempt, setAttempt] = useState(null)
   const [reviewEdit, setReviewEdit] = useState(false)
-  const [confirmCancel, setConfirmCancel] = useState(false)
   const heading = useRef(null)
   const errorSummary = useRef(null)
-  const cancelControl = useRef(null)
   const context = creationContext(draft)
-  const { heroClass, occupation, occupations, occupationSkills, purchases, skillSpent, stats, species } = context
+  const { heroClass, occupation, purchases, skillSpent, species } = context
+  const stats = step === 5 && speciesStats(draft, context)
   const spent = pointBuyTotal(draft.buy)
   const remaining = POINT_BUY_BUDGET - spent
 
@@ -37,13 +52,12 @@ export function CharacterCreation({ onCancel, onCreate }) {
       : { [stepTarget(step)]: stepProblem(step, draft, context) }
     : {}
   const errorEntries = Object.entries(errors).filter(([, message]) => message)
-  const reviewProblems = step === 5 ? steps.slice(0, 5).map((_, index) => stepProblem(index, draft, context)) : []
+  const reviewProblems = step === 5 ? steps.slice(0, 5).map((_, index) => stepProblem(index, draft, { ...context, stats })) : []
 
   useLayoutEffect(() => {
-    if (confirmCancel) cancelControl.current?.focus()
-    else if (attempt?.step === step && errorSummary.current) errorSummary.current.focus()
+    if (attempt?.step === step && errorSummary.current) errorSummary.current.focus()
     else heading.current?.focus()
-  }, [step, attempt, confirmCancel])
+  }, [step, attempt])
 
   function update(changes) {
     setDraft(previous => ({ ...previous, ...changes }))
@@ -112,12 +126,9 @@ export function CharacterCreation({ onCancel, onCreate }) {
           {input('Player name', 'player')}
           {input('Age in years', 'age', { type: 'number', min: 1 })}
           {input('Origin or home settlement', 'origin')}
-          <SelectField label="Species" value={draft.species} options={startingSpecies.map(item => item.name)}
-            onChange={species => species && set('species')(species)} />
-          {draft.species === 'Human' && <SelectField label="Human background" value={draft.background}
-            options={startingBackgrounds.map(item => item.name)}
-            onChange={set('background')} />}
         </div>
+        <SpeciesPicker draft={draft} context={context} update={update} />
+        {draft.species === 'Human' && <BackgroundPicker draft={draft} context={context} update={update} />}
         <label className="creation-check"><input type="checkbox" checked={draft.groundTransport}
           onChange={event => set('groundTransport')(event.target.checked)} />
           My origin includes ground transport experience</label>
@@ -160,62 +171,39 @@ export function CharacterCreation({ onCancel, onCreate }) {
           {input('Intelligence after species roll', 'mutantIntelligence', { type: 'number', min: 1, max: 22 })}
         </>}
         {context.validScores && draft.species !== 'Human' && <p>Adjusted scores · {
-          ABILITY_KEYS.map(key => key + ' ' + context.scores[key]).join(' / ')
+          ABILITY_KEYS.map(key => key === 'INT' && pendingIntelligence(draft) ? 'INT pending' : key + ' ' + context.scores[key]).join(' / ')
         }</p>}
         <p className="source">d20 Modern Core Rulebook, PDF p. 16 · Campaign ruling FALLOUT-10</p>
       </section>}
 
       {step === 2 && <section id="creation-class" tabIndex={-1} aria-describedby={errors.class ? "creation-class-error" : undefined}>
+        <ClassPicker draft={draft} context={context} update={update} />
+        {heroClass && <CharacterOptions key={heroClass.id} title="Starting talent"
+          description="Select one talent. Expand its name to check requirements, benefits and sources."
+          options={context.talentOptions} selectedId={context.talent?.id}
+          onSelect={option => update({ talent: option.name, talentOption: '', membershipConfirmed: false })} />}
+        {context.talent && <p><strong>{draft.talent}</strong> · {context.talentOptions.find(item => item.id === context.talent.id)?.benefit}</p>}
         <div className="creation-grid">
-          <SelectField label="First-level class" value={draft.className} options={basicClasses.map(item => item.name)}
-            onChange={set('className')} />
-          {heroClass && <SelectField label="Starting talent" value={draft.talent}
-            options={withPrevious(heroClass.talents, draft.talent)} onChange={talent => update({ talent, talentOption: '' })} />}
-          {context.talent?.choices?.[0]?.id === 'skill' && <SelectField label="Talent skill"
-            value={draft.talentOption} options={withPrevious(context.talentSkills.map(skill => skill.name), draft.talentOption)}
-            onChange={set('talentOption')} />}
+          {context.talent?.choices?.[0]?.id === 'skill' && <SkillSpecialization draft={draft} context={context} update={update} field="talentOption" />}
           {context.talent?.choices?.[0]?.id === 'gender' && input('Gender affected by Charm', 'talentOption')}
+          {draft.talent === 'Hellfire and Brimstone 1' && <label>
+            <input type="checkbox" checked={draft.membershipConfirmed}
+              onChange={event => update({ membershipConfirmed: event.target.checked })} />
+            My GM confirmed membership in a qualifying religion or organization.
+          </label>}
         </div>
-        {context.talent && <p>{context.talent.description}</p>}
-        {stats && <p>Level 1 · {stats.maxHP} HP · {stats.skillPoints} skill points · Defense {stats.defense}</p>}
-        {draft.talent === 'Linguist' && <p>Linguist requires three spoken languages. Record those in Starting choices.</p>}
+        {draft.talent === 'Linguist' && <p>Record training in three different languages in Starting choices. Spoken and written training both count.</p>}
         <Source record={heroClass} />
       </section>}
       {step === 3 && <section id="creation-occupation" tabIndex={-1} aria-describedby={errors.occupation ? "creation-occupation-error" : undefined}>
         {draft.species === 'Deathclaw'
         ? <p>Deathclaws start without an occupation.</p>
         : <>
-          <SelectField label="Starting occupation" value={draft.occupation} options={withPrevious(occupations.map(item => item.name), draft.occupation)}
-            onChange={name => {
-              const next = occupations.find(item => item.name === name)
-              update({
-                occupation: name,
-                occupationSkills: draft.occupationSkills.filter(skill => next?.skills.includes(skill)),
-                occupationFeat: next?.feats.includes(draft.occupationFeat) ? draft.occupationFeat : '',
-              })
-            }} />
-          {!draft.age && <p>Enter your character’s age in Identity &amp; origin to see age-gated occupations.</p>}
+          <OccupationPicker draft={draft} context={context} onChange={set('occupation')} />
+          {!draft.age && <p>Enter your character’s age in Identity &amp; origin to check age requirements.</p>}
           {occupation && <>
-            <p>{occupation.prerequisite} · Wealth bonus +{occupation.wealth} · Reputation bonus +{occupation.reputation}</p>
-            {!!occupation.skillCount && <fieldset className="creation-options">
-              <legend>Choose {occupation.skillCount} occupation skills ({draft.occupationSkills.length} selected)</legend>
-              {draft.occupationSkills.filter(name => !occupationSkills.some(skill => skill.name === name)).map(name =>
-                <button key={name} type="button" onClick={() => set('occupationSkills')(draft.occupationSkills.filter(skill => skill !== name))}>
-                  Remove unavailable skill {name}
-                </button>)}
-              {occupationSkills.map(skill => <label key={skill.id}>
-                <input type="checkbox" checked={draft.occupationSkills.includes(skill.name)}
-                  disabled={draft.occupationSkills.length >= occupation.skillCount && !draft.occupationSkills.includes(skill.name)}
-                  onChange={event => update({
-                    occupationSkills: event.target.checked
-                      ? [...draft.occupationSkills, skill.name]
-                      : draft.occupationSkills.filter(name => name !== skill.name),
-                  })} />
-                {skill.name}{skill.classContext !== 'Cross-class' ? ' (+1 competence)' : ''}
-              </label>)}
-            </fieldset>}
-            {!!occupation.feats.length && <SelectField label="Occupation bonus feat" value={draft.occupationFeat}
-              options={withPrevious(occupation.feats.filter(Boolean), draft.occupationFeat)} onChange={set('occupationFeat')} />}
+            <OccupationFeats draft={draft} context={context} onChange={set('occupationFeat')} />
+            {!!occupation.skillCount && <OccupationSkills draft={draft} context={context} onChange={set('occupationSkills')} />}
             <Source record={occupation} />
           </>}
         </>}
@@ -226,20 +214,27 @@ export function CharacterCreation({ onCancel, onCreate }) {
       {step === 5 && <>
         <div className="creation-review">
           {[
-            ['Identity & origin', <p>{[draft.name, draft.species, draft.species === 'Human' && draft.background, draft.origin].filter(Boolean).join(' · ')}</p>],
+            ['Identity & origin', <>
+              <p>{[draft.name, draft.species, draft.species === 'Human' && draft.background, draft.origin].filter(Boolean).join(' · ')}</p>
+              {draft.species === 'Human' && <p>Background benefit · {backgroundSummary(draft, context)}</p>}
+              <p>Class level 1 · Species level adjustment +{species.effectiveCharacterLevelAdjustment}</p>
+            </>],
             ['Ability scores', stats && <p>{ABILITY_KEYS.map(key => key + ' ' + stats.scores[key]).join(' · ')}</p>],
-            ['First class', <><p>{draft.className} Hero 1 · {draft.talent}</p>
-              {stats && <p>Effective level {stats.effectiveLevel} · {stats.hp} HP · Defense {stats.defense} · {stats.actionPoints} action points</p>}</>],
-            ['Occupation', <p>{[occupation?.name || 'None', ...draft.occupationSkills].join(' · ')}</p>],
+            ['First class', <ClassReview draft={draft} stats={stats} />],
+            ['Occupation', <OccupationReview context={context} />],
             ['Starting choices', <>
-              <p>Traits · {draft.traits.filter(Boolean).join(', ') || 'None'}</p>
+              <p>Traits · {context.activeTraits.map(({ name, option }) => option ? name + ' (' + option + ')' : name).join(', ') || 'None'}</p>
               <h4>Feats</h4>
               <ul>{context.feats.map(([name, source], index) => <li key={index}>{name} · {source === 'Starting feat' ? 'Chosen' : source}</li>)}</ul>
               <h4>Skill ranks</h4>
               {stats && <p>{skillSpent} of {stats.skillPoints} points spent</p>}
               <ul>{purchases.filter(skill => skill.ranks || skill.grantedRanks || skill.occupationBonus).map(skill =>
                 <li key={skill.id}>{skill.name} · {skill.ranks} purchased · {skill.grantedRanks} granted
-                  {skill.occupationBonus ? ' · +1 occupation competence' : ''}</li>)}</ul>
+                  {skill.occupationBonus ? ' · +1 occupation competence' : ''}
+                  {' · '}{skill.ranks + skill.grantedRanks} total ranks · {skill.ranks * skill.cost} points</li>)}</ul>
+              {context.unavailableRanks.map(skill => <p className="creation-error" key={skill.id}>
+                {skill.name} · {skill.ranks} purchased ranks unavailable
+              </p>)}
               <p>Languages · {draft.languages.trim() || (draft.species === 'Deathclaw' ? 'Deathclaw' : 'None recorded')}</p>
               <h4>Starting gear</h4>
               {context.startingGear?.packageName === draft.startingGear?.packageName && context.startingGear?.inventory.length > 0
@@ -249,7 +244,7 @@ export function CharacterCreation({ onCancel, onCreate }) {
                 </li>)}</ul>
                 : !draft.gear.trim() && <p>None recorded</p>}
               {draft.gear.trim() && <p>Additional gear · {draft.gear.trim()}</p>}
-              <p>Starting Wealth · {stats?.wealth ?? 'None recorded'}</p>
+              {stats && <p>Starting Wealth · {stats.wealth ?? 'None recorded'}</p>}
             </>],
           ].map(([label, content], index) => <section className="creation-review-group" key={label}>
             <div className="creation-review-title">
@@ -263,14 +258,8 @@ export function CharacterCreation({ onCancel, onCreate }) {
         <p>This saves the character as the active sheet.</p>
       </>}
 
-      {confirmCancel && <section className="creation-cancel panel" role="group" aria-labelledby="creation-cancel-heading">
-        <h3 id="creation-cancel-heading">Discard this draft?</h3>
-        <p>You can keep editing or discard the unsaved choices.</p>
-        <button ref={cancelControl} type="button" onClick={() => setConfirmCancel(false)}>Keep editing</button>
-        <button type="button" onClick={onCancel}>Discard draft</button>
-      </section>}
       <div className="creation-actions">
-        <button type="button" onClick={() => draft === initialDraft ? onCancel() : setConfirmCancel(true)}>Cancel creation</button>
+        <button type="button" onClick={onCancel}>Cancel creation</button>
         {step > 0 && <button type="button" onClick={() => goTo(step - 1)}>Back</button>}
         <button className="creation-primary" type="submit">{step === steps.length - 1 ? 'Create character' : reviewEdit ? 'Return to review' : 'Continue'}</button>
       </div>

@@ -6,11 +6,11 @@ Source: *Fallout d20 Rules*, physical PDF pages 1–14. The PDF begins with lice
 
 PDF 3 describes the resource wars, the origins of the Vault program, and the Great War of 2077. The source dates the first Vault to 2054 as part of Project Safehouse, which the next page dates through 2069. The text places the Anchorage Front Line in 2059 and the invasion of Alaska in 2066. Fusion technology and powered armor changed the conflict before the bombs fell. The wartime technology and the Great War provide a backdrop for salvage, resilient equipment and surviving settlements.
 
-**Life After the Bomb** begins at the bottom right of PDF 3 and continues at the top left of PDF 4. Some Vaults opened comparatively early, others remained sealed for generations. Survivors established farms, settlements, and trading routes amid the ruins. **The World in Review** follows. Project Safehouse planned 122 Vaults, each nominally built to sustain 1,000 people. The shelters had supplies and tools to restart communities. The introduction presents the Vaults as covert experiments in isolation and settlement. It portrays Vault Dwellers as familiar with advanced technology and often unfamiliar with surface life. **Outsiders**, at the lower right of PDF 4, ranges from survivors of older shelters to inhabitants of towns and tribes. Their descriptions continue at the top of PDF 5.
+**Life After the Bomb** begins at the bottom right of PDF 3 and continues at the top left of PDF 4. Some Vaults opened comparatively early, others remained sealed for generations. Survivors established farms, settlements, and trading routes amid the ruins. **The World in Review** follows. Project Safehouse planned 122 Vaults, each nominally built to sustain 1,000 people. The shelters had supplies and tools to restart communities. The introduction presents the Vaults as covert experiments in isolation and settlement. It portrays Vault Dwellers as familiar with advanced technology and often unfamiliar with surface life. **Wastelanders**, at the lower right of PDF 4, range from survivors of older shelters to inhabitants of towns and tribes. Their descriptions continue at the top of PDF 5.
 
 PDF 5 then describes **Ghouls**, **Super Mutants**, and **Deathclaws**. The Super Mutant discussion continues across the gutter. Ghouls are long-lived survivors who sometimes form their own settlements after rejection elsewhere. Super Mutants are scattered after the fall of the Master's army. Deathclaws are portrayed as territorial, organized hunters whose capacity for speech is contested in the setting. A settlement's response to these characters can vary by campaign.
 
-The introductory material on PDF 7–8 supplies backgrounds for who a Human character might be. Vault Dwellers come from shelter populations. Some paramilitary groups descend from troops that retained access to hardened military sites and equipment. Outsiders have adapted to salvage, farming and trade. Tribals are generally portrayed as less dependent on prewar technology. Beastlords are presented as a variety of Tribal society with a companion ability. PDF 8 continues the character descriptions into Deathclaws. The race sections on PDF 9–14 describe appearance and relations before the player traits. Ghouls have visibly altered bodies, Super Mutants are unusually large, and Deathclaws are visibly nonhuman. These descriptions give players possible social obstacles and character hooks, while the trait tables below supply the mechanical effects.
+The introductory material on PDF 7–8 supplies backgrounds for who a Human character might be. Vault Dwellers come from shelter populations. Some paramilitary groups descend from troops that retained access to hardened military sites and equipment. Wastelanders include scavengers and settlers who make a living through salvage, farming and trade. Tribals are generally portrayed as less dependent on prewar technology. Beastlords are presented as a variety of Tribal society with a companion ability. PDF 8 continues the character descriptions into Deathclaws. The race sections on PDF 9–14 describe appearance and relations before the player traits. Ghouls have visibly altered bodies, Super Mutants are unusually large, and Deathclaws are visibly nonhuman. These descriptions give players possible social obstacles and character hooks, while the trait tables below supply the mechanical effects.
 
 ## Creating a character
 
@@ -75,12 +75,12 @@ The published ranges overlap at 20. The equipment lists also differ. PDF 13 give
 
 ## Human backgrounds
 
-Read Paramilitary, Outsider and Vault Dweller on PDF 11, then finish the Vault Dweller entry at the top of PDF 12. Reaver begins in the left column of 12 and runs to the right. Beastlord continues onto PDF 13 before Tribal.
+Read Paramilitary, Wastelander and Vault Dweller on PDF 11, then finish the Vault Dweller entry at the top of PDF 12. Reaver begins in the left column of 12 and runs to the right. Beastlord continues onto PDF 13 before Tribal.
 
 | Background | Starting benefits | Notable skill or feat rules |
 | --- | --- | --- |
 | Paramilitary | Personal Firearms Proficiency. Fatigues, armor, knife, sidearm, longarm, three reloads per weapon, water and food for a week. | Knowledge (arcane lore) barred, Pilot and Ride initially barred. The standard five vehicle/Wealth feat exclusions apply. |
-| Outsider | 3 ranks in Survival. Clothes, knife, one conventional firearm with two reloads, water and food. | Computer Use, Drive, Arcane Lore, Pilot and Swim initially barred. Arcane Lore remains barred. The standard five feat exclusions apply. Emergency Services occupation excluded. |
+| Wastelander | 3 ranks in Survival. Clothes, knife, one conventional firearm with two reloads, water and food. | Computer Use, Drive, Arcane Lore, Pilot and Swim initially barred. Arcane Lore remains barred. The standard five feat exclusions apply. Emergency Services occupation excluded. |
 | Vault Dweller | 3 ranks in Computer Use. Vault suit, Pipboy, ranged weapon with three reloads, two flares, two stimpaks, water and food. | Several Survival-adjacent and vehicle skills are initially barred. Arcane Lore remains barred. The specific feat list includes Windfall among choices that can be learned later. |
 | Reaver | 3 ranks in one Intelligence skill. Clothes with electronics, two stimpaks, water, food and one weapon. | Handle Animal is always cross-class. Animal Affinity gives half its usual bonus. Weapon is 45% likely to be energy, then 75% pistol or 25% rifle. Energy option gives two reloads and the conventional option gives three. |
 | Beastlord | 3 ranks in Handle Animal and the animal companion option. Clothing, water or milk, food and a weapon. | Technology-related skills are always cross-class. Animal Affinity has twice its usual bonus. Only Religious and Rural occupations allowed. A weapon has a 40% chance of being a firearm with two reloads. |
@@ -130,7 +130,7 @@ Beastlords may teach three tricks or tasks per companion Intelligence point. The
 
 **Barred occupations.** Celebrity, Creative, Dilettante, Entrepreneur, Investigative, Rural.
 
-### Outsider
+### Wastelander
 
 **Fallout campaign equipment.** Choose one eligible firearm from local stock without an issue roll: Browning High Power, conventional revolver, Pipe Rifle, Medium Bolt-Action Hunting Rifle, Winchester 94, conventional pump shotgun, or sawed-off shotgun. The Colt 6520 is a selected PL 5 option where stocked. The package includes two spare reloads for the chosen firearm.
 
@@ -166,7 +166,7 @@ Beastlords may teach three tricks or tasks per companion Intelligence point. The
 
 **Barred occupations.** Athlete, Celebrity, Dilettante, Investigative.
 
-**Fallout campaign equipment.** Choose from the approved Outsider firearm pool with three spare reloads unless an energy weapon is rolled. An established PL 6 source (faction stock, vault stock, or rare salvage) is required before making the 45% energy-weapon roll. On an energy result, roll 75% for a Wattz 1000 pistol or 25% for a standard Wattz 2000 rifle. Either energy weapon comes with two spare reloads. Functioning PL 6 clothing electronics require an established PL 6 source.
+**Fallout campaign equipment.** Choose from the approved Wastelander firearm pool with three spare reloads unless an energy weapon is rolled. An established PL 6 source (faction stock, vault stock, or rare salvage) is required before making the 45% energy-weapon roll. On an energy result, roll 75% for a Wattz 1000 pistol or 25% for a standard Wattz 2000 rifle. Either energy weapon comes with two spare reloads. Functioning PL 6 clothing electronics require an established PL 6 source.
 
 ### Beastlord
 

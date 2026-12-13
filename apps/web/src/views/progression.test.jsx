@@ -1,20 +1,206 @@
 // @vitest-environment jsdom
-import React from 'react'
-import { expect, test } from 'vitest'
-import { render } from '../test-dom.js'
+import React, { act } from 'react'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import { render, changeValue, click } from '../test-dom.js'
+import { listCampaignRules } from '../../../../packages/compendium/campaign-rules.js'
+import { CharacterSheet } from '../pages/character-sheet.jsx'
 import { sampleCharacter } from '../sample.js'
 import { Progression } from './progression.jsx'
 
+const prototype = HTMLDialogElement.prototype
+const needsMethods = !prototype.showModal
+beforeEach(() => {
+  if (!needsMethods) return
+  prototype.showModal = function () { this.open = true }
+  prototype.close = function (value = '') {
+    this.returnValue = value
+    this.open = false
+    this.dispatchEvent(new Event('close'))
+  }
+})
+afterEach(() => {
+  if (!needsMethods) return
+  delete prototype.showModal
+  delete prototype.close
+})
+
+function choose(planner, id) {
+  const trigger = planner.querySelector('.level-class-open')
+  click(trigger)
+  click(planner.querySelector('dialog input[value="' + id + '"]'))
+  click(planner.querySelector('dialog .creation-primary'))
+  expect(document.activeElement).toBe(trigger)
+}
+
+test('filters talent trees independently of a simultaneous general feat without saving', () => {
+  const character = { ...sampleCharacter, level: 2, classes: [{ name: 'Strong', levels: 2 }] }
+  const original = structuredClone(character)
+  const sheet = render(<Progression character={character} />)
+  const planner = sheet.querySelector('.level-planner')
+  choose(planner, 'core.class.strong-hero')
+  const [talents, general] = planner.querySelectorAll('.character-options')
+  expect(talents.querySelector('summary').textContent).toBe('Strong Hero talent12 options')
+  expect(general.querySelector('summary').textContent).toContain('General feat')
+  click(talents.querySelector('summary'))
+  changeValue(talents.querySelector('input[type=search]'), 'extreme effort talent tree')
+  expect(talents.querySelectorAll('[data-status]')).toHaveLength(3)
+  expect(talents.querySelector('[data-status=blocked]').textContent).toContain('Needs Improved Extreme Effort')
+  click(talents.querySelector('input[type=checkbox]'))
+  expect(talents.querySelectorAll('[data-status]')).toHaveLength(1)
+  const improved = talents.querySelector('[data-status=available]')
+  click(improved.querySelector('summary'))
+  expect(improved.open).toBe(true)
+  expect(improved.textContent).toContain('Requirements · Extreme Effort')
+  expect(improved.textContent).toContain('+4 total')
+  expect(improved.textContent).toContain('Core Rulebook.pdf')
+  expect(general.textContent).toContain('Showing 157 of 157')
+  choose(planner, 'core.class.fast-hero')
+  expect(planner.querySelector('input[type=search]').value).toBe('')
+  expect(planner.querySelector('.character-options').textContent).toContain('Ghostwalker 1')
+  expect(planner.textContent).not.toContain('Extreme Effort')
+  expect(character).toEqual(original)
+  expect(localStorage.length).toBe(0)
+})
+
+test('inspects class and general feats with separate filters and clears them on class changes', () => {
+  const character = { ...sampleCharacter, level: 2, classes: [{ name: 'Strong', levels: 1 }, { name: 'Smart', levels: 1 }] }
+  const original = structuredClone(character)
+  const sheet = render(<Progression character={character} />)
+  const planner = sheet.querySelector('.level-planner')
+  choose(planner, 'core.class.strong-hero')
+  const [bonus, general] = planner.querySelectorAll('.character-options')
+  expect(bonus.querySelector('summary').textContent).toBe('Strong Hero bonus feat13 options')
+  expect(general.querySelector('summary').textContent).toBe('General feat157 options')
+  click(bonus.querySelector('summary'))
+  changeValue(bonus.querySelector('input[type=search]'), ' cleAVE ')
+  expect(bonus.querySelectorAll('[data-status]')).toHaveLength(2)
+  const cleave = bonus.querySelector('[data-status=review]')
+  click(cleave.querySelector('summary'))
+  expect(cleave.open).toBe(true)
+  expect(cleave.textContent).toContain('Power Attack from the other feat choice')
+  expect(cleave.textContent).toContain('Core Rulebook.pdf · PDF 82')
+  click(bonus.querySelector('input[type=checkbox]'))
+  expect(bonus.textContent).toContain('No matches')
+  changeValue(bonus.querySelector('input[type=search]'), 'athletic')
+  expect(bonus.querySelector('[data-status=available]').textContent).toContain('Athletic')
+  expect(general.textContent).toContain('Showing 157 of 157')
+  choose(planner, 'core.class.smart-hero')
+  expect(planner.querySelector('input[type=search]').value).toBe('')
+  expect(planner.querySelector('input[type=checkbox]').checked).toBe(false)
+  click([...planner.querySelectorAll('button')].find(button => button.textContent === 'Reset preview'))
+  expect(planner.querySelector('.character-options')).toBeNull()
+  expect(character).toEqual(original)
+  expect(localStorage.length).toBe(0)
+})
+
 test('shows multiclass levels, unrecorded XP, feats, talents and the selected FX option', () => {
   const sheet = render(<Progression character={{ ...sampleCharacter, fx: [{ name: 'Sample FX', option: 'Arcane' }] }} />)
-  expect([...sheet.querySelectorAll('li')].map(node => node.textContent)).toEqual(['Strong · 2 levels', 'Smart · 1 level'])
+  const classes = [...sheet.querySelectorAll('.held-classes summary')]
+  expect(classes.map(node => [...node.children].map(child => child.textContent))).toEqual([['Strong', '2 levels'], ['Smart', '1 level']])
+  click(classes[0])
+  expect(classes[0].parentElement.open).toBe(true)
+  expect(classes[0].parentElement.textContent).toContain('Base attack+2')
   const xp = sheet.querySelector('.total:nth-child(2)')
   expect(xp.querySelector('span').textContent).toBe('Experience points')
   expect(xp.querySelector('strong').textContent).toBe('Not recorded')
   expect([...sheet.querySelectorAll('h3')].map(node => node.textContent)).toEqual([
-    'Classes', 'Feats', 'Talents', 'Special abilities', 'FX abilities',
+    'Classes', 'Preview level 4', 'Feats', 'Talents', 'Special abilities', 'FX abilities',
   ])
   const fx = [...sheet.querySelectorAll('summary')].at(-1)
   expect(fx.querySelector('span').textContent).toBe('Sample FX')
   expect(fx.querySelector('strong').textContent).toBe('Arcane')
+  expect(sheet.textContent).toContain('Arcane spells')
+  expect(sheet.textContent).toContain('1.5 ranks')
+})
+
+test('opens from the class summary, previews multiclass gains and resets without saving', () => {
+  const sheet = render(<CharacterSheet loadCatalog={async () => []} />)
+  click(sheet.querySelector('.identity button'))
+  const planner = sheet.querySelector('.level-planner')
+  const ability = planner.querySelector('select')
+  expect(sheet.textContent).toContain('6,000')
+  choose(planner, 'core.class.strong-hero')
+  expect(planner.textContent).toContain('Strong · Level 3')
+  expect(planner.textContent).toContain('Action points+7 (11 available)')
+  expect(sheet.querySelector('.level-comparison tbody tr').textContent).toBe('Base attack+2+3+1')
+  choose(planner, 'core.class.fast-hero')
+  expect(planner.textContent).toContain('Fast · Level 1')
+  changeValue(ability, 'INT')
+  click([...planner.querySelectorAll('button')].find(b => b.textContent === 'Reset preview'))
+  expect(planner.querySelector('.level-class-open').textContent).toBe('Choose class')
+  expect(ability.value).toBe('')
+  expect(sheet.querySelector('.level-gains')).toBeNull()
+  expect(sheet.querySelector('.identity').textContent).toContain('Level 3 / Strong 2, Smart 1')
+  expect(localStorage.length).toBe(0)
+})
+
+test('shows imported checks and the reason for review through the advanced class preview', async () => {
+  const character = { ...sampleCharacter, classes: [{ name: 'Road Warrior', levels: 2 }], level: 2,
+    feats: [{ name: 'Great Fortitude' }] }
+  const sheet = render(<Progression character={character} loadRules={async () => listCampaignRules()} />)
+  await act(async () => sheet.querySelector('.level-planner button').click())
+  choose(sheet, 'apocalypse.class.road-warrior')
+  const list = sheet.querySelector('.character-options')
+  click(list.querySelector('summary'))
+  changeValue(list.querySelector('input[type=search]'), 'mutation immunity')
+  expect(list.querySelector('[data-status=review]').textContent).toContain('Character information required')
+  expect(list.textContent).toContain('Confirm no mutations')
+  expect(list.textContent).toContain('PDF 59')
+})
+
+test('keeps basics usable when offline, retries, and labels advanced prerequisites', async () => {
+  const load = vi.fn().mockRejectedValueOnce(new Error('Offline')).mockResolvedValue(listCampaignRules())
+  const sheet = render(<Progression character={sampleCharacter} loadRules={load} />)
+  click(sheet.querySelector('.level-class-open'))
+  const dialog = sheet.querySelector('dialog')
+  expect(load).not.toHaveBeenCalled()
+  await act(async () => dialog.querySelector('.text-button').click())
+  expect(dialog.querySelectorAll('input[type=radio]')).toHaveLength(6)
+  click(dialog.querySelector('[aria-label="Smart"]'))
+  await act(async () => dialog.querySelector('[role="alert"] button').click())
+  expect(document.activeElement).toBe(dialog.querySelector('input[type=search]'))
+  expect(dialog.querySelectorAll('input[type=radio]')).toHaveLength(52)
+  expect(dialog.querySelector('[aria-label="Smart"]').checked).toBe(true)
+  expect(dialog.textContent).toContain('Advanced and prestige classes · 46')
+  changeValue(dialog.querySelector('input[type=search]'), 'knowledge (tactics) 3 ranks')
+  const soldier = dialog.querySelector('[aria-label="Soldier"]')
+  expect(soldier.closest('.option-row').textContent).toContain('Eligibility unverified')
+  click(soldier)
+  click(dialog.querySelector('.creation-primary'))
+  expect(sheet.textContent).toContain('Eligibility unverified')
+  expect(sheet.textContent).toContain('Base attack bonus +3')
+  render(<Progression character={{ ...sampleCharacter, id: 'another', xp: 0 }} loadRules={load} />)
+  expect(sheet.querySelector('.level-class-open').textContent).toBe('Choose class')
+  expect(sheet.textContent).toContain('6,000 XP to go')
+})
+
+test('compares projections, searches by feature and cancels staged changes without clearing the prior preview', () => {
+  const sheet = render(<Progression character={sampleCharacter} />)
+  choose(sheet, 'core.class.fast-hero')
+  const before = sheet.querySelector('.level-gains').textContent
+  const trigger = sheet.querySelector('.level-class-open')
+  click(trigger)
+  const dialog = sheet.querySelector('dialog')
+  const search = dialog.querySelector('input[type=search]')
+  expect(document.activeElement).toBe(search)
+  expect(dialog.querySelector('[aria-label="Fast"]').checked).toBe(true)
+  expect([...dialog.querySelectorAll('h5')].map(h => h.textContent)).toEqual(['Continue a class · 2', 'New basic class · 4'])
+  for (const name of ['Strong', 'Fast']) {
+    const row = dialog.querySelector('[aria-label="' + name + '"]').closest('.option-row')
+    click(row.querySelector('summary'))
+    expect(row.textContent).toContain('Skill points')
+    expect(row.textContent).toContain('Base attack')
+    expect(row.textContent).toContain('Core Rulebook.pdf')
+  }
+  expect(dialog.querySelectorAll('details[open]')).toHaveLength(2)
+  changeValue(search, 'bonus feat')
+  const smart = dialog.querySelector('[aria-label="Smart"]')
+  click(smart)
+  act(() => smart.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })))
+  expect(document.activeElement).toBe(dialog.querySelector('.creation-primary'))
+  expect(dialog.querySelector('.level-class-footer').textContent).toContain('Smart · Level 2')
+  click(dialog.querySelector('.creation-option-header button'))
+  expect(document.activeElement).toBe(trigger)
+  expect(sheet.querySelector('.level-gains').textContent).toBe(before)
+  expect(localStorage.length).toBe(0)
 })

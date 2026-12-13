@@ -1,9 +1,15 @@
-import React, { useId, useLayoutEffect, useRef, useState } from 'react'
+import React, { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { startingFeats } from '../../../../packages/compendium/character-creation.js'
-import { parseStartingFeat, startingFeatDetails } from '../../../../packages/rules/starting-feats.js'
+import { campaignFeatText } from '../../../../packages/compendium/feat-options.js'
+import { parseStartingFeat, startingFeatDetails, startingFeatOption } from '../../../../packages/rules/starting-feats.js'
+import { CharacterOptions } from '../components/character-options.jsx'
+import { OptionDialog } from '../components/option-dialog.jsx'
+import { TraitPicker } from './trait-picker.jsx'
+import { SkillPicker } from './skill-picker.jsx'
+import { SkillSpecialization } from './skill-specialization.jsx'
+import './feat-specialization.css'
 import { StartingGear } from './starting-gear.jsx'
 
-const featNames = [...new Set(startingFeats.map(feat => feat.name))]
 const featSlots = [
   ['featOne', 'Starting feat 1'],
   ['featTwo', 'Starting feat 2'],
@@ -17,256 +23,188 @@ function ChoiceSection({ id, title, problem, children }) {
   </section>
 }
 
-function Options({ label, value, names, placeholder = 'Choose…', onChange, ...props }) {
-  const unavailable = value && !names.includes(value)
-  return <label>{label}<select {...props} value={value} onChange={event => onChange(event.target.value)}>
-    <option value="">{placeholder}</option>
-    {unavailable && <option value={value}>{value} · unavailable</option>}
-    {names.map(name => <option key={name}>{name}</option>)}
-  </select></label>
-}
-
-function FeatRequirements({ details, compact = false, id, summaryProblem }) {
+function FeatRequirements({ details }) {
   const { feat, requirements, unmet } = details
   if (!feat) return null
-  const missing = unmet.filter(message => message !== summaryProblem)
-  return <div className="creation-feat-requirements" id={id}>
-    {!compact && <p>{requirements.length ? 'Requires ' + requirements.join(', ') : 'No prerequisites.'}</p>}
-    {!!missing.length && <p className="creation-error">Missing or unavailable · {missing.join(', ')}</p>}
-    {compact && !unmet.length && <p>Available</p>}
+  return <div className="creation-feat-requirements">
+    <p>{requirements.length ? 'Requires ' + requirements.join(', ') : 'No prerequisites.'}</p>
+    {!!unmet.length && <p className="creation-error">Missing or unavailable · {unmet.join(', ')}</p>}
     <details>
       <summary>Rules reference</summary>
-      {compact && <p>{requirements.length ? 'Requires ' + requirements.join(', ') : 'No prerequisites.'}</p>}
-      {(feat.description || feat.rulesText) && <p>{feat.description || feat.rulesText}</p>}
+      <p>{campaignFeatText(feat)}</p>
       <p className="source">{feat.sourcePdf}, PDF {feat.source.pdfPages.length === 1 ? 'p.' : 'pp.'} {feat.source.pdfPages.join(', ')}</p>
     </details>
   </div>
 }
 
-function FeatParameters({ label, details, onChange }) {
-  const parameter = details?.parameter
-  if (!parameter) return null
-  const selectedOptions = details.selectedOptions ?? []
-  const count = parameter.count ?? 1
-  function choose(index, option) {
-    const values = selectedOptions.slice(0, index)
-    if (option) {
-      values.push(option)
-      values.push(...selectedOptions.slice(index + 1).filter(value => value.toLowerCase() !== option.toLowerCase()))
-    }
-    onChange(details.feat.name + (values.length ? ' (' + values.join(', ') + ')' : ''))
-  }
-  return <div className="creation-grid">
-    {Array.from({ length: count }, (_, index) => {
-      const value = parameter.options.find(option => option.toLowerCase() === selectedOptions[index]) ?? selectedOptions[index] ?? ''
-      const otherValues = selectedOptions.filter((_, position) => position !== index)
-      return <Options key={index} label={label + ' ' + parameter.label + (count > 1 ? ' ' + (index + 1) : '')}
-        names={parameter.options.filter(option => !otherValues.includes(option.toLowerCase()))}
-        value={value} disabled={index > selectedOptions.length} onChange={option => choose(index, option)} />
-    })}
-  </div>
+const retainClassFeat = {
+  id: 'good-natured-keep', name: 'Keep Simple Weapons Proficiency', status: 'available', canApply: true,
+  benefit: 'Keep the class grant and skip the Good Natured exchange.',
+  source: 'Fallout d20 Rules.pdf · PDF 15',
 }
 
-function FeatPicker({ label, value, onChange, detailsFor, invalid }) {
+function FeatPicker({ label, value, onChange, rules, exchange }) {
   const [browsing, setBrowsing] = useState(false)
-  const field = useRef(null)
   const opener = useRef(null)
-  const id = useId()
-  const selected = value.trim() ? detailsFor(value) : null
-
-  function finishBrowse(name) {
-    if (name) onChange(name)
-    setBrowsing(false)
-    if (name) field.current?.focus()
-    else opener.current?.focus()
-  }
-
-  return <div className="creation-feat-picker">
-    <label>{label}<input ref={field} type="search" id={id} list="starting-feats" value={value}
-      aria-invalid={Boolean(selected?.unmet.length || invalid && !selected?.feat)}
-      aria-describedby={id + '-help' + (selected?.feat ? ' ' + id + '-requirements' : '')}
-      onChange={event => onChange(event.target.value)} /></label>
-    <p id={id + '-help'} className="source">Type a feat name for suggestions, or browse the list to compare requirements.</p>
-    <button ref={opener} type="button" aria-haspopup="dialog"
-      onClick={() => setBrowsing(true)}>Browse {label.toLowerCase()}</button>
-    <FeatParameters label={label} details={selected} onChange={onChange} />
-    {selected?.feat && <FeatRequirements details={selected} id={id + '-requirements'} summaryProblem={invalid} />}
-    {browsing && <FeatBrowser label={label} detailsFor={detailsFor} onFinish={finishBrowse} />}
+  const current = value && startingFeatOption(value, rules)
+  const pending = current && (current.status !== 'available' || !current.canApply)
+  return <div className={exchange ? 'exchange-slot' : 'creation-feat-slot'}>
+    <div>
+      <strong>{label}</strong>
+      <p>{value || (exchange ? retainClassFeat.name : 'No feat selected')}</p>
+      {value && <small className={pending || !current ? 'creation-error' : 'source'}>
+        {!current ? 'Choose a listed feat.' : pending ? current.reason : 'Requirements met'}
+      </small>}
+    </div>
+    <button ref={opener} type="button" aria-haspopup="dialog" aria-label={(value ? 'Change ' : 'Choose ') + (exchange ? label : label.toLowerCase())}
+      onClick={() => setBrowsing(true)}>{value ? 'Change' : 'Choose'}</button>
+    {browsing && <FeatBrowser label={label} value={value} rules={rules} exchange={exchange} onFinish={next => {
+      if (next !== undefined) onChange(next)
+      setBrowsing(false)
+      opener.current?.focus()
+    }} />}
   </div>
 }
 
-function FeatBrowser({ label, detailsFor, onFinish }) {
-  const [search, setSearch] = useState('')
-  const [shown, setShown] = useState(8)
-  const modal = useRef(null)
-  const searchField = useRef(null)
-  const selection = useRef('')
-  const title = useId()
-  const matches = featNames.filter(name => name.toLowerCase().includes(search.trim().toLowerCase()))
+const skillKey = name => name.toLowerCase().replace(/[^a-z0-9]/g, '')
+
+function Specializations({ choice, selected, onChange, purchases }) {
+  const { parameter } = choice.details
+  const many = parameter.count > 1
+  const options = parameter.options.map(name => {
+    const skill = purchases.find(item => skillKey(item.name) === skillKey(name))
+    return {
+      id: name, name, status: 'available', benefit: choice.benefit, source: choice.source,
+      summary: skill && [skill.ability, skill.classContext, (skill.ranks + skill.grantedRanks) + ' ranks'].join(' · '),
+      searchTerms: skill ? [skill.ability] : [],
+    }
+  })
+  return <CharacterOptions embedded compact={options.length <= 7} title={choice.name + ' · ' + parameter.label}
+    options={options} showAvailabilityFilter={false} searchPrompt="Search specializations"
+    selectedIds={many ? selected : undefined} selectedId={many ? undefined : selected[0]} selectionLimit={parameter.count}
+    onSelect={({ name }, checked) => {
+      const values = !many ? [name] : checked ? [...selected, name] : selected.filter(value => value !== name)
+      onChange(choice.name + (values.length ? ' (' + values.join(', ') + ')' : ''))
+    }} />
+}
+
+function FeatBrowser({ label, value, rules, exchange, onFinish }) {
+  const [staged, setStaged] = useState(value)
+  const [specializing, setSpecializing] = useState(false)
+  const footer = useRef(null)
+  const options = useMemo(() => exchange
+    ? [retainClassFeat, ...exchange.map(name => startingFeatOption(name, rules))]
+    : startingFeats.map(feat => startingFeatOption(feat.name, rules)), [rules, exchange])
+  const choice = staged ? startingFeatOption(staged, rules) : exchange && retainClassFeat
+  const parameter = choice?.details?.parameter
+  const selected = parameter ? choice.details.selectedOptions.map(value =>
+    parameter.options.find(name => name.toLowerCase() === value)).filter(Boolean) : []
+  const canSpecialize = parameter && ['available', 'conditional'].includes(choice.status)
 
   useLayoutEffect(() => {
-    modal.current.showModal()
-    searchField.current.focus()
-  }, [])
+    const dialog = footer.current.closest('dialog')
+    const input = dialog.querySelector('input[type=search]') ?? dialog.querySelector('input:checked') ?? dialog.querySelector('input:enabled')
+    input?.focus()
+  }, [specializing])
 
-  return <dialog ref={modal} className="creation-feat-browser panel" aria-labelledby={title}
-    onClose={() => onFinish(selection.current)} onKeyDown={event => {
-      if (event.key === 'Enter' && event.target === searchField.current) event.preventDefault()
-    }}>
-    <div className="creation-feat-modal-header">
-      <h3 id={title}>Browse {label.toLowerCase()}</h3>
-      <button type="button" onClick={() => modal.current.close()}>Close</button>
-    </div>
-    <div className="creation-feat-modal-content">
-      <label>{'Search ' + label.toLowerCase() + ' options'}<input ref={searchField} type="search" value={search}
-        onChange={event => { setSearch(event.target.value); setShown(8) }} /></label>
-      <p role="status">{matches.length} matching feats</p>
-      <ul>
-        {matches.slice(0, shown).map(name => <li key={name}>
-          <button type="button" onClick={() => {
-            selection.current = name
-            modal.current.close()
-          }}>Choose {name}</button>
-          <FeatRequirements details={detailsFor(name)} compact />
-        </li>)}
-      </ul>
-      {matches.length > shown && <button type="button" onClick={() => setShown(shown + 8)}>Show more feats</button>}
-    </div>
-  </dialog>
+  function focusSelection(event) {
+    if (event.key !== 'Enter' || !['radio', 'checkbox'].includes(event.target.type)) return
+    event.preventDefault()
+    if (!specializing && canSpecialize) setSpecializing(true)
+    else footer.current.querySelector('.creation-primary:enabled')?.focus()
+  }
+
+  return <OptionDialog title={label} onKeyDown={focusSelection} onFinish={apply => onFinish(apply ? staged : undefined)}>
+    {apply => <>
+      {specializing
+        ? <Specializations choice={choice} selected={selected} onChange={setStaged} purchases={rules.character.purchases} />
+        : <CharacterOptions embedded compact={Boolean(exchange)} title={label} options={options} selectedId={choice?.id}
+          onSelect={item => setStaged(item === retainClassFeat ? '' : item.name)} />}
+      <div ref={footer} className="feat-selection feat-actions">
+        <div aria-live="polite">
+          <strong>{choice?.name || 'Select a feat'}</strong>
+          {choice?.reason && !specializing && <p>{choice.reason}</p>}
+          {parameter && <p>{parameter.label} · {selected.length} of {parameter.count} selected</p>}
+          {selected.length > 0 && <p>{selected.join(', ')}</p>}
+        </div>
+        <div className="feat-buttons">
+          {specializing
+            ? <button type="button" onClick={() => setSpecializing(false)}>Back to feats</button>
+            : canSpecialize && <button type="button" className="feat-specialize" onClick={() => setSpecializing(true)}>
+              {selected.length ? 'Edit' : 'Choose'} specialization
+            </button>}
+          <button className="creation-primary" type="button" disabled={!choice?.canApply}
+            onClick={apply}>Apply feat</button>
+        </div>
+      </div>
+    </>}
+  </OptionDialog>
 }
 
 export function StartingChoices({ draft, context, update, problems = {} }) {
-  const [skillQuery, setSkillQuery] = useState('')
-  const [assignedOnly, setAssignedOnly] = useState(false)
-  const { purchases, skillSpent, stats, feats, unavailableRanks = [] } = context
+  const { purchases, stats, feats } = context
   const slots = featSlots.slice(0, context.extraFeat ? 3 : 2)
   const pickedFeats = slots.filter(([key]) => draft[key].trim() && parseStartingFeat(draft[key]).feat).length
   const pickedRows = feats.map((row, index) => ({ row, index })).filter(({ row }) => row[1] === 'Starting feat')
   const grantedFeats = feats.map(([name, source], index) => ({ name, source, index }))
     .filter(({ source }) => source !== 'Starting feat')
-  const goodNaturedSelection = parseStartingFeat(draft.goodNaturedFeat ?? '').feat?.name ?? draft.goodNaturedFeat
-  const search = skillQuery.trim().toLowerCase()
-  const matches = purchases.filter(skill => {
-    if (assignedOnly && !skill.ranks && !skill.grantedRanks && !skill.occupationBonus) return false
-    if (search === 'class') return skill.cost === 1
-    if (search === 'cross') return skill.cost === 2
-    return skill.name.toLowerCase().includes(search)
-  })
 
   const set = key => value => update({ [key]: value })
   const notes = (label, key) => <label>{label}<textarea rows={3} value={draft[key]}
     onChange={event => set(key)(event.target.value)} /></label>
 
-  function detailsFor(value, excludeIndex) {
-    return startingFeatDetails(value, {
+  function rulesFor(excludeIndex) {
+    return {
       feats, occupation: context.occupation?.name, excludeIndex, featAllowed: context.featAllowed,
-      character: { species: draft.species, className: draft.className, stats, purchases },
-    })
+      slotCount: slots.length, character: { species: draft.species, className: draft.className, stats, purchases },
+    }
   }
+  const detailsFor = (value, index) => startingFeatDetails(value, rulesFor(index))
 
-  const exchangeIndex = feats.findIndex(([, source]) => source === 'Good Natured')
-  const exchangeDetails = context.goodNatured && draft.goodNaturedFeat
-    ? detailsFor(draft.goodNaturedFeat, exchangeIndex) : null
+  const exchangeIndex = feats.findIndex(([, source]) => source === 'Good Natured' || source === 'Class')
 
   return <>
+    <p><a href="#creation-feats">Feats · {pickedFeats} of {slots.length} selected</a></p>
     <ChoiceSection id="creation-traits" title="Traits" problem={problems.traits}>
+      <TraitPicker value={draft.traits} options={context.traitOptions} onChange={set('traits')} />
       <div className="creation-grid">
-        {[0, 1].map(index => <Options key={index} label={'Fallout trait ' + (index + 1) + ' (optional)'}
-          value={draft.traits[index] ?? ''} placeholder="None"
-          names={context.allowedTraits.map(trait => trait.name).filter(name => draft.traits[1 - index] !== name)}
-          aria-describedby={problems.traits ? 'creation-traits-error' : undefined}
-          onChange={value => {
-            const traits = [...draft.traits]
-            traits[index] = value
-            set('traits')(traits)
-          }} />)}
-        {context.goodNatured && <Options label="Good Natured feat exchange" value={goodNaturedSelection}
-          names={context.goodNaturedFeats} placeholder="Keep Simple Weapons Proficiency" onChange={set('goodNaturedFeat')} />}
-        {draft.traits.includes('Tech Wizard') && <Options label="Tech Wizard skill" value={draft.techWizardSkill}
-          names={context.techWizardSkills} required onChange={set('techWizardSkill')}
-          aria-describedby={problems.traits ? 'creation-traits-error' : undefined}
-          aria-invalid={Boolean(problems.traits && !context.techWizardSkills.includes(draft.techWizardSkill))} />}
+        {context.goodNatured && <FeatPicker label="Good Natured feat exchange" value={draft.goodNaturedFeat}
+          rules={rulesFor(exchangeIndex)} exchange={context.goodNaturedFeats} onChange={set('goodNaturedFeat')} />}
+        {context.techWizard && <SkillSpecialization draft={draft} context={context} update={update} field="techWizardSkill" />}
       </div>
-      {context.goodNatured && <>
-        <p>Good Natured can trade Simple Weapons Proficiency for a listed feat. Fallout d20 Rules, PDF p. 15.</p>
-        <FeatParameters label="Good Natured feat" details={exchangeDetails} onChange={set('goodNaturedFeat')} />
-        {exchangeDetails?.feat && <FeatRequirements details={exchangeDetails} />}
-      </>}
-      {draft.traits.includes('Tech Wizard') && <p>Tech Wizard adds +2 to the selected skill. Distinguishing details beyond 30 feet requires a DC 15 Intelligence check. Fallout d20 Rules, PDF p. 16.</p>}
-    </ChoiceSection>
-
-    <ChoiceSection id="creation-skills" title="Skills and languages" problem={problems.skills}>
-      {draft.species === 'Human' && draft.background === 'Reaver' && <Options label="Intelligence skill granted by Reaver"
-        value={draft.reaverSkill} names={purchases.filter(skill => skill.ability === 'INT').map(skill => skill.name)}
-        onChange={set('reaverSkill')} />}
-      <p id="creation-skill-budget" className="creation-budget" role="status">
-        <strong>{skillSpent} of {stats?.skillPoints ?? 0} skill points spent</strong>
-        {' · '}{skillSpent > (stats?.skillPoints ?? 0)
-          ? (skillSpent - stats.skillPoints) + ' over budget' : ((stats?.skillPoints ?? 0) - skillSpent) + ' remaining'}
-      </p>
-      <p id="creation-skill-cost">Class skills cost 1 point per rank. Cross-class skills cost 1 point per half rank.</p>
-      <label>Filter skills<input type="search" value={skillQuery} aria-describedby="creation-skill-filter-help"
-        onChange={event => setSkillQuery(event.target.value)} /></label>
-      <p className="source" id="creation-skill-filter-help">
-        Search by skill name, or type <strong>class</strong> for class skills or <strong>cross</strong> for cross-class skills. Capitalization doesn’t matter.
-      </p>
-      <label className="creation-check"><input type="checkbox" checked={assignedOnly}
-        onChange={event => setAssignedOnly(event.target.checked)} />Show skills with ranks or occupation bonuses</label>
-      <p><a href="#creation-feats">Jump to feats</a></p>
-      {!!unavailableRanks.length && <ul aria-label="Skills that need attention">
-        {unavailableRanks.map(({ id, name, ranks }) => <li key={id}>
-          {name} · {ranks} purchased · unavailable
-          {' '}<button type="button" onClick={() => set('ranks')({ ...draft.ranks, [id]: 0 })}>Remove {name} ranks</button>
-        </li>)}
-      </ul>}
-      <div role="group" className="creation-ranks creation-ranks-inline" aria-label="Available skill ranks"
-        aria-describedby="creation-skill-cost">
-        {matches.length === 0 && <p role="status">No skills match.</p>}
-        {matches.map(skill => {
-          const cap = Math.max(0, skill.cap - skill.grantedRanks)
-          const invalid = skill.ranks > cap || !Number.isInteger(skill.ranks * skill.cost)
-          const hint = 'creation-rank-' + skill.id
-          return <label key={skill.id}>
-            <span>{skill.name}<small id={hint}>{skill.classContext} · cap {skill.cap}
-              {skill.grantedRanks ? ' · ' + skill.grantedRanks + ' granted' : ''}
-              {skill.occupationBonus ? ' · +1 occupation competence' : ''}
-              {invalid && ' · adjust the purchased ranks for this class or origin'}
-            </small></span>
-            <select value={skill.ranks} aria-label={skill.name + ' purchased ranks'}
-              aria-invalid={invalid} aria-describedby={problems.skills ? hint + ' creation-skills-error' : hint}
-              onChange={event => set('ranks')({ ...draft.ranks, [skill.id]: Number(event.target.value) })}>
-              {invalid && <option value={skill.ranks}>{skill.ranks} · unavailable</option>}
-              {Array.from({ length: cap * skill.cost + 1 }, (_, index) => <option key={index}>{index / skill.cost}</option>)}
-            </select>
-          </label>
-        })}
-      </div>
-      <div className="creation-grid">
-        {notes('Spoken languages (one per line)', 'languages')}
-        {notes('Languages you read and write (one per line)', 'literacy')}
-      </div>
-      <p className="source">Confirm language training costs and availability with your GM before recording trained languages.</p>
+      {context.extraFeat && <p><a href="#creation-feats">Choose the additional feat</a> and agree on a future complication with your GM.</p>}
+      {context.activeTraits.some(t => t.name === 'Ham Fisted') && <p>Brawl appears under <a href="#creation-feats">granted feats</a>.</p>}
     </ChoiceSection>
 
     <ChoiceSection id="creation-feats" title="Feats" problem={problems.feats}>
       <p role="status"><strong>{pickedFeats} of {slots.length} starting feat slots filled</strong></p>
+      <p className="source">You can meet pending requirements with another feat or <a href="#creation-skills">skill ranks</a> before continuing.</p>
       {!!grantedFeats.length && <ul aria-label="Granted and occupation feats">
         {grantedFeats.map(({ name, source, index }) => <li key={index}>
           {name} · {source}
           {source === context.occupation?.name && <FeatRequirements details={detailsFor(name, index)} />}
         </li>)}
       </ul>}
-      <datalist id="starting-feats">
-        {featNames.filter(context.featAllowed).map(name => <option key={name} value={name} />)}
-      </datalist>
-      <div className="creation-grid">
+      <div className="feat-slots">
         {slots.map(([key, label], index) => {
           const priorPicks = slots.slice(0, index).filter(([prior]) => draft[prior].trim()).length
           const excludeIndex = draft[key].trim() ? pickedRows[priorPicks]?.index : undefined
           return <FeatPicker key={key} label={label} value={draft[key]} onChange={set(key)}
-            invalid={problems.feats} detailsFor={value => detailsFor(value, excludeIndex)} />
+            rules={rulesFor(excludeIndex)} />
         })}
       </div>
+    </ChoiceSection>
+
+    <ChoiceSection id="creation-skills" title="Skills and languages" problem={problems.skills}>
+      {draft.species === 'Human' && draft.background === 'Reaver' &&
+        <SkillSpecialization draft={draft} context={context} update={update} field="reaverSkill" />}
+      <SkillPicker draft={draft} context={context} update={update} />
+      <p><a href="#creation-feats">Jump to feats</a></p>
+      <div className="creation-grid">
+        {notes('Spoken languages (one per line)', 'languages')}
+        {notes('Languages you read and write (one per line)', 'literacy')}
+      </div>
+      <p className="source">Confirm language training costs and availability with your GM before recording trained languages.</p>
     </ChoiceSection>
 
     <ChoiceSection id="creation-details" title="Other details" problem={problems.details}>

@@ -279,8 +279,8 @@ the world went without it. With such a privileged
 and isolated upbringing it is a common attitude
 among Vault Dwellers that they are better than
 most of humanity.
-Outsiders
-The term "outsiders" covers a large array of
+Wastelanders
+The term "wastelanders" covers a large array of
 people who live in the wastes. Some are
 descended from people who came from Vaults
 that opened long ago, and have become
@@ -294,12 +294,12 @@ to farmers. Most have little to no knowledge
 of advanced technology, as they have found
 little of it while eking out an existence among
 the ruins of pre-war America.
-Most outsiders are more than familiar with
+Most wastelanders are more than familiar with
 leading hard lives, and working tirelessly just
 to eat. Having to spend so much energy just
-to survive, outsiders are naturally untrustworthy
+to survive, wastelanders are naturally untrustworthy
 of people they do not know.
-Outsiders organize themselves in various
+Wastelanders organize themselves in various
 ways. The most basic organizations are
 tribes. These usually consist of people who
 have, for some reason, reverted back to a
@@ -621,10 +621,10 @@ Dwellers do have access to a lot of conventional
 and higg-tech firepower.
 Those humans who either moved out of and
 away from vaults, or survived by other means
-usually consist of outsiders and tribals. Outsiders
+usually consist of wastelanders and tribals. Wastelanders
 usually do not have access to any sort of high
 technology, and limited access to firearms.
-Outsiders have spent their lives ekking out an
+Wastelanders have spent their lives ekking out an
 existance among the ruins of the pre-war world,
 often growing crops of mutated plants, raising
 brahimn, or trading among various towns.
@@ -921,7 +921,7 @@ war stock or otherwise) for about a week.
 the occupations: Celebrity, Creative,
 Dilettante, Entrepreneur, Investigative, or
 Rural
-Outsider
+Wastelander
 The everyday citizen of the wastes. Being
 brought up out in the new harsh world, has made
 Fallout D20

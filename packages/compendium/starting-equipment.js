@@ -103,7 +103,7 @@ export const STARTING_GEAR_POOLS = {
   sidearm,
   paramilitaryConventional: [huntingRifle, 'm1-garand', 'mossberg-pump'],
   paramilitaryAutomatic: ['thompson-m1928', 'ak112'],
-  outsider: [...sidearm, 'pipe-rifle', huntingRifle, 'winchester-94', ...shotguns],
+  wastelander: [...sidearm, 'pipe-rifle', huntingRifle, 'winchester-94', ...shotguns],
   vault: [...sidearm, huntingRifle, 'm1-garand', 'mossberg-pump'],
   beastlordFirearm: [...revolvers, 'pipe-rifle', huntingRifle, ...shotguns],
   tribalFirearm,
@@ -111,7 +111,7 @@ export const STARTING_GEAR_POOLS = {
   tribalMelee: ['club', 'spear', 'hand-axe'],
   superMutant: ['pipe-automatic-rifle', 'bolt-action-hunting-rifle'],
   deathclawCarry: ['harness', 'sling'],
-  outsiderWater: ['canteen', 'water-flask'],
+  wastelanderWater: ['canteen', 'water-flask'],
   milkOrWater: ['water-skin', 'milk-skin'],
   reaverEnergyPistol: ['wattz-1000'],
   reaverEnergyRifle: ['wattz-2000'],
@@ -131,8 +131,8 @@ export const STARTING_GEAR_PACKAGES = {
     name: 'Paramilitary', sourcePages: [11], stockLabel: 'Faction stock',
     supplies: [item('Leather Armor'), item('Fatigues'), utilityKnife, water, weekFood],
   },
-  Outsider: {
-    name: 'Outsider', sourcePages: [11], stockLabel: 'Local stock',
+  Wastelander: {
+    name: 'Wastelander', sourcePages: [11], stockLabel: 'Local stock',
     supplies: [wornClothes, utilityKnife, weekFood],
   },
   'Vault Dweller': {

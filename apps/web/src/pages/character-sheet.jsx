@@ -204,7 +204,8 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
 
   if (creating) return <CharacterCreation onCancel={() => {
     setCreating(false)
-    setLocation({ section: location.section, target: 'create-character' })
+    setCreationStatus('')
+    navigate('overview')
   }} onCreate={created => {
     setCreationStatus(saveCharacter(storage, created))
     setRoster(previous => [...previous.map(record => record.id === character.id ? character : record), created])

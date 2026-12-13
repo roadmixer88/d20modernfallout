@@ -1,4 +1,8 @@
+import { talentText } from './talent-options.js'
+import { featCorrections } from './feat-options.js'
+import { traitCorrections } from './trait-options.js'
 import { basicClasses, startingSpecies, startingBackgrounds, startingTraits, startingFeats, startingOccupations } from './character-creation.js'
+import { advancedBonusFeats } from './advanced-bonus-feats.js'
 import pilot from '../../rules/core-pilot.json' with { type: 'json' }
 import heroes from '../../rules/converted/core-basic-class-features.json' with { type: 'json' }
 import fallout from '../../rules/converted/fallout-player-perks-classes.json' with { type: 'json' }
@@ -42,12 +46,12 @@ function label(id) {
 }
 
 const origins = {
-  Human: 'Choose Paramilitary, Outsider, Vault Dweller, Reaver, Beastlord or Tribal. Use the starting package and local stock for that background.',
+  Human: 'Choose Paramilitary, Wastelander, Vault Dweller, Reaver, Beastlord or Tribal. Use the starting package and local stock for that background.',
   Ghoul: 'Str −2, Dex −2, Int +2, Wis +2. Gain Toughness, immunity to mild through moderate radiation, +10 Fortitude against radiation and +5 against electrical damage. Knowledge (arcane lore) is barred.',
   Deathclaw: 'Large, level adjustment +3. Str +4, Dex +3, Con +2, Int −3, Cha −3. Gain Toughness and two eligible starting feat choices. Use a d10 Hit Die, +3 natural Defense and +3 Fortitude against radiation. Fire deals an extra 1d6 damage. No occupations or weapons. Start without literacy.',
   'Super Mutant': 'Large, level adjustment +2. Str +3, Dex −2, Con +2, Cha −2. Gain +2 Fortitude against radiation or poison. Roll d100 for Intelligence. On 1–10 replace it with 1d6, on 11–20 subtract 1d4, on 21–85 subtract 2 and on 86–100 add 1d4.',
   Paramilitary: 'Gain Personal Firearms Proficiency. Use the approved local or faction stock for starting gear.',
-  Outsider: 'Gain 3 Survival ranks.',
+  Wastelander: 'Scavengers and settlers alike gain 3 Survival ranks.',
   'Vault Dweller': 'Gain 3 Computer Use ranks.',
   Reaver: 'Gain 3 ranks in one Intelligence skill. Handle Animal is always cross-class. Halve the Animal Affinity bonus.',
   Beastlord: 'Gain 3 Handle Animal ranks. Companions can have up to twice your level in total Hit Dice. Teach three tricks per point of companion Intelligence. Double the Animal Affinity bonus.',
@@ -73,30 +77,6 @@ function origin(record) {
     origins[record.name], notes, rulings[record.name])
 }
 
-// Campaign decisions replace ambiguous printed text, including the early trait
-// bundle whose descriptions are recorded only as effects.
-const corrections = {
-  Bruiser: ['FALLOUT-03', 'Gain +1 Strength in combat. Act after all other combatants. Resolve order among Bruisers by initiative result, then initiative modifier, then reroll ties.'],
-  Finesse: ['FALLOUT-04', 'Extend the threat range by one natural result after other modifiers. On confirmation, roll twice the critical damage dice and keep the lowest half. Multiply flat modifiers and apply single-roll extra dice normally.'],
-  'Heavy Handed': ['FALLOUT-04', 'Gain +2 melee damage. Confirm a critical twice with the same modifiers. If either roll fails, deal normal damage including the +2.'],
-  Jinxed: ['FALLOUT-05', 'You and everyone within 30 feet automatically fail attacks, confirmations and skill checks on a natural 1 or 2. Apply ordinary failure consequences.'],
-  'Chemical Reliant': ['FALLOUT-06', 'Double addiction chance up to 100%. Halve timed adverse effects including fixed withdrawal. Round whole rounds down to at least one. Leave beneficial and immediate effects and recovery-based end conditions unchanged.'],
-  'Glowing One': ['FALLOUT-07', 'Ghoul only. Gain +2 against radiation. Others within 10 feet count time near you toward their normal 24-hour mild radiation exposure tally.'],
-  'Vat Skin': ['FALLOUT-07', 'Super Mutant only. Gain +5 Defense and −2 Charisma. Each other creature starting its turn within 30 feet makes a DC 10 Constitution check or takes −2 on all rolls until its next turn.'],
-  Rabid: ['FALLOUT-08', 'Deathclaw only. Each kill can grant another attack at your highest modifier against a foe already in reach. Choose only one bonus attack from Rabid, Cleave or Great Cleave per hit. Chemicals including chemical healing have no effect.'],
-  'Fast Metabolism': [null, 'Multiply natural healing by 1.5. Take −4 on Constitution saves against poison and radiation.'],
-  Kamikaze: [null, '+2 initiative and −2 Defense.'],
-  'Small Frame': [null, '+1 Dexterity. Reduce carrying capacity by 20%.'],
-  Flexible: ['FALLOUT-25', 'Stand and move up to 10 feet as one move action, subject to speed and attacks of opportunity.'],
-  'Hit the Deck': ['FALLOUT-25', 'On a successful Reflex save that normally halves area damage, take one-quarter damage instead, rounded down.'],
-  'Way of the Fruit': ['FALLOUT-26', 'Eat an entire fruit and roll 1d12 once. Apply the corresponding result.'],
-  Bonsai: ['FALLOUT-36'],
-  'Armor Proficiency (powered)': ['FALLOUT-35'],
-  'Aircraft Operation': ['PAST-03', 'Requires 4 Pilot ranks. Choose heavy aircraft, helicopters or jet fighters to remove the −4 penalty on Pilot checks and aircraft attacks for that category. Repeat for another eligible category. Spacecraft remain reference only.'],
-  'Weapon Focus': [null, 'Requires base attack bonus +1 and proficiency with the chosen weapon. Gain +1 on attack rolls with that type. Repeat for a different type.'],
-  Cleave: ['CORE-11'], Confident: ['CORE-12'], 'Far Shot': ['CORE-14'], Run: ['CORE-14'], 'Dead Aim': ['CORE-17'],
-  'Second Wind': ['CORE-04', 'Spend 1 action point to restore up to your Constitution modifier in HP, capped at normal maximum HP. Partial healing is allowed.'],
-}
 
 const choiceNames = new Map([...startingFeats, ...rows('talent', pilot, heroes)].map(r => [r.id, r.name]))
 
@@ -116,8 +96,8 @@ function requirement({ op, args }) {
 }
 
 function choice(record) {
-  const [ruling, replacement] = corrections[record.name] ?? []
   const trait = record.kind === 'trait'
+  const [ruling, replacement] = (trait ? traitCorrections : featCorrections)[record.name] ?? []
   const notes = []
   if (record.printedPrerequisites && record.printedPrerequisites !== '—') notes.push('Requires ' + record.printedPrerequisites + '.')
   if (trait) notes.push('Choose up to two starting traits at character creation.')
@@ -146,7 +126,7 @@ const talentOwners = new Map(base.flatMap(hero => hero.featureChoiceLists.talent
 const classNames = new Map([...base, ...rows('class', fallout)].map(record => [record.id, record.name]))
 
 function talent(record) {
-  const [ruling, correction] = corrections[record.name] ?? []
+  const { benefit, ruling } = talentText(record)
   const owner = classNames.get(record.classRef) ?? talentOwners.get(record.id)
   const notes = [owner + ' talent. Later tiers require the preceding talents in the tree.']
   if (record.name.startsWith('Hellfire')) notes.push('Requires membership in a qualifying religion or organization.')
@@ -159,12 +139,7 @@ function talent(record) {
   if (record.prerequisites?.op && record.id.startsWith('core.') && record.name !== 'Linguist') {
     notes.push('Requires ' + requirement(record.prerequisites) + '.')
   }
-  const tier = record.name.startsWith('Advanced') ? 3 : record.name.startsWith('Improved') ? 2 : 1
-  let description = correction ?? record.description
-  if (record.name.endsWith('Extreme Effort')) description = 'Declare a full-round action before a Strength or Strength-based skill check for +' + (2 * tier) + ' total.'
-  if (record.name.endsWith('Ignore Hardness')) description = 'Ignore ' + tier + ' hardness when making a melee attack to break an object.'
-  if (record.name.endsWith('Melee Smash')) description = 'Gain +' + tier + ' total melee damage.'
-  return entry(record, 'talent', 'class-feature', description, notes, ruling ? [ruling] : [])
+  return entry(record, 'talent', 'class-feature', benefit, notes, ruling ? [ruling] : [])
 }
 
 const featureDecisions = {
@@ -217,6 +192,50 @@ const eligibleFuture = new Set(['Ambassador', 'Dreadnought', 'Engineer', 'Field 
 const classes = [...base, ...rows('class', ...advancedBooks), ...rows('class', future1, future2).filter(x => eligibleFuture.has(x.name))]
 const classTables = new Map(rows('table', ...advancedBooks).map(x => [x.id, x.rows]))
 
+function entryText(requirement) {
+  if (!requirement?.args) return null
+  const { op, args } = requirement
+  if (op === 'all') {
+    const parts = args.map(entryText)
+    return parts.every(Boolean) ? parts.join(' · ') : null
+  }
+  const [target, value] = args
+  if (op === 'has') return label(value)
+  if (op !== 'gte') return null
+  if (target.ref === 'attack.base') return 'Base attack bonus +' + value
+  if (target.ref === 'skill.perform.highest-specialty-ranks') return 'Perform (any specialty) ' + value + ' ranks'
+  if (target.ref?.startsWith('skill.') && target.ref.endsWith('.ranks')) {
+    return label(target.ref.slice(6, -6)) + ' ' + value + ' ranks'
+  }
+  return null
+}
+
+// Only publish the constants needed for advancement. Keep campaign corrections
+// and source-specific expressions out of the browser's calculation code.
+export function advancedClassAwards(record, requirements) {
+  const award = (...targets) => record.onGainLevel.find(effect => targets.includes(effect.target))?.value
+  const ap = award('action-points.current', 'character.actionPoints', 'actionPoints')
+  const actionBase = typeof ap === 'string'
+    ? Number(/^(\d+) \+ floor\(character level \/ 2\)$/.exec(ap)?.[1])
+    : ap?.args?.[0]
+  if (!Number.isInteger(actionBase)) throw new Error('Unknown action point award for ' + record.id)
+
+  const skills = award('skill-points.available', 'character.skillPoints')
+  const base = record.baseSkillPoints ?? record.skillPoints ?? (typeof skills === 'string'
+    ? Number(/^(\d+) \+ Intelligence modifier$/.exec(skills)?.[1])
+    : skills?.args?.[1]?.args?.[0])
+  // Future PDF pp. 17–36 gives alternate skill point rates for nonhumans.
+  const bySpecies = base?.op === 'if' && base.args[0].ref === 'character.isHuman'
+  const skillBase = bySpecies ? base.args[2] : base
+  return {
+    actionBase,
+    bonusFeats: advancedBonusFeats(record),
+    skillBase: Number.isInteger(skillBase) ? skillBase : null,
+    ...(bySpecies ? { humanSkillBase: base.args[1] } : {}),
+    requirements: requirements?.replace(/^Requirements: /, '') || entryText(record.prerequisites) || undefined,
+  }
+}
+
 function classEntry(record, existing) {
   const name = record.id === 'core.class.techie' ? 'Techie' : record.name
   const hero = basicClasses.find(x => x.id === record.id)
@@ -238,18 +257,20 @@ function classEntry(record, existing) {
       .map(x => featNames.get(x) ?? label(x))
     if (choices.length) notes.push('Eligible bonus feats subject to prerequisites · ' + choices.join(', '))
   }
-  const skillBase = hero?.skillPoints ?? record.baseSkillPoints
-    ?? record.onGainLevel?.find(effect => effect.target === 'skill-points.available')?.value.args?.[1]?.args?.[0]
+  const advancement = hero?.advancement ?? advancedClassAwards(record, requirements)
+  if (name === 'Salvager') advancement.requirements += ' ' + clarification
+  if (name === 'Evolutionary') advancement.requirements += ' Requires mutation options enabled.'
+  const { skillBase, humanSkillBase } = advancement
   const description = (hero ? 'Basic class' : 'Advanced class') + ' · Hit Die ' + record.hitDie
     + (Number.isInteger(skillBase) ? ' · Base skill points ' + skillBase : '')
+    + (humanSkillBase ? ' (' + humanSkillBase + ' for Humans)' : '')
   const eligibility = name === 'Evolutionary' ? 'mutation-enabled' : name === 'Lawbringer' ? 'faction-required' : 'selectable'
   const rulings = ruling ? [ruling] : []
   if (name === 'Salvager') rulings.push('APOCALYPSE-04')
-  const progression = structuredClone(record.progression)
+  const progression = structuredClone(hero?.progression ?? record.progression)
   for (const row of progression.rows) {
     const source = table?.find(x => x.level === row.level)
     row.featureChoice = source?.special ?? source?.feature ?? row.featureChoice?.replaceAll('bonus-feat', 'Bonus feat')
-    if (name === 'Fast Hero' && row.level === 7) row.effects.find(x => x.target === 'defense.class').value = 6
     if (name === 'Road Warrior' && row.level >= 8) row.printedAttack = row.level === 10 ? [7, 2] : [6, 1]
     if (name === 'Evolutionary' && row.level === 10) row.featureChoice = 'Development, Additional Mutation (4 MP)'
     if (name === 'Salvager') {
@@ -262,7 +283,7 @@ function classEntry(record, existing) {
     }
   }
   return { ...entry({ ...record, name }, 'class', eligibility, description, notes, rulings),
-    hitDie: record.hitDie, progression, prerequisites: requirements ? undefined : record.prerequisites }
+    hitDie: record.hitDie, progression, advancement, prerequisites: requirements ? undefined : record.prerequisites }
 }
 
 const skillDecisions = {

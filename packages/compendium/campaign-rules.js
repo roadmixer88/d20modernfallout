@@ -1,5 +1,7 @@
+import { talentText } from './talent-options.js'
+import { campaignFeatText } from './feat-options.js'
 import { settingRules } from './setting-reference.js'
-import { settingOptions } from './setting-options.js'
+import { advancedClassAwards, settingOptions } from './setting-options.js'
 import { withSkillSummary } from './skill-summaries.js'
 import classTables from '../../rules/converted/core-basic-class-tables.json' with { type: 'json' }
 import classFeatures from '../../rules/converted/core-basic-class-features.json' with { type: 'json' }
@@ -35,7 +37,7 @@ const catalog = [
   }),
   campaignRecord(classFeatures, 'core.talent.linguist', ['CORE-05'], 'selectable', record => {
     record.effects[0].value = { ref: 'class.smart.level' }
-    record.description = 'Add Smart Hero class level to the normal Intelligence check for speech or Decipher Script check for writing. The DC is 15 for a related language group, 20 for an unrelated group, or 25 for an ancient or unique language. Success conveys the basic meaning without granting fluency.'
+    record.description = talentText(record).benefit
     record.manualResolution[0].reason = 'Classify the language and adjudicate its basic meaning.'
   }),
   campaignRecord(coreFeats1, 'core.feat.combat-martial-arts', ['CORE-13'], 'selectable', record => {
@@ -43,11 +45,11 @@ const catalog = [
       op: 'any',
       args: [record.prerequisites, { op: 'gte', args: [{ ref: 'class.fast.level' }, 1] }],
     }
-    record.rulesText = record.rulesText.replace('Requires base attack bonus +1.', 'Requires base attack bonus +1 or one Fast Hero level.')
+    record.rulesText = campaignFeatText(record)
   }),
   campaignRecord(coreFeats2, 'core.feat.two-weapon-fighting', ['CORE-21'], 'selectable', record => {
     record.effects = []
-    record.rulesText = 'Use the penalties in Core Table 5-3 once. The off hand can make an extra attack, and both weapons must be melee or both ranged.'
+    record.rulesText = campaignFeatText(record)
   }),
   campaignRecord(coreFeats2, 'core.feat.improved-two-weapon-fighting', ['CORE-21'], 'selectable', record => {
     const scope = { attackMode: 'two-weapon-fighting', offHandWeapon: 'light' }
@@ -55,7 +57,7 @@ const catalog = [
       { op: 'set', target: 'attack.twoWeapon.primaryPenalty', value: 0, scope },
       { op: 'set', target: 'attack.twoWeapon.offHandPenalty', value: 0, scope },
     )
-    record.rulesText += ' With a light off-hand weapon, the primary- and off-hand two-weapon fighting penalties are both 0. The second off-hand attack still takes its separate −5 modifier.'
+    record.rulesText = campaignFeatText(record)
   }),
   campaignRecord(coreCombat, 'core.rule.two-weapon-penalties', ['CORE-21'], 'campaign-procedure', record => {
     record.rulesText = 'Select the applicable row of Table 5-3 and apply its penalties once. Count unarmed strikes and the extra attack from a double weapon as light off-hand weapons. Improved Two-Weapon Fighting sets both penalties to 0 with a light off-hand weapon, with the separate −5 modifier on the second off-hand attack.'
@@ -77,6 +79,7 @@ const catalog = [
   }),
   campaignRecord(pastOptions, 'past.class.explorer', ['PAST-01', 'PAST-02', 'PAST-03'], 'selectable', record => {
     record.name = 'Expedition Explorer'
+    record.advancement = advancedClassAwards(record)
     const rows = record.progression.rows
     rows.find(row => row.level === 2).featureChoice = 'Trailblazing'
     const capstone = rows.find(row => row.level === 10)
@@ -88,6 +91,9 @@ const catalog = [
   }),
   campaignRecord(futureClasses, 'future.class.explorer', ['PAST-03'], 'selectable', record => {
     record.name = 'Ruins Explorer'
+    // Future PDF pp. 24–26. One of the three alternative specialties suffices.
+    record.advancement = advancedClassAwards(record,
+      'Knowledge (earth and life sciences) 6 ranks, Knowledge (history, physical sciences or theology and philosophy) 4 ranks, Search 4 ranks, Survival 6 ranks and the Aware talent.')
     const bonusFeat = record.featureChoiceLists.bonusFeat
     bonusFeat.options = bonusFeat.options.filter(feat => !spacecraftFeats.has(feat))
   }),

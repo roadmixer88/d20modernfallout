@@ -86,9 +86,9 @@ export function resolveStartingEquipment({
       if (conventional !== undefined) add('longarm', 'Longarm', conventional ? 'paramilitaryConventional' : 'paramilitaryAutomatic', 3, true)
       break
     }
-    case 'Outsider':
-      add('weapon', 'Firearm', 'outsider', 2, true)
-      add('water', 'Water container', 'outsiderWater')
+    case 'Wastelander':
+      add('weapon', 'Firearm', 'wastelander', 2, true)
+      add('water', 'Water container', 'wastelanderWater')
       break
     case 'Vault Dweller':
       add('weapon', 'Firearm', 'vault', 3, true)
@@ -102,7 +102,7 @@ export function resolveStartingEquipment({
         const pistol = roll('energyCategory', 'Reaver energy weapon', 75, 'Wattz 1000', 'Wattz 2000')
         if (pistol !== undefined) add('weapon', 'Energy weapon', pistol ? 'reaverEnergyPistol' : 'reaverEnergyRifle', 2, true)
       } else if (energy === false) {
-        add('weapon', 'Firearm', 'outsider', 3, true)
+        add('weapon', 'Firearm', 'wastelander', 3, true)
       }
       break
     }

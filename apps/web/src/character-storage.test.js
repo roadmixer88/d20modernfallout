@@ -1,5 +1,18 @@
 import { expect, test } from 'vitest'
-import { applyCharacterEdit, loadCharacter, saveCharacter } from './character-storage.js'
+import { applyCharacterEdit, loadCharacter, saveCharacter, savedCharacters } from './character-storage.js'
+
+test('older Human backgrounds and their packages load as Wastelander without rewriting notes', () => {
+  const character = { id: 'old', created: true, species: 'Human', background: 'Outsider', notes: 'An Outsider',
+    startingGear: { packageName: 'Outsider', selections: { water: 'canteen' } }, inventory: [], classes: [], abilities: [] }
+  let data = JSON.stringify({ activeId: character.id, characters: [character] })
+  const storage = { getItem: () => data, setItem: (_, value) => { data = value } }
+  const loaded = loadCharacter(storage)
+  expect(loaded).toMatchObject({ ...character, background: 'Wastelander',
+    startingGear: { ...character.startingGear, packageName: 'Wastelander' } })
+  expect(savedCharacters(storage)[0]).toEqual(loaded)
+  saveCharacter(storage, loaded)
+  expect(JSON.parse(data).characters[0].background).toBe('Wastelander')
+})
 
 test('accepts whole numbers, clears temporary values and rejects invalid edits', () => {
   const character = loadCharacter()

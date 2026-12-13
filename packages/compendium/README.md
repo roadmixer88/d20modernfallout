@@ -9,6 +9,8 @@ The API publishes the reviewed 2277 campaign. Start it from the repository with 
 
 ## Publication
 
+Published classes include `advancement.actionBase`, `advancement.skillBase`, an optional `humanSkillBase` and a requirements summary for advanced classes. These fields support comparison only. The [Progression tab](../../apps/web/src/views/progression.jsx) loads six basic tables locally and requests the rules collection when a player includes advanced classes. Eligibility still requires review of the campaign rules and individual prerequisites.
+
 - [Setting references](setting-reference.js) read the [approved ruleset](../../docs/fallout-ruleset.md) on the server. Include that file in deployments. Chapter slugs provide stable lookup keys. The [adjudication log](../../docs/rules-adjudication-questions.md) stays in the project documentation. Apply its decisions directly to the relevant entries and retain ruling IDs for provenance.
 - [Character options](setting-options.js) and [campaign overrides](campaign-rules.js) select reviewed conversions and apply campaign decisions. Source corrections do not grant eligibility. Check prerequisites, permitted species and faction, and campaign unlocks separately.
 - [Inventory profiles](inventory-profiles.js) retain the original loadout and consumable data bundled for the sheet. [Additional profiles](setting-profiles.js) and the availability guides are loaded through the server. New profiles should use stable IDs and include their source PDF and physical pages where available.

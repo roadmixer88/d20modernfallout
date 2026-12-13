@@ -93,7 +93,7 @@
       "effectiveCharacterLevelAdjustment": 0,
       "backgrounds": [
         "paramilitary",
-        "outsider",
+        "wastelander",
         "vault-dweller",
         "reaver",
         "beastlord",
@@ -694,11 +694,11 @@
       }
     },
     {
-      "id": "fallout.trait.background-outsider",
+      "id": "fallout.trait.background-wastelander",
       "kind": "trait",
-      "name": "Outsider",
+      "name": "Wastelander",
       "source": {
-        "section": "Outsider",
+        "section": "Wastelander",
         "pdfPages": [
           11
         ],
@@ -961,8 +961,8 @@
           "energyRifleConditionalChance": 25,
           "energyRifle": "Wattz 2000 (standard)",
           "energyReloads": 2,
-          "otherwise": "Choose one eligible firearm from the approved Outsider pool with three spare reloads.",
-          "conventionalPoolId": "fallout.trait.background-outsider",
+          "otherwise": "Choose one eligible firearm from the approved Wastelander pool with three spare reloads.",
+          "conventionalPoolId": "fallout.trait.background-wastelander",
           "conventionalReloads": 3
         }
       }

@@ -51,6 +51,11 @@ function createdSave(storage) {
     const characters = Array.isArray(save?.characters) ? save.characters.filter(record =>
       record?.created === true && typeof record.id === 'string' && Array.isArray(record.abilities)
       && Array.isArray(record.classes) && Array.isArray(record.inventory)) : []
+    // Normalize only structured origin fields in older rosters, never player text.
+    for (const character of characters) {
+      if (character.background === 'Outsider') character.background = 'Wastelander'
+      if (character.startingGear?.packageName === 'Outsider') character.startingGear.packageName = 'Wastelander'
+    }
     return { activeId: save?.activeId, characters }
   } catch {
     return { characters: [] }
