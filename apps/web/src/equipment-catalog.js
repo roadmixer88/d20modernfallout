@@ -17,6 +17,9 @@ function text(value) {
 function validItem(item) {
   return text(item?.id) && text(item.name) && text(item.kind) && Object.hasOwn(units, item.kind)
     && units[item.kind].includes(item.stockUnit)
+    && (!item.id.startsWith('homebrew.') || (['weapon', 'armor'].includes(item.stockUnit)
+      && (item.weightLb == null || Number.isFinite(item.weightLb) && item.weightLb >= 0)
+      && (item.ammunition == null || text(item.ammunition))))
     && (item.magazineCapacity == null || Number.isInteger(item.magazineCapacity) && item.magazineCapacity > 0)
     && (item.kind !== 'armor' || text(item.category) && Number.isFinite(item.equipmentBonus) && Number.isFinite(item.dr))
     && (item.kind !== 'chem' || text(item.effect))

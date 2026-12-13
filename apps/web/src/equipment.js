@@ -25,16 +25,18 @@ export function equipmentSelection(character, inventory = character.inventory) {
 export function equipmentLoadout(character, catalogItems = []) {
   const selected = equipmentSelection(character)
   const catalog = new Map([...campaign, ...catalogItems].map(profile => [profile.id, profile]))
-  const recognizedArmor = [...catalog.values()].filter(item => item.stockUnit === 'armor')
+  // New homebrew must never turn unrelated free-form inventory into armor by name.
+  const recognizedArmor = [...catalog.values()].filter(item => item.stockUnit === 'armor' && !item.id.startsWith('homebrew.'))
   const species = startingSpecies.find(item => item.name === character.species)
   const weapons = []
   const armor = []
   for (const item of character.inventory ?? []) {
     if (item.stockType || item.stockUnit === 'finished-dose' || item.stockUnit === 'item') continue
-    const record = catalog.get(item.catalogId)
+    const record = item.customEquipment ?? catalog.get(item.catalogId)
+    if (!record && item.catalogId?.startsWith('homebrew.')) continue
     const legacyArmor = character.armor?.find(armor => isLinked(item, armor))
     const armorProfile = record?.stockUnit === 'armor' ? record
-      : recognizedArmor.find(profile => nameKey(profile.name) === nameKey(item.name))
+      : !item.customEquipment && recognizedArmor.find(profile => nameKey(profile.name) === nameKey(item.name))
     if (armorProfile) {
       const blocked = ['Deathclaw', 'Super Mutant'].includes(species?.name) && !legacyArmor
         ? 'Requires fitted armor.' : undefined

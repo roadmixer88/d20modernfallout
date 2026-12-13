@@ -12,8 +12,8 @@ import { Combat } from '../views/combat.jsx'
 import { Gear } from '../views/gear.jsx'
 import { Overview } from '../views/overview.jsx'
 import { Progression } from '../views/progression.jsx'
-import { applyCharacterEdit, browserStorage, loadCharacter, saveCharacter, savedCharacters } from '../character-storage.js'
-import { carriedWeight, combineDoses, prepareInventoryRow } from '../character-inventory.js'
+import { applyCharacterEdit, browserStorage, loadCharacter, refreshStoredGear, saveCharacter, savedCharacters } from '../character-storage.js'
+import { carriedWeight, combineDoses, linkEquipment, prepareInventoryRow, refreshCatalogGear } from '../character-inventory.js'
 import { fetchEquipmentCatalog } from '../equipment-catalog.js'
 import { equipmentLoadout, equipmentSelection } from '../equipment.js'
 import { consumableProfile, consumableProfiles } from '../consumables.js'
@@ -42,15 +42,32 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
   const [creating, setCreating] = useState(false)
   const [creationStatus, setCreationStatus] = useState('')
   const [roster, setRoster] = useState(() => savedCharacters(storage))
+  const [gearNotice, setGearNotice] = useState('')
   const [rolls, setRolls] = useState(() => new Map())
   const rollId = useRef(0)
   const sheet = useRef(null)
   const View = views[location.section]
   const needsCatalog = ['gear', 'catalog'].includes(location.section) || character.inventory.some(item =>
-    item.catalogId && item.stockUnit !== 'finished-dose')
+    item.catalogId && item.stockUnit !== 'finished-dose') ||
+    roster.some(record => record.inventory.some(item => item.catalogId?.startsWith('homebrew.')))
   const catalog = useCatalog(needsCatalog && !creating ? loadCatalog : undefined)
   const equipment = equipmentLoadout(character, catalog.items)
   const consumables = consumableProfiles(catalog.items)
+
+  useLayoutEffect(() => {
+    if (catalog.status !== 'ready') return
+    const profiles = new Map(catalog.items.filter(item => item.id.startsWith('homebrew.')).map(item => [item.id, item]))
+    if (!profiles.size) return
+    const notices = []
+    const updated = refreshCatalogGear(character, profiles, notices)
+    const members = roster.map(record => record.id === character.id ? updated : refreshCatalogGear(record, profiles, notices))
+    if (updated === character && members.every((member, i) => member === roster[i])) return
+    setCharacter(updated)
+    setRoster(members)
+    const warning = refreshStoredGear(storage, profiles)
+    if (warning) notices.push(warning)
+    if (notices.length) setGearNotice(notices.join(' '))
+  }, [catalog.status, catalog.items, storage])
 
   useLayoutEffect(() => {
     if (creating || !location.target || !sheet.current) return
@@ -106,7 +123,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
 
   function saveInventory(inventory, changes = {}) {
     const updated = { ...character, ...changes, inventory, carriedWeight: carriedWeight(inventory),
-      equipped: equipmentSelection(character, inventory) }
+      equipped: changes.equipped ?? equipmentSelection(character, inventory) }
     setCharacter(updated)
     const message = saveCharacter(storage, updated)
     return { ok: true, message: message === 'Saved.' ? undefined : message }
@@ -197,6 +214,14 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     return saveInventory(character.inventory.filter(item => item.id !== id))
   }
 
+  function linkInventory(id, catalogId) {
+    const item = character.inventory.find(row => row.id === id)
+    const profile = catalog.status === 'ready' && catalog.items.find(entry => entry.id === catalogId)
+    const linked = linkEquipment(item, profile)
+    if (!linked) return { ok: false, message: 'This item cannot be linked. Refresh the catalog and choose again.' }
+    return saveInventory(character.inventory.map(row => row === item ? linked : row), { equipped: character.equipped })
+  }
+
   function saveSkillModifiers(id, entries) {
     const updated = { ...character, skillModifiers: { ...character.skillModifiers, [id]: entries } }
     setCharacter(updated)
@@ -235,6 +260,9 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
         {creationStatus && <span className="status" role="status">{creationStatus}</span>}
       </div>
       <SectionNav active={location.section} onNavigate={navigate} />
+      {gearNotice && <p role="status" className="status">{gearNotice}{' '}
+        <button type="button" onClick={() => setGearNotice('')}>Dismiss</button>
+      </p>}
       <div className="sheet-content">
         <RollHistory entries={rolls.get(character.id) ?? []} onRoll={recordRoll} />
         <main>
@@ -242,7 +270,8 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
             <View character={character} onNavigate={navigate} onEdit={edit} onPreviewSearch={searchFromPreview}
               query={query} filter={filter} onSearch={setQuery} onFilter={setFilter} skillsLocation={location}
               loadCatalog={loadCatalog} onAddInventory={addInventory}
-              onEditInventory={editInventory} onRemoveInventory={removeInventory} onSaveSkillModifiers={saveSkillModifiers}
+              onEditInventory={editInventory} onRemoveInventory={removeInventory} onLinkInventory={linkInventory}
+              onSaveSkillModifiers={saveSkillModifiers}
               equipment={{ ...equipment, catalog }} activeArmor={equipment.activeArmor} onToggleEquipment={toggleEquipment}
               consumables={consumables} onUseConsumable={useConsumable} onAddWithdrawal={addWithdrawal} onDismissCondition={dismissCondition}
               onDamageChange={(conditions, hp) => saveEffect(changeConditions(character, conditions, hp))}

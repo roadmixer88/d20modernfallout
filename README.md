@@ -6,6 +6,52 @@ Local development foundation for a d20 Modern character sheet and a structured F
 
 See the [consolidated Fallout ruleset](docs/fallout-ruleset.md) for the 2277 campaign, character creation, equipment access, and encounter procedures. The [adjudication record](docs/rules-adjudication-questions.md) preserves individual rulings and source pages.
 
+## Read-only API
+
+The application has no writable HTTP endpoints. The Node API accepts only `GET` for health checks, catalog lists and individual records. Other methods receive HTTP 405 with `Allow: GET`. Character saves, inventory edits and catalog links stay in each player's browser.
+
+Only the GM publishes catalog changes through deployment. The CLI's `--append` and `--update` commands edit the local working copy. They never contact the server. Deploy the reviewed files and restart the API to make changes available to players.
+
+## Sharing custom gear
+
+On **Gear**, use **+** beside Weapons or Armor. Start with a blank item, copy an equippable catalog template, or choose **Import JSON**. Review the fields and add the item. Expand a custom item to edit it or choose **Export JSON**.
+
+Each file contains one definition under `item`, with `format` set to `d20-modern-fallout/equipment` and `version` set to `1`. The file limit is 64 KiB. Gear imports create separate, unequipped copies. Quantities, loaded rounds, character data and catalog IDs stay local.
+
+The carried total includes equipped gear. Expand an entry marked **Weight missing** to enter pounds per unit, or use **Edit custom item** for custom equipment. Blank means unknown. Enter zero for a weightless item. Local weights leave the catalog unchanged.
+
+### Link a personal item after GM approval
+
+1. In **Gear**, expand the custom weapon or armor you already own. If you want a backup of your version, choose **Export JSON** first.
+2. Select **Link to catalog**. A unique name match is suggested. If the GM renamed the item, select its published name. Use **Refresh catalog** if it was just published.
+3. Compare the custom and published stats. Select **Confirm link** to replace the personal definition on that row. **Cancel** leaves it unchanged.
+
+The row now shows **Catalog linked**. Its quantity and equipped status stay the same, and it follows future GM revisions by ID. Other copies remain independent. If the catalog omits weight, your existing weight is kept as a local estimate. The preview warns if the published capacity would reduce the loaded count.
+
+## Reviewing equipment for the campaign catalog
+
+Run the validator from the repository root. It reads one or more Gear exports and the local campaign catalog. No running server or GM key is required. See the [step-by-step CLI guide](scripts/README.md) for a sample export, troubleshooting and PowerShell examples.
+
+```powershell
+npm run validate:equipment -- ".\Moon shell.json" ".\Sunbeam.json"
+npm run validate:equipment -- --append ".\Moon shell.json"
+node scripts/validate-equipment.js --json ".\Moon shell.json"
+```
+
+The [validation script](scripts/validate-equipment.js) prints the normalized item for manual review. It rejects invalid exports, unexpected fields, conflicting attack types, files larger than 64 KiB and names already used by the catalog or an earlier valid file in the same run. Missing weight is a warning. Zero is a valid weight.
+
+Use `--json` for an array of per-file results. Exit codes are `0` for all valid, `1` for any invalid or unreadable file and `2` for incorrect usage.
+
+Use `--append` to add a validated batch or `--update` to revise one custom item while keeping its catalog ID and saved-character links.
+
+```powershell
+npm run validate:equipment -- --update homebrew.armor.moon-shell "Moon shell revised.json"
+```
+
+Review the proposed changes and confirm with `y` or `yes` to save them to [custom-equipment.json](packages/compendium/custom-equipment.json). Press Enter to cancel. Other modes remain read-only. Deploy the updated file and restart the Node API when ready. See the [publication example](scripts/README.md#5-publish-moon-shell-manually) and [update walkthrough](scripts/README.md#6-update-an-existing-custom-item).
+
+When players reload the sheet after deployment, linked custom catalog items refresh their names, weights, capacities and ammunition across saved characters. Inventory quantities and equipped selections stay intact. Local JSON imports are independent copies.
+
 ## Local development
 
 Requires Node.js 24 or newer and npm. Run `npm ci` from this directory. Start the processes in separate terminals.

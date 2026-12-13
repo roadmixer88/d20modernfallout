@@ -19,7 +19,7 @@ describe('source analysis pilot', () => {
     expect(index.size).toBe(3879)
     expect(find({ pilot: true })).toHaveLength(168)
     expect(listCampaignRules()).toHaveLength(963)
-    expect(listCampaignEquipment()).toHaveLength(233)
+    expect(listCampaignEquipment().filter(item => !item.id.startsWith('homebrew.'))).toHaveLength(233)
     for (const entry of find({ pilot: true })) {
       expect(entry.source.pdfPages.length).toBeGreaterThan(0)
       for (const f of entry.facts) expect(f.evidence).toBeDefined()
@@ -48,7 +48,8 @@ describe('source analysis pilot', () => {
     expect(summarize(results).effects).toBe(10351)
     expect(results.every(e => e.classification.topic && e.classification.subject && e.classification.basis)).toBe(true)
     expect(search(buildIndex('rules'))).toHaveLength(963)
-    expect(search(buildIndex('equipment'))).toHaveLength(233)
+    const indexedEquipment = search(buildIndex('equipment'))
+    expect(indexedEquipment.map(item => item.id).sort()).toEqual(listCampaignEquipment().map(item => item.id).sort())
     expect(find({ mechanic: 'effect', target: 'attack.base' }).length).toBeGreaterThan(0)
   })
 

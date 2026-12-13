@@ -9,6 +9,10 @@ The API publishes the reviewed 2277 campaign. Start it from the repository with 
 
 ## Publication
 
+The API is read-only. All changes to the shared catalog go through a GM deployment. Keep local catalog preparation tools separate from HTTP handlers.
+
+Maintain approved custom gear in [custom-equipment.json](custom-equipment.json). Include this file in deployments, even when it contains only `[]`. The API validates it at startup and includes the approved entries in both equipment routes. Run `npm run validate:equipment -- --catalog` before restarting. See the [GM walkthrough](../../scripts/README.md#5-publish-moon-shell-manually).
+
 Published classes include `advancement.actionBase`, `advancement.skillBase`, an optional `humanSkillBase` and a requirements summary for advanced classes. These fields support comparison only. The [Progression tab](../../apps/web/src/views/progression.jsx) loads six basic tables locally and requests the rules collection when a player includes advanced classes. Eligibility still requires review of the campaign rules and individual prerequisites.
 
 - [Setting references](setting-reference.js) read the [approved ruleset](../../docs/fallout-ruleset.md) on the server. Include that file in deployments. Chapter slugs provide stable lookup keys. The [adjudication log](../../docs/rules-adjudication-questions.md) stays in the project documentation. Apply its decisions directly to the relevant entries and retain ruling IDs for provenance.

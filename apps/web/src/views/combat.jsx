@@ -69,7 +69,8 @@ function inventoryAttacks(weapons, species) {
 }
 
 function sourceLabel(source) {
-  return typeof source === 'string' ? source : source && `${source.file} · PDF p. ${source.pdfPages?.join(', ')}`
+  if (!source || typeof source === 'string') return source
+  return source.pdfPages?.length ? `${source.file} · PDF p. ${source.pdfPages.join(', ')}` : source.file
 }
 
 function naturalAttacks(species) {

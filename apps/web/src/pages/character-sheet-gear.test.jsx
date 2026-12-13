@@ -1,13 +1,14 @@
 // @vitest-environment jsdom
 import React, { act } from 'react'
-import { afterEach, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { listCampaignEquipment } from '../../../../packages/compendium/campaign-equipment.js'
 import { changeValue, click, render } from '../test-dom.js'
 import { CharacterSheet } from './character-sheet.jsx'
+import { sampleCharacter } from '../sample.js'
 
 const equipmentUrl = '/api/compendium/equipment'
 const storageKey = 'd20-modern-fallout-rowan-v1'
-const catalog = listCampaignEquipment()
+const catalog = listCampaignEquipment().filter(item => !item.id.startsWith('homebrew.'))
 const mediumRifle = catalog.find(item => item.size === 'Medium')
 const largeRifle = catalog.find(item => item.id === 'fallout.equipment.bolt-action-hunting-rifle')
 const medX = catalog.find(item => item.name === 'Med-X')
@@ -286,4 +287,260 @@ test('uses consumables and tracks, suppresses, treats and dismisses withdrawal c
   dismiss('Berry Mentats')
   expect(conditions().textContent).not.toContain('Berry Mentats')
   expect(sheet.querySelector('#edit-hp').value).toBe('14')
+})
+
+beforeEach(() => {
+  if (!HTMLDialogElement.prototype.showModal) {
+    HTMLDialogElement.prototype.showModal = function () { this.open = true }
+    HTMLDialogElement.prototype.close = function (value) {
+      this.returnValue = value
+      this.open = false
+      this.dispatchEvent(new Event('close'))
+    }
+  }
+})
+
+test('custom gear stays equipped offline and edits preserve the inventory identity', async () => {
+  const sheet = render(<CharacterSheet key="templates" loadCatalog={async () => catalog} />)
+  const go = async label => act(async () => button(sheet.querySelector('.tabs'), label).click())
+  const named = label => sheet.querySelector('[aria-label="' + label + '"]')
+  await go('Gear')
+  const add = (kind, template, name) => {
+    click(named('Add custom ' + kind))
+    const dialog = sheet.querySelector('dialog')
+    changeValue(field(dialog, 'Catalog template'), template.id)
+    changeValue(field(dialog, 'Item name'), name)
+    click(button(dialog, 'Add ' + kind))
+    click(named('Equip ' + name))
+  }
+  add('weapon', catalog.find(row => row.name === 'Club'), 'Moonstone')
+  add('armor', catalog.find(row => row.name === 'Combat Armor'), 'Dune suit')
+  const original = savedInventory().find(row => row.name === 'Moonstone')
+  expect(original.customEquipment).toMatchObject({ progressLevel: '0–4', rangeIncrementFeet: 10 })
+  expect(original.catalogId).toBeUndefined()
+  const row = disclosure(sheet, 'Moonstone')
+  click(row.querySelector('summary'))
+  click(button(row, 'Edit custom item'))
+  const dialog = sheet.querySelector('dialog')
+  changeValue(field(dialog, 'Item name'), 'Blue moon')
+  changeValue(field(dialog, 'Weight per item (lb)'), '0.25')
+  click(button(dialog, 'Save changes'))
+  expect(savedInventory().find(item => item.id === original.id)).toMatchObject({ name: 'Blue moon', weight: '0.25 lb' })
+  render(<CharacterSheet key="offline" loadCatalog={async () => []} />)
+  expect(defenseRow(sheet).textContent).toContain('Dune suit')
+  await go('Combat')
+  expect(named('Roll Blue moon damage')).toBeTruthy()
+  expect(disclosure(sheet, 'Dune suit')).toBeTruthy()
+  await go('Gear')
+  expect(named('Unequip Blue moon')).toBeTruthy()
+  expect(button(disclosure(sheet, 'Blue moon'), 'Export JSON')).toBeTruthy()
+})
+
+test('missing catalog weights can be set locally, cleared and restored with their stack totals', async () => {
+  localStorage.setItem(storageKey, JSON.stringify({ inventory: [
+    { id: 'doses', catalogId: medX.id, name: medX.name, quantity: 3, stockUnit: 'finished-dose' },
+    { id: 'unused', name: 'Empty', quantity: 0 },
+  ] }))
+  const sheet = render(<CharacterSheet key="initial" loadCatalog={async () => catalog} />)
+  await act(async () => openGear(sheet))
+  const total = () => sheet.querySelector('.gear-weight').textContent
+  const doses = disclosure(sheet, medX.name)
+  click(doses.querySelector('summary'))
+  const setWeight = value => {
+    changeValue(field(doses, 'Weight per dose (lb)'), value)
+    click(button(doses, 'Save'))
+  }
+  expect(total()).toContain('1 entry is missing weight')
+  setWeight('0')
+  expect(total()).toContain('0 lb')
+  expect(total()).not.toContain('missing')
+  setWeight('')
+  expect(total()).toContain('missing')
+  setWeight('0.25')
+  expect(doses.querySelector('summary').textContent).toContain('0.25 lb each · 0.75 lb total')
+  render(<CharacterSheet key="offline" loadCatalog={async () => []} />)
+  await act(async () => openGear(sheet))
+  expect(total()).toContain('0.75 lb')
+  expect(field(disclosure(sheet, medX.name), 'Weight per dose (lb)').value).toBe('0.25')
+})
+
+// The catalog can arrive after Gear opens or while a different character is active.
+const revisedWeapon = {
+  id: 'homebrew.weapon.glow', name: 'Sunbeam', stockUnit: 'weapon', kind: 'firearm', damage: '1d6',
+  magazineCapacity: 4, ammunition: 'Blue cell', weightLb: 0.5,
+}
+const revisedArmor = {
+  id: 'homebrew.armor.cloud', name: 'Cloud shell', stockUnit: 'armor', kind: 'armor', category: 'light',
+  equipmentBonus: 3, nonproficientBonus: 1, dr: 2, armorPenalty: 0, weightLb: 0,
+}
+const oldWeapon = { id: 'w1', catalogId: revisedWeapon.id, stockUnit: 'weapon', name: 'Glow', weight: '2 lb',
+  quantity: 1, loaded: 5, capacity: 6, ammunition: 'Old cell' }
+const oldArmor = { id: 'a1', catalogId: revisedArmor.id, stockUnit: 'armor', name: 'Cloud', weight: '3 lb',
+  localWeight: true, quantity: 3 }
+const selected = { weaponIds: ['w1'], armorId: 'a1' }
+
+test('a late catalog refresh updates linked gear, clamps the loaded count and preserves selections and offline rows', async () => {
+  const unlinked = { id: 'other', name: 'Cloud shell', weight: '1 lb', quantity: 2 }
+  const missing = { ...oldWeapon, id: 'missing', catalogId: 'homebrew.weapon.missing', loaded: 1 }
+  localStorage.setItem(storageKey, JSON.stringify({ inventory: [oldWeapon, oldArmor, unlinked, missing], equipped: selected }))
+  let finish
+  const sheet = render(<CharacterSheet key="initial" loadCatalog={() => new Promise(resolve => { finish = resolve })} />)
+  openGear(sheet)
+  expect(savedInventory()[0]).toEqual(oldWeapon)
+  await act(async () => finish([revisedWeapon, revisedArmor]))
+  const stored = JSON.parse(localStorage.getItem(storageKey))
+  expect(stored.equipped).toEqual(selected)
+  expect(stored.inventory).toEqual([
+    { ...oldWeapon, name: 'Sunbeam', weight: '0.5 lb', capacity: 4, ammunition: 'Blue cell', loaded: 4 },
+    { id: 'a1', name: 'Cloud shell', quantity: 3, weight: '0 lb', catalogId: revisedArmor.id, stockUnit: 'armor' },
+    unlinked, missing,
+  ])
+  expect(sheet.textContent).toContain('Loaded count reduced from 5 to 4')
+  expect(sheet.querySelector('.gear-weight strong').textContent).toBe('4.5 lb')
+  expect(sheet.querySelector('[aria-label="Unequip Sunbeam"]')).toBeTruthy()
+  expect(sheet.querySelector('[aria-label="Unequip Cloud shell"]')).toBeTruthy()
+  const row = disclosure(sheet, 'Sunbeam')
+  expect(row.textContent).toContain('4/4 Blue cell')
+  expect(field(row, 'Loaded rounds').max).toBe('4')
+  click(button(sheet.querySelector('.tabs'), 'Combat'))
+  expect(disclosure(sheet, 'Sunbeam')).toBeTruthy()
+  expect(disclosure(sheet, 'Cloud shell')).toBeTruthy()
+  await act(async () => render(<CharacterSheet key="offline" loadCatalog={async () => { throw Error('offline') }} />))
+  openGear(sheet)
+  expect(disclosure(sheet, 'Sunbeam').textContent).toContain('4/4 Blue cell')
+  expect(JSON.parse(localStorage.getItem(storageKey))).toEqual(stored)
+})
+
+test('refreshes inactive roster members and keeps new capacity on stacked and depleted rows across reloads', async () => {
+  const key = 'd20-modern-fallout-created-v1'
+  const base = { ...sampleCharacter, created: true, species: 'Human', inventory: [] }
+  const stack = { id: 'w1', catalogId: revisedWeapon.id, name: 'Glow', stockUnit: 'weapon', quantity: 3 }
+  const depleted = { ...stack, id: 'empty', quantity: 0 }
+  const records = [
+    { ...base, id: 'first', name: 'First' },
+    { ...base, id: 'second', name: 'Second', inventory: [stack, depleted, oldArmor], equipped: selected },
+  ]
+  localStorage.setItem(key, JSON.stringify({ activeId: 'first', characters: records }))
+  const load = async () => [revisedWeapon, revisedArmor]
+  const sheet = render(<CharacterSheet key="roster" loadCatalog={load} />)
+  await act(async () => {})
+  const stored = JSON.parse(localStorage.getItem(key))
+  expect(stored.activeId).toBe('first')
+  expect(stored.characters[0]).toEqual(JSON.parse(JSON.stringify(records[0])))
+  expect(stored.characters[1].carriedWeight[1]).toBe('1.5 lb')
+  expect(stored.characters[1].inventory[0]).toMatchObject({ id: 'w1', name: 'Sunbeam', quantity: 3, capacity: 4, loaded: 0 })
+  expect(stored.characters[1].inventory[1]).toMatchObject({ id: 'empty', name: 'Sunbeam', quantity: 0, capacity: 4 })
+  changeValue(field(sheet, 'Active character'), 'second')
+  openGear(sheet)
+  expect(sheet.querySelector('[aria-label="Unequip Sunbeam"]')).toBeTruthy()
+  expect(sheet.querySelector('[aria-label="Unequip Cloud shell"]')).toBeTruthy()
+  await act(async () => render(<CharacterSheet key="again" loadCatalog={load} />))
+  openGear(sheet)
+  expect(sheet.querySelectorAll('[aria-label$=" Sunbeam"]')).toHaveLength(2)
+  expect(sheet.querySelector('[aria-label="Unequip Sunbeam"]')).toBeTruthy()
+  expect(JSON.parse(localStorage.getItem(key)).characters[1].equipped).toEqual(selected)
+})
+
+test('removed fields clear stale values, preserve local estimates and leave personal custom copies alone', async () => {
+  const local = { ...oldArmor, id: 'local', quantity: 1 }
+  const copy = { id: 'custom', name: 'Glow', quantity: 1, weight: '7 lb', stockUnit: 'weapon',
+    customEquipment: { name: 'Glow', kind: 'melee', stockUnit: 'weapon', damage: '1d6', weightLb: 7, attackType: 'Melee' } }
+  localStorage.setItem(storageKey, JSON.stringify({ inventory: [oldWeapon, local, copy], equipped: selected }))
+  const load = async () => [
+    { ...revisedWeapon, magazineCapacity: undefined, ammunition: undefined, weightLb: undefined },
+    { ...revisedArmor, weightLb: undefined },
+  ]
+  const sheet = render(<CharacterSheet loadCatalog={load} />)
+  await act(async () => {})
+  openGear(sheet)
+  expect(savedInventory()).toEqual([
+    { id: 'w1', name: 'Sunbeam', catalogId: revisedWeapon.id, stockUnit: 'weapon', quantity: 1 },
+    { ...local, name: 'Cloud shell' }, copy,
+  ])
+  expect(sheet.querySelector('.gear-weight strong').textContent).toBe('10 lb known')
+  expect(field(disclosure(sheet, 'Sunbeam'), 'Quantity').value).toBe('1')
+  expect(field(disclosure(sheet, 'Cloud shell'), 'Weight per item (lb)').value).toBe('3')
+})
+
+test('links only the chosen equipped custom stack and follows later GM revisions by ID', async () => {
+  const local = {
+    name: 'Cloud Shell', stockUnit: 'armor', kind: 'armor', category: 'light', weightLb: 2,
+    equipmentBonus: 1, nonproficientBonus: 0, armorPenalty: 0, dr: 0, description: 'Player notes',
+  }
+  const inventory = [
+    { id: 'a1', quantity: 3, customEquipment: local },
+    { id: 'copy', quantity: 1, customEquipment: local },
+    oldWeapon,
+  ]
+  const initial = JSON.stringify({ inventory, equipped: selected })
+  localStorage.setItem(storageKey, initial)
+  const load = async () => [...catalog, revisedArmor]
+  const sheet = render(<CharacterSheet key="personal" loadCatalog={load} />)
+  await act(async () => openGear(sheet))
+  const row = disclosure(sheet, 'Cloud Shell')
+  click(row.querySelector('summary'))
+  click(button(row, 'Link to catalog'))
+  const dialog = sheet.querySelector('dialog')
+  expect(field(dialog, 'Published armor').value).toBe(revisedArmor.id)
+  expect(dialog.textContent).toContain('Suggested by name')
+  expect(dialog.querySelector('table').textContent).toContain('Player notes')
+  expect(localStorage.getItem(storageKey)).toBe(initial)
+  click(button(dialog, 'Cancel'))
+  expect(localStorage.getItem(storageKey)).toBe(initial)
+  click(button(row, 'Link to catalog'))
+  click(button(sheet.querySelector('dialog'), 'Confirm link'))
+  const stored = JSON.parse(localStorage.getItem(storageKey))
+  expect(stored.equipped).toEqual(selected)
+  expect(stored.inventory).toHaveLength(3)
+  expect(stored.inventory[0]).toEqual({ id: 'a1', quantity: 3, name: 'Cloud shell', weight: '0 lb',
+    stockUnit: 'armor', catalogId: revisedArmor.id })
+  expect(stored.inventory[1].customEquipment.name).toBe('Cloud Shell')
+  expect(sheet.querySelector('[aria-label="Unequip Cloud shell"]')).toBeTruthy()
+  expect(disclosure(sheet, 'Cloud shell').querySelector('summary').textContent).toContain('Catalog linked')
+  expect(button(disclosure(sheet, 'Cloud shell'), 'Link to catalog')).toBeUndefined()
+  expect(button(disclosure(sheet, 'Cloud Shell'), 'Link to catalog')).toBeTruthy()
+  const changed = { ...revisedArmor, name: 'Rain shell', weightLb: 1.25, dr: 5 }
+  await act(async () => render(<CharacterSheet key="revised" loadCatalog={async () => [changed]} />))
+  openGear(sheet)
+  expect(sheet.querySelector('[aria-label="Unequip Rain shell"]')).toBeTruthy()
+  expect(savedInventory()[0]).toMatchObject({ id: 'a1', quantity: 3, name: 'Rain shell', weight: '1.25 lb' })
+  expect(savedInventory()[1]).toEqual(stored.inventory[1])
+  expect(sheet.querySelector('.gear-weight strong').textContent).toBe('7.75 lb')
+  click(button(sheet.querySelector('.tabs'), 'Combat'))
+  expect(disclosure(sheet, 'Rain shell').textContent).toContain('Damage reduction5')
+})
+
+test('retries a missing catalog and explicitly links a renamed weapon with a capacity warning', async () => {
+  const local = { name: 'Twilight', stockUnit: 'weapon', kind: 'firearm', damage: '1d4', weightLb: 3,
+    magazineCapacity: 6, ammunition: 'Old cell' }
+  const inventory = [{ id: 'w1', customEquipment: local, quantity: 1, loaded: 5 }]
+  const equipped = { weaponIds: ['w1'], armorId: null }
+  localStorage.setItem(storageKey, JSON.stringify({ inventory, equipped }))
+  const published = { ...revisedWeapon, weightLb: undefined }
+  const load = vi.fn().mockRejectedValueOnce(Error('offline'))
+    .mockResolvedValueOnce([...catalog, revisedArmor]).mockResolvedValue([revisedArmor, published])
+  const sheet = render(<CharacterSheet loadCatalog={load} />)
+  await act(async () => openGear(sheet))
+  const row = disclosure(sheet, 'Twilight')
+  click(row.querySelector('summary'))
+  click(button(row, 'Link to catalog'))
+  const dialog = sheet.querySelector('dialog')
+  const confirm = button(dialog, 'Confirm link')
+  expect(confirm.disabled).toBe(true)
+  await act(async () => click(button(dialog, 'Retry catalog')))
+  expect(dialog.textContent).toContain('No compatible')
+  expect(confirm.disabled).toBe(true)
+  await act(async () => click(button(dialog, 'Refresh catalog')))
+  const picker = field(dialog, 'Published weapon')
+  expect([...picker.options].map(option => option.value)).toEqual(['', revisedWeapon.id])
+  expect(confirm.disabled).toBe(true)
+  changeValue(picker, revisedWeapon.id)
+  expect(dialog.textContent).toContain('from 5 to 4')
+  expect(dialog.textContent).toContain('local weight of 3 lb')
+  click(confirm)
+  expect(savedInventory()).toEqual([{ id: 'w1', name: 'Sunbeam', catalogId: revisedWeapon.id, stockUnit: 'weapon',
+    quantity: 1, weight: '3 lb', localWeight: true, loaded: 4, capacity: 4, ammunition: 'Blue cell' }])
+  expect(JSON.parse(localStorage.getItem(storageKey)).equipped).toEqual(equipped)
+  expect(sheet.querySelector('[aria-label="Unequip Sunbeam"]')).toBeTruthy()
+  expect(field(disclosure(sheet, 'Sunbeam'), 'Loaded rounds').value).toBe('4')
 })

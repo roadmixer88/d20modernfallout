@@ -1,5 +1,5 @@
 import { sampleCharacter } from './sample.js'
-import { carriedWeight, restoreInventory } from './character-inventory.js'
+import { carriedWeight, refreshCatalogGear, restoreInventory } from './character-inventory.js'
 
 const storageKey = 'd20-modern-fallout-rowan-v1'
 const createdKey = 'd20-modern-fallout-created-v1'
@@ -64,6 +64,27 @@ function createdSave(storage) {
 
 export function savedCharacters(storage) {
   return createdSave(storage).characters.map(restoreCreatedCharacter)
+}
+
+// Apply only catalog changes to the latest stored rows. Saving each roster
+// member through saveCharacter would also switch the active character.
+export function refreshStoredGear(storage, profiles) {
+  const refresh = record => Array.isArray(record?.inventory) && record.inventory.every(row => row?.name)
+    ? refreshCatalogGear(record, profiles) : record
+  try {
+    if (!storage) return 'Equipment updated for this session only.'
+    const sample = JSON.parse(storage.getItem(storageKey) ?? 'null')
+    const updated = refresh(sample)
+    if (updated !== sample) storage.setItem(storageKey, JSON.stringify({ ...sample, inventory: updated.inventory }))
+    const roster = JSON.parse(storage.getItem(createdKey) ?? 'null')
+    if (!Array.isArray(roster?.characters)) return
+    const characters = roster.characters.map(refresh)
+    if (characters.some((record, i) => record !== roster.characters[i])) {
+      storage.setItem(createdKey, JSON.stringify({ ...roster, characters }))
+    }
+  } catch {
+    return 'Equipment updated for this session. Could not save all catalog changes.'
+  }
 }
 
 function restoreCreatedCharacter(created) {

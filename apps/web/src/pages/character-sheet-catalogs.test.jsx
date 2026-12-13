@@ -6,7 +6,7 @@ import { listCampaignRules } from '../../../../packages/compendium/campaign-rule
 import { changeValue, click, render } from '../test-dom.js'
 import { CharacterSheet } from './character-sheet.jsx'
 
-const equipment = listCampaignEquipment()
+const equipment = listCampaignEquipment().filter(item => !item.id.startsWith('homebrew.'))
 const rules = listCampaignRules()
 const response = items => ({ ok: true, json: async () => ({ items }) })
 const saved = () => JSON.parse(localStorage.getItem('d20-modern-fallout-rowan-v1'))

@@ -1,3 +1,5 @@
+import { customEquipment } from './custom-equipment.js'
+
 const stockTypes = new Set(['ingredient', 'SEC', 'MFC', 'ammunition', 'consumable'])
 
 function wholeNumber(value) {
@@ -6,13 +8,43 @@ function wholeNumber(value) {
 }
 
 export function prepareInventoryRow(fields, existing) {
+  if (fields.customEquipment || existing?.customEquipment) {
+    let profile
+    try {
+      profile = customEquipment(fields.customEquipment ?? existing.customEquipment, existing?.stockUnit)
+    } catch (error) {
+      return { message: error.message }
+    }
+    const capacity = profile.magazineCapacity
+    if (capacity == null && existing?.loaded) return { message: 'Set loaded rounds to zero before removing capacity.' }
+    const result = prepareStockRow({
+      name: profile.name, weight: profile.weightLb == null ? '' : `${profile.weightLb} lb`,
+      quantity: fields.quantity ?? existing?.quantity, capacity, ammunition: profile.ammunition,
+      loaded: fields.loaded ?? existing?.loaded,
+    })
+    if (result.row) {
+      Object.assign(result.row, { customEquipment: profile, stockUnit: profile.stockUnit })
+      if (existing) result.row.id = existing.id
+    }
+    return result
+  }
+  return prepareStockRow(fields, existing)
+}
+
+function prepareStockRow(fields, existing) {
   const name = existing?.catalogId || existing?.equipment ? existing.name : fields.name ?? existing?.name
   const quantity = wholeNumber(fields.quantity ?? existing?.quantity ?? 1)
   const capacity = existing?.capacity ?? wholeNumber(fields.capacity)
   const loaded = capacity === undefined ? undefined : wholeNumber(fields.loaded ?? existing?.loaded ?? 0)
   if (typeof name !== 'string' || !name.trim()) return { message: 'Enter an item name.' }
   if (quantity === undefined) return { message: 'Enter a nonnegative whole quantity.' }
-  if (capacity !== undefined && quantity !== 1) return { message: 'Track firearms with a magazine one per row.' }
+  // A saved stack can acquire capacity through a catalog revision. Keep its
+  // single inventory ID (and selection) without allowing new capacity stacks.
+  const saved = existing ?? fields
+  const savedStack = saved.id && typeof saved.catalogId === 'string' && saved.catalogId.startsWith('homebrew.')
+  if (capacity !== undefined && quantity !== 1 && !savedStack) {
+    return { message: 'Track firearms with a magazine one per row.' }
+  }
   if (capacity !== undefined && (loaded === undefined || loaded > capacity)) {
     return { message: `Enter a whole loaded count from 0 to ${capacity}.` }
   }
@@ -22,6 +54,7 @@ export function prepareInventoryRow(fields, existing) {
     if (typeof fields[key] === 'string') row[key] = fields[key].trim()
   }
   if (!existing && typeof fields.catalogId === 'string' && fields.catalogId) row.catalogId = fields.catalogId
+  if (row.catalogId && fields.localWeight === true) row.localWeight = true
   if (!existing && row.catalogId && ['finished-dose', 'weapon', 'armor', 'consumable', 'item'].includes(fields.stockUnit)) {
     row.stockUnit = fields.stockUnit
   }
@@ -45,6 +78,59 @@ export function prepareInventoryRow(fields, existing) {
   return { row }
 }
 
+function applyCatalogProfile(item, profile) {
+  const next = { ...item, name: profile.name }
+  if (profile.weightLb != null) {
+    next.weight = `${profile.weightLb} lb`
+    delete next.localWeight
+  } else if (!item.localWeight) delete next.weight
+  if (profile.ammunition != null) next.ammunition = profile.ammunition
+  else delete next.ammunition
+  if (profile.magazineCapacity != null) {
+    next.capacity = profile.magazineCapacity
+    next.loaded = item.quantity === 0 ? 0 : Math.min(item.loaded ?? 0, next.capacity)
+  } else {
+    delete next.capacity
+    delete next.loaded
+  }
+  return next
+}
+
+export function canLinkEquipment(item, profile) {
+  return Boolean(item?.customEquipment && !item.catalogId && !item.stockType &&
+    profile?.id?.startsWith('homebrew.') && ['weapon', 'armor'].includes(profile.stockUnit) &&
+    item.stockUnit === profile.stockUnit && item.customEquipment.stockUnit === profile.stockUnit)
+}
+
+export function linkEquipment(item, profile) {
+  if (!canLinkEquipment(item, profile)) return null
+  const { customEquipment, ...row } = item
+  row.catalogId = profile.id
+  if (profile.weightLb == null && customEquipment.weightLb != null) row.localWeight = true
+  return applyCatalogProfile(row, profile)
+}
+
+export function refreshCatalogGear(character, profiles, notices = []) {
+  let changed = false
+  const inventory = character.inventory.map(item => {
+    const profile = profiles.get(item.catalogId)
+    if (!profile || item.customEquipment || item.stockType || !item.catalogId.startsWith('homebrew.')) return item
+    if (!['weapon', 'armor'].includes(profile.stockUnit)) return item
+    if (item.stockUnit && item.stockUnit !== profile.stockUnit) return item
+
+    const next = applyCatalogProfile(item, profile)
+    if (['name', 'weight', 'localWeight', 'ammunition', 'capacity', 'loaded'].every(key => next[key] === item[key])) {
+      return item
+    }
+    if (item.loaded > (next.loaded ?? 0)) {
+      notices.push(`${character.name} · ${next.name} — catalog capacity changed. Loaded count reduced from ${item.loaded} to ${next.loaded ?? 0}.`)
+    }
+    changed = true
+    return next
+  })
+  return changed ? { ...character, inventory, carriedWeight: carriedWeight(inventory) } : character
+}
+
 // A dose stack belongs to one formulation. Never merge by display name.
 export function combineDoses(rows) {
   const inventory = []
@@ -63,7 +149,9 @@ export function combineDoses(rows) {
     const existing = inventory[index]
     const quantity = existing.quantity + row.quantity
     if (!Number.isSafeInteger(quantity)) return null
-    inventory[index] = { ...existing, quantity }
+    const merged = { ...existing, quantity }
+    if (!existing.weight && row.localWeight) Object.assign(merged, { weight: row.weight, localWeight: true })
+    inventory[index] = merged
   }
   return inventory
 }
@@ -83,26 +171,38 @@ export function restoreInventory(saved, fallback) {
   return combineDoses(restored) ?? restored
 }
 
-export function carriedWeight(inventory) {
+export function unitWeight(weight) {
+  const match = /^(\d+(?:\.\d*)?|\.\d+)\s*(?:lbs?\.?)?$/i.exec(String(weight ?? '').trim())
+  return match && Number.isFinite(Number(match[1])) ? Number(match[1]) : null
+}
+
+export function weightSummary(inventory) {
   const breakdown = []
   let total = 0
-  let unknown = false
+  let unknown = 0
+  let known = 0
   for (const item of inventory) {
-    if (!item.quantity) continue
-    const unit = /^(\d+(?:\.\d+)?)\s*lb\.?$/i.exec(item.weight ?? '')
-    const weight = unit && Number(unit[1]) * item.quantity
+    if (item.quantity === 0) continue
+    const unit = unitWeight(item.weight)
+    const weight = unit === null ? null : unit * (item.quantity ?? 1)
     if (weight === null || !Number.isFinite(weight)) {
-      unknown = true
+      unknown++
       breakdown.push([item.name, 'Not recorded', item.id])
       continue
     }
+    known++
     total += weight
     breakdown.push([item.name, formatWeight(weight), item.id])
   }
-  const value = unknown ? (total ? `${formatWeight(total)} known` : 'Not recorded') : formatWeight(total)
+  const value = unknown ? (known ? `${formatWeight(total)} known` : 'Not recorded') : formatWeight(total)
+  return { value, unknown, breakdown }
+}
+
+export function carriedWeight(inventory) {
+  const { value, breakdown } = weightSummary(inventory)
   return ['Carried weight', value, breakdown.length ? breakdown : undefined]
 }
 
-function formatWeight(weight) {
+export function formatWeight(weight) {
   return `${weight.toLocaleString('en-US', { maximumFractionDigits: 6 })} lb`
 }

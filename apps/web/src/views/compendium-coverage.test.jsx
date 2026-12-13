@@ -61,8 +61,13 @@ test('renders all equipment references and round trips every inventory profile',
   for (const item of equipment) {
     expect(findCampaignEquipment(item.id)).toEqual(item)
     const html = renderToStaticMarkup(<EquipmentDetails item={item} />)
-    expect(html, item.id).not.toMatch(/\[object Object\]|undefined|NaN|\.md\)/)
-    expect(html, item.id).toContain('PDF p')
+    if (item.id.startsWith('homebrew.')) {
+      expect(item.source.file, item.id).toBe('GM-approved homebrew')
+      expect(html, item.id).toContain('<p class="source">GM-approved homebrew')
+    } else {
+      expect(html, item.id).not.toMatch(/\[object Object\]|undefined|NaN|\.md\)/)
+      expect(html, item.id).toContain('PDF p')
+    }
     if (item.stockUnit === 'reference') continue
     const { row } = prepareInventoryRow({
       catalogId: item.id, name: item.name, stockUnit: item.stockUnit,

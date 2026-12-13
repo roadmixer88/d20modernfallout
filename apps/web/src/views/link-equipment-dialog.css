@@ -1,0 +1,24 @@
+.creation-option-dialog[open]:has(.link-equipment) {
+  width: min(48rem, 100%);
+  grid-template-columns: minmax(0, 1fr);
+}
+.creation-option-dialog:has(.link-equipment) .creation-option-header h3 { max-height: 20dvh; overflow: auto; }
+.link-equipment {
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  padding: 1rem;
+}
+.link-equipment select { display: block; width: 100%; margin-top: .25rem; }
+.link-equipment table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
+.link-equipment :is(th, td) { border-bottom: 1px solid var(--border); padding: .5rem .25rem; vertical-align: top; }
+.link-equipment tbody th { font-weight: 500; color: var(--muted); }
+.link-equipment td { white-space: pre-wrap; }
+.link-equipment .changed { color: var(--accent); font-weight: 650; }
+.link-equipment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: .75rem;
+  border-top: 1px solid var(--border);
+}
+.link-equipment-actions p { flex-basis: 100%; margin: 0; }

@@ -151,6 +151,15 @@ main :is(.stats, .abilities) > .with-roll-actions { margin: 0; }
   .stats, .abilities { grid-template-columns: minmax(0, 1fr); }
 }
 .sample-label { margin: .35rem 0 0; color: var(--muted); font-size: .9em; }
+.gear-toolbar, .gear-heading { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.gear-toolbar { justify-content: space-between; margin-bottom: .85rem; }
+.gear-toolbar h2, .gear-heading h3 { margin: 0; }
+.gear-heading { margin: 1.35rem 0 .55rem; }
+.gear-heading button { min-width: 2.75rem; font-size: 1.3rem; color: var(--accent); }
+.gear-heading span { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+.gear-weight { background: #181b14; border-radius: .35rem; }
+.gear-weight strong, .gear-weight p { color: var(--accent); }
+.gear-weight p { margin: 0; padding: .65rem; font-size: .9rem; }
 .gear-add { margin-top: 1rem; }
 .gear-form { margin-block: .65rem; }
 .gear-fields {

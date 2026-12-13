@@ -4,6 +4,10 @@ import { Disclosure } from '../components/disclosure.jsx'
 import { Total } from '../components/totals.jsx'
 import { EquipmentCatalog, EquipmentDetails } from './equipment-catalog.jsx'
 import { equipmentLoadout } from '../equipment.js'
+import { formatWeight, unitWeight, weightSummary } from '../character-inventory.js'
+import { downloadEquipment, parseEquipment } from '../custom-equipment.js'
+import { CustomEquipmentDialog } from './custom-equipment-dialog.jsx'
+import { LinkEquipmentDialog } from './link-equipment-dialog.jsx'
 import { consumableProfile, consumableProfiles, consumableTargets } from '../consumables.js'
 
 const stockTypes = {
@@ -25,8 +29,13 @@ function CustomFields({ item = {} }) {
         </label>
       )}
       <label>
-        Weight per item
-        <input name="weight" defaultValue={item.weight} placeholder="e.g. 2 lb" />
+        Weight per item (lb)
+        <input name="weight" defaultValue={item.weight} placeholder="e.g. 0.5 lb"
+          onChange={event => {
+            const input = event.currentTarget
+            input.setCustomValidity(input.value.trim() && unitWeight(input.value) == null
+              ? 'Enter a nonnegative weight in pounds or leave blank.' : '')
+          }} />
       </label>
       <label>
         Stock type
@@ -58,6 +67,10 @@ function readInventoryForm(form) {
   const fields = Object.fromEntries(new FormData(form))
   if ('quantity' in fields) fields.quantity = Number(fields.quantity)
   if ('loaded' in fields) fields.loaded = Number(fields.loaded)
+  if ('localWeight' in fields) {
+    fields.weight = fields.localWeight === '' ? '' : `${fields.localWeight} lb`
+    fields.localWeight = true
+  }
   return fields
 }
 
@@ -120,16 +133,23 @@ function InventoryEditor({ item, record, onEdit, onRemove }) {
       setFeedback('Edit canceled.')
     }} className="gear-form">
       <div className="gear-fields">
-        {!item.catalogId && <CustomFields key={`${item.stockType ?? ''}:${revision}`} item={item} />}
-        {item.capacity == null ? (
+        {!item.catalogId && !item.customEquipment && <CustomFields key={`${item.stockType ?? ''}:${revision}`} item={item} />}
+        {item.catalogId && record?.weightLb == null && (item.localWeight || unitWeight(item.weight) == null) &&
+          <label>
+            Weight per {record?.packQuantity > 1 ? 'pack' : item.stockUnit === 'finished-dose' ? 'dose' : 'item'} (lb)
+            <input name="localWeight" type="number" step="any" min="0" placeholder="Unknown"
+              defaultValue={unitWeight(item.weight) ?? ''} />
+          </label>}
+        {(item.capacity == null || item.quantity !== 1) && (
           <label>
             {item.stockUnit === 'finished-dose' ? 'Finished doses' : record?.packQuantity > 1 ? 'Packs' : 'Quantity'}
             <input key={item.quantity} name="quantity" defaultValue={item.quantity ?? 1} type="number" min="0" step="1" required />
           </label>
-        ) : (
+        )}
+        {item.capacity != null && item.quantity !== 0 && (
           <label>
             Loaded rounds
-            <input name="loaded" defaultValue={item.loaded ?? 0} type="number" min="0" max={item.capacity}
+            <input key={`${item.capacity}:${item.loaded}`} name="loaded" defaultValue={item.loaded ?? 0} type="number" min="0" max={item.capacity}
               step="1" required />
           </label>
         )}
@@ -155,7 +175,7 @@ function InventoryEditor({ item, record, onEdit, onRemove }) {
   )
 }
 
-export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEditInventory, onRemoveInventory,
+export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEditInventory, onRemoveInventory, onLinkInventory,
   equipment, onToggleEquipment, consumables, onUseConsumable, onAddWithdrawal }) {
   const localCatalog = useCatalog(equipment ? undefined : loadCatalog)
   const catalog = equipment?.catalog ?? localCatalog
@@ -164,6 +184,8 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
   const [removalStatus, setRemovalStatus] = useState('')
   const [equipStatus, setEquipStatus] = useState('')
   const [useStatus, setUseStatus] = useState('')
+  const [editor, setEditor] = useState(null)
+  const [linking, setLinking] = useState(null)
   const profiles = consumables ?? consumableProfiles(catalog.items)
   const current = character.conditions ?? []
   const withdrawals = current.filter(c => c.kind === 'withdrawal')
@@ -180,6 +202,30 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
     return [{ item, profile }]
   })
   const generalInventory = character.inventory.filter(item => !classified.has(item))
+  const { unknown } = weightSummary(character.inventory)
+
+  function saveCustom(customEquipment) {
+    const result = editor.item ? onEditInventory(editor.item.id, { customEquipment }) : onAddInventory({ customEquipment })
+    if (result.ok) setEquipStatus(result.message || `${customEquipment.name} ${editor.item ? 'updated' : 'added'}.`)
+    return result
+  }
+
+  function confirmLink(catalogId) {
+    const result = onLinkInventory(linking.id, catalogId)
+    if (result.ok) setEquipStatus(result.message || `${linking.name} linked to ${catalogItems.get(catalogId).name}.`)
+    return result
+  }
+
+  function groupHeading(label, items, kind) {
+    const { value } = weightSummary(items)
+    return <div className="gear-heading">
+      <h3 ref={kind === 'inventory' ? heading : null} tabIndex={-1}>{label}</h3>
+      {onAddInventory && ['armor', 'weapon'].includes(kind) &&
+        <button type="button" aria-label={`Add custom ${kind}`} title={`Add custom ${kind}`} aria-haspopup="dialog"
+          onClick={() => setEditor({ kind })}>+</button>}
+      {items.length > 0 && <span>{value}</span>}
+    </div>
+  }
 
   function removeItem(id) {
     const result = onRemoveInventory(id)
@@ -203,7 +249,11 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
       : `×${quantity}`
     const record = entry?.profile ?? catalogItems.get(item.catalogId)
     const units = record?.packQuantity > 1 ? `${quantity} × ${record.packQuantity} pack` : stock
-    const summary = [entry?.equipped && 'Equipped', units, weight && `${weight}${quantity > 1 ? ' each' : ''}`]
+    const perItem = unitWeight(weight)
+    const mass = perItem == null ? quantity > 0 && 'Weight missing'
+      : quantity > 1 ? `${formatWeight(perItem)} each · ${formatWeight(perItem * quantity)} total` : formatWeight(perItem * quantity)
+    const summary = [entry?.equipped && 'Equipped', item.customEquipment && 'Custom',
+      item.catalogId?.startsWith('homebrew.') && 'Catalog linked', units, mass]
       .filter(Boolean).join(' · ')
     const target = entry?.legacyId ?? item.equipment ?? `inventory-${id}`
     const action = entry?.equipped ? 'Unequip' : 'Equip'
@@ -223,7 +273,7 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
       </button>
     )
     return (
-      <Disclosure key={id ?? name} label={name} summary={summary} actions={equipAction || useAction}>
+      <Disclosure key={id ?? name} id={id && `gear-row-${id}`} label={name} summary={summary} actions={equipAction || useAction}>
         {entry?.equipped && (
           <button type="button" onClick={() => onNavigate('combat', `equipment-${target}`)}>
             View equipped details
@@ -237,6 +287,13 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
           <p>{item.loaded ?? 0}/{capacity} {ammunition && `${ammunition} `}rounds loaded</p>
         )}
         {record && <EquipmentDetails item={record} />}
+        {item.customEquipment && <div className="edit-controls">
+          {onEditInventory && <button type="button" aria-haspopup="dialog"
+            onClick={() => setEditor({ kind: item.stockUnit, item })}>Edit custom item</button>}
+          <button type="button" onClick={() => downloadEquipment(item.customEquipment)}>Export JSON</button>
+          {onLinkInventory && <button type="button" aria-haspopup="dialog"
+            onClick={() => setLinking(item)}>Link to catalog</button>}
+        </div>}
         {consumable?.id === 'drugs.drug.healing-powder' && onUseConsumable && <>
           <p>After a successful Treat Injury check by a Herbal Master, restore 1d8 HP without the penalty. Once per patient per 24 hours.</p>
           <button type="button" disabled={!quantity || current.some(c => c.kind === 'herbal')}
@@ -263,14 +320,27 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
 
   return (
     <section className="panel" aria-labelledby="section-heading">
-      <h2 id="section-heading" tabIndex={-1}>Gear</h2>
-      {onNavigate && onAddInventory && <button type="button" onClick={() => onNavigate('catalog')}>Browse equipment catalog</button>}
-      <h3>Weapons</h3>
+      <div className="gear-toolbar">
+        <h2 id="section-heading" tabIndex={-1}>Gear</h2>
+        {onNavigate && onAddInventory && <button type="button" onClick={() => onNavigate('catalog')}>Browse equipment catalog</button>}
+      </div>
+      <div className="gear-weight" aria-live="polite">
+        <Total stat={character.carriedWeight} />
+        {unknown > 0 && <p>{unknown} {unknown === 1 ? 'entry is' : 'entries are'} missing weight. Expand each marked item to enter its weight.</p>}
+      </div>
+      {editor && <CustomEquipmentDialog {...editor} catalog={catalog} parseImport={parseEquipment}
+        onSave={saveCustom} onClose={() => setEditor(null)} />}
+      {linking && <LinkEquipmentDialog item={linking} catalog={catalog} onLink={confirmLink}
+        onClose={linked => {
+          if (linked) document.getElementById(`gear-row-${linking.id}`)?.querySelector('summary')?.focus()
+          setLinking(null)
+        }} />}
+      {groupHeading('Weapons', loadout.weapons.map(entry => entry.item), 'weapon')}
       {loadout.weapons.length ? loadout.weapons.map(entry => inventoryRow(entry.item, entry, 'weapons')) : <p>No weapons recorded.</p>}
-      <h3>Armor</h3>
+      {groupHeading('Armor', loadout.armor.map(entry => entry.item), 'armor')}
       {loadout.armor.length ? loadout.armor.map(entry => inventoryRow(entry.item, entry, 'armor')) : <p>No armor recorded.</p>}
       <p className="status gear-equip-status" role="status">{equipStatus}</p>
-      <h3>Consumables</h3>
+      {groupHeading('Consumables', supplies.map(entry => entry.item))}
       {supplies.length ? supplies.map(({ item, profile }) => inventoryRow(item, null, null, profile)) : <p>No consumables recorded.</p>}
       {onAddWithdrawal && withdrawalProfiles.length > 0 && <Disclosure label="Track withdrawal">
         <form className="gear-form" onSubmit={event => {
@@ -289,8 +359,7 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
         </form>
       </Disclosure>}
       <p className="status gear-equip-status" role="status">{useStatus}</p>
-      <h3 tabIndex={-1} ref={heading}>Inventory</h3>
-      <Total stat={character.carriedWeight} />
+      {groupHeading('Inventory', generalInventory, 'inventory')}
       {removalStatus && <p className="status" role="status">{removalStatus}</p>}
       {generalInventory.length ? generalInventory.map(item => inventoryRow(item)) : <p>No other inventory recorded.</p>}
       {onAddInventory && (

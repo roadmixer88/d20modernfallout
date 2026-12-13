@@ -1,12 +1,8 @@
-import { inventoryProfiles } from './inventory-profiles.js'
-import { availability } from './setting-reference.js'
-import { settingProfiles } from './setting-profiles.js'
+import { loadEquipmentCatalog } from './equipment-catalog.js'
 
 export { findCampaignConsumable } from './inventory-profiles.js'
 
-const profiles = inventoryProfiles()
-const catalog = [...profiles, ...settingProfiles(profiles), ...availability]
-const byId = new Map(catalog.map(item => [item.id, item]))
+const { items: catalog, byId } = loadEquipmentCatalog()
 
 export function listCampaignEquipment() {
   return structuredClone(catalog)

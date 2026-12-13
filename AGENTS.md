@@ -10,6 +10,14 @@ Use raw/D20 Modern - Charsheet.pdf as a UI reference for labels, hierarchy, and 
 
 Keep React UI in `apps/web/`, HTTP concerns in `apps/api/`, shared calculations in `packages/rules/`, and structured data in `packages/compendium/`. Verify changes at the feature's normal entry point. For local commands, see [the README](README.md).
 
+## Read-only API and catalog deployment
+
+Keep the application API strictly read-only. Allow only side-effect-free `GET` requests and reject other methods before routing. Never add writable endpoints, including GM or admin routes. Keep character saves and inventory changes in the player's browser.
+
+The GM publishes all shared catalog changes through deployment. The [equipment CLI](scripts/README.md) may validate and edit local files for review. Keep it separate from HTTP handlers. Deploy the approved files and restart the Node API to publish changes.
+
+When changing HTTP or catalog behavior, run the [read-only API regression test](apps/web/src/read-only-api.test.js) and verify that rejected requests leave the catalog unchanged.
+
 ## Commits and releases
 
 Use [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) for new commits and squash commit titles. Write the subject as `<type>(<scope>): <description>`. The scope is optional. Use `feat` for new functionality, `fix` for bug fixes, and a descriptive type such as `docs`, `test`, `refactor`, `build`, `ci`, or `chore` for other work. Separate any body or footers from the preceding text with a blank line.

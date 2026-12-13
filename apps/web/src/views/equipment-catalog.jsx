@@ -1,12 +1,9 @@
 import React, { useState } from 'react'
 import { Disclosure } from '../components/disclosure.jsx'
 import { CatalogBrowser, ReferenceText } from './catalog-browser.jsx'
+import { equipmentName } from '../../../../packages/compendium/custom-equipment.js'
 
-export function equipmentName(item) {
-  return item.id === 'fallout.equipment.bolt-action-hunting-rifle'
-    ? `Large ${item.name}`
-    : item.name
-}
+export { equipmentName }
 
 function equipmentFields(item) {
   const details = [
