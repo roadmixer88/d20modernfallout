@@ -1,3 +1,8 @@
+// Custom conditions saved before switches were introduced are already applied.
+export function conditionActive(condition) {
+  return condition.kind !== 'custom' || condition.active !== false
+}
+
 export function withdrawalSuppressed(character) {
   return character.conditions?.some(condition => condition.action === 'suppress-withdrawal') ?? false
 }
@@ -53,6 +58,7 @@ function stackEffects(matches) {
 export function conditionEffects(character, targets, scopeMatches = () => false) {
   const suppressed = withdrawalSuppressed(character)
   const matches = (character.conditions ?? []).flatMap(condition => {
+    if (!conditionActive(condition)) return []
     if (suppressed && condition.kind === 'withdrawal') return []
     return (condition.effects ?? []).flatMap(effect => {
       // Legacy Berry Mentats used skill.check with a scoped skill slug.

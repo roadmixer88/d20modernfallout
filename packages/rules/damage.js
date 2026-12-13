@@ -1,4 +1,4 @@
-import { conditionTotal } from './conditions.js'
+import { conditionActive, conditionTotal } from './conditions.js'
 
 // Drugs in the Wasteland, PDF pp. 1–2 (DRUGS-04) and approved Med-X.
 // Select a single reduction per hit. Internal HP damage bypasses armor.
@@ -12,6 +12,7 @@ export function damageReduction(character, activeArmor, physical) {
     if (energy && activeArmor?.name === 'Tesla Armor') reduction = 10
   }
   for (const condition of character.conditions ?? []) {
+    if (!conditionActive(condition)) continue
     for (const effect of condition.effects ?? []) {
       if (effect.target !== 'damageReduction' || !['add', 'set'].includes(effect.op) || !Number.isSafeInteger(effect.value)) continue
       if (effect.scope?.damageType === 'all' || (weapon && effect.scope?.against === 'physical weapon damage')) {

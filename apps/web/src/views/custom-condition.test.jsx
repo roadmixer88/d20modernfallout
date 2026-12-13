@@ -43,7 +43,7 @@ test('creates a note without modifiers and restores focus after saving', () => {
   changeValue(field('name'), '  Drizzle ')
   changeValue(field('description'), 'Ends at noon. ')
   save()
-  expect(onSave).toHaveBeenCalledWith({ name: 'Drizzle', description: 'Ends at noon.', effects: [] })
+  expect(onSave).toHaveBeenCalledWith({ name: 'Drizzle', description: 'Ends at noon.', effects: [], active: true })
   expect(page.querySelector('dialog')).toBeNull()
   expect(document.activeElement).toBe(trigger)
 })

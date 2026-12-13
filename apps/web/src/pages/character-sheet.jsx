@@ -145,8 +145,9 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
 
   function saveCustomCondition(draft, id) {
     const current = character.conditions ?? []
-    const custom = { ...draft, kind: 'custom', id: id ?? crypto.randomUUID() }
-    const conditions = id ? current.map(row => row.id === id ? custom : row) : [...current, custom]
+    const conditions = id
+      ? current.map(row => row.kind === 'custom' && row.id === id ? { ...row, ...draft } : row)
+      : [...current, { ...draft, kind: 'custom', id: crypto.randomUUID() }]
     return saveEffect(changeConditions(character, conditions))
   }
 

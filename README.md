@@ -24,7 +24,7 @@ On **Overview**, open **Conditions** and choose **+ Add condition**. Give it a n
 
 Matching modifiers add together. **All rolls** includes custom dice and automatic rolls such as healing and duration. Use **All d20 rolls** or a narrower target to limit the effect. A score adjustment affects related totals, while an ability check adjustment applies only to the check. Adjusting maximum HP also changes current HP by the applied difference.
 
-Conditions stay with the active character in this browser until dismissed. Choose **Edit** to change one. **Dismiss** reverses its adjustments while preserving resources spent and previous roll results.
+Custom conditions are saved per character in this browser. Clear **Apply now** to save one for later. Use the **On/Off** switch under **Saved conditions** to apply or remove its modifiers without losing the definition. Switching off preserves resources spent and previous roll results. **Edit** keeps the current switch setting. **Delete** removes the saved condition after confirmation.
 
 ## Sharing custom gear
 

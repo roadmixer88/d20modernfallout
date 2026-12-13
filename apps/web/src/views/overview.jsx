@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { CustomCondition } from './custom-condition.jsx'
+import { CustomCondition, DeleteCondition } from './custom-condition.jsx'
 import { conditionTargets, otherStats } from './condition-targets.js'
 import { Addiction } from './addiction.jsx'
 import { QuickSkills } from './skills.jsx'
@@ -11,7 +11,7 @@ import { defenseTotal } from '../defense.js'
 import { QuickAttacks } from './combat.jsx'
 import { getAbilityCheck } from '../../../../packages/rules/ability-check.js'
 import { maximumHitPoints, saveAbilities, savingThrow } from '../../../../packages/rules/character-totals.js'
-import { abilityRollRows, conditionRows, d20ConditionRows, withdrawalSuppressed } from '../../../../packages/rules/conditions.js'
+import { abilityRollRows, conditionActive, conditionRows, d20ConditionRows, withdrawalSuppressed } from '../../../../packages/rules/conditions.js'
 import { checkModifier } from '../../../../packages/rules/dice.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { startingTraits } from '../../../../packages/compendium/character-creation.js'
@@ -92,15 +92,17 @@ function Conditions({ character, equipment, onSave, onDismiss, onEvent }) {
   const [message, setMessage] = useState('')
   const pools = activeTemporaryPools(character)
   const suppressed = withdrawalSuppressed(character)
-  const conditions = character.conditions ?? []
+  const all = character.conditions ?? []
+  const saved = all.filter(row => row.kind === 'custom')
+  const conditions = all.filter(row => row.kind !== 'custom')
   const targets = onSave ? conditionTargets(character, equipment) : []
   const labels = new Map(targets.map(({ target, label }) => [target, label]))
 
   function saveDraft(draft, id) {
     const effects = draft.effects.map(effect => ({ ...effect, label: labels.get(effect.target)
-      ?? conditions.find(row => row.id === id)?.effects.find(row => row.target === effect.target)?.label }))
+      ?? saved.find(row => row.id === id)?.effects.find(row => row.target === effect.target)?.label }))
     const result = onSave({ ...draft, effects }, id)
-    if (result.ok) setMessage(result.message || draft.name + (id ? ' updated.' : ' added.'))
+    if (result.ok) setMessage(result.message || draft.name + (id ? ' updated.' : ' saved.'))
     return result
   }
 
@@ -112,6 +114,46 @@ function Conditions({ character, equipment, onSave, onDismiss, onEvent }) {
     {conditions.some(condition => condition.durationMinutes != null || condition.durationText) &&
       <p>Resolve each dose when its in-game duration ends. Doses appear in the order taken.</p>}
     {message && <p role="status">{message}</p>}
+    {saved.length > 0 && <>
+      <h4>Saved conditions · {saved.filter(conditionActive).length} of {saved.length} on</h4>
+      <ul className="condition-list" aria-label="Saved conditions">
+        {saved.map(condition => {
+          const { id, name, description, effects } = condition
+          const active = conditionActive(condition)
+          const copies = saved.filter(row => row.name === name)
+          const suffix = copies.length > 1 ? ' (' + (copies.indexOf(condition) + 1) + ' of ' + copies.length + ')' : ''
+          const unavailable = effects.filter(effect => !labels.has(effect.target)).map(effect => ({
+            group: 'Unavailable', target: effect.target, label: effect.label ?? effect.target,
+          }))
+          return <li className="condition-chip saved-condition" key={id}>
+            <div><strong>{name}</strong>{suffix}
+              {description && <p>{description}</p>}
+              {effects.length > 0 && <ul className="condition-effects">
+                {effects.map(({ target, value, label }) => <li key={target}>
+                  {labels.get(target) ?? (label ?? target) + ' (unavailable)'} <strong>{signedModifier(value)}</strong>
+                </li>)}
+              </ul>}
+            </div>
+            <div className="condition-actions">
+              {onSave && <>
+                <button type="button" className="condition-toggle" role="switch" aria-checked={active}
+                  aria-label={'Toggle ' + name + suffix} onClick={() => {
+                    const result = onSave({ active: !active }, id)
+                    setMessage(result.message || '')
+                  }}>{active ? 'On' : 'Off'}</button>
+                <CustomCondition condition={condition} suffix={suffix} targets={[...targets, ...unavailable]}
+                  onSave={draft => saveDraft(draft, id)} />
+              </>}
+              {onDismiss && <DeleteCondition name={name + suffix} onDelete={() => {
+                const result = onDismiss(id)
+                setMessage(result?.message || name + ' deleted.')
+              }} />}
+            </div>
+          </li>
+        })}
+      </ul>
+      {conditions.length > 0 && <h4>Other conditions</h4>}
+    </>}
     {conditions.length ? <ul className="condition-list">
       {conditions.map(condition => {
         const { id, name, description, durationMinutes, durationText, kind, crash, temporaryHp, loss, save } = condition
@@ -122,25 +164,14 @@ function Conditions({ character, equipment, onSave, onDismiss, onEvent }) {
         const action = loss ? 'Resolve delayed loss' : save ? 'End and roll save' : crash ? 'End dose' : 'Dismiss'
         const duration = durationText ?? (durationMinutes == null ? null : `${durationMinutes} min`)
         const showDuration = duration && !description?.toLowerCase().includes(duration.toLowerCase())
-        const custom = kind === 'custom'
-        const unavailable = custom ? condition.effects.filter(effect => !labels.has(effect.target)).map(effect => ({
-          group: 'Unavailable', target: effect.target, label: effect.label ?? effect.target,
-        })) : []
         return <li className="condition-chip" key={id}>
           <div><strong>{name}</strong>{suffix}{kind === 'withdrawal' && suppressed && <span> · Suppressed</span>}
             {description && <p>{description}</p>}
-            {custom && condition.effects.length > 0 && <ul className="condition-effects">
-              {condition.effects.map(({ target, value, label }) => <li key={target}>
-                {labels.get(target) ?? (label ?? target) + ' (unavailable)'} <strong>{signedModifier(value)}</strong>
-              </li>)}
-            </ul>}
             {showDuration && <small>Duration {duration}</small>}
             {temporaryHp != null && <p>{temporaryHp} temporary HP remaining.{!pools.includes(condition) && ' Overlaps a stronger or equal dose.'}</p>}
             {['addiction', 'recovery'].includes(kind) && <Addiction condition={condition} onEvent={onEvent} />}
             {crash && <p>When this ends, remove its remaining temporary HP and start the crash. {crash.description}</p>}
           </div>
-          {custom && onSave && <CustomCondition condition={condition} suffix={suffix} targets={[...targets, ...unavailable]}
-            onSave={draft => saveDraft(draft, id)} />}
           {onDismiss && !ongoing && !['addiction', 'recovery', 'radiation'].includes(kind) && <button type="button"
             onClick={() => setMessage(onDismiss(id)?.message || '')}
             aria-label={(crash ? `End dose of ${name}` : action + ' ' + name) + suffix}>
@@ -148,7 +179,7 @@ function Conditions({ character, equipment, onSave, onDismiss, onEvent }) {
           </button>}
         </li>
       })}
-    </ul> : <p>No active conditions.</p>}
+    </ul> : !saved.length && <p>No active conditions.</p>}
   </section>
 }
 

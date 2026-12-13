@@ -9,8 +9,9 @@ import { takeDose } from '../../../../packages/rules/chem-effects.js'
 beforeEach(() => {
   if (!HTMLDialogElement.prototype.showModal) {
     HTMLDialogElement.prototype.showModal = function () { this.open = true }
-    HTMLDialogElement.prototype.close = function () {
+    HTMLDialogElement.prototype.close = function (returnValue = '') {
       this.open = false
+      this.returnValue = returnValue
       this.dispatchEvent(new Event('close'))
     }
   }
@@ -23,10 +24,11 @@ function session() {
   const save = () => click(sheet.querySelector('dialog [type=submit]'))
   const stat = label => [...sheet.querySelectorAll('.overview-row-summary')].find(row =>
     [...row.querySelectorAll('span')].some(span => span.textContent === label)).querySelector('strong').textContent
-  function add(effects) {
+  function add(effects, { active = true } = {}) {
     press('Add condition')
     changeValue(field('name'), 'Fog')
     changeValue(field('description'), 'Until the wind picks up.')
+    if (!active) click(field('active'))
     Object.entries(effects).forEach(([target, amount], index) => {
       click(field('addModifier'))
       changeValue(field('target', index), target)
@@ -38,7 +40,7 @@ function session() {
   return { sheet, press, field, stat, save, add }
 }
 
-test('custom conditions persist, stack across roll targets, update in place and dismiss', () => {
+test('custom conditions persist, stack across roll targets, update in place and toggle off', () => {
   const { sheet, press, field, stat, save, add } = session()
   add({ 'skill.spot.check': -2, 'movement.speed': -5, 'roll.all': -1, 'roll.d20': 2 })
   render(<CharacterSheet key="reload" />)
@@ -55,7 +57,7 @@ test('custom conditions persist, stack across roll targets, update in place and 
   save()
   expect(sheet.querySelectorAll('.condition-chip')).toHaveLength(1)
   expect(sheet.querySelector('.skill-row summary b').textContent).toBe('−2')
-  press('Dismiss Fog')
+  press('Toggle Fog')
   expect(stat('Speed')).toBe('30 ft')
   expect(sheet.querySelector('.skill-row summary b').textContent).toBe('+0')
   expect(sheet.querySelector('.roll-entry').textContent).toContain('Fog−2')
@@ -77,12 +79,85 @@ test('resource changes reverse only the active adjustment after spending and edi
   changeValue(field('amount'), '4')
   save()
   expect(stat('Current HP')).toBe('19')
-  press('Dismiss Fog')
+  press('Toggle Fog')
   expect(sheet.querySelector('#edit-hp').value).toBe('16')
   expect(sheet.querySelector('#edit-actionPoints').value).toBe('3')
   expect(stat('Current HP')).toBe('16')
   expect(stat('Action Points')).toBe('3')
   expect(stat('Max HP')).toBe('24')
+  for (let cycle = 0; cycle < 2; cycle++) {
+    press('Toggle Fog')
+    expect(stat('Current HP')).toBe('19')
+    expect(stat('Action Points')).toBe('5')
+    press('Toggle Fog')
+    expect(stat('Current HP')).toBe('16')
+    expect(stat('Action Points')).toBe('3')
+  }
+})
+
+test('save for later, edit while off and reapply the updated modifiers across reloads', () => {
+  const { sheet, press, field, stat, save, add } = session()
+  const toggle = () => sheet.querySelector('[role="switch"][aria-label="Toggle Fog"]')
+  const roll = () => {
+    click(sheet.querySelector('.general-roller button'))
+    return sheet.querySelector('.roll-entry').textContent
+  }
+  add({ 'movement.speed': -5, 'roll.custom': -3 }, { active: false })
+  expect(toggle().getAttribute('aria-checked')).toBe('false')
+  expect(stat('Speed')).toBe('30 ft')
+  expect(roll()).not.toContain('Fog')
+  press('Edit Fog')
+  changeValue(field('amount'), '-10')
+  save()
+  expect(stat('Speed')).toBe('30 ft')
+  render(<CharacterSheet key="inactive" />)
+  expect(toggle().getAttribute('aria-checked')).toBe('false')
+  click(toggle())
+  expect(toggle().getAttribute('aria-checked')).toBe('true')
+  expect(stat('Speed')).toBe('20 ft')
+  expect(roll()).toContain('Fog−3')
+  render(<CharacterSheet key="active" />)
+  expect(stat('Speed')).toBe('20 ft')
+  click(toggle())
+  expect(roll()).not.toContain('Fog')
+  render(<CharacterSheet key="off-again" />)
+  expect(stat('Speed')).toBe('30 ft')
+  expect(toggle().getAttribute('aria-checked')).toBe('false')
+})
+
+test('pre-toggle saves start active and remain saved when switched off for one roster member', () => {
+  const legacy = { id: 'old', kind: 'custom', name: 'Fog', effects: [{ op: 'add', target: 'movement.speed', value: -5 }] }
+  const characters = ['one', 'two'].map(id => ({
+    ...sampleCharacter, created: true, name: id, id, conditions: id === 'one' ? [legacy] : [],
+  }))
+  localStorage.setItem('d20-modern-fallout-created-v1', JSON.stringify({ activeId: 'one', characters }))
+  const { sheet, press, stat } = session()
+  const switchTo = id => changeValue(sheet.querySelector('.creation-entry select'), id)
+  expect(stat('Speed')).toBe('25 ft')
+  press('Toggle Fog')
+  switchTo('two')
+  expect(sheet.querySelector('[aria-label="Toggle Fog"]')).toBeNull()
+  render(<CharacterSheet key="reload-roster" />)
+  switchTo('one')
+  expect(stat('Speed')).toBe('30 ft')
+  press('Toggle Fog')
+  expect(stat('Speed')).toBe('25 ft')
+})
+
+test('a saved note can be switched off, reused and permanently deleted with confirmation', () => {
+  const { sheet, press, add } = session()
+  add({})
+  press('Toggle Fog')
+  render(<CharacterSheet key="note-off" />)
+  press('Toggle Fog')
+  expect(sheet.querySelector('.condition-chip').textContent).toContain('Until the wind picks up.')
+  press('Delete Fog')
+  click(sheet.querySelector('dialog .creation-option-header button'))
+  expect(sheet.querySelector('[aria-label="Toggle Fog"]').getAttribute('aria-checked')).toBe('true')
+  press('Delete Fog')
+  press('Confirm deletion of Fog')
+  render(<CharacterSheet key="note-deleted" />)
+  expect(sheet.querySelector('[aria-label="Toggle Fog"]')).toBeNull()
 })
 
 test('check-only modifiers leave ability scores and linked skills intact and custom dice use applicable targets', () => {

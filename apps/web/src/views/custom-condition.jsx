@@ -60,7 +60,9 @@ function ConditionEditor({ condition, targets, onSave, onClose }) {
       }
       effects.push({ op: 'add', target, value })
     }
-    const result = onSave({ name, description: data.get('description').trim(), effects })
+    const draft = { name, description: data.get('description').trim(), effects }
+    if (!condition) draft.active = data.has('active')
+    const result = onSave(draft)
     if (result.ok) finish()
     else invalid(null, result.message || 'Could not save this condition.')
   }
@@ -80,7 +82,11 @@ function ConditionEditor({ condition, targets, onSave, onClose }) {
           <textarea name="description" rows="3" defaultValue={condition?.description}
             placeholder="Describe the effect and when it ends." />
         </label>
-        <p className="status">Add a modifier for each affected stat or roll, or save a note without modifiers. Matching modifiers add together until you dismiss the condition.</p>
+        {!condition && <label className="condition-apply">
+          <input type="checkbox" name="active" defaultChecked /> Apply now
+        </label>}
+        <p className="status">Save a note or add modifiers. Matching modifiers add together while the condition is on.
+          {' '}You can switch it on or off from Overview.</p>
         {rows.map(({ id, target, value }, index) => (
           <fieldset key={id}>
             <legend>Modifier {index + 1}</legend>
@@ -124,5 +130,22 @@ export function CustomCondition({ condition, targets, onSave, suffix = '' }) {
     </button>
     {open && <ConditionEditor condition={condition} targets={targets} onSave={onSave}
       onClose={() => { setOpen(false); trigger.current?.focus() }} />}
+  </>
+}
+
+export function DeleteCondition({ name, onDelete }) {
+  const [open, setOpen] = useState(false)
+  return <>
+    <button type="button" className="text-button" aria-haspopup="dialog"
+      aria-label={'Delete ' + name} onClick={() => setOpen(true)}>Delete</button>
+    {open && <OptionDialog title="Delete saved condition?" onFinish={confirmed => {
+      setOpen(false)
+      if (confirmed) onDelete()
+    }}>
+      {finish => <div className="condition-delete">
+        <p>Delete <strong>{name}</strong> and its modifiers from this character? Switch it off instead to keep it for later.</p>
+        <button type="button" aria-label={'Confirm deletion of ' + name} onClick={finish}>Delete condition</button>
+      </div>}
+    </OptionDialog>}
   </>
 }
