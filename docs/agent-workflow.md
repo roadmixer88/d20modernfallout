@@ -8,8 +8,20 @@ The main Codex conversation is the **build coordinator**. It translates approved
 | `developer` | Implementation across React, Node, shared rules, and compendium data in the assigned area | Changed files, run commands, checks, fixture or seed instructions, and known gaps for QA and end-user testing |
 | `qa_reviewer` | Independent verification of acceptance criteria, correctness, and regressions | Findings with severity, reproduction, expected and actual behavior, evidence, and unverified criteria |
 | `end_user_tester` | Task-based playtesting of the running application from a player or GM perspective | Task outcomes, observed friction, recovery attempts, evidence, and scenarios that could not be exercised |
-| `d20_modern_rules_specialist` | Source-backed rules checks, Fallout overrides, and multiclass examples | Page-level citations, expected results, and interpretation questions for the coordinator, developer, and QA reviewer |
+| `d20_modern_rules_specialist` | Compendium lookup, cross-book comparisons, Fallout overrides, and calculation reviews | Cited answers, patterns and exceptions, recommendations, worked cases, and decisions for the user |
 | `pdf_conversion` | Local PDF extraction, OCR, and comparison against the source | Reviewed Markdown, source and page references, and flagged passages for rules review |
+
+## Rules specialist assignments
+
+For cross-book comparisons, start with [compendium analysis](compendium-analysis.md). Run `node scripts/analyze-rules.js --summary` for coverage, `--mechanic effect` for structured effects, `--reviewed` for resolved pilot gaps or `--uncertain` for flagged evidence. Verify the original entry, cited pages and campaign decisions before treating a pattern as a rule. Consult the [calculation review](calculation-review.md) before proposing shared calculations.
+
+Give the specialist a question and specify the book, 2277 campaign, or app behavior of interest. It can locate the relevant sources from a term or record ID. Example assignments include
+
+- **Lookup** — What starting HP does a 2277 Strong Hero with Constitution 16 and no other modifiers get? Explain which ruling controls.
+- **Comparison** — Compare action point gains for Strong Hero, Soldier, and Knight at total levels 5 and 6. Identify what can share a calculation and what varies.
+- **Recommendation** — Review Second Wind at one HP below maximum. Compare the published talent, campaign decision, and app support. Recommend a regression case.
+
+For direct lookup from the repository root, run `node scripts/find-rule.js "Strong Hero"` or `node scripts/find-rule.js --kind class Knight --json`. Use `--text` to include mentions inside records. The command searches the Core pilot and converted JSON on disk. Check the [campaign rules](fallout-ruleset.md) and [adjudications](rules-adjudication-questions.md) separately for applicability.
 
 ## Source intake
 

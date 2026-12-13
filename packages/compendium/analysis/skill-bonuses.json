@@ -1,0 +1,120 @@
+{
+  "core.rule.techie-jury-rig": [
+    {
+      "mechanic": "skill-bonuses",
+      "target": "skill.repair.check",
+      "skillRef": "core.skill.repair",
+      "path": "effects.0",
+      "bonus": { "byClassLevel": { "1": 2, "7": 4 } },
+      "type": "competence",
+      "condition": "Temporary or jury-rigged repairs, using Techie level",
+      "stacking": "highest",
+      "stackingRef": "core.rule.skill-modifier-stacking"
+    }
+  ],
+  "apocalypse.rule.salvager-jury-rig": [
+    {
+      "mechanic": "skill-bonuses",
+      "target": "skill.repair.check",
+      "skillRef": "core.skill.repair",
+      "path": "effects.0",
+      "bonus": { "byClassLevel": { "1": 1, "4": 2, "7": 3, "10": 4 } },
+      "type": "competence",
+      "condition": "Temporary or jury-rigged repairs, using Salvager level",
+      "stacking": "highest",
+      "stackingRef": "core.rule.skill-modifier-stacking"
+    }
+  ],
+  "fallout.rule.knight-level-2": [
+    {
+      "mechanic": "skill-bonuses",
+      "target": "skill.repair.check",
+      "skillRef": "core.skill.repair",
+      "path": "effects.0",
+      "bonus": 2,
+      "type": "competence",
+      "condition": "Knight level 2 or higher, all Repair checks",
+      "stacking": "highest",
+      "stackingRef": "core.rule.skill-modifier-stacking"
+    }
+  ],
+  "fallout.rule.scribe-level-1": [
+    {
+      "mechanic": "skill-bonuses",
+      "target": "skill.repair.check",
+      "skillRef": "core.skill.repair",
+      "path": "effects.0",
+      "bonus": 2,
+      "type": "competence",
+      "condition": "Temporary or jury-rigged repairs, Scribe levels 1–6",
+      "stacking": "highest",
+      "stackingRef": "core.rule.skill-modifier-stacking"
+    }
+  ],
+  "fallout.rule.scribe-level-7": [
+    {
+      "mechanic": "skill-bonuses",
+      "target": "skill.repair.check",
+      "skillRef": "core.skill.repair",
+      "path": "effects.0",
+      "bonus": 4,
+      "type": "competence",
+      "condition": "Temporary or jury-rigged repairs, Scribe level 7 or higher",
+      "stacking": "highest",
+      "stackingRef": "core.rule.skill-modifier-stacking"
+    }
+  ],
+  "core.feat.confident": [
+    {
+      "mechanic": "skill-bonuses",
+      "target": "skill.gamble.check",
+      "rulings": ["CORE-12"],
+      "skillRef": "core.skill.gamble",
+      "path": "effects.0",
+      "bonus": 2,
+      "type": "untyped",
+      "condition": null,
+      "stacking": "sum",
+      "stackingRef": "core.rule.skill-modifier-stacking"
+    },
+    {
+      "mechanic": "skill-bonuses",
+      "target": "skill.intimidate.check",
+      "rulings": ["CORE-12"],
+      "skillRef": "core.skill.intimidate",
+      "path": "effects.1",
+      "bonus": 2,
+      "type": "untyped",
+      "condition": null,
+      "stacking": "sum",
+      "stackingRef": "core.rule.skill-modifier-stacking"
+    }
+  ],
+  "core.feat.run": [
+    {
+      "mechanic": "skill-bonuses",
+      "target": "skill.jump.check",
+      "rulings": ["CORE-14"],
+      "skillRef": "core.skill.jump-opening",
+      "path": "effects.1",
+      "bonus": 2,
+      "type": "competence",
+      "condition": "Long jumps only",
+      "stacking": "highest",
+      "stackingRef": "core.rule.skill-modifier-stacking"
+    }
+  ],
+  "core.feat.windfall": [
+    {
+      "mechanic": "skill-bonuses",
+      "target": "skill.profession.check",
+      "skillRef": "core.skill.profession",
+      "path": "effects.1",
+      "bonus": 1,
+      "type": "untyped",
+      "condition": "Per selection, including repeat selections",
+      "stacking": "sum",
+      "stackingRef": "core.rule.skill-modifier-stacking"
+    }
+  ]
+}
