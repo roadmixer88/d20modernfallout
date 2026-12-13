@@ -5,6 +5,7 @@ The main Codex conversation is the **build coordinator**. It translates approved
 | Codex agent | Owns | Hands back |
 | --- | --- | --- |
 | `designer` | Player flows, sheet layout, interaction states, accessibility, and responsive behavior | Design notes or mockups, interaction details, and open decisions for the developer and reviewers |
+| `illustrator` | Original compendium artwork and web exports based on approved art direction | Previews and crop guidance for the designer, plus section mappings, asset paths, dimensions, credits, and alt text for the developer |
 | `developer` | Implementation across React, Node, shared rules, and compendium data in the assigned area | Changed files, run commands, checks, fixture or seed instructions, and known gaps for QA and end-user testing |
 | `qa_reviewer` | Independent verification of acceptance criteria, correctness, and regressions | Findings with severity, reproduction, expected and actual behavior, evidence, and unverified criteria |
 | `end_user_tester` | Task-based playtesting of the running application from a player or GM perspective | Task outcomes, observed friction, recovery attempts, evidence, and scenarios that could not be exercised |

@@ -192,6 +192,7 @@ main :is(.stats, .abilities) > .with-roll-actions { margin: 0; }
   border-radius: .35rem;
 }
 .creation-entry { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding-top: .75rem; }
+.manual-link { color: var(--accent); font-weight: 650; text-underline-offset: .2em; }
 .creation { max-width: 56rem; }
 .creation-steps {
   display: flex; flex-wrap: wrap; gap: .35rem .75rem; list-style: none;

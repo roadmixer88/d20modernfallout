@@ -1,0 +1,92 @@
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { basename, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { afterAll, beforeAll, expect, test } from 'vitest'
+import { buildCompendium } from '../../../scripts/build-compendium.js'
+import { chapters, artSubjects } from '../../../scripts/manual-inventory.js'
+
+const source = fileURLToPath(new URL('../../../docs/converted/', import.meta.url))
+const output = mkdtempSync(join(tmpdir(), 'field-manual-'))
+const read = name => readFileSync(join(output, name), 'utf8')
+const pages = new Map()
+
+beforeAll(() => {
+  buildCompendium(output)
+  for (const name of readdirSync(output).filter(name => name.endsWith('.html'))) {
+    pages.set(name, read(name))
+  }
+}, 30000)
+afterAll(() => rmSync(output, { recursive: true, force: true }))
+
+test('all converted rule extracts have a single entry in the book', () => {
+  const files = chapters.flatMap(chapter => chapter.files)
+  const extracts = readdirSync(source).filter(file => file.endsWith('.md') && file !== 'README.md')
+  expect(files.filter(file => !file.startsWith('../')).sort()).toEqual(extracts.sort())
+  expect([...pages.keys()].filter(file => !file.startsWith('approved')).length).toBe(files.length + 1)
+  const index = pages.get('index.html').split('<main')[1]
+  for (const file of files) expect(index).toContain('href="' + basename(file, '.md') + '.html"')
+})
+
+test('section links and inter-book references resolve to unique targets', () => {
+  const ids = new Map()
+  for (const [name, html] of pages) {
+    const targets = [...html.matchAll(/ id="([^"]+)"/g)].map(match => match[1])
+    ids.set(name, new Set(targets))
+    expect(ids.get(name).size, name).toBe(targets.length)
+  }
+  const broken = []
+  for (const [name, html] of pages) {
+    for (const [, href] of html.matchAll(/(?:<a [^>]*href|data-alternate)="([^"]+)"/g)) {
+      if (href === '../' || /^https?:/.test(href)) continue
+      const [file, fragment] = href.split('#')
+      const targets = ids.get(file || name)
+      if (!targets || (fragment && !targets.has(fragment))) broken.push([name, href])
+    }
+  }
+  expect(broken).toEqual([])
+  const ruins = pages.get('apocalypse-player-ruins-trade.html')
+  expect(ruins).toContain('href="core-skills-part-3.html#survival">Survival</a> check')
+  expect(ruins).toContain('<th scope="col">')
+})
+
+test('Fallout only isolates approved entries, search, navigation and conditional access', () => {
+  const full = pages.get('index.html')
+  const filtered = pages.get('approved.html')
+  expect(full).toContain('aria-checked="false" href="approved.html"')
+  expect(filtered).toContain('aria-checked="true" href="index.html"')
+  const headings = html => JSON.parse(html.match(/id="rule-index">(.+?)<\/script>/)[1])
+    .flatMap(([, , entries]) => entries.map(([name]) => name))
+  const all = headings(full)
+  const allowed = headings(filtered)
+  for (const name of ['Dogfighter', 'Weren', 'Mage', 'Space Monkey', 'Xenophile']) {
+    expect(all).toContain(name)
+    expect(allowed).not.toContain(name)
+  }
+  for (const name of ['Survival', 'Ruins Explorer', 'Expedition Explorer', 'Knight', 'Lawbringer']) {
+    expect(allowed).toContain(name)
+  }
+  expect(pages.get('approved-advanced.html')).toContain('Faction membership required')
+  expect(pages.get('approved-powers.html')).toContain('Progression unlock required')
+  expect(pages.get('core-skills-part-3.html')).toContain('data-alternate="approved-skills.html#core.skill.survival"')
+  for (const [name, html] of pages) {
+    if (!name.startsWith('approved')) continue
+    const links = html.split('<div class="layout">')[1].matchAll(/<a [^>]*href="([^"]+)"/g)
+    const leaks = [...links].filter(([, href]) => !/^(#|approved)/.test(href))
+    expect(leaks, name).toEqual([])
+  }
+})
+
+test('each subject has one distinct drawing placed on its assigned page', () => {
+  const drawings = new Set()
+  for (const { file, id } of artSubjects) {
+    const path = 'art/' + id + '.svg'
+    const html = pages.get(basename(file, '.md') + '.html')
+    expect(html.split('src="' + path + '"').length, path).toBe(2)
+    const svg = read(path)
+    expect(svg).toContain('<svg ')
+    expect(svg).not.toMatch(/undefined|NaN|<script/)
+    expect(drawings.has(svg), path).toBe(false)
+    drawings.add(svg)
+  }
+})

@@ -77,6 +77,18 @@ Requires Node.js 24 or newer and npm. Run `npm ci` from this directory. Start th
 
 Vite forwards `/api` to the Node server during development. Request `/api/health` through either service to check connectivity. Run `npm run build` to compile the frontend into `dist/`.
 
+## Field Manual 2277
+
+Open **Rules compendium** on the character sheet or visit [the manual](/compendium/). The book works without the API. Its contents, cross-references, tables and artwork are static files.
+
+Use **Fallout only** in the header to limit browsing and search to the published 2277 campaign. The [campaign contents](/compendium/approved.html) use the same reviewed rules and equipment records as the read-only API, including approved custom equipment at build time. Campaign summaries replace mixed source extracts. Conditional and NPC-only rules retain their access labels. Approval does not grant character eligibility.
+
+The switch remembers your preference when you return to `/compendium/` with browser storage enabled. Direct links always open their own edition. Rebuild and deploy the static manual when publishing catalog changes.
+
+Both `npm run dev` and `npm run build` generate the manual. After changing a source during development, run `npm run build:compendium` and refresh. Deploy all of `dist/` with directory indexes enabled. Serve `/compendium/index.html` for `/compendium/` before applying any character sheet fallback.
+
+[The inventory](scripts/manual-inventory.js) determines reading order and illustration placements. It includes the top-level rule extracts in `docs/converted/`, the 2277 campaign ruleset and the Core pilot. The conversion tracker and draft OCR are excluded. The manual preserves source-specific variants and review notes. Consult the campaign ruleset for applicability.
+
 ## Project layout
 
 | Directory | Responsibility |

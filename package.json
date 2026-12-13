@@ -7,8 +7,11 @@
     "node": ">=24"
   },
   "scripts": {
+    "build:compendium": "node scripts/build-compendium.js",
+    "predev": "npm run build:compendium",
     "dev": "vite",
     "dev:api": "node --watch apps/api/server.js",
+    "prebuild": "npm run build:compendium",
     "build": "vite build",
     "start:api": "node apps/api/server.js",
     "validate:equipment": "node scripts/validate-equipment.js",
@@ -20,6 +23,7 @@
   },
   "devDependencies": {
     "jsdom": "^29.1.1",
+    "markdown-it": "^15.0.3",
     "vite": "^7.3.8",
     "vitest": "^5.1.2"
   }

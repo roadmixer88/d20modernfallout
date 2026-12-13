@@ -1,7 +1,21 @@
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 
+// Vite's development server falls back to the sheet for directory URLs in public/.
+function manualIndex(server) {
+  server.middlewares.use((request, response, next) => {
+    const url = new URL(request.url, 'http://localhost')
+    if (url.pathname === '/compendium') {
+      response.writeHead(302, { Location: '/compendium/' + url.search })
+      return response.end()
+    }
+    if (url.pathname === '/compendium/') request.url = '/compendium/index.html' + url.search
+    next()
+  })
+}
+
 export default defineConfig({
+  plugins: [{ name: 'manual-index', configureServer: manualIndex, configurePreviewServer: manualIndex }],
   root: fileURLToPath(new URL('./apps/web', import.meta.url)),
   build: {
     outDir: fileURLToPath(new URL('./dist', import.meta.url)),

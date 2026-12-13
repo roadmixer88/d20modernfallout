@@ -5,3 +5,5 @@ dist/
 !.env.example
 *.log
 /.venv-docling/
+/apps/web/public/compendium/*.html
+/apps/web/public/compendium/art/

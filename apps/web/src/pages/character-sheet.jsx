@@ -274,6 +274,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
       <CharacterHeader character={character} onNavigate={navigate} onEdit={edit} />
       <div className="creation-entry">
         <button id="create-character" type="button" onClick={() => setCreating(true)}>Create character</button>
+        <a className="manual-link" href="/compendium/" target="_blank" rel="noopener">Rules compendium ↗</a>
         {roster.length > 1 && <label>Active character <select value={character.id ?? ''} onChange={event => {
           const next = roster.find(record => record.id === event.target.value)
           if (!next) return
