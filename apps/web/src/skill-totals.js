@@ -1,4 +1,3 @@
-import { characterSkills } from '../../../packages/compendium/skills.js'
 import { skillCheck } from '../../../packages/rules/skill-check.js'
 import { getAbilityCheck } from '../../../packages/rules/ability-check.js'
 import { conditionEffects } from '../../../packages/rules/conditions.js'
@@ -56,11 +55,4 @@ export function skillTotals(character, skill, activeArmor, armorRules = armorSki
     ? skillCheck(skill, entries, adjustments, skillBonuses(character, skill, true).bonuses)
     : null
   return { entries, adjustments, check, fastMount, livingSpot }
-}
-
-export function previewSkillTotal(character, skill, activeArmor) {
-  // Legacy sheets store names without IDs. Use the same resolved catalog entry
-  // as the Skills view for training, armor and manual modifier lookup.
-  const resolved = characterSkills(character).find(entry => entry.id === skill.id || entry.name === skill.name)
-  return resolved ? skillTotals(character, resolved, activeArmor).check.total : 'Not recorded'
 }

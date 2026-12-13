@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { useCatalog } from '../catalog.js'
 import { Disclosure } from '../components/disclosure.jsx'
 import { RollButton } from '../components/rolls.jsx'
@@ -6,10 +6,11 @@ import { Breakdown, Total } from '../components/totals.jsx'
 import { startingSpecies } from '../../../../packages/compendium/character-creation.js'
 import { getAbilityCheck } from '../../../../packages/rules/ability-check.js'
 import { conditionRows, d20ConditionRows } from '../../../../packages/rules/conditions.js'
-import { checkModifier } from '../../../../packages/rules/dice.js'
+import { checkModifier, diceFormula } from '../../../../packages/rules/dice.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
-import { equipmentLoadout } from '../equipment.js'
+import { equipmentLoadout, equipmentSelection } from '../equipment.js'
 import { Damage } from './damage.jsx'
+import './quick-attacks.css'
 
 const abilityForAttack = { Melee: 'STR', Ranged: 'DEX', Grapple: 'STR' }
 const sizes = ['tiny', 'small', 'medium', 'large', 'huge']
@@ -42,11 +43,6 @@ function liveCombatStat(stat, attack) {
   return attack.modifier !== checkModifier(stat[1])
     ? [stat[0], signedModifier(attack.modifier), attack.rows.map(([label, value]) => [label, signedModifier(checkModifier(value))])]
     : stat
-}
-
-export function combatStat(character, activeArmor, stat) {
-  const species = startingSpecies.find(species => species.name === character.species)
-  return liveCombatStat(stat, attackCheck(character, species, activeArmor, stat[0], stat[1]))
 }
 
 function inventoryAttacks(weapons, species) {
@@ -102,7 +98,14 @@ function damageCheck(character, activeArmor, weapon, type) {
   return { modifier, rows }
 }
 
-function weaponRolls(character, species, activeArmor, weapon, onRoll) {
+function damageFormula(damage, modifier) {
+  const formula = diceFormula(damage)
+  if (!formula || modifier === null) return 'unavailable'
+  const total = formula.adjustment + modifier
+  return `${formula.count}d${formula.sides}${total ? signedModifier(total) : ''}`
+}
+
+function weaponRolls(character, species, activeArmor, weapon, onRoll, showTotals = false) {
   const range = weapon.details?.find(([label]) => label === 'Range')?.[1]
   const type = weapon.attackType ?? (range === 'Melee' || range === 'Ranged' ? range : undefined)
   const summary = weapon.summary ?? ''
@@ -113,11 +116,61 @@ function weaponRolls(character, species, activeArmor, weapon, onRoll) {
     attack.rows.push(['Weapon nonproficiency', -4])
     if (attack.modifier !== null) attack.modifier -= 4
   }
+  const damageRoll = damageCheck(character, activeArmor, weapon, type)
   return <>
-    <RollButton onRoll={onRoll} label={`${weapon.name} attack`} {...attack}>Attack</RollButton>
+    <RollButton onRoll={onRoll} label={`${weapon.name} attack`} {...attack}>
+      {showTotals ? `Attack ${signedModifier(attack.modifier)}` : 'Attack'}
+    </RollButton>
     <RollButton onRoll={onRoll} label={`${weapon.name} damage`} dice={damage ?? null}
-      {...damageCheck(character, activeArmor, weapon, type)} minimum={1}>Damage</RollButton>
+      {...damageRoll} minimum={1}>
+      {showTotals ? `Damage ${damageFormula(damage, damageRoll.modifier)}` : 'Damage'}
+    </RollButton>
   </>
+}
+
+function namedAttacks(character, species, weapons) {
+  const linkedIds = new Set(weapons.flatMap(({ item, profile }) => [item.equipment, profile.id]).filter(Boolean))
+  const standalone = character.attacks.filter(attack => !linkedIds.has(attack.id) && !attack.inventoryId && !attack.catalogId)
+  return [...standalone, ...naturalAttacks(species), ...inventoryAttacks(weapons, species)]
+}
+
+export function QuickAttacks({ character, equipment, onRoll, onNavigate }) {
+  const [expanded, setExpanded] = useState(false)
+  const species = startingSpecies.find(species => species.name === character.species)
+  const { weapons, activeArmor, catalog } = equipment ?? equipmentLoadout(character)
+  const attacks = namedAttacks(character, species, weapons)
+  const { weaponIds, armorId } = equipmentSelection(character)
+  const needsCatalog = character.inventory?.some(item =>
+    item.catalogId && (item.id === armorId || weaponIds.includes(item.id)))
+  const loading = needsCatalog && catalog?.status === 'loading'
+
+  return <section className="quick-attacks" aria-labelledby="quick-attacks-heading">
+    <h3 id="quick-attacks-heading">Attacks</h3>
+    {loading && <p role="status">Loading equipped items…</p>}
+    {needsCatalog && catalog?.status === 'error' && (
+      <p>Some equipped items may be missing. <button type="button" onClick={catalog.retry}>Retry catalog</button></p>
+    )}
+    {(expanded ? attacks : attacks.slice(0, 2)).map(weapon => (
+      <div className="quick-attack" key={weapon.id}>
+        <strong>{weapon.name}</strong>
+        <div className="quick-attack-actions">{weaponRolls(character, species, activeArmor, weapon, onRoll, true)}</div>
+      </div>
+    ))}
+    {attacks.length > 2 && (
+      <button type="button" className="text-button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+        {expanded ? 'Show fewer attacks' : 'Show all attacks'}
+      </button>
+    )}
+    {!attacks.length && !loading && <>
+      <div className="quick-attack-actions">{character.combat.map(([type, recorded]) => {
+        const attack = attackCheck(character, species, activeArmor, type, recorded)
+        return <RollButton key={type} onRoll={onRoll} label={`${type} attack`} {...attack}>
+          {type} {signedModifier(attack.modifier)}
+        </RollButton>
+      })}</div>
+      <button type="button" className="text-button" onClick={() => onNavigate('gear')}>Equip in Gear</button>
+    </>}
+  </section>
 }
 
 function ActiveArmor({ activeArmor, profile }) {
@@ -147,9 +200,7 @@ export function Combat({ character, onRoll, loadCatalog, equipment, onDamageChan
   const species = startingSpecies.find(species => species.name === character.species)
   const fallbackCatalog = useCatalog(equipment ? undefined : loadCatalog)
   const { weapons, armor, activeArmor, catalog = fallbackCatalog } = equipment ?? equipmentLoadout(character, fallbackCatalog.items)
-  const linkedIds = new Set(weapons.flatMap(({ item, profile }) => [item.equipment, profile.id]).filter(Boolean))
-  const standalone = character.attacks.filter(attack => !linkedIds.has(attack.id) && !attack.inventoryId && !attack.catalogId)
-  const attacks = [...standalone, ...naturalAttacks(species), ...inventoryAttacks(weapons, species)]
+  const attacks = namedAttacks(character, species, weapons)
   const armorProfile = character.armor?.find(({ id }) => id === activeArmor?.legacyId)
     ?? armor.find(({ item }) => item.id === activeArmor?.id)?.profile
   return (

@@ -2,7 +2,7 @@
 import React, { act } from 'react'
 import { expect, test, vi } from 'vitest'
 import { changeValue, click, render } from '../test-dom.js'
-import { sections } from '../sample.js'
+import { sections, sampleCharacter } from '../sample.js'
 import { CharacterSheet } from './character-sheet.jsx'
 
 function tab(sheet, label) {
@@ -46,7 +46,7 @@ test('carries overview search into Skills and retains filters during navigation'
   const sheet = render(<CharacterSheet />)
   const preview = sheet.querySelector('#preview-query')
   changeValue(preview, 'tumble')
-  await openSkills(preview.form.querySelector('button'))
+  await openSkills(preview.form.querySelector('[type=submit]'))
   const search = sheet.querySelector('#skill-search')
   const filter = sheet.querySelector('#skill-filter')
   expect(document.activeElement).toBe(search)
@@ -218,4 +218,66 @@ test('restores sourced skill modifiers when Rowan’s sheet reloads', async () =
   expect(final.textContent).toContain('0 ranks · −1')
   expect(final.parentElement.textContent).not.toContain('Stable footing')
   expect(final.parentElement.textContent).toContain('Heavy pack−3')
+})
+
+test('favorites survive reloads and roll from Overview without losing the search', () => {
+  const sheet = render(<CharacterSheet key="before" />)
+  const button = label => sheet.querySelector('[aria-label="' + label + '"]')
+  const query = sheet.querySelector('#preview-query')
+  changeValue(query, 'Spot')
+  click(button('Favorite Spot'))
+  click(button('Roll Spot'))
+  click(button('Roll Spot'))
+  expect(query.value).toBe('Spot')
+  expect(sheet.querySelectorAll('.roll-entry')).toHaveLength(2)
+  click(button('Collapse roll history'))
+  expect(sheet.querySelector('.roll-latest').textContent).toContain('Spot')
+  render(<CharacterSheet key="after" />)
+  expect(button('Favorite Spot').getAttribute('aria-pressed')).toBe('true')
+  expect(sheet.querySelectorAll('.quick-skills .skill-row')).toHaveLength(1)
+  click(tab(sheet, 'Skills'))
+  changeValue(sheet.querySelector('#skill-filter'), 'favorites')
+  expect(sheet.querySelectorAll('.skill-row')).toHaveLength(1)
+  button('Favorite Spot').focus()
+  click(button('Favorite Spot'))
+  expect(document.activeElement).toBe(sheet.querySelector('#skill-search'))
+  expect(sheet.querySelectorAll('.skill-row')).toHaveLength(0)
+  render(<CharacterSheet key="again" />)
+  expect(sheet.querySelectorAll('.quick-skills .skill-row')).toHaveLength(4)
+})
+
+test('roster members retain separate favorite skills across switches and reloads', () => {
+  const characters = ['one', 'two'].map(id => ({ ...sampleCharacter, created: true, name: id, id }))
+  localStorage.setItem('d20-modern-fallout-created-v1', JSON.stringify({ activeId: 'one', characters }))
+  const sheet = render(<CharacterSheet key="start" />)
+  const switchTo = id => changeValue(sheet.querySelector('.creation-entry select'), id)
+  const star = name => {
+    changeValue(sheet.querySelector('#preview-query'), name)
+    click(sheet.querySelector('[aria-label="Favorite ' + name + '"]'))
+  }
+  star('Search')
+  switchTo('two')
+  expect(sheet.querySelector('#preview-query').value).toBe('')
+  star('Listen')
+  switchTo('one')
+  expect(sheet.querySelector('.favorite-skill').ariaLabel).toBe('Favorite Search')
+  render(<CharacterSheet key="restored" />)
+  expect(sheet.querySelector('.favorite-skill').ariaLabel).toBe('Favorite Search')
+  switchTo('two')
+  expect(sheet.querySelector('.favorite-skill').ariaLabel).toBe('Favorite Listen')
+})
+
+test('small screens start with a compact roll history that shows the latest action and result', () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: true }))
+  try {
+    const sheet = render(<CharacterSheet />)
+    const roll = action => click(sheet.querySelector('[aria-label="Roll Club ' + action + '"]'))
+    roll('attack')
+    roll('damage')
+    expect(sheet.querySelector('.roll-history-collapsed .roll-latest').textContent).toMatch(/Club damage\s+\d+/)
+    click(sheet.querySelector('[aria-label="Expand roll history"]'))
+    expect(sheet.querySelectorAll('.roll-entry')).toHaveLength(2)
+  } finally {
+    vi.unstubAllGlobals()
+  }
 })

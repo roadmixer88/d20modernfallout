@@ -62,7 +62,7 @@ test('an unknown save leaves the dose and recovery pending instead of rolling at
   expect(character.conditions).toEqual([dose])
 })
 
-test('puts play stats before previews, shows temporary score controls and links to full sections', () => {
+test('places quick rolls between play stats and ability controls and carries the search to Skills', () => {
   const onNavigate = vi.fn()
   const onPreviewSearch = vi.fn()
   const sheet = render(<Overview character={{ ...sampleCharacter, temporary: { STR: 16 } }}
@@ -70,18 +70,16 @@ test('puts play stats before previews, shows temporary score controls and links 
   const mainPanel = sheet.querySelector('section')
   expect(mainPanel.nextElementSibling.tagName).toBe('ASIDE')
   expect(mainPanel.querySelector('#edit-hp').value).toBe('18')
-  expect(mainPanel.querySelectorAll('[id^="edit-temporary-"]')).toHaveLength(6)
-  const strength = statRow(mainPanel, 'Strength (STR)')
+  expect(sheet.querySelectorAll('[id^="edit-temporary-"]')).toHaveLength(6)
+  const strength = statRow(sheet, 'Strength (STR)')
   expect(strength.querySelector('strong').textContent).toBe('16 (+3)')
   click(strength)
   expect(strength.parentElement.textContent).toContain('Base score14')
   expect(strength.parentElement.textContent).toContain('Temporary score16')
   expect(mainPanel.querySelector('#edit-actionPoints').value).toBe('4')
   const previews = sheet.querySelector('aside')
-  const links = [...previews.querySelectorAll('.text-button')]
-  expect(links.map(button => button.textContent)).toEqual(['View all skills', 'View attacks', 'View armor', 'View inventory'])
-  click(links[2])
-  expect(onNavigate).toHaveBeenCalledWith('combat', 'armor')
+  expect(previews.querySelector('h2').textContent).toBe('Quick Rolls')
+  expect(previews.nextElementSibling.querySelector('h3').textContent).toBe('Abilities')
   changeValue(previews.querySelector('input'), '  Search ')
   click(previews.querySelector('[type="submit"]'))
   expect(onPreviewSearch).toHaveBeenCalledWith('  Search ')
@@ -90,7 +88,7 @@ test('puts play stats before previews, shows temporary score controls and links 
 test('includes temporary scores in ability and saving throw rolls', () => {
   const onRoll = vi.fn()
   const sheet = render(<Overview character={{ ...sampleCharacter, temporary: { STR: 16, CON: 8 } }} onRoll={onRoll} />)
-  expect(sheet.querySelectorAll('.roll-button')).toHaveLength(10)
+  expect(sheet.querySelectorAll('.overview-row .roll-button')).toHaveLength(10)
   click(sheet.querySelector('[aria-label="Roll Strength"]'))
   click(sheet.querySelector('[aria-label="Roll Fortitude"]'))
   expect(onRoll).toHaveBeenNthCalledWith(1, expect.objectContaining({
@@ -172,7 +170,7 @@ test('replaces the recorded jacket with equipped armor and caps Defense Dexterit
     name: 'Power Armor', equipmentBonus: 2, proficient: false, maxDexBonus: 0,
     abilityScorePenalty: -4, attackPenalty: -4, speedFeet: 25,
   }
-  const sheet = render(<Overview character={character} activeArmor={activeArmor} onRoll={onRoll} />)
+  const sheet = render(<Overview character={character} activeArmor={activeArmor} equipment={{ activeArmor, weapons: [] }} onRoll={onRoll} />)
   const stat = label => statRow(sheet, label)
   const defense = stat('Defense')
   expect(defense.querySelector('strong').textContent).toBe('14')
@@ -180,7 +178,7 @@ test('replaces the recorded jacket with equipped armor and caps Defense Dexterit
   expect(defense.parentElement.textContent).toContain('Maximum Dexterity bonus (Power Armor)−2')
   expect(defense.parentElement.textContent).not.toContain('Leather jacket')
   expect(stat('Speed').querySelector('strong').textContent).toBe('25 ft')
-  expect(stat('Ranged').querySelector('strong').textContent).toBe('+0')
+  expect(sheet.querySelector('[aria-label="Roll Ranged attack"]').textContent).toBe('Ranged +0')
   click(sheet.querySelector('[aria-label="Roll Reflex"]'))
   expect(onRoll).toHaveBeenLastCalledWith(expect.objectContaining({ modifier: 3, rows: [
     ['Base save', 1], ['Dexterity', 2], ['Temporary Dexterity score', 2], ['Power Armor (Dexterity score)', -2],

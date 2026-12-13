@@ -1,0 +1,4 @@
+.quick-attacks h3 { margin-top: 0; }
+.quick-attack { border-top: 1px solid var(--border); padding-block: .6rem; overflow-wrap: anywhere; }
+.quick-attack-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .4rem; }
+.quick-attack-actions .roll-button { flex: 1 1 6.5rem; padding-inline: .35rem; font-variant-numeric: tabular-nums; }

@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
+import React, { useLayoutEffect, useRef, useState } from 'react'
 import { useCatalog } from '../catalog.js'
 import { CharacterHeader } from '../components/character-header.jsx'
 import { RollHistory } from '../components/rolls.jsx'
@@ -20,8 +20,7 @@ import { consumableProfile, consumableProfiles } from '../consumables.js'
 import { Catalog } from '../views/equipment-catalog.jsx'
 import { RulesCompendium } from '../views/rules-compendium.jsx'
 import { CharacterCreation } from './character-creation.jsx'
-
-const Skills = lazy(() => import('../views/skills.jsx').then(module => ({ default: module.Skills })))
+import { Skills } from '../views/skills.jsx'
 
 const views = {
   overview: Overview,
@@ -222,6 +221,17 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     return saveInventory(character.inventory.map(row => row === item ? linked : row), { equipped: character.equipped })
   }
 
+  function toggleFavorite(name) {
+    const favorites = character.favoriteSkills ?? []
+    const favoriteSkills = favorites.includes(name)
+      ? favorites.filter(skill => skill !== name)
+      : [...favorites, name]
+    const updated = { ...character, favoriteSkills }
+    setCharacter(updated)
+    const message = saveCharacter(storage, updated)
+    setCreationStatus(message === 'Saved.' ? '' : message)
+  }
+
   function saveSkillModifiers(id, entries) {
     const updated = { ...character, skillModifiers: { ...character.skillModifiers, [id]: entries } }
     setCharacter(updated)
@@ -252,6 +262,8 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
           if (!next) return
           setRoster(previous => previous.map(record => record.id === character.id ? character : record))
           setCharacter(next)
+          setQuery('')
+          setFilter('all')
           setCreationStatus(saveCharacter(storage, next))
           navigate('overview')
         }}>
@@ -266,17 +278,16 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
       <div className="sheet-content">
         <RollHistory entries={rolls.get(character.id) ?? []} onRoll={recordRoll} />
         <main>
-          <Suspense fallback={<p className="panel" role="status">Loading skills…</p>}>
-            <View character={character} onNavigate={navigate} onEdit={edit} onPreviewSearch={searchFromPreview}
-              query={query} filter={filter} onSearch={setQuery} onFilter={setFilter} skillsLocation={location}
-              loadCatalog={loadCatalog} onAddInventory={addInventory}
-              onEditInventory={editInventory} onRemoveInventory={removeInventory} onLinkInventory={linkInventory}
-              onSaveSkillModifiers={saveSkillModifiers}
-              equipment={{ ...equipment, catalog }} activeArmor={equipment.activeArmor} onToggleEquipment={toggleEquipment}
-              consumables={consumables} onUseConsumable={useConsumable} onAddWithdrawal={addWithdrawal} onDismissCondition={dismissCondition}
-              onDamageChange={(conditions, hp) => saveEffect(changeConditions(character, conditions, hp))}
-              onAddictionEvent={handleAddiction} onUpdateTemporaryHp={updateTemporaryHp} onRoll={recordRoll} />
-          </Suspense>
+          <View character={character} onNavigate={navigate} onEdit={edit} onPreviewSearch={searchFromPreview}
+            query={query} filter={filter} onSearch={setQuery} onFilter={setFilter} skillsLocation={location}
+            loadCatalog={loadCatalog} onAddInventory={addInventory}
+            onEditInventory={editInventory} onRemoveInventory={removeInventory} onLinkInventory={linkInventory}
+            favoriteSkills={character.favoriteSkills ?? []} onToggleFavorite={toggleFavorite}
+            onSaveSkillModifiers={saveSkillModifiers}
+            equipment={{ ...equipment, catalog }} activeArmor={equipment.activeArmor} onToggleEquipment={toggleEquipment}
+            consumables={consumables} onUseConsumable={useConsumable} onAddWithdrawal={addWithdrawal} onDismissCondition={dismissCondition}
+            onDamageChange={(conditions, hp) => saveEffect(changeConditions(character, conditions, hp))}
+            onAddictionEvent={handleAddiction} onUpdateTemporaryHp={updateTemporaryHp} onRoll={recordRoll} />
         </main>
       </div>
     </div>

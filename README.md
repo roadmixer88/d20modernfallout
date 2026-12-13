@@ -12,6 +12,12 @@ The application has no writable HTTP endpoints. The Node API accepts only `GET` 
 
 Only the GM publishes catalog changes through deployment. The CLI's `--append` and `--update` commands edit the local working copy. They never contact the server. Deploy the reviewed files and restart the API to make changes available to players.
 
+## Quick Rolls and favorite skills
+
+On **Overview**, use **Attack** and **Damage** separately. Choose **Show all attacks** to see more than two. Search for a skill to roll it directly, or choose **View all skills** to continue the search on **Skills**.
+
+Star a skill on either page to save it for the active character in this browser. Overview shows the first four available favorites in the order you starred them. With no favorites, it suggests four checks by rank. Clear the search to return to your shortcuts. On **Skills**, choose the **Favorites** filter to see every starred skill, or expand a skill to inspect its total and edit modifiers.
+
 ## Sharing custom gear
 
 On **Gear**, use **+** beside Weapons or Armor. Start with a blank item, copy an equippable catalog template, or choose **Import JSON**. Review the fields and add the item. Expand a custom item to edit it or choose **Export JSON**.

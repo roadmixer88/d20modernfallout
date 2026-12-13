@@ -1,12 +1,12 @@
 import React, { useState } from 'react'
 import { Addiction } from './addiction.jsx'
-import { previewSkillTotal } from '../skill-totals.js'
+import { QuickSkills } from './skills.jsx'
 import { activeTemporaryPools, damageReduction } from '../../../../packages/rules/damage.js'
 import { EditField } from '../components/edit-field.jsx'
 import { RollButton } from '../components/rolls.jsx'
 import { OverviewRow } from '../components/overview-row.jsx'
 import { defenseTotal } from '../defense.js'
-import { combatStat } from './combat.jsx'
+import { QuickAttacks } from './combat.jsx'
 import { getAbilityCheck } from '../../../../packages/rules/ability-check.js'
 import { maximumHitPoints, saveAbilities, savingThrow } from '../../../../packages/rules/character-totals.js'
 import { conditionRows, d20ConditionRows, withdrawalSuppressed } from '../../../../packages/rules/conditions.js'
@@ -121,11 +121,9 @@ function Conditions({ character, onDismiss, onEvent }) {
   </section>
 }
 
-export function Overview({ character, onNavigate, onEdit, onPreviewSearch, onRoll, activeArmor, onDismissCondition, onAddictionEvent, onUpdateTemporaryHp }) {
-  function search(event) {
-    event.preventDefault()
-    onPreviewSearch(new FormData(event.currentTarget).get('query'))
-  }
+export function Overview({ character, onNavigate, onEdit, onPreviewSearch, onRoll, activeArmor, equipment,
+  favoriteSkills, onToggleFavorite, onDismissCondition, onAddictionEvent, onUpdateTemporaryHp }) {
+  const physicalReduction = damageReduction(character, activeArmor, true)
   const saves = character.saves.filter(([name]) => Object.hasOwn(saveAbilities, name))
   const otherTotals = character.saves.filter(([name]) => !Object.hasOwn(saveAbilities, name))
 
@@ -146,15 +144,27 @@ export function Overview({ character, onNavigate, onEdit, onPreviewSearch, onRol
             </OverviewRow>)}
           {character.play.map(stat => {
             const current = playTotal(character, stat, activeArmor)
-            return <OverviewRow key={stat[0]} stat={current} actions={onRoll && stat[0] === 'Initiative' &&
-              <RollButton onRoll={onRoll} label="Initiative" modifier={checkModifier(current[1])} rows={current[2]} />} />
+            return <React.Fragment key={stat[0]}>
+              <OverviewRow stat={current} actions={onRoll && stat[0] === 'Initiative' &&
+                <RollButton onRoll={onRoll} label="Initiative" modifier={checkModifier(current[1])} rows={current[2]} />} />
+              {stat[0] === 'Defense' && physicalReduction > 0 &&
+                <p className="damage-reduction">Damage reduction · Physical weapons {physicalReduction} · Internal {damageReduction(character, activeArmor, false)}</p>}
+            </React.Fragment>
           })}
           <OverviewRow stat={['Action Points', character.actionPoints]}>
             <EditField field="actionPoints" label="Action Points" value={character.actionPoints}
               type="number" required onEdit={onEdit} />
           </OverviewRow>
         </div>
-        <h3>Abilities</h3>
+      </section>
+      <aside key={`quick-rolls-${character.id}`} className="panel quick-rolls" aria-labelledby="quick-rolls-heading">
+        <h2 id="quick-rolls-heading">Quick Rolls</h2>
+        <QuickAttacks character={character} equipment={equipment} onRoll={onRoll} onNavigate={onNavigate} />
+        <QuickSkills character={character} activeArmor={activeArmor} onRoll={onRoll}
+          favoriteSkills={favoriteSkills} onToggleFavorite={onToggleFavorite} onSearch={onPreviewSearch} />
+      </aside>
+      <section className="panel overview-checks" aria-labelledby="abilities-heading">
+        <h3 id="abilities-heading">Abilities</h3>
         <div className="overview-rows">
           {character.abilities.map(({ key, name, score, mod }) => {
             const temporary = character.temporary?.[key]
@@ -184,37 +194,6 @@ export function Overview({ character, onNavigate, onEdit, onPreviewSearch, onRol
           <div className="overview-rows">{otherTotals.map(stat => <OverviewRow key={stat[0]} stat={stat} />)}</div>
         </>}
       </section>
-      <aside className="previews" aria-label="Section previews">
-        <section className="panel">
-          <h2>Skills</h2>
-          <form onSubmit={search}>
-            <label htmlFor="preview-query">Search skills</label>
-            <div className="edit-controls">
-              <input type="search" id="preview-query" name="query" />
-              <button type="submit">Search</button>
-            </div>
-          </form>
-          {character.skills.slice(0, 1).map(skill => <p key={skill.name}>{skill.name} · {skill.ranks} ranks · {previewSkillTotal(character, skill, activeArmor)}</p>)}
-          <button type="button" className="text-button" onClick={() => onNavigate('skills')}>View all skills</button>
-        </section>
-        <section className="panel">
-          <h2>Combat</h2>
-          {damageReduction(character, activeArmor, true) > 0 &&
-            <p>Damage reduction · Physical weapons {damageReduction(character, activeArmor, true)} · Internal {damageReduction(character, activeArmor, false)}</p>}
-          <div className="overview-rows">{character.combat.map(stat => (
-            <OverviewRow key={stat[0]} stat={combatStat(character, activeArmor, stat)} />
-          ))}</div>
-          <div className="links">
-            <button type="button" className="text-button" onClick={() => onNavigate('combat', 'attacks')}>View attacks</button>
-            <button type="button" className="text-button" onClick={() => onNavigate('combat', 'armor')}>View armor</button>
-          </div>
-        </section>
-        <section className="panel">
-          <h2>Gear</h2>
-          <OverviewRow stat={character.carriedWeight} />
-          <button type="button" className="text-button" onClick={() => onNavigate('gear')}>View inventory</button>
-        </section>
-      </aside>
       <Conditions key={character.id} character={character} onDismiss={onDismissCondition} onEvent={onAddictionEvent} />
     </div>
   )

@@ -73,7 +73,7 @@ function GeneralRoller({ onRoll }) {
 
 export function RollHistory({ entries, onRoll }) {
   const latest = entries[0]
-  const [expanded, setExpanded] = useState(true)
+  const [expanded, setExpanded] = useState(() => !globalThis.matchMedia?.('(max-width: 54rem)').matches)
   const body = useId()
   return (
     <aside className={`panel roll-history${expanded ? '' : ' roll-history-collapsed'}`} aria-labelledby="roll-history-heading">
@@ -98,7 +98,9 @@ export function RollHistory({ entries, onRoll }) {
           </ol>
         ) : <p className="roll-empty">No rolls yet.</p>}
       </div>
-      {!expanded && latest && <p className="roll-latest" aria-hidden="true" title={latest.label}>{latest.result}</p>}
+      {!expanded && latest && <p className="roll-latest" aria-hidden="true" title={latest.label}>
+        <span>{latest.label}</span> <strong>{latest.result}</strong>
+      </p>}
       <p className="sr-only" role="status">
         {latest && `Roll ${entries.length}, result ${latest.result}, ${latest.label}.`}
       </p>

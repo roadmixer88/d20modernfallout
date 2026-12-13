@@ -5,6 +5,10 @@ const storageKey = 'd20-modern-fallout-rowan-v1'
 const createdKey = 'd20-modern-fallout-created-v1'
 const editableFields = ['name', 'player', 'occupation', 'appearance', 'hp', 'actionPoints', 'notes']
 
+function restoreFavorites(names) {
+  return Array.isArray(names) ? [...new Set(names.filter(name => typeof name === 'string' && name.trim()))] : []
+}
+
 function restoreSkillModifiers(saved) {
   if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return {}
   return Object.fromEntries(Object.entries(saved).flatMap(([id, entries]) => {
@@ -90,6 +94,7 @@ export function refreshStoredGear(storage, profiles) {
 function restoreCreatedCharacter(created) {
   const inventory = restoreInventory(created.inventory, [])
   return { ...created, inventory, carriedWeight: carriedWeight(inventory),
+    favoriteSkills: restoreFavorites(created.favoriteSkills),
     skillModifiers: restoreSkillModifiers(created.skillModifiers) }
 }
 
@@ -105,6 +110,7 @@ export function loadCharacter(storage) {
     inventory = saved?.inventory
     if (Array.isArray(saved?.conditions)) character.conditions = saved.conditions
     if (saved?.equipped && typeof saved.equipped === 'object') character.equipped = saved.equipped
+    character.favoriteSkills = restoreFavorites(saved?.favoriteSkills)
     character.skillModifiers = restoreSkillModifiers(saved?.skillModifiers)
     for (const key of editableFields) {
       if (typeof saved?.[key] === 'string' || typeof saved?.[key] === 'number') {
@@ -142,6 +148,7 @@ export function saveCharacter(storage, character) {
       equipped: character.equipped,
       conditions: character.conditions,
       skillModifiers: character.skillModifiers,
+      favoriteSkills: character.favoriteSkills,
     }))
     return 'Saved.'
   } catch {

@@ -3,7 +3,7 @@ import React from 'react'
 import { expect, test, vi } from 'vitest'
 import { changeValue, click, render } from '../test-dom.js'
 import { sampleCharacter } from '../sample.js'
-import { Skills } from './skills.jsx'
+import { QuickSkills, Skills } from './skills.jsx'
 import { skillCheck } from '../../../../packages/rules/skill-check.js'
 
 test('exposes labeled search, filters and advancement rank caps', () => {
@@ -117,4 +117,62 @@ test('preserves fractional ranks and combines text search with training and armo
     .textContent).toContain('May apply')
   render(<Skills character={sampleCharacter} query="search" filter="trained" />)
   expect(sheet.textContent).toContain('No skills match.')
+})
+
+test('filters favorites and keeps the star separate from details and rolls', () => {
+  const onToggleFavorite = vi.fn()
+  const onRoll = vi.fn()
+  const props = { character: sampleCharacter, onRoll, filter: 'favorites', onToggleFavorite }
+  const sheet = render(<Skills {...props} />)
+  expect(sheet.textContent).toContain('No favorite skills yet')
+  render(<Skills {...props} favoriteSkills={['Spot', 'Search']} query="spot" />)
+  expect(sheet.querySelectorAll('.skill-row')).toHaveLength(1)
+  const star = sheet.querySelector('[aria-label="Favorite Spot"]')
+  expect(star.getAttribute('aria-pressed')).toBe('true')
+  click(star)
+  expect(onToggleFavorite).toHaveBeenCalledWith('Spot')
+  expect(sheet.querySelector('details').open).toBe(false)
+  expect(onRoll).not.toHaveBeenCalled()
+  expect(sheet.querySelector('.skill-ability').textContent).toBe('WIS')
+  expect(sheet.querySelector('summary b').textContent).toBe('+0')
+})
+
+test('quick checks show four ranked defaults or the first four available favorites in saved order', () => {
+  const sheet = render(<QuickSkills character={sampleCharacter} />)
+  const names = () => [...sheet.querySelectorAll('.skill-name')].map(node => node.textContent)
+  expect(names()).toEqual(['Search', 'Knowledge (technology)', 'Survival', 'Tumble'])
+  render(<QuickSkills character={sampleCharacter} favoriteSkills={['Unavailable', 'Spot', 'Search', 'Ride', 'Balance', 'Hide']} />)
+  expect(names()).toEqual(['Spot', 'Search', 'Ride', 'Balance'])
+})
+
+test('quick search stays in place for repeated rolls and restores favorites when cleared', () => {
+  const onRoll = vi.fn()
+  const onSearch = vi.fn()
+  const onToggleFavorite = vi.fn()
+  const sheet = render(<QuickSkills character={sampleCharacter} onRoll={onRoll} onSearch={onSearch}
+    onToggleFavorite={onToggleFavorite} favoriteSkills={['Spot']} activeArmor={{ name: 'Metal Armor', armorPenalty: -5 }} />)
+  const input = sheet.querySelector('#preview-query')
+  changeValue(input, '  rIDE ')
+  click(sheet.querySelector('[aria-label="Favorite Ride"]'))
+  expect(onToggleFavorite).toHaveBeenCalledWith('Ride')
+  const roll = sheet.querySelector('[aria-label="Roll Ride"]')
+  click(roll)
+  click(roll)
+  click(sheet.querySelector('[aria-label="Roll Ride (fast mount or dismount)"]'))
+  expect(onRoll.mock.calls.map(([check]) => check.modifier)).toEqual(['+2', '+2', '−3'])
+  expect(onSearch).not.toHaveBeenCalled()
+  click(input.form.querySelector('[type="submit"]'))
+  expect(onSearch).toHaveBeenCalledWith('  rIDE ')
+  changeValue(input, 'Repair')
+  expect(sheet.querySelector('[aria-label="Roll Repair (jury-rig)"]')).not.toBeNull()
+  changeValue(input, 'Sleight')
+  expect(sheet.textContent).toContain('taking 10 only')
+  expect(sheet.querySelector('.roll-button')).toBeNull()
+  changeValue(input, 'Knowledge')
+  expect(sheet.querySelector('[aria-label="Roll Knowledge (INT check)"]')).not.toBeNull()
+  changeValue(input, 'zzzz')
+  expect(sheet.textContent).toContain('No skills match.')
+  changeValue(input, '')
+  expect(sheet.querySelector('.skill-name').textContent).toBe('Spot')
+  expect(sheet.querySelectorAll('.skill-row')).toHaveLength(1)
 })

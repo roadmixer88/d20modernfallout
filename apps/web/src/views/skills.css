@@ -1,0 +1,46 @@
+.quick-skills form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .5rem;
+}
+.quick-skills .status { margin: .55rem 0; }
+.quick-skills, .skill-list { container-type: inline-size; }
+.skill-row { position: relative; padding-block: .2rem; border-bottom: 1px solid var(--border); }
+.skill-row:first-of-type { border-top: 1px solid var(--border); }
+.skill-row > details { border: 0; }
+.skill-row > details > summary {
+  display: grid;
+  grid-template-columns: .75rem minmax(0, 1fr) 3rem 10rem;
+  align-items: center;
+  padding: .3rem;
+  gap: .25rem .5rem;
+  border-radius: .3rem;
+}
+.skill-row > details[open] > summary, .skill-row > details > summary:hover { background: #181b14; }
+.skill-row:has(> .favorite-skill) > details > summary { margin-left: 2.85rem; }
+.skill-row:has(> .roll-button) > details > summary { margin-right: 3.85rem; }
+.skill-row > button { position: absolute; top: .2rem; }
+.skill-row > .roll-button { right: 0; width: 3.55rem; padding-inline: .2rem; }
+.favorite-skill {
+  left: 0;
+  width: 2.75rem;
+  padding: 0;
+  background: transparent;
+  border-color: transparent;
+  font-size: 1.35rem;
+  color: var(--muted);
+}
+.favorite-skill[aria-pressed="true"] { color: var(--accent); }
+.skill-row summary strong { font-variant-numeric: tabular-nums; text-align: right; }
+.skill-row summary b { color: var(--accent); font-size: 1.1rem; display: inline-block; min-width: 3ch; }
+.skill-row summary small { color: var(--muted); font-size: .9rem; font-weight: 400; }
+.skill-note { grid-column: 2 / -1; }
+.quick-skills .skill-row > details > summary { grid-template-columns: .7rem minmax(0, 1fr) fit-content(6ch); gap: .2rem; }
+@container (max-width: 31rem) {
+  .skill-list .skill-row > details > summary { grid-template-columns: .7rem minmax(0, 1fr) auto; gap: .2rem; }
+  .skill-list .skill-ability { grid-column: 2; grid-row: 2; }
+  .skill-list .skill-separator { display: none; }
+  .skill-list .skill-row summary strong { display: contents; }
+  .skill-list .skill-row summary strong small { grid-column: 3; grid-row: 2; }
+  .skill-list .skill-row summary b { grid-column: 3; grid-row: 1; }
+}
