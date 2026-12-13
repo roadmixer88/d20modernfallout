@@ -3,6 +3,7 @@ import { useCatalog } from '../catalog.js'
 import { Breakdown } from '../components/totals.jsx'
 import { fetchRulesCatalog } from '../rules-catalog.js'
 import { CatalogBrowser, ReferenceText } from './catalog-browser.jsx'
+import { relatedRules } from '../../../../packages/compendium/related-rules.js'
 
 function label(value) {
   return value.replace(/([a-z])([A-Z])/g, '$1 $2').replaceAll('-', ' ').replace(/^./, char => char.toUpperCase())
@@ -143,9 +144,10 @@ function searchText(item) {
 
 export function RulesCompendium() {
   const catalog = useCatalog(fetchRulesCatalog)
+  const related = React.useMemo(() => relatedRules(catalog.items), [catalog.items])
   return (
     <CatalogBrowser catalog={catalog} title="Rules compendium" noun="rules"
-      filters={filters}
+      filters={filters} related={related}
       name={ruleName} subtitle={subtitle} searchText={searchText} detail={item => <RuleDetails item={item} />} />
   )
 }

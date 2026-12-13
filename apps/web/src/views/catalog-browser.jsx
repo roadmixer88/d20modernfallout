@@ -19,10 +19,13 @@ export function ReferenceText({ item }) {
   </>
 }
 
-export function CatalogBrowser({ catalog, title, noun, filters, name, subtitle, searchText, detail }) {
+export function CatalogBrowser({ catalog, title, noun, filters, name, subtitle, searchText, detail, related }) {
   const [query, setQuery] = useState('')
   const [choices, setChoices] = useState({})
   const [selectedId, setSelectedId] = useState(null)
+  const [trail, setTrail] = useState([])
+  const [expanded, setExpanded] = useState(false)
+  const neighbors = related?.get(selectedId) ?? []
   const [page, setPage] = useState(0)
   const search = useRef(null)
   const sectionHeading = useRef(null)
@@ -121,9 +124,41 @@ export function CatalogBrowser({ catalog, title, noun, filters, name, subtitle, 
             </ul>
           </div>
           {selected && <article>
-            <button type="button" className="text-button" onClick={() => setSelectedId(null)}>← Back to results</button>
+            <div className="catalog-pages">
+              <button type="button" className="text-button" onClick={() => {
+                setTrail([])
+                setExpanded(false)
+                setSelectedId(null)
+              }}>← Back to results</button>
+              {trail.length > 0 && <button type="button" className="text-button" onClick={() => {
+                setSelectedId(trail.at(-1))
+                setExpanded(false)
+                setTrail(trail.slice(0, -1))
+              }}>← Back to previous rule</button>}
+            </div>
             <h3 ref={heading} tabIndex={-1}>{name(selected)}</h3>
             {detail(selected)}
+            {neighbors.length > 0 && <section aria-label="Related rules">
+              <h4>Related rules</h4>
+              <ul className="catalog-results">
+                {neighbors.slice(0, expanded ? neighbors.length : 6).map(item => (
+                  <li key={item.id}>
+                    <button type="button" onClick={() => {
+                      setTrail([...trail, selectedId])
+                      setExpanded(false)
+                      setSelectedId(item.id)
+                    }}>
+                      <strong>{name(item)}</strong>
+                      <span>{subtitle(item)}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              {neighbors.length > 6 && <button type="button" className="text-button"
+                aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+                {expanded ? 'Show fewer rules' : 'Show all ' + neighbors.length + ' related rules'}
+              </button>}
+            </section>}
           </article>}
         </>)}
     </section>

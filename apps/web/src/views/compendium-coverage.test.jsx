@@ -6,6 +6,24 @@ import { findCampaignRule, listCampaignRules } from '../../../../packages/compen
 import { prepareInventoryRow, restoreInventory } from '../character-inventory.js'
 import { EquipmentDetails } from './equipment-catalog.jsx'
 import { RuleDetails } from './rules-compendium.jsx'
+import { relatedRules } from '../../../../packages/compendium/related-rules.js'
+
+test('related rules are reversible and restricted to the published selection', () => {
+  const rules = listCampaignRules()
+  const links = relatedRules(rules)
+  for (const item of rules) {
+    const others = links.get(item.id)
+    expect(others.length, item.id).toBeGreaterThan(0)
+    expect(new Set(others).size).toBe(others.length)
+    expect(others).not.toContain(item)
+    for (const other of others) expect(links.get(other.id)).toContain(item)
+  }
+  expect(links.get('core.power.darkvision').map(r => r.id)).toContain('future.trait.mutation-darkvision')
+  expect(links.has('core.spell.darkvision')).toBe(false)
+  expect(links.get('past.rule.explorer-bonus-feat').map(r => r.id)).toEqual(['past.class.explorer'])
+  const subset = rules.filter(r => r.id === 'core.power.darkvision')
+  expect(relatedRules(subset).get('core.power.darkvision')).toEqual([])
+})
 
 test('renders each campaign rule with stable lookup, applicability and provenance', () => {
   const rules = listCampaignRules()
