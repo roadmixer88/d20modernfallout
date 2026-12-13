@@ -1,6 +1,7 @@
 import React, { useLayoutEffect, useRef, useState } from 'react'
 import { useCatalog } from '../catalog.js'
 import { CharacterHeader } from '../components/character-header.jsx'
+import { OptionDialog } from '../components/option-dialog.jsx'
 import { RollHistory } from '../components/rolls.jsx'
 import { rollDice } from '../../../../packages/rules/dice.js'
 import { addictionEvent, changeConditions, endDose, startWithdrawal, takeDose } from '../../../../packages/rules/chem-effects.js'
@@ -13,7 +14,7 @@ import { Combat } from '../views/combat.jsx'
 import { Gear } from '../views/gear.jsx'
 import { Overview } from '../views/overview.jsx'
 import { Progression } from '../views/progression.jsx'
-import { applyCharacterEdit, browserStorage, loadCharacter, refreshStoredGear, saveCharacter, savedCharacters } from '../character-storage.js'
+import { applyCharacterEdit, browserStorage, loadCharacter, refreshStoredGear, removeSavedCharacter, saveCharacter, savedCharacters } from '../character-storage.js'
 import { carriedWeight, combineDoses, linkEquipment, prepareInventoryRow, refreshCatalogGear } from '../character-inventory.js'
 import { fetchEquipmentCatalog } from '../equipment-catalog.js'
 import { equipmentLoadout, equipmentSelection } from '../equipment.js'
@@ -40,6 +41,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('all')
   const [creating, setCreating] = useState(false)
+  const [removing, setRemoving] = useState(false)
   const [creationStatus, setCreationStatus] = useState('')
   const [roster, setRoster] = useState(() => savedCharacters(storage))
   const [gearNotice, setGearNotice] = useState('')
@@ -255,6 +257,28 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     return saveCharacter(storage, updated)
   }
 
+  function finishRemoval(confirmed) {
+    setRemoving(false)
+    if (!confirmed) return
+    const result = removeSavedCharacter(storage, character.id, roster)
+    if (result.error) {
+      setCreationStatus(result.error)
+      return
+    }
+    setRoster(result.roster)
+    setCharacter(result.character)
+    setRolls(previous => {
+      const next = new Map(previous)
+      next.delete(character.id)
+      return next
+    })
+    setQuery('')
+    setFilter('all')
+    setGearNotice('')
+    setCreationStatus(`Removed ${character.name}. Now showing ${result.character.name}.`)
+    navigate('overview')
+  }
+
   if (creating) return <CharacterCreation onCancel={() => {
     setCreating(false)
     setCreationStatus('')
@@ -269,12 +293,17 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     navigate('overview')
   }} />
 
+  const names = roster.map(row => row.id === character.id ? character.name : row.name)
+  function rosterLabel(index) {
+    const name = names[index]
+    return names.indexOf(name) === names.lastIndexOf(name) ? name : `${name} (slot ${index + 1})`
+  }
+
   return (
     <div className="sheet" ref={sheet}>
-      <CharacterHeader character={character} onNavigate={navigate} onEdit={edit} />
+      <CharacterHeader key={character.id} character={character} onNavigate={navigate} onEdit={edit} />
       <div className="creation-entry">
         <button id="create-character" type="button" onClick={() => setCreating(true)}>Create character</button>
-        <a className="manual-link" href="/compendium/" target="_blank" rel="noopener">Rules compendium ↗</a>
         {roster.length > 1 && <label>Active character <select value={character.id ?? ''} onChange={event => {
           const next = roster.find(record => record.id === event.target.value)
           if (!next) return
@@ -285,8 +314,20 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
           setCreationStatus(saveCharacter(storage, next))
           navigate('overview')
         }}>
-          {roster.map(record => <option key={record.id} value={record.id}>{record.id === character.id ? character.name : record.name}</option>)}
+          {roster.map((record, index) => <option key={record.id} value={record.id}>{rosterLabel(index)}</option>)}
         </select></label>}
+        {character.created && <button type="button" aria-haspopup="dialog" className="remove-character"
+          onClick={() => setRemoving(true)}>Remove character</button>}
+        {removing && <OptionDialog title="Remove saved character?" onFinish={finishRemoval}>
+          {finish => <div className="remove-character-confirm">
+            <strong>{rosterLabel(roster.findIndex(row => row.id === character.id))}</strong>
+            <p>{[character.player && 'Player ' + character.player, 'Level ' + character.level,
+              character.classes.map(entry => entry.name).join(', '), character.species].filter(Boolean).join(' · ')}</p>
+            <p>Removing this character also deletes their gear, notes and saved conditions from this browser. This cannot be undone.</p>
+            {roster.length === 1 && <p>The sample character will open.</p>}
+            <button type="button" onClick={finish}>Permanently remove</button>
+          </div>}
+        </OptionDialog>}
         {creationStatus && <span className="status" role="status">{creationStatus}</span>}
       </div>
       <SectionNav active={location.section} onNavigate={navigate} />
@@ -296,7 +337,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
       <div className="sheet-content">
         <RollHistory character={character} entries={rolls.get(character.id) ?? []} onRoll={recordRoll} />
         <main>
-          <View character={character} onNavigate={navigate} onEdit={edit} onPreviewSearch={searchFromPreview}
+          <View key={character.id} character={character} onNavigate={navigate} onEdit={edit} onPreviewSearch={searchFromPreview}
             query={query} filter={filter} onSearch={setQuery} onFilter={setFilter} skillsLocation={location}
             loadCatalog={loadCatalog} onAddInventory={addInventory}
             onEditInventory={editInventory} onRemoveInventory={removeInventory} onLinkInventory={linkInventory}

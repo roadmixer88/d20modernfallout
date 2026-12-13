@@ -9,7 +9,10 @@ export function CharacterHeader({ character, onNavigate, onEdit }) {
   return (
     <header className="character-header">
       <div className="identity">
-        <p className="brand">d20 Modern Fallout</p>
+        <div className="sheet-brand">
+          <p className="brand">d20 Modern Fallout</p>
+          <a className="manual-link" href="/compendium/" target="_blank" rel="noopener">Rules compendium ↗</a>
+        </div>
         <h1>{name}</h1>
         {character.created
           ? <p className="sample-label">{[character.species, character.background, character.origin].filter(Boolean).join(' · ')}</p>

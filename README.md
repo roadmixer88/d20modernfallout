@@ -12,6 +12,12 @@ The application has no writable HTTP endpoints. The Node API accepts only `GET` 
 
 Only the GM publishes catalog changes through deployment. The CLI's `--append` and `--update` commands edit the local working copy. They never contact the server. Deploy the reviewed files and restart the API to make changes available to players.
 
+## Removing a saved character
+
+Select the character under **Active character** if you have multiple saves. Choose **Remove character**, check the name and player, then choose **Permanently remove**. This deletes that character's sheet from this browser, including gear, notes and conditions. Choose **Cancel** or press Escape to keep it.
+
+The next saved character opens, or the previous one if you removed the last entry in the list. When the roster is empty, the sample character opens with its own data intact.
+
 ## Quick Rolls and favorite skills
 
 On **Overview**, use **Attack** and **Damage** separately. Choose **Show all attacks** to see more than two. Search for a skill to roll it directly, or choose **View all skills** to continue the search on **Skills**.

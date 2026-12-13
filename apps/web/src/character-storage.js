@@ -49,17 +49,22 @@ export function applyCharacterEdit(character, key, rawValue) {
   return ''
 }
 
+function validCharacter(record) {
+  return record?.created === true && typeof record.id === 'string' && Array.isArray(record.abilities)
+    && Array.isArray(record.classes) && Array.isArray(record.inventory)
+}
+
+function normalizeOrigin(character) {
+  // Normalize only structured origin fields in older rosters, never player text.
+  if (character.background === 'Outsider') character.background = 'Wastelander'
+  if (character.startingGear?.packageName === 'Outsider') character.startingGear.packageName = 'Wastelander'
+  return character
+}
+
 function createdSave(storage) {
   try {
     const save = JSON.parse(storage?.getItem(createdKey) ?? 'null')
-    const characters = Array.isArray(save?.characters) ? save.characters.filter(record =>
-      record?.created === true && typeof record.id === 'string' && Array.isArray(record.abilities)
-      && Array.isArray(record.classes) && Array.isArray(record.inventory)) : []
-    // Normalize only structured origin fields in older rosters, never player text.
-    for (const character of characters) {
-      if (character.background === 'Outsider') character.background = 'Wastelander'
-      if (character.startingGear?.packageName === 'Outsider') character.startingGear.packageName = 'Wastelander'
-    }
+    const characters = Array.isArray(save?.characters) ? save.characters.filter(validCharacter).map(normalizeOrigin) : []
     return { activeId: save?.activeId, characters }
   } catch {
     return { characters: [] }
@@ -68,6 +73,29 @@ function createdSave(storage) {
 
 export function savedCharacters(storage) {
   return createdSave(storage).characters.map(restoreCreatedCharacter)
+}
+
+export function removeSavedCharacter(storage, id, roster) {
+  const index = roster.findIndex(record => record.created && record.id === id)
+  const conflict = { error: 'The saved roster changed. Reload the sheet and check the selected character before removing it.' }
+  if (index < 0 || roster.some((record, i) => i !== index && record.id === id)) return conflict
+  let remaining = roster.filter(record => record.id !== id)
+  const nextIndex = Math.min(index, remaining.length - 1)
+  if (storage) {
+    try {
+      // Read the latest records so deleting one sheet cannot overwrite changes to another.
+      const saved = JSON.parse(storage.getItem(createdKey) ?? 'null')
+      if (!Array.isArray(saved?.characters) || saved.characters.length !== roster.length ||
+        saved.characters.some((record, i) => !validCharacter(record) || record.id !== roster[i].id)) return conflict
+      saved.characters.splice(index, 1)
+      saved.activeId = saved.characters[nextIndex]?.id ?? null
+      remaining = saved.characters.map(normalizeOrigin).map(restoreCreatedCharacter)
+      storage.setItem(createdKey, JSON.stringify(saved))
+    } catch {
+      return { error: 'Could not remove the character. Check browser storage and try again.' }
+    }
+  }
+  return { roster: remaining, character: remaining[nextIndex] ?? loadSample(storage) }
 }
 
 // Apply only catalog changes to the latest stored rows. Saving each roster
@@ -100,8 +128,11 @@ function restoreCreatedCharacter(created) {
 
 export function loadCharacter(storage) {
   const { activeId, characters } = createdSave(storage)
-  const created = characters.find(record => record.id === activeId)
-  if (created) return restoreCreatedCharacter(created)
+  const created = characters.find(record => record.id === activeId) ?? characters[0]
+  return created ? restoreCreatedCharacter(created) : loadSample(storage)
+}
+
+function loadSample(storage) {
   const character = structuredClone(sampleCharacter)
   character.skillModifiers = {}
   let inventory
