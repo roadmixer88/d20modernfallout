@@ -7,7 +7,7 @@ import { characterSkills, skillAbilityChecks } from '../../../../packages/compen
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { getAbilityCheck } from '../../../../packages/rules/ability-check.js'
 import { armorSkillRules, skillTotals } from '../skill-totals.js'
-import { d20ConditionRows } from '../../../../packages/rules/conditions.js'
+import { abilityRollRows, conditionRows } from '../../../../packages/rules/conditions.js'
 import { checkModifier } from '../../../../packages/rules/dice.js'
 import './skills.css'
 
@@ -88,7 +88,7 @@ function AbilityChecks({ abilityChecks, character, activeArmor, onRoll }) {
       <h3 id="untrained-checks">Untrained ability checks</h3>
       {abilityChecks.map(({ id, name, ability, use, source }) => {
         const { modifier, rows } = getAbilityCheck(character, ability, activeArmor)
-        const effects = d20ConditionRows(character)
+        const effects = [...abilityRollRows(character, ability), ...conditionRows(character, ['untrained.' + id])]
         const total = modifier === null ? null : modifier + effects.reduce((sum, [, amount]) => sum + amount, 0)
         return (
           <Disclosure key={id} label={name} summary={`${ability} check · ${signedModifier(total)}`}

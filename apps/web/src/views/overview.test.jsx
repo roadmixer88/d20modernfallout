@@ -23,7 +23,7 @@ test('shows the applied HP delta at the level floor and reverses it once on expi
   expect(row.querySelector('strong').textContent).toBe('3')
   click(row)
   const details = document.getElementById(row.getAttribute('aria-controls'))
-  expect(details.textContent).toContain('Minimum of 3 HP after adjustments−2')
+  expect(details.textContent).toContain('Condition-adjusted Constitution−6Minimum of 3 HP after adjustments+4')
   expect(endDose(active, penalty)).toMatchObject({ hp: 2, conditions: [] })
   render(<Overview character={{ ...original, play: [['Max HP', 1]] }} />)
   expect(statRow(sheet, 'Max HP').querySelector('strong').textContent).toBe('3')

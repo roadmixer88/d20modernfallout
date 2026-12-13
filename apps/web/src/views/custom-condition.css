@@ -1,0 +1,42 @@
+.creation-option-dialog[open]:has(.custom-condition) {
+  height: auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+.custom-condition { overflow-y: auto; padding: 1rem; }
+.custom-condition label { min-width: 0; margin: 0; }
+.custom-condition > label + label { margin-top: .75rem; }
+.custom-condition :is(input, select, textarea) {
+  display: block;
+  margin-top: .25rem;
+  font-weight: 400;
+  width: 100%;
+}
+.custom-condition [aria-invalid] { border-color: var(--accent); }
+.custom-condition fieldset {
+  min-width: 0;
+  margin: 0 0 .75rem;
+  padding: .75rem;
+  border: 1px solid var(--border);
+  border-radius: .35rem;
+}
+.custom-condition legend { color: var(--accent); font-weight: 600; }
+.condition-modifier {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.75rem auto;
+  align-items: end;
+  gap: .5rem;
+}
+.condition-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  padding: .75rem 1rem;
+  border-top: 1px solid var(--border);
+}
+.condition-editor-actions [role="alert"] { margin: 0; flex: 1 1 14rem; }
+.condition-editor-actions button { margin-left: auto; color: var(--accent); }
+@media (max-width: 34rem) {
+  .condition-modifier { grid-template-columns: minmax(0, 1fr) auto; }
+  .condition-modifier label:first-child { grid-column: 1 / -1; }
+}

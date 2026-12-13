@@ -1,6 +1,7 @@
 import { maximumHp, maximumHpChange, savingThrow } from './character-totals.js'
 export { maximumHp } from './character-totals.js'
 import { applyDamage } from './damage.js'
+import { conditionTotal, manualRollModifiers } from './conditions.js'
 
 // Drugs in the Wasteland pp. 1–2, FALLOUT-01/06 and DRUGS-01–04.
 // Each event is resolved explicitly by the player at its in-game deadline.
@@ -13,7 +14,13 @@ const phases = ['withdrawal', 'addiction', 'recovery']
 
 export function changeConditions(character, conditions, hp = character.hp) {
   // Constitution changes grant or remove normal HP once, including on expiry.
-  return { conditions, hp: hp + maximumHpChange(character, { ...character, conditions }) }
+  const currentDelta = conditionTotal({ conditions }, 'stat.current-hp') - conditionTotal(character, 'stat.current-hp')
+  return { conditions, hp: hp + currentDelta + maximumHpChange(character, { ...character, conditions }) }
+}
+
+function effectRoll(character, roll, target, label, dice, minimum = 0) {
+  const modifiers = manualRollModifiers(character, ['roll.automatic', target])
+  return roll({ label, dice, ...modifiers, ...(modifiers.rows.length ? { minimum } : {}) })
 }
 
 function save(character, name, dc, reason, roll) {
@@ -46,7 +53,7 @@ export function startWithdrawal(character, profile, roll) {
   let durationMinutes = profile.withdrawalDurationMinutes
   let durationText = profile.withdrawalDuration
   if (profile.id === 'drugs.drug.radaway') {
-    durationMinutes = roll({ label: 'RadAway withdrawal hours', dice: '2d6', rows: [] }) * 60
+    durationMinutes = effectRoll(character, roll, 'roll.duration', 'RadAway withdrawal hours', '2d6', 1) * 60
     durationText = undefined
   }
   if (durationMinutes) durationMinutes = adverse(character, durationMinutes)
@@ -125,7 +132,7 @@ export function takeDose(character, profile, roll, recoveryId, herbal) {
   }
   if (profile.addictionChancePercent) {
     const chance = Math.min(100, profile.addictionChancePercent * (reliant(character) ? 2 : 1) * (resistant(character) ? 0.5 : 1))
-    const result = roll({ label: profile.name + ' addiction ≤ ' + chance + '%', dice: '1d100', rows: [] })
+    const result = effectRoll(character, roll, 'roll.addiction', profile.name + ' addiction ≤ ' + chance + '%', '1d100', 1)
     const existing = conditions.some(c => c.sourceId === profile.id && ['addiction', 'withdrawal'].includes(c.kind))
     if (existing || result <= chance) {
       conditions = conditions.filter(c => c.sourceId !== profile.id || !phases.includes(c.kind))
@@ -162,7 +169,8 @@ export function takeDose(character, profile, roll, recoveryId, herbal) {
     const temporary = effect.target === 'hp.temporary'
     const maximum = maximumHp({ ...character, conditions })
     const amount = effect.value?.op === 'roll'
-      ? roll({ label: profile.name + (temporary ? ' temporary HP' : ' healing'), dice: effect.value.args[0], rows: [] })
+      ? effectRoll(character, roll, temporary ? 'roll.temporary-hp' : 'roll.healing',
+        profile.name + (temporary ? ' temporary HP' : ' healing'), effect.value.args[0])
       : effect.value?.ref === 'hp.maximum' && maximum !== null ? maximum - state.hp : effect.value
     if (!Number.isSafeInteger(amount)) return { error: 'Could not calculate the dose effect.' }
     if (temporary) {
@@ -174,7 +182,7 @@ export function takeDose(character, profile, roll, recoveryId, herbal) {
       messages.push('Restored ' + healed + ' HP.')
       if (dose.save === 'healing') {
         dose.healed = healed
-        dose.durationMinutes = 60 * roll({ label: 'Ultra Stimpack delay in hours', dice: '1d6', rows: [] })
+        dose.durationMinutes = 60 * effectRoll(character, roll, 'roll.duration', 'Ultra Stimpack delay in hours', '1d6', 1)
         dose.description = 'Fortitude DC 15. Lose ' + healed + ' HP on failure or ' + Math.floor(healed / 2) + ' HP on success.'
       }
     }
@@ -189,14 +197,14 @@ export function endDose(character, ending, roll, armor) {
   const state = changeConditions(character, conditions)
   let loss = 0
   let message = ''
-  if (ending.loss) loss = roll({ label: ending.name + ' HP loss', dice: ending.loss, rows: [] })
+  if (ending.loss) loss = effectRoll(character, roll, 'roll.hp-loss', ending.name + ' HP loss', ending.loss)
   if (ending.save) {
     const expired = { ...character, ...state }
     const result = save(expired, 'Fortitude', 15, ending.name, roll)
     if (result.error) return result
     message = result.message
     if (ending.save === 'bleeding' && !result.passed) {
-      const damage = roll({ label: 'Mutie bleeding damage', dice: '2d6', rows: [] })
+      const damage = effectRoll(expired, roll, 'roll.hp-loss', 'Mutie bleeding damage', '2d6')
       return { ...applyDamage(expired, armor, damage, false), message: message + ' Rolled ' + damage + ' damage.' }
     }
     if (ending.save === 'healing') loss = result.passed ? Math.floor(ending.healed / 2) : ending.healed

@@ -1,4 +1,6 @@
 import React, { useState } from 'react'
+import { CustomCondition } from './custom-condition.jsx'
+import { conditionTargets, otherStats } from './condition-targets.js'
 import { Addiction } from './addiction.jsx'
 import { QuickSkills } from './skills.jsx'
 import { activeTemporaryPools, damageReduction } from '../../../../packages/rules/damage.js'
@@ -9,7 +11,7 @@ import { defenseTotal } from '../defense.js'
 import { QuickAttacks } from './combat.jsx'
 import { getAbilityCheck } from '../../../../packages/rules/ability-check.js'
 import { maximumHitPoints, saveAbilities, savingThrow } from '../../../../packages/rules/character-totals.js'
-import { conditionRows, d20ConditionRows, withdrawalSuppressed } from '../../../../packages/rules/conditions.js'
+import { abilityRollRows, conditionRows, d20ConditionRows, withdrawalSuppressed } from '../../../../packages/rules/conditions.js'
 import { checkModifier } from '../../../../packages/rules/dice.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { startingTraits } from '../../../../packages/compendium/character-creation.js'
@@ -63,9 +65,13 @@ function playTotal(character, stat, activeArmor) {
   if (label === 'Initiative') return initiativeTotal(character, stat, activeArmor)
   if (label === 'Max HP') {
     const { base, effective, adjustment, appliedDelta, floor } = maximumHitPoints(character)
-    const reason = adjustment === appliedDelta ? 'Condition-adjusted Constitution' : `Minimum of ${floor} HP after adjustments`
-    if (adjustment || appliedDelta) return [label, effective, [
-      ...(stat[2] ?? [['Recorded maximum', base]]), [reason, signedModifier(appliedDelta)],
+    const direct = conditionRows(character, ['stat.max-hp'])
+    const constitution = adjustment - sumRows(direct)
+    if (adjustment || appliedDelta || direct.length) return [label, effective, [
+      ...(stat[2] ?? [['Recorded maximum', base]]),
+      ...(constitution ? [['Condition-adjusted Constitution', signedModifier(constitution)]] : []),
+      ...direct.map(([source, amount]) => [source, signedModifier(amount)]),
+      ...(adjustment !== appliedDelta ? [[`Minimum of ${floor} HP after adjustments`, signedModifier(appliedDelta - adjustment)]] : []),
     ]]
   }
   if (label !== 'Speed') return stat
@@ -82,13 +88,27 @@ function playTotal(character, stat, activeArmor) {
   return details.length ? [label, `${Math.max(0, speed)} ft`, [['Base speed', value], ...details]] : stat
 }
 
-function Conditions({ character, onDismiss, onEvent }) {
+function Conditions({ character, equipment, onSave, onDismiss, onEvent }) {
   const [message, setMessage] = useState('')
   const pools = activeTemporaryPools(character)
   const suppressed = withdrawalSuppressed(character)
   const conditions = character.conditions ?? []
+  const targets = onSave ? conditionTargets(character, equipment) : []
+  const labels = new Map(targets.map(({ target, label }) => [target, label]))
+
+  function saveDraft(draft, id) {
+    const effects = draft.effects.map(effect => ({ ...effect, label: labels.get(effect.target)
+      ?? conditions.find(row => row.id === id)?.effects.find(row => row.target === effect.target)?.label }))
+    const result = onSave({ ...draft, effects }, id)
+    if (result.ok) setMessage(result.message || draft.name + (id ? ' updated.' : ' added.'))
+    return result
+  }
+
   return <section className="panel conditions" aria-labelledby="conditions-heading">
-    <h3 id="conditions-heading">Conditions</h3>
+    <div className="conditions-heading">
+      <h3 id="conditions-heading">Conditions</h3>
+      {onSave && <CustomCondition targets={targets} onSave={draft => saveDraft(draft)} />}
+    </div>
     {conditions.some(condition => condition.durationMinutes != null || condition.durationText) &&
       <p>Resolve each dose when its in-game duration ends. Doses appear in the order taken.</p>}
     {message && <p role="status">{message}</p>}
@@ -102,14 +122,25 @@ function Conditions({ character, onDismiss, onEvent }) {
         const action = loss ? 'Resolve delayed loss' : save ? 'End and roll save' : crash ? 'End dose' : 'Dismiss'
         const duration = durationText ?? (durationMinutes == null ? null : `${durationMinutes} min`)
         const showDuration = duration && !description?.toLowerCase().includes(duration.toLowerCase())
+        const custom = kind === 'custom'
+        const unavailable = custom ? condition.effects.filter(effect => !labels.has(effect.target)).map(effect => ({
+          group: 'Unavailable', target: effect.target, label: effect.label ?? effect.target,
+        })) : []
         return <li className="condition-chip" key={id}>
           <div><strong>{name}</strong>{suffix}{kind === 'withdrawal' && suppressed && <span> · Suppressed</span>}
             {description && <p>{description}</p>}
+            {custom && condition.effects.length > 0 && <ul className="condition-effects">
+              {condition.effects.map(({ target, value, label }) => <li key={target}>
+                {labels.get(target) ?? (label ?? target) + ' (unavailable)'} <strong>{signedModifier(value)}</strong>
+              </li>)}
+            </ul>}
             {showDuration && <small>Duration {duration}</small>}
             {temporaryHp != null && <p>{temporaryHp} temporary HP remaining.{!pools.includes(condition) && ' Overlaps a stronger or equal dose.'}</p>}
             {['addiction', 'recovery'].includes(kind) && <Addiction condition={condition} onEvent={onEvent} />}
             {crash && <p>When this ends, remove its remaining temporary HP and start the crash. {crash.description}</p>}
           </div>
+          {custom && onSave && <CustomCondition condition={condition} suffix={suffix} targets={[...targets, ...unavailable]}
+            onSave={draft => saveDraft(draft, id)} />}
           {onDismiss && !ongoing && !['addiction', 'recovery', 'radiation'].includes(kind) && <button type="button"
             onClick={() => setMessage(onDismiss(id)?.message || '')}
             aria-label={(crash ? `End dose of ${name}` : action + ' ' + name) + suffix}>
@@ -122,10 +153,19 @@ function Conditions({ character, onDismiss, onEvent }) {
 }
 
 export function Overview({ character, onNavigate, onEdit, onPreviewSearch, onRoll, activeArmor, equipment,
-  favoriteSkills, onToggleFavorite, onDismissCondition, onAddictionEvent, onUpdateTemporaryHp }) {
+  favoriteSkills, onToggleFavorite, onSaveCondition, onDismissCondition, onAddictionEvent, onUpdateTemporaryHp }) {
   const physicalReduction = damageReduction(character, activeArmor, true)
   const saves = character.saves.filter(([name]) => Object.hasOwn(saveAbilities, name))
   const otherTotals = character.saves.filter(([name]) => !Object.hasOwn(saveAbilities, name))
+
+  function adjustedTotal(stat) {
+    const [label, recorded] = stat
+    const base = checkModifier(recorded)
+    const rows = conditionRows(character, [otherStats[label]])
+    if (!rows.length || base === null) return stat
+    return [label, signedModifier(base + sumRows(rows)), [['Recorded ' + label, recorded],
+      ...rows.map(([source, amount]) => [source, signedModifier(amount)])]]
+  }
 
   return (
     <div className="overview-grid">
@@ -169,7 +209,7 @@ export function Overview({ character, onNavigate, onEdit, onPreviewSearch, onRol
           {character.abilities.map(({ key, name, score, mod }) => {
             const temporary = character.temporary?.[key]
             const { modifier, rows, effectiveScore } = getAbilityCheck(character, key, activeArmor)
-            const effects = d20ConditionRows(character)
+            const effects = abilityRollRows(character, key)
             const total = modifier === null ? null : modifier + sumRows(effects)
             const summary = `${effectiveScore ?? score} (${modifier == null ? mod : signedModifier(modifier)})`
             const details = [['Base score', score], ...(temporary == null ? [] : [['Temporary score', temporary]]),
@@ -178,7 +218,9 @@ export function Overview({ character, onNavigate, onEdit, onPreviewSearch, onRol
             ])]
             return (
               <OverviewRow key={key} stat={[`${name} (${key})`, summary, details]}
-                actions={onRoll && <RollButton onRoll={onRoll} label={name} modifier={total} rows={[...rows, ...effects]} />}>
+                actions={onRoll && <RollButton onRoll={onRoll} label={name} modifier={total} rows={[...rows, ...effects]}>
+                  {total !== modifier ? `Roll ${signedModifier(total)}` : 'Roll'}
+                </RollButton>}>
                 <EditField field={`temporary-${key}`} label={`Temporary ${name} score`}
                   value={temporary} type="number" onEdit={onEdit} />
               </OverviewRow>
@@ -191,10 +233,10 @@ export function Overview({ character, onNavigate, onEdit, onPreviewSearch, onRol
         ))}</div>
         {otherTotals.length > 0 && <>
           <h3>Other totals</h3>
-          <div className="overview-rows">{otherTotals.map(stat => <OverviewRow key={stat[0]} stat={stat} />)}</div>
+          <div className="overview-rows">{otherTotals.map(stat => <OverviewRow key={stat[0]} stat={adjustedTotal(stat)} />)}</div>
         </>}
       </section>
-      <Conditions key={character.id} character={character} onDismiss={onDismissCondition} onEvent={onAddictionEvent} />
+      <Conditions key={character.id} character={character} equipment={equipment} onSave={onSaveCondition} onDismiss={onDismissCondition} onEvent={onAddictionEvent} />
     </div>
   )
 }

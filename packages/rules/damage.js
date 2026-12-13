@@ -1,3 +1,5 @@
+import { conditionTotal } from './conditions.js'
+
 // Drugs in the Wasteland, PDF pp. 1–2 (DRUGS-04) and approved Med-X.
 // Select a single reduction per hit. Internal HP damage bypasses armor.
 export function damageReduction(character, activeArmor, physical) {
@@ -17,7 +19,7 @@ export function damageReduction(character, activeArmor, physical) {
       }
     }
   }
-  return reduction
+  return Math.max(0, reduction + conditionTotal(character, 'stat.damage-reduction'))
 }
 
 function voodoo(dose) {

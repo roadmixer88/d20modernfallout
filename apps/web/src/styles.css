@@ -71,9 +71,16 @@ h3 { margin: 1.4rem 0 .6rem; }
 .overview-row-detail .breakdown div { grid-template-columns: minmax(0, 1fr) fit-content(42%); }
 .overview-row-detail .breakdown dd { text-align: right; }
 .overview-grid > .conditions { grid-column: 1 / -1; }
-.overview-grid > .conditions h3 { margin-top: 0; }
+.conditions-heading { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; justify-content: space-between; }
+.conditions-heading h3 { margin: 0; }
+.conditions-heading button { color: var(--accent); }
+.condition-chip > div:first-child { flex: 1 1 14rem; min-width: 0; }
+.condition-chip > div:first-child > p { white-space: pre-wrap; }
+.condition-effects { display: flex; gap: .4rem; flex-wrap: wrap; padding: 0; list-style: none; margin-top: .5rem; }
+.condition-effects li { padding: .25rem .45rem; border-radius: .3rem; background: #181b14; }
+.condition-effects strong { color: var(--accent); }
 .condition-list { display: grid; gap: .45rem; padding: 0; list-style: none; }
-.condition-chip { display: flex; align-items: start; justify-content: space-between; gap: .5rem; padding: .55rem; border: 1px solid var(--border); border-radius: .45rem; overflow-wrap: anywhere; }
+.condition-chip { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: .5rem; padding: .55rem; border: 1px solid var(--border); border-radius: .45rem; overflow-wrap: anywhere; }
 .condition-chip p { margin: .25rem 0; }
 .condition-chip small { color: var(--muted); }
 .stats, .abilities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; align-items: start; }

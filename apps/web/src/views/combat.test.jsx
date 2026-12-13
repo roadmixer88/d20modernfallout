@@ -6,7 +6,37 @@ import { click, render } from '../test-dom.js'
 import { restoreInventory } from '../character-inventory.js'
 import { sampleCharacter } from '../sample.js'
 import { equipmentLoadout } from '../equipment.js'
-import { Combat, QuickAttacks } from './combat.jsx'
+import { Combat, QuickAttacks, combatConditionTargets } from './combat.jsx'
+
+test('custom conditions apply general, type and individual modifiers to the matching rolls only', () => {
+  const options = combatConditionTargets(sampleCharacter)
+  const targetFor = label => options.find(option => option.label === label).target
+  const effects = [
+    ['stat.base-attack', 1], [targetFor('Melee attacks'), -2], [targetFor('Club attack'), -1],
+    [targetFor('Club damage'), 2], [targetFor('Melee damage'), -1], [targetFor('Ranged damage'), 3],
+  ].map(([target, value]) => ({ op: 'add', target, value }))
+  const character = { ...sampleCharacter, conditions: [{ name: 'Crosswind', kind: 'custom', effects }] }
+  const onRoll = vi.fn()
+  const sheet = render(<QuickAttacks character={character} onRoll={onRoll} />)
+  const roll = label => click(sheet.querySelector(`[aria-label="Roll ${label}"]`))
+  expect(sheet.querySelector('[aria-label="Roll Club attack"]').textContent).toBe('Attack +2')
+  expect(sheet.querySelector('[aria-label="Roll Club damage"]').textContent).toBe('Damage 1d6+3')
+  roll('Club attack')
+  roll('Club damage')
+  render(<Combat character={character} onRoll={onRoll} />)
+  expect(sheet.querySelector('#equipment-club summary').textContent).toContain('+2 attack · Damage 1d6+3')
+  roll('Club attack')
+  roll('Club damage')
+  roll('Melee attack')
+  roll('Ranged attack')
+  expect(onRoll.mock.calls.map(([check]) => check.modifier)).toEqual([2, 3, 2, 3, 3, 5])
+  expect(onRoll.mock.calls[0][0].rows.slice(-3)).toEqual([['Crosswind', 1], ['Crosswind', -2], ['Crosswind', -1]])
+  const unequipped = { ...character, equipped: { weaponIds: [], armorId: null } }
+  expect(combatConditionTargets(unequipped)).toEqual(options)
+  render(<QuickAttacks character={unequipped} onRoll={onRoll} />)
+  roll('Melee attack')
+  expect(onRoll).toHaveBeenLastCalledWith(expect.objectContaining({ modifier: 3 }))
+})
 
 test('Quick Rolls previews live formulas and sends the same rolls as Combat', () => {
   const character = { ...sampleCharacter, temporary: { STR: 16 } }
@@ -127,4 +157,15 @@ test('applies the equipped powered armor attack and ability penalties and clears
   render(<Combat character={{ ...character, equipped: { weaponIds: [], armorId: null } }} onRoll={onRoll} />)
   click(sheet.querySelector('[aria-label="Roll Ranged attack"]'))
   expect(onRoll).toHaveBeenLastCalledWith(expect.objectContaining({ modifier: 4 }))
+})
+
+test('custom d20 modifiers apply once to d20 damage without affecting other dice', () => {
+  const character = { ...sampleCharacter, attacks: [...sampleCharacter.attacks,
+    { id: 'special', name: 'Special', attackType: 'Melee', damage: '1d20' }],
+    conditions: [{ name: 'Fog', kind: 'custom', effects: [
+      { op: 'add', target: 'roll.d20', value: -2 }, { op: 'add', target: 'roll.all', value: 1 },
+    ] }] }
+  const sheet = render(<QuickAttacks character={character} onRoll={vi.fn()} />)
+  expect(sheet.querySelector('[aria-label="Roll Special damage"]').textContent).toBe('Damage 1d20−1')
+  expect(sheet.querySelector('[aria-label="Roll Club damage"]').textContent).toBe('Damage 1d6+3')
 })

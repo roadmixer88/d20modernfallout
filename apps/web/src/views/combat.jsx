@@ -15,7 +15,10 @@ import './quick-attacks.css'
 const abilityForAttack = { Melee: 'STR', Ranged: 'DEX', Grapple: 'STR' }
 const sizes = ['tiny', 'small', 'medium', 'large', 'huge']
 
-function attackCheck(character, species, activeArmor, type, recorded, recordedRows) {
+const typeTarget = (roll, type) => `${roll}.${type.toLowerCase()}.roll`
+const namedTarget = (roll, id) => `${roll}.named.${id}.roll`
+
+function attackCheck(character, species, activeArmor, type, recorded, recordedRows, attackId) {
   const stat = character.combat.find(([label]) => label === type)
   const base = checkModifier(recorded ?? stat?.[1])
   if (base === null) return { modifier: null, rows: [] }
@@ -34,20 +37,23 @@ function attackCheck(character, species, activeArmor, type, recorded, recordedRo
   rows.push(...ability.rows.slice(1))
   const armorPenalty = activeArmor?.attackPenalty ?? 0
   if (armorPenalty) rows.push([`Armor attack penalty (${activeArmor.name})`, armorPenalty])
-  const conditions = d20ConditionRows(character, ['attack.roll'])
+  const targets = ['stat.base-attack', 'attack.roll']
+  if (type) targets.push(typeTarget('attack', type))
+  if (attackId) targets.push(namedTarget('attack', attackId))
+  const conditions = d20ConditionRows(character, targets)
   rows.push(...conditions)
   return { modifier: base + (ability.adjustment ?? 0) + armorPenalty + conditions.reduce((sum, [, amount]) => sum + amount, 0), rows }
 }
 
 function liveCombatStat(stat, attack) {
   return attack.modifier !== checkModifier(stat[1])
-    ? [stat[0], signedModifier(attack.modifier), attack.rows.map(([label, value]) => [label, signedModifier(checkModifier(value))])]
+    ? [stat[0], signedModifier(attack.modifier), attack.rows.map(([label, value], index) => [label, signedModifier(checkModifier(value)), index])]
     : stat
 }
 
 function inventoryAttacks(weapons, species) {
   if (species?.weaponsAllowed === false) return []
-  return weapons.filter(entry => entry.equipped).map(({ item, profile, legacyId }) => {
+  return weapons.map(({ item, profile, legacyId }) => {
     const { attackType = 'Ranged', damage, damageType, proficiency, critical, size } = profile
     const weaponSize = sizes.indexOf(size?.toLowerCase())
     const characterSize = sizes.indexOf(species?.size ?? 'medium')
@@ -78,7 +84,7 @@ function naturalAttacks(species) {
   }))
 }
 
-function damageCheck(character, activeArmor, weapon, type) {
+function damageCheck(character, activeArmor, weapon, type, damage) {
   const ability = weapon.damageAbility && getAbilityCheck(character, weapon.damageAbility, activeArmor)
   const legacyStrength = !weapon.damage && type === 'Melee' ? getAbilityCheck(character, 'STR', activeArmor) : undefined
   const rows = ability ? [...ability.rows] : legacyStrength?.rows.slice(1) ?? []
@@ -92,7 +98,13 @@ function damageCheck(character, activeArmor, weapon, type) {
     rows.push(['Heavy Handed', 2])
     if (modifier !== null) modifier += 2
   }
-  const conditions = conditionRows(character, ['roll.all', 'damage.roll'])
+  const targets = ['roll.all', 'damage.roll', namedTarget('damage', weapon.id)]
+  if (type) targets.push(typeTarget('damage', type))
+  const conditions = conditionRows(character, targets)
+  if (diceFormula(damage)?.sides === 20) {
+    const custom = character.conditions?.filter(condition => condition.kind === 'custom')
+    conditions.push(...conditionRows({ conditions: custom }, ['roll.d20']))
+  }
   rows.push(...conditions)
   if (modifier !== null) modifier += conditions.reduce((sum, [, amount]) => sum + amount, 0)
   return { modifier, rows }
@@ -111,27 +123,49 @@ function weaponRolls(character, species, activeArmor, weapon, onRoll, showTotals
   const summary = weapon.summary ?? ''
   const attackBonus = weapon.attackModifier ?? summary.match(/([+−-]?\d+)\s+attack\b/i)?.[1]
   const damage = weapon.damage ?? summary.match(/(\d*d\d+(?:\s*[+−-]\s*\d+)?)\s+damage\b/i)?.[1]
-  const attack = attackCheck(character, species, activeArmor, type, attackBonus, weapon.attackRows)
+  const attack = attackCheck(character, species, activeArmor, type, attackBonus, weapon.attackRows, weapon.id)
   if (weapon.proficiency && character.created && !character.feats?.some(feat => feat.name === weapon.proficiency)) {
     attack.rows.push(['Weapon nonproficiency', -4])
     if (attack.modifier !== null) attack.modifier -= 4
   }
-  const damageRoll = damageCheck(character, activeArmor, weapon, type)
-  return <>
+  const damageRoll = damageCheck(character, activeArmor, weapon, type, damage)
+  const attackTotal = signedModifier(attack.modifier)
+  const damageTotal = damageFormula(damage, damageRoll.modifier)
+  const actions = onRoll && <>
     <RollButton onRoll={onRoll} label={`${weapon.name} attack`} {...attack}>
-      {showTotals ? `Attack ${signedModifier(attack.modifier)}` : 'Attack'}
+      {showTotals ? `Attack ${attackTotal}` : 'Attack'}
     </RollButton>
     <RollButton onRoll={onRoll} label={`${weapon.name} damage`} dice={damage ?? null}
       {...damageRoll} minimum={1}>
-      {showTotals ? `Damage ${damageFormula(damage, damageRoll.modifier)}` : 'Damage'}
+      {showTotals ? `Damage ${damageTotal}` : 'Damage'}
     </RollButton>
   </>
+  const critical = summary.split(' · ').find(part => part.includes('critical'))
+  return { actions, summary: [`${attackTotal} attack`, `Damage ${damageTotal}`, critical].filter(Boolean).join(' · ') }
 }
 
-function namedAttacks(character, species, weapons) {
+function namedAttacks(character, species, weapons, includeUnequipped = false) {
   const linkedIds = new Set(weapons.flatMap(({ item, profile }) => [item.equipment, profile.id]).filter(Boolean))
   const standalone = character.attacks.filter(attack => !linkedIds.has(attack.id) && !attack.inventoryId && !attack.catalogId)
-  return [...standalone, ...naturalAttacks(species), ...inventoryAttacks(weapons, species)]
+  const selected = includeUnequipped ? weapons : weapons.filter(entry => entry.equipped)
+  return [...standalone, ...naturalAttacks(species), ...inventoryAttacks(selected, species)]
+}
+
+export function combatConditionTargets(character, equipment = equipmentLoadout(character)) {
+  const species = startingSpecies.find(species => species.name === character.species)
+  // Retain options for owned items even while unequipped. Rolls still use only the active loadout.
+  const attacks = namedAttacks(character, species, equipment.weapons, true)
+  const targets = character.combat.flatMap(([type]) => [
+    { group: 'Combat', label: `${type} attacks`, target: typeTarget('attack', type) },
+    ...(type === 'Grapple' ? [] : [{ group: 'Combat', label: `${type} damage`, target: typeTarget('damage', type) }]),
+  ])
+  for (const { id, name } of attacks) {
+    const label = attacks.some(other => other.name === name && other.id !== id) ? `${name} (${id})` : name
+    for (const roll of ['attack', 'damage']) {
+      targets.push({ group: 'Individual attacks', label: `${label} ${roll}`, target: namedTarget(roll, id) })
+    }
+  }
+  return targets
 }
 
 export function QuickAttacks({ character, equipment, onRoll, onNavigate }) {
@@ -153,7 +187,7 @@ export function QuickAttacks({ character, equipment, onRoll, onNavigate }) {
     {(expanded ? attacks : attacks.slice(0, 2)).map(weapon => (
       <div className="quick-attack" key={weapon.id}>
         <strong>{weapon.name}</strong>
-        <div className="quick-attack-actions">{weaponRolls(character, species, activeArmor, weapon, onRoll, true)}</div>
+        <div className="quick-attack-actions">{weaponRolls(character, species, activeArmor, weapon, onRoll, true).actions}</div>
       </div>
     ))}
     {attacks.length > 2 && (
@@ -214,8 +248,8 @@ export function Combat({ character, onRoll, loadCatalog, equipment, onDamageChan
       })}</div>
       <h3 id="attacks" tabIndex={-1}>Attacks and weapons</h3>
       {attacks.length ? attacks.map(weapon => (
-        <Disclosure key={weapon.id} id={`equipment-${weapon.id}`} label={weapon.name} summary={weapon.summary}
-          actions={onRoll && weaponRolls(character, species, activeArmor, weapon, onRoll)}>
+        <Disclosure key={weapon.id} id={`equipment-${weapon.id}`} label={weapon.name}
+          {...weaponRolls(character, species, activeArmor, weapon, onRoll)}>
           <Breakdown rows={weapon.details ?? []} source={weapon.source} />
         </Disclosure>
       )) : <p>None recorded.</p>}

@@ -19,7 +19,7 @@ export function getAbilityCheck(character, key, activeArmor) {
   if (base !== null && temporaryModifier !== base) rows.push([`Temporary ${name} score`, temporaryModifier - base])
   if (armorAdjustment) rows.push([`${activeArmor.name} (${name} score)`, armorAdjustment])
   let effectiveScore = Number.isSafeInteger(score) ? score + scoreAdjustment : null
-  const scoreEffects = conditionRows(character, [`ability.${name.toLowerCase()}.score`])
+  const scoreEffects = conditionRows(character, ['ability.all.score', `ability.${name.toLowerCase()}.score`])
   let conditionAdjustment = 0
   if (effectiveScore !== null) {
     for (const [source, amount] of scoreEffects) {

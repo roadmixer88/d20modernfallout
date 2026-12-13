@@ -18,6 +18,14 @@ On **Overview**, use **Attack** and **Damage** separately. Choose **Show all att
 
 Star a skill on either page to save it for the active character in this browser. Overview shows the first four available favorites in the order you starred them. With no favorites, it suggests four checks by rank. Clear the search to return to your shortcuts. On **Skills**, choose the **Favorites** filter to see every starred skill, or expand a skill to inspect its total and edit modifiers.
 
+## Custom conditions
+
+On **Overview**, open **Conditions** and choose **+ Add condition**. Give it a name, enter an optional description and use **Add modifier** for each adjustment. For example, Heavy fog might give Spot −2 and Speed −5 ft. Leave the modifiers empty to track a reminder.
+
+Matching modifiers add together. **All rolls** includes custom dice and automatic rolls such as healing and duration. Use **All d20 rolls** or a narrower target to limit the effect. A score adjustment affects related totals, while an ability check adjustment applies only to the check. Adjusting maximum HP also changes current HP by the applied difference.
+
+Conditions stay with the active character in this browser until dismissed. Choose **Edit** to change one. **Dismiss** reverses its adjustments while preserving resources spent and previous roll results.
+
 ## Sharing custom gear
 
 On **Gear**, use **+** beside Weapons or Armor. Start with a blank item, copy an equippable catalog template, or choose **Import JSON**. Review the fields and add the item. Expand a custom item to edit it or choose **Export JSON**.

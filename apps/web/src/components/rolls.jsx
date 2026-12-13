@@ -1,6 +1,7 @@
 import React, { useId, useState } from 'react'
 import { checkModifier, diceFormula } from '../../../../packages/rules/dice.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
+import { manualRollModifiers } from '../../../../packages/rules/conditions.js'
 import { Breakdown } from './totals.jsx'
 import { Disclosure } from './disclosure.jsx'
 
@@ -24,7 +25,7 @@ function RollEntry({ entry }) {
     ...(rows.length ? rows.map(([name, value], index) => [
       name, typeof value === 'number' ? signedModifier(value) : value, `modifier-${index}`,
     ]) : roll.bonus ? [['Modifier', signedModifier(roll.bonus), 'modifier']] : []),
-    ...(minimum != null && roll.total < minimum ? [['Minimum damage', minimum, 'minimum']] : []),
+    ...(minimum != null && roll.total < minimum ? [['Minimum result', minimum, 'minimum']] : []),
   ]
   return (
     <li className="roll-entry">
@@ -41,7 +42,7 @@ function RollEntry({ entry }) {
   )
 }
 
-function GeneralRoller({ onRoll }) {
+function GeneralRoller({ character, onRoll }) {
   const [expression, setExpression] = useState('1d20')
   const [error, setError] = useState('')
   const hint = useId()
@@ -54,7 +55,9 @@ function GeneralRoller({ onRoll }) {
     }
     setError('')
     const dice = expression.replace(/\s/g, '').toLowerCase()
-    onRoll({ label: dice, dice, rows: [] })
+    const { sides } = diceFormula(dice)
+    const targets = sides === 20 ? ['roll.custom', 'roll.d20'] : ['roll.custom']
+    onRoll({ label: dice, dice, ...manualRollModifiers(character, targets) })
   }
 
   return (
@@ -71,7 +74,7 @@ function GeneralRoller({ onRoll }) {
   )
 }
 
-export function RollHistory({ entries, onRoll }) {
+export function RollHistory({ character = {}, entries, onRoll }) {
   const latest = entries[0]
   const [expanded, setExpanded] = useState(() => !globalThis.matchMedia?.('(max-width: 54rem)').matches)
   const body = useId()
@@ -89,7 +92,7 @@ export function RollHistory({ entries, onRoll }) {
       <div id={body} hidden={!expanded}>
         {onRoll && (
           <Disclosure label="Custom roll">
-            <GeneralRoller onRoll={onRoll} />
+            <GeneralRoller character={character} onRoll={onRoll} />
           </Disclosure>
         )}
         {latest ? (

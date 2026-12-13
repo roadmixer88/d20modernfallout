@@ -5,6 +5,7 @@ import { RollHistory } from '../components/rolls.jsx'
 import { rollDice } from '../../../../packages/rules/dice.js'
 import { addictionEvent, changeConditions, endDose, startWithdrawal, takeDose } from '../../../../packages/rules/chem-effects.js'
 import { maximumHpChange } from '../../../../packages/rules/character-totals.js'
+import { conditionTotal } from '../../../../packages/rules/conditions.js'
 import { spendTemporaryHp } from '../../../../packages/rules/damage.js'
 import { SectionNav } from '../components/section-nav.jsx'
 import { Campaign } from '../views/campaign.jsx'
@@ -131,14 +132,29 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
   function saveEffect({ conditions, hp, message, error }) {
     if (error) return { ok: false, message: error }
     if (!conditions) return { ok: true, message }
-    const updated = { ...character, conditions, hp }
+    const actionPoints = character.actionPoints + (conditionTotal({ conditions }, 'stat.action-points')
+      - conditionTotal(character, 'stat.action-points'))
+    if (!Number.isSafeInteger(hp) || !Number.isSafeInteger(actionPoints)) {
+      return { ok: false, message: 'Use smaller adjustments for HP and Action Points.' }
+    }
+    const updated = { ...character, conditions, hp, actionPoints }
     setCharacter(updated)
     const status = saveCharacter(storage, updated)
     return { ok: true, message: status === 'Saved.' ? message : status }
   }
 
+  function saveCustomCondition(draft, id) {
+    const current = character.conditions ?? []
+    const custom = { ...draft, kind: 'custom', id: id ?? crypto.randomUUID() }
+    const conditions = id ? current.map(row => row.id === id ? custom : row) : [...current, custom]
+    return saveEffect(changeConditions(character, conditions))
+  }
+
   function dismissCondition(id) {
     const ending = character.conditions.find(c => c.id === id)
+    if (ending.kind === 'custom') {
+      return saveEffect(changeConditions(character, character.conditions.filter(row => row !== ending)))
+    }
     return saveEffect(endDose(character, ending, recordRoll, equipment.activeArmor))
   }
 
@@ -276,7 +292,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
         <button type="button" onClick={() => setGearNotice('')}>Dismiss</button>
       </p>}
       <div className="sheet-content">
-        <RollHistory entries={rolls.get(character.id) ?? []} onRoll={recordRoll} />
+        <RollHistory character={character} entries={rolls.get(character.id) ?? []} onRoll={recordRoll} />
         <main>
           <View character={character} onNavigate={navigate} onEdit={edit} onPreviewSearch={searchFromPreview}
             query={query} filter={filter} onSearch={setQuery} onFilter={setFilter} skillsLocation={location}
@@ -287,6 +303,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
             equipment={{ ...equipment, catalog }} activeArmor={equipment.activeArmor} onToggleEquipment={toggleEquipment}
             consumables={consumables} onUseConsumable={useConsumable} onAddWithdrawal={addWithdrawal} onDismissCondition={dismissCondition}
             onDamageChange={(conditions, hp) => saveEffect(changeConditions(character, conditions, hp))}
+            onSaveCondition={saveCustomCondition}
             onAddictionEvent={handleAddiction} onUpdateTemporaryHp={updateTemporaryHp} onRoll={recordRoll} />
         </main>
       </div>

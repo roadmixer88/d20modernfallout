@@ -77,3 +77,19 @@ export function conditionRows(character, targets, scopeMatches) {
 export function d20ConditionRows(character, targets = [], scopeMatches) {
   return conditionRows(character, ['roll.all', 'roll.d20', ...targets], scopeMatches)
 }
+
+export function conditionTotal(character, target) {
+  return conditionRows(character, [target]).reduce((sum, [, amount]) => sum + amount, 0)
+}
+
+export function abilityRollRows(character, key) {
+  return d20ConditionRows(character, ['ability.check', 'ability.' + key + '.check'])
+}
+
+// Manual conditions can also affect free-form dice and non-check rolls.
+// Published effects retain their existing scopes on character checks and damage.
+export function manualRollModifiers(character, targets) {
+  const conditions = character.conditions?.filter(condition => condition.kind === 'custom')
+  const rows = conditionRows({ conditions }, ['roll.all', ...targets])
+  return rows.length ? { rows, modifier: rows.reduce((sum, [, amount]) => sum + amount, 0) } : { rows }
+}

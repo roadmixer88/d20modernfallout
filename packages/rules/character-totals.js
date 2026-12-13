@@ -1,5 +1,5 @@
 import { conditionHitPointAdjustment, getAbilityCheck } from './ability-check.js'
-import { d20ConditionRows } from './conditions.js'
+import { conditionTotal, d20ConditionRows } from './conditions.js'
 import { checkModifier } from './dice.js'
 
 // Core PDF pp. 40–41, 143, 216. Retain the sheet's one-HP-per-level
@@ -7,7 +7,7 @@ import { checkModifier } from './dice.js'
 export function maximumHitPoints(character) {
   const base = checkModifier(character.play?.find(([label]) => label === 'Max HP')?.[1])
   if (base === null) return { base, effective: null, appliedDelta: null }
-  const adjustment = conditionHitPointAdjustment(character)
+  const adjustment = conditionHitPointAdjustment(character) + conditionTotal(character, 'stat.max-hp')
   const floor = character.level ?? 1
   const effective = Math.max(floor, base + adjustment)
   return { base, effective, appliedDelta: effective - base, adjustment, floor }
@@ -43,7 +43,7 @@ export function savingThrow(character, name, { activeArmor, radiation = false } 
 
   const targets = ['save.' + name.toLowerCase(), 'save.all']
   const againstRadiation = radiation && name === 'Fortitude'
-  if (againstRadiation) targets.push('save.fortitude.bonusFromRadX')
+  if (againstRadiation) targets.push('save.fortitude.bonusFromRadX', 'save.radiation')
   // Apply context before stacking. FALLOUT-23 caps Rad-X within conditionEffects.
   rows.push(...d20ConditionRows(character, targets, scope => againstRadiation && scope.against === 'radiation'))
   return { modifier: sum(rows), rows }
