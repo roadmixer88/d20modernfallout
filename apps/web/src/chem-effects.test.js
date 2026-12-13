@@ -1,12 +1,33 @@
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import { sampleCharacter } from './sample.js'
 import { inventoryProfiles } from '../../../packages/compendium/inventory-profiles.js'
-import { endDose, startWithdrawal, takeDose } from '../../../packages/rules/chem-effects.js'
+import { addictionEvent, changeConditions, endDose, startWithdrawal, takeDose } from '../../../packages/rules/chem-effects.js'
+import { maximumHp, savingThrow } from '../../../packages/rules/character-totals.js'
 import { getAbilityCheck } from '../../../packages/rules/ability-check.js'
 
 const profiles = inventoryProfiles()
 const profile = name => profiles.find(item => item.name === name)
 const withTrait = name => ({ ...sampleCharacter, specialAbilities: [{ name }] })
+
+test('missing maximum preserves current HP and prevents uncapped healing before any roll', () => {
+  const character = { ...sampleCharacter, play: [] }
+  const roll = vi.fn()
+  expect(maximumHp(character)).toBeNull()
+  expect(changeConditions(character, []).hp).toBe(character.hp)
+  expect(takeDose(character, profile('Healing Powder'), roll).error).toContain('maximum HP')
+  expect(roll).not.toHaveBeenCalled()
+})
+
+test('zero is a recorded save and natural rolls are checked before comparing to the DC', () => {
+  const condition = { id: 'a', name: 'Addiction', successes: 1 }
+  const character = { ...sampleCharacter, saves: [['Fortitude', 0], ['Will', '+30']], conditions: [condition] }
+  const roll = vi.fn(({ modifier }) => 20 + modifier)
+  const success = addictionEvent(character, condition, 'daily', false, roll)
+  expect(roll).toHaveBeenCalledWith(expect.objectContaining({ modifier: 0 }))
+  expect(success.conditions[0].successes).toBe(2)
+  expect(addictionEvent(character, condition, 'resist', false, ({ modifier }) => 1 + modifier).message).toContain('failed')
+  expect(savingThrow(character, 'Will').rows.reduce((n, [, v]) => n + v, 0)).toBe(30)
+})
 
 test('Chemical Reliant caps Jet addiction, halves withdrawal and separates mixed timed penalties', () => {
   const character = withTrait('Chemical Reliant')

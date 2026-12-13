@@ -3,7 +3,8 @@ import { useCatalog } from '../catalog.js'
 import { CharacterHeader } from '../components/character-header.jsx'
 import { RollHistory } from '../components/rolls.jsx'
 import { rollDice } from '../../../../packages/rules/dice.js'
-import { addictionEvent, changeConditions, endDose, startWithdrawal, takeDose, maximumHp } from '../../../../packages/rules/chem-effects.js'
+import { addictionEvent, changeConditions, endDose, startWithdrawal, takeDose } from '../../../../packages/rules/chem-effects.js'
+import { maximumHpChange } from '../../../../packages/rules/character-totals.js'
 import { spendTemporaryHp } from '../../../../packages/rules/damage.js'
 import { SectionNav } from '../components/section-nav.jsx'
 import { Campaign } from '../views/campaign.jsx'
@@ -94,7 +95,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     const problem = applyCharacterEdit(updated, key, rawValue)
     if (problem) return { ok: false, message: problem }
 
-    if (key === 'temporary-CON') updated.hp += maximumHp(updated) - maximumHp(character)
+    if (key === 'temporary-CON') updated.hp += maximumHpChange(character, updated)
     setCharacter(updated)
     return {
       ok: true,

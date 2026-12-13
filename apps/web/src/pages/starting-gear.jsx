@@ -1,5 +1,6 @@
 import React, { useId, useLayoutEffect, useRef, useState } from 'react'
 import { resolveStartingEquipment } from '../../../../packages/rules/starting-equipment.js'
+import { rollDice } from '../../../../packages/rules/dice.js'
 
 const activeOrigin = ({ species, background }) => species === 'Human' ? background : species
 
@@ -26,7 +27,7 @@ function EquipmentDialog({ config, packagePreview, onChange, onClose, onApply })
 
   function roll(id) {
     if (config.rolls?.[id] !== undefined) return
-    onChange({ rolls: { ...config.rolls, [id]: Math.floor(Math.random() * 100) + 1 } })
+    onChange({ rolls: { ...config.rolls, [id]: rollDice('1d100').total } })
   }
 
   function choose(id, value) {

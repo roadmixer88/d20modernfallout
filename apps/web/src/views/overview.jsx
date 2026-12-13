@@ -7,41 +7,26 @@ import { RollButton } from '../components/rolls.jsx'
 import { OverviewRow } from '../components/overview-row.jsx'
 import { defenseTotal } from '../defense.js'
 import { combatStat } from './combat.jsx'
-import { conditionHitPointAdjustment, getAbilityCheck } from '../../../../packages/rules/ability-check.js'
+import { getAbilityCheck } from '../../../../packages/rules/ability-check.js'
+import { maximumHitPoints, saveAbilities, savingThrow } from '../../../../packages/rules/character-totals.js'
 import { conditionRows, d20ConditionRows, withdrawalSuppressed } from '../../../../packages/rules/conditions.js'
 import { checkModifier } from '../../../../packages/rules/dice.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { startingTraits } from '../../../../packages/compendium/character-creation.js'
 
-const saveAbilities = { Fortitude: 'CON', Reflex: 'DEX', Will: 'WIS' }
-
 function SavingThrow({ character, stat, onRoll, activeArmor }) {
-  const [name, recorded, details] = stat
-  const ability = saveAbilities[name]
-
-  const savedModifier = checkModifier(recorded)
-  const { adjustment, rows: abilityRows } = getAbilityCheck(character, ability, activeArmor)
-  const rows = (details ?? abilityRows.slice(0, 1)).flatMap(([label, value]) => {
-    const amount = checkModifier(value)
-    return amount === null ? [] : [[label, amount]]
-  })
-  const remaining = (savedModifier ?? 0) - rows.reduce((sum, [, amount]) => sum + amount, 0)
-  if (remaining) rows.push([details ? 'Other recorded modifiers' : 'Base save and other recorded modifiers', remaining])
-  rows.push(...abilityRows.slice(1))
-  const target = `save.${name.toLowerCase()}`
-  const effects = d20ConditionRows(character, [target, 'save.all'])
-  rows.push(...effects)
-  const modifier = savedModifier === null ? null : savedModifier + (adjustment ?? 0) + sumRows(effects)
+  const [name] = stat
+  const { rows, modifier } = savingThrow(character, name, { activeArmor })
   const displayedStat = modifier !== null
     ? [name, signedModifier(modifier), rows.map(([label, amount], index) => [label, signedModifier(amount), index])]
     : stat
-  const radiation = name === 'Fortitude' ? conditionRows(character, [target, `${target}.bonusFromRadX`],
-    scope => scope.against === 'radiation') : []
-  const extra = radiation.filter(row => !effects.some(other => other[0] === row[0] && other[1] === row[1]))
+  const radiation = name === 'Fortitude' && savingThrow(character, name, { activeArmor, radiation: true })
   return <OverviewRow stat={displayedStat}
     actions={onRoll && <RollButton onRoll={onRoll} label={name} modifier={modifier} rows={rows} />}
-    secondaryActions={onRoll && extra.length > 0 && <RollButton onRoll={onRoll} label={`${name} versus radiation`}
-      modifier={modifier === null ? null : modifier + sumRows(extra)} rows={[...rows, ...extra]}>Radiation {modifier !== null && signedModifier(modifier + sumRows(extra))}</RollButton>} />
+    secondaryActions={onRoll && radiation && (radiation.modifier !== modifier || radiation.rows.length !== rows.length) &&
+      <RollButton onRoll={onRoll} label={`${name} versus radiation`} {...radiation}>
+        Radiation {signedModifier(radiation.modifier)}
+      </RollButton>} />
 }
 
 const sumRows = rows => rows.reduce((sum, [, amount]) => sum + amount, 0)
@@ -77,10 +62,10 @@ function playTotal(character, stat, activeArmor) {
   if (label === 'Defense') return defenseTotal(character, stat, activeArmor)
   if (label === 'Initiative') return initiativeTotal(character, stat, activeArmor)
   if (label === 'Max HP') {
-    const adjustment = conditionHitPointAdjustment(character)
-    const maximum = checkModifier(value)
-    if (adjustment && maximum !== null) return [label, Math.max(character.level ?? 1, maximum + adjustment), [
-      ...(stat[2] ?? [['Recorded maximum', maximum]]), ['Condition-adjusted Constitution', signedModifier(adjustment)],
+    const { base, effective, adjustment, appliedDelta, floor } = maximumHitPoints(character)
+    const reason = adjustment === appliedDelta ? 'Condition-adjusted Constitution' : `Minimum of ${floor} HP after adjustments`
+    if (adjustment || appliedDelta) return [label, effective, [
+      ...(stat[2] ?? [['Recorded maximum', base]]), [reason, signedModifier(appliedDelta)],
     ]]
   }
   if (label !== 'Speed') return stat

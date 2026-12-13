@@ -4,11 +4,63 @@ import { expect, test, vi } from 'vitest'
 import { changeValue, click, render } from '../test-dom.js'
 import { sampleCharacter } from '../sample.js'
 import { Overview } from './overview.jsx'
+import { addictionEvent, changeConditions, endDose } from '../../../../packages/rules/chem-effects.js'
 
 function statRow(sheet, label) {
   return [...sheet.querySelectorAll('.overview-row-summary')].find(node =>
     [...node.querySelectorAll('span')].some(span => span.textContent === label))
 }
+
+test('shows the applied HP delta at the level floor and reverses it once on expiry', () => {
+  const original = { ...sampleCharacter, hp: 2, play: [['Max HP', 5]] }
+  const penalty = { name: 'Fatigue', id: 'fatigue', effects: [
+    { op: 'add', target: 'ability.constitution.score', value: -4 },
+  ] }
+  const active = { ...original, ...changeConditions(original, [penalty]) }
+  expect(active.hp).toBe(0)
+  const sheet = render(<Overview character={active} />)
+  const row = statRow(sheet, 'Max HP')
+  expect(row.querySelector('strong').textContent).toBe('3')
+  click(row)
+  const details = document.getElementById(row.getAttribute('aria-controls'))
+  expect(details.textContent).toContain('Minimum of 3 HP after adjustments−2')
+  expect(endDose(active, penalty)).toMatchObject({ hp: 2, conditions: [] })
+  render(<Overview character={{ ...original, play: [['Max HP', 1]] }} />)
+  expect(statRow(sheet, 'Max HP').querySelector('strong').textContent).toBe('3')
+})
+
+test('Overview and chem saves share a breakdown while radiation uses its own scope', () => {
+  const character = { ...sampleCharacter, temporary: { CON: 14 }, conditions: [
+    { id: 'one', name: 'Exposure', effects: [{ op: 'add', target: 'save.fortitude', value: -2 }] },
+    { id: 'two', name: 'Exposure', effects: [
+      { op: 'add', target: 'save.fortitude', value: -2, scope: { against: 'radiation' } },
+    ] },
+    { id: 'all', name: 'Morale', effects: [{ op: 'add', target: 'save.all', value: 1 }] },
+  ] }
+  const roll = vi.fn(() => 10)
+  const sheet = render(<Overview character={character} onRoll={roll} />)
+  click(sheet.querySelector('[aria-label="Roll Fortitude"]'))
+  click(sheet.querySelector('[aria-label="Roll Fortitude versus radiation"]'))
+  addictionEvent(character, { name: 'Daily' }, 'daily', false, roll)
+  const [normal, radiation, daily] = roll.mock.calls.map(([request]) => request)
+  expect(normal.modifier).toBe(4)
+  expect(daily).toMatchObject({ modifier: normal.modifier, rows: normal.rows })
+  expect(radiation.modifier).toBe(2)
+  expect(radiation.rows.filter(([source]) => source === 'Exposure')).toHaveLength(2)
+})
+
+test('an unknown save leaves the dose and recovery pending instead of rolling at zero', () => {
+  const roll = vi.fn()
+  const dose = { id: 'pending', name: 'Pending treatment', save: 'healing', healed: 8 }
+  const character = { ...sampleCharacter, saves: [['Fortitude', 'Not recorded']], conditions: [dose] }
+  const sheet = render(<Overview character={character} onRoll={roll} />)
+  expect(sheet.querySelector('[aria-label="Roll Fortitude"]').disabled).toBe(true)
+  expect(endDose(character, dose, roll).error).toContain('Fortitude')
+  expect(addictionEvent(character, dose, 'daily', false, roll).error).toContain('Fortitude')
+  expect(addictionEvent(character, dose, 'resist', false, roll).error).toContain('Will')
+  expect(roll).not.toHaveBeenCalled()
+  expect(character.conditions).toEqual([dose])
+})
 
 test('puts play stats before previews, shows temporary score controls and links to full sections', () => {
   const onNavigate = vi.fn()

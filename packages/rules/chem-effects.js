@@ -1,6 +1,5 @@
-import { conditionHitPointAdjustment, getAbilityCheck } from './ability-check.js'
-import { d20ConditionRows } from './conditions.js'
-import { checkModifier } from './dice.js'
+import { maximumHp, maximumHpChange, savingThrow } from './character-totals.js'
+export { maximumHp } from './character-totals.js'
 import { applyDamage } from './damage.js'
 
 // Drugs in the Wasteland pp. 1–2, FALLOUT-01/06 and DRUGS-01–04.
@@ -12,22 +11,14 @@ const adverse = (character, minutes) => minutes * durationFactor(character) * (r
 const id = () => globalThis.crypto.randomUUID()
 const phases = ['withdrawal', 'addiction', 'recovery']
 
-export function maximumHp(character) {
-  const base = checkModifier(character.play.find(([label]) => label === 'Max HP')?.[1])
-  return base === null ? null : Math.max(character.level ?? 1, base + conditionHitPointAdjustment(character))
-}
-
 export function changeConditions(character, conditions, hp = character.hp) {
   // Constitution changes grant or remove normal HP once, including on expiry.
-  return { conditions, hp: hp + (maximumHp({ ...character, conditions }) - maximumHp(character)) }
+  return { conditions, hp: hp + maximumHpChange(character, { ...character, conditions }) }
 }
 
 function save(character, name, dc, reason, roll) {
-  const recorded = checkModifier(character.saves.find(([label]) => label === name)?.[1])
-  const ability = getAbilityCheck(character, name === 'Will' ? 'WIS' : 'CON')
-  const rows = [['Recorded ' + name, recorded], ...ability.rows.slice(1),
-    ...d20ConditionRows(character, ['save.' + name.toLowerCase(), 'save.all'])]
-  const modifier = rows.reduce((sum, [, amount]) => sum + amount, 0)
+  const { modifier, rows } = savingThrow(character, name)
+  if (modifier === null) return { error: 'Cannot roll ' + name + '. The recorded save is missing or invalid.' }
   const total = roll({ label: reason + ' · ' + name + ' DC ' + dc, dice: '1d20', rows, modifier })
   const natural = total - modifier
   const passed = natural === 20 || (natural !== 1 && total >= dc)
@@ -74,6 +65,7 @@ export function addictionEvent(character, condition, event, treated, roll) {
   const daily = event === 'daily'
   const dc = daily ? (treated ? 25 : 30) : (condition.kind === 'recovery' ? 20 : 25)
   const result = save(character, daily ? 'Fortitude' : 'Will', dc, condition.name, roll)
+  if (result.error) return result
   if (!daily || !result.passed) return { message: result.message }
   const successes = condition.successes + 1
   const conditions = successes >= 5 ? recover(character.conditions, condition)
@@ -119,6 +111,9 @@ export function takeDose(character, profile, roll, recoveryId, herbal) {
     const target = conditions.find(c => c.id === recoveryId && ['withdrawal', 'addiction'].includes(c.kind))
     if (!target) return { error: 'Choose an addiction or withdrawal to treat.' }
     return changeConditions(character, recover(conditions, target))
+  }
+  if (profile.instantEffects?.some(effect => effect.target === 'hp.current') && maximumHp(character) === null) {
+    return { error: 'Cannot calculate healing. The recorded maximum HP is missing or invalid.' }
   }
 
   const messages = []
@@ -174,7 +169,7 @@ export function takeDose(character, profile, roll, recoveryId, herbal) {
       dose.temporaryHp = amount
       messages.push(profile.name + ' active for ' + dose.durationMinutes + ' minutes. Rolled ' + amount + ' temporary HP.')
     } else {
-      const healed = Math.max(0, Math.min(amount, maximum === null ? amount : maximum - state.hp))
+      const healed = Math.max(0, Math.min(amount, maximum - state.hp))
       state.hp += healed
       messages.push('Restored ' + healed + ' HP.')
       if (dose.save === 'healing') {
@@ -198,6 +193,7 @@ export function endDose(character, ending, roll, armor) {
   if (ending.save) {
     const expired = { ...character, ...state }
     const result = save(expired, 'Fortitude', 15, ending.name, roll)
+    if (result.error) return result
     message = result.message
     if (ending.save === 'bleeding' && !result.passed) {
       const damage = roll({ label: 'Mutie bleeding damage', dice: '2d6', rows: [] })
