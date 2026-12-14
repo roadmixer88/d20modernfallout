@@ -1,0 +1,25 @@
+.situational {
+  margin-block: .65rem 1rem;
+  padding: .55rem .8rem;
+  background: #181b14;
+  border: 1px solid var(--border);
+  border-radius: .45rem;
+  overflow-wrap: anywhere;
+}
+.situational summary { cursor: pointer; font-weight: bold; padding-block: .45rem; }
+.situational select { display: block; width: 100%; margin-block: .4rem; }
+.ability-form { display: grid; grid-template-columns: minmax(0,1fr); gap: .6rem; padding-block: .35rem; }
+.ability-form fieldset { min-width: 0; }
+.ability-form fieldset label { display: flex; align-items: center; gap: .5rem; padding: .35rem; }
+.ability-form input { width: auto; }
+.ability-form input:not([type=radio],[type=checkbox]) { display: block; width: 100%; margin-block: .35rem; }
+.roll-actions { padding: .4rem .2rem; overflow-wrap: anywhere; }
+.roll-actions button { width: 100%; color: var(--accent); }
+.roll-actions small { display: block; margin: .3rem 0 .55rem; }
+.roll-actions [role=status] { font-size: .9rem; }
+.situational p { margin: .15rem 0; }
+.ability-active, .ability-clock { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.ability-active { border-left: .2rem solid #c1d58a; padding: .35rem .6rem; margin-top: .5rem; }
+.ability-active > div { flex: 1 1 14rem; min-width: 0; }
+.ability-clock:not(:empty), .situational [role=status]:not(:empty) { margin-top: .65rem; }
+.situational strong, .situational summary { color: #ebd69c; }

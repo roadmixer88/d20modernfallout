@@ -1,4 +1,21 @@
 .quick-attacks h3 { margin-top: 0; }
+.attack-options { flex: 1 0 100%; min-width: 0; font-size: .9rem; }
+.attack-options > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .6rem;
+  align-items: end;
+  padding-block: .5rem;
+}
+.attack-options label { min-width: 0; margin: 0; }
+.attack-options input[type="number"], .attack-options select { display: block; width: 100%; margin-top: .3rem; }
+.attack-options input[type="checkbox"] { accent-color: var(--accent); }
+.attack-options summary { overflow-wrap: anywhere; }
+.with-roll-actions:has(.attack-options) { grid-template-columns: minmax(0, 1fr) minmax(10rem, 16rem); }
+.with-roll-actions:has(.attack-options) .roll-actions { flex-wrap: wrap; min-width: 0; }
+@media (max-width: 42rem) {
+  .with-roll-actions:has(.attack-options) { grid-template-columns: minmax(0, 1fr); }
+}
 .quick-attack { border-top: 1px solid var(--border); padding-block: .6rem; overflow-wrap: anywhere; }
 .quick-attack-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .4rem; }
 .quick-attack-actions .roll-button { flex: 1 1 6.5rem; padding-inline: .35rem; font-variant-numeric: tabular-nums; }

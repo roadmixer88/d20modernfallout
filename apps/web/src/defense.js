@@ -9,8 +9,8 @@ function classBreakdown(classes = []) {
   })
 }
 
-export function defenseTotal(character, stat, activeArmor) {
+export function defenseTotal(character, stat, activeArmor, context) {
   const species = startingSpecies.find(item => item.name === character.species)
   const traits = startingTraits.filter(trait => character.specialAbilities?.some(item => item.name === trait.name))
-  return resolveDefense(character, stat, activeArmor, classBreakdown(character.classes), originModifiers(species, traits))
+  return resolveDefense(character, stat, activeArmor, classBreakdown(character.classes), originModifiers(species, traits), context)
 }

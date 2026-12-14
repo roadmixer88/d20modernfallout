@@ -1,4 +1,5 @@
 import { skillCheck } from '../../../packages/rules/skill-check.js'
+import { skillCheckEffects, skillMastery } from '../../../packages/rules/class-effects.js'
 import { getAbilityCheck } from '../../../packages/rules/ability-check.js'
 import { conditionEffects } from '../../../packages/rules/conditions.js'
 
@@ -36,7 +37,10 @@ function skillBonuses(character, skill, livingTarget = false) {
     }
     return Object.keys(scope).every(key => key === 'skill' || key.startsWith('duration'))
   })
-  const bonuses = effects.map(({ source, value, bonusType }) => ({ source, amount: value, type: bonusType }))
+  const bonuses = skillCheckEffects(character, skill, effects)
+  for (const entry of character.skillModifiers?.[skill.id] ?? []) {
+    if (entry.source === 'Occupation competence bonus') bonuses.push({ ...entry, type: 'competence' })
+  }
   return { bonuses, hasLivingSpot }
 }
 
@@ -45,14 +49,15 @@ export function skillTotals(character, skill, activeArmor, armorRules = armorSki
   const ability = getAbilityCheck(character, skill.ability, activeArmor)
   const adjustments = [...ability.rows.slice(1), ...armorRules.modifiers]
   const { bonuses, hasLivingSpot } = skillBonuses(character, skill)
-  const check = skillCheck(skill, entries, adjustments, bonuses)
-  const fastMount = armorRules.fastMountPenalty ? skillCheck(skill, entries, [
+  const manual = entries.filter(entry => entry.source !== 'Occupation competence bonus')
+  const check = skillCheck(skill, manual, adjustments, bonuses)
+  const fastMount = armorRules.fastMountPenalty ? skillCheck(skill, manual, [
     ...adjustments, [`Armor penalty (${activeArmor.name})`, armorRules.fastMountPenalty],
   ], bonuses) : null
   // Recalculate all matching effects together so scoped and general Mentats
   // bonuses compete for the same skill instead of being added twice.
   const livingSpot = hasLivingSpot
-    ? skillCheck(skill, entries, adjustments, skillBonuses(character, skill, true).bonuses)
+    ? skillCheck(skill, manual, adjustments, skillBonuses(character, skill, true).bonuses)
     : null
-  return { entries, adjustments, check, fastMount, livingSpot }
+  return { entries, manual, adjustments, check, fastMount, livingSpot, mastery: skillMastery(character, skill.name) }
 }

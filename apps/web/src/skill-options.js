@@ -1,8 +1,10 @@
 import { ABILITY_KEYS, abilityNames, invalidSkillPurchase, skillPurchaseLimit } from '../../../packages/rules/character-creation.js'
 import { signedModifier, skillCheck } from '../../../packages/rules/skill-check.js'
 import { startingFeatRankChecks } from '../../../packages/rules/starting-feats.js'
+import { livingAnatomyGrant } from '../../../packages/rules/passives.js'
 import { creationSkillModifiers } from './character-creation.js'
 import { armorSkillRules } from './skill-totals.js'
+import { passiveSkillEffects } from '../../../packages/rules/passive-skills.js'
 
 function rankRequirements(draft, context) {
   const { stats, purchases, feats, occupation, featAllowed } = context
@@ -34,8 +36,8 @@ function rankRequirements(draft, context) {
   return { bySkill, featWarnings }
 }
 
-function skillDetails(skill, context, modifiers, invalid) {
-  const ranks = skill.ranks + skill.grantedRanks
+function skillDetails(skill, context, character, invalid) {
+  const ranks = skill.ranks + skill.grantedRanks + livingAnatomyGrant(character, skill)
   const details = []
   if (skill.permanent) {
     const viaClass = skill.classSkills.includes(context.heroClass?.id.split('.').at(-1))
@@ -44,7 +46,8 @@ function skillDetails(skill, context, modifiers, invalid) {
   if (skill.alwaysCrossClass) details.push(['Restriction', 'Always cross-class'])
   const abilityMod = context.stats?.modifiers[skill.ability]
   if (!invalid && abilityMod != null && (ranks > 0 || !skill.trainedOnly || skill.untrainedUse)) {
-    const check = skillCheck({ ...skill, abilityMod, ranks }, modifiers)
+    const check = skillCheck({ ...skill, abilityMod, ranks }, character.skillModifiers[skill.id], [],
+      passiveSkillEffects(character, skill))
     const parts = check.rollRows.map(([label, amount]) => label + ' ' + signedModifier(amount))
     details.push(['Check before equipment', check.total + ' · ' + parts.join(' · ')])
   }
@@ -56,18 +59,24 @@ function skillDetails(skill, context, modifiers, invalid) {
 
 export function skillOptions(draft, context) {
   const { bySkill, featWarnings } = rankRequirements(draft, context)
-  const modifiers = creationSkillModifiers(draft, context)
+  const character = {
+    feats: context.feats.map(([name]) => ({ name })),
+    talents: [{ name: draft.talent, option: draft.talentOption }],
+    classes: [{ name: draft.className, levels: 1 }],
+    skillModifiers: creationSkillModifiers(draft, context),
+  }
   const options = context.purchases.map(skill => {
     const { ability, id, ranks, grantedRanks, occupationBonus, cost } = skill
     const checks = bySkill.get(id) ?? []
     const invalid = invalidSkillPurchase(skill)
     const summary = [ability, skill.classContext, cost === 1 ? '1 rank per point' : '0.5 rank per point']
+    if (livingAnatomyGrant(character, skill)) summary.push('1 granted by Living Anatomy')
     if (grantedRanks) summary.push(grantedRanks + ' granted by ' + draft.background)
     if (occupationBonus) summary.push('+' + occupationBonus + ' ' + context.occupation.name + ' competence')
     return {
       ...skill, status: 'available', summary: summary.join(' · '),
       searchTerms: [ability, abilityNames[ABILITY_KEYS.indexOf(ability)]],
-      details: skillDetails(skill, context, modifiers[id], invalid),
+      details: skillDetails(skill, context, character, invalid),
       assigned: Boolean(ranks || grantedRanks || occupationBonus),
       limit: skillPurchaseLimit(skill), invalid,
       requirements: checks.map(check => check.line).join('. ') || undefined,

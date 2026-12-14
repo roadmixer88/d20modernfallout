@@ -22,6 +22,10 @@ import { consumableProfile, consumableProfiles } from '../consumables.js'
 import { Catalog } from '../views/equipment-catalog.jsx'
 import { RulesCompendium } from '../views/rules-compendium.jsx'
 import { CharacterCreation } from './character-creation.jsx'
+import { applySpecialRoll, rollWithTraits, transferPoints } from '../../../../packages/rules/special-rolls.js'
+import { activateAbility, rollTargetCount, advanceAbilities, consumeRoll, activeAbilities } from '../../../../packages/rules/activations.js'
+import { activationCheck, activationChoices } from '../ability-activation.js'
+import { SituationalAbilities } from '../views/situational-abilities.jsx'
 import { Skills } from '../views/skills.jsx'
 
 const views = {
@@ -94,12 +98,95 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     navigate('skills', 'skill-search')
   }
 
-  function recordRoll({ label, dice, modifier, rows, minimum }) {
-    const roll = rollDice(dice, modifier)
+  const history = rolls.get(character.id) ?? []
+  const [turn, setTurn] = useState({})
+  const combatChoices = turn.id === character.id ? turn.choices : undefined
+  const onCombatChange = choices => setTurn({ id: character.id, choices })
+
+  function replaceLatest(entry) {
+    setRolls(previous => {
+      const next = new Map(previous)
+      const entries = previous.get(character.id) ?? []
+      if (entries[0]?.id === entry.id) next.set(character.id, [entry, ...entries.slice(1)])
+      return next
+    })
+  }
+
+  function modifyRoll(id) {
+    const result = applySpecialRoll(character, roster, history[0], id)
+    if (result.error) return result.error
+    if (result.entry.targets?.includes('initiative.check')) result.updated = { ...result.updated, initiativeCount: result.entry.result }
+    replaceLatest(result.entry)
+    return saveAbility(result)
+  }
+
+  function handleAbility(event) {
+    if (event.type === 'transfer') return saveAbility(transferPoints(character, roster, event.recipient, event.amount))
+    if (event.type === 'count') return saveAbility(rollTargetCount(character, event.id, recordRoll))
+    const result = event.type === 'activate'
+      ? activateAbility(character, roster, event, {
+        roll: recordRoll,
+        choices: (ability, target) => activationChoices(target, target === character ? equipment : undefined, ability),
+        resolveCheck: (actor, check) => activationCheck(actor, check,
+          actor === character ? equipment.activeArmor : equipmentLoadout(actor, catalog.items).activeArmor),
+      })
+      : advanceAbilities(character, event, recordRoll)
+    if (!result.error && history[0] && (['round', 'combat', 'day', 'week'].includes(event.type) ||
+      event.id === 'core.sudden-action')) replaceLatest({ ...history[0], resolved: true })
+    if (!result.error && ['round', 'combat', 'day', 'week'].includes(event.type)) setTurn({})
+    return saveAbility(result)
+  }
+
+  function saveAbility(result) {
+    if (result.error) return result.error
+    const { updated, others = [] } = result
+    if (updated.inventory !== character.inventory) updated.carriedWeight = carriedWeight(updated.inventory)
+    setCharacter(updated)
+    setRoster(previous => previous.map(row => [updated, ...others].find(member => member.id === row.id) ?? row))
+    const status = saveCharacter(storage, updated, others)
+    return [result.message, status !== 'Saved.' && status].filter(Boolean).join(' ')
+  }
+
+  function sheetRoll(spec) {
+    const { targets = [] } = spec
+    if (targets.includes('damage.roll')) {
+      const extras = spec.extraDice ? [{ extra: spec.extraDice, name: spec.extraName ?? 'Streetfighting' }] : []
+      for (const row of activeAbilities(character)) {
+        if (!row.extraDamageDice || (row.duration === 'roll' && !row.effects.some(e => targets.includes(e.target)))) continue
+        extras.push({ extra: row.extraDamageDice + 'd6', name: row.name })
+      }
+      for (const { extra: dice, name } of extras) {
+        const bonus = rollDice(dice)
+        spec = { ...spec, modifier: Number(spec.modifier) + bonus.total,
+          rows: [...spec.rows, [name + ' (' + dice + ' · ' + bonus.dice.join(' + ') + ')', bonus.total,
+            { extraDice: dice, name }]] }
+      }
+    }
+    const result = recordRoll({ ...spec, interactive: true })
+    if (result != null) {
+      let updated = consumeRoll(character, targets)
+      if (spec.scourge) updated = { ...updated, abilityUses: { ...updated.abilityUses, 'round:scourge': 1 } }
+      if (spec.cleave) updated = { ...updated, abilityUses: { ...updated.abilityUses, 'round:cleave': 1 } }
+      if (spec.extraDice && (!spec.extraName || spec.extraName === 'Streetfighting')) {
+        updated = { ...updated, abilityUses: { ...updated.abilityUses, 'round:streetfighting': 1 } }
+      }
+      if (targets.includes('initiative.check')) updated = { ...updated, initiativeCount: result }
+      if (updated !== character) saveProgression(updated)
+    }
+    return result
+  }
+
+  function recordRoll({ label, dice, modifier, rows = [], minimum, targets, interactive = false, onNatural, critical, multiplier, copies, strengthDamage }) {
+    const outcome = rollWithTraits(character, { dice, modifier, rows, targets, critical, multiplier, copies })
+    const roll = outcome?.roll
     if (!roll) return
+    onNatural?.(roll.dice[0])
     const entry = {
-      id: ++rollId.current, label, roll, rows, minimum,
+      id: ++rollId.current, label, roll, rows: outcome.rows, minimum, targets, critical, multiplier, copies, resolved: !interactive,
       result: minimum == null ? roll.total : Math.max(minimum, roll.total),
+    }
+    if (strengthDamage && character.classes?.some(c => c.name === 'Dreadnought' && c.levels >= 5)) {
+      entry.knockdown = true
     }
     setRolls(previous => {
       const next = new Map(previous)
@@ -121,6 +208,13 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
       message: saveCharacter(storage, updated),
       value: key.startsWith('temporary-') ? updated.temporary[key.slice('temporary-'.length)] : updated[key],
     }
+  }
+
+  function saveProgression(updated) {
+    const message = saveCharacter(storage, updated)
+    setCharacter(updated)
+    setRoster(previous => previous.map(row => row.id === updated.id ? updated : row))
+    return message
   }
 
   function saveInventory(inventory, changes = {}) {
@@ -155,6 +249,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
 
   function dismissCondition(id) {
     const ending = character.conditions.find(c => c.id === id)
+    if (!ending || ending.kind === 'failed-miracle') return
     if (ending.kind === 'custom') {
       return saveEffect(changeConditions(character, character.conditions.filter(row => row !== ending)))
     }
@@ -308,6 +403,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
           const next = roster.find(record => record.id === event.target.value)
           if (!next) return
           setRoster(previous => previous.map(record => record.id === character.id ? character : record))
+          setTurn({})
           setCharacter(next)
           setQuery('')
           setFilter('all')
@@ -335,11 +431,14 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
         <button type="button" onClick={() => setGearNotice('')}>Dismiss</button>
       </p>}
       <div className="sheet-content">
-        <RollHistory character={character} entries={rolls.get(character.id) ?? []} onRoll={recordRoll} />
+        <RollHistory character={character} entries={history} roster={roster} onModify={modifyRoll}
+          onRoll={spec => recordRoll({ ...spec, targets: ['roll.custom'], interactive: true })} />
         <main>
-          <View key={character.id} character={character} onNavigate={navigate} onEdit={edit} onPreviewSearch={searchFromPreview}
+          <View key={character.id} character={character} latestRoll={history[0]}
+            onDelayDamage={saveAbility} onResolveRoll={() => history[0] && replaceLatest({ ...history[0], resolved: true })}
+            combatChoices={combatChoices} onCombatChange={onCombatChange} onNavigate={navigate} onEdit={edit} onPreviewSearch={searchFromPreview}
             query={query} filter={filter} onSearch={setQuery} onFilter={setFilter} skillsLocation={location}
-            loadCatalog={loadCatalog} onAddInventory={addInventory}
+            loadCatalog={loadCatalog} onAddInventory={addInventory} onSaveProgression={saveProgression}
             onEditInventory={editInventory} onRemoveInventory={removeInventory} onLinkInventory={linkInventory}
             favoriteSkills={character.favoriteSkills ?? []} onToggleFavorite={toggleFavorite}
             onSaveSkillModifiers={saveSkillModifiers}
@@ -347,7 +446,9 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
             consumables={consumables} onUseConsumable={useConsumable} onAddWithdrawal={addWithdrawal} onDismissCondition={dismissCondition}
             onDamageChange={(conditions, hp) => saveEffect(changeConditions(character, conditions, hp))}
             onSaveCondition={saveCustomCondition}
-            onAddictionEvent={handleAddiction} onUpdateTemporaryHp={updateTemporaryHp} onRoll={recordRoll} />
+            onAddictionEvent={handleAddiction} onUpdateTemporaryHp={updateTemporaryHp} onRoll={sheetRoll}
+            situationalAbilities={<SituationalAbilities hasTurn={!!Object.keys(combatChoices ?? {}).length} character={character} roster={roster} equipment={equipment}
+              onAction={handleAbility} />} />
         </main>
       </div>
     </div>

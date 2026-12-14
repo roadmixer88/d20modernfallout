@@ -13,6 +13,7 @@ import { getAbilityCheck } from '../../../../packages/rules/ability-check.js'
 import { maximumHitPoints, saveAbilities, savingThrow } from '../../../../packages/rules/character-totals.js'
 import { abilityRollRows, conditionActive, conditionRows, d20ConditionRows, withdrawalSuppressed } from '../../../../packages/rules/conditions.js'
 import { checkModifier } from '../../../../packages/rules/dice.js'
+import { passiveStatRows, withoutPassiveDuplicates } from '../../../../packages/rules/passives.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { startingTraits } from '../../../../packages/compendium/character-creation.js'
 
@@ -24,9 +25,9 @@ function SavingThrow({ character, stat, onRoll, activeArmor }) {
     : stat
   const radiation = name === 'Fortitude' && savingThrow(character, name, { activeArmor, radiation: true })
   return <OverviewRow stat={displayedStat}
-    actions={onRoll && <RollButton onRoll={onRoll} label={name} modifier={modifier} rows={rows} />}
+    actions={onRoll && <RollButton onRoll={onRoll} label={name} targets={['save.all', 'save.' + name.toLowerCase()]} modifier={modifier} rows={rows} />}
     secondaryActions={onRoll && radiation && (radiation.modifier !== modifier || radiation.rows.length !== rows.length) &&
-      <RollButton onRoll={onRoll} label={`${name} versus radiation`} {...radiation}>
+      <RollButton onRoll={onRoll} label={`${name} versus radiation`} {...radiation} targets={['save.all', 'save.fortitude', 'save.radiation']}>
         Radiation {signedModifier(radiation.modifier)}
       </RollButton>} />
 }
@@ -94,7 +95,7 @@ function Conditions({ character, equipment, onSave, onDismiss, onEvent }) {
   const suppressed = withdrawalSuppressed(character)
   const all = character.conditions ?? []
   const saved = all.filter(row => row.kind === 'custom')
-  const conditions = all.filter(row => row.kind !== 'custom')
+  const conditions = all.filter(row => row.kind !== 'custom' && row.kind !== 'ability')
   const targets = onSave ? conditionTargets(character, equipment) : []
   const labels = new Map(targets.map(({ target, label }) => [target, label]))
 
@@ -172,7 +173,7 @@ function Conditions({ character, equipment, onSave, onDismiss, onEvent }) {
             {['addiction', 'recovery'].includes(kind) && <Addiction condition={condition} onEvent={onEvent} />}
             {crash && <p>When this ends, remove its remaining temporary HP and start the crash. {crash.description}</p>}
           </div>
-          {onDismiss && !ongoing && !['addiction', 'recovery', 'radiation'].includes(kind) && <button type="button"
+          {onDismiss && !ongoing && !['addiction', 'recovery', 'radiation', 'failed-miracle'].includes(kind) && <button type="button"
             onClick={() => setMessage(onDismiss(id)?.message || '')}
             aria-label={(crash ? `End dose of ${name}` : action + ' ' + name) + suffix}>
             {action}
@@ -183,7 +184,7 @@ function Conditions({ character, equipment, onSave, onDismiss, onEvent }) {
   </section>
 }
 
-export function Overview({ character, onNavigate, onEdit, onPreviewSearch, onRoll, activeArmor, equipment,
+export function Overview({ combatChoices, onCombatChange, situationalAbilities, character, onNavigate, onEdit, onPreviewSearch, onRoll, activeArmor, equipment,
   favoriteSkills, onToggleFavorite, onSaveCondition, onDismissCondition, onAddictionEvent, onUpdateTemporaryHp }) {
   const physicalReduction = damageReduction(character, activeArmor, true)
   const saves = character.saves.filter(([name]) => Object.hasOwn(saveAbilities, name))
@@ -192,7 +193,7 @@ export function Overview({ character, onNavigate, onEdit, onPreviewSearch, onRol
   function adjustedTotal(stat) {
     const [label, recorded] = stat
     const base = checkModifier(recorded)
-    const rows = conditionRows(character, [otherStats[label]])
+    const rows = withoutPassiveDuplicates(conditionRows(character, [otherStats[label]]), passiveStatRows(character, label))
     if (!rows.length || base === null) return stat
     return [label, signedModifier(base + sumRows(rows)), [['Recorded ' + label, recorded],
       ...rows.map(([source, amount]) => [source, signedModifier(amount)])]]
@@ -202,6 +203,7 @@ export function Overview({ character, onNavigate, onEdit, onPreviewSearch, onRol
     <div className="overview-grid">
       <section className="panel" aria-labelledby="section-heading">
         <h2 id="section-heading" tabIndex={-1}>Overview</h2>
+        {situationalAbilities}
         <h3>Play stats</h3>
         <div className="overview-rows">
           <OverviewRow stat={['Current HP', character.hp]}>
@@ -217,7 +219,7 @@ export function Overview({ character, onNavigate, onEdit, onPreviewSearch, onRol
             const current = playTotal(character, stat, activeArmor)
             return <React.Fragment key={stat[0]}>
               <OverviewRow stat={current} actions={onRoll && stat[0] === 'Initiative' &&
-                <RollButton onRoll={onRoll} label="Initiative" modifier={checkModifier(current[1])} rows={current[2]} />} />
+                <RollButton onRoll={onRoll} label="Initiative" targets={['initiative.check']} modifier={checkModifier(current[1])} rows={current[2]} />} />
               {stat[0] === 'Defense' && physicalReduction > 0 &&
                 <p className="damage-reduction">Damage reduction · Physical weapons {physicalReduction} · Internal {damageReduction(character, activeArmor, false)}</p>}
             </React.Fragment>
@@ -230,7 +232,7 @@ export function Overview({ character, onNavigate, onEdit, onPreviewSearch, onRol
       </section>
       <aside key={`quick-rolls-${character.id}`} className="panel quick-rolls" aria-labelledby="quick-rolls-heading">
         <h2 id="quick-rolls-heading">Quick Rolls</h2>
-        <QuickAttacks character={character} equipment={equipment} onRoll={onRoll} onNavigate={onNavigate} />
+        <QuickAttacks combatChoices={combatChoices} onCombatChange={onCombatChange} character={character} equipment={equipment} onRoll={onRoll} onNavigate={onNavigate} />
         <QuickSkills character={character} activeArmor={activeArmor} onRoll={onRoll}
           favoriteSkills={favoriteSkills} onToggleFavorite={onToggleFavorite} onSearch={onPreviewSearch} />
       </aside>
@@ -249,7 +251,7 @@ export function Overview({ character, onNavigate, onEdit, onPreviewSearch, onRol
             ])]
             return (
               <OverviewRow key={key} stat={[`${name} (${key})`, summary, details]}
-                actions={onRoll && <RollButton onRoll={onRoll} label={name} modifier={total} rows={[...rows, ...effects]}>
+                actions={onRoll && <RollButton onRoll={onRoll} label={name} targets={['ability.check', 'ability.' + key + '.check']} modifier={total} rows={[...rows, ...effects]}>
                   {total !== modifier ? `Roll ${signedModifier(total)}` : 'Roll'}
                 </RollButton>}>
                 <EditField field={`temporary-${key}`} label={`Temporary ${name} score`}

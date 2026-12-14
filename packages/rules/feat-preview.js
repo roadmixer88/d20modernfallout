@@ -40,6 +40,8 @@ export function previewFeats(character, state, option, increase) {
   for (const { key, score } of character.abilities ?? []) {
     if (Number.isInteger(score)) scores[key] = score + (next.abilityIncreaseNumber && increase === key ? 1 : 0)
   }
+  // Guided by Ancestors applies to feats, not the permanent Wisdom score (Fallout PDF p. 40).
+  if (scores.WIS != null && (hero.name === 'Chieftain' || held.some(c => c.hero.name === 'Chieftain'))) scores.WIS += 2
   const context = {
     stats: { level: next.level, bab: projected.attack, scores },
     className: held.some(c => c.hero.name === 'Fast') ? 'Fast' : hero.name,

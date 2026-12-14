@@ -1,22 +1,37 @@
 import React, { useId, useState } from 'react'
+import { specialRollOptions } from '../../../../packages/rules/special-rolls.js'
 import { checkModifier, diceFormula } from '../../../../packages/rules/dice.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { manualRollModifiers } from '../../../../packages/rules/conditions.js'
 import { Breakdown } from './totals.jsx'
 import { Disclosure } from './disclosure.jsx'
 
-export function RollButton({ onRoll, label, dice = '1d20', modifier = 0, rows = [], minimum, children = 'Roll' }) {
+export function RollButton({ onRoll, label, dice = '1d20', modifier = 0, rows = [], minimum, targets, children = 'Roll' }) {
   if (!onRoll) return null
   const available = diceFormula(dice) && checkModifier(modifier) !== null
   return (
     <button className="roll-button" type="button" aria-label={`Roll ${label}`} disabled={!available}
-      onClick={() => onRoll({ label, dice, modifier, rows, minimum })}>
+      onClick={() => onRoll({ label, dice, modifier, rows, minimum, ...(targets && { targets }) })}>
       {children}
     </button>
   )
 }
 
-function RollEntry({ entry }) {
+function RollActions({ entry, character, roster, onModify }) {
+  const [message, report] = useState('')
+  const options = specialRollOptions(character, roster, entry)
+  if (!options.length && !message) return null
+  return <div className="roll-actions">
+    {options.map(option => <div key={option.id}>
+      <button type="button" disabled={!!option.disabled} title={option.source}
+        onClick={() => report(onModify(option.id))}>{option.name}</button>
+      <small>{option.disabled || option.description}</small>
+    </div>)}
+    <div aria-live="polite">{message}</div>
+  </div>
+}
+
+function RollEntry({ entry, children }) {
   const { label, roll, rows, minimum } = entry
   const description = useId()
   const breakdown = [
@@ -37,7 +52,9 @@ function RollEntry({ entry }) {
       </details>
       <div className="roll-breakdown" id={description}>
         <Breakdown rows={breakdown} />
+        {entry.knockdown && <small>Knockdown · Target rolls Fortitude vs damage dealt (DC {entry.result} before reductions) or falls prone.</small>}
       </div>
+      {children}
     </li>
   )
 }
@@ -74,8 +91,9 @@ function GeneralRoller({ character, onRoll }) {
   )
 }
 
-export function RollHistory({ character = {}, entries, onRoll }) {
+export function RollHistory({ character = {}, entries, onRoll, roster = [], onModify }) {
   const latest = entries[0]
+  const hasOptions = onModify && latest && specialRollOptions(character, roster, latest).some(option => !option.disabled)
   const [expanded, setExpanded] = useState(() => !globalThis.matchMedia?.('(max-width: 54rem)').matches)
   const body = useId()
   return (
@@ -86,6 +104,7 @@ export function RollHistory({ character = {}, entries, onRoll }) {
           aria-label={expanded ? 'Collapse roll history' : 'Expand roll history'}
           title={expanded ? 'Collapse roll history' : 'Expand roll history'}
           onClick={() => setExpanded(value => !value)}>
+          {!expanded && hasOptions && <span>Roll options </span>}
           <span aria-hidden="true">{expanded ? '−' : '+'}</span>
         </button>
       </div>
@@ -97,7 +116,9 @@ export function RollHistory({ character = {}, entries, onRoll }) {
         )}
         {latest ? (
           <ol className="roll-list">
-            {entries.map(entry => <RollEntry key={entry.id} entry={entry} />)}
+            {entries.map(entry => <RollEntry key={entry.id} entry={entry}>
+              {entry === latest && onModify && <RollActions {...{ entry, character, roster, onModify }} />}
+            </RollEntry>)}
           </ol>
         ) : <p className="roll-empty">No rolls yet.</p>}
       </div>
@@ -106,6 +127,7 @@ export function RollHistory({ character = {}, entries, onRoll }) {
       </p>}
       <p className="sr-only" role="status">
         {latest && `Roll ${entries.length}, result ${latest.result}, ${latest.label}.`}
+        {!expanded && hasOptions && ' Expand roll history for roll options.'}
       </p>
     </aside>
   )

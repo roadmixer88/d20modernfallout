@@ -1,8 +1,18 @@
 import { getAbilityCheck } from './ability-check.js'
 import { baseDefenseRows } from './character-creation.js'
-import { conditionRows } from './conditions.js'
+import { conditionEffects, conditionActive } from './conditions.js'
 import { checkModifier } from './dice.js'
 import { signedModifier } from './skill-check.js'
+import { featCount } from './passives.js'
+import { meleeTrades } from './attack-options.js'
+
+// Fallout d20 Rules PDF pp. 17, 20. These bonuses are independent of armor.
+export function passiveDefenseRows(character) {
+  const rows = []
+  if (featCount(character, 'Dodger')) rows.push(['Dodger', 2])
+  if (featCount(character, 'Tough Hide')) rows.push(['Tough Hide', 7])
+  return rows
+}
 
 function expandRecordedRows(rows, character, classes, activeArmor) {
   return rows.flatMap(([label, amount, id]) => {
@@ -19,7 +29,57 @@ function expandRecordedRows(rows, character, classes, activeArmor) {
   })
 }
 
-export function resolveDefense(character, stat, activeArmor, classes, origin) {
+// Core PDF pp. 24, 133, 145. Fallout PDF p. 46, FALLOUT-14/15.
+// Each entry is [melee, ranged, denies Dexterity]. Keep opponent modifiers
+// separate because they affect the incoming roll, never the hero's Defense.
+const positions = {
+  'Sitting or kneeling': [-2, 2, false],
+  Prone: [-4, 4, false],
+  'Stunned or cowering': [-2, -2, true],
+  Climbing: [-2, -2, true],
+  Running: [0, 2, true],
+  'Grappling someone else': [0, 0, true],
+  Immobilized: [0, 0, true],
+  Pinned: [-4, 0, true],
+}
+export const defensePositions = Object.keys(positions)
+
+export function defenseSituation(character, context = {}) {
+  const talent = name => character.talents?.some(entry => entry.name === name)
+  const unflankable = talent('Uncanny Dodge 2')
+  const uncanny = unflankable || talent('Uncanny Dodge 1')
+  const [melee, ranged, denied] = positions[context.position] ?? [0, 0, false]
+  const surprised = context.flatFooted || context.hidden
+  const losesDex = denied || Boolean(surprised && !uncanny)
+  const fortune = character.conditions?.some(condition =>
+    condition.sourceId === 'future.rule.swindler-fortunes-favor' && conditionActive(condition))
+  const adjustments = []
+  const attack = []
+  if (context.ranged ? ranged : melee) adjustments.push([context.position, context.ranged ? ranged : melee])
+  // Core PDF pp. 82–83, 87, 89–90. Future PDF p. 31, FUTURE-19.
+  if (!losesDex) {
+    if (context.dodge && !fortune && featCount(character, 'Dodge')) adjustments.push(['Dodge', 1])
+    if (context.vehicle && featCount(character, 'Vehicle Dodge')) adjustments.push(['Vehicle Dodge', 1])
+    if (!context.ranged && featCount(character, 'Defensive Martial Arts')) adjustments.push(['Defensive Martial Arts', 1])
+    if (context.moving && !context.ranged && featCount(character, 'Mobility')) adjustments.push(['Mobility', 4])
+    if (context.expertise > 0) {
+      const { expertise } = meleeTrades(character, context)
+      if (expertise) adjustments.push(['Combat Expertise', expertise])
+    }
+  }
+  if (!context.ranged && context.flanked) attack.push([unflankable ? 'Uncanny Dodge 2 prevents flanking' : 'Flanking', unflankable ? 0 : 2])
+  if (context.ranged && context.engaged) {
+    if (!context.precise) attack.push(['Firing into melee', -4])
+    if (featCount(character, 'Elusive Target')) attack.push(['Elusive Target', -4])
+  }
+  if (context.unbalance && featCount(character, 'Unbalance Opponent')) {
+    const strength = checkModifier(context.strength)
+    if (strength > 0) attack.push(['Unbalance Opponent', -strength])
+  }
+  return { losesDex, retained: Boolean(surprised && !losesDex), fortune, adjustments, attack }
+}
+
+export function resolveDefense(character, stat, activeArmor, classes, origin, context) {
   const [label, recorded, details] = stat
   const total = checkModifier(recorded)
   if (total === null) return stat
@@ -41,11 +101,40 @@ export function resolveDefense(character, stat, activeArmor, classes, origin) {
   }
   if (!rows.some(([name]) => name.startsWith('Equipment bonus'))) rows.push(['Equipment bonus', 0])
 
+  const { losesDex, adjustments } = context ? defenseSituation(character, context) : { losesDex: false, adjustments: [] }
+  const bonuses = passiveDefenseRows(character).concat(adjustments)
+  const matches = ([source, value], [name, amount]) =>
+    source?.trim().toLowerCase() === name.toLowerCase() && checkModifier(value) === amount
+  for (const bonus of bonuses) {
+    if (!rows.some(row => matches(row, bonus))) rows.push(bonus)
+  }
   rows.push(...dexterity.rows.slice(1))
-  rows.push(...conditionRows(character, ['defense.total']))
+  // Earlier sheets could use a custom condition as a workaround. Keep the
+  // saved condition but suppress its exact duplicate contribution at play.
+  rows.push(...conditionEffects(character, ['defense.total'])
+    .filter(effect => !(losesDex && effect.bonusType === 'dodge' && effect.value > 0))
+    .map(({ source, value }) => [source, value])
+    .filter(row => !bonuses.some(bonus => matches(row, bonus))))
   const cap = checkModifier(activeArmor?.maxDexBonus)
   if (cap !== null && dexterity.modifier !== null && dexterity.modifier > cap) {
     rows.push([`Maximum Dexterity bonus (${activeArmor.name})`, cap - dexterity.modifier])
+  }
+  if (losesDex && dexterity.modifier !== null) {
+    const applied = Math.min(cap ?? Infinity, dexterity.modifier)
+    const pinned = context.position === 'Pinned'
+    const delta = pinned ? -5 - applied : -Math.max(0, applied)
+    if (delta) rows.push([pinned ? 'Pinned (Dexterity 0)' : 'Dexterity bonus denied', delta])
+  }
+  // Core PDF p. 177. Advancement already includes permanent Smart Defense.
+  if (character.classes?.some(hero => hero.name === 'Field Scientist' && hero.levels > 0)) {
+    const intelligence = getAbilityCheck(character, 'INT', activeArmor)
+    const delta = (losesDex ? 0 : Math.max(0, intelligence.modifier)) - Math.max(0, intelligence.base)
+    if (delta) rows.push([losesDex ? 'Smart Defense denied' : 'Smart Defense adjustment', delta])
+  }
+  if (context?.touch) {
+    const armor = rows.reduce((sum, [name, value]) => sum + (/^(Equipment bonus|Natural armor)/.test(name)
+      ? checkModifier(value) ?? 0 : 0), 0)
+    if (armor) rows.push(['Touch attack ignores armor', -armor])
   }
   const effective = rows.reduce((sum, [, amount]) => sum + (checkModifier(amount) ?? 0), 0)
   return [label, effective, rows.map(([name, amount, id], index) => [

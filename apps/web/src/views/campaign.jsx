@@ -11,8 +11,8 @@ export function Campaign({ character, onEdit }) {
         <li key={name}>{name}</li>
       )) : <li>None recorded.</li>}</ul>
       <h3>Languages</h3>
-      <ul>{character.languages.length ? character.languages.map(({ name, literate }) => (
-        <li key={name}>{name} · {literate == null ? 'Literacy not recorded' : literate ? 'Reads and writes' : 'Speaks only'}</li>
+      <ul>{character.languages.length ? character.languages.map(({ name, literate, spoken }) => (
+        <li key={name}>{name} · {spoken === false ? 'Reads and writes only' : literate == null ? 'Literacy not recorded' : literate ? 'Reads and writes' : 'Speaks only'}</li>
       )) : <li>None recorded.</li>}</ul>
       <EditField field="notes" label="Notes" value={character.notes} type="textarea" onEdit={onEdit} />
     </section>

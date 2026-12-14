@@ -1,12 +1,36 @@
-# Progression inspection and next-level preview
+# Progression and level advancement
 
-Open Progression from the character header or section navigation. Expand a held class for its current row, or Training for existing ranks and caps. Select a class to compare its next row with the current combined class values. Select an optional ability increase at the appropriate levels. Resetting the preview, switching characters or leaving the tab clears the draft. No XP, rolls, training purchases, choices or level changes are saved.
+Open Progression from the character header or section navigation. Expand a held class for its current row, or Training for existing ranks and caps. Select a class to compare its next row with the current combined class values. Try an ability increase at the appropriate levels. Resetting, switching characters or leaving the tab clears the draft. Saved XP stays on the sheet.
 
-Use **Choose class** to browse continuing classes, new basic classes and optional advanced or prestige classes. Search by class, feature or prerequisite. Expand a row for projected gains and sources. **Preview class** updates only the comparison on this tab. Cancel keeps the previous preview. Advanced prerequisites are displayed for review and eligibility stays unverified.
+## Applying a level
+
+1. **Record XP** saves the GM's award or a corrected total. Enter a total first on sheets with unknown XP. The form shows any cap before saving. One award can grant at most one level. See *d20 Modern Core Rulebook*, PDF pp. 19 and 40.
+2. At the threshold, choose the class and any required ability increase. Changing classes clears class-dependent choices. Canceling the class picker preserves them.
+3. Open **Level choices**. Choose any talent or class feat, enter or roll the Hit Die, and allocate all skill points. Select a general feat when earned. The sheet rechecks prerequisites as ranks and other awards change. For older sheets with unknown species, select the applicable skill point rate if prompted.
+4. If Wealth is recorded, enter the Profession check total including modifiers. The sheet adds any increase from ranks, including those just bought. See *d20 Modern Core Rulebook*, PDF pp. 40–42 and 71.
+5. **Review level** summarizes the proposed changes. Cancel returns to the draft. **Apply level** updates the active character and level history in browser storage. A warning identifies session-only saves if storage is unavailable.
+
+Check situational effects and Tribal or Beastlord technology restrictions with the GM. Unresolved rulings and unsupported feat prerequisite checks remain blocked. Encounter XP calculation is outside this flow.
+
+## Advanced and prestige classes
+
+Use **Include advanced classes** and **Choose class** to compare the 46 campaign options. Search by class, feature or prerequisite. **Show available only** filters the picker to classes whose requirements the saved sheet meets. Expand a row for checks, projected gains and sources. **Preview class** keeps the comparison on this tab. Cancel keeps the previous preview.
+
+The [entry checks](../../packages/rules/class-entry.js) use the character's existing base attack, training, feats, talents, traits and origin. An unmet prerequisite blocks the level draft. A player can confirm a missing fact such as a qualifying primary allegiance individually. A confirmation cannot override a known failure. Class levels already held do not repeat initial entry checks. Evolutionary still requires mutation options enabled. Master Tech uses the campaign skill Craft (electronic) for the printed Craft (electrical).
+
+The [advanced features](../../packages/rules/advanced-features.js) and [Fallout features](../../packages/rules/fallout-features.js) use the selected class row and published rules. Open a feature for its benefit and page reference. Required selections appear in the draft. Applying the level records separate features, upgrades, bonus grants and choices. A feat also shown as its granting class feature only applies once. Advanced classes load automatically on a saved sheet that holds one.
+
+For example, Soldier entry requires a base attack bonus of +3, 3 ranks in Knowledge (tactics) and Personal Firearms Proficiency. Buying those ranks during the proposed level cannot qualify the character. A qualified Soldier selects Weapon Focus at entry. A later specialization uses an existing focus. See *D20 Modern Core Rulebook*, PDF pp. 165–167. Focus choices use the Core proficiency picker. Custom equipment profiles are outside its coverage.
+
+Enclave Enhanced Deathclaw 1 adds the rolled Intelligence gain before training, grants native literacy and unlocks separate language purchases. Record the language for each full new rank. See *Fallout d20 Rules*, PDF p. 45 and FALLOUT-34. Evolutionary grants 4 MP at levels 2, 5, 8 and 10. Bank them or buy up to one mutation per new character level. Re-Evolution has a separate exchange allowance. See *d20 Apocalypse*, PDF pp. 95–96 and APOCALYPSE-03.
+
+Passive bonuses apply to supported sheet checks and totals. Activated abilities, target-dependent effects, campaign access, custom equipment and individual power uses still need table context. Review the feature text on the saved sheet. A legacy sheet missing earlier choices can require additional information before an upgrade.
+
+The class lists and feature descriptions follow [campaign access](../fallout-ruleset.md#advanced-and-prestige-classes), *D20 Modern Core Rulebook* PDF pp. 165–188, *Fallout d20 Rules* PDF pp. 23–45, *d20 Past* PDF pp. 35–36, *D20 Future* PDF pp. 17–36 and *d20 Apocalypse* PDF pp. 60–63, 84–85 and 95–96.
 
 ## Calculation sequence
 
-1. [Catalog](../../packages/compendium/advancement.js) reads Core Table 1-2, PDF p. 19, species adjustments and the six basic class progressions. Include advanced classes loads the approved rules collection. The 46 additional choices display prerequisites without evaluating character eligibility. Campaign class names and IDs distinguish Expedition Explorer from Ruins Explorer.
+1. [Catalog](../../packages/compendium/advancement.js) reads Core Table 1-2, PDF p. 19, species adjustments and the six basic class progressions. Include advanced classes loads the approved rules collection. Campaign class names and IDs distinguish Expedition Explorer from Ruins Explorer.
 2. [Progression state](../../packages/rules/advancement.js) looks up the next XP threshold by effective level and the next feat, ability increase and caps by actual level. A missing XP value stays unknown. A missing species and effective level together default to no adjustment for the XP comparison. Stop at the last published XP threshold. See [campaign advancement](../fallout-ruleset.md#experience-level-advancement-and-multiclassing) and Fallout PDF pp. 6, 8–9.
 3. Replace the selected class's cumulative row, or add level 1 of a new class. Sum base attack, Fortitude, Reflex, Will, Defense and Reputation. Compute additional attacks from combined base attack. Current sheet totals can also contain personal and equipment modifiers. Core PDF pp. 40–42, CORE-01 through CORE-03.
 4. Use the class award and new total level for action points. Show HP as a range with a minimum gain of 1 and include retroactive Constitution changes. Use the Deathclaw Hit Die override. Skill points use permanent Intelligence without a first-level multiplier. Include recorded Robust, Swift Learner and Smarty Pants where applicable. Use both Human and nonhuman rates if the species is missing and rates differ. Core PDF pp. 26 and 40–42, Fallout PDF pp. 8–9 and 20–22, Future PDF pp. 17–36.
@@ -15,7 +39,7 @@ Use **Choose class** to browse continuing classes, new basic classes and optiona
 
 At basic class levels 1, 3, 5, 7 and 9, expand the class talent list under the projected gains. Search by talent or tree name and use **Show available only** to narrow the list. Each entry shows its tree, prerequisites, benefit and source. General feats earned at the same character level have independent filters.
 
-The [talent preview](../../packages/rules/talent-preview.js) checks the saved character against the selected class’s Core and Fallout trees. For example, a Strong Hero who already has Extreme Effort qualifies for Improved Extreme Effort. Advanced Extreme Effort still requires the improved talent. Infiltrator 4 counts as having Evasion for Fast Hero prerequisites. See *D20 Modern Core Rulebook*, PDF pp. 21–32 and 172.
+The [talent preview](../../packages/rules/talent-preview.js) checks the saved character against the selected class’s Core and Fallout trees. For example, a Strong Hero who already has Extreme Effort qualifies for Improved Extreme Effort. Advanced Extreme Effort still requires the improved talent. Infiltrator 4 and Ruins Explorer 8 each count as having Evasion for Fast Hero prerequisites. See *D20 Modern Core Rulebook*, PDF pp. 21–32 and 172, and *D20 Future*, PDF pp. 24–26, ruling FUTURE-93.
 
 The preview counts distinct recorded languages for Linguist, following character creation. Fewer than three calls for review because saved sheets can omit languages a character only reads. Hellfire and Brimstone requires GM confirmation of qualifying membership. See *Fallout d20 Rules*, PDF pp. 21–22. Reviewing these options leaves the saved sheet and the starting talent picker unchanged.
 
@@ -97,4 +121,4 @@ Class-only imports carry their own prerequisites, benefit and source in the clas
 
 Run `npm test -- advancement.test.js feat-preview.test.js talent-preview.test.js progression.test.jsx`. For Rowan, advancing Strong from level 2 to 3 produces total level 4. The threshold is 6,000 XP. Before the optional ability increase the preview shows 2–9 HP, 5 skill points, 7 action points gained and 11 available. Base attack rises from +2 to +3. Rank caps become 7 and 3.5. The saved character remains level 3.
 
-This screen does not calculate encounter XP, enforce entry requirements, assign ranks, choose new features, roll HP or resolve a Wealth check. Those decisions belong to a future level-up workflow.
+Run `npm test -- level-up level-training level-awards progression.test.jsx read-only-api` for the saved workflow. With Rowan, set 6,000 XP, advance Strong, increase Strength, choose Improved Extreme Effort, enter 5 on the Hit Die, buy 5 Jump ranks and enter a Profession total of 8. Review and apply. Reload to verify level 4, 24 current HP, 11 action points and Wealth +5.

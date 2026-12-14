@@ -1,0 +1,9 @@
+.defense-context {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .55rem .9rem;
+}
+.defense-context label { min-width: 0; margin: 0; }
+.defense-context select, .defense-context input[type="number"] { display: block; margin-top: .25rem; width: 100%; }
+.defense-context label:has(input[type="checkbox"]) { display: flex; align-items: center; gap: .45rem; }
+.defense-context input[type="checkbox"] { min-height: 1.8rem; accent-color: var(--accent); flex: none; }

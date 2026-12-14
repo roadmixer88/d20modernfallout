@@ -17,7 +17,8 @@ function familiesFor(condition) {
 
 function overlaps(a, b) {
   return (a.sourceId && a.sourceId === b.sourceId)
-    || (a.effect.bonusType && a.effect.bonusType === b.effect.bonusType)
+    || (a.effect.bonusType && a.effect.bonusType === b.effect.bonusType &&
+      ((a.kind !== 'ability' && b.kind !== 'ability') || !['dodge', 'circumstance', 'untyped'].includes(a.effect.bonusType)))
     || a.families.some(family => b.families.includes(family))
 }
 
@@ -37,7 +38,9 @@ function stackEffects(matches) {
       if (radX >= 10) continue
       effect.value = Math.min(effect.value, 10 - radX)
       radX += effect.value
-    } else if (accepted.some(other => effect.target === other.effect.target && overlaps(candidate, other))) {
+    } else if (accepted.some(other => overlaps(candidate, other) &&
+      (effect.target === other.effect.target || ((candidate.kind === 'ability' || other.kind === 'ability') &&
+        effect.bonusType && effect.bonusType === other.effect.bonusType)))) {
       continue
     }
     accepted.push(candidate)

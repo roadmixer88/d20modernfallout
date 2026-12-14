@@ -1,6 +1,7 @@
 import { abilityModifier } from './character-creation.js'
 import { checkModifier } from './dice.js'
-import { conditionRows } from './conditions.js'
+import { featCount } from './passives.js'
+import { conditionTotal, conditionRows } from './conditions.js'
 
 export function getAbilityCheck(character, key, activeArmor) {
   const ability = character.abilities?.find(ability => ability.key === key)
@@ -20,6 +21,11 @@ export function getAbilityCheck(character, key, activeArmor) {
   if (armorAdjustment) rows.push([`${activeArmor.name} (${name} score)`, armorAdjustment])
   let effectiveScore = Number.isSafeInteger(score) ? score + scoreAdjustment : null
   const scoreEffects = conditionRows(character, ['ability.all.score', `ability.${name.toLowerCase()}.score`])
+  // Fallout PDF p. 17. Maximum HP depends on CON, never STR.
+  if (key === 'STR' && featCount(character, 'Adrenaline Rush') && Number.isSafeInteger(character.hp)) {
+    const max = maximumHp(character)
+    if (max != null && 2 * character.hp < max) scoreEffects.push(['Adrenaline Rush (perk)', 1])
+  }
   let conditionAdjustment = 0
   if (effectiveScore !== null) {
     for (const [source, amount] of scoreEffects) {
@@ -32,6 +38,21 @@ export function getAbilityCheck(character, key, activeArmor) {
   const modifier = temporaryModifier === null ? null : temporaryModifier + armorAdjustment + conditionAdjustment
   const adjustment = base === null || modifier === null ? null : modifier - base
   return { base, modifier, adjustment, armorAdjustment, conditionAdjustment, effectiveScore, rows }
+}
+
+// Core PDF pp. 40–41, 143, 216. Retain the sheet's one-HP-per-level
+// floor for the maximum only. Temporary HP pools are independent.
+export function maximumHitPoints(character) {
+  const base = checkModifier(character.play?.find(([label]) => label === 'Max HP')?.[1])
+  if (base === null) return { base, effective: null, appliedDelta: null }
+  const adjustment = conditionHitPointAdjustment(character) + conditionTotal(character, 'stat.max-hp')
+  const floor = character.level ?? 1
+  const effective = Math.max(floor, base + adjustment)
+  return { base, effective, appliedDelta: effective - base, adjustment, floor }
+}
+
+export function maximumHp(character) {
+  return maximumHitPoints(character).effective
 }
 
 export function conditionHitPointAdjustment(character) {

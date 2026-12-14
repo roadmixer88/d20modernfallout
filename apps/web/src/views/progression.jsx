@@ -4,7 +4,7 @@ import { Breakdown, Total } from '../components/totals.jsx'
 import { useCatalog } from '../catalog.js'
 import { fetchRulesCatalog } from '../rules-catalog.js'
 import { progressionCatalog } from '../../../../packages/compendium/advancement.js'
-import { progressionState } from '../../../../packages/rules/advancement.js'
+import { progressionState, recordExperience } from '../../../../packages/rules/advancement.js'
 import { LevelPreview } from './level-preview.jsx'
 import './progression.css'
 
@@ -26,8 +26,44 @@ function fxGroup(fx) {
 
 const number = n => n == null ? null : n.toLocaleString('en-US')
 
-export function Progression({ character, loadRules = fetchRulesCatalog }) {
-  const [includeAdvanced, setIncludeAdvanced] = useState(false)
+function Experience({ character, catalog, save }) {
+  const [editing, setEditing] = useState(false)
+  const [amount, setAmount] = useState('')
+  const [add, setAdd] = useState(character.xp != null)
+  const { xp, capped, error } = recordExperience(character, catalog, amount === '' ? null : Number(amount), add)
+  if (!editing) return <button type="button" onClick={() => {
+    setAmount('')
+    setAdd(character.xp != null)
+    setEditing(true)
+  }}>Record XP</button>
+  return <form className="level-xp" onSubmit={event => {
+    event.preventDefault()
+    if (error) return
+    save({ ...character, xp }, number(xp) + ' XP recorded.')
+    setEditing(false)
+  }}>
+    {character.xp != null && <select aria-label="XP entry" value={add ? 'add' : 'set'}
+      onChange={event => setAdd(event.target.value === 'add')}>
+      <option value="add">Add award</option><option value="set">Set total</option>
+    </select>}
+    <label>{add ? 'XP earned' : 'Total XP'} <input autoFocus required type="number" min={add ? 1 : 0}
+      value={amount} onChange={event => setAmount(event.target.value)} /></label>
+    <button className="creation-primary" disabled={!!error}>Save XP</button>
+    <button type="button" onClick={() => setEditing(false)}>Cancel</button>
+    <span role="status">{amount && (error ?? (number(xp) + ' XP total' +
+      (capped ? ' · Capped at one level per award (Core PDF p. 40).' : '')))}</span>
+  </form>
+}
+
+export function Progression({ character, loadRules = fetchRulesCatalog, onSaveProgression, onRoll }) {
+  const [notice, setNotice] = useState('')
+  const [includeAdvanced, setIncludeAdvanced] = useState(() => character.classes.some(c =>
+    c.id && !c.id.endsWith('-hero')))
+  function save(updated, message) {
+    const status = onSaveProgression(updated)
+    setNotice(message + ' ' + status)
+    if (updated.level !== character.level) document.getElementById('section-heading')?.focus()
+  }
   const rules = useCatalog(includeAdvanced ? loadRules : undefined)
   const catalog = useMemo(() => progressionCatalog(character, rules.items), [character, rules.items])
   const state = progressionState(character, catalog)
@@ -59,8 +95,18 @@ export function Progression({ character, loadRules = fetchRulesCatalog }) {
         {remaining != null && <progress aria-label="Experience toward next level"
           value={Math.min(threshold, Math.max(0, character.xp))} max={threshold} />}
         <span>{remaining == null ? 'XP remaining unknown' : remaining ? number(remaining) + ' XP to go' : 'XP threshold reached'}</span>
+        {onSaveProgression && <Experience key={character.level} character={character} catalog={catalog} save={save} />}
       </div>}
-      <LevelPreview key={character.id ?? 'sample'} character={character} catalog={catalog} state={state} advanced={advanced} />
+      {notice && <p role="status" className="level-change">{notice}</p>}
+      {character.mutationPoints != null && <p>Banked mutation points · {character.mutationPoints}</p>}
+      <LevelPreview key={(character.id ?? 'sample') + character.level} character={character} catalog={catalog}
+        state={state} advanced={advanced} onRoll={onRoll} save={onSaveProgression && save} />
+      {!!character.advancementHistory?.length && <Disclosure label="Level history" summary={character.advancementHistory.length + ' saved'}>
+        {character.advancementHistory.slice().reverse().map(entry => <p key={entry.level}>
+          <strong>Level {entry.level} · {entry.className} {entry.classLevel}</strong> · {number(entry.xp)} XP
+          {entry.increase && ' · +1 ' + entry.increase} · +{entry.hpGain} HP · +{entry.actionPoints} AP · {entry.skillPoints} skill points
+        </p>)}
+      </Disclosure>}
       <p className="source">Effective level sets the XP threshold. Character level sets feats, ability increases and rank caps.
         {!character.species && character.effectiveLevel == null && ' No species is recorded. The XP preview assumes no level adjustment.'}
         {' '}Core Rulebook · PDF pp. 19, 40–42 · Fallout campaign advancement rules</p>

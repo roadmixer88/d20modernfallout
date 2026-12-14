@@ -33,8 +33,11 @@ function talentOptions(character, held, hero) {
   }
   // Core PDF p. 172. Improved Evasion satisfies this prerequisite without
   // granting the Fast Hero talent itself.
-  const improvedEvasion = held.some(c => c.hero.id === 'core.class.infiltrator' && c.levels >= 4)
-  const substitutesEvasion = improvedEvasion && !owned.has('core.talent.evasion')
+  const evasionSource = held.some(c => c.hero.id === 'core.class.infiltrator' && c.levels >= 4)
+    ? 'Infiltrator’s Improved Evasion, Core PDF p. 172'
+    : held.some(c => c.hero.id === 'future.class.explorer' && c.levels >= 8)
+      ? 'Ruins Explorer’s Evasion, Future PDF pp. 24–26 · FUTURE-93' : null
+  const substitutesEvasion = !!evasionSource && !owned.has('core.talent.evasion')
   const qualifies = id => owned.has(id) || (id === 'core.talent.evasion' && substitutesEvasion)
   const languages = new Set((character.languages ?? []).map(language =>
     (language.name ?? language).trim().toLowerCase()).filter(Boolean))
@@ -49,7 +52,7 @@ function talentOptions(character, held, hero) {
         const choices = group.any.map(key => names.get(key))
         const text = choices.length === 1 ? choices[0] : 'one of (' + choices.join(' or ') + ')'
         const substituted = substitutesEvasion && group.any.includes('core.talent.evasion')
-        requirements.push(substituted ? text + ' (met by Infiltrator’s Improved Evasion, Core PDF p. 172)' : text)
+        requirements.push(substituted ? text + ' (met by ' + evasionSource + ')' : text)
         if (!group.any.some(qualifies)) {
           // Keep the full list in the expanded details for Damage Reduction.
           missing.push(id.startsWith('core.talent.damage-reduction-') && choices.length > 1

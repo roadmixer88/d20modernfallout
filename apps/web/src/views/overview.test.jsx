@@ -80,7 +80,7 @@ test('places quick rolls between play stats and ability controls and carries the
   const previews = sheet.querySelector('aside')
   expect(previews.querySelector('h2').textContent).toBe('Quick Rolls')
   expect(previews.nextElementSibling.querySelector('h3').textContent).toBe('Abilities')
-  changeValue(previews.querySelector('input'), '  Search ')
+  changeValue(previews.querySelector('#preview-query'), '  Search ')
   click(previews.querySelector('[type="submit"]'))
   expect(onPreviewSearch).toHaveBeenCalledWith('  Search ')
 })

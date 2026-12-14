@@ -1,0 +1,155 @@
+// @vitest-environment jsdom
+import React from 'react'
+import { expect, test, vi } from 'vitest'
+import { changeValue, click, render } from '../test-dom.js'
+import { loadCharacter, saveCharacter, savedCharacters } from '../character-storage.js'
+import { sampleCharacter } from '../sample.js'
+import { CharacterSheet } from './character-sheet.jsx'
+import { activeAbilities, activateAbility } from '../../../../packages/rules/activations.js'
+import { conditionRows } from '../../../../packages/rules/conditions.js'
+import { applyDamage } from '../../../../packages/rules/damage.js'
+
+const sheet = key => render(<CharacterSheet key={key} loadCatalog={async () => []} />)
+const active = () => activeAbilities(loadCharacter(localStorage))
+const button = (root, text) => [...root.querySelectorAll('button')].find(b => b.textContent === text)
+
+function choose(root, id) {
+  click(root.querySelector('.situational summary'))
+  changeValue(root.querySelector('[aria-label="Situational ability"]'), id)
+}
+
+test('Sudden Action changes the initiative count, not the base modifier (Core PDF p. 175)', () => {
+  saveCharacter(localStorage, { ...sampleCharacter, created: true, id: 'guard', classes: [{ name: 'Bodyguard', levels: 4 }] })
+  const root = sheet(1)
+  click(root.querySelector('[aria-label="Roll Initiative"]'))
+  click(button(root, 'Spend 1 AP'))
+  const count = loadCharacter(localStorage).initiativeCount
+  expect(count).toBe(Number(root.querySelector('.roll-result strong').textContent))
+  choose(root, 'core.sudden-action')
+  const input = root.querySelector('.ability-form input')
+  changeValue(input, '5')
+  expect(button(root, 'Activate Sudden Action').disabled).toBe(true)
+  changeValue(input, '3')
+  click(button(root, 'Activate Sudden Action'))
+  expect(loadCharacter(localStorage).initiativeCount).toBe(count + 3)
+  expect(button(root, 'Spend 1 AP')).toBeUndefined()
+  sheet(2)
+  expect(root.querySelector('.situational').textContent).toContain('Current initiative ' + (count + 3))
+  click(button(root, 'End combat'))
+  expect(loadCharacter(localStorage).initiativeCount).toBeUndefined()
+  choose(root, 'core.sudden-action')
+  click(root.querySelector('[aria-label="Roll Initiative"]'))
+  expect(root.querySelector('.ability-form').textContent).toContain('No uses left this day')
+})
+
+test('Scientific Improvisation checks Craft, shares the AP limit and times the first use (Core PDF p. 177)', () => {
+  saveCharacter(localStorage, { ...sampleCharacter, created: true, id: 'field', classes: [{ name: 'Field Scientist', levels: 2 }] })
+  const root = sheet(1)
+  choose(root, 'core.scientific-improvisation')
+  changeValue(root.querySelector('.ability-form select'), 'skill.craft-structural.check')
+  changeValue(root.querySelector('.ability-form input'), '5')
+  const random = vi.spyOn(Math, 'random').mockReturnValue(.95)
+  try {
+    click(button(root, 'Roll to activate Scientific Improvisation'))
+    expect(active()[0].readyRounds).toBe(2)
+    expect(root.querySelector('.roll-entry').textContent).toContain('DC 10')
+    click(root.querySelector('[aria-label="Roll Strength"]'))
+    expect(button(root, 'Spend 1 AP').disabled).toBe(true)
+    click(button(root, 'Next round'))
+    click(button(root, 'Use item · 2 rounds'))
+    click(button(root, 'Next round'))
+    expect(active()[0].rounds).toBe(1)
+    click(button(root, 'Next round'))
+    expect(active()).toEqual([])
+  } finally { random.mockRestore() }
+})
+
+test('Intuition respects natural 1 and 20 on saves (Core PDF pp. 29, 133)', () => {
+  const hero = { ...sampleCharacter, classes: [{ name: 'Dedicated', levels: 4 }], talents: [{ name: 'Intuition' }] }
+  const use = (die, modifier) => activateAbility(hero, [], { id: 'core.intuition' },
+    { roll: () => die + modifier, resolveCheck: () => ({ modifier }) }).message
+  expect(use(1, 15)).toContain('Check failed')
+  expect(use(20, -6)).toContain('Check succeeded')
+})
+
+test('Extreme Effort survives reload and unrelated rolls, then contributes exactly once (Core PDF p. 22)', () => {
+  const root = sheet(1)
+  click(root.querySelector('.situational summary'))
+  click(button(root, 'Activate Extreme Effort'))
+  expect(active()).toHaveLength(1)
+  sheet(2)
+  expect(root.querySelector('.ability-active').textContent).toContain('+2 Strength checks')
+  click(root.querySelector('[aria-label="Roll Dexterity"]'))
+  expect(active()).toHaveLength(1)
+  click(root.querySelector('[aria-label="Roll Strength"]'))
+  expect(active()).toHaveLength(0)
+  expect(root.querySelector('.roll-entry').textContent).toContain('Extreme Effort')
+  click(root.querySelector('[aria-label="Roll Strength"]'))
+  expect(root.querySelector('.roll-entry').textContent).not.toContain('Extreme Effort')
+})
+
+test('Tactical Aid persists across roster switches and ticks only on the recipient (Core PDF p. 167)', () => {
+  const ally = { ...sampleCharacter, created: true, id: 'ally', name: 'Kit' }
+  saveCharacter(localStorage, ally)
+  saveCharacter(localStorage, { ...ally, id: 'actor', name: 'Ash', talents: [], classes: [{ name: 'Soldier', levels: 4 }] })
+  const root = sheet(1)
+  click(root.querySelector('.situational summary'))
+  const boxes = root.querySelectorAll('.ability-form input')
+  click(boxes[0])
+  click(boxes[1])
+  click(button(root, 'Activate Tactical Aid · Attack'))
+  expect(loadCharacter(localStorage).id).toBe('actor')
+  expect(active()).toHaveLength(0)
+  expect(activeAbilities(savedCharacters(localStorage)[0])[0].rounds).toBe(2)
+  changeValue([...root.querySelectorAll('select')].find(s => s.value === 'actor'), 'ally')
+  expect(root.querySelector('.ability-active').textContent).toContain('from Ash')
+  click(button(root, 'Next round'))
+  expect(active()[0].rounds).toBe(1)
+  click(button(root, 'Next round'))
+  expect(active()).toHaveLength(0)
+})
+
+test('Leadership rolls Diplomacy and applies the selected skill to the ally (Future PDF p. 27)', () => {
+  const ally = { ...sampleCharacter, created: true, id: 'ally', name: 'Kit' }
+  saveCharacter(localStorage, ally)
+  saveCharacter(localStorage, { ...ally, id: 'actor', name: 'Ash', talents: [], classes: [{ name: 'Field Officer', levels: 1 }] })
+  const root = sheet(1)
+  click(root.querySelector('.situational summary'))
+  click(root.querySelector('.ability-form input'))
+  changeValue(root.querySelector('.ability-form select'), 'skill.jump.check')
+  const random = vi.spyOn(Math, 'random').mockReturnValue(.95)
+  try {
+    click(button(root, 'Roll to activate Leadership'))
+    expect(root.querySelector('.situational [role=status]').textContent).toContain('Applied to Kit')
+    expect(activeAbilities(savedCharacters(localStorage)[0])[0].effects[0]).toMatchObject({ target: 'skill.jump.check', value: 1 })
+  } finally { random.mockRestore() }
+})
+
+test('Exploit Weakness uses the Intelligence check and changes attacks until combat ends (Core PDF p. 28)', () => {
+  saveCharacter(localStorage, { ...sampleCharacter, created: true, id: 'actor', talents: [{ name: 'Exploit Weakness' }] })
+  const root = sheet(1)
+  const random = vi.spyOn(Math, 'random').mockReturnValue(.95)
+  try {
+    click(root.querySelector('.situational summary'))
+    click(button(root, 'Roll to activate Exploit Weakness'))
+    expect(active()).toHaveLength(1)
+    click(button(root, 'Combat'))
+    click(root.querySelector('[aria-label="Roll Melee attack"]'))
+    expect(root.querySelector('.roll-entry').textContent).toContain('INT instead of STR')
+    click(button(root, 'End combat'))
+    expect(active()).toHaveLength(0)
+  } finally { random.mockRestore() }
+})
+
+test('typed bonuses overlap across general and specific scopes and one-hit reduction expires only on damage', () => {
+  const effect = (target, value, bonusType) => ({ target, value, bonusType, op: 'add' })
+  const conditions = [effect('save.all', 2, 'morale'), effect('save.will', 4, 'morale'),
+    effect('defense.total', 1, 'dodge'), effect('defense.total', 2, 'dodge')]
+    .map((e, i) => ({ kind: 'ability', name: String(i), effects: [e] }))
+  conditions.push({ kind: 'ability', duration: 'damage', effects: [effect('stat.damage-reduction', 5)] })
+  const actor = { ...sampleCharacter, conditions }
+  expect(conditionRows(actor, ['save.will', 'save.all'])).toEqual([['1', 4]])
+  expect(conditionRows(actor, ['defense.total'])).toHaveLength(2)
+  expect(applyDamage(actor, null, 0).conditions).toHaveLength(5)
+  expect(applyDamage(actor, null, 8)).toMatchObject({ hp: actor.hp - 3, conditions: conditions.slice(0, 4) })
+})

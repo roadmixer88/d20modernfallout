@@ -283,7 +283,7 @@ function classEntry(record, existing) {
     }
   }
   return { ...entry({ ...record, name }, 'class', eligibility, description, notes, rulings),
-    hitDie: record.hitDie, progression, advancement, prerequisites: requirements ? undefined : record.prerequisites }
+    hitDie: record.hitDie, classSkills, progression, advancement, prerequisites: requirements ? undefined : record.prerequisites }
 }
 
 const skillDecisions = {
@@ -339,6 +339,7 @@ function power(record) {
 // instead of descriptions. These summaries follow the reviewed companion
 // Markdown and retain each record's own PDF pages.
 const featureDescriptions = {
+  'explorer-evasion': 'When a successful Reflex save would halve damage, take none. If you already have evasion, gain improved evasion and take half damage on a failed save. This feature counts as Evasion for prerequisites.',
   'daredevil-fearless': 'Gain +4 morale on Will saves against fear and level checks opposing Intimidate.',
   'daredevil-nip-up': 'Stand from prone as a free action.',
   'daredevil-action-boost': 'Spend up to two action points per round. Choose the second after seeing the first die but before the GM announces the outcome.',
@@ -375,6 +376,7 @@ const featureDescriptions = {
 }
 
 const featureRulings = {
+  'explorer-evasion': 'FUTURE-93',
   'martial-artist-iron-fist-all-attacks': 'CORE-25', 'investigator-nonlethal-force': 'CORE-26',
   'negotiator-talk-down-all-opponents': 'CORE-27', 'ambassador-open-arms': 'FUTURE-08',
   'engineer-reconfigure-weapon': 'FUTURE-10', 'explorer-explorer-lore': 'FUTURE-11',

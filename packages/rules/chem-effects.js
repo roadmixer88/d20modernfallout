@@ -26,7 +26,8 @@ function effectRoll(character, roll, target, label, dice, minimum = 0) {
 function save(character, name, dc, reason, roll) {
   const { modifier, rows } = savingThrow(character, name)
   if (modifier === null) return { error: 'Cannot roll ' + name + '. The recorded save is missing or invalid.' }
-  const total = roll({ label: reason + ' · ' + name + ' DC ' + dc, dice: '1d20', rows, modifier })
+  const total = roll({ label: reason + ' · ' + name + ' DC ' + dc, dice: '1d20', rows, modifier,
+    ...(name === 'Will' && { targets: ['save.all', 'save.will'] }) })
   const natural = total - modifier
   const passed = natural === 20 || (natural !== 1 && total >= dc)
   return { passed, message: name + ' ' + total + ' against DC ' + dc + (passed ? ' succeeded.' : ' failed.') }

@@ -4,14 +4,131 @@ import { expect, test, vi } from 'vitest'
 import { listCampaignEquipment } from '../../../../packages/compendium/campaign-equipment.js'
 import { inventoryProfiles } from '../../../../packages/compendium/inventory-profiles.js'
 import { getAbilityCheck } from '../../../../packages/rules/ability-check.js'
-import { activeTemporaryPools, applyDamage, damageReduction, radiationDamage, setRadiationDamage,
+import { activeTemporaryPools, applyDamage, damageReduction, massiveDamageSave, massiveDamageThreshold,
+  radiationDamage, reflexDamage, saveSucceeded, setRadiationDamage,
   spendTemporaryHp, temporaryHitPoints } from '../../../../packages/rules/damage.js'
 import { sampleCharacter } from '../sample.js'
+import { loadCharacter, saveCharacter } from '../character-storage.js'
 import { CharacterSheet } from '../pages/character-sheet.jsx'
 import { changeValue, click, render } from '../test-dom.js'
 import { Combat } from './combat.jsx'
 
 const catalog = inventoryProfiles()
+
+test('Reflex for half resolves the best qualifying protection only (Core pp. 24, 172, Fallout p. 18, Future p. 26)', () => {
+  const hero = { talents: [{ name: 'Evasion' }], feats: [{ name: 'Hit the Deck' }] }
+  const medium = { category: 'medium' }
+  expect(reflexDamage(hero, null, 19, true, true).damage).toBe(0)
+  expect(reflexDamage(hero, { category: 'light' }, 19, false, true).damage).toBe(19)
+  expect(reflexDamage(hero, medium, 19, true, true).damage).toBe(4)
+  expect(reflexDamage(hero, medium, 19, true, false).damage).toBe(9)
+  const infiltrator = { classes: [{ name: 'Infiltrator', levels: 4 }] }
+  expect(reflexDamage(infiltrator, null, 19, false, true).damage).toBe(9)
+  expect(reflexDamage(infiltrator, medium, 19, false, true).damage).toBe(19)
+  const explorer = { classes: [{ name: 'Ruins Explorer', levels: 8 }] }
+  expect(reflexDamage(explorer, medium, 19, true, true).damage).toBe(0)
+  expect(reflexDamage(explorer, medium, 19, false, true).damage).toBe(19)
+  explorer.specialAbilities = [{ id: 'future.rule.explorer-evasion', option: 'Improved Evasion' }]
+  expect(reflexDamage(explorer, medium, 19, false, true).damage).toBe(9)
+})
+
+test('current Constitution, repeated feats, final Tough SOB tier and Daredevil stack, Glowing One is immune (Core pp. 85, 142, 174, Fallout pp. 21, 31)', () => {
+  const hero = { ...sampleCharacter, conditions: setRadiationDamage(sampleCharacter, 2),
+    feats: [{ name: 'Improved Damage Threshold', details: [['Source', 'First, Second']] }],
+    talents: [1, 2, 3].map(n => ({ name: 'Tough SOB ' + n })), classes: [{ name: 'Daredevil', levels: 10 }] }
+  expect(massiveDamageThreshold(hero).threshold).toBe(25)
+  expect(massiveDamageSave(hero, 24, 3)).toBe(false)
+  expect(massiveDamageSave(hero, 25, 3)).toBe(true)
+  expect(massiveDamageSave(hero, 26, 3)).toBe(true)
+  expect(massiveDamageSave(hero, 26, 0)).toBe(false)
+  expect(massiveDamageSave({ ...hero, classes: [{ name: 'Glowing One', levels: 10 }] }, 26, 3)).toBe(false)
+  expect(saveSucceeded({ roll: { dice: [1] }, result: 25 }, 15)).toBe(false)
+  expect(saveSucceeded({ roll: { dice: [20] }, result: 10 }, 15)).toBe(true)
+})
+
+test('Combat uses sheet rolls before applying Reflex damage and subsequent massive damage (Core pp. 133, 142)', async () => {
+  const key = 'd20-modern-fallout-rowan-v1'
+  localStorage.setItem(key, JSON.stringify({ hp: 18, inventory: [] }))
+  const sheet = render(<CharacterSheet loadCatalog={async () => []} />)
+  await act(async () => changeValue(sheet.querySelector('#section'), 'combat'))
+  const field = name => sheet.querySelector('[name="' + name + '"]')
+  const button = label => [...sheet.querySelectorAll('button')].find(b => b.textContent === label)
+  const random = vi.spyOn(Math, 'random').mockReturnValue(0)
+  try {
+    changeValue(field('damage'), '27')
+    changeValue(field('damageSave'), 'area')
+    changeValue(field('reflexDC'), '35')
+    random.mockReturnValueOnce(0.99)
+    click(button('Roll Reflex'))
+    expect(sheet.textContent).toContain('Reflex for half · 13 before DR')
+    expect(JSON.parse(localStorage.getItem(key)).hp).toBe(18)
+    click(button('Take damage'))
+    expect(JSON.parse(localStorage.getItem(key)).hp).toBe(5)
+    click(button('Roll Fortitude'))
+    expect(sheet.textContent).toContain('Fortitude 5 vs DC 15 · Failure')
+    click(button('Apply Fortitude result'))
+    expect(JSON.parse(localStorage.getItem(key)).hp).toBe(-1)
+    expect(button('Roll Fortitude')).toBeUndefined()
+  } finally {
+    random.mockRestore()
+  }
+})
+
+test('Reflex uses the adjusted result and locks it after Evasion prevents damage (Core pp. 24, 37)', async () => {
+  saveCharacter(localStorage, { ...sampleCharacter, created: true, id: 'fast', inventory: [],
+    talents: [{ name: 'Evasion' }], classes: [{ name: 'Fast', levels: 3 }] })
+  const sheet = render(<CharacterSheet loadCatalog={async () => []} />)
+  await act(async () => changeValue(sheet.querySelector('#section'), 'combat'))
+  const button = label => [...sheet.querySelectorAll('button')].find(b => b.textContent === label)
+  const random = vi.spyOn(Math, 'random').mockReturnValue(0.5)
+  try {
+    changeValue(sheet.querySelector('[name="damage"]'), '23')
+    changeValue(sheet.querySelector('[name="damageSave"]'), 'other')
+    changeValue(sheet.querySelector('[name="reflexDC"]'), '15')
+    click(button('Roll Reflex'))
+    expect(sheet.textContent).toContain('Full damage · 23 before DR')
+    click(button('Spend 1 AP'))
+    expect(sheet.textContent).toContain('Evasion · 0 before DR')
+    click(button('Take damage'))
+    expect(loadCharacter(localStorage)).toMatchObject({ hp: 18, actionPoints: 3 })
+    expect(button('Spend 1 AP')).toBeUndefined()
+  } finally {
+    random.mockRestore()
+  }
+})
+
+test('Delay Damage spends protection at once, survives reload, then applies only the HP debt once (Core p. 174)', async () => {
+  const actor = () => loadCharacter(localStorage)
+  saveCharacter(localStorage, { ...sampleCharacter, created: true, id: 'daredevil', inventory: [], initiativeCount: 15,
+    classes: [{ name: 'Daredevil', levels: 7 }], conditions: [dose('Med-X'), { ...dose('Voodoo'), temporaryHp: 4 }] })
+  const show = async key => {
+    const sheet = render(<CharacterSheet key={key} loadCatalog={async () => []} />)
+    await act(async () => changeValue(sheet.querySelector('#section'), 'combat'))
+    return sheet
+  }
+  let sheet = await show(1)
+  const button = label => [...sheet.querySelectorAll('button')].find(b => b.textContent === label)
+  const delay = () => sheet.querySelector('button[value="delay"]')
+  changeValue(sheet.querySelector('[name="damage"]'), '15')
+  click(delay())
+  expect(delay()).toBeNull()
+  expect(actor().hp).toBe(18)
+  expect(temporaryHitPoints(actor())).toBe(0)
+  click(button('End combat'))
+  saveCharacter(localStorage, { ...actor(), conditions: [...actor().conditions, { ...dose('Psychobuff'), temporaryHp: 6 }] })
+  sheet = await show(2)
+  for (let round = 1; round < 7; round++) click(button('Next round'))
+  expect(actor().hp).toBe(18)
+  click(button('Next round'))
+  expect(actor().hp).toBe(10)
+  expect(temporaryHitPoints(actor())).toBe(6)
+  expect(delay()).toBeNull()
+  expect(button('Roll Fortitude')).toBeTruthy()
+  click(button('Resolve manually'))
+  click(button('New day'))
+  expect(delay()).toBeTruthy()
+  expect(actor().hp).toBe(10)
+})
 
 test('Gear doses reduce damage in Combat and persist the remaining HP to Overview', async () => {
   const equipment = listCampaignEquipment()

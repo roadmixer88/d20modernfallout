@@ -50,19 +50,20 @@ test('Quick Rolls previews live formulas and sends the same rolls as Combat', ()
   render(<Combat character={character} onRoll={onRoll} />)
   click(button('attack'))
   click(button('damage'))
-  expect(onRoll.mock.calls.slice(0, 2)).toEqual(onRoll.mock.calls.slice(2))
+  const specs = onRoll.mock.calls.map(([{ onNatural, ...roll }]) => ({ ...roll, callback: typeof onNatural }))
+  expect(specs.slice(0, 2)).toEqual(specs.slice(2))
 })
 
 test('Quick Rolls expands and collapses natural attacks in place', () => {
   const character = { ...sampleCharacter, species: 'Deathclaw', attacks: [], inventory: [] }
   const sheet = render(<QuickAttacks character={character} onRoll={vi.fn()} />)
   const toggle = sheet.querySelector('[aria-expanded]')
-  expect(sheet.querySelectorAll('.quick-attack')).toHaveLength(2)
+  expect(sheet.querySelectorAll('.quick-attacks > .quick-attack')).toHaveLength(2)
   click(toggle)
   expect(toggle.getAttribute('aria-expanded')).toBe('true')
   expect(sheet.querySelector('[aria-label="Roll Slam damage"]')).toBeTruthy()
   click(toggle)
-  expect(sheet.querySelectorAll('.quick-attack')).toHaveLength(2)
+  expect(sheet.querySelectorAll('.quick-attacks > .quick-attack')).toHaveLength(2)
 })
 
 test('Quick Rolls offers generic attacks and Gear when unequipped, with separate catalog feedback', () => {

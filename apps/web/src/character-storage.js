@@ -1,9 +1,13 @@
+import { livingAnatomyRanks, restorePassives } from '../../../packages/rules/passives.js'
 import { sampleCharacter } from './sample.js'
 import { carriedWeight, refreshCatalogGear, restoreInventory } from './character-inventory.js'
 
 const storageKey = 'd20-modern-fallout-rowan-v1'
 const createdKey = 'd20-modern-fallout-created-v1'
 const editableFields = ['name', 'player', 'occupation', 'appearance', 'hp', 'actionPoints', 'notes']
+const progressionFields = ['classBonuses', 'level', 'effectiveLevel', 'xp', 'abilities', 'classes', 'play', 'saves', 'combat',
+  'rankCaps', 'skills', 'feats', 'talents', 'specialAbilities', 'advancementHistory', 'languages',
+  'mutationHistoryIncomplete', 'mutationPoints', 'mutations', 'drawbacks']
 
 function restoreFavorites(names) {
   return Array.isArray(names) ? [...new Set(names.filter(name => typeof name === 'string' && name.trim()))] : []
@@ -121,7 +125,7 @@ export function refreshStoredGear(storage, profiles) {
 
 function restoreCreatedCharacter(created) {
   const inventory = restoreInventory(created.inventory, [])
-  return { ...created, inventory, carriedWeight: carriedWeight(inventory),
+  return { ...restorePassives(created), inventory, carriedWeight: carriedWeight(inventory),
     favoriteSkills: restoreFavorites(created.favoriteSkills),
     skillModifiers: restoreSkillModifiers(created.skillModifiers) }
 }
@@ -138,7 +142,16 @@ function loadSample(storage) {
   let inventory
   try {
     const saved = JSON.parse(storage?.getItem(storageKey) ?? 'null')
+    const progress = saved?.progression
+    if (Number.isSafeInteger(progress?.xp) && progress.xp >= 0) character.xp = progress.xp
+    if (Number.isInteger(progress?.level) && progress.level > character.level &&
+      ['abilities', 'classes', 'play', 'saves', 'combat', 'skills', 'feats', 'talents', 'specialAbilities',
+        'advancementHistory'].every(key => Array.isArray(progress[key]))) {
+      for (const key of progressionFields) if (key in progress) character[key] = progress[key]
+    }
     inventory = saved?.inventory
+    if (Number.isSafeInteger(saved?.initiativeCount)) character.initiativeCount = saved.initiativeCount
+    if (saved?.abilityUses) character.abilityUses = saved.abilityUses
     if (Array.isArray(saved?.conditions)) character.conditions = saved.conditions
     if (saved?.equipped && typeof saved.equipped === 'object') character.equipped = saved.equipped
     character.favoriteSkills = restoreFavorites(saved?.favoriteSkills)
@@ -157,10 +170,11 @@ function loadSample(storage) {
   }
   character.inventory = restoreInventory(inventory, character.inventory)
   character.carriedWeight = carriedWeight(character.inventory)
+  character.skills = livingAnatomyRanks(character)
   return character
 }
 
-export function saveCharacter(storage, character) {
+export function saveCharacter(storage, character, others = []) {
   if (!storage) return 'Saved for this session. Browser storage is unavailable.'
   try {
     if (character.created) {
@@ -168,16 +182,23 @@ export function saveCharacter(storage, character) {
       const index = roster.findIndex(record => record.id === character.id)
       if (index === -1) roster.push(character)
       else roster[index] = character
+      for (const ally of others) {
+        const position = roster.findIndex(record => record.id === ally.id)
+        if (position !== -1) roster[position] = ally
+      }
       storage.setItem(createdKey, JSON.stringify({ activeId: character.id, characters: roster }))
       return 'Saved.'
     }
     const fields = Object.fromEntries(editableFields.map(field => [field, character[field]]))
     storage.setItem(storageKey, JSON.stringify({
       ...fields,
+      progression: Object.fromEntries(progressionFields.map(key => [key, character[key]])),
       temporary: character.temporary,
       inventory: character.inventory,
       equipped: character.equipped,
       conditions: character.conditions,
+      abilityUses: character.abilityUses,
+      initiativeCount: character.initiativeCount,
       skillModifiers: character.skillModifiers,
       favoriteSkills: character.favoriteSkills,
     }))

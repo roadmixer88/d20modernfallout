@@ -1,4 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react'
+import { livingAnatomyGrant } from '../../../../packages/rules/passives.js'
 import { startingBackgrounds } from '../../../../packages/compendium/character-creation.js'
 import { SpeciesPicker } from './species-picker.jsx'
 import { BackgroundPicker, backgroundSummary } from './background-picker.jsx'
@@ -230,8 +231,9 @@ export function CharacterCreation({ onCancel, onCreate }) {
               {stats && <p>{skillSpent} of {stats.skillPoints} points spent</p>}
               <ul>{purchases.filter(skill => skill.ranks || skill.grantedRanks || skill.occupationBonus).map(skill =>
                 <li key={skill.id}>{skill.name} · {skill.ranks} purchased · {skill.grantedRanks} granted
+                  {!!livingAnatomyGrant(context.awards, skill) && ' · +1 Living Anatomy'}
                   {skill.occupationBonus ? ' · +1 occupation competence' : ''}
-                  {' · '}{skill.ranks + skill.grantedRanks} total ranks · {skill.ranks * skill.cost} points</li>)}</ul>
+                  {' · '}{skill.ranks + skill.grantedRanks + livingAnatomyGrant(context.awards, skill)} total ranks · {skill.ranks * skill.cost} points</li>)}</ul>
               {context.unavailableRanks.map(skill => <p className="creation-error" key={skill.id}>
                 {skill.name} · {skill.ranks} purchased ranks unavailable
               </p>)}

@@ -1,0 +1,157 @@
+import React from 'react'
+import { meleeTrades, objectSizes, improvisedAttack } from '../../../../packages/rules/attack-options.js'
+import { featCount } from '../../../../packages/rules/passives.js'
+import { diceFormula } from '../../../../packages/rules/dice.js'
+import { unarmedConfirmation, unarmedHit } from '../../../../packages/rules/unarmed.js'
+import { RollButton } from '../components/rolls.jsx'
+
+export function AttackOptions({ character, onCombatChange, attacks, species }) {
+  const choices = character.combatChoices ?? {}
+  const { maxPower, maxExpertise, power, expertise } = meleeTrades(character, choices)
+  const ranged = attacks.some(item => item.attackType === 'Ranged')
+  const melee = attacks.some(item => item.attackType === 'Melee')
+  const sunder = featCount(character, 'Sunder') > 0
+  const set = (key, value) => onCombatChange({ ...choices, [key]: value, last: null })
+  const number = (label, key, value, max) => <label>{label}
+    <input type="number" min="0" max={max} value={value} onChange={e => set(key, e.target.value)} />
+  </label>
+  const sizes = objectSizes.filter(size => improvisedAttack(character, species, size))
+  if (!onCombatChange) return null
+  const summary = [power && 'Power Attack ' + power, expertise && 'Expertise ' + expertise,
+    ranged && choices.distance !== '' && choices.distance != null && choices.distance + ' ft',
+    choices.intoMelee && 'Into melee', choices.nonlethal && 'Nonlethal', choices.object && 'Sunder',
+    choices.speed, choices.size && 'Improvised · ' + choices.size, choices.mode].filter(Boolean)
+  return <details className="attack-options">
+    <summary>Attack options{summary.length > 0 && ' · ' + summary.join(' · ')}</summary>
+    <div>
+      {!!maxPower && number('Power Attack (max ' + maxPower + ')', 'power', power, maxPower)}
+      {!!maxExpertise && number('Combat Expertise (max ' + maxExpertise + ')', 'expertise', expertise, maxExpertise)}
+      {melee && <label><input type="checkbox" checked={!!choices.nonlethal}
+        onChange={e => set('nonlethal', e.target.checked)} /> Nonlethal melee weapon attack</label>}
+      {sunder && <label>Sunder<select value={choices.object ?? ''} onChange={e => set('object', e.target.value)}>
+        <option value="">Off</option><option value="object">Object</option><option value="held">Held or carried object</option>
+      </select></label>}
+      {ranged && number('Distance (ft)', 'distance', choices.distance ?? '')}
+      {ranged && <label><input type="checkbox" checked={!!choices.intoMelee}
+        onChange={e => set('intoMelee', e.target.checked)} /> Target in melee</label>}
+      <label>Vehicle speed for attacks<select value={choices.speed ?? ''} onChange={e => set('speed', e.target.value)}>
+        <option value="">No penalty</option><option>Street</option><option>Highway</option><option>All-out</option>
+      </select></label>
+      {!!sizes.length && <label>Improvised attack<select value={choices.size ?? ''} onChange={e => set('size', e.target.value)}>
+        <option value="">Off</option>{sizes.map(size => <option key={size}>{size}</option>)}
+      </select></label>}
+      {choices.size && <label><input type="checkbox" checked={!!choices.thrown}
+        onChange={e => set('thrown', e.target.checked)} /> Thrown</label>}
+      {number('Target Defense (optional)', 'target', choices.target ?? '')}
+      <button type="button" onClick={() => onCombatChange({})}>Clear combat choices</button>
+    </div>
+    <small>These choices carry between Overview and Combat until cleared or the round advances.</small>
+  </details>
+}
+
+// CORE-11 and Fallout PDF pp. 31–32, 37–38. The player declares the
+// other character's outcome. Keep the attack's original modifier.
+export function FollowUp({ character, attack, onStrike, ranged, onRoll }) {
+  if (!attack || !onStrike) return null
+  const capstone = name => character.classes?.some(c => c.name === name && c.levels >= 10)
+  const great = !ranged && featCount(character, 'Great Cleave') > 0
+  const eligible = ranged ? capstone('Scourge of the Wastes') : featCount(character, 'Cleave') > 0
+  const key = ranged ? 'scourge' : 'cleave'
+  const label = ranged ? 'Scourge' : great ? 'Great Cleave' : 'Cleave'
+  const ranks = character.skills?.find(skill => skill.name === 'Intimidate')?.ranks ?? 0
+  return <>
+    {(great || (eligible && !character.abilityUses?.['round:' + key])) &&
+      <button type="button" title={'After a drop below 0 HP or massive damage knockout, without moving. ' +
+        (ranged ? 'Another target within one range increment.' : 'Another adjacent opponent.')}
+        onClick={() => onStrike({ ...attack, label, cleave: !great && !ranged, scourge: ranged })}>
+        {label} · foe down
+      </button>}
+    {capstone('Raider Ringleader') && <div>
+      <button type="button" onClick={() => onRoll({ ...attack, cleave: false, scourge: false,
+        label: 'Hellspawn vs original Defense' })}>Hellspawn · critical or massive damage</button>
+      <small>On success, target’s allies take −2 morale on attacks, damage and saves for {ranks} rounds.</small>
+    </div>}
+  </>
+}
+
+export function NamedActions({ renderAttack, profile, character, onRoll, showTotals, onChange, attackTotal, damageTotal }) {
+  const { weapon, attack, damageRoll, damage, options } = profile
+  const { id, name } = weapon
+  const state = character.combatChoices ?? {}
+  const update = patch => onChange({ ...state, ...patch })
+  const rollKey = profile.rollKey ?? id
+  const last = state.last?.id === rollKey ? state.last : null
+  const threat = last?.threat
+  const checks = options.automatic ? 0 : options.heavy ? 2 : 1
+  const confirmed = last?.confirmed || (threat && options.automatic && last.hit !== false)
+  const factor = options.criticalFactor ?? 2
+  const copies = 1 + (confirmed ? factor - 1 : 0) + Number(!!options.sunder)
+  const formula = diceFormula(damage)
+  const dice = formula && copies > 1 ? formula.count * copies + 'd' + formula.sides : damage
+  const rows = [...damageRoll.rows]
+  let modifier = damageRoll.modifier
+  if (copies > 1 && formula && modifier != null) {
+    const extra = (copies - 1) * (modifier + formula.adjustment)
+    if (formula.adjustment) rows.push(['Formula modifier', formula.adjustment])
+    rows.push([confirmed && options.sunder ? 'Critical and Sunder' : confirmed ? 'Critical' : 'Sunder', extra])
+    modifier += extra + formula.adjustment
+  }
+  const street = options.melee && options.light && featCount(character, 'Streetfighting') > 0
+  const spent = !!character.abilityUses?.['round:streetfighting']
+  const useStreet = street && state.street === id && !spent
+  const strike = spec => onRoll({ ...spec, onNatural: die => {
+    const hit = unarmedHit(die, spec.modifier, spec.cleave != null ? '' : state.target)
+    update({ cleave: null, ...(spec.cleave != null && { target: '' }), last: { id: rollKey, attack: spec, hit, threat: hit !== false && die >= options.threat, checks: 0 } })
+  } })
+  function confirm() {
+    const roll = unarmedConfirmation(character, last.attack)
+    onRoll({ ...roll, cleave: false, scourge: false, label: name + ' critical confirmation', dice: '1d20', onNatural: die => {
+      const hit = unarmedHit(die, roll.modifier, state.target)
+      const passed = last.checks + 1
+      update({ last: { ...last, checks: passed, failed: hit === false,
+        confirmed: passed === checks && hit === true && !last.unknown, unknown: hit == null || last.unknown } })
+    } })
+  }
+  function deal(spec) {
+    onRoll({ ...spec, strengthDamage: weapon.damageAbility === 'STR', critical: !!confirmed, copies, multiplier: options.increased ? 1.5 : undefined,
+      extraDice: useStreet ? '1d4' : options.extraDice, extraName: useStreet ? 'Streetfighting' : options.mode })
+    update({ last: null, street: null, mode: '',
+      cleave: last?.hit !== false && last?.attack ? { rollKey, attack: last.attack } : null })
+  }
+  return <>
+    {renderAttack ? renderAttack(strike) : <RollButton onRoll={options.beyond ? undefined : strike} label={name + ' attack'} {...attack}>
+      {showTotals ? 'Attack ' + attackTotal : 'Attack'}
+    </RollButton>}
+    <RollButton onRoll={deal} label={name + ' damage'} dice={dice ?? null}
+      {...damageRoll} modifier={modifier} rows={rows} minimum={1}>
+      {confirmed ? 'Critical damage' : showTotals ? 'Damage ' + damageTotal : 'Damage'}
+    </RollButton>
+    {state.cleave?.rollKey === rollKey && <FollowUp character={character} attack={state.cleave.attack} onStrike={strike} ranged={options.ranged} onRoll={onRoll} />}
+    {options.beyond && <small>Beyond range</small>}
+    {threat && <small>{confirmed ? (options.automatic || 'Confirmed') + ' · critical on hit'
+      : last.failed ? 'Not confirmed' : 'Critical threat on hit'}</small>}
+    {threat && !confirmed && !last.failed && last.checks < checks &&
+      <button type="button" onClick={confirm}>Confirm {name}{checks > 1 ? ' ' + (last.checks + 1) + '/2' : ''}</button>}
+    <details className="attack-options">
+      <summary>Roll options · {options.threat === 20 ? '20' : options.threat + '–20'} ×{factor}</summary>
+      <div>
+        {options.increment > 0 && <small>Range increment · {options.increment} ft</small>}
+        {!!options.substitutions.length && <label>Attack ability<select value={state.abilities?.[id] ?? 'best'}
+          onChange={e => update({ abilities: { ...state.abilities, [id]: e.target.value }, last: null })}>
+          <option value="best">Highest modifier</option><option value="">Standard</option>
+          {options.substitutions.map(([label]) => <option key={label}>{label}</option>)}
+        </select></label>}
+        {!!options.modes.length && <label>Attack mode<select value={options.mode}
+          onChange={e => update({ item: id, mode: e.target.value, last: null })}>
+          <option value="">Standard</option>{options.modes.map(mode => <option key={mode}>{mode}</option>)}
+        </select></label>}
+        {street && <label><input type="checkbox" disabled={spent} checked={!!useStreet}
+          onChange={e => update({ street: e.target.checked ? id : null })} /> Streetfighting {spent ? '· Used this round' : '+1d4'}</label>}
+        <label><input type="checkbox" checked={!!confirmed} disabled={!!(threat && options.automatic)}
+          onChange={e => update({ last: { ...last, id: rollKey, confirmed: e.target.checked } })} /> Confirmed critical</label>
+        {options.increased && <small>Increased Damage · +50% of base damage</small>}
+        {options.automatic && <small>{options.automatic} · automatic confirmation on hit</small>}
+      </div>
+    </details>
+  </>
+}

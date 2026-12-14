@@ -72,6 +72,17 @@ test('checks alternatives, restricted membership and Infiltrator equivalence', (
   expect(fast('Evasion').status).toBe('available')
 })
 
+test('FUTURE-93 counts Ruins Explorer 8 as Evasion for prerequisites only', () => {
+  const explorer = (name, level) => preview('Fast', [], { level, classes: [{ name, levels: level }] })
+  expect(explorer('Ruins Explorer', 7)('Opportunist').status).toBe('blocked')
+  expect(explorer('Expedition Explorer', 8)('Opportunist').status).toBe('blocked')
+  const fast = explorer('Ruins Explorer', 8)
+  expect(fast('Opportunist')).toMatchObject({ status: 'available', requirements: expect.stringContaining('FUTURE-93') })
+  expect(fast('Uncanny Dodge 1').status).toBe('available')
+  expect(fast('Evasion').status).toBe('available')
+  expect(published.find(r => r.id === 'future.rule.explorer-evasion').rulings).toContain('FUTURE-93')
+})
+
 test('repeatable talents and distinct languages respect saved data', () => {
   const smart = preview('Smart', [{ name: 'Savant', option: 'Search' }])
   expect(smart('Savant')).toMatchObject({ status: 'available', reason: expect.stringContaining('Search') })

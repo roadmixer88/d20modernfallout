@@ -6,6 +6,8 @@ import { CharacterOptions } from '../components/character-options.jsx'
 import { OptionDialog } from '../components/option-dialog.jsx'
 import { previewFeats } from '../../../../packages/rules/feat-preview.js'
 import { previewTalents } from '../../../../packages/rules/talent-preview.js'
+import { LevelDraft } from './level-draft.jsx'
+import { classEntry } from '../../../../packages/rules/class-entry.js'
 
 const stats = [
   ['attack', 'Base attack'], ['fortitude', 'Fortitude'], ['reflex', 'Reflex'],
@@ -55,7 +57,25 @@ const skillGain = ({ skillRates, skillPoints }) => skillRates
 const requirements = hero => hero.basic ? undefined
   : hero.advancement?.requirements || 'Check the class prerequisites and campaign restrictions before advancing.'
 
-function Gains({ character, state, option, result }) {
+function entryStatus(entry) {
+  if (entry.eligible) return 'Eligible'
+  return entry.checks.some(check => !check.met && !check.key) ? 'Requirements not met' : 'Confirmation needed'
+}
+
+function EntryChecks({ entry, confirm }) {
+  if (!entry.checks.length) return null
+  return <div className="level-requirements">
+    <strong>{entryStatus(entry)}</strong>
+    <ul>{entry.checks.map(({ label, met, key }, index) => <li key={key ?? index}>
+      {key && confirm ? <label className="level-verify">
+        <input type="checkbox" checked={!!met} onChange={event => confirm(key, event.target.checked)} />
+        {label}
+      </label> : <><span data-met={!!met}>{met ? 'Met' : key ? 'Confirm' : 'Missing'}</span> {label}</>}
+    </li>)}</ul>
+  </div>
+}
+
+function Gains({ character, state, option, result, entry, confirm }) {
   const { hp, actionPoints, skillRates, feature } = result
   const { hero, levels } = option
   const { next } = state
@@ -64,10 +84,7 @@ function Gains({ character, state, option, result }) {
   const rankCaps = next.classSkillMaxRanks + ' / ' + next.crossClassSkillMaxRanks
   return <div className="level-gains">
     <h4>{hero.name} · Level {levels}</h4>
-    {!hero.basic && <div className="level-requirements">
-      <strong>Eligibility unverified</strong>
-      <p>{requirements(hero)}</p>
-    </div>}
+    {entry && <EntryChecks entry={entry} confirm={confirm} />}
     <Breakdown rows={[
       ['Class feature', title(feature)],
       ...(next.featNumbers.length ? [['General feat', 'Choose one']] : []),
@@ -76,7 +93,7 @@ function Gains({ character, state, option, result }) {
       ['Skill points', skillGain(result)],
       ['Rank caps', rankCaps + ' (class / cross-class)'],
     ]} />
-    {hp && <p className="source">HP · {hp.hitDie} {signed(hp.con)} CON, minimum 1 per level.
+    {hp && <p className="source">HP · {hp.hitDie}{hp.dieMultiplier && ' × 2 (Brutish Hulk)'} {signed(hp.con)} CON, minimum 1 per level.
       {hp.robust > 0 && ' Robust adds 1 HP.'}
       {hp.retroactive > 0 && ' Includes +' + hp.retroactive + ' HP for prior levels.'}</p>}
     {skillRates && <p className="source">Species is unrecorded, so both skill point rates are shown.</p>}
@@ -98,11 +115,12 @@ function ClassBrowser({ character, catalog, state, increase, initial, advanced, 
     const gains = previewLevel(character, catalog, state, option, increase)
     const feature = title(gains.feature) || 'No feature listed'
     const group = continuing ? 'continuing' : hero.basic ? 'basic' : 'advanced'
+    const entry = !hero.basic && classEntry(character, state, option)
     return {
-      id: hero.id, name: hero.name, levels, group, gains,
-      status: hero.basic ? 'available' : 'conditional',
+      id: hero.id, name: hero.name, levels, group, gains, entry,
+      status: hero.basic || entry.eligible ? 'available' : 'conditional',
       summary: 'Level ' + levels + ' · ' + feature + ' · HP ' + hpGain(gains.hp),
-      reason: hero.basic ? undefined : 'Eligibility unverified',
+      reason: hero.basic ? undefined : entryStatus(entry),
       requirements: requirements(hero),
       searchTerms: [feature, requirements(hero), classGroups[group], hero.basic && hero.name + ' Hero'].filter(Boolean),
       source: hero.source.file + ' · PDF ' + hero.source.pdfPages.join(', '),
@@ -119,10 +137,11 @@ function ClassBrowser({ character, catalog, state, increase, initial, advanced, 
     onFinish={apply => onFinish(apply ? staged?.id : undefined)}>
     {apply => <>
       <CharacterOptions embedded title="Class to advance" options={options} groupLabels={classGroups}
-        searchPrompt="Search class, feature or prerequisite" showAvailabilityFilter={false}
+        searchPrompt="Search class, feature or prerequisite" showAvailabilityFilter={options.some(o => o.entry)}
         selectedId={selected} onSelect={item => setSelected(item.id)}
-        renderDetails={({ gains }) => <>
-          {gains.hp && <p>Hit Die · {gains.hp.hitDie} {signed(gains.hp.con)} CON</p>}
+        renderDetails={({ gains, entry }) => <>
+          {entry && <EntryChecks entry={entry} />}
+          {gains.hp && <p>Hit Die · {gains.hp.hitDie}{gains.hp.dieMultiplier && ' × 2 (Brutish Hulk)'} {signed(gains.hp.con)} CON</p>}
           <p>Skill points · {skillGain(gains)}<br />Action points · {gains.actionPoints == null ? 'Unknown' : signed(gains.actionPoints)}</p>
           <p><strong>Changes to combined class bonuses</strong></p>
           <p>{stats.map(([key, label]) => label + ' ' + signed(gains.projected[key] - state.current[key])).join(' · ')}</p>
@@ -138,16 +157,19 @@ function ClassBrowser({ character, catalog, state, increase, initial, advanced, 
   </OptionDialog>
 }
 
-export function LevelPreview({ character, catalog, state, advanced }) {
+export function LevelPreview({ character, catalog, state, advanced, save, onRoll }) {
   const [choice, setChoice] = useState('')
   const [increase, setIncrease] = useState('')
+  const [facts, setFacts] = useState({})
   const [browsing, setBrowsing] = useState(false)
   const opener = useRef(null)
   const { current, next, held, options, issue } = state
   const option = options.find(o => o.hero.id === choice)
+  const entry = option && !option.hero.basic && classEntry(character, state, option, facts)
   const result = option && previewLevel(character, catalog, state, option, increase)
-  const feats = option && previewFeats(character, state, option, increase)
-  const talents = option && previewTalents(character, state, option)
+  const ready = save && state.remaining === 0
+  const feats = !ready && option && previewFeats(character, state, option, increase)
+  const talents = !ready && option && previewTalents(character, state, option)
   return <div className="level-grid">
     <div>
       <h3>Classes</h3>
@@ -155,17 +177,23 @@ export function LevelPreview({ character, catalog, state, advanced }) {
       {current && <Comparison current={current} projected={result?.projected} />}
     </div>
     <section className="level-planner" aria-label="Next level preview" tabIndex={-1}>
-      <h3>{issue ? 'Next level' : 'Preview level ' + next.level}</h3>
-      <p className="status">Preview only · No changes are saved.</p>
+      <h3>{issue ? 'Next level' : (ready ? 'Advance to level ' : 'Preview level ') + next.level}</h3>
+      {!issue && <p className="status">{ready
+        ? 'Choose a class, complete your level choices, then review and apply.'
+        : save ? 'Compare classes now. Record XP to unlock level choices at the threshold.'
+          : 'Preview only · No changes are saved.'}</p>}
       {issue ? <p role="status">{issue}</p> : <>
         <div className="level-class-field">
           <strong>Class to advance{option && ' · ' + option.hero.name + ' ' + option.levels}</strong>
-          <button className="level-class-open" ref={opener} type="button" aria-haspopup="dialog"
+          <button className={'level-class-open' + (!option ? ' creation-primary' : '')} ref={opener} type="button" aria-haspopup="dialog"
             onClick={() => setBrowsing(true)}>{option ? 'Change class' : 'Choose class'}</button>
         </div>
         {browsing && <ClassBrowser character={character} catalog={catalog} state={state} increase={increase}
           initial={choice} advanced={advanced} onFinish={id => {
-            if (id) setChoice(id)
+            if (id && id !== choice) {
+              setChoice(id)
+              setFacts({})
+            }
             setBrowsing(false)
             opener.current.focus()
           }} />}
@@ -179,7 +207,8 @@ export function LevelPreview({ character, catalog, state, advanced }) {
       </>}
       {!browsing && advanced}
       <div aria-live="polite" aria-atomic="true">
-        {result && <Gains character={character} state={state} option={option} result={result} />}
+        {result && <Gains character={character} state={state} option={option} result={result} entry={entry}
+          confirm={(key, value) => setFacts({ ...facts, [key]: value })} />}
       </div>
       {talents && <CharacterOptions key={choice + '-talent'}
         title={option.hero.name + ' Hero talent'}
@@ -192,10 +221,16 @@ export function LevelPreview({ character, catalog, state, advanced }) {
       {feats?.general && <CharacterOptions key={choice + '-general'}
         title="General feat" description={'One choice at character level ' + next.level + '.'}
         options={feats.general} />}
+      {ready && option && (!entry || entry.eligible) && <button type="button" className="creation-primary"
+        onClick={() => document.getElementById('level-choices').focus()}>Go to level choices</button>}
       {(choice || increase) && <button type="button" className="text-button" onClick={() => {
         setChoice('')
+        setFacts({})
         setIncrease('')
-      }}>Reset preview</button>}
+        opener.current.focus()
+      }}>{ready ? 'Reset draft' : 'Reset preview'}</button>}
     </section>
+    {ready && option && (!entry || entry.eligible) && <LevelDraft key={choice}
+      {...{ character, catalog, state, option, increase, facts, result, save, onRoll }} />}
   </div>
 }

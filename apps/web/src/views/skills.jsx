@@ -12,6 +12,7 @@ import { checkModifier } from '../../../../packages/rules/dice.js'
 import './skills.css'
 
 function SkillRow({ skill, totals, armorRules, favorite, onToggleFavorite, onRoll, onSaveSkillModifiers, compact, removalFocus }) {
+  const targets = ['skill.check', 'skill.' + skill.id.split('.').at(-1) + '.check']
   const { entries, adjustments, check, fastMount, livingSpot } = totals
   const untrained = skill.ranks <= 0
   const restriction = untrained && skill.untrainedUse
@@ -46,18 +47,20 @@ function SkillRow({ skill, totals, armorRules, favorite, onToggleFavorite, onRol
             ['Ability modifier', skill.abilityMod],
             ...adjustments.map(([label, amount], index) => [label, signedModifier(amount), `adjustment-${index}`]),
             ['Class-skill context', skill.classContext],
+            ...(totals.mastery && checkModifier(check.total) != null
+              ? [['Take 10 under stress', 10 + checkModifier(check.total)]] : []),
             ['Training', restriction || (skill.trainedOnly ? 'Trained only' : 'Untrained use allowed')],
             ['Armor penalty', armorRules.note],
             ...(fastMount ? [['Fast mount or dismount modifier', fastMount.total]] : []),
             ...(skill.useNote ? [['Check requirements', skill.useNote]] : []),
             ...check.rows,
-            ...entries.map(({ source, amount }, index) => [source, signedModifier(amount), `manual-${index}`]),
+            ...totals.manual.map(({ source, amount }, index) => [source, signedModifier(amount), `manual-${index}`]),
           ]} />
-          {fastMount && <RollButton onRoll={onRoll} label="Ride (fast mount or dismount)"
+          {fastMount && <RollButton onRoll={onRoll} targets={targets} label="Ride (fast mount or dismount)"
             modifier={fastMount.total} rows={fastMount.rollRows}>Roll fast mount or dismount</RollButton>}
           {livingSpot && <div>
             <p>For a living target within 30 ft without total cover.</p>
-            <RollButton onRoll={onRoll} label="Spot (living creature within 30 ft)"
+            <RollButton onRoll={onRoll} targets={targets} label="Spot (living creature within 30 ft)"
               modifier={livingSpot.total} rows={livingSpot.rollRows}>Roll Spot with chem bonus</RollButton>
           </div>}
           {onSaveSkillModifiers && <SkillModifiers skill={skill} entries={entries}
@@ -65,7 +68,7 @@ function SkillRow({ skill, totals, armorRules, favorite, onToggleFavorite, onRol
         </div>
       </details>
       {!(untrained && skill.untrainedMustTake10) &&
-        <RollButton onRoll={onRoll} label={rollLabel} modifier={check.total} rows={check.rollRows} />}
+        <RollButton onRoll={onRoll} targets={targets} label={rollLabel} modifier={check.total} rows={check.rollRows} />}
     </div>
   )
 }
@@ -92,7 +95,7 @@ function AbilityChecks({ abilityChecks, character, activeArmor, onRoll }) {
         const total = modifier === null ? null : modifier + effects.reduce((sum, [, amount]) => sum + amount, 0)
         return (
           <Disclosure key={id} label={name} summary={`${ability} check · ${signedModifier(total)}`}
-            actions={<RollButton onRoll={onRoll} label={`${name} (${ability} check)`} modifier={total} rows={[...rows, ...effects]} />}>
+            actions={<RollButton onRoll={onRoll} targets={['ability.check', 'ability.' + ability + '.check', 'untrained.' + id]} label={`${name} (${ability} check)`} modifier={total} rows={[...rows, ...effects]} />}>
             <p>{use}</p>
             {source && <p className="source">{source}</p>}
           </Disclosure>
@@ -135,7 +138,7 @@ export function QuickSkills({ character, activeArmor, onRoll, favoriteSkills = [
   )
 }
 
-export function Skills({ character, favoriteSkills = [], onToggleFavorite, query = '', filter = 'all', onSearch, onFilter, onSaveSkillModifiers, onRoll, skillsLocation, activeArmor }) {
+export function Skills({ situationalAbilities, character, favoriteSkills = [], onToggleFavorite, query = '', filter = 'all', onSearch, onFilter, onSaveSkillModifiers, onRoll, skillsLocation, activeArmor }) {
   const heading = useRef(null)
   const searchInput = useRef(null)
   useLayoutEffect(() => {
@@ -152,6 +155,7 @@ export function Skills({ character, favoriteSkills = [], onToggleFavorite, query
   return (
     <section className="panel" aria-labelledby="section-heading">
       <h2 id="section-heading" tabIndex={-1} ref={heading}>Skills</h2>
+      {situationalAbilities}
       <div className="filters">
         <div>
           <label htmlFor="skill-search">Search skills</label>

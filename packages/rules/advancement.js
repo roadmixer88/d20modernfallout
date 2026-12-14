@@ -1,3 +1,4 @@
+import { featCount } from './passives.js'
 import { abilityModifier } from './character-creation.js'
 import { checkModifier } from './dice.js'
 
@@ -31,6 +32,27 @@ export function attackSequence(bonus) {
   const sequence = [bonus]
   for (let next = bonus - 5; next > 0; next -= 5) sequence.push(next)
   return sequence
+}
+
+// Core PDF p. 40 limits one award to one level, retaining excess XP up to the next threshold.
+export function recordExperience(character, catalog, value, add) {
+  const { effective, threshold } = progressionState(character, catalog)
+  if (threshold == null) return { error: 'No XP threshold is available.' }
+  const total = add ? character.xp + value : value
+  if (!Number.isSafeInteger(value) || value < 0 || !Number.isSafeInteger(total) ||
+    (add && (!Number.isSafeInteger(character.xp) || !value))) {
+    return { error: add ? 'Enter a positive whole award.' : 'Enter a nonnegative whole total.' }
+  }
+  const following = catalog.levelBenefits.find(row => row.level === effective + 2)
+  const xp = following ? Math.min(total, following.xp - 1) : total
+  return { xp, capped: xp < total }
+}
+
+// Core PDF p. 71. Count ranks purchased at this level even on a failed check.
+export function professionGain(wealth, total, skills) {
+  if (!Number.isSafeInteger(wealth) || !Number.isSafeInteger(total)) return null
+  const ranks = skills.find(skill => skill.name === 'Profession')?.ranks ?? 0
+  return Math.ceil(Math.floor(ranks) / 5) + Math.max(0, 1 + Math.floor((total - wealth) / 5))
 }
 
 export function progressionState(character, catalog) {
@@ -85,17 +107,14 @@ export function previewLevel(character, catalog, state, option, increase) {
   const sides = Number(/^1?d(\d+)$/.exec(hitDie)?.[1])
   const hasTalent = name => character.talents?.some(t => t.name === name)
   const robust = hero.id === 'core.class.tough-hero' && hasTalent('Robust') ? 1 : 0
-  const gain = roll => Math.max(1, roll + con) + robust + retroactive
+  // Fallout PDF p. 17. Brutish Hulk doubles only the rolled die on future gains.
+  const dieMultiplier = featCount(character, 'Brutish Hulk') ? 2 : 1
+  const gain = roll => Math.max(1, roll * dieMultiplier + con) + robust + retroactive
   const hp = Number.isInteger(sides) && con !== null && retroactive !== null
-    ? { hitDie, con, robust, retroactive, min: gain(1), max: gain(sides) } : null
+    ? { hitDie, con, robust, retroactive, ...(dieMultiplier > 1 && { dieMultiplier }), min: gain(1), max: gain(sides) } : null
   const { actionBase, skillBase, humanSkillBase } = hero.advancement ?? {}
   const actionPoints = Number.isInteger(actionBase) ? actionBase + Math.floor(next.level / 2) : null
-  // Creation stores repeated feats as a single entry with comma-separated sources.
-  const learner = Math.min(3, (character.feats ?? []).reduce((total, feat) => {
-    if (feat.name !== 'Swift Learner') return total
-    const sources = feat.details?.find(([label]) => label === 'Source')?.[1]
-    return total + (typeof sources === 'string' ? sources.split(',').filter(s => s.trim()).length || 1 : 1)
-  }, 0))
+  const learner = Math.min(3, featCount(character, 'Swift Learner'))
   const smarty = hasTalent('Smarty Pants 3') ? 2 : hasTalent('Smarty Pants 2') ? 1 : 0
   const rate = base => Number.isInteger(base) && intelligence !== null
     ? Math.max(1, base + intelligence) + learner + smarty : null

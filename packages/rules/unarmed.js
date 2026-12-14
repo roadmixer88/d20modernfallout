@@ -1,0 +1,88 @@
+import { classRollEffects } from './class-effects.js'
+import { conditionEffects } from './conditions.js'
+import { featCount } from './passives.js'
+import { checkModifier } from './dice.js'
+
+export function grappleBonuses(character) {
+  return classRollEffects(character, 'Grapple').attack
+}
+
+function addRows(roll, rows) {
+  const base = checkModifier(roll.modifier)
+  return { ...roll, rows: [...roll.rows, ...rows],
+    modifier: base === null ? null : base + rows.reduce((sum, [, value]) => sum + value, 0) }
+}
+
+// Core PDF pp. 78, 81–82, 85–86, 90, 137, 166–169. Keep the sheet's
+// live melee roll (including temporary effects) and adjust only the strike.
+export function unarmedProfile(character, attack, damage, choices = {}) {
+  const feat = name => featCount(character, name) > 0
+  const feature = name => character.specialAbilities?.some(row => row.name === name)
+  const selected = name => character.specialAbilities?.some(row =>
+    row.name === name && row.option?.toLowerCase() === 'unarmed strike')
+  const levels = name => character.classes?.find(hero => hero.name === name)?.levels ?? 0
+  const artist = levels('Martial Artist')
+  const trained = !!artist || feat('Combat Martial Arts')
+  const brawl = feat('Improved Brawl') ? 2 : feat('Brawl') ? 1 : 0
+  const knockout = feat('Improved Knockout Punch') ? 3 : feat('Knockout Punch') ? 2 : 0
+  const forceCritical = !!knockout && !!choices.knockout
+  const lethal = !forceCritical && !!choices.lethal
+  const living = artist >= 8 ? 10 : artist >= 4 ? 8 : artist >= 1 ? 6 : 0
+  // Brawl grants its larger damage die only for nonlethal damage.
+  const sides = Math.max(living, trained ? 4 : 3, lethal || !brawl ? 0 : brawl === 2 ? 8 : 6)
+  const bonuses = classRollEffects(character, 'Unarmed strike')
+  if (brawl) {
+    const active = conditionEffects(character, ['roll.all', 'roll.d20', ...(attack.targets ?? [])])
+    const competence = Math.max(0, ...active.filter(row => row.bonusType === 'competence').map(row => row.value))
+    if (brawl > competence) bonuses.attack.push([brawl === 2 ? 'Improved Brawl' : 'Brawl', brawl - competence])
+  }
+  if (lethal && !trained) bonuses.attack.push(['Lethal unarmed attack', -4])
+  // Fallout PDF pp. 15–20 and 30–31. FALLOUT-04 applies after other expansions.
+  if (feat('Drunken Master') && choices.alcohol) bonuses.attack.push(['Drunken Master', 2])
+  if (feature('Domesticated')) bonuses.damage.push(['Domesticated', -4])
+  const specialized = selected('Weapon Specialization') || selected('Weapon Spec.')
+  const improved = selected('Improved Critical') || (specialized && levels('Soldier') >= 5)
+  const automatic = feat('Slayer') || selected('Critical Strike') || (specialized && levels('Soldier') >= 10)
+  const threat = 20 - Number(feat('Improved Combat Martial Arts')) - Number(improved) -
+    Number(levels('Enclave Enhanced Deathclaw') >= 5) - Number(!!feature('Finesse'))
+  return {
+    attack: addRows(attack, bonuses.attack), damage: addRows(damage, bonuses.damage),
+    sides, lethal, trained, threat, automatic, forceCritical,
+    criticalFactor: feat('Advanced Combat Martial Arts') || (forceCritical && knockout === 3) ? 3 : 2,
+    confirmations: automatic ? 0 : feature('Heavy Handed') ? 2 : 1,
+    increased: levels('Glowing One') >= 5,
+    silent: feat('Silent Death') && !!choices.silent,
+    options: { knockout: !!knockout, alcohol: feat('Drunken Master'), silent: feat('Silent Death'),
+      street: feat('Streetfighting') || feat('Street Fighting') },
+  }
+}
+
+// Core PDF p. 132. Confirm with the original attack modifiers, even if the
+// first roll consumed an effect. A repeated More Criticals perk caps at +3.
+export function unarmedConfirmation(character, attack) {
+  const extra = Math.min(3, featCount(character, 'More Criticals'))
+  const applied = attack.rows.some(([name]) => name === 'More Criticals')
+  return addRows(attack, extra && !applied ? [['More Criticals', extra]] : [])
+}
+
+// Core PDF pp. 131–132. An expanded threat still has to hit Defense.
+export function unarmedHit(die, modifier, defense) {
+  if (die === 1) return false
+  if (die === 20) return true
+  const target = checkModifier(defense)
+  return target === null ? null : die + modifier >= target
+}
+
+export function unarmedDamage(profile, critical, street = false) {
+  const { damage, sides, increased, silent, lethal, criticalFactor } = profile
+  const copies = (critical ? criticalFactor : 1) + Number(silent)
+  const rows = [...damage.rows]
+  if (critical) rows.push(['Critical ×' + criticalFactor, (criticalFactor - 1) * damage.modifier])
+  if (silent) rows.push(['Silent Death', damage.modifier])
+  return {
+    ...damage, label: 'Unarmed ' + (critical ? 'critical ' : '') + 'damage · ' + (lethal ? 'lethal' : 'nonlethal'),
+    rows, dice: copies + 'd' + sides, modifier: damage.modifier == null ? null : damage.modifier * copies,
+    critical, minimum: 1, copies, ...(increased && { multiplier: 1.5 }),
+    ...(street && profile.options.street && { extraDice: '1d4' }),
+  }
+}

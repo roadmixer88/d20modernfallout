@@ -6,6 +6,82 @@ import { listCampaignRules } from '../../../../packages/compendium/campaign-rule
 import { CharacterSheet } from '../pages/character-sheet.jsx'
 import { sampleCharacter } from '../sample.js'
 import { Progression } from './progression.jsx'
+import { loadCharacter } from '../character-storage.js'
+import { professionGain } from '../../../../packages/rules/advancement.js'
+
+test('records capped XP, stages and applies a level once, then restores the sheet', () => {
+  const sheet = render(<CharacterSheet loadCatalog={async () => []} />)
+  const button = label => [...sheet.querySelectorAll('button')].find(b => b.textContent === label)
+  click(sheet.querySelector('.identity button'))
+  click(button('Record XP'))
+  changeValue(sheet.querySelector('.level-xp input'), '11000')
+  expect(sheet.textContent).toContain('9,999 XP total')
+  click(button('Save XP'))
+  expect(loadCharacter(localStorage).xp).toBe(9999)
+  choose(sheet, 'core.class.strong-hero')
+  expect(button('Review level 4').disabled).toBe(true)
+  changeValue(sheet.querySelector('.level-planner select'), 'STR')
+  click(sheet.querySelector('.level-award summary'))
+  click(sheet.querySelector('.level-award input[aria-label="Improved Extreme Effort"]'))
+  const [hp, profession] = sheet.querySelectorAll('.level-draft input[type=number]')
+  changeValue(hp, '5')
+  changeValue(profession, '8')
+  click(button('Allocate skills'))
+  changeValue(sheet.querySelector('select[aria-label="Jump purchased ranks"]'), '5')
+  click(button('Apply ranks'))
+  expect(button('Review level 4').disabled, sheet.querySelector('.level-actions').textContent).toBe(false)
+  click(button('Review level 4'))
+  click(sheet.querySelector('dialog .creation-option-header button'))
+  expect(loadCharacter(localStorage).level).toBe(3)
+  click(button('Review level 4'))
+  click(button('Apply level 4'))
+  expect(sheet.querySelector('.identity').textContent).toContain('Level 4 / Strong 3, Smart 1')
+  const saved = loadCharacter(localStorage)
+  expect(saved).toMatchObject({ level: 4, xp: 9999, actionPoints: 11, hp: 24 })
+  expect(saved.talents.at(-1).name).toBe('Improved Extreme Effort')
+  expect(saved.skills.find(skill => skill.name === 'Jump').ranks).toBe(5)
+  expect(saved.saves.find(([key]) => key === 'Wealth')[1]).toBe('+5')
+  expect(sheet.textContent).toContain('1 XP to go')
+  expect(sheet.querySelector('.level-draft')).toBeNull()
+})
+
+test('uses new Profession ranks even on a failed Wealth check', () => {
+  expect(professionGain(5, 4, [{ name: 'Profession', ranks: 6 }])).toBe(2)
+  expect(professionGain(5, 10, [])).toBe(2)
+  expect(professionGain(5, null, [])).toBeNull()
+})
+
+test('only eligible advanced classes open a draft and selected features survive review', async () => {
+  const save = vi.fn(() => 'Saved.')
+  const character = { ...sampleCharacter, xp: 6000, classes: [{ name: 'Strong', levels: 3 }],
+    skills: [{ name: 'Knowledge (tactics)', ranks: 3 }] }
+  const sheet = render(<Progression character={character} onSaveProgression={save}
+    loadRules={async () => listCampaignRules()} />)
+  const button = label => [...sheet.querySelectorAll('button')].find(b => b.textContent === label)
+  await act(async () => button('Include advanced classes').click())
+  choose(sheet, 'core.class.infiltrator')
+  expect(sheet.querySelector('.level-requirements').textContent).toContain('Missing Hide')
+  expect(sheet.querySelector('.level-draft')).toBeNull()
+  choose(sheet, 'core.class.soldier')
+  expect(sheet.querySelector('.level-requirements').textContent).toContain('Eligible')
+  expect(sheet.querySelector('.level-draft').textContent).toContain('Weapon Focus')
+  changeValue(sheet.querySelector('.level-planner select'), 'STR')
+  changeValue(sheet.querySelector('.level-draft select'), 'Unarmed strike')
+  const [hp, profession] = sheet.querySelectorAll('.level-draft input[type=number]')
+  changeValue(hp, '3')
+  changeValue(profession, '4')
+  click(button('Allocate skills'))
+  changeValue(sheet.querySelector('select[aria-label="Climb purchased ranks"]'), '3.5')
+  click(button('Apply ranks'))
+  expect(button('Review level 4').disabled, sheet.querySelector('.level-actions').textContent).toBe(false)
+  click(button('Review level 4'))
+  expect(sheet.querySelector('dialog').textContent).toContain('Unarmed strike')
+  expect(save).not.toHaveBeenCalled()
+  click(button('Apply level 4'))
+  const updated = save.mock.calls[0][0]
+  expect(updated.specialAbilities.at(-1)).toMatchObject({ name: 'Weapon Focus', option: 'Unarmed strike' })
+  expect(updated.feats.at(-1)).toMatchObject({ name: 'Weapon Focus', option: 'Unarmed strike' })
+})
 
 const prototype = HTMLDialogElement.prototype
 const needsMethods = !prototype.showModal
@@ -164,11 +240,11 @@ test('keeps basics usable when offline, retries, and labels advanced prerequisit
   expect(dialog.textContent).toContain('Advanced and prestige classes · 46')
   changeValue(dialog.querySelector('input[type=search]'), 'knowledge (tactics) 3 ranks')
   const soldier = dialog.querySelector('[aria-label="Soldier"]')
-  expect(soldier.closest('.option-row').textContent).toContain('Eligibility unverified')
+  expect(soldier.closest('.option-row').textContent).toContain('Requirements not met')
   click(soldier)
   click(dialog.querySelector('.creation-primary'))
-  expect(sheet.textContent).toContain('Eligibility unverified')
-  expect(sheet.textContent).toContain('Base attack bonus +3')
+  expect(sheet.textContent).toContain('Requirements not met')
+  expect(sheet.textContent).toContain('Base attack bonus +3 · current 2')
   render(<Progression character={{ ...sampleCharacter, id: 'another', xp: 0 }} loadRules={load} />)
   expect(sheet.querySelector('.level-class-open').textContent).toBe('Choose class')
   expect(sheet.textContent).toContain('6,000 XP to go')

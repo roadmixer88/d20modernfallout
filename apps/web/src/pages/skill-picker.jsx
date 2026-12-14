@@ -6,7 +6,7 @@ import { CharacterOptions } from '../components/character-options.jsx'
 import { OptionDialog } from '../components/option-dialog.jsx'
 import './skill-picker.css'
 
-function Budget({ context }) {
+export function Budget({ context }) {
   const total = context.stats?.skillPoints ?? 0
   const remaining = total - context.skillSpent
   return <div role="status" className="rank-budget">
@@ -58,18 +58,20 @@ function matches(skill, query, filter) {
   return [skill.name, ...skill.searchTerms].some(term => term.toLowerCase().includes(query))
 }
 
-function RankEditor({ draft, onFinish }) {
+function startingOptions(draft) {
+  const context = creationContext(draft)
+  return { context, ...skillOptions(draft, context) }
+}
+
+export function RankEditor({ draft, onFinish, evaluate = startingOptions }) {
   const [ranks, setRanks] = useState(draft.ranks)
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('all')
   const search = useRef(null)
   const results = useRef(null)
   const lastControl = useRef(null)
-  const { context, options, featWarnings } = useMemo(() => {
-    const staged = { ...draft, ranks }
-    const context = creationContext(staged)
-    return { context, ...skillOptions(staged, context) }
-  }, [draft, ranks])
+  const { context, options, featWarnings } = useMemo(() =>
+    evaluate({ ...draft, ranks }), [draft, ranks, evaluate])
   const remaining = (context.stats?.skillPoints ?? 0) - context.skillSpent
   const attention = context.unavailableRanks.length + options.filter(s => s.invalid || s.needsRanks).length
   const visible = options.filter(skill => matches(skill, query.trim().toLowerCase(), filter))

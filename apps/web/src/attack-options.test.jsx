@@ -1,0 +1,151 @@
+// @vitest-environment jsdom
+import React from 'react'
+import { expect, test, vi } from 'vitest'
+import { sampleCharacter } from './sample.js'
+import { changeValue, click, render } from './test-dom.js'
+import { QuickAttacks } from './views/combat.jsx'
+import { improvisedAttack, meleeTrades, namedOptions } from '../../../packages/rules/attack-options.js'
+import { activateAbility, advanceAbilities, consumeRoll } from '../../../packages/rules/activations.js'
+import { conditionTotal } from '../../../packages/rules/conditions.js'
+import { rollWithTraits } from '../../../packages/rules/special-rolls.js'
+
+const hero = (...names) => ({ ...sampleCharacter, id: 'hero', feats: names.map(name => ({ name })) })
+const profile = { name: 'Test', id: 'one', attackType: 'Ranged', rateOfFire: 'S, A', rangeIncrementFeet: 20, damage: '2d6' }
+const activate = (actor, id) => activateAbility(actor, [], { id: 'core.' + id, targets: [] }, {})
+
+test('Power Attack and Combat Expertise cap independently at BAB on the sheet (Core pp. 82, 87)', () => {
+  const actor = hero('Power Attack', 'Combat Expertise')
+  const onRoll = vi.fn()
+  const root = render(<QuickAttacks character={actor} onRoll={onRoll} />)
+  const [power, expertise] = root.querySelectorAll('.attack-options input[type="number"]')
+  changeValue(power, '7')
+  changeValue(expertise, '1')
+  expect(meleeTrades(actor, { power: 7, expertise: 1 })).toMatchObject({ power: 2, expertise: 1 })
+  click(root.querySelector('[aria-label="Roll Club attack"]'))
+  click(root.querySelector('[aria-label="Roll Club damage"]'))
+  expect(onRoll.mock.calls[0][0].modifier).toBe(1)
+  expect(onRoll.mock.calls[1][0].modifier).toBe(4)
+  expect(root.textContent).toContain('Combat Expertise')
+})
+
+test('range, modes and named features apply only to eligible rolls (Core pp. 81–84, 87, 167, Fallout pp. 19–20)', () => {
+  const actor = hero('Point Blank Shot', 'Far Shot', 'Double Tap', 'Burst Fire', 'Steady Arm', 'Precise Shot', 'Skip Shot', 'Sharpshooter')
+  const options = patch => namedOptions(actor, null, profile, 'Ranged', '2d6', { item: 'one', ...patch })
+  expect(options({ distance: 30, intoMelee: true, mode: 'Burst Fire' })).toMatchObject({
+    attack: [['Burst Fire', -2], ['Point Blank Shot', 1], ['Range penalty', -2], ['Precise Shot', 0]],
+    damage: [['Point Blank Shot', 1]], extraDice: '2d6', increment: 30 })
+  expect(options({ distance: 180 }).attack).toEqual([['Range penalty', -12], ['Sharpshooter', 1]])
+  expect(options({ distance: 301 }).beyond).toBe(true)
+  expect(options({ mode: 'Double Tap' }).extraDice).toBe('1d6')
+  expect(options({ mode: 'Skip Shot' }).dice).toBe('1d6')
+  expect(options({ item: 'two', mode: 'Double Tap' }).extraDice).toBeUndefined()
+})
+
+test('Smart Weapon and Weapon Finesse substitute once and never affect damage (Core pp. 90, 177)', () => {
+  const actor = { ...hero('Weapon Finesse (Club)'), temporary: { DEX: 16, INT: 20 },
+    specialAbilities: [{ name: 'Smart Weapon', option: 'Club' }] }
+  const options = ability => namedOptions(actor, null, actor.attacks[0], 'Melee', '1d6', { ability })
+  expect(options().attack).toEqual([['Smart Weapon (INT)', 3]])
+  expect(options('Weapon Finesse (DEX)').attack).toEqual([['Weapon Finesse (DEX)', 1]])
+  expect(options('').attack).toEqual([])
+  expect(options().damage).toEqual([])
+})
+
+test('Critical Strike confirms both Heavy Handed checks and doubles static damage (Core p. 167, FALLOUT-41)', () => {
+  const actor = { ...hero(), classes: [{ id: 'core.class.soldier', name: 'Soldier', levels: 10 }],
+    specialAbilities: [{ name: 'Weapon Specialization', option: 'Club', classId: 'core.class.soldier' }, { name: 'Heavy Handed' }] }
+  const onRoll = vi.fn(spec => spec.onNatural?.(19))
+  const sheet = render(<QuickAttacks character={actor} onRoll={onRoll} />)
+  click(sheet.querySelector('[aria-label="Roll Club attack"]'))
+  expect(sheet.textContent).toContain('Critical Strike · critical on hit')
+  click(sheet.querySelector('[aria-label="Roll Club damage"]'))
+  expect(onRoll.mock.lastCall[0]).toMatchObject({ dice: '2d6', critical: true, modifier: 16 })
+})
+
+test('FALLOUT-04 and 40 keep the low critical dice and exclude separately rolled extras from scaling', () => {
+  const values = [0, .99, .5, .25]
+  const actor = { specialAbilities: [{ name: 'Finesse' }] }
+  const result = rollWithTraits(actor, { dice: '2d6', critical: true, multiplier: 1.5, copies: 2,
+    rows: [['Bonus die', 5, { extraDice: '1d6' }]], modifier: 9 }, () => values.shift())
+  expect(result.roll.dice).toEqual([1, 2])
+  expect(result.roll.total).toBe(13)
+})
+
+test('Opportunist, Agile Riposte and ordinary opportunities share a round budget (Core pp. 24, 78, 82)', () => {
+  const actor = { ...hero('Combat Reflexes', 'Agile Riposte'), talents: [{ name: 'Opportunist' }], temporary: { DEX: 14 } }
+  const first = activate(actor, 'opportunist').updated
+  const ended = { ...first, conditions: [] }
+  expect(activate(ended, 'opportunist').error).toMatch(/uses left/)
+  const second = activate(ended, 'agile-riposte').updated
+  const third = activate(second, 'opportunity').updated
+  expect(activate(third, 'opportunity').error).toMatch(/opportunity/)
+  expect(activate(advanceAbilities(third, { type: 'round' }).updated, 'opportunist').updated).toBeTruthy()
+})
+
+test('improvised damage follows size and class without changing hand use (Core pp. 110, 172)', () => {
+  const actor = hero()
+  const species = { size: 'medium' }
+  const item = improvisedAttack(actor, species, 'Large')
+  expect(item).toMatchObject({ twoHanded: true, damage: '1d6' })
+  expect(namedOptions(actor, null, item, 'Melee', item.damage).attack).toEqual([['Improvised', -4]])
+  expect(improvisedAttack(actor, species, 'Huge')).toBeNull()
+  actor.classes = [{ name: 'Infiltrator', levels: 7 }]
+  const improved = improvisedAttack(actor, species, 'Medium')
+  expect(improved).toMatchObject({ twoHanded: false, damage: '1d6' })
+  expect(namedOptions(actor, null, improved, 'Melee', improved.damage).attack).toEqual([])
+})
+
+test('Cleave offers the same attack after damage and respects the spent round (CORE-11)', () => {
+  const actor = hero('Cleave')
+  const onRoll = vi.fn(spec => spec.onNatural?.(13))
+  const sheet = render(<QuickAttacks character={actor} onRoll={onRoll} />)
+  click(sheet.querySelector('[aria-label="Roll Club attack"]'))
+  click(sheet.querySelector('[aria-label="Roll Club damage"]'))
+  const cleave = () => [...sheet.querySelectorAll('button')].find(b => b.textContent.includes('Cleave'))
+  click(cleave())
+  expect(onRoll.mock.lastCall[0]).toMatchObject({ label: 'Cleave', modifier: 4, cleave: true })
+  click(sheet.querySelector('[aria-label="Roll Club damage"]'))
+  render(<QuickAttacks character={{ ...actor, abilityUses: { 'round:cleave': 1 } }} onRoll={onRoll} />)
+  expect(cleave()).toBeUndefined()
+})
+
+test('Drive-By Attack cancels vehicle speed on attacks (Core pp. 83, 157)', () => {
+  const onRoll = vi.fn()
+  const show = actor => render(<QuickAttacks character={actor} onRoll={onRoll}
+    combatChoices={{ speed: 'Highway' }} onCombatChange={vi.fn()} />)
+  for (const actor of [hero(), hero('Drive-By Attack')]) {
+    click(show(actor).querySelector('[aria-label="Roll Club attack"]'))
+  }
+  expect(onRoll.mock.calls.map(([roll]) => roll.modifier)).toEqual([2, 4])
+})
+
+test('Fallout class effects use the current item, armor and class tier (PDF pp. 31–32, 40–42, 45)', () => {
+  const actor = { ...hero('Burst Fire'), classes: [{ name: 'Scourge of the Wastes', levels: 7 }] }
+  expect(namedOptions(actor, null, profile, 'Ranged', '2d6', { item: 'one', mode: 'Burst Fire' }).attack)
+    .toEqual([['Burst Fire', -2]])
+  const simple = { ...profile, proficiency: 'Simple Weapons Proficiency' }
+  actor.classes = [{ name: 'Hunter/Warrior', levels: 10 }]
+  expect(namedOptions(actor, null, simple, 'Ranged', '2d6').attack).toEqual([['Warrior’s Heart', 3]])
+  expect(namedOptions(actor, { category: 'medium' }, simple, 'Ranged', '2d6').attack).toEqual([])
+  actor.classes = [{ name: 'Enclave Enhanced Deathclaw', levels: 5 }]
+  expect(namedOptions(actor, null, actor.attacks[0], 'Melee', '1d6').threat).toBe(19)
+})
+
+test('Scourge reuses the original attack after a qualifying drop (Fallout pp. 31–32)', () => {
+  const actor = { ...hero(), attacks: [profile], inventory: [], classes: [{ name: 'Scourge of the Wastes', levels: 10 }] }
+  const onRoll = vi.fn(spec => spec.onNatural?.(11))
+  const page = render(<QuickAttacks character={actor} onRoll={onRoll} />)
+  click(page.querySelector('[aria-label="Roll Test attack"]'))
+  click(page.querySelector('[aria-label="Roll Test damage"]'))
+  click([...page.querySelectorAll('button')].find(b => b.textContent.includes('Scourge')))
+  expect(onRoll.mock.lastCall[0]).toMatchObject({ label: 'Scourge', scourge: true, modifier: onRoll.mock.calls[0][0].modifier })
+})
+
+test('Dead Aim waits for a ranged attack and Flying Kick waits for unarmed damage (Core pp. 83, 168)', () => {
+  const actor = { ...hero('Dead Aim'), classes: [{ name: 'Martial Artist', levels: 2 }] }
+  const updated = activate(activate(actor, 'dead-aim').updated, 'flying-kick').updated
+  const after = consumeRoll(updated, ['damage.melee.roll', 'attack.melee.roll'])
+  expect(conditionTotal(after, 'attack.ranged.roll')).toBe(2)
+  expect(conditionTotal(after, 'damage.named.unarmed.roll')).toBe(2)
+  expect(consumeRoll(after, ['damage.named.unarmed.roll', 'attack.ranged.roll']).conditions).toEqual([])
+})

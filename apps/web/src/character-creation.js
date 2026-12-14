@@ -1,3 +1,5 @@
+import { creditStats, livingAnatomyRanks, passiveStatBonus, professionWealth } from '../../../packages/rules/passives.js'
+import { passiveDefenseRows } from '../../../packages/rules/defense.js'
 import { startingTalents } from '../../../packages/rules/talent-preview.js'
 import { startingOccupationOptions } from '../../../packages/rules/occupation-options.js'
 import { basicClasses, startingOccupations, startingSpecies, startingBackgrounds, startingFeats, startingTraits } from '../../../packages/compendium/character-creation.js'
@@ -101,6 +103,9 @@ export function creationContext(draft) {
         return [feat ? feat.name + (option ? ' (' + option + ')' : '') : name.trim(), 'Starting feat']
       }),
   ]
+  const awards = { feats: feats.map(([name]) => ({ name })) }
+  const profession = professionWealth(Number(draft.ranks['core.skill.profession'] ?? 0))
+  const defenseBonus = passiveDefenseRows(awards).reduce((sum, [, amount]) => sum + amount, 0)
   const stats = validScores && heroClass ? deriveLevelOne({
     scores: base, heroClass, species: {
       ...speciesStats,
@@ -109,10 +114,16 @@ export function creationContext(draft) {
     bigBully: talent?.name === 'Big Bully 1',
     extraHitPoints: feats.filter(([name]) => slug(name) === 'toughness').length * 3 + Number(draft.talent === 'Robust'),
     extraInitiative: feats.some(([name]) => slug(name) === 'improved-initiative') ? 4 : 0,
+    extraFortitude: passiveStatBonus(awards, 'Fortitude'),
+    extraReflex: passiveStatBonus(awards, 'Reflex'),
+    extraWill: passiveStatBonus(awards, 'Will'),
+    extraReputation: passiveStatBonus(awards, 'Reputation'),
+    extraWealth: passiveStatBonus(awards, 'Wealth') + profession,
     occupationReputation: occupation?.reputation ?? 0,
     occupationWealth: occupation?.wealth ?? 0,
     wealthRoll: draft.wealthRoll === '' ? null : Number(draft.wealthRoll),
   }) : null
+  if (stats) stats.defense += defenseBonus
   const granted = {
     Wastelander: 'Survival', Tribal: 'Survival', 'Vault Dweller': 'Computer Use', Beastlord: 'Handle Animal',
     Reaver: draft.reaverSkill,
@@ -134,7 +145,7 @@ export function creationContext(draft) {
   const startingGear = draft.startingGear && resolveStartingEquipment({
     ...draft.startingGear, species: draft.species, background: draft.background,
   })
-  return { species, heroClass, occupations, occupation, occupationSkills, smartySkill, purchases, skillSpent, validScores, stats, scores, feats,
+  return { awards, profession, defenseBonus, species, heroClass, occupations, occupation, occupationSkills, smartySkill, purchases, skillSpent, validScores, stats, scores, feats,
     occupationOptions, activeOccupationSkills, activeOccupationFeat,
     talent, talentOptions, talentStatus, talentSkills, allowedTraits, extraFeat, featAllowed, unavailableRanks, goodNatured, goodNaturedFeats,
     traitOptions, activeTraits, techWizard, techWizardSkills, startingGear }
@@ -295,8 +306,8 @@ export function buildCharacter(draft, context) {
     ...(context.startingGear?.inventory ?? []), ...lines(draft.gear).map(name => ({ name })),
   ], [])
   const skillModifiers = creationSkillModifiers(draft, context)
-  return {
-    created: true, id: globalThis.crypto.randomUUID(), name: draft.name.trim(), player: draft.player.trim(), appearance: draft.appearance.trim(),
+  const character = {
+    passiveVersion: 1, created: true, id: globalThis.crypto.randomUUID(), name: draft.name.trim(), player: draft.player.trim(), appearance: draft.appearance.trim(),
     age: draft.age ? Number(draft.age) : null, origin: draft.origin.trim(), species: draft.species,
     background: draft.species === 'Human' ? draft.background : null, effectiveLevel: stats.effectiveLevel, level: 1, xp: 0,
     occupation: occupation?.name ?? '', occupationOptions: occupation ? [occupation.name] : [],
@@ -307,13 +318,13 @@ export function buildCharacter(draft, context) {
     hp: stats.hp, actionPoints: stats.actionPoints, temporary: {},
     play: [
       ['Max HP', stats.maxHP, [['Starting Hit Die', stats.hitDie], ['Constitution', mod(stats.modifiers.CON)]]],
-      ['Defense', stats.defense], ['Initiative', mod(stats.initiative)], ['Speed', stats.speed + ' ft'],
+      ['Defense', stats.defense - context.defenseBonus], ['Initiative', mod(stats.initiative)], ['Speed', stats.speed + ' ft'],
     ],
-    saves: [
+    saves: creditStats([
       ['Fortitude', mod(stats.fortitude)], ['Reflex', mod(stats.reflex)], ['Will', mod(stats.will)],
       ['Base Attack Bonus', mod(stats.bab)], ['Reputation', mod(stats.reputation)],
       ['Wealth', stats.wealth == null ? null : mod(stats.wealth)],
-    ],
+    ], context.awards, context.profession, true),
     combat: [['Melee', mod(stats.melee)], ['Ranged', mod(stats.ranged)], ['Grapple', mod(stats.grapple)]],
     skills: purchases.filter(skill => skill.ranks || skill.grantedRanks || skill.permanent
       || (draft.talent === 'Smarty Pants 1' && skill.name === draft.talentOption))
@@ -340,4 +351,6 @@ export function buildCharacter(draft, context) {
     languages: lines(draft.languages || (draft.species === 'Deathclaw' ? 'Deathclaw' : ''))
       .map(name => ({ name, literate: lines(draft.literacy).includes(name) })),
   }
+  character.skills = livingAnatomyRanks(character)
+  return character
 }

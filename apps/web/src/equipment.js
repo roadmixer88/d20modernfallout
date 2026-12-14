@@ -1,6 +1,7 @@
 import { inventoryProfiles } from '../../../packages/compendium/inventory-profiles.js'
 import { startingSpecies } from '../../../packages/compendium/character-creation.js'
 import { STARTING_GEAR_ITEMS } from '../../../packages/compendium/starting-equipment.js'
+import { armorCheckPenalty } from '../../../packages/rules/passive-combat.js'
 
 const campaign = inventoryProfiles().filter(item => ['armor', 'weapon'].includes(item.stockUnit))
 const startingWeapons = Object.values(STARTING_GEAR_ITEMS).filter(item => item.attackType)
@@ -67,7 +68,7 @@ function armorEffects(character, { item, profile, legacyId }) {
     ...profile,
     id: item.id, legacyId, name: item.name, proficient, powered,
     equipmentBonus: proficient ? profile.equipmentBonus : profile.nonproficientBonus,
-    armorPenalty: poweredPenalty || (!proficient || powered ? profile.armorPenalty : 0),
+    armorPenalty: armorCheckPenalty(character, poweredPenalty || (!proficient || powered ? profile.armorPenalty : 0)),
     attackPenalty: poweredPenalty,
     abilityScorePenalty: poweredPenalty,
     strengthScoreBonus: proficient ? profile.strengthBonus : 0,

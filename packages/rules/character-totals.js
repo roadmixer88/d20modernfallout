@@ -1,20 +1,14 @@
-import { conditionHitPointAdjustment, getAbilityCheck } from './ability-check.js'
-import { conditionTotal, d20ConditionRows } from './conditions.js'
+import { maximumHp, getAbilityCheck } from './ability-check.js'
+import { d20ConditionRows } from './conditions.js'
 import { checkModifier } from './dice.js'
+import { featCount, passiveStatRows, withoutPassiveDuplicates } from './passives.js'
+export { maximumHp, maximumHitPoints } from './ability-check.js'
 
-// Core PDF pp. 40–41, 143, 216. Retain the sheet's one-HP-per-level
-// floor for the maximum only. Temporary HP pools are independent.
-export function maximumHitPoints(character) {
-  const base = checkModifier(character.play?.find(([label]) => label === 'Max HP')?.[1])
-  if (base === null) return { base, effective: null, appliedDelta: null }
-  const adjustment = conditionHitPointAdjustment(character) + conditionTotal(character, 'stat.max-hp')
-  const floor = character.level ?? 1
-  const effective = Math.max(floor, base + adjustment)
-  return { base, effective, appliedDelta: effective - base, adjustment, floor }
-}
-
-export function maximumHp(character) {
-  return maximumHitPoints(character).effective
+// Fallout PDF p. 17, campaign ruling. Include exactly one fifth of maximum HP.
+function dieHardActive(character) {
+  if (!featCount(character, 'Die Hard') || !Number.isSafeInteger(character.hp)) return false
+  const max = maximumHp(character)
+  return max != null && 5 * character.hp <= max
 }
 
 export function maximumHpChange(before, after) {
@@ -41,10 +35,15 @@ export function savingThrow(character, name, { activeArmor, radiation = false } 
   if (remaining || !rows.length) rows.push([details ? 'Other recorded modifiers' : 'Base save and other recorded modifiers', remaining])
   if (ability.adjustment !== null) rows.push(...ability.rows.slice(1))
 
+  const dieHard = dieHardActive(character)
+  if (dieHard && !rows.some(([label]) => label === 'Die Hard')) rows.push(['Die Hard', 5])
   const targets = ['save.' + name.toLowerCase(), 'save.all']
   const againstRadiation = radiation && name === 'Fortitude'
   if (againstRadiation) targets.push('save.fortitude.bonusFromRadX', 'save.radiation')
   // Apply context before stacking. FALLOUT-23 caps Rad-X within conditionEffects.
-  rows.push(...d20ConditionRows(character, targets, scope => againstRadiation && scope.against === 'radiation'))
+  const conditions = d20ConditionRows(character, targets, scope => againstRadiation && scope.against === 'radiation')
+  const credits = passiveStatRows(character, name)
+  if (dieHard) credits.push(['Die Hard', 5])
+  rows.push(...withoutPassiveDuplicates(conditions, credits))
   return { modifier: sum(rows), rows }
 }

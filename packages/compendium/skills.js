@@ -111,11 +111,14 @@ function abilityModifier(character, ability) {
 export function characterSkills(character) {
   const saved = new Map((character.skills ?? []).map(skill => [skill.id ?? slug(skill.name), skill]))
   const origins = characterOrigins(character)
+  // D20 Future PDF p. 13. This permits checks without buying any ranks.
+  const jack = character.feats?.some(feat => feat.name === 'Jack of All Trades' || feat.id === 'future.feat.jack-of-all-trades')
   return catalog.flatMap(skill => {
     if (isPermanentlyBarred(origins, skill.id)) return []
     const entry = saved.get(skill.id) ?? saved.get(slug(skill.name))
     const ranks = entry?.ranks ?? 0
-    if (ranks <= 0 && skill.trainedOnly && !skill.untrainedUse) return []
+    const permitted = jack && ranks <= 0 && skill.trainedOnly
+    if (!permitted && ranks <= 0 && skill.trainedOnly && !skill.untrainedUse) return []
     const vehicleUse = (skill.id === 'core.skill.drive' || skill.id === 'core.skill.pilot')
       && origins.some(origin => origin.id === 'fallout.trait.species-super-mutant')
     return [{
@@ -124,9 +127,18 @@ export function characterSkills(character) {
       ranks,
       abilityMod: entry?.abilityMod ?? abilityModifier(character, skill.ability),
       classContext: classContext(character, origins, skill, entry),
+      ...(permitted && { untrainedUse: 'Jack of All Trades', untrainedTask: undefined, untrainedMustTake10: false }),
       useNote: vehicleUse ? 'Requires a suitably large vehicle' : undefined,
     }]
   })
+}
+
+// Advancement can buy trained-only skills even without existing ranks.
+// Creation-only exclusions expire, permanent origin restrictions remain.
+export function levelSkillOptions(character) {
+  const origins = characterOrigins(character)
+  return catalog.filter(skill => !isPermanentlyBarred(origins, skill.id))
+    .map(skill => ({ ...skill, alwaysCrossClass: isAlwaysCrossClass(origins, skill) }))
 }
 
 export function startingSkillOptions(character) {
