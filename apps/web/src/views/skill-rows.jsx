@@ -82,6 +82,27 @@ export function skillRows(character, activeArmor, search, filter, favorites) {
     .map(row => ({ ...row, totals: skillTotals(character, row.skill, activeArmor, row.armorRules) }))
 }
 
+export function quickRows(character, activeArmor, search, favorites) {
+  if (search) return { matches: skillRows(character, activeArmor, search, 'all', favorites) }
+  const skills = characterSkills(character)
+  const available = skills.filter(skill => favorites.includes(skill.name))
+  const candidates = available.length
+    ? available.sort((a, b) => favorites.indexOf(a.name) - favorites.indexOf(b.name))
+    : skills.sort((a, b) => b.ranks - a.ranks || a.name.localeCompare(b.name))
+
+  // Favorites can include restricted skills. Ranked suggestions must be rollable.
+  const matches = []
+  for (const skill of candidates) {
+    if (!available.length && skill.ranks <= 0 && skill.untrainedMustTake10) continue
+    const armorRules = armorSkillRules(skill, activeArmor)
+    const totals = skillTotals(character, skill, activeArmor, armorRules)
+    if (!available.length && checkModifier(totals.check.total) === null) continue
+    matches.push({ skill, armorRules, totals, favorite: Boolean(available.length) })
+    if (matches.length === 4) break
+  }
+  return { matches, favoriteCount: available.length }
+}
+
 export function AbilityChecks({ abilityChecks, character, activeArmor, onRoll }) {
   if (!abilityChecks.length) return null
   return (

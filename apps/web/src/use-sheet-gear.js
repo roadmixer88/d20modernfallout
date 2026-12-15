@@ -1,4 +1,4 @@
-import { useEffectEvent, useLayoutEffect, useState } from 'react'
+import { useEffectEvent, useLayoutEffect, useMemo, useState } from 'react'
 import { useCatalog } from './catalog.js'
 import { equipmentLoadout } from './equipment.js'
 import { consumableProfiles } from './consumables.js'
@@ -9,6 +9,8 @@ export function useSheetGear({ section, character, roster, loadCatalog, refreshG
     item.catalogId && item.stockUnit !== 'finished-dose') ||
     roster.some(record => record.inventory.some(item => item.catalogId?.startsWith('homebrew.')))
   const catalog = useCatalog(needsCatalog ? loadCatalog : undefined)
+  const equipment = useMemo(() => equipmentLoadout(character, catalog.items), [character, catalog.items])
+  const consumables = useMemo(() => consumableProfiles(catalog.items), [catalog.items])
 
   // Apply a new catalog to the current roster, including any edits made while loading.
   const refresh = useEffectEvent(refreshGear)
@@ -21,8 +23,8 @@ export function useSheetGear({ section, character, roster, loadCatalog, refreshG
   }, [catalog.status, catalog.items])
 
   return {
-    equipment: equipmentLoadout(character, catalog.items),
-    consumables: consumableProfiles(catalog.items),
+    equipment,
+    consumables,
     catalog,
     gearNotice,
     dismissGearNotice: () => setGearNotice(''),

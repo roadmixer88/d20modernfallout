@@ -5,6 +5,7 @@ import { changeValue, click, render } from '../test-dom.js'
 import { sampleCharacter } from '../sample.js'
 import { QuickSkills } from './quick-skills.jsx'
 import { Skills } from './skills.jsx'
+import * as totals from '../skill-totals.js'
 import { skillCheck } from '../../../../packages/rules/skill-check.js'
 
 test('exposes labeled search, filters and advancement rank caps', () => {
@@ -144,6 +145,32 @@ test('quick checks show four ranked defaults or the first four available favorit
   expect(names()).toEqual(['Search', 'Knowledge (technology)', 'Survival', 'Tumble'])
   render(<QuickSkills character={sampleCharacter} favoriteSkills={['Unavailable', 'Spot', 'Search', 'Ride', 'Balance', 'Hide']} />)
   expect(names()).toEqual(['Spot', 'Search', 'Ride', 'Balance'])
+  expect(sheet.textContent).toContain('Favorites · First 4')
+  render(<QuickSkills character={sampleCharacter} favoriteSkills={['Unavailable']} />)
+  expect(names()).toEqual(['Search', 'Knowledge (technology)', 'Survival', 'Tumble'])
+})
+
+test('quick checks compute only displayed favorites and update totals after edits and armor changes', () => {
+  const spy = vi.spyOn(totals, 'skillTotals')
+  try {
+    const favoriteSkills = ['Unavailable', 'Search', 'Balance', 'Ride', 'Spot', 'Hide']
+    const show = (character, activeArmor) => render(<QuickSkills character={character} activeArmor={activeArmor}
+      favoriteSkills={favoriteSkills} onRoll={vi.fn()} />)
+    const sheet = show(sampleCharacter)
+    const value = skill => sheet.querySelector(`[aria-label="Roll ${skill}"]`).closest('.skill-row').querySelector('summary b').textContent
+    expect(spy.mock.calls.map(([, skill]) => skill.name)).toEqual(['Search', 'Balance', 'Ride', 'Spot'])
+    show(sampleCharacter)
+    expect(spy).toHaveBeenCalledTimes(4)
+    expect(value('Search')).toBe('+6')
+    const edited = { ...sampleCharacter, skillModifiers: { 'core.skill.search': [{ source: 'Smoke', amount: -2 }] } }
+    show(edited)
+    expect(value('Search')).toBe('+4')
+    expect(value('Balance')).toBe('+2')
+    show(edited, { name: 'Metal Armor', armorPenalty: -5 })
+    expect(value('Balance')).toBe('−3')
+  } finally {
+    spy.mockRestore()
+  }
 })
 
 test('quick search stays in place for repeated rolls and restores favorites when cleared', () => {
