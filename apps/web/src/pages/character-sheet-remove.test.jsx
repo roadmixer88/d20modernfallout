@@ -3,7 +3,7 @@ import React from 'react'
 import { beforeEach, expect, test } from 'vitest'
 import { changeValue, click, render } from '../test-dom.js'
 import { sampleCharacter } from '../sample.js'
-import { CharacterSheet } from './character-sheet.jsx'
+import { CharacterSheet } from './test-sheet.jsx'
 
 const rosterKey = 'd20-modern-fallout-created-v1'
 const sampleKey = 'd20-modern-fallout-rowan-v1'

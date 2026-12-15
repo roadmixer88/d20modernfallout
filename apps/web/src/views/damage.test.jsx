@@ -9,7 +9,7 @@ import { activeTemporaryPools, applyDamage, damageReduction, massiveDamageSave, 
   spendTemporaryHp, temporaryHitPoints } from '../../../../packages/rules/damage.js'
 import { sampleCharacter } from '../sample.js'
 import { loadCharacter, saveCharacter } from '../character-storage.js'
-import { CharacterSheet } from '../pages/character-sheet.jsx'
+import { CharacterSheet } from '../pages/test-sheet.jsx'
 import { changeValue, click, render } from '../test-dom.js'
 import { Combat } from './combat.jsx'
 

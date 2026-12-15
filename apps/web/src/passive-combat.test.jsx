@@ -12,7 +12,7 @@ import { defenseTotal } from './defense.js'
 import { equipmentLoadout } from './equipment.js'
 import { sampleCharacter } from './sample.js'
 import { click, render } from './test-dom.js'
-import { CharacterSheet } from './pages/character-sheet.jsx'
+import { CharacterSheet } from './pages/test-sheet.jsx'
 import { Combat } from './views/combat.jsx'
 import { QuickAttacks } from './views/quick-attacks.jsx'
 

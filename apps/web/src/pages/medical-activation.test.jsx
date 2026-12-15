@@ -4,7 +4,7 @@ import { expect, test, vi } from 'vitest'
 import { changeValue, click, render } from '../test-dom.js'
 import { loadCharacter, saveCharacter, savedCharacters } from '../character-storage.js'
 import { sampleCharacter } from '../sample.js'
-import { CharacterSheet } from './character-sheet.jsx'
+import { CharacterSheet } from './test-sheet.jsx'
 
 function choose(slug) {
   const root = render(<CharacterSheet loadCatalog={async () => []} />)

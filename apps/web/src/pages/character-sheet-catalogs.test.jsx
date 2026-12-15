@@ -4,7 +4,7 @@ import { afterEach, expect, test, vi } from 'vitest'
 import { listCampaignEquipment } from '../../../../packages/compendium/campaign-equipment.js'
 import { listCampaignRules } from '../../../../packages/compendium/campaign-rules.js'
 import { changeValue, click, render } from '../test-dom.js'
-import { CharacterSheet } from './character-sheet.jsx'
+import { CharacterSheet } from './test-sheet.jsx'
 
 const equipment = listCampaignEquipment().filter(item => !item.id.startsWith('homebrew.'))
 const rules = listCampaignRules()

@@ -9,37 +9,19 @@ import { maximumHpChange } from '../../../../packages/rules/character-totals.js'
 import { conditionTotal } from '../../../../packages/rules/conditions.js'
 import { spendTemporaryHp } from '../../../../packages/rules/damage.js'
 import { SectionNav } from '../components/section-nav.jsx'
-import { Campaign } from '../views/campaign.jsx'
-import { Combat } from '../views/combat.jsx'
-import { Gear } from '../views/gear.jsx'
 import { Overview } from '../views/overview.jsx'
-import { Progression } from '../views/progression.jsx'
+import { PendingScreen } from './screens.jsx'
 import { applyCharacterEdit, browserStorage, loadSheet, refreshStoredGear, removeSavedCharacter, saveCharacter, unsafeSave } from '../character-storage.js'
 import { carriedWeight, combineDoses, linkEquipment, prepareInventoryRow, refreshCatalogGear } from '../character-inventory.js'
 import { fetchEquipmentCatalog } from '../equipment-catalog.js'
 import { equipmentLoadout, equipmentSelection } from '../equipment.js'
 import { consumableProfile, consumableProfiles } from '../consumables.js'
-import { Catalog } from '../views/equipment-catalog.jsx'
-import { RulesCompendium } from '../views/rules-compendium.jsx'
-import { CharacterCreation } from './character-creation.jsx'
 import { applySpecialRoll, rollWithTraits, transferPoints } from '../../../../packages/rules/special-rolls.js'
 import { activateAbility, rollTargetCount, advanceAbilities, consumeRoll, activeAbilities } from '../../../../packages/rules/activations.js'
 import { activationCheck, activationChoices } from '../ability-activation.js'
 import { SituationalAbilities } from '../views/situational-abilities.jsx'
-import { Skills } from '../views/skills.jsx'
 
-const views = {
-  overview: Overview,
-  skills: Skills,
-  combat: Combat,
-  gear: Gear,
-  progression: Progression,
-  campaign: Campaign,
-  catalog: Catalog,
-  rules: RulesCompendium,
-}
-
-export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetchEquipmentCatalog } = {}) {
+export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetchEquipmentCatalog, initialScreens } = {}) {
   const [{ character, roster, blocked }, setSession] = useState(() => loadSheet(storage))
   const [location, setLocation] = useState({ section: 'overview' })
   const [query, setQuery] = useState('')
@@ -52,7 +34,8 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
   const rollId = useRef(0)
   const noteDrafts = useRef(new Map())
   const sheet = useRef(null)
-  const View = views[location.section]
+  const [screens, setScreens] = useState(() => ({ overview: Overview, ...initialScreens }))
+  const View = screens[creating ? 'creation' : location.section]
   const needsCatalog = ['gear', 'catalog'].includes(location.section) || character.inventory.some(item =>
     item.catalogId && item.stockUnit !== 'finished-dose') ||
     roster.some(record => record.inventory.some(item => item.catalogId?.startsWith('homebrew.')))
@@ -75,7 +58,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
   }, [catalog.status, catalog.items, storage])
 
   useLayoutEffect(() => {
-    if (creating || !location.target || !sheet.current) return
+    if (!View || creating || !location.target || !sheet.current) return
     if (location.section === 'skills' && !['section', 'create-character'].includes(location.target)) return
     const destination = sheet.current.querySelector(`[id="${location.target}"]`)
       ?? sheet.current.querySelector('#section-heading')
@@ -85,7 +68,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     } else {
       destination?.focus()
     }
-  }, [location, creating])
+  }, [location, creating, View])
 
   function navigate(section, target = 'section-heading') {
     setLocation({ section, target })
@@ -391,10 +374,16 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     navigate('overview')
   }
 
-  if (creating) return <CharacterCreation onCancel={() => {
+  function cancelCreation() {
     setCreating(false)
     navigate('overview')
-  }} onCreate={created => {
+  }
+
+  if (creating && !View) return <main className="sheet">
+    <PendingScreen name="creation" setScreens={setScreens} onCancel={cancelCreation} />
+  </main>
+
+  if (creating) return <View onCancel={cancelCreation} onCreate={created => {
     setCreationStatus(persist(created))
     const members = roster.map(record => record.id === character.id ? character : record)
     setSession({ character: created, roster: [...members, created], blocked })
@@ -450,6 +439,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
         <RollHistory character={character} entries={history} roster={roster} onModify={modifyRoll}
           onRoll={spec => recordRoll({ ...spec, targets: ['roll.custom'], interactive: true })} />
         <main>
+          {!View ? <PendingScreen key={location.section} name={location.section} setScreens={setScreens} /> :
           <View key={character.id} character={character} latestRoll={history[0]}
             onDelayDamage={saveAbility} onResolveRoll={() => history[0] && replaceLatest({ ...history[0], resolved: true })}
             combatChoices={combatChoices} onCombatChange={onCombatChange} onNavigate={navigate} onEdit={edit} onPreviewSearch={searchFromPreview}
@@ -465,7 +455,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
             onSaveCondition={saveCustomCondition}
             onAddictionEvent={handleAddiction} onUpdateTemporaryHp={updateTemporaryHp} onRoll={sheetRoll}
             situationalAbilities={<SituationalAbilities hasTurn={!!Object.keys(combatChoices ?? {}).length} character={character} roster={roster} equipment={equipment}
-              onAction={handleAbility} />} />
+              onAction={handleAbility} />} />}
         </main>
       </div>
     </div>

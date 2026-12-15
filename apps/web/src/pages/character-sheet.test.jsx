@@ -3,7 +3,7 @@ import React, { act } from 'react'
 import { expect, test, vi } from 'vitest'
 import { changeValue, click, render } from '../test-dom.js'
 import { sections, sampleCharacter } from '../sample.js'
-import { CharacterSheet } from './character-sheet.jsx'
+import { CharacterSheet } from './test-sheet.jsx'
 
 function tab(sheet, label) {
   return [...sheet.querySelectorAll('.tabs button')].find(button => button.textContent === label)

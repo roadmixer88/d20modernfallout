@@ -3,7 +3,7 @@ import React, { act } from 'react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { listCampaignEquipment } from '../../../../packages/compendium/campaign-equipment.js'
 import { changeValue, click, render } from '../test-dom.js'
-import { CharacterSheet } from './character-sheet.jsx'
+import { CharacterSheet } from './test-sheet.jsx'
 import { sampleCharacter } from '../sample.js'
 
 const equipmentUrl = '/api/compendium/equipment'

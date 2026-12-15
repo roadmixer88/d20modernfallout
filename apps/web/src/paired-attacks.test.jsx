@@ -5,7 +5,7 @@ import { fullAttack, handUse, pairPenalties, primaryAttacks } from '../../../pac
 import { sampleCharacter } from './sample.js'
 import { changeValue, click, render } from './test-dom.js'
 import { PairedAttacks } from './views/paired-attacks.jsx'
-import { CharacterSheet } from './pages/character-sheet.jsx'
+import { CharacterSheet } from './pages/test-sheet.jsx'
 import { saveCharacter } from './character-storage.js'
 
 const hero = (tier, bab = 11) => ({ ...sampleCharacter,

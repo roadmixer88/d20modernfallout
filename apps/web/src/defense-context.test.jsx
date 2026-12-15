@@ -7,7 +7,7 @@ import { defenseTotal } from './defense.js'
 import { sampleCharacter } from './sample.js'
 import { changeValue, click, render } from './test-dom.js'
 import { DefenseContext } from './views/defense-context.jsx'
-import { CharacterSheet } from './pages/character-sheet.jsx'
+import { CharacterSheet } from './pages/test-sheet.jsx'
 import { saveCharacter, loadCharacter } from './character-storage.js'
 
 const named = (...names) => names.map(name => ({ name }))

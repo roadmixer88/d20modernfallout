@@ -20,6 +20,9 @@ export default defineConfig({
   build: {
     outDir: fileURLToPath(new URL('./dist', import.meta.url)),
     emptyOutDir: true,
+    // A failed CSS preload stays cached by Vite on retry. Keep the small
+    // stylesheet together so deferred screens never reopen without styles.
+    cssCodeSplit: false,
     rollupOptions: {
       output: {
         manualChunks(id) {

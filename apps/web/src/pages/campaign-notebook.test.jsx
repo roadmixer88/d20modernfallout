@@ -4,7 +4,7 @@ import { afterEach, expect, test, vi } from 'vitest'
 import { changeValue, click, render } from '../test-dom.js'
 import { loadCharacter, saveCharacter } from '../character-storage.js'
 import { sampleCharacter } from '../sample.js'
-import { CharacterSheet } from './character-sheet.jsx'
+import { CharacterSheet } from './test-sheet.jsx'
 
 afterEach(() => vi.restoreAllMocks())
 

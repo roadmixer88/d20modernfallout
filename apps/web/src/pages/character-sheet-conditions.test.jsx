@@ -2,7 +2,7 @@
 import React from 'react'
 import { beforeEach, expect, test, vi } from 'vitest'
 import { changeValue, click, render } from '../test-dom.js'
-import { CharacterSheet } from './character-sheet.jsx'
+import { CharacterSheet } from './test-sheet.jsx'
 import { sampleCharacter } from '../sample.js'
 import { takeDose } from '../../../../packages/rules/chem-effects.js'
 

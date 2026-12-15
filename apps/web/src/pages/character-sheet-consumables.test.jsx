@@ -3,7 +3,7 @@ import React, { act } from 'react'
 import { afterEach, expect, test, vi } from 'vitest'
 import { listCampaignEquipment } from '../../../../packages/compendium/campaign-equipment.js'
 import { changeValue, click, render } from '../test-dom.js'
-import { CharacterSheet } from './character-sheet.jsx'
+import { CharacterSheet } from './test-sheet.jsx'
 
 const catalog = listCampaignEquipment()
 const storageKey = 'd20-modern-fallout-rowan-v1'

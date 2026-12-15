@@ -10,7 +10,7 @@ import { activateAbility, availableAbilities } from '../../../packages/rules/act
 import { characterSkills } from '../../../packages/compendium/skills.js'
 import { buildCharacter, creationContext, initialDraft } from './character-creation.js'
 import { loadCharacter, saveCharacter, savedCharacters } from './character-storage.js'
-import { CharacterSheet } from './pages/character-sheet.jsx'
+import { CharacterSheet } from './pages/test-sheet.jsx'
 import { skillOptions } from './skill-options.js'
 import { skillTotals } from './skill-totals.js'
 import { render, click } from './test-dom.js'

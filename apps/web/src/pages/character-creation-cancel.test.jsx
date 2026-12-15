@@ -5,7 +5,7 @@ import { changeValue, click, render } from '../test-dom.js'
 import { saveCharacter } from '../character-storage.js'
 import { sampleCharacter } from '../sample.js'
 import { steps } from '../character-creation.js'
-import { CharacterSheet } from './character-sheet.jsx'
+import { CharacterSheet } from './test-sheet.jsx'
 
 // Prefill legal choices so every step is reachable with ordinary Continue clicks.
 vi.mock('../character-creation.js', async importOriginal => {

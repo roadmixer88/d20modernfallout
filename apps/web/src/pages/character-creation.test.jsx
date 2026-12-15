@@ -2,7 +2,7 @@
 import React, { act, useState } from 'react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { changeValue, click, render } from '../test-dom.js'
-import { CharacterSheet } from './character-sheet.jsx'
+import { CharacterSheet } from './test-sheet.jsx'
 import { StartingChoices } from './starting-choices.jsx'
 import { OccupationPicker } from './occupation-picker.jsx'
 import { OccupationSkills } from './occupation-skills.jsx'

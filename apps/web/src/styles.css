@@ -41,6 +41,7 @@ h3 { margin: 1.4rem 0 .6rem; }
 .manual-link { color: var(--accent); font-weight: 650; text-underline-offset: .2em; }
 .character-meta > p { margin: 0 0 .35rem; }
 .section-nav { padding-block: .75rem 1rem; }
+.screen-pending button + button { margin-inline-start: .5rem; }
 .tabs, .links { display: flex; gap: .5rem; flex-wrap: wrap; }
 .tabs button[aria-current] { background: var(--accent); border-color: var(--accent); color: #181910; font-weight: 700; }
 .switcher { display: none; }
