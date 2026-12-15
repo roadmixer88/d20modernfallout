@@ -1,7 +1,7 @@
 import React from 'react'
-import { EditField } from '../components/edit-field.jsx'
+import { Notebook } from './notebook.jsx'
 
-export function Campaign({ character, onEdit }) {
+export function Campaign({ character, noteDrafts, onSaveNotebook }) {
   return (
     <section className="panel" aria-labelledby="section-heading">
       <h2 id="section-heading" tabIndex={-1}>Campaign &amp; notes</h2>
@@ -14,7 +14,7 @@ export function Campaign({ character, onEdit }) {
       <ul>{character.languages.length ? character.languages.map(({ name, literate, spoken }) => (
         <li key={name}>{name} · {spoken === false ? 'Reads and writes only' : literate == null ? 'Literacy not recorded' : literate ? 'Reads and writes' : 'Speaks only'}</li>
       )) : <li>None recorded.</li>}</ul>
-      <EditField field="notes" label="Notes" value={character.notes} type="textarea" onEdit={onEdit} />
+      <Notebook character={character} drafts={noteDrafts} onSave={onSaveNotebook} />
     </section>
   )
 }

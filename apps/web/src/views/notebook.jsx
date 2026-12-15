@@ -1,0 +1,132 @@
+import React, { useRef, useState } from 'react'
+import { categories, notesFor } from '../notebook.js'
+import './notebook.css'
+
+const empty = { title: '', body: '', category: 'General', pinned: false }
+const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' })
+
+function nameOf(note) {
+  return note.title.trim() || note.body.trim().split(/\r?\n/, 1)[0]
+}
+
+function byPriority(a, b) {
+  return Number(b.pinned) - Number(a.pinned) || (b.updatedAt ?? '').localeCompare(a.updatedAt ?? '')
+}
+
+export function Notebook({ character, drafts, onSave }) {
+  const notes = [...notesFor(character)].sort(byPriority)
+  const [draft, setDraft] = useState(() => drafts?.current.get(character.id) ?? notes[0] ?? empty)
+  const [query, setQuery] = useState('')
+  const [category, setCategory] = useState('')
+  const [status, setStatus] = useState('')
+  const title = useRef(null)
+  const saved = notes.find(note => note.id === draft.id)
+  const dirty = Object.keys(empty).some(key => draft[key] !== (saved ?? empty)[key])
+  const search = query.trim().toLowerCase()
+  const matches = notes.filter(note => (!category || note.category === category) &&
+    (note.title.toLowerCase().includes(search) || note.body.toLowerCase().includes(search)))
+
+  function show(note, message = '') {
+    drafts?.current.set(character.id, note)
+    setDraft(note)
+    setStatus(message)
+  }
+
+  function open(note) {
+    if (dirty && !window.confirm('Discard unsaved changes to this note?')) return
+    show(note)
+    title.current.focus()
+  }
+
+  function clearFilters() {
+    setQuery('')
+    setCategory('')
+  }
+
+  function save(event) {
+    event.preventDefault()
+    if (!nameOf(draft)) {
+      setStatus('Enter a title or some text before saving.')
+      return
+    }
+    const now = new Date().toISOString()
+    const note = {
+      ...draft, title: draft.title.trim(), id: draft.id ?? crypto.randomUUID(),
+      createdAt: saved ? saved.createdAt : now, updatedAt: now,
+    }
+    const message = onSave([note, ...notes.filter(item => item.id !== note.id)])
+    clearFilters()
+    show(note, message)
+  }
+
+  function remove() {
+    if (!window.confirm('Delete “' + nameOf(saved).slice(0, 100) + '” and any unsaved edits?')) return
+    const remaining = notes.filter(note => note.id !== saved.id)
+    const message = onSave(remaining)
+    clearFilters()
+    show(remaining[0] ?? empty, message === 'Saved.' ? 'Note deleted.' : message)
+    title.current.focus()
+  }
+
+  return (
+    <section className="notebook" aria-labelledby="notes-heading">
+      <div className="note-bar">
+        <h3 id="notes-heading">Notes</h3>
+        <button type="button" onClick={() => open(empty)}>+ New note</button>
+      </div>
+      <div className="note-layout">
+        <div className="note-index">
+          <input type="search" aria-label="Search notes" placeholder="Search notes" value={query}
+            onChange={event => setQuery(event.target.value)} />
+          <select aria-label="Filter notes by category" value={category} onChange={event => setCategory(event.target.value)}>
+            <option value="">All categories</option>
+            {categories.map(name => <option key={name}>{name}</option>)}
+          </select>
+          {(query || category) && <button type="button" className="text-button" onClick={clearFilters}>Clear filters</button>}
+          <div className="note-list">
+            {!matches.length && <p role="status">{notes.length ? 'No matching notes.' : 'No notes yet.'}</p>}
+            {matches.map(note => (
+              <button key={note.id} type="button" aria-current={note.id === draft.id || undefined}
+                onClick={() => note.id === draft.id ? title.current.focus() : open(note)}>
+                <small>{note.pinned && 'Pinned · '}{note.category}</small>
+                <strong>{nameOf(note)}</strong>
+                <span>{(note.title ? note.body : note.body.trim().replace(/^[^\n]*/, '')).trim().slice(0, 120)}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <form className="note-editor" onSubmit={save}>
+          <label>Title
+            <input ref={title} value={draft.title} placeholder="Defaults to the first line"
+              onChange={event => show({ ...draft, title: event.target.value })} />
+          </label>
+          <div className="note-bar">
+            <label>Category
+              <select value={draft.category} onChange={event => show({ ...draft, category: event.target.value })}>
+                {categories.map(name => <option key={name}>{name}</option>)}
+              </select>
+            </label>
+            <label className="note-pin">
+              <input type="checkbox" checked={draft.pinned}
+                onChange={event => show({ ...draft, pinned: event.target.checked })} /> Pin note
+            </label>
+          </div>
+          <label>Note
+            <textarea id="edit-notes" rows="10" value={draft.body} placeholder="Write a note…"
+              onChange={event => show({ ...draft, body: event.target.value })} />
+          </label>
+          {saved && <small>
+            {saved.createdAt && <>Created {dateFormat.format(new Date(saved.createdAt))} · </>}
+            {saved.updatedAt ? 'Updated ' + dateFormat.format(new Date(saved.updatedAt)) : 'Imported from campaign notes'}
+          </small>}
+          <div className="note-bar">
+            <button type="submit">Save</button>
+            <button type="button" onClick={() => open(saved ?? notes[0] ?? empty)}>Cancel</button>
+            {saved && <button className="note-delete" type="button" onClick={remove}>Delete</button>}
+          </div>
+          <span role="status" className="status">{status || (dirty && 'Unsaved changes')}</span>
+        </form>
+      </div>
+    </section>
+  )
+}

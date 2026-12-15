@@ -12,6 +12,12 @@ The application has no writable HTTP endpoints. The Node API accepts only `GET` 
 
 Only the GM publishes catalog changes through deployment. The CLI's `--append` and `--update` commands edit the local working copy. They never contact the server. Deploy the reviewed files and restart the API to make changes available to players.
 
+## Campaign notebook
+
+Open **Campaign & notes** to search the active character's plain-text notes by title or content. Filter by category or choose **Pin note** and **Save** to keep an entry at the top. Within each group the most recently saved notes appear first. Existing notes appear as **Campaign notes**.
+
+Choose **+ New note** to start an entry. Leave the title blank to use the first line. Each character keeps a draft while you switch sections or characters. Choose **Save** before refreshing or closing the page. Saved notes stay in this browser.
+
 ## Removing a saved character
 
 Select the character under **Active character** if you have multiple saves. Choose **Remove character**, check the name and player, then choose **Permanently remove**. This deletes that character's sheet from this browser, including gear, notes and conditions. Choose **Cancel** or press Escape to keep it.

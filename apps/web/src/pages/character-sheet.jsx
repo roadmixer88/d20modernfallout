@@ -51,6 +51,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
   const [gearNotice, setGearNotice] = useState('')
   const [rolls, setRolls] = useState(() => new Map())
   const rollId = useRef(0)
+  const noteDrafts = useRef(new Map())
   const sheet = useRef(null)
   const View = views[location.section]
   const needsCatalog = ['gear', 'catalog'].includes(location.section) || character.inventory.some(item =>
@@ -352,6 +353,12 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     return saveCharacter(storage, updated)
   }
 
+  function saveNotebook(notebook) {
+    const updated = { ...character, notebook, notes: '' }
+    setCharacter(updated)
+    return saveCharacter(storage, updated)
+  }
+
   function finishRemoval(confirmed) {
     setRemoving(false)
     if (!confirmed) return
@@ -360,6 +367,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
       setCreationStatus(result.error)
       return
     }
+    noteDrafts.current.delete(character.id)
     setRoster(result.roster)
     setCharacter(result.character)
     setRolls(previous => {
@@ -442,6 +450,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
             onEditInventory={editInventory} onRemoveInventory={removeInventory} onLinkInventory={linkInventory}
             favoriteSkills={character.favoriteSkills ?? []} onToggleFavorite={toggleFavorite}
             onSaveSkillModifiers={saveSkillModifiers}
+            noteDrafts={noteDrafts} onSaveNotebook={saveNotebook}
             equipment={{ ...equipment, catalog }} activeArmor={equipment.activeArmor} onToggleEquipment={toggleEquipment}
             consumables={consumables} onUseConsumable={useConsumable} onAddWithdrawal={addWithdrawal} onDismissCondition={dismissCondition}
             onDamageChange={(conditions, hp) => saveEffect(changeConditions(character, conditions, hp))}

@@ -1,0 +1,21 @@
+.notebook { container-type: inline-size; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.note-bar { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.note-bar h3 { margin: 0 auto 0 0; }
+.notebook > .note-bar button, .note-list small { color: var(--accent); }
+.note-layout, .note-index, .note-editor, .note-list { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: .6rem; }
+.note-layout { margin-top: .8rem; gap: 1.25rem; }
+.note-list { max-height: 14rem; overflow: auto; padding: .35rem; margin: -.35rem; }
+.note-list button { display: grid; gap: .15rem; text-align: left; grid-template-columns: minmax(0, 1fr); }
+.note-list button[aria-current] { border-color: var(--accent); box-shadow: inset .2rem 0 var(--accent); background: #363427; }
+.note-list :is(strong, span) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.note-list span, .note-editor small, .note-list p { color: var(--muted); font-size: .9rem; }
+.note-editor label:not(.note-pin) { display: grid; gap: .25rem; flex: 1 1 9rem; min-width: 0; }
+.note-editor textarea { width: 100%; line-height: 1.5; }
+.note-pin { display: flex; align-items: center; gap: .4rem; align-self: end; cursor: pointer; }
+.note-pin input { width: 1.1rem; accent-color: var(--accent); }
+.note-editor button[type=submit] { color: #181910; background: var(--accent); font-weight: 700; }
+.note-delete { margin-left: auto; color: #ffd8cc; }
+@container (min-width: 38rem) {
+  .note-layout { grid-template-columns: minmax(12rem, 32%) minmax(0, 1fr); }
+  .note-list { max-height: 27rem; }
+}

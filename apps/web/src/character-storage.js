@@ -1,5 +1,6 @@
 import { livingAnatomyRanks, restorePassives } from '../../../packages/rules/passives.js'
 import { sampleCharacter } from './sample.js'
+import { restoreNotebook } from './notebook.js'
 import { carriedWeight, refreshCatalogGear, restoreInventory } from './character-inventory.js'
 
 const storageKey = 'd20-modern-fallout-rowan-v1'
@@ -126,6 +127,7 @@ export function refreshStoredGear(storage, profiles) {
 function restoreCreatedCharacter(created) {
   const inventory = restoreInventory(created.inventory, [])
   return { ...restorePassives(created), inventory, carriedWeight: carriedWeight(inventory),
+    notebook: restoreNotebook(created.notebook),
     favoriteSkills: restoreFavorites(created.favoriteSkills),
     skillModifiers: restoreSkillModifiers(created.skillModifiers) }
 }
@@ -155,6 +157,7 @@ function loadSample(storage) {
     if (Array.isArray(saved?.conditions)) character.conditions = saved.conditions
     if (saved?.equipped && typeof saved.equipped === 'object') character.equipped = saved.equipped
     character.favoriteSkills = restoreFavorites(saved?.favoriteSkills)
+    character.notebook = restoreNotebook(saved?.notebook)
     character.skillModifiers = restoreSkillModifiers(saved?.skillModifiers)
     for (const key of editableFields) {
       if (typeof saved?.[key] === 'string' || typeof saved?.[key] === 'number') {
@@ -192,6 +195,7 @@ export function saveCharacter(storage, character, others = []) {
     const fields = Object.fromEntries(editableFields.map(field => [field, character[field]]))
     storage.setItem(storageKey, JSON.stringify({
       ...fields,
+      notebook: character.notebook,
       progression: Object.fromEntries(progressionFields.map(key => [key, character[key]])),
       temporary: character.temporary,
       inventory: character.inventory,

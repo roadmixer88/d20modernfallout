@@ -14,5 +14,6 @@ test('shows allegiances, literacy status and editable notes', () => {
   expect([...sheet.querySelectorAll('li')].map(node => node.textContent)).toEqual([
     'Settlement council', 'English · Reads and writes', 'Sample language · Speaks only', 'Other language · Literacy not recorded',
   ])
-  expect(sheet.querySelector('label').control.value).toBe('Keep <tag>')
+  expect(sheet.querySelector('#edit-notes').value).toBe('Keep <tag>')
+  expect(sheet.querySelector('tag')).toBeNull()
 })
