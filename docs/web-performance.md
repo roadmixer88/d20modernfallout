@@ -22,9 +22,9 @@ One run is a smoke test. For release comparisons use `--runs 20` and record the 
 
 ## Scenarios
 
-The script serves the existing `dist/` on loopback using Vite preview. It uses headless Chrome with a fresh isolated context per pair. A cold navigation is followed by a normal reload with the same synthetic storage restored and browser cache retained. No player profile, persistent browser directory or running API is used.
+By default the script serves the existing `dist/` on loopback using Vite preview. See [Phase 7](#phase-7-single-node-host) for the combined Node mode. It uses headless Chrome with a fresh isolated context per pair. A cold navigation is followed by a normal reload with the same synthetic storage restored and browser cache retained. No player profile, persistent browser directory or separately running API is used.
 
-Each run emits 24 JSON lines. Both 10 Mbps with 80 ms latency and 3 Mbps with 150 ms latency use 2 Mbps upload, 4× CPU slowdown and a 1366 × 768 viewport.
+Each preview run emits 24 JSON lines. Both 10 Mbps with 80 ms latency and 3 Mbps with 150 ms latency use 2 Mbps upload, 4× CPU slowdown and a 1366 × 768 viewport.
 
 - Size 0 opens the sample sheet. Sizes 1 and 25 restore synthetic copies with inventory, notebook entries and a condition.
 - Three additional size 25 cases equip one linked item. Preview serves the local campaign equipment list plus the fixture immediately, after a one-second delay, or returns HTTP 503. This response is uncached. A missing `catalog` field indicates a sheet with no catalog dependency.
@@ -201,3 +201,38 @@ Compared with Phase 5 (`4b35fc4`, the rollback point), the production build at `
 All 536 tests, the startup dependency check and the projection comparison passed. Design compared 144 standard views and 12 nested dialog states against Phase 5. Intermittent screenshot differences near the breakpoint disappeared on repeat with stable focus and layout. The corrected nested dialogs matched across both load orders.
 
 All 24 startup and 16 first-open smoke scenarios completed. At 3 Mbps with 25 unlinked characters, cold largest contentful paint measured 1,684 ms versus 1,488 ms in Phase 5, warm paint 512 versus 520 ms and first successful cold skill search 1,885 versus 1,656 ms. Creation mounted in 311 ms. Rules became usable in 3,009 ms including 2,701 ms of catalog wait. These single samples cannot establish a timing trend. Repeat the release comparison on the intended host before drawing conclusions.
+
+## Phase 7 single Node host
+
+Use the [deployment instructions](../README.md#single-node-deployment) for the live process. For repeatable local checks, build once and use the Playwright setup above. Each command starts the same combined server as `npm start` on a free loopback port and closes it afterward.
+
+```powershell
+npm run build
+npm test -- src/read-only-api.test.js src/single-node.test.js
+node scripts/web-performance.js --node --runs 1
+node scripts/web-screen-performance.js --node --runs 1
+```
+
+The Node startup check emits 16 rows per run. It uses the sample, one character, 25 characters and a 25-character roster linked to a real equipment record. It verifies that catalog readiness follows the response. Both scripts check for unexpected manual requests. Omit `--node` to keep using Vite preview, including the simulated slow and failed equipment requests in the startup check.
+
+### Results
+
+Two smoke runs on Windows with Node 24.13.0 and Chrome 159 exercised 16 startup and 16 first-open cases each. The table shows both observations on the 3 Mbps, 150 ms, 4× CPU profile. The timing runs used the combined host at `674972e` and `ddbe5d8`. The only code difference was the API-only listener configuration. These loopback observations exclude public hosting, TLS and reverse proxy costs. Use at least 20 runs per profile for release comparisons.
+
+| Measurement | Run 1 | Run 2 |
+| --- | ---: | ---: |
+| Cold largest contentful paint, sample | 1,460 ms | 1,500 ms |
+| Cold largest contentful paint, 25 unlinked | 1,576 ms | 1,492 ms |
+| Warm largest contentful paint, 25 unlinked | 376 ms | 372 ms |
+| Cold first skill search, 25 unlinked | 1,727 ms | 1,651 ms |
+| Cold linked equipment ready, 25 characters | 2,067 ms | 1,784 ms |
+| Rules first open, including network | 847 ms | 838 ms |
+| Rules catalog wait | 542 ms | 538 ms |
+
+Chrome reported 255,677 transfer bytes for startup assets on cold visits and zero on normal reload. HTML and manual files revalidate with ETags. Hashed assets are immutable for one year. The server prepares original and gzip responses in memory at startup, trading process memory for less work per request. The no-store Rules list went from 946,501 bytes to 139,304 bytes on the wire with gzip. The Equipment list went from 147,386 to 23,703 bytes. The Phase 6 preview used uncompressed catalog responses and took 3,009 ms to open Rules under the same slower network profile.
+
+### Deployment checks
+
+All 296 built files matched their source bytes after gzip decoding and returned 304 with matching validators. The combined host matched the API-only process for both lists and all 1,196 detail records. Rejected methods left the equipment file unchanged. Design matched 34 screenshots between Node and Vite preview on desktop and mobile.
+
+For the rollover drill, build a second copy with a distinct Skills chunk. Edit the sample name in Chrome, keep Skills unopened and switch servers on the same origin with the outgoing build supplied as `PREVIOUS_DIST`. Open Skills, confirm the outgoing chunk loads, then reload and confirm the new chunk and saved name. Repeat in reverse for rollback. Both directions passed with separate production builds. The pre-host rollback revision is `a908656`. Switching back to that revision requires restoring the prior hosting arrangement.

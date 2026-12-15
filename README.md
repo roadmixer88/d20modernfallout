@@ -2,7 +2,7 @@
 
 Local development foundation for a d20 Modern character sheet and a structured Fallout rules compendium. Feature PRDs will define character editing, multiclass progression, compendium schemas, and persistence.
 
-See the [web app review and refactor plan](docs/web-refactor-plan.md) for measured startup costs, code quality findings and the proposed single-server deployment checks.
+See the [web app review and refactor plan](docs/web-refactor-plan.md) for the original findings and the [performance report](docs/web-performance.md) for measurements and repeatable checks.
 
 ## Campaign rules
 
@@ -103,6 +103,29 @@ Requires Node.js 24 or newer and npm. Run `npm ci` from this directory. Start th
 
 Vite forwards `/api` to the Node server during development. Request `/api/health` through either service to check connectivity. Run `npm run build` to compile the frontend into `dist/`.
 
+## Single Node deployment
+
+Use Node.js 24 or newer. In a fresh release directory containing the project and reviewed catalog files, run
+
+```powershell
+npm ci
+npm run build
+npm start
+```
+
+Open [the sheet](http://127.0.0.1:3001/), [the Field Manual](http://127.0.0.1:3001/compendium/) and [the health check](http://127.0.0.1:3001/api/health) on the same server. Use GET for monitoring. The server rejects HEAD and other non-GET methods. The separate `npm run start:api` command still starts only the API. Run one of these processes per port.
+
+The default listener is `127.0.0.1:3001`. Only `npm start` honors `HOST` and `PORT` overrides. The API-only commands keep the fixed address used by Vite. If using a reverse proxy, forward the entire origin including `/assets/`, `/compendium/` and `/api/` to the combined listener.
+
+Preserve **the exact scheme, hostname and port that players already use**. For instance, moving from a Vite URL on port 5173 to port 3001 creates a different browser storage origin. Existing saves stay at the old origin. Test a separate save transfer before changing origins.
+
+### Upgrades and rollback
+
+1. Build the new release separately. Keep the running release and its complete `dist/` intact. The server reads the build and catalogs into memory at startup, so rebuild and restart after approved content changes.
+2. Set `PREVIOUS_DIST` to the absolute path of the previous release's `dist/` before starting the new process. Leave it unset on first installation. This keeps the previous build's hashed JavaScript and CSS available for open tabs. The new process always serves its own HTML, manual and catalogs.
+3. Check the new listener before switching traffic. Load the sheet, open Rules, check `/api/health`, and open `/compendium/approved-prestige.html`. Then try an unopened section from an existing tab. Only one prior build is supported. Have players save their work and reload older tabs before retiring that build.
+4. To roll back, restart the retained release on the same public origin. If it supports `PREVIOUS_DIST`, point it at the outgoing build so its open tabs can finish loading. For a release predating this host, restore its original web and API hosting configuration.
+
 ## Field Manual 2277
 
 Open **Rules compendium** on the character sheet or visit [the manual](/compendium/). The book works without the API. Its contents, cross-references, tables and artwork are static files.
@@ -111,7 +134,7 @@ Use **Fallout only** in the header to limit browsing and search to the published
 
 The switch remembers your preference when you return to `/compendium/` with browser storage enabled. Direct links always open their own edition. Rebuild and deploy the static manual when publishing catalog changes.
 
-Both `npm run dev` and `npm run build` generate the manual. After changing a source during development, run `npm run build:compendium` and refresh. Deploy all of `dist/` with directory indexes enabled. Serve `/compendium/index.html` for `/compendium/` before applying any character sheet fallback.
+Both `npm run dev` and `npm run build` generate the manual. After changing a source during development, run `npm run build:compendium` and refresh. The combined Node server redirects `/compendium` to `/compendium/` and serves the manual index there. Missing pages and assets return 404.
 
 [The inventory](scripts/manual-inventory.js) determines reading order and illustration placements. It includes the top-level rule extracts in `docs/converted/`, the 2277 campaign ruleset and the Core pilot. The conversion tracker and draft OCR are excluded. The manual preserves source-specific variants and review notes. Consult the campaign ruleset for applicability.
 
