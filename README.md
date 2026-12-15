@@ -113,13 +113,30 @@ npm run verify
 npm start
 ```
 
-Open [the sheet](http://127.0.0.1:3001/), [the Field Manual](http://127.0.0.1:3001/compendium/) and [the health check](http://127.0.0.1:3001/api/health) on the same server. Use GET for monitoring. The server rejects HEAD and other non-GET methods. The separate `npm run start:api` command still starts only the API. Run one of these processes per port.
+Open [the sheet](http://127.0.0.1:3001/), [the Field Manual](http://127.0.0.1:3001/compendium/) and [the health check](http://127.0.0.1:3001/api/health) on the same server. Use GET for monitoring. The server rejects HEAD and other non-GET methods. The separate `npm run start:api` command still starts only the API. For local HTTPS, replace `npm start` with the steps below.
 
 `npm run verify` builds the sheet and manual, checks the startup JavaScript budget and deferred screens, compares the bundled rules data with the full records and runs the test suite. The GitHub Actions workflow runs the same command after `npm ci` on pushes and pull requests.
 
+### Local HTTPS on one Node process
+
+On Windows, use PowerShell 7.4 or later. From the project root, run the first command once to generate a local certificate. Skip generation if you already have the certificate and key.
+
+```powershell
+pwsh -File ./scripts/new-local-https.ps1
+npm run start:https
+```
+
+Use [the HTTPS sheet](https://127.0.0.1:8443/), [the HTTPS manual](https://127.0.0.1:8443/compendium/) and [the HTTPS health check](https://127.0.0.1:8443/api/health). This listener binds only to `127.0.0.1:8443`, ignores `HOST` and `PORT`, and serves the built files and API together. No Vite process or second API listener is needed. Stop a foreground server with Ctrl+C and restart it after rebuilding.
+
+The certificate and private key live under `%LOCALAPPDATA%\D20ModernFallout\tls`. Keep `localhost.key` private and outside the repository. Generation leaves Windows trust settings unchanged. For a browser that trusts a local certificate, verify its fingerprint against the generation output before trusting that specific public certificate. Alternatively, set both `TLS_CERT_FILE` and `TLS_KEY_FILE` to paths for an existing trusted PEM certificate and matching key valid for `127.0.0.1`. Missing files or incomplete settings prevent HTTPS startup.
+
+Use the same URL every time. Even on this PC, saves on the HTTP development address or on `localhost` are separate from saves on `https://127.0.0.1:8443`.
+
+The generated certificate expires after 90 days. To renew, stop the server, retire any trust entry for the old certificate and move the protected `tls` directory aside. Run the generator again, verify the new certificate and restart on the same address. Do not commit or share the private key.
+
 ### HTTPS and existing saves
 
-**Use HTTPS for remote players, including players on a local network.** The Node listener speaks HTTP and defaults to `127.0.0.1:3001`. Terminate TLS at a reverse proxy with a certificate trusted by players' browsers. Forward the entire origin including `/assets/`, `/compendium/` and `/api/` to the combined listener. Only `npm start` honors `HOST` and `PORT` overrides. The API-only commands keep the fixed address used by Vite.
+**Use HTTPS for remote players, including players on a local network.** For remote access, `npm start` serves HTTP on `127.0.0.1:3001` by default. Terminate TLS at a reverse proxy with a certificate trusted by players' browsers. Forward the entire origin including `/assets/`, `/compendium/` and `/api/` to the combined listener. Only `npm start` honors `HOST` and `PORT` overrides. The API-only commands keep the fixed address used by Vite.
 
 The sheet requires a secure browser context and `crypto.randomUUID()` to create characters, notes and inventory records. Local development on `localhost` or `127.0.0.1` can use HTTP in supported browsers. The standalone Field Manual remains available independently.
 

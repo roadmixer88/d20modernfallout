@@ -14,6 +14,7 @@
     "prebuild": "npm run build:compendium",
     "build": "vite build",
     "start": "node apps/api/server.js --web",
+    "start:https": "node apps/api/server.js --web --local-https",
     "start:api": "node apps/api/server.js",
     "validate:equipment": "node scripts/validate-equipment.js",
     "test": "vitest run",

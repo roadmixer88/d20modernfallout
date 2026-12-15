@@ -4,7 +4,7 @@ import { request } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, expect, test } from 'vitest'
-import { createAppServer } from '../../api/server.js'
+import { createAppServer, localHttpsOptions } from '../../api/server.js'
 import { customFile } from '../../../packages/compendium/equipment-catalog.js'
 
 const root = mkdtempSync(join(tmpdir(), 'sheet-host-'))
@@ -38,6 +38,23 @@ beforeAll(async () => {
 afterAll(async () => {
   if (server?.listening) await new Promise(resolve => server.close(resolve))
   rmSync(root, { recursive: true, force: true })
+})
+
+test('local HTTPS requires both files and never falls back to HTTP for invalid credentials', () => {
+  const dir = join(root, 'D20ModernFallout', 'tls')
+  mkdirSync(dir, { recursive: true })
+  const TLS_CERT_FILE = join(dir, 'localhost.crt')
+  const TLS_KEY_FILE = join(dir, 'localhost.key')
+  const defaults = { LOCALAPPDATA: root }
+  expect(() => localHttpsOptions(defaults)).toThrow(/ENOENT/)
+  writeFileSync(TLS_CERT_FILE, 'certificate placeholder')
+  writeFileSync(TLS_KEY_FILE, 'key placeholder')
+  expect(() => localHttpsOptions({ ...defaults, TLS_CERT_FILE })).toThrow(/both/)
+  expect(() => localHttpsOptions({ ...defaults, TLS_KEY_FILE })).toThrow(/both/)
+  const tls = localHttpsOptions(defaults)
+  expect(tls).toEqual({ cert: Buffer.from('certificate placeholder'), key: Buffer.from('key placeholder') })
+  expect(localHttpsOptions({ TLS_CERT_FILE, TLS_KEY_FILE })).toEqual(tls)
+  expect(() => createAppServer({ dist, tls })).toThrow()
 })
 
 test('sheet and manual revalidate on the same origin and preserve the manual query', async () => {

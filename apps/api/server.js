@@ -1,4 +1,7 @@
+import { readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
+import { createServer as createSecureServer } from 'node:https'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadSite, representation, serve } from './site.js'
 import { findCampaignEquipment, listCampaignEquipment } from '../../packages/compendium/campaign-equipment.js'
@@ -60,8 +63,9 @@ function handleRequest(request, response, site) {
   response.end(JSON.stringify({ error: 'Not found' }))
 }
 
-function createReadOnlyServer(site) {
-  const http = createServer((request, response) => handleRequest(request, response, site))
+function createReadOnlyServer(site, tls) {
+  const handle = (request, response) => handleRequest(request, response, site)
+  const http = tls ? createSecureServer(tls, handle) : createServer(handle)
   // Node dispatches CONNECT separately from normal HTTP requests.
   http.on('connect', (_, socket) => {
     socket.end('HTTP/1.1 405 Method Not Allowed\r\nAllow: GET\r\nConnection: close\r\n\r\n')
@@ -71,24 +75,38 @@ function createReadOnlyServer(site) {
 
 export const server = createReadOnlyServer()
 
-export function createAppServer({ dist = fileURLToPath(new URL('../../dist/', import.meta.url)), previousDist } = {}) {
+export function createAppServer({ dist = fileURLToPath(new URL('../../dist/', import.meta.url)), previousDist, tls } = {}) {
   const site = loadSite(dist, previousDist)
   // Catalog contents change only on deployment. Prepare the large lists once.
   for (const [name, catalog] of Object.entries(catalogs)) {
     const body = Buffer.from(JSON.stringify({ items: catalog.list() }))
     site.set('/api/compendium/' + name, representation(body, 'application/json; charset=utf-8', 'no-store'))
   }
-  return createReadOnlyServer(site)
+  return createReadOnlyServer(site, tls)
+}
+
+export function localHttpsOptions(env) {
+  const { TLS_CERT_FILE, TLS_KEY_FILE, LOCALAPPDATA } = env
+  if (TLS_CERT_FILE && TLS_KEY_FILE) {
+    return { cert: readFileSync(TLS_CERT_FILE), key: readFileSync(TLS_KEY_FILE) }
+  }
+  if (TLS_CERT_FILE || TLS_KEY_FILE || !LOCALAPPDATA) {
+    throw new Error('Set both TLS_CERT_FILE and TLS_KEY_FILE to local PEM files.')
+  }
+  const dir = join(LOCALAPPDATA, 'D20ModernFallout', 'tls')
+  return { cert: readFileSync(join(dir, 'localhost.crt')), key: readFileSync(join(dir, 'localhost.key')) }
 }
 
 if (import.meta.main ?? process.argv[1] === fileURLToPath(import.meta.url)) {
-  const web = process.argv.includes('--web')
-  const app = web ? createAppServer({ previousDist: process.env.PREVIOUS_DIST }) : server
-  // The API-only listener must match Vite's development proxy.
-  const host = web && process.env.HOST ? process.env.HOST : '127.0.0.1'
-  const port = web && process.env.PORT ? Number(process.env.PORT) : 3001
+  const tls = process.argv.includes('--local-https') ? localHttpsOptions(process.env) : undefined
+  const web = Boolean(tls) || process.argv.includes('--web')
+  const app = web ? createAppServer({ previousDist: process.env.PREVIOUS_DIST, tls }) : server
+  // Only the combined HTTP host is configurable. Local HTTPS stays on loopback.
+  const configurable = web && !tls
+  const host = configurable && process.env.HOST ? process.env.HOST : '127.0.0.1'
+  const port = tls ? 8443 : Number(configurable && process.env.PORT || 3001)
   app.listen(port, host, () => {
     const address = host.includes(':') ? '[' + host + ']' : host
-    console.log(`${web ? 'Sheet and API' : 'API'} listening on http://${address}:${app.address().port}`)
+    console.log(`${web ? 'Sheet and API' : 'API'} listening on ${tls ? 'https' : 'http'}://${address}:${app.address().port}`)
   })
 }
