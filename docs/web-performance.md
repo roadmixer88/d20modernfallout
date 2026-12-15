@@ -133,3 +133,43 @@ All 24 startup and 16 first-open scenarios completed on Chrome 159. At 3 Mbps wi
 | Bytes written on a name edit | 95,017 | 95,017 |
 
 The small timing differences do not establish a speed change. A single edit still serializes the full roster. On the same network profile the sample's secondary screens mounted in 214–346 ms. Rules search took 3,008 ms including 2,694 ms of catalog wait. Profile the catalog request and interaction costs in Phase 5.
+
+## Phase 5 interaction and catalog profile
+
+After the build, use the Playwright setup above. The optional `--dist` selects a saved production build, and `--trace` writes a Chrome trace with named interaction marks. Standard output contains one JSON record per action or memory snapshot.
+
+```powershell
+node scripts/web-interactions.js --dist dist --trace "$env:TEMP/web-interactions.json"
+```
+
+Compared Phase 4 (`791ceb3`) with Phase 5 (`6ac0c4d`) in Chrome 159 at 1366×768 with 4× CPU slowdown, 10 Mbps and 80 ms latency. The preview serves the local catalogs, returns a 503 on the first Rules request and disables HTTP caching. Times run from the first input or click to the last React commit observed during the action. Typing measures the whole sequence. These single-run measurements exclude subsequent paint time and cannot establish small speed differences.
+
+| Action | Phase 4 ms | Phase 5 ms | React commits before → after |
+| --- | ---: | ---: | ---: |
+| Type `survival` in Quick Skills | 147 | 118 | 8 → 8 |
+| Choose a species | 9 | 8 | 1 → 1 |
+| Preview a level | 19 | 17 | 1 → 1 |
+| Open custom armor dialog | 28 | 27 | 1 → 1 |
+| Open Rules with a failed request | 225 | 222 | 4 → 4 |
+| Retry successfully | 957 | 952 | 2 → 2 |
+| Type `strong` in Rules | 173 | 129 | 6 → 6 |
+| Replace query with an unmatched term | 9 | 3 | 1 → 1 |
+| Return to Rules, median of five visits | 969 | 65 | 2 → 1 per visit |
+| Include advanced classes after visiting Rules | 893 | 7 | 3 → 1 |
+| Roll with 500 results in expanded history | 34 | 15 | 1 → 1 |
+| Roll with history collapsed at 501 results | 45 | 10 | 1 → 1 |
+| Expand history | 19 | 6 | 1 → 1 |
+
+### Repeat visits and memory
+
+Each build issued one failed GET and one retry. The next five visits and advanced class lookup went from six additional GETs to zero. At 3 Mbps and 150 ms latency, three visits showed the same 963 entries. First open took 3,431 vs 3,439 ms. Return visits took 2,876 and 2,883 ms before, 105 and 108 ms after. The initial download remains a cost.
+
+The sheet retains one validated Rules response in memory. The next entry after five minutes checks for new data without interrupting an active draft. Refresh rules bypasses reuse immediately. Equipment loading stays independent. After garbage collection on Overview, both builds retained 1,510 DOM nodes before and after five switches. Heap usage went from 7.85 to 8.21 MB on Phase 4 and 9.16 to 9.55 MB on Phase 5. The extra retained catalog has a memory cost. Five switches cannot rule out long-session leaks.
+
+The script batches 500 Dexterity clicks to prepare history, then times individual rolls. Expanded history now mounts 25 entries, down from 500. Page-wide retained nodes fell from 16,022 to 2,416 and heap from 10.98 to 10.32 MB. Collapsed history mounts zero entries, down from 501, with 1,527 vs 15,563 retained nodes and 10.19 vs 12.61 MB of heap. All rolls remain in session memory for paging.
+
+### Derived work and regression checks
+
+In a separate instrumented run with 12 active conditions and one favorite, 20 rolls previously triggered 860 skill total calculations and 20 recalculations each of loadout and consumable profiles. With stable inputs all three counts fell to zero. Quick Skills calculates totals after selecting shortcuts. Checks against the previous algorithm matched across 128 combinations of origin, armor, favorites and search. The species choice already committed in 9 ms, so creation context stayed unchanged.
+
+All 24 startup and 16 first-open scenarios completed. At 3 Mbps with 25 unlinked characters, cold largest contentful paint stayed at 1,488 ms, warm paint was 520 ms and first successful cold skill search took 1,656 ms. In the separate first-open check, Rules search became ready in 2,999 ms including 2,694 ms of catalog wait. Initial gzip JavaScript grew from 245,850 to 246,545 bytes and stayed within budget. The projection comparison, 536 tests and separate read-only API check passed. The equipment file hash stayed unchanged. Design verified desktop and phone layouts and keyboard access to all 20 pages of a 500-roll history.

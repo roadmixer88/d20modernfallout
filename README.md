@@ -38,6 +38,12 @@ On **Overview**, use **Attack** and **Damage** separately. Choose **Show all att
 
 Star a skill on either page to save it for the active character in this browser. Overview shows the first four available favorites in the order you starred them. With no favorites, it suggests four checks by rank. Clear the search to return to your shortcuts. On **Skills**, choose the **Favorites** filter to see every starred skill, or expand a skill to inspect its total and edit modifiers.
 
+Roll history shows the newest 25 results first. Use the page selector to inspect older rolls. A new roll returns you to the newest page. Collapsing the panel keeps the history and your custom dice formula for the session.
+
+## Refreshing the rules catalog
+
+**Rules compendium** and **Include advanced classes** on Progression share one validated catalog in memory. Opening either within five minutes of a successful load reuses the results. Choose **Refresh rules** in the compendium to check for a new deployment immediately. Reloading the sheet clears the cache. Equipment uses its existing refresh controls.
+
 ## Custom conditions
 
 On **Overview**, open **Conditions** and choose **+ Add condition**. Give it a name, enter an optional description and use **Add modifier** for each adjustment. For example, Heavy fog might give Spot −2 and Speed −5 ft. Leave the modifiers empty to track a reminder.
