@@ -154,28 +154,34 @@ export function selectSavedCharacter(storage, id, blocked, versions) {
   }
 }
 
-export function removeSavedCharacter(storage, id, roster, blocked = {}, { versions, pending } = {}) {
+export function removeSavedCharacter(storage, id, roster, blocked = {}, { versions, pending, sample } = {}) {
   const index = roster.findIndex(record => record.created && record.id === id)
   const conflict = { error: 'The saved roster changed. Reload the sheet and check the selected character before removing it.' }
   if (index < 0 || roster.some((record, i) => i !== index && record.id === id)) return conflict
-  let remaining = roster.filter(record => record.id !== id)
+  const remaining = roster.filter(record => record.id !== id)
   const nextIndex = Math.min(index, remaining.length - 1)
-  if (storage) {
+  // A failed creation has no stored version. Removing it is local only.
+  if (storage && (!versions || versions.has(id))) {
     try {
       // Read the latest records so deleting one sheet cannot overwrite changes to another.
       const { saved, unsafe } = readRoster(storage)
       if (blocked.roster || unsafe) return { error: 'Could not remove the character. ' + unsafeSave }
-      if (!saved || saved.characters.length !== roster.length || changed(versions, id, saved.characters[index]) ||
-        saved.characters.some((record, i) => record.id !== roster[i].id)) return conflict
-      saved.characters.splice(index, 1)
-      saved.activeId = saved.characters[nextIndex]?.id ?? null
+      const storedIds = new Set(roster.filter(record => !versions || versions.has(record.id)).map(record => record.id))
+      if (!saved || saved.characters.length !== storedIds.size ||
+        saved.characters.some(record => !storedIds.has(record.id))) return conflict
+      const storedIndex = saved.characters.findIndex(record => record.id === id)
+      if (changed(versions, id, saved.characters[storedIndex])) return conflict
+      saved.characters.splice(storedIndex, 1)
+      const nextId = remaining[nextIndex]?.id
+      saved.activeId = storedIds.has(nextId) ? nextId : saved.characters[0]?.id ?? null
       const serialized = JSON.stringify(saved)
       // Adopt fresh survivors unless this session has unsaved changes to them.
       // The caller passes a private version map and discards it on failure.
-      saved.characters.forEach((record, i) => {
+      saved.characters.forEach(record => {
         if (pending?.has(record.id) || versions && !changed(versions, record.id, record)) return
         versions?.set(record.id, JSON.stringify(record))
-        remaining[i] = restoreCreatedCharacter(record)
+        const position = remaining.findIndex(member => member.id === record.id)
+        remaining[position] = restoreCreatedCharacter(record)
       })
       storage.setItem(createdKey, serialized)
       versions?.delete(id)
@@ -183,8 +189,9 @@ export function removeSavedCharacter(storage, id, roster, blocked = {}, { versio
       return { error: 'Could not remove the character. Check browser storage and try again.' }
     }
   }
-  if (!remaining.length) return { roster: [], ...loadSample(storage, versions) }
-  return { roster: remaining, character: remaining[nextIndex], blocked: {} }
+  if (remaining.length || sample) return { roster: remaining, character: remaining[nextIndex] ?? sample, blocked }
+  const fallback = loadSample(storage, versions)
+  return { roster: [], character: fallback.character, blocked: { ...blocked, ...fallback.blocked } }
 }
 
 // Apply only catalog changes to the latest stored rows. Saving each roster

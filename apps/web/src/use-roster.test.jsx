@@ -88,13 +88,91 @@ test('an ally conflict blocks both participants, even after a later edit to the 
   expect(saved()).toEqual([first, newer])
 })
 
-test('after a write failure, either participant can retry the whole change', () => {
-  save(first, second)
-  const storage = {
+function failFirstWrite() {
+  return {
     getItem: key => localStorage.getItem(key),
     setItem: vi.fn((...args) => localStorage.setItem(...args)).mockImplementationOnce(() => { throw Error('quota') }),
   }
+}
+
+test.each(['quota', 'unavailable', 'conflict'])('unsaved sample survives creation and deletion after %s', mode => {
+  const read = openRoster(mode === 'unavailable' ? null : failFirstWrite())
+  act(() => { read().persist({ ...read().character, hp: 11 }) })
+  act(() => { read().createCharacter(first) })
+  expect(read().character.id).toBe(first.id)
+  if (mode === 'conflict') localStorage.setItem(sampleKey, '{"hp":7}')
+  act(() => { expect(read().removeCharacter()).toBe(true) })
+  expect(read().character.hp).toBe(11)
+  expect(read().creationStatus).toMatch(/session only/i)
+  act(() => { read().persist({ ...read().character, hp: 12 }) })
+  const expected = mode === 'quota' ? 12 : mode === 'conflict' ? 7 : undefined
+  expect(JSON.parse(localStorage.getItem(sampleKey))?.hp).toBe(expected)
+})
+
+test('an initial sample read failure still blocks writing defaults after removing a new hero', () => {
+  localStorage.setItem(sampleKey, '{"hp":7}')
+  const storage = {
+    getItem: vi.fn(key => localStorage.getItem(key)).mockReturnValueOnce(null).mockImplementationOnce(() => { throw Error('read') }),
+    setItem: (...args) => localStorage.setItem(...args),
+  }
   const read = openRoster(storage)
+  act(() => { read().persist({ ...read().character, hp: 11 }) })
+  act(() => { read().createCharacter(first) })
+  act(() => { read().createCharacter(second) })
+  act(() => { read().removeCharacter() })
+  act(() => { read().removeCharacter() })
+  expect(read().character.hp).toBe(11)
+  act(() => { expect(read().persist(read().character)).toMatch(/session only/i) })
+  expect(localStorage.getItem(sampleKey)).toBe('{"hp":7}')
+})
+
+test('removal warns when the next character has unsaved edits', () => {
+  save(first, second)
+  const read = openRoster(failFirstWrite())
+  act(() => { read().persist({ ...first, hp: 11 }) })
+  act(() => { read().switchCharacter(second.id) })
+  act(() => { expect(read().removeCharacter()).toBe(true) })
+  expect(read().character.hp).toBe(11)
+  expect(read().creationStatus).toMatch(/session only/i)
+  expect(saved()).toEqual([first])
+})
+
+test('a never-saved character can be selected and removed without writing its siblings', () => {
+  save(first)
+  const storage = failFirstWrite()
+  const read = openRoster(storage)
+  act(() => { read().createCharacter(second) })
+  act(() => { read().switchCharacter(first.id) })
+  act(() => { read().switchCharacter(second.id) })
+  expect(read().creationStatus).toMatch(/session only/i)
+  expect(read().creationStatus).not.toMatch(/another tab/i)
+  act(() => { expect(read().removeCharacter()).toBe(true) })
+  expect(read().character.id).toBe(first.id)
+  expect(storage.setItem).toHaveBeenCalledOnce()
+  expect(saved()).toEqual([first])
+})
+
+test.each([true, false])('removal finds the right ID after a failed creation, retried = %s', retry => {
+  save(first)
+  const read = openRoster(failFirstWrite())
+  const third = { ...first, id: 'third', name: 'Taylor' }
+  act(() => { read().createCharacter(second) })
+  act(() => { read().createCharacter(third) })
+  if (retry) {
+    act(() => { read().switchCharacter(second.id) })
+    act(() => { expect(read().persist(second)).toBe('Saved.') })
+    expect(saved().map(row => row.id)).toEqual([first.id, third.id, second.id])
+    act(() => { read().switchCharacter(third.id) })
+  }
+  act(() => { expect(read().removeCharacter()).toBe(true) })
+  expect(read().character.id).toBe(second.id)
+  expect(saved()).toEqual(retry ? [first, second] : [first])
+  expect(JSON.parse(localStorage.getItem(rosterKey)).activeId).toBe(retry ? second.id : first.id)
+})
+
+test('after a write failure, either participant can retry the whole change', () => {
+  save(first, second)
+  const read = openRoster(failFirstWrite())
   act(() => { read().persist({ ...first, actionPoints: 0 }, [{ ...second, hp: 8 }]) })
   act(() => { read().switchCharacter(second.id) })
   expect(saved()).toEqual([first, second])

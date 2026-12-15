@@ -4,15 +4,19 @@ import {
   loadSheet, refreshStoredGear, removeSavedCharacter, saveCharacter, selectSavedCharacter, unsafeSave,
 } from './character-storage.js'
 
-function session({ character, roster, blocked, versions }, pending = new Map()) {
-  return { activeId: character.id, sample: character.created ? null : character, roster, blocked, versions, pending }
+const unsaved = 'Session only. This character has unsaved changes.'
+
+function session({ character, roster, blocked, versions, sample = null, pending = new Map() }) {
+  // The sample has no ID. Retain a local copy only if reloading it would lose edits.
+  const fallback = pending.has(undefined) || blocked.sample ? sample : null
+  return { activeId: character.id, sample: character.created ? fallback : character, roster, blocked, versions, pending }
 }
 
 export function useRoster(storage) {
   const [state, setSession] = useState(() => session(loadSheet(storage)))
   const { activeId, sample, roster, blocked, versions, pending } = state
   const [creationStatus, setCreationStatus] = useState(blocked.sample || blocked.roster ? unsafeSave : '')
-  const character = sample ?? roster.find(member => member.id === activeId)
+  const character = roster.find(member => member.id === activeId) ?? sample
 
   function persist(updated, others = []) {
     // Retry a failed transfer as one unit, even if only one participant edits next.
@@ -28,7 +32,7 @@ export function useRoster(storage) {
       if (status === 'Saved.') nextPending.delete(id)
       else nextPending.set(id, [...ids])
     }
-    setSession(session({ character: updated, roster: members, blocked, versions: nextVersions }, nextPending))
+    setSession(session({ character: updated, roster: members, sample, blocked, versions: nextVersions, pending: nextPending }))
     setCreationStatus('')
     return status
   }
@@ -39,10 +43,9 @@ export function useRoster(storage) {
 
   function switchCharacter(id) {
     if (!roster.some(member => member.id === id)) return false
-    const status = selectSavedCharacter(storage, id, blocked, versions)
+    const status = versions.has(id) ? selectSavedCharacter(storage, id, blocked, versions) : unsaved
     setSession(previous => ({ ...previous, activeId: id }))
-    const message = status === 'Saved.' && pending.has(id)
-      ? 'Session only. This character has unsaved changes.' : status
+    const message = status === 'Saved.' && pending.has(id) ? unsaved : status
     setCreationStatus(message)
     return { warning: message !== 'Saved.' }
   }
@@ -53,16 +56,18 @@ export function useRoster(storage) {
       return false
     }
     const nextVersions = new Map(versions)
-    const result = removeSavedCharacter(storage, activeId, roster, blocked, { versions: nextVersions, pending })
+    const result = removeSavedCharacter(storage, activeId, roster, blocked, { versions: nextVersions, pending, sample })
     if (result.error) {
       setCreationStatus(result.error)
       return false
     }
     const nextPending = new Map(pending)
     nextPending.delete(activeId)
-    setSession(session({ ...result, versions: nextVersions }, nextPending))
+    setSession(session({ ...result, sample, versions: nextVersions, pending: nextPending }))
+    const warning = result.blocked.sample || result.blocked.roster ? unsafeSave
+      : nextPending.has(result.character.id) ? unsaved : ''
     setCreationStatus(`Removed ${character.name}. Now showing ${result.character.name}.` +
-      (result.blocked.sample ? ' ' + unsafeSave : ''))
+      (warning ? ' ' + warning : ''))
     return true
   }
 
