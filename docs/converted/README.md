@@ -6,14 +6,16 @@ Use physical PDF page numbers to find the source. Reviewed extracts also give pr
 
 ## Source coverage
 
+The six draft filenames below refer to the local archive at `../D20 Modern Fallout/OCR Drafts/`, relative to the repository root. The reviewed extracts remain in this directory.
+
 | Source PDF | Pages | Page-indexed Markdown | Reviewed material |
 | --- | ---: | --- | --- |
-| D20 Modern - Core Rulebook.pdf | 398 | [OCR draft](drafts/core-rulebook.md) | [Character generation](core-character-generation.md), [vital statistics](core-vital-statistics.md), [basic class progression](core-basic-class-tables.md), [occupations](core-occupations.md), [skills table](core-skill-table.md), [PDF page 10](core-pdf-page-010.md), and the [approved pilot](../rules-pilot.md) |
-| D20 Future.pdf | 226 | [OCR draft](drafts/d20-future.md) | [Starting occupations](future-starting-occupations-reviewed.md) and [PDF page 16](d20-future-pdf-page-016.md), including its sidebar and Urban Tracking tables |
-| D20 Modern - D20 Future Tech.pdf | 98 | [OCR draft](drafts/d20-future-tech.md) | [Progress-level armor tables and item effects](future-tech-armor.md) |
-| D20 Modern - Past.pdf | 101 | [OCR draft](drafts/d20-modern-past.md) | [Armor Table 2-11](past-armor.md) |
-| d20_Apocalypse.pdf | 96 | [Text-layer draft](drafts/d20-apocalypse.md) | Four class progression tables on PDF pages 61, 62, 84 and 95 |
-| Fallout d20 Rules.pdf | 93 | [OCR draft](drafts/fallout-d20-rules.md) | [Player traits](fallout-player-traits.md) on PDF pages 15–16 and [drug conflicts](fallout-rules-conflicts.md) on pages 52–53 |
+| D20 Modern - Core Rulebook.pdf | 398 | OCR draft `core-rulebook.md` | [Character generation](core-character-generation.md), [vital statistics](core-vital-statistics.md), [basic class progression](core-basic-class-tables.md), [occupations](core-occupations.md), [skills table](core-skill-table.md), [PDF page 10](core-pdf-page-010.md), and the [approved pilot](../rules-pilot.md) |
+| D20 Future.pdf | 226 | OCR draft `d20-future.md` | [Starting occupations](future-starting-occupations-reviewed.md) and [PDF page 16](d20-future-pdf-page-016.md), including its sidebar and Urban Tracking tables |
+| D20 Modern - D20 Future Tech.pdf | 98 | OCR draft `d20-future-tech.md` | [Progress-level armor tables and item effects](future-tech-armor.md) |
+| D20 Modern - Past.pdf | 101 | OCR draft `d20-modern-past.md` | [Armor Table 2-11](past-armor.md) |
+| d20_Apocalypse.pdf | 96 | Text-layer draft `d20-apocalypse.md` | Four class progression tables on PDF pages 61, 62, 84 and 95 |
+| Fallout d20 Rules.pdf | 93 | OCR draft `fallout-d20-rules.md` | [Player traits](fallout-player-traits.md) on PDF pages 15–16 and [drug conflicts](fallout-rules-conflicts.md) on pages 52–53 |
 | drugs.pdf | 3 | [Reviewed player rules](drugs.md) | All three pages and the approved Fallout chem expansion. [Validated JSON](../../rules/converted/drugs.json) |
 
 A page heading confirms that the extraction visited that physical page. Drafts still need source comparison for reading order, tables, footnotes, sidebars, and OCR errors such as lost minus signs and misread dice. Some draft map pages use a title and source locator, and selected setting equipment passages use game statistics or source references.

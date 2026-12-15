@@ -13,7 +13,7 @@ py -3.12 -m venv .venv-docling
 Run [Docling's Markdown export](https://docling-project.github.io/docling/reference/cli/) from the repository root. This example writes a draft to a temporary folder. The first run may download model files. The source PDF is processed locally.
 
 ```powershell
-$inputPdf = '.\raw\D20 Modern - Charsheet (Standard).pdf'
+$inputPdf = '.\raw\D20 Modern - Charsheet.pdf'
 $draftDir = Join-Path ([System.IO.Path]::GetTempPath()) ('d20-pdf-' + [guid]::NewGuid())
 New-Item -ItemType Directory -Path $draftDir | Out-Null
 .\.venv-docling\Scripts\docling.exe --to md --device cpu --image-export-mode placeholder --output $draftDir $inputPdf
