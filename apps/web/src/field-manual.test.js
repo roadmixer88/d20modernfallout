@@ -10,6 +10,7 @@ const source = fileURLToPath(new URL('../../../docs/converted/', import.meta.url
 const output = mkdtempSync(join(tmpdir(), 'field-manual-'))
 const read = name => readFileSync(join(output, name), 'utf8')
 const pages = new Map()
+const searchIndex = html => JSON.parse(html.match(/id="rule-index">(.+?)<\/script>/)[1])
 
 beforeAll(() => {
   buildCompendium(output)
@@ -44,6 +45,16 @@ test('section links and inter-book references resolve to unique targets', () => 
       if (!targets || (fragment && !targets.has(fragment))) broken.push([name, href])
     }
   }
+  for (const name of ['index.html', 'approved.html']) {
+    for (const [, file, entries] of searchIndex(pages.get(name))) {
+      const targets = ids.get(file)
+      if (!targets) broken.push([name, file])
+      // The first result links to the page itself, subsequent ones to headings.
+      for (const [, fragment] of entries.slice(1)) {
+        if (!targets?.has(fragment)) broken.push([name, file + '#' + fragment])
+      }
+    }
+  }
   expect(broken).toEqual([])
   const ruins = pages.get('apocalypse-player-ruins-trade.html')
   expect(ruins).toContain('href="core-skills-part-3.html#survival">Survival</a> check')
@@ -55,7 +66,7 @@ test('Fallout only isolates approved entries, search, navigation and conditional
   const filtered = pages.get('approved.html')
   expect(full).toContain('aria-checked="false" href="approved.html"')
   expect(filtered).toContain('aria-checked="true" href="index.html"')
-  const headings = html => JSON.parse(html.match(/id="rule-index">(.+?)<\/script>/)[1])
+  const headings = html => searchIndex(html)
     .flatMap(([, , entries]) => entries.map(([name]) => name))
   const all = headings(full)
   const allowed = headings(filtered)
