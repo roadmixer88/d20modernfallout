@@ -94,12 +94,15 @@ When players reload the sheet after deployment, linked custom catalog items refr
 
 ## Local development
 
-Requires Node.js 24 or newer and npm. Run `npm ci` from this directory. Start the processes in separate terminals.
+Use Node.js 24 or newer and npm. From the repository root, run `npm ci` to install dependencies, then run `npm run dev` to start both servers in one terminal.
+
+Open the local URL Vite prints (usually http://localhost:5173). The terminal labels output by service. Press Ctrl+C once to stop both servers.
 
 | Command | Serves |
 | --- | --- |
-| `npm run dev` | React app at the local URL Vite prints |
-| `npm run dev:api` | Node API at http://127.0.0.1:3001 |
+| `npm run dev` | React app and Node API together |
+| `npm run dev:web` | React app only, useful when the API is already running |
+| `npm run dev:api` | Node API only at http://127.0.0.1:3001 |
 
 Vite forwards `/api` to the Node server during development. Request `/api/health` through either service to check connectivity. Run `npm run build` to compile the frontend into `dist/`.
 
@@ -159,7 +162,7 @@ Use **Fallout only** in the header to limit browsing and search to the published
 
 The switch remembers your preference when you return to `/compendium/` with browser storage enabled. Direct links always open their own edition. Rebuild and deploy the static manual when publishing catalog changes.
 
-Both `npm run dev` and `npm run build` generate the manual. After changing a source during development, run `npm run build:compendium` and refresh. The combined Node server redirects `/compendium` to `/compendium/` and serves the manual index there. Missing pages and assets return 404.
+`npm run dev:web` generates the manual before starting Vite, including when launched by `npm run dev`. `npm run build` also generates it. After changing a source during development, run `npm run build:compendium` and refresh. The combined Node server redirects `/compendium` to `/compendium/` and serves the manual index there. Missing pages and assets return 404.
 
 [The inventory](scripts/manual-inventory.js) determines reading order and illustration placements. It includes the top-level rule extracts in `docs/converted/`, the 2277 campaign ruleset and the Core pilot. The conversion tracker and draft OCR are excluded. The manual preserves source-specific variants and review notes. Consult the campaign ruleset for applicability.
 

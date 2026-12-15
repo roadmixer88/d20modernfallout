@@ -1,6 +1,6 @@
 # Fallout campaign compendium
 
-The API publishes the reviewed 2277 campaign. Start it from the repository with `npm run dev:api`. Restart it after editing the campaign Markdown. Both collection endpoints return complete records in `{ items }`. The detail endpoints return `{ item }` or HTTP 404.
+The API publishes the reviewed 2277 campaign. From the repository root, run `npm run dev` for the app and API together or `npm run dev:api` for the API alone. Restart the command after editing the campaign Markdown. Both collection endpoints return complete records in `{ items }`. The detail endpoints return `{ item }` or HTTP 404.
 
 | Collection | Detail |
 | --- | --- |

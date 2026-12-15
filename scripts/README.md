@@ -158,7 +158,7 @@ Fix any errors before restarting. The server rejects an invalid catalog at start
 
 ### Verify the server
 
-For a local check, start the API with `npm run dev:api` or restart the existing process. For a shared campaign, deploy the updated catalog to the Node server players use and restart that API process. Run the following in a second PowerShell terminal. For a remote check, replace the local base URL with the address of the shared API, ending in `/api`.
+For a local check, run `npm run dev` for the app and API together or `npm run dev:api` for the API alone. If already running, restart the command to load the updated catalog. For a shared campaign, deploy the updated catalog to the Node server players use and restart that API process. Run the following in a second PowerShell terminal. For a remote check, replace the local base URL with the address of the shared API, ending in `/api`.
 
 ```powershell
 $base = 'http://127.0.0.1:3001/api'
@@ -174,7 +174,7 @@ Expect one match and a detail record showing `homebrew.armor.moon-shell`, `Moon 
 
 ### Verify as a player
 
-1. For local development, run `npm run dev` in a separate terminal and open the URL Vite prints. For a shared campaign, open the players' site. Use a fresh browser profile so a locally imported copy cannot confuse the check.
+1. For local development, open the URL Vite prints. If you started only the API with `npm run dev:api`, run `npm run dev:web` in a separate terminal first. For a shared campaign, open the players' site. Use a fresh browser profile so a locally imported copy cannot confuse the check.
 2. Open **Gear → Browse equipment catalog**, clear any filters and search for **Moon shell**. Open the result and confirm **GM-approved homebrew**, **4.5 lb**, **Defense bonus +2** and **Damage reduction 1**.
 3. Leave quantity at **1**, select **Add to Gear**, then **View Gear**. Confirm **Moon shell** appears under **Armor**. Reload the page and return to Gear to verify that the saved entry still resolves.
 

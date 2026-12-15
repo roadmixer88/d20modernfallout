@@ -8,8 +8,9 @@
   },
   "scripts": {
     "build:compendium": "node scripts/build-compendium.js",
-    "predev": "npm run build:compendium",
-    "dev": "vite",
+    "dev": "concurrently --kill-others --names web,api npm:dev:web npm:dev:api",
+    "predev:web": "npm run build:compendium",
+    "dev:web": "vite",
     "dev:api": "node --watch apps/api/server.js",
     "prebuild": "npm run build:compendium",
     "build": "vite build",
@@ -25,6 +26,7 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "concurrently": "^10.1.0",
     "jsdom": "^29.1.1",
     "markdown-it": "^15.0.3",
     "vite": "^7.3.8",
