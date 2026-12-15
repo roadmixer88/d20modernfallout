@@ -2,6 +2,8 @@
 
 Local development foundation for a d20 Modern character sheet and a structured Fallout rules compendium. Feature PRDs will define character editing, multiclass progression, compendium schemas, and persistence.
 
+See the [web app review and refactor plan](docs/web-refactor-plan.md) for measured startup costs, code quality findings and the proposed single-server deployment checks.
+
 ## Campaign rules
 
 See the [consolidated Fallout ruleset](docs/fallout-ruleset.md) for the 2277 campaign, character creation, equipment access, and encounter procedures. The [adjudication record](docs/rules-adjudication-questions.md) preserves individual rulings and source pages.
