@@ -109,15 +109,23 @@ Use Node.js 24 or newer. In a fresh release directory containing the project and
 
 ```powershell
 npm ci
-npm run build
+npm run verify
 npm start
 ```
 
 Open [the sheet](http://127.0.0.1:3001/), [the Field Manual](http://127.0.0.1:3001/compendium/) and [the health check](http://127.0.0.1:3001/api/health) on the same server. Use GET for monitoring. The server rejects HEAD and other non-GET methods. The separate `npm run start:api` command still starts only the API. Run one of these processes per port.
 
-The default listener is `127.0.0.1:3001`. Only `npm start` honors `HOST` and `PORT` overrides. The API-only commands keep the fixed address used by Vite. If using a reverse proxy, forward the entire origin including `/assets/`, `/compendium/` and `/api/` to the combined listener.
+`npm run verify` builds the sheet and manual, checks the startup JavaScript budget and deferred screens, compares the bundled rules data with the full records and runs the test suite. The GitHub Actions workflow runs the same command after `npm ci` on pushes and pull requests.
 
-Preserve **the exact scheme, hostname and port that players already use**. For instance, moving from a Vite URL on port 5173 to port 3001 creates a different browser storage origin. Existing saves stay at the old origin. Test a separate save transfer before changing origins.
+### HTTPS and existing saves
+
+**Use HTTPS for remote players, including players on a local network.** The Node listener speaks HTTP and defaults to `127.0.0.1:3001`. Terminate TLS at a reverse proxy with a certificate trusted by players' browsers. Forward the entire origin including `/assets/`, `/compendium/` and `/api/` to the combined listener. Only `npm start` honors `HOST` and `PORT` overrides. The API-only commands keep the fixed address used by Vite.
+
+The sheet requires a secure browser context and `crypto.randomUUID()` to create characters, notes and inventory records. Local development on `localhost` or `127.0.0.1` can use HTTP in supported browsers. The standalone Field Manual remains available independently.
+
+Preserve **the exact scheme, hostname and port that players already use** whenever possible. Switching from HTTP to HTTPS or changing the port creates a new browser storage origin. Saves remain in the original browser profile on the old origin. The server cannot transfer them. Before switching origins or redirecting traffic, keep the previous release available, back up the saves and verify a separate transfer with a test profile. Confirm that the roster, notes and gear survive a reload on the new origin before retiring the old one.
+
+Before inviting players, open the actual HTTPS address from another device in a fresh browser profile. Create a test character, save a note, add an inventory item, reload and confirm all three persist. Verify the manual and both catalog screens on that same address. A local health check alone cannot verify these browser workflows.
 
 ### Upgrades and rollback
 
