@@ -1,0 +1,15 @@
+#!/bin/sh
+# Check the whole proposed history, including files removed in later commits.
+set -eu
+while read -r local_ref local_oid remote_ref remote_oid
+do
+  case "$local_oid" in
+    *[!0]*) ;;
+    *) continue ;; # Deleting a remote ref sends no objects.
+  esac
+  commit=$(git rev-list --full-history -1 "$local_oid" -- ':(top,icase)raw')
+  if test -n "$commit"; then
+    echo "Push blocked: $local_ref contains raw/ in commit $commit. Keep local source files out of Git history." >&2
+    exit 1
+  fi
+done

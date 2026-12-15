@@ -7,3 +7,4 @@ dist/
 /.venv-docling/
 /apps/web/public/compendium/*.html
 /apps/web/public/compendium/art/
+/raw/
