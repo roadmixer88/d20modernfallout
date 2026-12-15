@@ -21,7 +21,7 @@ export function LevelTraining({ character, state, option, budget, purchases, onC
   const draft = { ranks: Object.fromEntries(assigned.map(row => [row.id, row.points / row.cost])) }
   function evaluate({ ranks }) {
     const result = calculate(pointsFor(rows, ranks))
-    const options = result.rows.map(row => ({
+    const options = result.rows.filter(row => !row.language).map(row => ({
       ...row, status: 'available', assigned: Boolean(row.points),
       ranks: row.points / row.cost, grantedRanks: row.before,
       limit: Math.max(0, Math.floor((row.cap - row.before) * row.cost) / row.cost),
@@ -39,7 +39,7 @@ export function LevelTraining({ character, state, option, budget, purchases, onC
     <div className="rank-footer">
       <Budget context={context(spent)} />
       <button type="button" ref={trigger} aria-haspopup="dialog" onClick={() => setOpen(true)}>
-        {assigned.length ? 'Edit ranks' : 'Allocate skills'}
+        {assigned.some(row => !row.language) ? 'Edit ranks' : 'Allocate skills'}
       </button>
     </div>
     {['Tribal', 'Beastlord'].includes(character.background) &&

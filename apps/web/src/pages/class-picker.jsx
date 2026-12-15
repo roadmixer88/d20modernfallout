@@ -84,7 +84,7 @@ export function ClassPicker({ draft, context, update }) {
       {heroClass && stats ? <div aria-live="polite">
         <p>Key ability · {heroClass.keyAbility} {stats.scores[heroClass.keyAbility]} ({signed(stats.modifiers[heroClass.keyAbility])})</p>
         <ClassTotals stats={stats} />
-      </div> : <p>Compare all six basic classes with your ability scores. Choose a starting talent afterward.</p>}
+      </div> : <p>Compare all six basic classes with your ability scores. Choose a talent in step 5, Starting choices.</p>}
     </div>
     {open && <ClassBrowser draft={draft} context={context} onFinish={patch => {
       if (patch?.className) update(patch)
@@ -96,7 +96,7 @@ export function ClassPicker({ draft, context, update }) {
 
 export function ClassReview({ draft, stats }) {
   return <>
-    <p>{draft.className} Hero 1 · {draft.talent}{draft.talentOption && ' · ' + draft.talentOption}</p>
+    <p>{draft.className} Hero 1</p>
     {stats && <>
       <ClassTotals stats={stats} />
       <p>Hit Die d{stats.hitDie} · Reputation {signed(stats.reputation)}</p>

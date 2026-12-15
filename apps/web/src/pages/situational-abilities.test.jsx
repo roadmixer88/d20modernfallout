@@ -74,6 +74,8 @@ test('Intuition respects natural 1 and 20 on saves (Core PDF pp. 29, 133)', () =
 
 test('Extreme Effort survives reload and unrelated rolls, then contributes exactly once (Core PDF p. 22)', () => {
   const root = sheet(1)
+  expect(root.querySelector('#section-heading + h3').textContent).toBe('Play stats')
+  expect(root.querySelector('.overview-tools > .quick-rolls + .situational')).toBe(root.querySelector('.situational'))
   click(root.querySelector('.situational summary'))
   click(button(root, 'Activate Extreme Effort'))
   expect(active()).toHaveLength(1)

@@ -62,6 +62,8 @@ function prerequisites(condition) {
   if (target.ref === 'attack.base') return `Base attack bonus +${value}`
   if (target.ref === 'class.fast.level') return `Fast Hero level ${value}`
   if (target.ref === 'ability.dexterity.score') return `Dexterity ${value}`
+  if (target.ref === 'skill.speak-language.purchasedRanks') return '1 purchased Speak Language rank'
+  if (target.ref === 'skill.read-write-language.purchasedRanks') return '3 purchased Read/Write Language ranks'
   if (target.ref === 'language.distinct.with-speak-or-read-write-rank') {
     return `A rank in Speak Language or Read/Write Language for each of ${value} different languages`
   }

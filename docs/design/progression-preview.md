@@ -41,7 +41,7 @@ At basic class levels 1, 3, 5, 7 and 9, expand the class talent list under the p
 
 The [talent preview](../../packages/rules/talent-preview.js) checks the saved character against the selected class’s Core and Fallout trees. For example, a Strong Hero who already has Extreme Effort qualifies for Improved Extreme Effort. Advanced Extreme Effort still requires the improved talent. Infiltrator 4 and Ruins Explorer 8 each count as having Evasion for Fast Hero prerequisites. See *D20 Modern Core Rulebook*, PDF pp. 21–32 and 172, and *D20 Future*, PDF pp. 24–26, ruling FUTURE-93.
 
-The preview counts distinct recorded languages for Linguist, following character creation. Fewer than three calls for review because saved sheets can omit languages a character only reads. Hellfire and Brimstone requires GM confirmation of qualifying membership. See *Fallout d20 Rules*, PDF pp. 21–22. Reviewing these options leaves the saved sheet and the starting talent picker unchanged.
+Linguist requires one purchased Speak Language rank or three purchased Read/Write Language ranks. Free abilities and language names without recorded ranks do not qualify. Hellfire and Brimstone requires GM confirmation of qualifying membership. See *Fallout d20 Rules*, PDF pp. 21–22. Reviewing these options leaves the saved sheet and the starting talent picker unchanged.
 
 ## Allocating starting skill points
 
@@ -67,19 +67,19 @@ Use **Change background** to preview affected choices. For example, switching fr
 
 Open **Choose class** or **Change class** in the wizard. Search by name, key ability, skill, talent or tree. Expand multiple classes to compare saves, Hit Die, class Reputation, skills and talent options. All six basic classes are selectable. Each row uses the same draft before starting talent effects. See *D20 Modern Core Rulebook*, PDF pp. 13 and 21–32, and *Fallout d20 Rules*, PDF pp. 21–22.
 
-Select a different class to compare current totals (including your talent) with the proposed totals before a new talent. Check the preview for affected skills, occupation benefits and feat requirements. **Apply class** clears the previous talent, specialization and membership confirmation only when the class changes. Later choices and purchased ranks stay in the draft for revalidation. Choose the new starting talent inline and check the resulting totals in Review.
+Select a different class to compare current totals (including your talent) with the proposed totals before a new talent. Check the preview for affected skills, occupation benefits and feat requirements. **Apply class** clears the previous talent, specialization and membership confirmation only when the class changes. Later choices and purchased ranks stay in the draft for revalidation. Choose the new starting talent in **Starting choices** and check the resulting totals in Review.
 
 ## Starting talent pilot
 
-In **Create character → First class**, select a class and use the radio controls to choose one starting talent. Expanding a row only shows its details. Class changes clear the previous talent, specialization and membership confirmation. The selection survives filtering and can be changed from Review before saving.
+In **Create character → First class**, select a class. In **Starting choices**, use the radio controls to choose one starting talent. Expanding a row only shows its details. Class changes clear the previous talent, specialization and membership confirmation. The selection survives filtering and can be changed from Review before saving.
 
-The wizard passes a selected ID and selection callback to the same component used by Progression. Later tiers remain visible but disabled. Additional requirements can be completed during creation. Confirm Hellfire and Brimstone membership before leaving First class. For Linguist, record three distinct spoken or written languages in Starting choices. Smarty Pants requires a skill and makes it a class skill even at zero ranks. Always-cross-class restrictions still apply.
+The wizard passes a selected ID and selection callback to the same component used by Progression. Later tiers remain visible but disabled. Additional requirements can be completed during creation. Confirm Hellfire and Brimstone membership before leaving Starting choices. For Linguist, purchase one Speak Language rank or three Read/Write Language ranks in Starting choices. Smarty Pants requires a skill and makes it a class skill even at zero ranks. Always-cross-class restrictions still apply.
 
 Run `npm test -- starting-talents.test.js character-creation.test.jsx progression.test.jsx` to verify the selection and preview workflows together.
 
 ## Skill specializations
 
-On **First class**, select a skill for Savant, Skill Emphasis or Smarty Pants when prompted. **Starting choices** has equivalent pickers for Reaver and Tech Wizard. Search by skill or ability and compare the projected benefit, rank limits and affected purchases. **Apply skill** keeps the choice in the draft. Cancel or Escape restores the earlier choice.
+On **Starting choices**, select a skill for Savant, Skill Emphasis or Smarty Pants when prompted. **Starting choices** has equivalent pickers for Reaver and Tech Wizard. Search by skill or ability and compare the projected benefit, rank limits and affected purchases. **Apply skill** keeps the choice in the draft. Cancel or Escape restores the earlier choice.
 
 ## Starting occupation selection
 

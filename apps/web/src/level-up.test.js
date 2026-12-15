@@ -39,6 +39,25 @@ test('a single award updates the entire sheet and caps XP before the following t
   expect(rowan).toEqual(before)
 })
 
+// Core Rulebook PDF pp. 47, 71, 74 and Fallout d20 Rules PDF p. 45.
+test('basic classes can buy language ranks independently and upgrade prior literacy', () => {
+  const reader = { ...rowan, species: 'Human', languages: [{ name: 'French', spoken: false, literate: true }] }
+  const choices = { ...draft,
+    purchases: { 'core.skill.climb': 3, 'core.skill.speak-language': 1, 'core.skill.read-write-language': 1 },
+    languages: [{ name: 'French', spoken: true }, { name: 'Italian', literate: true }] }
+  const result = apply(reader, choices)
+  expect(result.errors).toEqual([])
+  expect(result.training.spent).toBe(5)
+  expect(result.character.languages).toEqual([
+    { name: 'French', spoken: true, literate: true, trained: true },
+    { name: 'Italian', spoken: false, literate: true, trained: true },
+  ])
+  expect(result.character.skills.filter(skill => skill.name.endsWith('Language')).map(skill => skill.ranks)).toEqual([1, 1])
+  expect(apply(reader, { ...choices, languages: [{ name: ' french ', spoken: true, literate: true }] })
+    .errors).toContain('Choose a new language for Read/Write Language.')
+  expect(apply({ ...reader, species: 'Deathclaw' }, choices).errors).toContain('Remove unavailable skill purchases.')
+})
+
 test('invalid or incomplete choices never produce a partially updated sheet', () => {
   for (const changes of [{ hpRoll: 0 }, { hpRoll: 9 }, { hpRoll: 2.5 }, { increase: '' }, { purchases: {} },
     { talent: undefined }, { profession: null }, { classId: 'missing' }]) {
@@ -47,6 +66,27 @@ test('invalid or incomplete choices never produce a partially updated sheet', ()
     expect(result.errors.length).toBeGreaterThan(0)
   }
   for (const xp of [null, 5999]) expect(apply({ ...rowan, xp }, draft).character).toBeNull()
+})
+
+// Fallout d20 Rules PDF p. 22 and Core PDF pp. 40–45.
+test('Smarty Pants permits full ranks at creation and when advancing in another class', () => {
+  const creation = { ...initialDraft, className: 'Smart', background: 'Wastelander',
+    buy: { STR: 14, DEX: 14, CON: 14, INT: 14, WIS: 12, CHA: 10 },
+    talent: 'Smarty Pants 1', talentOption: 'Hide', ranks: { 'core.skill.hide': 4 } }
+  const context = creationContext(creation)
+  const hide = context => context.purchases.find(skill => skill.name === 'Hide')
+  expect(hide(creationContext({ ...creation, talentOption: 'Climb' }))).toMatchObject({ cost: 2, cap: 2 })
+  expect(hide(context)).toMatchObject({ cost: 1, cap: 4, ranks: 4 })
+  const created = buildCharacter(creation, context)
+  const result = apply({ ...created, xp: 1000 }, {
+    classId: 'core.class.tough-hero', hpRoll: 3, talent: { id: 'core.talent.robust' },
+    purchases: { 'core.skill.hide': 1, 'core.skill.climb': 4 },
+  })
+  expect(result.errors).toEqual([])
+  expect(result.training.rows.find(skill => skill.name === 'Hide')).toMatchObject({ before: 4, cost: 1, cap: 5 })
+  expect(result.character.skills.find(skill => skill.name === 'Hide')).toMatchObject({
+    classContext: 'Class skill (Smarty Pants)', ranks: 5,
+  })
 })
 
 // Core PDF pp. 26, 40–42, 86, 89. New class, general feat and repeat advancement.

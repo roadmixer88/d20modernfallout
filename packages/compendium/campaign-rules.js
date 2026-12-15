@@ -36,6 +36,10 @@ const catalog = [
     record.notes = []
   }),
   campaignRecord(classFeatures, 'core.talent.linguist', ['CORE-05'], 'selectable', record => {
+    record.prerequisites = { op: 'any', args: [
+      { op: 'gte', args: [{ ref: 'skill.speak-language.purchasedRanks' }, 1] },
+      { op: 'gte', args: [{ ref: 'skill.read-write-language.purchasedRanks' }, 3] },
+    ] }
     record.effects[0].value = { ref: 'class.smart.level' }
     record.description = talentText(record).benefit
     record.manualResolution[0].reason = 'Classify the language and adjudicate its basic meaning.'

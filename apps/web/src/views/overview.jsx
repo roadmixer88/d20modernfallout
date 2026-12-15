@@ -203,7 +203,6 @@ export function Overview({ combatChoices, onCombatChange, situationalAbilities, 
     <div className="overview-grid">
       <section className="panel" aria-labelledby="section-heading">
         <h2 id="section-heading" tabIndex={-1}>Overview</h2>
-        {situationalAbilities}
         <h3>Play stats</h3>
         <div className="overview-rows">
           <OverviewRow stat={['Current HP', character.hp]}>
@@ -230,11 +229,14 @@ export function Overview({ combatChoices, onCombatChange, situationalAbilities, 
           </OverviewRow>
         </div>
       </section>
-      <aside key={`quick-rolls-${character.id}`} className="panel quick-rolls" aria-labelledby="quick-rolls-heading">
-        <h2 id="quick-rolls-heading">Quick Rolls</h2>
-        <QuickAttacks combatChoices={combatChoices} onCombatChange={onCombatChange} character={character} equipment={equipment} onRoll={onRoll} onNavigate={onNavigate} />
-        <QuickSkills character={character} activeArmor={activeArmor} onRoll={onRoll}
-          favoriteSkills={favoriteSkills} onToggleFavorite={onToggleFavorite} onSearch={onPreviewSearch} />
+      <aside key={`overview-tools-${character.id}`} className="overview-tools" aria-label="Rolls and situational abilities">
+        <section className="panel quick-rolls" aria-labelledby="quick-rolls-heading">
+          <h2 id="quick-rolls-heading">Quick Rolls</h2>
+          <QuickAttacks combatChoices={combatChoices} onCombatChange={onCombatChange} character={character} equipment={equipment} onRoll={onRoll} onNavigate={onNavigate} />
+          <QuickSkills character={character} activeArmor={activeArmor} onRoll={onRoll}
+            favoriteSkills={favoriteSkills} onToggleFavorite={onToggleFavorite} onSearch={onPreviewSearch} />
+        </section>
+        {situationalAbilities}
       </aside>
       <section className="panel overview-checks" aria-labelledby="abilities-heading">
         <h3 id="abilities-heading">Abilities</h3>

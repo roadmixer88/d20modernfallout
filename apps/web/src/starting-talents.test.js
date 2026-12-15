@@ -1,12 +1,12 @@
 import { expect, test } from 'vitest'
 import { basicClasses } from '../../../packages/compendium/character-creation.js'
 import { characterSkills } from '../../../packages/compendium/skills.js'
-import { buildCharacter, creationContext, initialDraft, startingChoiceProblems, stepProblem } from './character-creation.js'
+import { buildCharacter, creationContext, initialDraft, startingChoiceProblems } from './character-creation.js'
 
 function setup(className, talent, changes = {}) {
   const draft = { ...initialDraft, className, talent, ...changes }
   const context = creationContext(draft)
-  return { ...context, problem: stepProblem(2, draft, context), draft,
+  return { ...context, problem: startingChoiceProblems(draft, context).talent ?? '', draft,
     build: () => buildCharacter(draft, context) }
 }
 
@@ -43,11 +43,36 @@ test('specializations and language training remain mandatory', () => {
   expect(setup('Smart', 'Savant', { talentOption: 'Climb' }).problem).toBeTruthy()
   expect(setup('Smart', 'Savant', { talentOption: 'Search' }).build().skillModifiers['core.skill.search'][0].amount).toBe(1)
   expect(setup('Dedicated', 'Skill Emphasis', { talentOption: 'Search' }).build().skillModifiers['core.skill.search'][0].amount).toBe(3)
-  const linguist = literacy => setup('Smart', 'Linguist', { languages: 'English\nSpanish', literacy })
-  const incomplete = linguist('english')
+  const linguist = extra => setup('Smart', 'Linguist', { languageTraining: [
+    { name: 'Spanish', spoken: false, literate: true }, { name: 'French', spoken: false, literate: true }, ...extra,
+  ] })
+  const incomplete = linguist([])
   expect(incomplete.problem).toBe('')
-  expect(startingChoiceProblems(incomplete.draft, incomplete).skills).toContain('three different languages')
-  expect(linguist('French').talentStatus).toBe('available')
+  expect(startingChoiceProblems(incomplete.draft, incomplete).skills).toContain('1 purchased Speak Language rank or 3 purchased Read/Write Language ranks')
+  expect(linguist([{ name: 'German', spoken: false, literate: true }]).talentStatus).toBe('available')
+  expect(setup('Smart', 'Linguist').talentStatus).toBe('conditional')
+  expect(linguist([{ name: 'German', spoken: true, literate: false }]).talentStatus).toBe('available')
+})
+
+test('language training saves separate ranks, enforces caps and excludes free native abilities', () => {
+  const languageTraining = [
+    { name: 'Spanish', spoken: true, literate: true },
+    { name: 'French', spoken: false, literate: true },
+  ]
+  const choice = setup('Smart', 'Savant', { talentOption: 'Repair', languageTraining, ranks: { 'core.skill.repair': 2 } })
+  expect(choice.skillSpent).toBe(5)
+  const saved = choice.build()
+  expect(saved.languages).toMatchObject([
+    { name: 'English', spoken: true, literate: true, native: true, trained: false },
+    ...languageTraining,
+  ])
+  expect(saved.skills.find(row => row.name === 'Speak Language')).toMatchObject({ ranks: 1, purchasedRanks: 1 })
+  expect(saved.skills.find(row => row.name === 'Read/Write Language')).toMatchObject({ ranks: 2, purchasedRanks: 2 })
+  const excess = setup('Smart', 'Linguist', { languageTraining: ['A', 'B', 'C', 'D', 'E'].map(name => ({ name, spoken: true })) })
+  expect(startingChoiceProblems(excess.draft, excess).skills).toContain('Speak Language exceeds')
+  const locked = setup('Fast', 'Evasion', { species: 'Deathclaw', languageTraining })
+  expect(locked.skillSpent).toBe(0)
+  expect(locked.training.languages).toMatchObject([{ name: 'Deathclaw', spoken: true, literate: false }])
 })
 
 test('Fallout bonuses apply only to their intended starting values', () => {

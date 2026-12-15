@@ -83,14 +83,18 @@ test('FUTURE-93 counts Ruins Explorer 8 as Evasion for prerequisites only', () =
   expect(published.find(r => r.id === 'future.rule.explorer-evasion').rulings).toContain('FUTURE-93')
 })
 
-test('repeatable talents and distinct languages respect saved data', () => {
+test('repeatable talents and purchased language ranks respect saved data', () => {
   const smart = preview('Smart', [{ name: 'Savant', option: 'Search' }])
   expect(smart('Savant')).toMatchObject({ status: 'available', reason: expect.stringContaining('Search') })
   expect(smart('Plan').status).toBe('available')
   expect(preview('Smart', ['Savant'])('Savant').status).toBe('review')
   expect(preview('Dedicated', ['Empathy', 'Improved Aid Another'])('Improved Aid Another').status).toBe('available')
   expect(preview('Charismatic', ['Fast-Talk', 'Dazzle'])('Dazzle').status).toBe('available')
-  const linguist = names => preview('Smart', [], { languages: names.map(name => ({ name })) })('Linguist')
-  expect(linguist(['English', 'French', 'english']).status).toBe('review')
-  expect(linguist(['English', 'French', 'Spanish'])).toMatchObject({ status: 'available', source: expect.stringContaining('CORE-05') })
+  const linguist = (speech, literacy) => preview('Smart', [], { skills: [
+    { id: 'core.skill.speak-language', purchasedRanks: speech, grantedRanks: 1, ranks: speech + 1 },
+    { id: 'core.skill.read-write-language', purchasedRanks: literacy },
+  ] })('Linguist')
+  expect(linguist(0, 2).status).toBe('blocked')
+  expect(linguist(1, 0).status).toBe('available')
+  expect(linguist(0, 3)).toMatchObject({ status: 'available', source: expect.stringContaining('CORE-05') })
 })

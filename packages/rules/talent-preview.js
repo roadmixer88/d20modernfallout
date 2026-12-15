@@ -5,22 +5,20 @@ export function previewTalents(character, state, option) {
   return talentOptions(character, state.held, option.hero)
 }
 
-export function startingTalents(hero, languages, membershipConfirmed) {
+export function startingTalents(hero, skills, membershipConfirmed) {
   if (!hero) return []
-  return talentOptions({ languages }, [], hero).map(option => {
+  return talentOptions({ skills }, [], hero, true).map(option => {
     if (option.id === 'fallout.talent.hellfire-and-brimstone-1' && membershipConfirmed) {
       return { ...option, status: 'available', reviewKind: undefined, reason: 'Membership confirmed.' }
     }
     if (option.status === 'review' && hero.talents.includes(option.name) && option.reviewKind === 'character') {
-      const reason = option.id === 'core.talent.linguist'
-        ? 'Record training in three different languages in Starting choices.' : option.reason
-      return { ...option, status: 'conditional', reviewKind: undefined, reason }
+      return { ...option, status: 'conditional', reviewKind: undefined }
     }
     return option
   })
 }
 
-function talentOptions(character, held, hero) {
+function talentOptions(character, held, hero, starting = false) {
   const talents = hero.advancement?.talents ?? []
   const names = new Map(talents.map(t => [t.id, t.name]))
   const byName = new Map(talents.map(t => [t.name, t.id]))
@@ -39,8 +37,10 @@ function talentOptions(character, held, hero) {
       ? 'Ruins Explorer’s Evasion, Future PDF pp. 24–26 · FUTURE-93' : null
   const substitutesEvasion = !!evasionSource && !owned.has('core.talent.evasion')
   const qualifies = id => owned.has(id) || (id === 'core.talent.evasion' && substitutesEvasion)
-  const languages = new Set((character.languages ?? []).map(language =>
-    (language.name ?? language).trim().toLowerCase()).filter(Boolean))
+  const purchased = id => {
+    const skill = character.skills?.find(item => item.id === id)
+    return skill?.purchasedRanks ?? ((skill?.ranks ?? 0) - (skill?.grantedRanks ?? 0))
+  }
 
   return talents.map(({ id, name, tree, groups, benefit, repeatable, source, ruling }) => {
     const requirements = []
@@ -59,10 +59,15 @@ function talentOptions(character, held, hero) {
             ? 'one Energy Resistance or Unbreakable talent' : text)
         }
       } else if (group.languages) {
-        const text = '1 rank in Speak Language or Read/Write Language for each of ' + group.languages + ' different languages'
+        // Campaign override of Core PDF p. 27. Use paid ranks, excluding native and free grants.
+        const text = '1 purchased Speak Language rank or ' + group.languages + ' purchased Read/Write Language ranks'
         requirements.push(text)
-        // Older sheets can omit languages the character only reads.
-        if (languages.size < group.languages) review.push('Confirm ' + text + '. Recorded languages · ' + languages.size + '.')
+        const speech = purchased('core.skill.speak-language')
+        const literacy = purchased('core.skill.read-write-language')
+        if (speech < 1 && literacy < group.languages) {
+          if (starting) review.push('Buy ' + text + '.')
+          else missing.push(text)
+        }
       } else if (group.membership) {
         requirements.push('Membership in a qualifying religion or organization')
         review.push('Confirm qualifying membership with the GM.')

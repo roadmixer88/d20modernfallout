@@ -1,4 +1,4 @@
-import { levelSkillOptions } from '../compendium/skills.js'
+import { languageSkills, levelSkillOptions } from '../compendium/skills.js'
 import { checkModifier } from './dice.js'
 import { signedModifier } from './skill-check.js'
 
@@ -21,12 +21,9 @@ export function levelTraining(character, state, option, budget, purchases = {}) 
   const classSkill = (hero, skill) => includesSkill(hero, skill) ||
     (hero.id === 'core.class.personality' && personality.has(skill.name))
   const options = levelSkillOptions(character)
-  // Fallout PDF p. 45, FALLOUT-34. Keep these skills out of the d20 check catalog.
-  if (classes.some(hero => hero.id === 'fallout.class.enclave-enhanced-deathclaw')) {
-    for (const name of ['Speak Language', 'Read/Write Language']) {
-      options.push({ name, id: 'core.skill.' + name.toLowerCase().replace(/[ /]/g, '-'),
-        language: true, trainedOnly: true, classSkills: classes.filter(h => h.basic).map(h => h.id.split('.').at(-1)) })
-    }
+  // Core PDF pp. 47, 71, 74 and Fallout PDF p. 45, FALLOUT-34.
+  if (character.species !== 'Deathclaw' || classes.some(hero => hero.id === 'fallout.class.enclave-enhanced-deathclaw')) {
+    options.push(...languageSkills)
   }
   const unknown = Object.keys(purchases).filter(id => !options.some(skill => skill.id === id))
   if (unknown.length) errors.push('Remove unavailable skill purchases.')
@@ -53,7 +50,7 @@ export function levelTraining(character, state, option, budget, purchases = {}) 
     else {
       spent += points
       // The offline Skills tab only has the basic class tables.
-      if (saved || points || smarty === name || matches.some(hero => !hero.basic)) {
+      if (saved || points || smarty === name || (!skill.language && matches.some(hero => !hero.basic))) {
         const updated = { ...saved, id, name, ability, classContext, ranks }
         if (points) {
           updated.grantedRanks = saved?.grantedRanks ?? 0

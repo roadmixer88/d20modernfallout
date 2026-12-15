@@ -69,7 +69,7 @@ test('a class switch reports affected purchases, occupation overlap and class-de
   expect(lines).toContain('8 of 44')
   const proposed = { ...sheet, ...patch }
   const next = creationContext(proposed)
-  expect(stepProblem(2, proposed, next)).toContain('starting talents')
+  expect(stepProblem(2, proposed, next)).toBe('')
   expect(stepProblem(3, proposed, next)).toContain('eligible occupation feat')
   expect(next.purchases.find(skill => skill.name === 'Jump').ranks).toBe(4)
   expect(next.feats).toContainEqual(['Cleave', 'Starting feat'])

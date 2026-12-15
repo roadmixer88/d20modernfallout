@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { creationContext, initialDraft, stepProblem } from './character-creation.js'
+import { creationContext, initialDraft, startingChoiceProblems } from './character-creation.js'
 import { speciesChange, speciesStats } from './species-change.js'
 
 const hero = {
@@ -65,7 +65,7 @@ test('species restrictions identify lost talent specializations, traits, extra f
   expect(lines).toContain('Unavailable purchased ranks · Computer Use')
   expect(lines).not.toContain('Toughness')
   const applied = { ...draft, species: 'Deathclaw' }
-  expect(stepProblem(2, applied, creationContext(applied))).toContain('eligible skill')
+  expect(startingChoiceProblems(applied, creationContext(applied)).talent).toContain('eligible skill')
   expect(change(applied, 'Ghoul').warnings.join(' ')).toContain('Restored')
 })
 

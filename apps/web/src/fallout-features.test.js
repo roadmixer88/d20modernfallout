@@ -132,9 +132,9 @@ test('Enclave purchases spoken and written languages independently (FALLOUT-34, 
   const both = finish('English')
   expect(both.errors).toEqual([])
   expect(both.character.languages).toEqual([
-    { name: 'Deathclaw', literate: true }, { name: 'English', spoken: true, literate: true },
+    { name: 'Deathclaw', literate: true }, { name: 'English', spoken: true, literate: true, trained: true },
   ])
   expect(finish('Spanish').character.languages.slice(1)).toEqual([
-    { name: 'English', spoken: true, literate: false }, { name: 'Spanish', spoken: false, literate: true },
+    { name: 'English', spoken: true, literate: false, trained: true }, { name: 'Spanish', spoken: false, literate: true, trained: true },
   ])
 })

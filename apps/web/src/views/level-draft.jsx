@@ -4,6 +4,8 @@ import { CharacterOptions } from '../components/character-options.jsx'
 import { OptionDialog } from '../components/option-dialog.jsx'
 import { Breakdown } from '../components/totals.jsx'
 import { LevelTraining } from './level-training.jsx'
+import { languageTraining } from '../../../../packages/rules/languages.js'
+import { LanguagePicker } from '../pages/language-picker.jsx'
 
 function Award({ slot, pick = {}, update }) {
   const { title, selected, options, specialization, choices, count = 1 } = slot
@@ -73,6 +75,7 @@ export function LevelDraft({ character, catalog, state, option, increase, facts,
   const level = state.next.level
   const hitDie = result.hp?.hitDie
   const purchases = training.rows.filter(row => row.points > 0)
+  const languageRows = training.rows.filter(row => row.language)
   const award = slot => <Award key={slot.key} slot={slot} pick={fields[slot.key]}
     update={pick => update({ [slot.key]: pick })} />
   return <section className="level-draft" aria-label="Level choices">
@@ -100,6 +103,12 @@ export function LevelDraft({ character, catalog, state, option, increase, facts,
     {budget != null ? <LevelTraining character={student} state={state} option={option}
       budget={budget} purchases={draft.purchases ?? {}} onChange={purchases => update({ purchases })} />
       : <p>Skill point budget unavailable. Check species and class information.</p>}
+    {budget != null && languageRows.length > 0 && <LanguagePicker known={training.knownLanguages}
+      rows={languageRows} selections={fields.languages ?? []} remaining={training.remaining}
+      onApply={languages => {
+        const { purchases } = languageTraining(languageRows, languages, training.knownLanguages)
+        update({ languages, purchases: { ...fields.purchases, ...Object.fromEntries(purchases.map(row => [row.id, row.points])) } })
+      }} />}
     {slots.filter(slot => slot.key === 'general').map(award)}
     {wealth != null && <>
       <div className="level-fields">

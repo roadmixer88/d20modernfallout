@@ -20,6 +20,13 @@ const coreSkills = new Map([coreSkills1, coreSkills2, coreSkills3].flatMap(bundl
   ),
 ))
 const coreSkillTable = { ...coreTable.records[0], sourcePdf: coreTable.sourcePdf }
+export const languageSkills = ['Speak Language', 'Read/Write Language']
+  .map(name => coreSkillTable.rows.find(row => row.skill === name)).map(row => ({
+  id: 'core.skill.' + slug(row.skill), name: row.skill, classSkills: row.classSkills,
+  language: true, trainedOnly: true, mode: row.skill === 'Speak Language' ? 'spoken' : 'literate',
+}))
+export const languageExamples = coreSkills3.records.find(record => record.id === 'core.table.language-groups')
+  .rows.flatMap(row => row.examples.map(example => example.name)).sort()
 const barter = {
   ...falloutSkills.records.find(record => record.id === 'fallout.skill.barter'),
   sourcePdf: falloutSkills.sourcePdf,

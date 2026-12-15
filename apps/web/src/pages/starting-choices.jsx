@@ -6,6 +6,7 @@ import { CharacterOptions } from '../components/character-options.jsx'
 import { OptionDialog } from '../components/option-dialog.jsx'
 import { TraitPicker } from './trait-picker.jsx'
 import { SkillPicker } from './skill-picker.jsx'
+import { LanguagePicker, LanguageSummary } from './language-picker.jsx'
 import { SkillSpecialization } from './skill-specialization.jsx'
 import './feat-specialization.css'
 import { StartingGear } from './starting-gear.jsx'
@@ -195,16 +196,42 @@ export function StartingChoices({ draft, context, update, problems = {} }) {
       </div>
     </ChoiceSection>
 
+    <ChoiceSection id="creation-talent" title="Starting talent" problem={problems.talent}>
+      <p>You can adjust <a href="#creation-skills">skills and languages</a> before or after choosing a talent.</p>
+      {context.heroClass && <CharacterOptions embedded title="Starting talent"
+        description="Select one talent. Expand its name to check requirements, benefits and sources."
+        options={context.talentOptions} selectedId={context.talent?.id}
+        onSelect={option => update({ talent: option.name, talentOption: '', membershipConfirmed: false })} />}
+      {context.talent && <p><strong>{draft.talent}</strong> · {context.talentOptions.find(item => item.id === context.talent.id)?.benefit}</p>}
+      <div className="creation-grid">
+        {context.talent?.choices?.[0]?.id === 'skill' && <SkillSpecialization draft={draft} context={context} update={update} field="talentOption" />}
+        {context.talent?.choices?.[0]?.id === 'gender' && <label>Gender affected by Charm
+          <input value={draft.talentOption} onChange={event => set('talentOption')(event.target.value)} />
+        </label>}
+        {draft.talent === 'Hellfire and Brimstone 1' && <label>
+          <input type="checkbox" checked={draft.membershipConfirmed}
+            onChange={event => update({ membershipConfirmed: event.target.checked })} />
+          My GM confirmed membership in a qualifying religion or organization.
+        </label>}
+      </div>
+      {draft.talent === 'Linguist' && <p role="status">
+        {context.talentStatus === 'available' ? 'Linguist requirements met.' : 'Linguist training incomplete.'}
+        {' '}<a href="#creation-languages">Review language training</a>
+      </p>}
+    </ChoiceSection>
+
     <ChoiceSection id="creation-skills" title="Skills and languages" problem={problems.skills}>
       {draft.species === 'Human' && draft.background === 'Reaver' &&
         <SkillSpecialization draft={draft} context={context} update={update} field="reaverSkill" />}
       <SkillPicker draft={draft} context={context} update={update} />
-      <p><a href="#creation-feats">Jump to feats</a></p>
-      <div className="creation-grid">
-        {notes('Spoken languages (one per line)', 'languages')}
-        {notes('Languages you read and write (one per line)', 'literacy')}
-      </div>
-      <p className="source">Confirm language training costs and availability with your GM before recording trained languages.</p>
+      <p><a href="#creation-feats">Jump to feats</a> · <a href="#creation-talent">Jump to starting talent</a></p>
+      <h4 id="creation-languages" tabIndex={-1}>Languages · {context.training.spent} skill points</h4>
+      <LanguageSummary languages={context.training.languages} />
+      {context.training.locked
+        ? <p>Enclave Enhanced Deathclaw level 1 grants native literacy and unlocks language training.</p>
+        : <LanguagePicker nativeLanguage={draft.nativeLanguage} rows={context.training.rows}
+          selections={context.training.selections} remaining={(context.stats?.skillPoints ?? 0) - context.skillSpent}
+          onApply={(languageTraining, nativeLanguage) => update({ languageTraining, nativeLanguage })} />}
     </ChoiceSection>
 
     <ChoiceSection id="creation-details" title="Other details" problem={problems.details}>

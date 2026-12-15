@@ -10,8 +10,8 @@ import { StartingChoices } from './starting-choices.jsx'
 import { OccupationPicker, OccupationReview } from './occupation-picker.jsx'
 import { ClassPicker, ClassReview } from './class-picker.jsx'
 import { CharacterOptions } from '../components/character-options.jsx'
-import { SkillSpecialization } from './skill-specialization.jsx'
 import { OccupationSkills } from './occupation-skills.jsx'
+import { LanguageSummary } from './language-picker.jsx'
 
 function Source({ record }) {
   return record && <p className="source">{record.sourcePdf}, PDF pp. {record.source.pdfPages.join(', ')}</p>
@@ -179,21 +179,6 @@ export function CharacterCreation({ onCancel, onCreate }) {
 
       {step === 2 && <section id="creation-class" tabIndex={-1} aria-describedby={errors.class ? "creation-class-error" : undefined}>
         <ClassPicker draft={draft} context={context} update={update} />
-        {heroClass && <CharacterOptions key={heroClass.id} title="Starting talent"
-          description="Select one talent. Expand its name to check requirements, benefits and sources."
-          options={context.talentOptions} selectedId={context.talent?.id}
-          onSelect={option => update({ talent: option.name, talentOption: '', membershipConfirmed: false })} />}
-        {context.talent && <p><strong>{draft.talent}</strong> · {context.talentOptions.find(item => item.id === context.talent.id)?.benefit}</p>}
-        <div className="creation-grid">
-          {context.talent?.choices?.[0]?.id === 'skill' && <SkillSpecialization draft={draft} context={context} update={update} field="talentOption" />}
-          {context.talent?.choices?.[0]?.id === 'gender' && input('Gender affected by Charm', 'talentOption')}
-          {draft.talent === 'Hellfire and Brimstone 1' && <label>
-            <input type="checkbox" checked={draft.membershipConfirmed}
-              onChange={event => update({ membershipConfirmed: event.target.checked })} />
-            My GM confirmed membership in a qualifying religion or organization.
-          </label>}
-        </div>
-        {draft.talent === 'Linguist' && <p>Record training in three different languages in Starting choices. Spoken and written training both count.</p>}
         <Source record={heroClass} />
       </section>}
       {step === 3 && <section id="creation-occupation" tabIndex={-1} aria-describedby={errors.occupation ? "creation-occupation-error" : undefined}>
@@ -224,6 +209,7 @@ export function CharacterCreation({ onCancel, onCreate }) {
             ['First class', <ClassReview draft={draft} stats={stats} />],
             ['Occupation', <OccupationReview context={context} />],
             ['Starting choices', <>
+              <p>Starting talent · {draft.talent || "Choose a talent"}{draft.talentOption && " · " + draft.talentOption}</p>
               <p>Traits · {context.activeTraits.map(({ name, option }) => option ? name + ' (' + option + ')' : name).join(', ') || 'None'}</p>
               <h4>Feats</h4>
               <ul>{context.feats.map(([name, source], index) => <li key={index}>{name} · {source === 'Starting feat' ? 'Chosen' : source}</li>)}</ul>
@@ -237,7 +223,8 @@ export function CharacterCreation({ onCancel, onCreate }) {
               {context.unavailableRanks.map(skill => <p className="creation-error" key={skill.id}>
                 {skill.name} · {skill.ranks} purchased ranks unavailable
               </p>)}
-              <p>Languages · {draft.languages.trim() || (draft.species === 'Deathclaw' ? 'Deathclaw' : 'None recorded')}</p>
+              <h4>Languages · {context.training.spent} skill points</h4>
+              <LanguageSummary languages={context.training.languages} />
               <h4>Starting gear</h4>
               {context.startingGear?.packageName === draft.startingGear?.packageName && context.startingGear?.inventory.length > 0
                 ? <ul>{context.startingGear.inventory.map((item, index) => <li key={index}>

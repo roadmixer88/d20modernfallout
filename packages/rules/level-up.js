@@ -136,25 +136,29 @@ function grantFeatures(character, state, option, draft) {
 function languageAwards(character, grants, training, draft, errors) {
   const languages = new Map()
   const key = name => name.trim().toLowerCase()
-  for (const record of [...(character.languages ?? []), ...grants.languages]) {
+  for (const record of character.languages ?? []) {
     const item = typeof record === 'string' ? { name: record } : record
-    const previous = languages.get(key(item.name))
     const native = grants.nativeLiteracy && key(item.name) === 'deathclaw'
-    languages.set(key(item.name), { ...previous, ...item, ...(native && { literate: true }) })
+    languages.set(key(item.name), { ...item, ...(native && { literate: true }) })
   }
+  for (const item of grants.languages) {
+    const previous = languages.get(key(item.name))
+    languages.set(key(item.name), { ...item, spoken: true, literate: !!(previous?.literate || item.literate),
+      trained: previous ? previous.trained !== false : false })
+  }
+  training.knownLanguages = [...languages.values()]
   for (const row of training.rows.filter(row => row.language && !row.invalid)) {
-    const writing = row.name === 'Read/Write Language'
+    const writing = row.mode === 'literate'
     const count = Math.floor(row.ranks) - Math.floor(row.before)
+    const selections = draft.languages?.filter(item => item[row.mode])
     for (let i = 0; i < count; i++) {
-      const id = row.id + '-' + i
-      const name = draft.features?.[id]?.trim() ?? ''
+      const name = (selections ? selections[i]?.name : draft.features?.[row.id + '-' + i])?.trim() ?? ''
       const existing = languages.get(key(name))
-      grants.choices.push({ key: id, label: row.name + ' · rank ' + (Math.floor(row.before) + i + 1) })
       if (!name || (existing && (writing ? existing.literate : existing.spoken !== false))) {
         errors.push('Choose a new language for ' + row.name + '.')
         continue
       }
-      const updated = { name, literate: false, spoken: false, ...existing, [writing ? 'literate' : 'spoken']: true }
+      const updated = { name, literate: false, spoken: !!existing, ...existing, [row.mode]: true, trained: true }
       languages.set(key(name), updated)
       grants.languagePurchases.push([row.name, name])
     }
