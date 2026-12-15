@@ -84,8 +84,9 @@ export function createAppServer({ dist = fileURLToPath(new URL('../../dist/', im
 if (import.meta.main ?? process.argv[1] === fileURLToPath(import.meta.url)) {
   const web = process.argv.includes('--web')
   const app = web ? createAppServer({ previousDist: process.env.PREVIOUS_DIST }) : server
-  const host = process.env.HOST || '127.0.0.1'
-  const port = Number(process.env.PORT || 3001)
+  // The API-only listener must match Vite's development proxy.
+  const host = web && process.env.HOST ? process.env.HOST : '127.0.0.1'
+  const port = web && process.env.PORT ? Number(process.env.PORT) : 3001
   app.listen(port, host, () => {
     const address = host.includes(':') ? '[' + host + ']' : host
     console.log(`${web ? 'Sheet and API' : 'API'} listening on http://${address}:${app.address().port}`)
