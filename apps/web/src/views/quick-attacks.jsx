@@ -23,7 +23,6 @@ export function QuickAttacks({ character, equipment, onRoll, onNavigate, combatC
 
   return <section className="quick-attacks" aria-labelledby="quick-attacks-heading">
     <h3 id="quick-attacks-heading">Attacks</h3>
-    {onRoll && <AttackOptions {...{ character, onCombatChange, attacks, species }} />}
     {loading && <p role="status">Loading equipped items…</p>}
     {needsCatalog && catalog?.status === 'error' && (
       <p>Some equipped items may be missing. <button type="button" onClick={catalog.retry}>Retry catalog</button></p>
@@ -49,5 +48,6 @@ export function QuickAttacks({ character, equipment, onRoll, onNavigate, combatC
       <button type="button" className="text-button" onClick={() => onNavigate('gear')}>Equip in Gear</button>
     </>}
     <Strike {...{ character, species, activeArmor, onRoll, onCombatChange, profiles }} />
+    {onRoll && <AttackOptions {...{ character, onCombatChange, attacks, species }} />}
   </section>
 }

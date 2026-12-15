@@ -60,6 +60,7 @@ test('Quick Rolls expands and collapses natural attacks in place', () => {
   const character = { ...sampleCharacter, species: 'Deathclaw', attacks: [], inventory: [] }
   const sheet = render(<QuickAttacks character={character} onRoll={vi.fn()} />)
   const toggle = sheet.querySelector('[aria-expanded]')
+  expect(sheet.querySelector('.quick-attacks > .attack-options:last-child')).toBeTruthy()
   expect(sheet.querySelectorAll('.quick-attacks > .quick-attack')).toHaveLength(2)
   click(toggle)
   expect(toggle.getAttribute('aria-expanded')).toBe('true')

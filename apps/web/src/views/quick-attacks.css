@@ -1,4 +1,5 @@
 .quick-attacks h3 { margin-top: 0; }
+.quick-attacks > .attack-options { margin-top: .5rem; }
 .attack-options { flex: 1 0 100%; min-width: 0; font-size: .9rem; }
 .attack-options > div {
   display: grid;

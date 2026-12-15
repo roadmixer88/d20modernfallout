@@ -117,23 +117,30 @@ function GeneralRoller({ character, onRoll }) {
   )
 }
 
-export function RollHistory({ character = {}, entries, onRoll, roster = [], onModify }) {
+export function RollHistory({ character = {}, entries, onRoll, roster = [], onModify, view, onCycle }) {
   const latest = entries[0]
   // Save feedback belongs to the roll, even while its page is unmounted.
   const [feedback, setFeedback] = useState(null)
-  const [expanded, setExpanded] = useState(() => !globalThis.matchMedia?.('(max-width: 54rem)').matches)
+  const expanded = view !== 'collapsed'
+  const sizeLabel = {
+    collapsed: 'Expand roll history',
+    expanded: 'Show full-size roll history',
+    full: 'Collapse roll history',
+  }[view]
   const hasOptions = !expanded && onModify && latest && specialRollOptions(character, roster, latest).some(option => !option.disabled)
   const body = useId()
   return (
     <aside className={`panel roll-history${expanded ? '' : ' roll-history-collapsed'}`} aria-labelledby="roll-history-heading">
       <div className="roll-history-header">
-        <h2 id="roll-history-heading">Roll history</h2>
-        <button type="button" aria-controls={body} aria-expanded={expanded}
-          aria-label={expanded ? 'Collapse roll history' : 'Expand roll history'}
-          title={expanded ? 'Collapse roll history' : 'Expand roll history'}
-          onClick={() => setExpanded(value => !value)}>
-          {!expanded && hasOptions && <span>Roll options </span>}
-          <span aria-hidden="true">{expanded ? '−' : '+'}</span>
+        <h2 id="roll-history-heading" className={expanded ? undefined : 'sr-only'}>Roll history</h2>
+        <button type="button" className="roll-size" aria-controls={body} aria-expanded={expanded}
+          aria-label={sizeLabel} title={sizeLabel} onClick={onCycle}>
+          {view === 'expanded' ? (
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6" />
+            </svg>
+          ) : <span aria-hidden="true">{expanded ? '−' : 'Rolls +'}</span>}
         </button>
       </div>
       <div id={body} hidden={!expanded}>
@@ -155,7 +162,7 @@ export function RollHistory({ character = {}, entries, onRoll, roster = [], onMo
       </p>}
       <p className="sr-only" role="status">
         {latest && `Roll ${entries.length}, result ${latest.result}, ${latest.label}.`}
-        {!expanded && hasOptions && ' Expand roll history for roll options.'}
+        {hasOptions && ' Expand roll history for available actions.'}
       </p>
     </aside>
   )

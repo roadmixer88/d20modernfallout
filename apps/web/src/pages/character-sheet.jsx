@@ -26,6 +26,24 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
   const [creating, setCreating] = useState(false)
   const { noteDrafts, forgetDraft, saveNotebook } = useNotebookDrafts(character, persist)
   const sheet = useRef(null)
+  const [historyView, setHistoryView] = useState(() =>
+    globalThis.matchMedia?.('(max-width: 54rem)').matches ? 'collapsed' : 'expanded')
+  const fullHistory = historyView === 'full'
+  const historyReturnY = useRef(null)
+
+  function cycleHistory() {
+    if (historyView === 'expanded') historyReturnY.current = window.scrollY
+    setHistoryView({ collapsed: 'expanded', expanded: 'full', full: 'collapsed' }[historyView])
+  }
+
+  useLayoutEffect(() => {
+    if (fullHistory) {
+      sheet.current?.querySelector('.section-nav')?.scrollIntoView?.({ block: 'nearest' })
+    } else if (historyReturnY.current !== null) {
+      if (window.scrollY !== historyReturnY.current) window.scrollTo(0, historyReturnY.current)
+      historyReturnY.current = null
+    }
+  }, [fullHistory])
   const [screens, setScreens] = useState(() => ({ overview: Overview, ...initialScreens }))
   const [rulesCatalog] = useState(createSharedCatalog)
   const View = screens[creating ? 'creation' : location.section]
@@ -47,6 +65,8 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
   }, [location, creating, View])
 
   function navigate(section, target = 'section-heading') {
+    historyReturnY.current = null
+    if (fullHistory) setHistoryView('expanded')
     setLocation({ section, target })
   }
 
@@ -168,18 +188,18 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
   }
 
   return (
-    <div className="sheet" ref={sheet}>
+    <div className={fullHistory ? 'sheet sheet-full-history' : 'sheet'} ref={sheet}>
       <CharacterHeader key={character.id} character={character} onNavigate={navigate} onEdit={edit} />
       <RosterControls character={character} roster={roster} status={creationStatus}
         onCreate={() => setCreating(true)} onSwitch={selectCharacter} onRemove={removeActive} />
-      <SectionNav active={location.section} onNavigate={navigate} />
-      {gearNotice && <p role="status" className="status">{gearNotice}{' '}
+      <SectionNav active={fullHistory ? '' : location.section} onNavigate={navigate} />
+      {!fullHistory && gearNotice && <p role="status" className="status">{gearNotice}{' '}
         <button type="button" onClick={dismissGearNotice}>Dismiss</button>
       </p>}
       <div className="sheet-content">
         <RollHistory character={character} entries={history} roster={roster} onModify={modifyRoll}
-          onRoll={customRoll} />
-        <main>
+          onRoll={customRoll} view={historyView} onCycle={cycleHistory} />
+        <main hidden={fullHistory}>
           {!View ? <PendingScreen key={location.section} name={location.section} setScreens={setScreens} /> :
             <View key={character.id} {...viewProps()} />}
         </main>

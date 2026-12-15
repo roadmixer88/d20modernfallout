@@ -13,6 +13,7 @@ export function SectionNav({ active, onNavigate }) {
       <div className="switcher">
         <label htmlFor="section">Section</label>
         <select id="section" value={active} onChange={event => onNavigate(event.target.value, 'section')}>
+          {!active && <option value="" disabled>Roll history</option>}
           {Object.entries(sections).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
         </select>
       </div>

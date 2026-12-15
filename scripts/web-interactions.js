@@ -176,6 +176,7 @@ async function profile(browser, url) {
     await history.filter({ hasText: 'Roll 500,' }).waitFor({ state: 'attached' })
     await snapshot('expanded-500')
     await measure('roll-expanded', () => roll.click())
+    await button('Show full-size roll history').click()
     await button('Collapse roll history').click()
     await snapshot('collapsed-501')
     await measure('roll-collapsed', () => roll.click())
