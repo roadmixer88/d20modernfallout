@@ -9,6 +9,7 @@ import { PendingScreen } from './screens.jsx'
 import { applyCharacterEdit, browserStorage } from '../character-storage.js'
 import { useNotebookDrafts } from '../use-notebook-drafts.js'
 import { useRoster } from '../use-roster.js'
+import { createSharedCatalog } from '../catalog.js'
 import { fetchEquipmentCatalog } from '../equipment-catalog.js'
 import { inventoryActions } from '../inventory-actions.js'
 import { useSheetGear } from '../use-sheet-gear.js'
@@ -25,6 +26,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
   const { noteDrafts, forgetDraft, saveNotebook } = useNotebookDrafts(character, persist)
   const sheet = useRef(null)
   const [screens, setScreens] = useState(() => ({ overview: Overview, ...initialScreens }))
+  const [rulesCatalog] = useState(createSharedCatalog)
   const View = screens[creating ? 'creation' : location.section]
   const { catalog, equipment, consumables, gearNotice, dismissGearNotice } = useSheetGear({
     section: location.section, character, roster, loadCatalog: creating ? undefined : loadCatalog, refreshGear,
@@ -155,11 +157,11 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
       case 'catalog':
         return { character, equipment: loadout, onAddInventory: inventory.addInventory, onNavigate: navigate }
       case 'progression':
-        return { ...rolls, onSaveProgression: persist }
+        return { ...rolls, onSaveProgression: persist, rulesCatalog }
       case 'campaign':
         return { character, noteDrafts, onSaveNotebook: saveNotebook }
       case 'rules':
-        return {}
+        return { rulesCatalog }
     }
   }
 

@@ -3,6 +3,8 @@ import React, { act } from 'react'
 import { afterEach, expect, test, vi } from 'vitest'
 import { listCampaignEquipment } from '../../../../packages/compendium/campaign-equipment.js'
 import { listCampaignRules } from '../../../../packages/compendium/campaign-rules.js'
+import { createSharedCatalog } from '../catalog.js'
+import { fetchRulesCatalog } from '../rules-catalog.js'
 import { changeValue, click, render } from '../test-dom.js'
 import { CharacterSheet } from './test-sheet.jsx'
 
@@ -13,7 +15,10 @@ const saved = () => JSON.parse(localStorage.getItem('d20-modern-fallout-rowan-v1
 const button = (scope, text) => [...scope.querySelectorAll('button')].find(node => node.textContent.includes(text))
 const results = sheet => [...sheet.querySelectorAll('.catalog-results button')]
 
-afterEach(() => vi.unstubAllGlobals())
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.restoreAllMocks()
+})
 
 async function open(section, fetch) {
   vi.stubGlobal('fetch', fetch)
@@ -21,6 +26,107 @@ async function open(section, fetch) {
   await act(async () => changeValue(sheet.querySelector('#section'), section))
   return sheet
 }
+
+test('Rules and advanced Progression reuse a validated catalog only within one sheet and freshness window', async () => {
+  HTMLDialogElement.prototype.showModal ??= function () { this.open = true }
+  const now = vi.spyOn(Date, 'now').mockReturnValue(1000)
+  const fetch = vi.fn().mockResolvedValue(response(rules))
+  const sheet = await open('progression', fetch)
+  const go = async section => act(async () => changeValue(sheet.querySelector('#section'), section))
+  expect(fetch).not.toHaveBeenCalled()
+  await go('rules')
+  expect(results(sheet)).toHaveLength(24)
+  await go('progression')
+  expect(button(sheet, 'Include advanced classes')).toBeTruthy()
+  await act(async () => click(button(sheet, 'Include advanced classes')))
+  click(sheet.querySelector('.level-class-open'))
+  expect(sheet.querySelector('dialog [aria-label="Soldier"]')).toBeTruthy()
+  await go('rules')
+  expect(results(sheet)).toHaveLength(24)
+  expect(fetch).toHaveBeenCalledOnce()
+  await go('overview')
+  now.mockReturnValue(301000)
+  await go('rules')
+  expect(fetch).toHaveBeenCalledTimes(2)
+  render(<CharacterSheet key="fresh" />)
+  await go('rules')
+  expect(fetch).toHaveBeenCalledTimes(3)
+})
+
+test('when a filter disappears during refresh, its selection stays visible and can be cleared', async () => {
+  const fetch = vi.fn().mockResolvedValueOnce(response(rules))
+    .mockResolvedValueOnce(response(rules.filter(item => item.kind !== 'class')))
+  const sheet = await open('rules', fetch)
+  changeValue(sheet.querySelector('.catalog select'), 'Class')
+  await act(async () => click(button(sheet, 'Refresh rules')))
+  const type = sheet.querySelector('.catalog select')
+  expect(type.selectedOptions[0].textContent).toBe('Class (unavailable)')
+  expect(results(sheet)).toHaveLength(0)
+  changeValue(type, '')
+  expect(results(sheet).length).toBeGreaterThan(0)
+})
+
+test('manual rules refresh preserves the search, rejects invalid data and retries even from empty results', async () => {
+  const fetch = vi.fn().mockResolvedValueOnce(response(rules))
+    .mockResolvedValueOnce(response([{ id: 'invalid' }]))
+    .mockResolvedValueOnce(response([]))
+    .mockResolvedValueOnce(response(rules))
+  const sheet = await open('rules', fetch)
+  changeValue(sheet.querySelector('.catalog input'), 'Second Wind')
+  const hits = results(sheet).map(item => item.textContent)
+  expect(hits.length).toBeGreaterThan(0)
+  await act(async () => click(button(sheet, 'Refresh rules')))
+  expect(document.activeElement).toBe(sheet.querySelector('#section-heading'))
+  expect(sheet.querySelector('.catalog [role=alert]').textContent).toContain('unavailable')
+  await act(async () => click(button(sheet, 'Retry')))
+  expect(sheet.querySelector('.catalog [role=status]').textContent).toContain('No rules published')
+  await act(async () => click(button(sheet, 'Refresh rules')))
+  expect(sheet.querySelector('.catalog input').value).toBe('Second Wind')
+  expect(results(sheet).map(item => item.textContent)).toEqual(hits)
+  expect(fetch).toHaveBeenCalledTimes(4)
+  expect(fetch.mock.lastCall[1].cache).toBe('no-store')
+})
+
+test('one rules reader leaving does not cancel another, and late results cannot replace a fresh request', async () => {
+  const first = Promise.withResolvers()
+  const second = Promise.withResolvers()
+  const fetch = vi.fn().mockReturnValueOnce(first.promise).mockReturnValueOnce(second.promise)
+  vi.stubGlobal('fetch', fetch)
+  const cache = createSharedCatalog()
+  const leaveRules = cache.subscribe(vi.fn(), fetchRulesCatalog)
+  const leaveProgression = cache.subscribe(vi.fn(), fetchRulesCatalog)
+  expect(fetch).toHaveBeenCalledOnce()
+  const signal = fetch.mock.calls[0][1].signal
+  leaveRules()
+  expect(signal.aborted).toBe(false)
+  leaveProgression()
+  expect(signal.aborted).toBe(true)
+  const leave = cache.subscribe(vi.fn(), fetchRulesCatalog)
+  expect(fetch).toHaveBeenCalledTimes(2)
+  await act(async () => second.resolve(response([rules[0]])))
+  await act(async () => first.resolve(response([])))
+  expect(cache.read().items).toEqual([rules[0]])
+  leave()
+})
+
+test('a shared rules response reaches only the readers still subscribed', async () => {
+  const pending = Promise.withResolvers()
+  const fetch = vi.fn().mockReturnValue(pending.promise)
+  vi.stubGlobal('fetch', fetch)
+  const cache = createSharedCatalog()
+  const first = vi.fn()
+  const second = vi.fn()
+  const leave = cache.subscribe(first, fetchRulesCatalog)
+  const finish = cache.subscribe(second, fetchRulesCatalog)
+  leave()
+  first.mockClear()
+  await act(async () => pending.resolve(response([rules[0]])))
+  expect(first).not.toHaveBeenCalled()
+  expect(second).toHaveBeenCalledOnce()
+  expect(cache.read().items).toEqual([rules[0]])
+  expect(fetch).toHaveBeenCalledOnce()
+  finish()
+})
 
 test('Combat stays idle without linked gear and clears cancelled or failed Gear requests', async () => {
   const pending = Promise.withResolvers()

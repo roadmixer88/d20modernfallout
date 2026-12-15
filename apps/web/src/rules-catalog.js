@@ -1,7 +1,7 @@
 import { fetchCatalog } from './catalog.js'
 
 export function fetchRulesCatalog(signal) {
-  return fetchCatalog('/api/compendium/rules', signal, validRule)
+  return fetchCatalog('/api/compendium/rules', signal, validRule, 'no-store')
 }
 
 function text(value) {

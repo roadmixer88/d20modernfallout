@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 
 function validReference(item) {
   const strings = values => Array.isArray(values) && values.every(value => typeof value === 'string')
@@ -7,8 +7,8 @@ function validReference(item) {
     && (item?.source?.citations == null || strings(item.source.citations))
 }
 
-export async function fetchCatalog(path, signal, validate) {
-  const response = await fetch(path, { signal })
+export async function fetchCatalog(path, signal, validate, cache = 'default') {
+  const response = await fetch(path, { signal, cache })
   if (!response.ok) throw new Error('Catalog request failed.')
   const { items } = await response.json()
   if (!Array.isArray(items) || !items.every(item => validReference(item) && validate(item))
@@ -20,6 +20,62 @@ export async function fetchCatalog(path, signal, validate) {
 
 const idle = { status: 'idle', items: [] }
 const loading = { status: 'loading', items: [] }
+
+// One validated result per sheet. Recheck freshness on entry, never midway
+// through a level-up draft. The last reader releases an unfinished request.
+export function createSharedCatalog() {
+  const listeners = new Set()
+  let snapshot = loading
+  let expires = 0
+  let pending
+
+  function publish(value) {
+    snapshot = value
+    for (const listener of listeners) listener()
+  }
+
+  async function refresh(load) {
+    pending?.abort()
+    const controller = new AbortController()
+    pending = controller
+    publish(loading)
+    try {
+      const items = await load(controller.signal)
+      if (controller.signal.aborted) return
+      expires = Date.now() + 5 * 60_000
+      publish({ status: 'ready', items })
+    } catch {
+      if (!controller.signal.aborted) publish({ status: 'error', items: [] })
+    } finally {
+      if (pending === controller) pending = undefined
+    }
+  }
+
+  function subscribe(listener, load) {
+    listeners.add(listener)
+    if (listeners.size === 1 && (snapshot.status !== 'ready' || Date.now() >= expires)) refresh(load)
+    return () => {
+      listeners.delete(listener)
+      if (listeners.size) return
+      pending?.abort()
+      pending = undefined
+      if (snapshot.status !== 'ready') snapshot = loading
+    }
+  }
+
+  return {
+    subscribe, refresh,
+    read: () => !listeners.size && Date.now() >= expires ? loading : snapshot,
+  }
+}
+
+export function useSharedCatalog(shared, load, enabled = true) {
+  const source = useMemo(() => shared ?? createSharedCatalog(), [shared, load])
+  const subscribe = useCallback(listener => enabled ? source.subscribe(listener, load) : () => {},
+    [enabled, source, load])
+  const state = useSyncExternalStore(subscribe, enabled ? source.read : () => idle, () => idle)
+  return { ...state, retry: () => source.refresh(load) }
+}
 
 export function useCatalog(loadCatalog) {
   const [result, setResult] = useState(null)

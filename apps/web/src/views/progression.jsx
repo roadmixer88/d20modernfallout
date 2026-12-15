@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react'
 import { Disclosure } from '../components/disclosure.jsx'
 import { Breakdown, Total } from '../components/totals.jsx'
-import { useCatalog } from '../catalog.js'
+import { useSharedCatalog } from '../catalog.js'
 import { fetchRulesCatalog } from '../rules-catalog.js'
 import { progressionCatalog } from '../../../../packages/compendium/advancement.js'
 import { progressionState, recordExperience } from '../../../../packages/rules/advancement.js'
@@ -55,7 +55,7 @@ function Experience({ character, catalog, save }) {
   </form>
 }
 
-export function Progression({ character, loadRules = fetchRulesCatalog, onSaveProgression, onRoll }) {
+export function Progression({ character, rulesCatalog, loadRules = fetchRulesCatalog, onSaveProgression, onRoll }) {
   const [notice, setNotice] = useState('')
   const [includeAdvanced, setIncludeAdvanced] = useState(() => character.classes.some(c =>
     c.id && !c.id.endsWith('-hero')))
@@ -64,7 +64,7 @@ export function Progression({ character, loadRules = fetchRulesCatalog, onSavePr
     setNotice(message + ' ' + status)
     if (updated.level !== character.level) document.getElementById('section-heading')?.focus()
   }
-  const rules = useCatalog(includeAdvanced ? loadRules : undefined)
+  const rules = useSharedCatalog(rulesCatalog, loadRules, includeAdvanced)
   const catalog = useMemo(() => progressionCatalog(character, rules.items), [character, rules.items])
   const state = progressionState(character, catalog)
   const { effective, remaining, threshold, benefits } = state

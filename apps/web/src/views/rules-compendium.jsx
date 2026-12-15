@@ -1,5 +1,5 @@
 import React from 'react'
-import { useCatalog } from '../catalog.js'
+import { useSharedCatalog } from '../catalog.js'
 import { Breakdown } from '../components/totals.jsx'
 import { fetchRulesCatalog } from '../rules-catalog.js'
 import { CatalogBrowser, ReferenceText } from './catalog-browser.jsx'
@@ -144,11 +144,11 @@ function searchText(item) {
     item.source?.file, item.source?.section, item.source?.pdfPages, item.featureChoiceLists?.bonusFeat?.options.map(label), ...values].join(' ')
 }
 
-export function RulesCompendium() {
-  const catalog = useCatalog(fetchRulesCatalog)
+export function RulesCompendium({ rulesCatalog }) {
+  const catalog = useSharedCatalog(rulesCatalog, fetchRulesCatalog)
   const related = React.useMemo(() => relatedRules(catalog.items), [catalog.items])
   return (
-    <CatalogBrowser catalog={catalog} title="Rules compendium" noun="rules"
+    <CatalogBrowser catalog={catalog} title="Rules compendium" noun="rules" refreshLabel="Refresh rules"
       filters={filters} related={related}
       name={ruleName} subtitle={subtitle} searchText={searchText} detail={item => <RuleDetails item={item} />} />
   )

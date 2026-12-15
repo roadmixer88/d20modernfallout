@@ -19,7 +19,7 @@ export function ReferenceText({ item }) {
   </>
 }
 
-export function CatalogBrowser({ catalog, title, noun, filters, name, subtitle, searchText, detail, related }) {
+export function CatalogBrowser({ catalog, title, noun, filters, name, subtitle, searchText, detail, related, refreshLabel }) {
   const [query, setQuery] = useState('')
   const [choices, setChoices] = useState({})
   const [selectedId, setSelectedId] = useState(null)
@@ -32,6 +32,9 @@ export function CatalogBrowser({ catalog, title, noun, filters, name, subtitle, 
   const heading = useRef(null)
   const opener = useRef(null)
   const selected = catalog.items.find(item => item.id === selectedId)
+  const facets = useMemo(() => filters.map(({ label, value }) => ({
+    label, options: [...new Set(catalog.items.map(value).filter(Boolean))].sort(),
+  })), [catalog.items, filters])
   const index = useMemo(() => catalog.items.map(item => ({
     item, title: normalize(name(item)),
     text: normalize([name(item), subtitle(item), searchText(item), item.entries?.flat().join(' '),
@@ -64,19 +67,24 @@ export function CatalogBrowser({ catalog, title, noun, filters, name, subtitle, 
     search.current.focus()
   }
 
+  function reload() {
+    sectionHeading.current.focus()
+    setPage(0)
+    catalog.retry()
+  }
+
+  const refresh = refreshLabel && <button type="button" className="text-button" onClick={reload}>{refreshLabel}</button>
+
   return (
     <section className="panel catalog" aria-labelledby="section-heading">
       <h2 id="section-heading" ref={sectionHeading} tabIndex={-1}>{title}</h2>
       {catalog.status === 'loading' && <p role="status">Loading {title.toLowerCase()}…</p>}
       {catalog.status === 'error' && <>
         <p role="alert">{title} unavailable.</p>
-        <button type="button" onClick={() => {
-          sectionHeading.current.focus()
-          catalog.retry()
-        }}>Retry</button>
+        <button type="button" onClick={reload}>Retry</button>
       </>}
       {catalog.status === 'ready' && (!catalog.items.length
-        ? <p role="status">No {noun} published.</p>
+        ? <><p role="status">No {noun} published.</p>{refresh}</>
         : <>
           <div hidden={Boolean(selected)}>
             <div className="catalog-controls">
@@ -86,14 +94,16 @@ export function CatalogBrowser({ catalog, title, noun, filters, name, subtitle, 
                   setPage(0)
                 }} />
               </label>
-              {filters.map(({ label, value }) => (
+              {facets.map(({ label, options }) => (
                 <label key={label}>{label}
                   <select value={choices[label] ?? ''} onChange={event => {
                     setChoices({ ...choices, [label]: event.target.value })
                     setPage(0)
                   }}>
                     <option value="">All</option>
-                    {[...new Set(catalog.items.map(value).filter(Boolean))].sort().map(option =>
+                    {choices[label] && !options.includes(choices[label]) &&
+                      <option disabled value={choices[label]}>{choices[label]} (unavailable)</option>}
+                    {options.map(option =>
                       <option key={option}>{option}</option>)}
                   </select>
                 </label>
@@ -108,6 +118,7 @@ export function CatalogBrowser({ catalog, title, noun, filters, name, subtitle, 
                 <button type="button" disabled={!page} onClick={() => setPage(page - 1)}>Previous</button>
                 <button type="button" disabled={start + pageSize >= results.length} onClick={() => setPage(page + 1)}>Next</button>
               </>}
+              {refresh}
             </div>
             <ul className="catalog-results">
               {visible.map(({ item }) => (
