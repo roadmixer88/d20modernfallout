@@ -30,7 +30,7 @@
 .rank-buttons button { font-size: 1.25rem; color: var(--accent); }
 .rank-buttons select { text-align: center; }
 .rank-controls small { display: block; margin-top: .35rem; color: var(--muted); }
-.rank-unavailable, .rank-warnings { color: #ffb0a0; margin: .25rem 0 .75rem; flex-wrap: wrap; }
+.rank-unavailable, .rank-warnings { color: var(--pencil); margin: .25rem 0 .75rem; flex-wrap: wrap; }
 .rank-warnings { padding-left: 1.3rem; }
 .rank-footer { padding: .75rem 1rem; border-top: 1px solid var(--border); background: var(--panel); }
 .rank-footer button { flex: none; }

@@ -3,7 +3,7 @@
 .level-xp, .level-fields, .level-actions {
   display: flex; align-items: end; gap: .75rem; flex-wrap: wrap;
 }
-.level-xp { flex-basis: 100%; color: #f3eee0; }
+.level-xp { flex-basis: 100%; color: var(--ink); }
 .level-threshold progress { flex-basis: 9rem; }
 .level-planner > .creation-primary { margin-right: .6rem; }
 #level-choices { scroll-margin-top: 1rem; }
@@ -12,7 +12,7 @@
 .level-draft {
   grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem;
   border: 1px solid var(--border); border-top: 3px solid var(--accent); padding: clamp(.7rem, 3cqi, 1.3rem);
-  border-radius: .45rem; background: #181b14;
+  border-radius: .45rem; background: var(--paper);
 }
 .level-draft > h3, .level-draft > h4, .level-draft > p, .level-fields label { margin: 0; }
 .level-draft > h4 { border-top: 1px solid var(--border); padding-top: 1rem; }
@@ -39,7 +39,7 @@
 .level-grid, .level-abilities { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
 .level-grid { margin-block: 1rem; align-items: start; }
 .level-grid h3 { margin-top: 0; }
-.level-planner { background: #181b14; border: 1px solid var(--border); padding: 1rem; border-radius: .45rem; }
+.level-planner { background: var(--paper); border: 1px solid var(--border); padding: 1rem; border-radius: .45rem; }
 .level-grid > *, .level-abilities > * { min-width: 0; }
 .level-planner > label, .level-planner > label select { display: block; width: 100%; margin-block: .5rem; }
 .level-class-field, .level-class-footer > div {
@@ -69,7 +69,7 @@
 .level-requirements ul { list-style: none; padding: 0; margin-block: .4rem; }
 .level-requirements li { padding-block: .2rem; }
 .level-requirements span[data-met] { display: inline-block; min-width: 4.8rem; font-weight: 600; color: var(--accent); }
-.level-requirements span[data-met=true] { color: #add698; }
+.level-requirements span[data-met=false] { color: var(--pencil); }
 .level-requirements .level-verify { margin: 0; align-items: center; }
 .level-fields input[type=text] { display: block; width: 100%; }
 .level-comparison { width: 100%; border-collapse: collapse; text-align: right; }

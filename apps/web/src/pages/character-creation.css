@@ -18,10 +18,10 @@
 .creation-review dd { white-space: pre-line; }
 .creation-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
 .creation .creation-check { display: flex; align-items: center; gap: .55rem; }
-.creation-error-summary { border: 1px solid #ffb0a0; border-radius: .35rem; padding: .75rem; margin-bottom: 1rem; }
+.creation-error-summary { border: 1px solid var(--pencil); border-radius: .35rem; padding: .75rem; margin-bottom: 1rem; }
 .creation-error-summary h3, .creation-review-title h3 { margin: 0; }
 .creation-error-summary ul { margin-bottom: 0; padding-inline-start: 1.25rem; }
-.creation-error-summary a { color: #ffb0a0; }
+.creation-error-summary a { color: var(--pencil); }
 .creation-review-group { padding: .75rem 0; border-top: 1px solid var(--border); }
 .creation-review-title { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; }
 .creation-review-group p { white-space: pre-line; }
@@ -29,7 +29,7 @@
 .feat-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .75rem; }
 .creation-feat-slot {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; align-items: center;
-  background: #181b14; border: 1px solid var(--border); border-radius: .45rem; padding: .8rem; overflow-wrap: anywhere;
+  background: var(--paper); border: 1px solid var(--border); border-radius: .45rem; padding: .8rem; overflow-wrap: anywhere;
 }
 .creation-feat-slot p { margin: .35rem 0; }
 .creation-feat-slot strong, .feat-selection strong { color: var(--accent); }
@@ -38,7 +38,7 @@
   display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem;
   padding: .8rem; overflow-wrap: anywhere;
 }
-.occupation-summary { background: #181b14; border: 1px solid var(--border); border-radius: .45rem; }
+.occupation-summary { background: var(--paper); border: 1px solid var(--border); border-radius: .45rem; }
 .occupation-summary > div, .occupation-selection > div { flex: 1 1 14rem; min-width: 0; }
 .occupation-summary strong, .occupation-selection strong { color: var(--accent); }
 .occupation-summary p, .occupation-selection p { margin: .25rem 0 0; }
@@ -48,7 +48,7 @@
 .occupation-impact p { margin: .15rem 0; }
 .occupation-summary button { margin-left: auto; }
 .class-summary {
-  background: #181b14; border: 1px solid var(--border); border-radius: .45rem;
+  background: var(--paper); border: 1px solid var(--border); border-radius: .45rem;
   padding: .8rem; margin-bottom: .8rem;
 }
 .class-summary p { margin: .4rem 0 0; }

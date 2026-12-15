@@ -31,7 +31,7 @@ export function loadSite(dist, previousDist) {
     }
   }
   const asset = /^[\w-]+-[\w-]{8}\.(js|css)$/
-  collect(dist, '', /^index\.html$/)
+  collect(dist, '', /^(?:index\.html|appearance\.(js|css))$/)
   collect(dist, 'assets/', asset, immutable)
   collect(dist, 'compendium/', /^(?:[\w-]+\.html|manual\.(js|css))$/)
   collect(dist, 'compendium/art/', /^[\w-]+\.svg$/)

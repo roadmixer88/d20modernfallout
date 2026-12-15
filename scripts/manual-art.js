@@ -2,8 +2,10 @@ import { communities } from './manual-community-art.js'
 import { species } from './manual-species-art.js'
 
 // Transparent line drawings on the reader's paper. Keep labels in the HTML.
-export const badgeArt = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" fill="#4b5928">
-<circle cx="40" cy="40" r="37" fill="none" stroke="#4b5928" stroke-width="4"/>
+// Embedded SVGs see the color scheme of their <img>, including manual overrides.
+export const badgeArt = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" color="#4b5928" fill="currentColor">
+<style>@media (prefers-color-scheme: dark) { svg { color: #bbc98b } }</style>
+<circle cx="40" cy="40" r="37" fill="none" stroke="currentColor" stroke-width="4"/>
 <path d="M7 41l10-5v-9h5v7h3V19l4 2 5-4v20h4V25h4V11h2v14h3v14h4V23l7 4v8h5v-4h4v7l6 3-1 4H8zM9 48h32Q27 51 21 67Q12 60 9 48M71 48H51Q39 51 61 65Q68 59 71 48M44 49Q32 55 32 72L41 73Q35 56 44 49M45 52Q42 62 52 71L46 73Q41 59 45 52"/>
 </svg>`
 
@@ -128,7 +130,8 @@ export function manualArt({ title, cell }) {
   if (!drawing) throw new Error('Missing manual illustration for ' + title)
   const [line, ink, pencil] = drawing
   return `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 120 80" fill="none" stroke-linejoin="round" stroke-linecap="round">
-<path d="${line}" stroke="#211f19" stroke-width="${cell ? 3.4 : 2.2}"/>${ink ? `<path d="${ink}" fill="#211f19"/>` : ''}${pencil ? `<path d="${pencil}" stroke="#a23927" stroke-width="2.5"/>` : ''}
+<style>svg { color: #211f19 } @media (prefers-color-scheme: dark) { svg { color: #f4e8d2 } .pencil { stroke: #f18c76 } }</style>
+<path d="${line}" stroke="currentColor" stroke-width="${cell ? 3.4 : 2.2}"/>${ink ? `<path d="${ink}" fill="currentColor"/>` : ''}${pencil ? `<path class="pencil" d="${pencil}" stroke="#a23927" stroke-width="2.5"/>` : ''}
 </svg>`
 }
 

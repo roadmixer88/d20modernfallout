@@ -28,9 +28,28 @@ function observeSearch() {
   document.addEventListener('input', () => stats.inputMs.push(performance.now() - start))
 }
 
+// Read the painted pixels. Drawing the SVG directly onto a canvas can use
+// the OS scheme instead of the one chosen for the embedding page.
+async function checkArt(page, selector, colors) {
+  const image = page.locator(selector).first()
+  const png = await image.screenshot()
+  const missing = await page.evaluate(async ({ bytes, colors }) => {
+    const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/png' }))
+    const ctx = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d')
+    ctx.drawImage(bitmap, 0, 0)
+    const { data } = ctx.getImageData(0, 0, bitmap.width, bitmap.height)
+    const expected = new Set(colors)
+    for (let i = 0; i < data.length; i += 4) {
+      expected.delete((data[i] << 16) | (data[i + 1] << 8) | data[i + 2])
+    }
+    return [...expected].map(color => color.toString(16))
+  }, { bytes: new Uint8Array(png), colors })
+  assert.deepEqual(missing, [], selector + ' missing ' + missing.join(', '))
+}
+
 async function checkLayout(page) {
   const clipped = await page.evaluate(() => {
-    const controls = document.querySelectorAll('.masthead a, summary, #query, #matches a')
+    const controls = document.querySelectorAll('.masthead a, appearance-picker button, summary, #query, #matches a')
     return [...controls, document.documentElement].filter(node => {
       const rect = node.getBoundingClientRect()
       return rect.left < -1 || rect.right > innerWidth + 1 || node.scrollWidth > node.clientWidth + 1
@@ -59,6 +78,51 @@ async function check(browser, viewport) {
 
   const page = await context.newPage()
   page.setDefaultTimeout(8000)
+  const appearance = page.getByRole('button', { name: /^Appearance:/ })
+  const option = name => page.getByRole('menuitemradio', { name })
+  const ink = () => page.locator('main').evaluate(node => getComputedStyle(node).color)
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto(manual + 'approved-skills.html')
+  assert.equal(await appearance.getAttribute('aria-label'), 'Appearance: System')
+  assert.equal(await ink(), 'rgb(244, 232, 210)')
+  await checkArt(page, '.illustration img', [0xf4e8d2, 0xf18c76, 0x211f19])
+  await appearance.press('Enter')
+  assert.equal(await option('System').getAttribute('aria-checked'), 'true')
+  for (const item of await page.getByRole('menuitemradio').all()) {
+    const box = await item.boundingBox()
+    assert(box.width >= 44 && box.height >= 44)
+    assert(await item.evaluate(button => {
+      const range = document.createRange()
+      range.selectNodeContents(button.lastChild)
+      return range.getClientRects().length === 1
+    }), 'Appearance labels should fit on one line')
+  }
+  await checkLayout(page)
+  await page.keyboard.press('ArrowDown')
+  await page.keyboard.press('Enter')
+  assert(await appearance.evaluate(node => node === document.activeElement))
+  assert.equal(await ink(), 'rgb(33, 31, 25)')
+  await checkArt(page, '.brand img', [0x4b5928])
+  await checkArt(page, '.illustration img', [0x211f19, 0xa23927, 0xfff6e6])
+  await page.emulateMedia({ colorScheme: 'light' })
+  await appearance.press('ArrowUp')
+  assert(await option('Dark').evaluate(node => node === document.activeElement))
+  await page.keyboard.press('Escape')
+  assert.equal(await appearance.getAttribute('aria-expanded'), 'false')
+  await appearance.click()
+  await option('Dark').click()
+  assert.equal(await appearance.getAttribute('aria-label'), 'Appearance: Dark')
+  await checkArt(page, '.brand img', [0xbbc98b])
+  await checkArt(page, '.illustration img', [0xf4e8d2, 0xf18c76])
+  await page.reload()
+  assert.equal(await ink(), 'rgb(244, 232, 210)')
+  await page.emulateMedia({ media: 'print' })
+  assert.equal(await appearance.isVisible(), false)
+  assert.equal(await ink(), 'rgb(0, 0, 0)')
+  await checkArt(page, '.illustration img', [0x211f19, 0xa23927])
+  await page.emulateMedia({ media: 'screen' })
+  await page.goto(manual + 'approved-campaign.html')
+  await checkArt(page, '.cell-art img', [0xf4e8d2])
   const cdp = await context.newCDPSession(page)
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 })
   await page.addInitScript(observeSearch)
@@ -67,6 +131,7 @@ async function check(browser, viewport) {
   const target = page.locator('main :target')
   for (const edition of ['', 'approved.html']) {
     await page.goto(manual + edition)
+    assert.equal(await appearance.getAttribute('aria-label'), 'Appearance: Dark')
     assert.equal(page.url(), manual + edition)
     await query.pressSequentially('knight')
     const stats = await page.evaluate(() => window.searchStats)

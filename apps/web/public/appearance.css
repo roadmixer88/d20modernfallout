@@ -1,0 +1,52 @@
+appearance-picker {
+  display: block;
+  position: relative;
+  justify-self: end;
+  font: bold .925rem/1.4 "Courier New", Courier, monospace;
+}
+appearance-picker button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent, var(--olive));
+  font: inherit;
+  cursor: pointer;
+}
+appearance-picker svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.9;
+}
+appearance-picker button:is(:hover, [aria-expanded="true"]) { color: var(--pencil); }
+#appearance-menu {
+  position: absolute;
+  width: max-content;
+  white-space: nowrap;
+  z-index: 2;
+  right: 0;
+  top: calc(100% + .25rem);
+  padding: .375rem;
+  border: 3px double var(--accent, var(--olive));
+  background: var(--paper);
+}
+#appearance-menu button {
+  width: 100%;
+  justify-content: start;
+  padding-inline: .5rem;
+  gap: .65rem;
+}
+#appearance-menu button::after { content: ""; width: 1em; margin-left: auto; }
+#appearance-menu [aria-checked="true"]::after { content: "✓" / ""; }
+#appearance-menu button:focus-visible { outline-offset: -2px; }
+@media print {
+  appearance-picker { display: none; }
+}

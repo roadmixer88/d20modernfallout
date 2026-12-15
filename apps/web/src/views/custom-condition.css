@@ -42,7 +42,7 @@
   font-weight: 400;
   width: 100%;
 }
-.custom-condition [aria-invalid] { border-color: var(--accent); }
+.custom-condition [aria-invalid="true"] { border-color: var(--pencil); }
 .custom-condition fieldset {
   min-width: 0;
   margin: 0 0 .75rem;

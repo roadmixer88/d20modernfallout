@@ -1,5 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from 'react'
 import { CharacterHeader } from '../components/character-header.jsx'
+import { SheetBrand } from '../components/sheet-brand.jsx'
 import { RosterControls } from '../components/roster-controls.jsx'
 import { RollHistory } from '../components/rolls.jsx'
 import { maximumHpChange } from '../../../../packages/rules/character-totals.js'
@@ -117,6 +118,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
   }
 
   if (creating && !View) return <main className="sheet">
+    <SheetBrand />
     <PendingScreen name="creation" setScreens={setScreens} onCancel={cancelCreation} />
   </main>
 

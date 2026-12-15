@@ -1,6 +1,7 @@
 import React from 'react'
 import { Disclosure } from './disclosure.jsx'
 import { EditField } from './edit-field.jsx'
+import { SheetBrand } from './sheet-brand.jsx'
 
 export function CharacterHeader({ character, onNavigate, onEdit }) {
   const { name, player, level, classes, occupation, occupationOptions, appearance } = character
@@ -9,10 +10,7 @@ export function CharacterHeader({ character, onNavigate, onEdit }) {
   return (
     <header className="character-header">
       <div className="identity">
-        <div className="sheet-brand">
-          <p className="brand">d20 Modern Fallout</p>
-          <a className="manual-link" href="/compendium/" target="_blank" rel="noopener">Rules compendium ↗</a>
-        </div>
+        <SheetBrand showManual />
         <h1>{name}</h1>
         {character.created
           ? <p className="sample-label">{[character.species, character.background, character.origin].filter(Boolean).join(' · ')}</p>

@@ -19,6 +19,8 @@ beforeAll(async () => {
     mkdirSync(join(dir, 'compendium/art'), { recursive: true })
   }
   writeFileSync(join(dist, 'index.html'), sheet)
+  writeFileSync(join(dist, 'appearance.js'), 'picker')
+  writeFileSync(join(dist, 'appearance.css'), 'picker {}')
   writeFileSync(join(dist, 'assets/skills-BKzBuI-p.js'), 'current')
   writeFileSync(join(dist, 'assets/style-Ccm5RSNm.css'), 'body {}')
   writeFileSync(join(dist, 'compendium/index.html'), 'manual')
@@ -64,6 +66,8 @@ test('sheet and manual revalidate on the same origin and preserve the manual que
   for (const [path, type, content] of [
     ['/', 'text/html', sheet],
     ['/index.html', 'text/html', sheet],
+    ['/appearance.js', 'javascript', 'picker'],
+    ['/appearance.css', 'text/css', 'picker {}'],
     ['/compendium/?q=strong', 'text/html', 'manual'],
     ['/compendium/approved-prestige.html', 'text/html', 'chapter'],
     ['/compendium/manual.js', 'javascript', 'search'],

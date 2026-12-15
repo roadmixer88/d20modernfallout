@@ -1,7 +1,7 @@
 .exchange-slot {
   display: flex; align-items: center; justify-content: space-between; gap: .5rem;
   padding: .8rem; border: 1px solid var(--border); border-radius: .45rem;
-  background: #181b14; overflow-wrap: anywhere;
+  background: var(--paper); overflow-wrap: anywhere;
 }
 .exchange-slot strong { color: var(--accent); }
 .exchange-slot p { margin: .35rem 0; }

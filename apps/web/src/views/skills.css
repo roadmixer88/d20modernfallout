@@ -16,7 +16,7 @@
   gap: .25rem .5rem;
   border-radius: .3rem;
 }
-.skill-row > details[open] > summary, .skill-row > details > summary:hover { background: #181b14; }
+.skill-row > details[open] > summary, .skill-row > details > summary:hover { background: var(--paper); }
 .skill-row:has(> .favorite-skill) > details > summary { margin-left: 2.85rem; }
 .skill-row:has(> .roll-button) > details > summary { margin-right: 3.85rem; }
 .skill-row > button { position: absolute; top: .2rem; }

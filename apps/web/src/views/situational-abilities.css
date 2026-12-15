@@ -1,7 +1,7 @@
 .situational {
   margin-block: .65rem 1rem;
   padding: .55rem .8rem;
-  background: #181b14;
+  background: var(--paper);
   border: 1px solid var(--border);
   border-radius: .45rem;
   overflow-wrap: anywhere;
@@ -19,7 +19,7 @@
 .roll-actions [role=status] { font-size: .9rem; }
 .situational p { margin: .15rem 0; }
 .ability-active, .ability-clock { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
-.ability-active { border-left: .2rem solid #c1d58a; padding: .35rem .6rem; margin-top: .5rem; }
+.ability-active { border-left: .2rem solid var(--accent); padding: .35rem .6rem; margin-top: .5rem; }
 .ability-active > div { flex: 1 1 14rem; min-width: 0; }
 .ability-clock:not(:empty), .situational [role=status]:not(:empty) { margin-top: .65rem; }
-.situational strong, .situational summary { color: #ebd69c; }
+.situational strong, .situational summary { color: var(--accent); }

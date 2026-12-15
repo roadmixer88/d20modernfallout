@@ -249,6 +249,8 @@ function layout(book, page, content, home, alternate) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(page?.title ?? 'Contents')} · Field Manual 2277</title>
 <link rel="icon" href="art/badge.svg">
+<script src="../appearance.js"></script>
+<link rel="stylesheet" href="../appearance.css">
 <link rel="stylesheet" href="manual.css">
 <script defer src="manual.js"></script>
 </head>
@@ -259,6 +261,7 @@ function layout(book, page, content, home, alternate) {
   <span class="imprint">d20 Modern / Fallout</span>
   <a class="sheet-link" href="../">Character sheet</a>
   <a class="campaign-switch" role="switch" aria-checked="${home === 'approved.html'}" href="${page?.alternate ?? alternate}">Fallout only</a>
+  <appearance-picker></appearance-picker>
 </header>
 <div class="layout">
   ${navigation(book, page)}

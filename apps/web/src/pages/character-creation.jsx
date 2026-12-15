@@ -2,6 +2,7 @@ import React, { useLayoutEffect, useRef, useState } from 'react'
 import { livingAnatomyGrant } from '../../../../packages/rules/passives.js'
 import { startingBackgrounds } from '../../../../packages/compendium/character-creation.js'
 import { SpeciesPicker } from './species-picker.jsx'
+import { SheetBrand } from '../components/sheet-brand.jsx'
 import { BackgroundPicker, backgroundSummary } from './background-picker.jsx'
 import { speciesStats } from '../species-change.js'
 import { ABILITY_KEYS, POINT_BUY_BUDGET, POINT_BUY_COSTS, pointBuyTotal } from '../../../../packages/rules/character-creation.js'
@@ -103,7 +104,7 @@ export function CharacterCreation({ onCancel, onCreate }) {
   }
 
   return <main className="sheet creation">
-    <p className="brand">d20 Modern Fallout</p>
+    <SheetBrand />
     <h1>Create a character</h1>
     <ol className="creation-steps" aria-label="Creation steps">
       {steps.map((label, index) => <li key={label} aria-current={step === index ? 'step' : undefined}>

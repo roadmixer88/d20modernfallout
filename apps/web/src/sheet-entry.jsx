@@ -1,5 +1,6 @@
 import React from 'react'
 import { CharacterSheet } from './pages/character-sheet.jsx'
+import { SheetBrand } from './components/sheet-brand.jsx'
 
 export function SheetEntry() {
   if (window.isSecureContext && typeof window.crypto?.randomUUID === 'function') {
@@ -7,7 +8,7 @@ export function SheetEntry() {
   }
 
   return <main className="sheet">
-    <p className="brand">d20 Modern Fallout</p>
+    <SheetBrand />
     <h1>{window.isSecureContext ? 'Update your browser' : 'Open the sheet over HTTPS'}</h1>
     <p>{window.isSecureContext
       ? 'This browser cannot generate the IDs needed for new characters, notes and inventory items.'
