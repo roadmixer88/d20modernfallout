@@ -11,6 +11,55 @@ const actor = { ...sampleCharacter, id: 'hero', created: true, actionPoints: 2 }
 const button = (root, name) => [...root.querySelectorAll('button')].find(b => b.textContent === name)
 const roll = root => click(root.querySelector('[aria-label="Roll Dexterity"]'))
 
+test('turn choices follow the active sheet while roll history stays with each character', () => {
+  saveCharacter(localStorage, { ...actor, id: 'other' })
+  saveCharacter(localStorage, actor)
+  const root = sheet()
+  const speed = () => root.querySelector('.attack-options select')
+  const hero = root.querySelector('.creation-entry select')
+  const labels = () => [...root.querySelectorAll('.roll-entry .roll-label')].map(node => node.textContent)
+  roll(root)
+  changeValue(speed(), 'Street')
+  click(button(root, 'Combat'))
+  expect(speed().value).toBe('Street')
+  changeValue(hero, 'other')
+  expect(speed().value).toBe('')
+  expect(labels()).toEqual([])
+  click(root.querySelector('[aria-label="Roll Strength"]'))
+  changeValue(speed(), 'Highway')
+  click(button(root, 'Next round'))
+  expect(speed().value).toBe('')
+  changeValue(hero, 'hero')
+  expect(speed().value).toBe('')
+  expect(labels()).toEqual(['Dexterity'])
+  changeValue(hero, 'other')
+  expect(labels()).toEqual(['Strength'])
+  render(<CharacterSheet key="reload" />)
+  expect(labels()).toEqual([])
+})
+
+test('a failed cross-character save keeps both participants in the session without changing stored data', () => {
+  saveCharacter(localStorage, { ...actor, id: 'officer', name: 'Sky', classes: [{ name: 'Field Officer', levels: 10 }] })
+  saveCharacter(localStorage, actor)
+  const storage = {
+    getItem: key => localStorage.getItem(key),
+    setItem: vi.fn(() => { throw new Error('Quota exceeded') }),
+  }
+  const root = render(<CharacterSheet storage={storage} />)
+  const hero = root.querySelector('.creation-entry select')
+  const points = () => root.querySelector('#edit-actionPoints').value
+  roll(root)
+  click(button(root, 'Action Trust · Sky'))
+  expect(storage.setItem).toHaveBeenCalledOnce()
+  expect(root.querySelector('.roll-actions').textContent).toMatch(/session/i)
+  changeValue(hero, 'officer')
+  expect(points()).toBe('1')
+  changeValue(hero, 'hero')
+  expect(points()).toBe('2')
+  expect(button(root, 'Action Trust · Sky').disabled).toBe(true)
+  expect(savedCharacters(localStorage).map(row => row.actionPoints)).toEqual([2, 2])
+})
+
 test('Action Trust spends from the saved officer, while normal AP are spent and reset on the active hero', () => {
   saveCharacter(localStorage, { ...actor, id: 'officer', name: 'Sky', classes: [{ name: 'Field Officer', levels: 10 }] })
   saveCharacter(localStorage, actor)
