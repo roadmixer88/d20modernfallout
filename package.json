@@ -16,7 +16,8 @@
     "start": "node apps/api/server.js --web",
     "start:api": "node apps/api/server.js",
     "validate:equipment": "node scripts/validate-equipment.js",
-    "test": "vitest run"
+    "test": "vitest run",
+    "verify": "npm run build && node scripts/check-web-startup.js && node scripts/check-web-projection.js && npm test -- --maxWorkers=4"
   },
   "dependencies": {
     "react": "^19.2.0",
