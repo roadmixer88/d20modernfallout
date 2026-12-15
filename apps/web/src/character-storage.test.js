@@ -36,11 +36,23 @@ test.each([
 })
 
 test.each(['{', 'null', '[]', '{"inventory":"broken"}', '{"inventory":[null]}',
+  '{"notebook":[{"id":"x","title":"A","body":{}}]}', '{"notebook":[{"id":"x","title":2,"body":"B"}]}',
+  '{"skillModifiers":{"search":[{"source":"Fog","amount":-1},{"source":"Rain","amount":"bad"}]}}',
+  '{"skillModifiers":{"search":{}}}', '{"skillModifiers":[]}', '{"progression":{"rankCaps":null}}',
+  '{"progression":{"rankCaps":{"class":4,"crossClass":"2"}}}',
   '{"progression":[]}', '{"progression":{"level":7}}'])('preserves an unsafe sample save %s', raw => {
   const storage = memory(sampleKey, raw)
   expect(saveCharacter(storage, loadCharacter(storage))).toMatch(/session/i)
   expect(storage.setItem).not.toHaveBeenCalled()
   expect(storage.getItem(sampleKey)).toBe(raw)
+})
+
+test('created characters require usable rank caps and allow fractional cross-class caps', () => {
+  const valid = { ...hero, rankCaps: { class: 7, crossClass: 3.5 } }
+  for (const rankCaps of [undefined, null, {}, { class: 7, crossClass: -1 }, { class: '7', crossClass: 3.5 }]) {
+    const storage = memory(rosterKey, JSON.stringify({ characters: [{ ...ally, rankCaps }, valid] }))
+    expect(savedCharacters(storage).map(row => row.id)).toEqual([hero.id])
+  }
 })
 
 test.each([{ xp: 3200 }, { level: 3, xp: 4000 }])('round-trips base sample progression %j', progression => {
@@ -78,6 +90,8 @@ test('a failed read or quota error keeps the original roster intact', () => {
 test('an absent key accepts new characters and subsequent updates to both participants', () => {
   const storage = memory(rosterKey, null)
   expect(saveCharacter(storage, hero)).toBe('Saved.')
+  // Without version tracking, a missing ally could have been deleted elsewhere.
+  expect(saveCharacter(storage, hero, [ally])).toMatch(/another tab/i)
   expect(saveCharacter(storage, ally)).toBe('Saved.')
   expect(saveCharacter(storage, { ...hero, hp: 9 }, [{ ...ally, hp: 10 }])).toBe('Saved.')
   expect(loadCharacter(storage).id).toBe(hero.id)

@@ -62,6 +62,22 @@ test('another tab editing the sample prevents a stale sample write', () => {
   expect(localStorage.getItem(sampleKey)).toBe(newer)
 })
 
+test.each([
+  ['note body', { notebook: [{ id: 'n', title: 'Plan', body: { text: 'Save me' } }] }],
+  ['skill modifiers', { skillModifiers: { search: [{ source: 'Fog', amount: -1 }, null] } }],
+  ['rank caps', { rankCaps: null }],
+])('damage to %s cannot break Skills or be overwritten by a sibling edit', (_, damage) => {
+  save({ ...first, ...damage }, second)
+  const raw = localStorage.getItem(rosterKey)
+  const page = render(<CharacterSheet />)
+  expect(page.querySelector('.creation-entry').textContent).toMatch(/session only/i)
+  expect(page.querySelector('h1').textContent).toBe(second.name)
+  expect(editHp(page, 7)).toMatch(/session only/i)
+  changeValue(page.querySelector('#section'), 'skills')
+  expect(page.querySelector('#skill-search')).toBeTruthy()
+  expect(localStorage.getItem(rosterKey)).toBe(raw)
+})
+
 function openRoster(storage = localStorage) {
   let current
   function Probe() {
@@ -94,6 +110,44 @@ function failFirstWrite() {
     setItem: vi.fn((...args) => localStorage.setItem(...args)).mockImplementationOnce(() => { throw Error('quota') }),
   }
 }
+
+test.each([null, 'first', 'second', 'third'])('saves never-stored allies in one write (retry from %s)', retryId => {
+  save(first)
+  const storage = failFirstWrite()
+  const quota = () => { throw Error('quota') }
+  storage.setItem.mockImplementationOnce(quota)
+  if (retryId) storage.setItem.mockImplementationOnce(quota)
+  const read = openRoster(storage)
+  const third = { ...second, id: 'third', name: 'Sam' }
+  act(() => { read().createCharacter(second) })
+  act(() => { read().createCharacter(third) })
+  act(() => { read().switchCharacter(first.id) })
+  const updated = [{ ...first, actionPoints: 0 }, { ...second, hp: 8 }, { ...third, hp: 9 }]
+  if (retryId) {
+    act(() => { expect(read().persist(updated[0], updated.slice(1))).toMatch(/unavailable/i) })
+    expect(saved()).toEqual([first])
+    act(() => { read().switchCharacter(retryId) })
+  }
+  storage.setItem.mockClear()
+  act(() => {
+    const status = retryId ? read().persist({ ...read().character, name: 'Renamed' })
+      : read().persist(updated[0], updated.slice(1))
+    expect(status).toBe('Saved.')
+  })
+  expect(storage.setItem).toHaveBeenCalledOnce()
+  expect(saved()).toHaveLength(3)
+  for (const row of updated) expect(saved()).toContainEqual(row.id === retryId ? { ...row, name: 'Renamed' } : row)
+  act(() => { expect(read().removeCharacter()).toBe(true) })
+})
+
+test('a group retry cannot resurrect an ally removed in another tab', () => {
+  save(first, second)
+  const read = openRoster(failFirstWrite())
+  act(() => { read().persist({ ...first, hp: 7 }, [{ ...second, hp: 8 }]) })
+  save(first)
+  act(() => { expect(read().persist(read().character)).toMatch(/another tab/i) })
+  expect(saved()).toEqual([first])
+})
 
 test.each(['quota', 'unavailable', 'conflict'])('unsaved sample survives creation and deletion after %s', mode => {
   const read = openRoster(mode === 'unavailable' ? null : failFirstWrite())

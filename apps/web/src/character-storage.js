@@ -18,14 +18,23 @@ function restoreFavorites(names) {
   return Array.isArray(names) ? [...new Set(names.filter(name => typeof name === 'string' && name.trim()))] : []
 }
 
-function restoreSkillModifiers(saved) {
-  if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return {}
-  return Object.fromEntries(Object.entries(saved).flatMap(([id, entries]) => {
-    if (!Array.isArray(entries)) return []
-    const valid = entries.filter(entry => typeof entry?.source === 'string'
-      && entry.source.trim() && Number.isSafeInteger(entry.amount))
-    return [[id, valid.map(({ source, amount }) => ({ source, amount }))]]
-  }))
+function validSkillModifiers(saved) {
+  return saved && typeof saved === 'object' && !Array.isArray(saved)
+    && Object.values(saved).every(entries => Array.isArray(entries)
+      && entries.every(entry => typeof entry?.source === 'string'
+        && entry.source.trim() && Number.isSafeInteger(entry.amount)))
+}
+
+function validNotebook(entries) {
+  const restored = restoreNotebook(entries)
+  // Older notes may omit fields. A supplied value must survive restoration.
+  return restored && restored.length === entries.length && restored.every((note, i) =>
+    Object.keys(note).every(key => entries[i][key] === undefined || entries[i][key] === note[key]))
+}
+
+function validRankCaps(caps) {
+  return Number.isSafeInteger(caps?.class) && caps.class >= 0
+    && Number.isFinite(caps.crossClass) && caps.crossClass >= 0
 }
 
 export function browserStorage() {
@@ -71,7 +80,9 @@ function validRows(saved) {
     && rows('conditions', condition => condition && typeof condition === 'object' &&
       (condition.kind !== 'custom' && condition.effects == null ||
         Array.isArray(condition.effects) && condition.effects.every(effect => effect && typeof effect === 'object')))
-    && (saved.notebook === undefined || Array.isArray(saved.notebook) && restoreNotebook(saved.notebook).length === saved.notebook.length)
+    && (saved.notebook === undefined || validNotebook(saved.notebook))
+    && (saved.skillModifiers === undefined || validSkillModifiers(saved.skillModifiers))
+    && (saved.rankCaps === undefined || validRankCaps(saved.rankCaps))
     && rows('favoriteSkills', name => typeof name === 'string')
     && rows('inventory', item => item && prepareInventoryRow(item).row)
 }
@@ -79,7 +90,7 @@ function validRows(saved) {
 function validCharacter(record) {
   return record?.created === true && typeof record.id === 'string' && record.id.trim()
     && typeof record.name === 'string' && record.name.trim()
-    && sheetLists.every(key => Array.isArray(record[key])) && validRows(record)
+    && record.rankCaps !== undefined && sheetLists.every(key => Array.isArray(record[key])) && validRows(record)
 }
 
 function normalizeOrigin(character) {
@@ -232,7 +243,7 @@ function restoreCreatedCharacter(created) {
   return { ...restorePassives(created), inventory, carriedWeight: carriedWeight(inventory),
     notebook: restoreNotebook(created.notebook),
     favoriteSkills: restoreFavorites(created.favoriteSkills),
-    skillModifiers: restoreSkillModifiers(created.skillModifiers) }
+    skillModifiers: created.skillModifiers ?? {} }
 }
 
 export function loadCharacter(storage) {
@@ -270,7 +281,7 @@ function loadSample(storage, versions) {
     if (saved?.equipped && typeof saved.equipped === 'object') character.equipped = saved.equipped
     character.favoriteSkills = restoreFavorites(saved?.favoriteSkills)
     character.notebook = restoreNotebook(saved?.notebook)
-    character.skillModifiers = restoreSkillModifiers(saved?.skillModifiers)
+    character.skillModifiers = saved.skillModifiers ?? {}
     for (const key of editableFields) {
       if (typeof saved?.[key] === 'string' || typeof saved?.[key] === 'number') {
         applyCharacterEdit(character, key, String(saved[key]))
@@ -295,17 +306,19 @@ export function saveCharacter(storage, character, others = [], blocked = {}, ver
     if (character.created) {
       const { saved, characters: roster, unsafe } = readRoster(storage)
       if (blocked.roster || unsafe || !validCharacter(character) || others.some(ally => !validCharacter(ally))) return unsafeSave
-      const index = roster.findIndex(record => record.id === character.id)
-      if (changed(versions, character.id, roster[index])) return conflict
-      if (index === -1) roster.push(character)
-      else roster[index] = character
-      for (const ally of others) {
-        const position = roster.findIndex(record => record.id === ally.id)
-        if (position === -1 || ally.id === character.id || changed(versions, ally.id, roster[position])) return conflict
-        roster[position] = ally
+      const changes = [character, ...others]
+      if (new Set(changes.map(member => member.id)).size !== changes.length) return conflict
+      for (const member of changes) {
+        const index = roster.findIndex(record => record.id === member.id)
+        // A previously saved member missing from storage is a deletion. A new
+        // ally whose creation failed has neither a stored row nor a version.
+        if (changed(versions, member.id, roster[index])) return conflict
+        if (index !== -1) roster[index] = member
+        else if (member === character || versions) roster.push(member)
+        else return conflict
       }
       storage.setItem(createdKey, JSON.stringify({ ...saved, activeId: character.id, characters: roster }))
-      for (const member of [character, ...others]) versions?.set(member.id, JSON.stringify(member))
+      for (const member of changes) versions?.set(member.id, JSON.stringify(member))
       return 'Saved.'
     }
     if (blocked.sample) return unsafeSave
