@@ -18,7 +18,7 @@ const row = (character, name) => characterSkills(character).find(skill => skill.
 const totals = (character, name) => skillTotals(character, row(character, name))
 
 test('creation preview, rolled checks and saved totals agree without changing required ranks (Core PDF pp. 30, 80, 86, 89)', () => {
-  const draft = { ...initialDraft, className: 'Dedicated', background: 'Wastelander',
+  const draft = { ...initialDraft, name: 'Ash', className: 'Dedicated', background: 'Wastelander',
     talent: 'Healing Knack', featOne: 'Alertness', featTwo: 'Medical Expert',
     method: 'rolled', rolled: { STR: 12, DEX: 12, CON: 12, INT: 12, WIS: 12, CHA: 12 },
     ranks: { 'core.skill.treat-injury': 3 } }
@@ -39,7 +39,7 @@ test('creation preview, rolled checks and saved totals agree without changing re
 })
 
 test('level-up awards apply to untrained skills once, without writing new manual bonuses', () => {
-  const draft = { ...initialDraft, className: 'Strong', background: 'Wastelander', talent: 'Extreme Effort',
+  const draft = { ...initialDraft, name: 'Ash', className: 'Strong', background: 'Wastelander', talent: 'Extreme Effort',
     buy: { STR: 14, DEX: 14, CON: 14, INT: 14, WIS: 12, CHA: 10 } }
   const hero = buildCharacter(draft, creationContext(draft))
   const advance = (character, xp, picks) => levelUp({ ...character, xp }, progressionCatalog(character),

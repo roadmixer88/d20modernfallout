@@ -42,7 +42,7 @@ test('Dodger and Tough Hide each apply once on a loaded sheet, retaining named a
 })
 
 test('a created character receives Dodger and Big Bully at the sheet entry point (Fallout pp. 17, 21)', () => {
-  const draft = { ...strong, featOne: 'Dodger' }
+  const draft = { ...strong, name: 'Ash', featOne: 'Dodger' }
   const hero = created(draft)
   expect(defense(hero)[1]).toBe(defense(created(strong))[1] + 2)
   expect(defense(hero)[1]).toBe(creationContext(draft).stats.defense)

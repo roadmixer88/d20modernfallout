@@ -125,7 +125,7 @@ test('automatic confirmation satisfies Heavy Handed and damage multipliers combi
 })
 
 test('a saved hero can threaten from Overview, then roll damage and spend Streetfighting on Combat', async () => {
-  const draft = { ...initialDraft, className: 'Strong', talent: 'Melee Smash', background: 'Wastelander',
+  const draft = { ...initialDraft, name: 'Ash', className: 'Strong', talent: 'Melee Smash', background: 'Wastelander',
     featOne: 'Brawl', buy: { STR: 15, DEX: 15, CON: 14, INT: 10, WIS: 12, CHA: 10 } }
   const actor = buildCharacter(draft, creationContext(draft))
   actor.feats.push({ name: 'Slayer' }, { name: 'Streetfighting' })

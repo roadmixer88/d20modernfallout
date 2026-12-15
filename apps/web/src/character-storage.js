@@ -1,10 +1,11 @@
 import { livingAnatomyRanks, restorePassives } from '../../../packages/rules/passives.js'
 import { sampleCharacter } from './sample.js'
 import { restoreNotebook } from './notebook.js'
-import { carriedWeight, refreshCatalogGear, restoreInventory } from './character-inventory.js'
+import { carriedWeight, prepareInventoryRow, refreshCatalogGear, restoreInventory } from './character-inventory.js'
 
 const storageKey = 'd20-modern-fallout-rowan-v1'
 const createdKey = 'd20-modern-fallout-created-v1'
+export const unsafeSave = 'Session only. Could not read saved characters safely. Check browser storage before reloading.'
 const editableFields = ['name', 'player', 'occupation', 'appearance', 'hp', 'actionPoints', 'notes']
 const progressionFields = ['classBonuses', 'level', 'effectiveLevel', 'xp', 'abilities', 'classes', 'play', 'saves', 'combat',
   'rankCaps', 'skills', 'feats', 'talents', 'specialAbilities', 'advancementHistory', 'languages',
@@ -54,9 +55,28 @@ export function applyCharacterEdit(character, key, rawValue) {
   return ''
 }
 
+const namedLists = ['abilities', 'classes', 'skills', 'feats', 'talents', 'specialAbilities', 'attacks', 'armor', 'languages']
+const tableLists = ['play', 'saves', 'combat']
+const sheetLists = ['abilities', 'classes', 'skills', 'attacks', 'inventory', 'languages', 'allegiances', ...tableLists]
+
+function validRows(saved) {
+  const rows = (key, valid) => saved[key] === undefined || Array.isArray(saved[key]) && saved[key].every(valid)
+  const details = value => value == null || Array.isArray(value) && value.every(Array.isArray)
+  return namedLists.every(key => rows(key, item => typeof item?.name === 'string' && item.name.trim() && details(item.details)))
+    && tableLists.every(key => rows(key, row => Array.isArray(row) && typeof row[0] === 'string' && details(row[2])))
+    && rows('abilities', ability => typeof ability.key === 'string')
+    && rows('conditions', condition => condition && typeof condition === 'object' &&
+      (condition.kind !== 'custom' && condition.effects == null ||
+        Array.isArray(condition.effects) && condition.effects.every(effect => effect && typeof effect === 'object')))
+    && (saved.notebook === undefined || Array.isArray(saved.notebook) && restoreNotebook(saved.notebook).length === saved.notebook.length)
+    && rows('favoriteSkills', name => typeof name === 'string')
+    && rows('inventory', item => item && prepareInventoryRow(item).row)
+}
+
 function validCharacter(record) {
-  return record?.created === true && typeof record.id === 'string' && Array.isArray(record.abilities)
-    && Array.isArray(record.classes) && Array.isArray(record.inventory)
+  return record?.created === true && typeof record.id === 'string' && record.id.trim()
+    && typeof record.name === 'string' && record.name.trim()
+    && sheetLists.every(key => Array.isArray(record[key])) && validRows(record)
 }
 
 function normalizeOrigin(character) {
@@ -66,21 +86,51 @@ function normalizeOrigin(character) {
   return character
 }
 
-function createdSave(storage) {
+// A missing key is safe to initialize. Any other unreadable value must survive
+// the next write, even when we can display some of its characters.
+function readRoster(storage) {
   try {
-    const save = JSON.parse(storage?.getItem(createdKey) ?? 'null')
-    const characters = Array.isArray(save?.characters) ? save.characters.filter(validCharacter).map(normalizeOrigin) : []
-    return { activeId: save?.activeId, characters }
+    const raw = storage?.getItem(createdKey)
+    if (raw == null) return { characters: [] }
+    const saved = JSON.parse(raw)
+    if (!Array.isArray(saved?.characters)) return { characters: [], unsafe: true }
+    const ids = new Set()
+    const characters = saved.characters.filter(record => {
+      if (!validCharacter(record) || ids.has(record.id)) return false
+      ids.add(record.id)
+      return true
+    })
+    return { saved, characters, unsafe: characters.length !== saved.characters.length }
   } catch {
-    return { characters: [] }
+    return { characters: [], unsafe: true }
   }
 }
 
-export function savedCharacters(storage) {
-  return createdSave(storage).characters.map(restoreCreatedCharacter)
+function validProgression(progress) {
+  if (!progress || typeof progress !== 'object' || Array.isArray(progress) || !validRows(progress)) return false
+  if (progress.xp != null && (!Number.isSafeInteger(progress.xp) || progress.xp < 0)) return false
+  if (progress.level === undefined || progress.level === sampleCharacter.level) return true
+  return Number.isSafeInteger(progress.level) && progress.level > sampleCharacter.level &&
+    ['abilities', 'classes', 'play', 'saves', 'combat', 'skills', 'feats', 'talents', 'specialAbilities',
+      'advancementHistory'].every(key => Array.isArray(progress[key]))
 }
 
-export function removeSavedCharacter(storage, id, roster) {
+function readSample(storage) {
+  const raw = storage?.getItem(storageKey)
+  if (raw == null) return {}
+  const saved = JSON.parse(raw)
+  if (!saved || typeof saved !== 'object' || Array.isArray(saved) || !validRows(saved) ||
+    ('progression' in saved && !validProgression(saved.progression))) {
+    throw new Error('Invalid sample save')
+  }
+  return saved
+}
+
+export function savedCharacters(storage) {
+  return readRoster(storage).characters.map(restoreCreatedCharacter)
+}
+
+export function removeSavedCharacter(storage, id, roster, blocked = {}) {
   const index = roster.findIndex(record => record.created && record.id === id)
   const conflict = { error: 'The saved roster changed. Reload the sheet and check the selected character before removing it.' }
   if (index < 0 || roster.some((record, i) => i !== index && record.id === id)) return conflict
@@ -89,32 +139,36 @@ export function removeSavedCharacter(storage, id, roster) {
   if (storage) {
     try {
       // Read the latest records so deleting one sheet cannot overwrite changes to another.
-      const saved = JSON.parse(storage.getItem(createdKey) ?? 'null')
-      if (!Array.isArray(saved?.characters) || saved.characters.length !== roster.length ||
-        saved.characters.some((record, i) => !validCharacter(record) || record.id !== roster[i].id)) return conflict
+      const { saved, unsafe } = readRoster(storage)
+      if (blocked.roster || unsafe) return { error: 'Could not remove the character. ' + unsafeSave }
+      if (!saved || saved.characters.length !== roster.length ||
+        saved.characters.some((record, i) => record.id !== roster[i].id)) return conflict
       saved.characters.splice(index, 1)
       saved.activeId = saved.characters[nextIndex]?.id ?? null
-      remaining = saved.characters.map(normalizeOrigin).map(restoreCreatedCharacter)
+      remaining = saved.characters.map(restoreCreatedCharacter)
       storage.setItem(createdKey, JSON.stringify(saved))
     } catch {
       return { error: 'Could not remove the character. Check browser storage and try again.' }
     }
   }
-  return { roster: remaining, character: remaining[nextIndex] ?? loadSample(storage) }
+  if (!remaining.length) return { roster: [], ...loadSample(storage) }
+  return { roster: remaining, character: remaining[nextIndex], blocked: {} }
 }
 
 // Apply only catalog changes to the latest stored rows. Saving each roster
 // member through saveCharacter would also switch the active character.
-export function refreshStoredGear(storage, profiles) {
+export function refreshStoredGear(storage, profiles, blocked = {}) {
   const refresh = record => Array.isArray(record?.inventory) && record.inventory.every(row => row?.name)
     ? refreshCatalogGear(record, profiles) : record
   try {
     if (!storage) return 'Equipment updated for this session only.'
-    const sample = JSON.parse(storage.getItem(storageKey) ?? 'null')
+    if (blocked.sample || blocked.roster) return unsafeSave
+    const sample = readSample(storage)
+    const { saved: roster, unsafe } = readRoster(storage)
+    if (unsafe) return unsafeSave
     const updated = refresh(sample)
     if (updated !== sample) storage.setItem(storageKey, JSON.stringify({ ...sample, inventory: updated.inventory }))
-    const roster = JSON.parse(storage.getItem(createdKey) ?? 'null')
-    if (!Array.isArray(roster?.characters)) return
+    if (!roster) return
     const characters = roster.characters.map(refresh)
     if (characters.some((record, i) => record !== roster.characters[i])) {
       storage.setItem(createdKey, JSON.stringify({ ...roster, characters }))
@@ -125,6 +179,7 @@ export function refreshStoredGear(storage, profiles) {
 }
 
 function restoreCreatedCharacter(created) {
+  normalizeOrigin(created)
   const inventory = restoreInventory(created.inventory, [])
   return { ...restorePassives(created), inventory, carriedWeight: carriedWeight(inventory),
     notebook: restoreNotebook(created.notebook),
@@ -133,22 +188,29 @@ function restoreCreatedCharacter(created) {
 }
 
 export function loadCharacter(storage) {
-  const { activeId, characters } = createdSave(storage)
-  const created = characters.find(record => record.id === activeId) ?? characters[0]
-  return created ? restoreCreatedCharacter(created) : loadSample(storage)
+  return loadSheet(storage).character
+}
+
+export function loadSheet(storage) {
+  const { saved, characters, unsafe } = readRoster(storage)
+  const roster = characters.map(restoreCreatedCharacter)
+  const active = roster.find(record => record.id === saved?.activeId) ?? roster[0]
+  const { character, blocked } = active ? { character: active } : loadSample(storage)
+  // A transient read failure may have left defaults in memory. Do not let a
+  // later successful read authorize replacing that key from this session.
+  return { character, roster, blocked: { ...blocked, roster: unsafe } }
 }
 
 function loadSample(storage) {
   const character = structuredClone(sampleCharacter)
   character.skillModifiers = {}
   let inventory
+  const blocked = {}
   try {
-    const saved = JSON.parse(storage?.getItem(storageKey) ?? 'null')
+    const saved = readSample(storage)
     const progress = saved?.progression
     if (Number.isSafeInteger(progress?.xp) && progress.xp >= 0) character.xp = progress.xp
-    if (Number.isInteger(progress?.level) && progress.level > character.level &&
-      ['abilities', 'classes', 'play', 'saves', 'combat', 'skills', 'feats', 'talents', 'specialAbilities',
-        'advancementHistory'].every(key => Array.isArray(progress[key]))) {
+    if (progress?.level > character.level) {
       for (const key of progressionFields) if (key in progress) character[key] = progress[key]
     }
     inventory = saved?.inventory
@@ -169,31 +231,36 @@ function loadSample(storage) {
       if (typeof score === 'number') applyCharacterEdit(character, `temporary-${key}`, String(score))
     }
   } catch {
-    // Keep the sample usable when storage is unavailable.
+    blocked.sample = true
   }
   character.inventory = restoreInventory(inventory, character.inventory)
   character.carriedWeight = carriedWeight(character.inventory)
   character.skills = livingAnatomyRanks(character)
-  return character
+  return { character, blocked }
 }
 
-export function saveCharacter(storage, character, others = []) {
+export function saveCharacter(storage, character, others = [], blocked = {}) {
   if (!storage) return 'Saved for this session. Browser storage is unavailable.'
   try {
     if (character.created) {
-      const roster = createdSave(storage).characters
+      const { saved, characters: roster, unsafe } = readRoster(storage)
+      if (blocked.roster || unsafe || !validCharacter(character) || others.some(ally => !validCharacter(ally))) return unsafeSave
       const index = roster.findIndex(record => record.id === character.id)
       if (index === -1) roster.push(character)
       else roster[index] = character
       for (const ally of others) {
         const position = roster.findIndex(record => record.id === ally.id)
-        if (position !== -1) roster[position] = ally
+        if (position === -1 || ally.id === character.id) return 'Session only. The saved roster changed. Check browser storage before reloading.'
+        roster[position] = ally
       }
-      storage.setItem(createdKey, JSON.stringify({ activeId: character.id, characters: roster }))
+      storage.setItem(createdKey, JSON.stringify({ ...saved, activeId: character.id, characters: roster }))
       return 'Saved.'
     }
+    if (blocked.sample) return unsafeSave
+    const saved = readSample(storage)
     const fields = Object.fromEntries(editableFields.map(field => [field, character[field]]))
     storage.setItem(storageKey, JSON.stringify({
+      ...saved,
       ...fields,
       notebook: character.notebook,
       progression: Object.fromEntries(progressionFields.map(key => [key, character[key]])),

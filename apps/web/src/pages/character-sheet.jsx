@@ -14,7 +14,7 @@ import { Combat } from '../views/combat.jsx'
 import { Gear } from '../views/gear.jsx'
 import { Overview } from '../views/overview.jsx'
 import { Progression } from '../views/progression.jsx'
-import { applyCharacterEdit, browserStorage, loadCharacter, refreshStoredGear, removeSavedCharacter, saveCharacter, savedCharacters } from '../character-storage.js'
+import { applyCharacterEdit, browserStorage, loadSheet, refreshStoredGear, removeSavedCharacter, saveCharacter, unsafeSave } from '../character-storage.js'
 import { carriedWeight, combineDoses, linkEquipment, prepareInventoryRow, refreshCatalogGear } from '../character-inventory.js'
 import { fetchEquipmentCatalog } from '../equipment-catalog.js'
 import { equipmentLoadout, equipmentSelection } from '../equipment.js'
@@ -40,14 +40,13 @@ const views = {
 }
 
 export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetchEquipmentCatalog } = {}) {
-  const [character, setCharacter] = useState(() => loadCharacter(storage))
+  const [{ character, roster, blocked }, setSession] = useState(() => loadSheet(storage))
   const [location, setLocation] = useState({ section: 'overview' })
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('all')
   const [creating, setCreating] = useState(false)
   const [removing, setRemoving] = useState(false)
-  const [creationStatus, setCreationStatus] = useState('')
-  const [roster, setRoster] = useState(() => savedCharacters(storage))
+  const [creationStatus, setCreationStatus] = useState(blocked.sample || blocked.roster ? unsafeSave : '')
   const [gearNotice, setGearNotice] = useState('')
   const [rolls, setRolls] = useState(() => new Map())
   const rollId = useRef(0)
@@ -69,10 +68,9 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     const updated = refreshCatalogGear(character, profiles, notices)
     const members = roster.map(record => record.id === character.id ? updated : refreshCatalogGear(record, profiles, notices))
     if (updated === character && members.every((member, i) => member === roster[i])) return
-    setCharacter(updated)
-    setRoster(members)
-    const warning = refreshStoredGear(storage, profiles)
-    if (warning) notices.push(warning)
+    setSession({ character: updated, roster: members, blocked })
+    const warning = refreshStoredGear(storage, profiles, blocked)
+    if (warning && warning !== creationStatus) notices.push(warning)
     if (notices.length) setGearNotice(notices.join(' '))
   }, [catalog.status, catalog.items, storage])
 
@@ -91,6 +89,16 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
 
   function navigate(section, target = 'section-heading') {
     setLocation({ section, target })
+  }
+
+  function persist(updated, others = []) {
+    // Most actions report the outcome inline. Clear any older header message.
+    setCreationStatus('')
+    return saveCharacter(storage, updated, others, blocked)
+  }
+
+  function setCharacter(updated) {
+    setSession(previous => ({ ...previous, character: updated }))
   }
 
   function searchFromPreview(value) {
@@ -142,9 +150,9 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     if (result.error) return result.error
     const { updated, others = [] } = result
     if (updated.inventory !== character.inventory) updated.carriedWeight = carriedWeight(updated.inventory)
-    setCharacter(updated)
-    setRoster(previous => previous.map(row => [updated, ...others].find(member => member.id === row.id) ?? row))
-    const status = saveCharacter(storage, updated, others)
+    const members = roster.map(row => [updated, ...others].find(member => member.id === row.id) ?? row)
+    setSession({ character: updated, roster: members, blocked })
+    const status = persist(updated, others)
     return [result.message, status !== 'Saved.' && status].filter(Boolean).join(' ')
   }
 
@@ -172,7 +180,10 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
         updated = { ...updated, abilityUses: { ...updated.abilityUses, 'round:streetfighting': 1 } }
       }
       if (targets.includes('initiative.check')) updated = { ...updated, initiativeCount: result }
-      if (updated !== character) saveProgression(updated)
+      if (updated !== character) {
+        const status = saveProgression(updated)
+        if (status !== 'Saved.') setCreationStatus(status)
+      }
     }
     return result
   }
@@ -206,23 +217,21 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     setCharacter(updated)
     return {
       ok: true,
-      message: saveCharacter(storage, updated),
+      message: persist(updated),
       value: key.startsWith('temporary-') ? updated.temporary[key.slice('temporary-'.length)] : updated[key],
     }
   }
 
   function saveProgression(updated) {
-    const message = saveCharacter(storage, updated)
-    setCharacter(updated)
-    setRoster(previous => previous.map(row => row.id === updated.id ? updated : row))
-    return message
+    setSession({ character: updated, roster: roster.map(row => row.id === updated.id ? updated : row), blocked })
+    return persist(updated)
   }
 
   function saveInventory(inventory, changes = {}) {
     const updated = { ...character, ...changes, inventory, carriedWeight: carriedWeight(inventory),
       equipped: changes.equipped ?? equipmentSelection(character, inventory) }
     setCharacter(updated)
-    const message = saveCharacter(storage, updated)
+    const message = persist(updated)
     return { ok: true, message: message === 'Saved.' ? undefined : message }
   }
 
@@ -236,7 +245,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     }
     const updated = { ...character, conditions, hp, actionPoints }
     setCharacter(updated)
-    const status = saveCharacter(storage, updated)
+    const status = persist(updated)
     return { ok: true, message: status === 'Saved.' ? message : status }
   }
 
@@ -303,7 +312,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
       : [...equipped.weaponIds, id]
     const updated = { ...character, equipped }
     setCharacter(updated)
-    const message = saveCharacter(storage, updated)
+    const message = persist(updated)
     return { ok: true, message: message === 'Saved.' ? undefined : message }
   }
 
@@ -343,33 +352,32 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
       : [...favorites, name]
     const updated = { ...character, favoriteSkills }
     setCharacter(updated)
-    const message = saveCharacter(storage, updated)
+    const message = persist(updated)
     setCreationStatus(message === 'Saved.' ? '' : message)
   }
 
   function saveSkillModifiers(id, entries) {
     const updated = { ...character, skillModifiers: { ...character.skillModifiers, [id]: entries } }
     setCharacter(updated)
-    return saveCharacter(storage, updated)
+    return persist(updated)
   }
 
   function saveNotebook(notebook) {
     const updated = { ...character, notebook, notes: '' }
     setCharacter(updated)
-    return saveCharacter(storage, updated)
+    return persist(updated)
   }
 
   function finishRemoval(confirmed) {
     setRemoving(false)
     if (!confirmed) return
-    const result = removeSavedCharacter(storage, character.id, roster)
+    const result = removeSavedCharacter(storage, character.id, roster, blocked)
     if (result.error) {
       setCreationStatus(result.error)
       return
     }
     noteDrafts.current.delete(character.id)
-    setRoster(result.roster)
-    setCharacter(result.character)
+    setSession(result)
     setRolls(previous => {
       const next = new Map(previous)
       next.delete(character.id)
@@ -378,18 +386,18 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     setQuery('')
     setFilter('all')
     setGearNotice('')
-    setCreationStatus(`Removed ${character.name}. Now showing ${result.character.name}.`)
+    setCreationStatus(`Removed ${character.name}. Now showing ${result.character.name}.` +
+      (result.blocked.sample ? ' ' + unsafeSave : ''))
     navigate('overview')
   }
 
   if (creating) return <CharacterCreation onCancel={() => {
     setCreating(false)
-    setCreationStatus('')
     navigate('overview')
   }} onCreate={created => {
-    setCreationStatus(saveCharacter(storage, created))
-    setRoster(previous => [...previous.map(record => record.id === character.id ? character : record), created])
-    setCharacter(created)
+    setCreationStatus(persist(created))
+    const members = roster.map(record => record.id === character.id ? character : record)
+    setSession({ character: created, roster: [...members, created], blocked })
     setQuery('')
     setFilter('all')
     setCreating(false)
@@ -410,12 +418,12 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
         {roster.length > 1 && <label>Active character <select value={character.id ?? ''} onChange={event => {
           const next = roster.find(record => record.id === event.target.value)
           if (!next) return
-          setRoster(previous => previous.map(record => record.id === character.id ? character : record))
+          const members = roster.map(record => record.id === character.id ? character : record)
+          setSession({ character: next, roster: members, blocked })
           setTurn({})
-          setCharacter(next)
           setQuery('')
           setFilter('all')
-          setCreationStatus(saveCharacter(storage, next))
+          setCreationStatus(persist(next))
           navigate('overview')
         }}>
           {roster.map((record, index) => <option key={record.id} value={record.id}>{rosterLabel(index)}</option>)}

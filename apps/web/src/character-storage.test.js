@@ -1,9 +1,92 @@
-import { expect, test } from 'vitest'
-import { applyCharacterEdit, loadCharacter, saveCharacter, savedCharacters } from './character-storage.js'
+import { expect, test, vi } from 'vitest'
+import { applyCharacterEdit, loadCharacter, refreshStoredGear, removeSavedCharacter, saveCharacter, savedCharacters } from './character-storage.js'
+
+const rosterKey = 'd20-modern-fallout-created-v1'
+const sampleKey = 'd20-modern-fallout-rowan-v1'
+const hero = { ...loadCharacter(), created: true, id: 'one', inventory: [
+  { id: 'coat', name: 'Coat', quantity: 1, stockUnit: 'armor', catalogId: 'homebrew.armor.coat' },
+] }
+const ally = { ...hero, id: 'two' }
+
+function memory(key, raw) {
+  const data = new Map([[key, raw]])
+  return { getItem: name => data.get(name) ?? null, setItem: vi.fn((name, value) => data.set(name, value)) }
+}
+
+test.each([
+  ['broken JSON', '{"characters":'],
+  ['stored null', 'null'],
+  ['missing characters', '{}'],
+  ['mixed roster', JSON.stringify({ characters: [hero, null, ally] })],
+  ['blank name', JSON.stringify({ characters: [hero, { ...ally, name: ' ' }] })],
+  ['invalid feats', JSON.stringify({ characters: [hero, { ...ally, feats: [null] }] })],
+  ['invalid inventory', JSON.stringify({ characters: [hero, { ...ally, inventory: [null] }] })],
+  ['duplicate IDs', JSON.stringify({ characters: [hero, ally, { ...ally, hp: 3 }] })],
+  ['empty ID', JSON.stringify({ characters: [hero, { ...ally, id: ' ' }] })],
+])('%s survives creation, switching, ally changes, catalog refresh and removal', (_, raw) => {
+  const storage = memory(rosterKey, raw)
+  expect(saveCharacter(storage, { ...hero, id: 'new' })).toMatch(/session/i)
+  expect(saveCharacter(storage, ally)).toMatch(/session/i)
+  expect(saveCharacter(storage, hero, [{ ...ally, hp: 7 }])).toMatch(/session/i)
+  const profiles = new Map([['homebrew.armor.coat', { name: 'New coat', stockUnit: 'armor', weightLb: 3 }]])
+  expect(refreshStoredGear(storage, profiles)).toMatch(/session/i)
+  expect(removeSavedCharacter(storage, hero.id, savedCharacters(storage)).error).toBeTruthy()
+  expect(storage.setItem).not.toHaveBeenCalled()
+  expect(storage.getItem(rosterKey)).toBe(raw)
+})
+
+test.each(['{', 'null', '[]', '{"inventory":"broken"}', '{"inventory":[null]}',
+  '{"progression":[]}', '{"progression":{"level":7}}'])('preserves an unsafe sample save %s', raw => {
+  const storage = memory(sampleKey, raw)
+  expect(saveCharacter(storage, loadCharacter(storage))).toMatch(/session/i)
+  expect(storage.setItem).not.toHaveBeenCalled()
+  expect(storage.getItem(sampleKey)).toBe(raw)
+})
+
+test.each([{ xp: 3200 }, { level: 3, xp: 4000 }])('round-trips base sample progression %j', progression => {
+  const storage = memory(sampleKey, JSON.stringify({ progression }))
+  const loaded = loadCharacter(storage)
+  expect(loaded.xp).toBe(progression.xp)
+  expect(saveCharacter(storage, { ...loaded, hp: 15 })).toBe('Saved.')
+  expect(loadCharacter(storage)).toMatchObject({ xp: progression.xp, hp: 15, level: 3 })
+})
+
+test.each([
+  ['abilities', {}], ['classes', {}], ['feats', {}], ['attacks', {}], ['notebook', {}],
+  ['conditions', { kind: 'custom', name: 'Custom', id: '1' }],
+])('skips a damaged %s entry without losing other characters or overwriting the roster', (key, entry) => {
+  const damaged = { ...hero, [key]: [entry] }
+  const raw = JSON.stringify({ activeId: hero.id, characters: [damaged, ally] })
+  const storage = memory(rosterKey, raw)
+  expect(loadCharacter(storage).id).toBe(ally.id)
+  expect(saveCharacter(storage, ally)).toMatch(/session/i)
+  expect(storage.getItem(rosterKey)).toBe(raw)
+})
+
+test('a failed read or quota error keeps the original roster intact', () => {
+  const raw = JSON.stringify({ characters: [hero] })
+  const storage = memory(rosterKey, raw)
+  const fail = () => { throw new Error('unavailable') }
+  expect(saveCharacter({ ...storage, getItem: fail }, hero)).toMatch(/session/i)
+  expect(storage.setItem).not.toHaveBeenCalled()
+  storage.setItem.mockImplementation(fail)
+  expect(saveCharacter(storage, ally)).toMatch(/session/i)
+  expect(storage.setItem).toHaveBeenCalledOnce()
+  expect(storage.getItem(rosterKey)).toBe(raw)
+})
+
+test('an absent key accepts new characters and subsequent updates to both participants', () => {
+  const storage = memory(rosterKey, null)
+  expect(saveCharacter(storage, hero)).toBe('Saved.')
+  expect(saveCharacter(storage, ally)).toBe('Saved.')
+  expect(saveCharacter(storage, { ...hero, hp: 9 }, [{ ...ally, hp: 10 }])).toBe('Saved.')
+  expect(loadCharacter(storage).id).toBe(hero.id)
+  expect(savedCharacters(storage).map(record => record.hp)).toEqual([9, 10])
+})
 
 test('older Human backgrounds and their packages load as Wastelander without rewriting notes', () => {
-  const character = { id: 'old', created: true, species: 'Human', background: 'Outsider', notes: 'An Outsider',
-    startingGear: { packageName: 'Outsider', selections: { water: 'canteen' } }, inventory: [], classes: [], abilities: [] }
+  const character = { ...loadCharacter(), id: 'old', created: true, species: 'Human', background: 'Outsider', notes: 'An Outsider',
+    startingGear: { packageName: 'Outsider', selections: { water: 'canteen' } } }
   let data = JSON.stringify({ activeId: character.id, characters: [character] })
   const storage = { getItem: () => data, setItem: (_, value) => { data = value } }
   const loaded = loadCharacter(storage)

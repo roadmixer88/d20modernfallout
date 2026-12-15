@@ -29,6 +29,50 @@ function save(sheet, id, value) {
   click(control.form.querySelector('[type="submit"]'))
 }
 
+test('a transient failed read cannot replace stored sample data after access recovers', () => {
+  const raw = JSON.stringify({ hp: 7, notes: 'Keep these' })
+  const key = 'd20-modern-fallout-rowan-v1'
+  localStorage.setItem(key, raw)
+  let failed = false
+  const storage = {
+    getItem(name) {
+      if (!failed && name === key) {
+        failed = true
+        throw new Error('temporary failure')
+      }
+      return localStorage.getItem(name)
+    },
+    setItem: vi.fn((name, value) => localStorage.setItem(name, value)),
+  }
+  const sheet = render(<CharacterSheet storage={storage} />)
+  expect(sheet.querySelector('.creation-entry [role=status]').textContent).toMatch(/session only/i)
+  save(sheet, '#edit-hp', '14')
+  expect(sheet.querySelector('#edit-hp').value).toBe('14')
+  expect(sheet.querySelector('#edit-hp').form.textContent).toMatch(/session only/i)
+  click(sheet.querySelector('[aria-label="Roll Initiative"]'))
+  expect(sheet.querySelector('.creation-entry [role=status]').textContent).toMatch(/session only/i)
+  expect(storage.setItem).not.toHaveBeenCalled()
+  expect(localStorage.getItem(key)).toBe(raw)
+})
+
+test('a damaged active member leaves the valid roster usable for the session across switches', () => {
+  const key = 'd20-modern-fallout-created-v1'
+  const incomplete = { id: 'bad', created: true, name: 'Incomplete', abilities: [], classes: [], inventory: [] }
+  const records = ['first', 'second'].map(id => ({ ...sampleCharacter, created: true, id, name: id }))
+  const raw = JSON.stringify({ activeId: incomplete.id, characters: [incomplete, ...records] })
+  localStorage.setItem(key, raw)
+  const sheet = render(<CharacterSheet />)
+  const selector = sheet.querySelector('.creation-entry select')
+  expect(selector.value).toBe('first')
+  expect(selector.options).toHaveLength(2)
+  save(sheet, '#edit-hp', '13')
+  changeValue(selector, 'second')
+  expect(sheet.querySelector('.creation-entry [role=status]').textContent).toMatch(/session only/i)
+  changeValue(selector, 'first')
+  expect(sheet.querySelector('#edit-hp').value).toBe('13')
+  expect(localStorage.getItem(key)).toBe(raw)
+})
+
 test('navigates every section with persistent identity and active state', async () => {
   const sheet = render(<CharacterSheet />)
   for (const [key, label] of Object.entries(sections)) {
