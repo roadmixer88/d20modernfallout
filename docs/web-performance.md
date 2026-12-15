@@ -246,3 +246,15 @@ Both Node browser scripts completed all 16 cases each in Chrome 159. At 3 Mbps w
 The browser review reproduced failed creation writes using a synthetic roster. After storage recovered, an edit involving two unsaved allies persisted all three characters in one write. Recovery also worked after a further failure and a retry from an ally. Reload and removal succeeded. Six damaged sample and roster cases retained their original bytes and allowed skill searches. The separate read-only API check preserved the equipment file hash.
 
 Design matched 18 sheet screenshots at desktop and phone widths. Unsupported origins displayed guidance and a keyboard-accessible link to the manual. Chrome verified note and inventory persistence on loopback and an intercepted HTTPS origin. The GitHub Actions job and the actual player-facing TLS endpoint still require verification in their deployment environments. Follow the [HTTPS and save transfer instructions](../README.md#https-and-existing-saves) before switching traffic.
+
+## Local HTTPS deployment
+
+The combined server at `e8e1a02` served the Phase 8 build over TLS 1.3 on `127.0.0.1:8443`. Follow the [local HTTPS setup](../README.md#local-https-on-one-node-process) and keep that server running. From a second PowerShell terminal, the following probe checks the address and certificate using only the public certificate from the local generator. It makes no changes to Windows trust.
+
+```powershell
+node -e "const ca = require('node:fs').readFileSync(process.env.LOCALAPPDATA + '/D20ModernFallout/tls/localhost.crt'); require('node:https').get('https://127.0.0.1:8443/api/health', { ca }, r => { console.log(r.statusCode, r.socket.authorized, r.socket.getProtocol()); r.pipe(process.stdout) })"
+```
+
+Expect HTTP 200, an authorized connection and a JSON health response with status `ok`. The deployed process had one loopback listener. All 296 built files matched after gzip decoding and returned 304 on revalidation. All 42 non-GET probes returned 405 with `Allow: GET`. The catalog file hash was unchanged. The full verification command passed 561 tests.
+
+Default Chrome rejected the untrusted self-signed certificate. QA used a fresh profile with an exception limited to the generated public key, alongside strict Node certificate and address verification. Character creation, notes and inventory survived reload. Both catalogs and the manual worked. Design matched 24 desktop and mobile screenshots without failed requests or mixed content. This check covers a local deployment only. Browser trust and a remote player-facing deployment are separate checks.
