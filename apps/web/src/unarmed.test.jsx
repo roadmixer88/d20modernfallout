@@ -8,7 +8,8 @@ import { buildCharacter, creationContext, initialDraft } from './character-creat
 import { saveCharacter } from './character-storage.js'
 import { CharacterSheet } from './pages/character-sheet.jsx'
 import { changeValue, click, render } from './test-dom.js'
-import { Combat, QuickAttacks } from './views/combat.jsx'
+import { Combat } from './views/combat.jsx'
+import { QuickAttacks } from './views/quick-attacks.jsx'
 
 const hero = (...names) => ({ ...sampleCharacter, conditions: [], specialAbilities: [], talents: [],
   feats: names.map(name => ({ name })) })

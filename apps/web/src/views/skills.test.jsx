@@ -3,7 +3,8 @@ import React from 'react'
 import { expect, test, vi } from 'vitest'
 import { changeValue, click, render } from '../test-dom.js'
 import { sampleCharacter } from '../sample.js'
-import { QuickSkills, Skills } from './skills.jsx'
+import { QuickSkills } from './quick-skills.jsx'
+import { Skills } from './skills.jsx'
 import { skillCheck } from '../../../../packages/rules/skill-check.js'
 
 test('exposes labeled search, filters and advancement rank caps', () => {

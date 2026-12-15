@@ -13,7 +13,8 @@ import { equipmentLoadout } from './equipment.js'
 import { sampleCharacter } from './sample.js'
 import { click, render } from './test-dom.js'
 import { CharacterSheet } from './pages/character-sheet.jsx'
-import { Combat, QuickAttacks } from './views/combat.jsx'
+import { Combat } from './views/combat.jsx'
+import { QuickAttacks } from './views/quick-attacks.jsx'
 
 const defense = sheet => defenseTotal(sheet, sheet.play.find(([label]) => label === 'Defense'), null)
 const strong = { ...initialDraft, className: 'Strong', talent: 'Big Bully 1', background: 'Wastelander',

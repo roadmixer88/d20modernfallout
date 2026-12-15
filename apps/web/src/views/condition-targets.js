@@ -1,5 +1,5 @@
 import { characterSkills, skillAbilityChecks } from '../../../../packages/compendium/skills.js'
-import { combatConditionTargets } from './combat.jsx'
+import { combatConditionTargets } from './attack-profiles.jsx'
 
 export const otherStats = {
   'Base Attack Bonus': 'stat.base-attack',

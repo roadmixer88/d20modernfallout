@@ -6,7 +6,9 @@ import { click, render } from '../test-dom.js'
 import { restoreInventory } from '../character-inventory.js'
 import { sampleCharacter } from '../sample.js'
 import { equipmentLoadout } from '../equipment.js'
-import { Combat, QuickAttacks, combatConditionTargets } from './combat.jsx'
+import { Combat } from './combat.jsx'
+import { QuickAttacks } from './quick-attacks.jsx'
+import { combatConditionTargets } from './attack-profiles.jsx'
 
 test('custom conditions apply general, type and individual modifiers to the matching rolls only', () => {
   const options = combatConditionTargets(sampleCharacter)

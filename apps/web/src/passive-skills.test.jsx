@@ -12,7 +12,8 @@ import { sampleCharacter } from './sample.js'
 import { skillOptions } from './skill-options.js'
 import { skillTotals } from './skill-totals.js'
 import { click, render } from './test-dom.js'
-import { QuickSkills, Skills } from './views/skills.jsx'
+import { QuickSkills } from './views/quick-skills.jsx'
+import { Skills } from './views/skills.jsx'
 
 const row = (character, name) => characterSkills(character).find(skill => skill.name === name)
 const totals = (character, name) => skillTotals(character, row(character, name))
