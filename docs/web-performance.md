@@ -38,10 +38,11 @@ Each run emits 24 JSON lines. Both 10 Mbps with 80 ms latency and 3 Mbps with 15
 
 ## Startup budget and first screen opens
 
-Run the startup check against source with the project dependencies. It builds in memory without modifying `dist/`. It follows the production entry, module preloads and static imports, counting each JavaScript file once. It fails above 300,000 combined gzip bytes or if any of the eight deferred screen modules appears in that graph.
+Run both checks from the repository root with the project dependencies. They build in memory without modifying `dist/`. The startup check follows the production entry, module preloads and static imports, counting each JavaScript file once. It fails above 252,885 combined gzip bytes, if any of the eight deferred screens loads eagerly, or if the startup graph includes a full copy of either projected source.
 
 ```powershell
 node scripts/check-web-startup.js
+node scripts/check-web-projection.js
 ```
 
 For first opens, build the revision with `npm run build` and set up Playwright as above.
@@ -79,3 +80,26 @@ With 25 characters and no catalog dependency at 3 Mbps, cold largest contentful 
 | Rules compendium | 25 | 217 | 3,018 |
 
 All eight first opens added latency. The loading message appeared in the DOM within 24 ms across both profiles, and local controls stayed within the proposed 1.5-second budget. Keep the screens deferred and reuse them on return. Equipment search was previously ready at 611 ms. Rules search rose from 2,831 to 3,018 ms, including a 2,711 ms catalog request that started after the screen loaded. Evaluate overlapping that request with the screen download during catalog profiling.
+
+## Phase 3 comparison
+
+The production build at `705812b` reduces initial JavaScript from 280,984 to **244,424 gzip bytes** relative to `38da368`. That saves 36,560 bytes (13.0%). The rules chunk shrank from 867,314 to 496,058 minified bytes. The graph still has two initial JavaScript files, 20 rules inputs and no secondary screens. No new fetch is needed to use the sample sheet.
+
+### Data needed by the sheet
+
+The [sheet record filters](../packages/compendium/sheet-records.js) run through Vite only for three named compendium readers during builds. They preserve `sourcePdf`, record order, and every field in each selected record. This avoids maintaining copies of the data or reproducing calculations in the build. Other readers, the Node catalog, manual generator and development server retain full sources.
+
+| Converted input | Reader and fields | Production selection |
+| --- | --- | --- |
+| `fallout-player-perks-classes.json` | `character-creation.js` exposes complete feat and talent records. Class choices use IDs, names, prerequisites, class references, tiers, choices, selection, descriptions, effects and source information. `skills.js` uses Barter's ID, name, ability, untrained flag and source pages. | 79 of 299 records, comprising 60 feats, 18 talents and Barter |
+| `past-player-equipment-travel.json` | `starting-equipment.js` reads table ID, source and row fields `name`, `damage`, `damageType`, `critical`, `size`, `group` and `proficiency` for the existing starter item mapping. | One complete table out of 184 records |
+
+Overview still uses the original species and trait effects, defense by level, and skill and equipment lookups. Storage restoration and activations still use the same shared functions. The filters reached the savings target without trimming individual records or introducing asynchronous data dependencies.
+
+Run both checks above after editing these imports, the reviewed data or Vite configuration. The parity check compares a production-built fixture to direct Node imports using full records. It checks creation and gear exports, consumables, language choices, origin-specific skills and progression, the offline sample and a restored character with equipment and a manual modifier. It compares deterministic rolls and available abilities. Both checks are separate from `npm test`.
+
+### Browser results
+
+On Chrome 159 at 3 Mbps, 150 ms latency and 4× CPU slowdown, five alternating pairs of fresh sample loads gave median largest contentful paint of 1,552 ms in Phase 2 and 1,460 ms in Phase 3. After loading Overview, disconnecting each context and rolling Survival and Initiative with the same random input produced identical sheet text.
+
+All 24 startup and 16 first-open smoke scenarios completed. With 25 characters and no catalog dependency at 3 Mbps, cold largest contentful paint was 1,476 ms, warm paint was 508 ms and first successful search was 1,643 ms. A name edit still wrote 95,017 bytes. First screen mounts ranged from 209 to 341 ms. Rules search still took 3,029 ms including 2,719 ms of catalog wait. These are single-run observations for the smoke scenarios, not release percentiles.
