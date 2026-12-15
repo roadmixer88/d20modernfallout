@@ -47,6 +47,8 @@ Each numbered item is independently reviewable. The developer takes one at a tim
 
 ### 1. Protect saves and establish repeatable measurements
 
+Use the [browser performance check](web-performance.md) to capture the Phase 1 measurements and repeat them after each refactor.
+
 - Add failing in-memory storage tests for corrupt JSON, invalid members, duplicate IDs, throwing reads, quota failure and an absent key. Distinguish an absent key from an unsafe read. Preserve the original bytes on unsafe writes, keep the session usable and display the warning through each save path. Test create, switch, ally updates, refresh and removal.
 - In a separate fix, represent a disabled catalog request as idle. Verify sample → Combat has no loading notice and no request. Cover linked gear, pending, failure, retry and successful refresh.
 - Capture the profiles above in a repeatable browser check. Add synthetic one- and 25-character rosters with gear, notes and conditions, plus linked gear and slow, failed and successful catalog responses. Never use real player storage. Record request counts, encoded bytes, long tasks, largest contentful paint, time to first successful skill search, and saved bytes per edit.
