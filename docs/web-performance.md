@@ -58,3 +58,24 @@ Each run emits 16 rows. Both network profiles open creation and each secondary s
 - Times start at the click. `loadingMs` records insertion of the screen loading message if present. `mountedMs` records the destination heading. `readyMs` records a screen-specific marker such as the creation form input, Combat attacks heading or catalog search box. These measure DOM changes. Check actual paint and keyboard access separately.
 - `assetRequests` and `assetBytes` count completed requests and encoded body bytes for built assets requested after the click. `catalogStartMs` and `catalogWaitMs` report the start and duration of the separate catalog request. Gear can display controls during the request. Both catalog browsers need data before search appears. Network and screen loading can overlap.
 - Compare first-open times with the [performance targets](web-refactor-plan.md#proposed-acceptance-targets). Investigate slow opens without visible feedback and long delays between the destination heading and usable controls. Use multiple runs for release decisions.
+
+## Phase 2 comparison
+
+Compared Phase 1 (`ba8a82c`) with Phase 2 (`361bcac`) using Chrome 159 and the profiles above. These observations are from one run per scenario. They do not establish release percentiles.
+
+Startup JS fell from 355,083 to 280,984 gzip bytes (20.9%). The initial graph contains none of the eight secondary screens. CSS remains a single file (8,230 gzip bytes) because retrying a failed split stylesheet left the notebook unstyled. The converted rules chunk still loads on startup.
+
+With 25 characters and no catalog dependency at 3 Mbps, cold largest contentful paint moved from 1,816 to 1,572 ms and first successful search from 1,962 to 1,719 ms. Warm largest contentful paint moved from 536 to 516 ms.
+
+| First open from sample Overview at 3 Mbps | Phase 1 mount (ms) | Phase 2 mount (ms) | Phase 2 ready marker (ms) |
+| --- | ---: | ---: | ---: |
+| Creation | 33 | 321 | 321 |
+| Skills | 71 | 237 | 237 |
+| Combat | 37 | 214 | 214 |
+| Gear | 40 | 258 | 258 |
+| Progression | 41 | 336 | 336 |
+| Campaign & notes | 33 | 219 | 219 |
+| Equipment catalog | 26 | 210 | 619 |
+| Rules compendium | 25 | 217 | 3,018 |
+
+All eight first opens added latency. The loading message appeared in the DOM within 24 ms across both profiles, and local controls stayed within the proposed 1.5-second budget. Keep the screens deferred and reuse them on return. Equipment search was previously ready at 611 ms. Rules search rose from 2,831 to 3,018 ms, including a 2,711 ms catalog request that started after the screen loaded. Evaluate overlapping that request with the screen download during catalog profiling.
