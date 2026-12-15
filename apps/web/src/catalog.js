@@ -18,20 +18,26 @@ export async function fetchCatalog(path, signal, validate) {
   return items
 }
 
+const idle = { status: 'idle', items: [] }
+const loading = { status: 'loading', items: [] }
+
 export function useCatalog(loadCatalog) {
-  const [state, setState] = useState({ status: 'loading', items: [] })
+  const [result, setResult] = useState(null)
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
-    if (!loadCatalog) return
+    if (!loadCatalog) {
+      setResult(null)
+      return
+    }
     const controller = new AbortController()
 
     async function load() {
       try {
         const items = await loadCatalog(controller.signal)
-        if (!controller.signal.aborted) setState({ status: 'ready', items })
+        if (!controller.signal.aborted) setResult({ status: 'ready', items })
       } catch {
-        if (!controller.signal.aborted) setState({ status: 'error', items: [] })
+        if (!controller.signal.aborted) setResult({ status: 'error', items: [] })
       }
     }
 
@@ -40,9 +46,10 @@ export function useCatalog(loadCatalog) {
   }, [loadCatalog, attempt])
 
   function retry() {
-    setState({ status: 'loading', items: [] })
+    setResult(null)
     setAttempt(attempt + 1)
   }
 
+  const state = loadCatalog ? result ?? loading : idle
   return { ...state, retry }
 }

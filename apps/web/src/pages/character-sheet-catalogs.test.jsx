@@ -22,6 +22,51 @@ async function open(section, fetch) {
   return sheet
 }
 
+test('Combat stays idle without linked gear and clears cancelled or failed Gear requests', async () => {
+  const pending = Promise.withResolvers()
+  const fetch = vi.fn().mockReturnValueOnce(pending.promise).mockResolvedValueOnce({ ok: false })
+    .mockResolvedValueOnce(response([]))
+  const sheet = await open('combat', fetch)
+  const go = async section => act(async () => changeValue(sheet.querySelector('#section'), section))
+  expect(fetch).not.toHaveBeenCalled()
+  expect(sheet.textContent).not.toContain('Loading inventory equipment')
+  await go('gear')
+  expect(fetch).toHaveBeenCalledTimes(1)
+  await go('combat')
+  expect(fetch.mock.calls[0][1].signal.aborted).toBe(true)
+  expect(sheet.textContent).not.toContain('Loading inventory equipment')
+  await act(async () => pending.resolve(response([])))
+  await go('gear')
+  expect(sheet.textContent).toContain('Equipment catalog unavailable')
+  await go('combat')
+  expect(sheet.textContent).not.toContain('Inventory equipment unavailable')
+  expect(fetch).toHaveBeenCalledTimes(2)
+  await go('gear')
+  expect(fetch).toHaveBeenCalledTimes(3)
+  expect(sheet.textContent).not.toContain('Equipment catalog unavailable')
+})
+
+test('Combat shows a linked gear request, retry and refreshed equipment', async () => {
+  const armor = { id: 'homebrew.armor.sky', stockUnit: 'armor', name: 'Sky suit', equipmentBonus: 2, nonproficientBonus: 1 }
+  localStorage.setItem('d20-modern-fallout-rowan-v1', JSON.stringify({
+    inventory: [{ id: 'a1', catalogId: armor.id, stockUnit: 'armor', name: 'Old suit', quantity: 1 }],
+    equipped: { armorId: 'a1' },
+  }))
+  const pending = Promise.withResolvers()
+  const loadCatalog = vi.fn().mockReturnValueOnce(pending.promise).mockResolvedValueOnce([armor])
+  const sheet = render(<CharacterSheet loadCatalog={loadCatalog} />)
+  changeValue(sheet.querySelector('#section'), 'combat')
+  expect(loadCatalog).toHaveBeenCalledTimes(1)
+  expect(sheet.textContent).toContain('Loading inventory equipment')
+  await act(async () => pending.reject(new Error('offline')))
+  expect(sheet.textContent).toContain('Inventory equipment unavailable')
+  await act(async () => click(button(sheet, 'Retry catalog')))
+  expect(loadCatalog).toHaveBeenCalledTimes(2)
+  expect(sheet.textContent).not.toMatch(/Loading inventory equipment|Inventory equipment unavailable/)
+  expect(sheet.textContent).toContain(armor.name)
+  expect(saved().inventory[0].name).toBe(armor.name)
+})
+
 test('browses from Gear, adds separate rows and leaves equipment choices unchanged', async () => {
   const sheet = await open('gear', vi.fn().mockResolvedValue(response(equipment)))
   const before = [...sheet.querySelectorAll('[aria-label^="Unequip "]')].map(node => node.ariaLabel)
