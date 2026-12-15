@@ -1,4 +1,5 @@
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import './catalog-browser.css'
 
 const pageSize = 24
 const compare = new Intl.Collator('en', { numeric: true, sensitivity: 'base' }).compare

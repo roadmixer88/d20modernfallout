@@ -12,6 +12,7 @@ import { ClassPicker, ClassReview } from './class-picker.jsx'
 import { CharacterOptions } from '../components/character-options.jsx'
 import { OccupationSkills } from './occupation-skills.jsx'
 import { LanguageSummary } from './language-picker.jsx'
+import './character-creation.css'
 
 function Source({ record }) {
   return record && <p className="source">{record.sourcePdf}, PDF pp. {record.source.pdfPages.join(', ')}</p>
