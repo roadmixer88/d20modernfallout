@@ -236,3 +236,13 @@ Chrome reported 255,677 transfer bytes for startup assets on cold visits and zer
 All 296 built files matched their source bytes after gzip decoding and returned 304 with matching validators. The combined host matched the API-only process for both lists and all 1,196 detail records. Rejected methods left the equipment file unchanged. Design matched 34 screenshots between Node and Vite preview on desktop and mobile.
 
 For the rollover drill, build a second copy with a distinct Skills chunk. Edit the sample name in Chrome, keep Skills unopened and switch servers on the same origin with the outgoing build supplied as `PREVIOUS_DIST`. Open Skills, confirm the outgoing chunk loads, then reload and confirm the new chunk and saved name. Repeat in reverse for rollback. Both directions passed with separate production builds. The pre-host rollback revision is `a908656`. Switching back to that revision requires restoring the prior hosting arrangement.
+
+## Phase 8 production hardening
+
+The baseline and rollback point is `794b0be`. The fixes at `9353c40` keep the existing browser storage keys and save format. A clean Windows install from the committed build inputs passed `npm ci` and `npm run verify` with Node 24.13.0. All 560 tests in 83 files passed. Initial JavaScript increased by 356 gzip bytes to 246,901, within the 252,885-byte cap. The eight secondary screens stayed deferred and the projection comparison passed.
+
+Both Node browser scripts completed all 16 cases each in Chrome 159. At 3 Mbps with 25 unlinked characters, cold largest contentful paint took 1,552 ms, warm paint 368 ms and first successful cold skill search 1,726 ms. Rules became ready in 850 ms including 541 ms of catalog wait. These are single-run smoke checks. The earlier 20-run review measured the Phase 7 baseline.
+
+The browser review reproduced failed creation writes using a synthetic roster. After storage recovered, an edit involving two unsaved allies persisted all three characters in one write. Recovery also worked after a further failure and a retry from an ally. Reload and removal succeeded. Six damaged sample and roster cases retained their original bytes and allowed skill searches. The separate read-only API check preserved the equipment file hash.
+
+Design matched 18 sheet screenshots at desktop and phone widths. Unsupported origins displayed guidance and a keyboard-accessible link to the manual. Chrome verified note and inventory persistence on loopback and an intercepted HTTPS origin. The GitHub Actions job and the actual player-facing TLS endpoint still require verification in their deployment environments. Follow the [HTTPS and save transfer instructions](../README.md#https-and-existing-saves) before switching traffic.

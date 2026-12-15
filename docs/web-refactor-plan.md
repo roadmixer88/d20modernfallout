@@ -99,6 +99,15 @@ The client is already built for root hosting. `equipment-catalog.js:4` and `rule
 
 Keep the existing browser-visible scheme, host and port where saves already exist. A path change on the same origin preserves storage access. A new origin needs a separately tested transfer plan before cutover. Deploy the built files together, retain the previous release for rollback and test an already-open tab requesting an older lazy chunk. Recheck timings against the actual Node deployment, including compression and cache headers.
 
+### 8. Harden production saves and deployment
+
+The review of phases 1–7 at `794b0be` identified four follow-ups. The [deployment guide](../README.md#single-node-deployment) covers browser requirements and the [performance report](web-performance.md#phase-8-production-hardening) records verification.
+
+- Preserve damaged note fields, skill modifiers and rank caps without overwriting the original storage key. Verify the warning, a usable Skills screen and valid older records.
+- After a failed creation, allow a group edit to persist never-saved allies in one roster write. Retry from each participant and continue rejecting records removed in another tab.
+- Check the secure browser context and UUID support before opening the sheet. Verify the manual remains accessible and test saving on the intended HTTPS origin before rollout.
+- Run the production build, startup dependency and byte checks, projection comparison and full suite through the same command locally and in CI.
+
 ## Proposed acceptance targets
 
 These are initial engineering targets for discussion, not existing requirements. Use at least 20 runs per profile for release comparisons. Keep deterministic byte checks in CI and compare timing percentiles on consistent hardware.
