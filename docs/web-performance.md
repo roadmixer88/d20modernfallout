@@ -173,3 +173,31 @@ The script batches 500 Dexterity clicks to prepare history, then times individua
 In a separate instrumented run with 12 active conditions and one favorite, 20 rolls previously triggered 860 skill total calculations and 20 recalculations each of loadout and consumable profiles. With stable inputs all three counts fell to zero. Quick Skills calculates totals after selecting shortcuts. Checks against the previous algorithm matched across 128 combinations of origin, armor, favorites and search. The species choice already committed in 9 ms, so creation context stayed unchanged.
 
 All 24 startup and 16 first-open scenarios completed. At 3 Mbps with 25 unlinked characters, cold largest contentful paint stayed at 1,488 ms, warm paint was 520 ms and first successful cold skill search took 1,656 ms. In the separate first-open check, Rules search became ready in 2,999 ms including 2,694 ms of catalog wait. Initial gzip JavaScript grew from 245,850 to 246,545 bytes and stayed within budget. The projection comparison, 536 tests and separate read-only API check passed. The equipment file hash stayed unchanged. Design verified desktop and phone layouts and keyboard access to all 20 pages of a 500-roll history.
+
+## Phase 6 styles and standalone Field Manual
+
+The creation wizard imports `pages/character-creation.css`. The Equipment and Rules browsers share `views/catalog-browser.css` through their common browser component. Keep tokens, typography, focus, shared dialogs and roster controls in `styles.css`. Production still serves one CSS file so retrying a failed screen import cannot leave that screen without styles.
+
+When changing the cascade, compare creation first and after Progression, then load the two catalogs in opposite orders. Check list → detail → return, keyboard focus and Escape. Include widths 543/544/545 px and 863/864/865 px, a phone and 740×320 landscape. In creation, check the nested option checkboxes and **Assign languages** → **Add language**. The first extraction changed their sizes even though all declarations were present. Lowering the specificity of the wizard defaults lets the pickers keep their own sizing in either order.
+
+### Manual checks
+
+After setting up Playwright as above, run the following from the repository root.
+
+```powershell
+npm run build
+npm test -- src/field-manual.test.js
+node scripts/check-field-manual.js
+```
+
+The build regenerates the manual. The tests check local links, heading IDs, search destinations, scope and artwork. The Chrome check blocks the API, verifies that the sheet requests no manual content before navigation, and opens `/compendium/`, `approved.html` and `approved-prestige.html` directly. It checks search and empty results, keyboard scope switching with query preservation, linked headings, Back, image decoding and layout at 1366×768 and 320×640.
+
+Chrome 159 with 4× CPU slowdown parsed the full index (2,998 entries) in 1.4–1.8 ms and the approved index (1,218 entries) in 0.4–0.5 ms in the initial check. Typing `knight` took 1.0–3.7 ms per synchronous input handler. A repeat during the test suite reached 9 ms per key. Parsing measures JSON decoding alone. Input timings include DOM replacement and exclude paint. These samples gave no reason to change search. A separate scan of the 136 built pages found no broken local targets across 32,196 references including 4,216 search destinations.
+
+### Phase 6 results
+
+Compared with Phase 5 (`4b35fc4`, the rollback point), the production build at `454ea0c` changed only the stylesheet among sheet assets. Gzip CSS went from 8,243 to 8,232 bytes. Initial JavaScript stayed at 246,545 gzip bytes and deferred JavaScript was byte-identical. All 281 manual files were byte-identical. The full index, approved index and prestige chapter measured 185,565, 80,086 and 204,542 bytes respectively before compression, excluding linked resources.
+
+All 536 tests, the startup dependency check and the projection comparison passed. Design compared 144 standard views and 12 nested dialog states against Phase 5. Intermittent screenshot differences near the breakpoint disappeared on repeat with stable focus and layout. The corrected nested dialogs matched across both load orders.
+
+All 24 startup and 16 first-open smoke scenarios completed. At 3 Mbps with 25 unlinked characters, cold largest contentful paint measured 1,684 ms versus 1,488 ms in Phase 5, warm paint 512 versus 520 ms and first successful cold skill search 1,885 versus 1,656 ms. Creation mounted in 311 ms. Rules became usable in 3,009 ms including 2,701 ms of catalog wait. These single samples cannot establish a timing trend. Repeat the release comparison on the intended host before drawing conclusions.
