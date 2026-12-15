@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState } from 'react'
+import React, { useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
 import { useCatalog } from '../catalog.js'
 import { CharacterHeader } from '../components/character-header.jsx'
 import { OptionDialog } from '../components/option-dialog.jsx'
@@ -11,8 +11,9 @@ import { spendTemporaryHp } from '../../../../packages/rules/damage.js'
 import { SectionNav } from '../components/section-nav.jsx'
 import { Overview } from '../views/overview.jsx'
 import { PendingScreen } from './screens.jsx'
-import { applyCharacterEdit, browserStorage, loadSheet, refreshStoredGear, removeSavedCharacter, saveCharacter, unsafeSave } from '../character-storage.js'
-import { carriedWeight, combineDoses, linkEquipment, prepareInventoryRow, refreshCatalogGear } from '../character-inventory.js'
+import { applyCharacterEdit, browserStorage } from '../character-storage.js'
+import { useRoster } from '../use-roster.js'
+import { carriedWeight, combineDoses, linkEquipment, prepareInventoryRow } from '../character-inventory.js'
 import { fetchEquipmentCatalog } from '../equipment-catalog.js'
 import { equipmentLoadout, equipmentSelection } from '../equipment.js'
 import { consumableProfile, consumableProfiles } from '../consumables.js'
@@ -22,13 +23,13 @@ import { activationCheck, activationChoices } from '../ability-activation.js'
 import { SituationalAbilities } from '../views/situational-abilities.jsx'
 
 export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetchEquipmentCatalog, initialScreens } = {}) {
-  const [{ character, roster, blocked }, setSession] = useState(() => loadSheet(storage))
+  const { character, roster, persist, createCharacter, switchCharacter, removeCharacter,
+    refreshGear, creationStatus, setCreationStatus } = useRoster(storage)
   const [location, setLocation] = useState({ section: 'overview' })
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('all')
   const [creating, setCreating] = useState(false)
   const [removing, setRemoving] = useState(false)
-  const [creationStatus, setCreationStatus] = useState(blocked.sample || blocked.roster ? unsafeSave : '')
   const [gearNotice, setGearNotice] = useState('')
   const [rolls, setRolls] = useState(() => new Map())
   const rollId = useRef(0)
@@ -43,17 +44,12 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
   const equipment = equipmentLoadout(character, catalog.items)
   const consumables = consumableProfiles(catalog.items)
 
+  const refresh = useEffectEvent(refreshGear)
   useLayoutEffect(() => {
     if (catalog.status !== 'ready') return
     const profiles = new Map(catalog.items.filter(item => item.id.startsWith('homebrew.')).map(item => [item.id, item]))
     if (!profiles.size) return
-    const notices = []
-    const updated = refreshCatalogGear(character, profiles, notices)
-    const members = roster.map(record => record.id === character.id ? updated : refreshCatalogGear(record, profiles, notices))
-    if (updated === character && members.every((member, i) => member === roster[i])) return
-    setSession({ character: updated, roster: members, blocked })
-    const warning = refreshStoredGear(storage, profiles, blocked)
-    if (warning && warning !== creationStatus) notices.push(warning)
+    const notices = refresh(profiles)
     if (notices.length) setGearNotice(notices.join(' '))
   }, [catalog.status, catalog.items, storage])
 
@@ -72,16 +68,6 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
 
   function navigate(section, target = 'section-heading') {
     setLocation({ section, target })
-  }
-
-  function persist(updated, others = []) {
-    // Most actions report the outcome inline. Clear any older header message.
-    setCreationStatus('')
-    return saveCharacter(storage, updated, others, blocked)
-  }
-
-  function setCharacter(updated) {
-    setSession(previous => ({ ...previous, character: updated }))
   }
 
   function searchFromPreview(value) {
@@ -133,8 +119,6 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     if (result.error) return result.error
     const { updated, others = [] } = result
     if (updated.inventory !== character.inventory) updated.carriedWeight = carriedWeight(updated.inventory)
-    const members = roster.map(row => [updated, ...others].find(member => member.id === row.id) ?? row)
-    setSession({ character: updated, roster: members, blocked })
     const status = persist(updated, others)
     return [result.message, status !== 'Saved.' && status].filter(Boolean).join(' ')
   }
@@ -164,7 +148,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
       }
       if (targets.includes('initiative.check')) updated = { ...updated, initiativeCount: result }
       if (updated !== character) {
-        const status = saveProgression(updated)
+        const status = persist(updated)
         if (status !== 'Saved.') setCreationStatus(status)
       }
     }
@@ -197,7 +181,6 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     if (problem) return { ok: false, message: problem }
 
     if (key === 'temporary-CON') updated.hp += maximumHpChange(character, updated)
-    setCharacter(updated)
     return {
       ok: true,
       message: persist(updated),
@@ -205,15 +188,9 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     }
   }
 
-  function saveProgression(updated) {
-    setSession({ character: updated, roster: roster.map(row => row.id === updated.id ? updated : row), blocked })
-    return persist(updated)
-  }
-
   function saveInventory(inventory, changes = {}) {
     const updated = { ...character, ...changes, inventory, carriedWeight: carriedWeight(inventory),
       equipped: changes.equipped ?? equipmentSelection(character, inventory) }
-    setCharacter(updated)
     const message = persist(updated)
     return { ok: true, message: message === 'Saved.' ? undefined : message }
   }
@@ -227,7 +204,6 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
       return { ok: false, message: 'Use smaller adjustments for HP and Action Points.' }
     }
     const updated = { ...character, conditions, hp, actionPoints }
-    setCharacter(updated)
     const status = persist(updated)
     return { ok: true, message: status === 'Saved.' ? message : status }
   }
@@ -294,7 +270,6 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     else equipped.weaponIds = entry.equipped ? equipped.weaponIds.filter(weaponId => weaponId !== id)
       : [...equipped.weaponIds, id]
     const updated = { ...character, equipped }
-    setCharacter(updated)
     const message = persist(updated)
     return { ok: true, message: message === 'Saved.' ? undefined : message }
   }
@@ -334,33 +309,24 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
       ? favorites.filter(skill => skill !== name)
       : [...favorites, name]
     const updated = { ...character, favoriteSkills }
-    setCharacter(updated)
     const message = persist(updated)
     setCreationStatus(message === 'Saved.' ? '' : message)
   }
 
   function saveSkillModifiers(id, entries) {
     const updated = { ...character, skillModifiers: { ...character.skillModifiers, [id]: entries } }
-    setCharacter(updated)
     return persist(updated)
   }
 
   function saveNotebook(notebook) {
     const updated = { ...character, notebook, notes: '' }
-    setCharacter(updated)
     return persist(updated)
   }
 
   function finishRemoval(confirmed) {
     setRemoving(false)
-    if (!confirmed) return
-    const result = removeSavedCharacter(storage, character.id, roster, blocked)
-    if (result.error) {
-      setCreationStatus(result.error)
-      return
-    }
+    if (!confirmed || !removeCharacter()) return
     noteDrafts.current.delete(character.id)
-    setSession(result)
     setRolls(previous => {
       const next = new Map(previous)
       next.delete(character.id)
@@ -369,8 +335,6 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     setQuery('')
     setFilter('all')
     setGearNotice('')
-    setCreationStatus(`Removed ${character.name}. Now showing ${result.character.name}.` +
-      (result.blocked.sample ? ' ' + unsafeSave : ''))
     navigate('overview')
   }
 
@@ -384,16 +348,14 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
   </main>
 
   if (creating) return <View onCancel={cancelCreation} onCreate={created => {
-    setCreationStatus(persist(created))
-    const members = roster.map(record => record.id === character.id ? character : record)
-    setSession({ character: created, roster: [...members, created], blocked })
+    createCharacter(created)
     setQuery('')
     setFilter('all')
     setCreating(false)
     navigate('overview')
   }} />
 
-  const names = roster.map(row => row.id === character.id ? character.name : row.name)
+  const names = roster.map(row => row.name)
   function rosterLabel(index) {
     const name = names[index]
     return names.indexOf(name) === names.lastIndexOf(name) ? name : `${name} (slot ${index + 1})`
@@ -405,14 +367,10 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
       <div className="creation-entry">
         <button id="create-character" type="button" onClick={() => setCreating(true)}>Create character</button>
         {roster.length > 1 && <label>Active character <select value={character.id ?? ''} onChange={event => {
-          const next = roster.find(record => record.id === event.target.value)
-          if (!next) return
-          const members = roster.map(record => record.id === character.id ? character : record)
-          setSession({ character: next, roster: members, blocked })
+          switchCharacter(event.target.value)
           setTurn({})
           setQuery('')
           setFilter('all')
-          setCreationStatus(persist(next))
           navigate('overview')
         }}>
           {roster.map((record, index) => <option key={record.id} value={record.id}>{rosterLabel(index)}</option>)}
@@ -444,7 +402,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
             onDelayDamage={saveAbility} onResolveRoll={() => history[0] && replaceLatest({ ...history[0], resolved: true })}
             combatChoices={combatChoices} onCombatChange={onCombatChange} onNavigate={navigate} onEdit={edit} onPreviewSearch={searchFromPreview}
             query={query} filter={filter} onSearch={setQuery} onFilter={setFilter} skillsLocation={location}
-            loadCatalog={loadCatalog} onAddInventory={addInventory} onSaveProgression={saveProgression}
+            loadCatalog={loadCatalog} onAddInventory={addInventory} onSaveProgression={persist}
             onEditInventory={editInventory} onRemoveInventory={removeInventory} onLinkInventory={linkInventory}
             favoriteSkills={character.favoriteSkills ?? []} onToggleFavorite={toggleFavorite}
             onSaveSkillModifiers={saveSkillModifiers}

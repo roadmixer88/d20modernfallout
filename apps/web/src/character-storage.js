@@ -5,7 +5,10 @@ import { carriedWeight, prepareInventoryRow, refreshCatalogGear, restoreInventor
 
 const storageKey = 'd20-modern-fallout-rowan-v1'
 const createdKey = 'd20-modern-fallout-created-v1'
+const sampleVersion = Symbol('sample')
 export const unsafeSave = 'Session only. Could not read saved characters safely. Check browser storage before reloading.'
+const conflict = 'Session only. The saved character changed in another tab. Check your edits before reloading.'
+const unavailable = 'Saved for this session. Browser storage is unavailable.'
 const editableFields = ['name', 'player', 'occupation', 'appearance', 'hp', 'actionPoints', 'notes']
 const progressionFields = ['classBonuses', 'level', 'effectiveLevel', 'xp', 'abilities', 'classes', 'play', 'saves', 'combat',
   'rankCaps', 'skills', 'feats', 'talents', 'specialAbilities', 'advancementHistory', 'languages',
@@ -130,7 +133,28 @@ export function savedCharacters(storage) {
   return readRoster(storage).characters.map(restoreCreatedCharacter)
 }
 
-export function removeSavedCharacter(storage, id, roster, blocked = {}) {
+// Compare the affected members only, before applying restoration defaults.
+// Versions stay in memory. Never mark another tab's edits as our own.
+function changed(versions, id, record) {
+  return versions && versions.get(id) !== JSON.stringify(record)
+}
+
+export function selectSavedCharacter(storage, id, blocked, versions) {
+  if (!storage) return unavailable
+  const { saved, characters, unsafe } = readRoster(storage)
+  if (blocked.roster || unsafe) return unsafeSave
+  const next = characters.find(record => record.id === id)
+  if (!next || changed(versions, id, next)) return conflict
+  try {
+    // Selecting an existing character does not save its in-memory fields.
+    if (saved.activeId !== id) storage.setItem(createdKey, JSON.stringify({ ...saved, activeId: id }))
+    return 'Saved.'
+  } catch {
+    return unavailable
+  }
+}
+
+export function removeSavedCharacter(storage, id, roster, blocked = {}, { versions, pending } = {}) {
   const index = roster.findIndex(record => record.created && record.id === id)
   const conflict = { error: 'The saved roster changed. Reload the sheet and check the selected character before removing it.' }
   if (index < 0 || roster.some((record, i) => i !== index && record.id === id)) return conflict
@@ -141,23 +165,31 @@ export function removeSavedCharacter(storage, id, roster, blocked = {}) {
       // Read the latest records so deleting one sheet cannot overwrite changes to another.
       const { saved, unsafe } = readRoster(storage)
       if (blocked.roster || unsafe) return { error: 'Could not remove the character. ' + unsafeSave }
-      if (!saved || saved.characters.length !== roster.length ||
+      if (!saved || saved.characters.length !== roster.length || changed(versions, id, saved.characters[index]) ||
         saved.characters.some((record, i) => record.id !== roster[i].id)) return conflict
       saved.characters.splice(index, 1)
       saved.activeId = saved.characters[nextIndex]?.id ?? null
-      remaining = saved.characters.map(restoreCreatedCharacter)
-      storage.setItem(createdKey, JSON.stringify(saved))
+      const serialized = JSON.stringify(saved)
+      // Adopt fresh survivors unless this session has unsaved changes to them.
+      // The caller passes a private version map and discards it on failure.
+      saved.characters.forEach((record, i) => {
+        if (pending?.has(record.id) || versions && !changed(versions, record.id, record)) return
+        versions?.set(record.id, JSON.stringify(record))
+        remaining[i] = restoreCreatedCharacter(record)
+      })
+      storage.setItem(createdKey, serialized)
+      versions?.delete(id)
     } catch {
       return { error: 'Could not remove the character. Check browser storage and try again.' }
     }
   }
-  if (!remaining.length) return { roster: [], ...loadSample(storage) }
+  if (!remaining.length) return { roster: [], ...loadSample(storage, versions) }
   return { roster: remaining, character: remaining[nextIndex], blocked: {} }
 }
 
 // Apply only catalog changes to the latest stored rows. Saving each roster
 // member through saveCharacter would also switch the active character.
-export function refreshStoredGear(storage, profiles, blocked = {}) {
+export function refreshStoredGear(storage, profiles, blocked = {}, versions) {
   const refresh = record => Array.isArray(record?.inventory) && record.inventory.every(row => row?.name)
     ? refreshCatalogGear(record, profiles) : record
   try {
@@ -167,11 +199,20 @@ export function refreshStoredGear(storage, profiles, blocked = {}) {
     const { saved: roster, unsafe } = readRoster(storage)
     if (unsafe) return unsafeSave
     const updated = refresh(sample)
-    if (updated !== sample) storage.setItem(storageKey, JSON.stringify({ ...sample, inventory: updated.inventory }))
+    if (updated !== sample) {
+      if (versions?.has(sampleVersion) && changed(versions, sampleVersion, sample)) return conflict
+      const serialized = JSON.stringify({ ...sample, inventory: updated.inventory })
+      storage.setItem(storageKey, serialized)
+      if (versions?.has(sampleVersion)) versions.set(sampleVersion, serialized)
+    }
     if (!roster) return
     const characters = roster.characters.map(refresh)
-    if (characters.some((record, i) => record !== roster.characters[i])) {
+    const updates = characters.filter((record, i) => record !== roster.characters[i])
+    if (updates.length) {
+      if (characters.some((record, i) => record !== roster.characters[i] &&
+        changed(versions, record.id, roster.characters[i]))) return conflict
       storage.setItem(createdKey, JSON.stringify({ ...roster, characters }))
+      for (const record of updates) versions?.set(record.id, JSON.stringify(record))
     }
   } catch {
     return 'Equipment updated for this session. Could not save all catalog changes.'
@@ -193,21 +234,23 @@ export function loadCharacter(storage) {
 
 export function loadSheet(storage) {
   const { saved, characters, unsafe } = readRoster(storage)
+  const versions = new Map(characters.map(record => [record.id, JSON.stringify(record)]))
   const roster = characters.map(restoreCreatedCharacter)
   const active = roster.find(record => record.id === saved?.activeId) ?? roster[0]
-  const { character, blocked } = active ? { character: active } : loadSample(storage)
+  const { character, blocked } = active ? { character: active } : loadSample(storage, versions)
   // A transient read failure may have left defaults in memory. Do not let a
   // later successful read authorize replacing that key from this session.
-  return { character, roster, blocked: { ...blocked, roster: unsafe } }
+  return { character, roster, versions, blocked: { ...blocked, roster: unsafe } }
 }
 
-function loadSample(storage) {
+function loadSample(storage, versions) {
   const character = structuredClone(sampleCharacter)
   character.skillModifiers = {}
   let inventory
   const blocked = {}
   try {
     const saved = readSample(storage)
+    versions?.set(sampleVersion, JSON.stringify(saved))
     const progress = saved?.progression
     if (Number.isSafeInteger(progress?.xp) && progress.xp >= 0) character.xp = progress.xp
     if (progress?.level > character.level) {
@@ -239,27 +282,30 @@ function loadSample(storage) {
   return { character, blocked }
 }
 
-export function saveCharacter(storage, character, others = [], blocked = {}) {
-  if (!storage) return 'Saved for this session. Browser storage is unavailable.'
+export function saveCharacter(storage, character, others = [], blocked = {}, versions) {
+  if (!storage) return unavailable
   try {
     if (character.created) {
       const { saved, characters: roster, unsafe } = readRoster(storage)
       if (blocked.roster || unsafe || !validCharacter(character) || others.some(ally => !validCharacter(ally))) return unsafeSave
       const index = roster.findIndex(record => record.id === character.id)
+      if (changed(versions, character.id, roster[index])) return conflict
       if (index === -1) roster.push(character)
       else roster[index] = character
       for (const ally of others) {
         const position = roster.findIndex(record => record.id === ally.id)
-        if (position === -1 || ally.id === character.id) return 'Session only. The saved roster changed. Check browser storage before reloading.'
+        if (position === -1 || ally.id === character.id || changed(versions, ally.id, roster[position])) return conflict
         roster[position] = ally
       }
       storage.setItem(createdKey, JSON.stringify({ ...saved, activeId: character.id, characters: roster }))
+      for (const member of [character, ...others]) versions?.set(member.id, JSON.stringify(member))
       return 'Saved.'
     }
     if (blocked.sample) return unsafeSave
     const saved = readSample(storage)
+    if (changed(versions, sampleVersion, saved)) return conflict
     const fields = Object.fromEntries(editableFields.map(field => [field, character[field]]))
-    storage.setItem(storageKey, JSON.stringify({
+    const serialized = JSON.stringify({
       ...saved,
       ...fields,
       notebook: character.notebook,
@@ -272,9 +318,11 @@ export function saveCharacter(storage, character, others = [], blocked = {}) {
       initiativeCount: character.initiativeCount,
       skillModifiers: character.skillModifiers,
       favoriteSkills: character.favoriteSkills,
-    }))
+    })
+    storage.setItem(storageKey, serialized)
+    versions?.set(sampleVersion, serialized)
     return 'Saved.'
   } catch {
-    return 'Saved for this session. Browser storage is unavailable.'
+    return unavailable
   }
 }
