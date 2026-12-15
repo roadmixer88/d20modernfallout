@@ -1,15 +1,9 @@
 import assert from 'node:assert/strict'
-import { createRequire } from 'node:module'
-import { parseArgs } from 'node:util'
-import { preview } from 'vite'
+import { profileWeb } from './web-profile-host.js'
 import { sections } from '../apps/web/src/sample.js'
 import { listCampaignEquipment } from '../packages/compendium/campaign-equipment.js'
 import { listCampaignRules } from '../packages/compendium/campaign-rules.js'
 
-const { values } = parseArgs({ options: { runs: { type: 'string', default: '1' } } })
-const runs = Number(values.runs)
-assert(Number.isSafeInteger(runs) && runs > 0, 'Use --runs with a positive integer')
-const { chromium } = createRequire(import.meta.url)('playwright')
 const screens = {
   creation: '.creation form input',
   skills: '#skill-search',
@@ -20,12 +14,12 @@ const screens = {
   catalog: '.catalog-controls input',
   rules: '.catalog-controls input',
 }
-const catalogs = new Map([
-  ['/api/compendium/equipment', JSON.stringify({ items: listCampaignEquipment() })],
-  ['/api/compendium/rules', JSON.stringify({ items: listCampaignRules() })],
-])
 
 function configurePreviewServer(server) {
+  const catalogs = new Map([
+    ['/api/compendium/equipment', JSON.stringify({ items: listCampaignEquipment() })],
+    ['/api/compendium/rules', JSON.stringify({ items: listCampaignRules() })],
+  ])
   server.middlewares.use('/api', (req, res) => {
     const body = catalogs.get(req.originalUrl)
     if (req.method !== 'GET' || !body) return res.writeHead(404).end()
@@ -64,6 +58,10 @@ async function measure(browser, url, profile, screen) {
     await cdp.send('Network.emulateNetworkConditions', {
       offline: false, latency: profile.latency, downloadThroughput: profile.mbps * 125000, uploadThroughput: 250000,
     })
+    const manualRequests = []
+    page.on('request', request => {
+      if (new URL(request.url()).pathname.startsWith('/compendium')) manualRequests.push(request.url())
+    })
     await page.goto(url)
     await page.locator('#preview-query').waitFor()
     const heading = sections[screen]
@@ -89,6 +87,7 @@ async function measure(browser, url, profile, screen) {
         catalogRequests: api.length, catalogStartMs: api[0] && api[0].startTime - start, catalogWaitMs: api[0]?.duration,
       }
     })
+    assert.deepEqual(manualRequests, [])
     assert.equal(stats.catalogRequests, Number(expectsCatalog), 'Unexpected catalog request count for ' + screen)
     return stats
   } finally {
@@ -96,24 +95,9 @@ async function measure(browser, url, profile, screen) {
   }
 }
 
-const server = await preview({
-  logLevel: 'error', plugins: [{ name: 'screen-catalogs', configurePreviewServer }],
-  preview: { host: '127.0.0.1', port: 4197 },
-})
-try {
-  const browser = await chromium.launch({ channel: 'chrome', headless: true })
-  try {
-    for (let run = 1; run <= runs; run++) {
-      for (const profile of [{ mbps: 10, latency: 80 }, { mbps: 3, latency: 150 }]) {
-        for (const screen of Object.keys(screens)) {
-          const stats = await measure(browser, server.resolvedUrls.local[0], profile, screen)
-          console.log(JSON.stringify({ chrome: browser.version(), run, ...profile, screen, ...stats }))
-        }
-      }
-    }
-  } finally {
-    await browser.close()
+await profileWeb(4197, configurePreviewServer, async (browser, origin, profile, report) => {
+  for (const screen of Object.keys(screens)) {
+    const stats = await measure(browser, origin, profile, screen)
+    report({ screen, ...stats })
   }
-} finally {
-  await server.close()
-}
+})

@@ -1,23 +1,18 @@
 import assert from 'node:assert/strict'
-import { createRequire } from 'node:module'
-import { parseArgs } from 'node:util'
-import { preview } from 'vite'
+import { nodeHost, profileWeb } from './web-profile-host.js'
 import { sampleCharacter } from '../apps/web/src/sample.js'
 import { listCampaignEquipment } from '../packages/compendium/campaign-equipment.js'
 
-const { values } = parseArgs({ options: { runs: { type: 'string', default: '1' } } })
-const runs = Number(values.runs)
-assert(Number.isSafeInteger(runs) && runs > 0, 'Use --runs with a positive integer')
-const { chromium } = createRequire(import.meta.url)('playwright')
 const rosterKey = 'd20-modern-fallout-created-v1'
 const sampleKey = 'd20-modern-fallout-rowan-v1'
 const equipmentPath = '/api/compendium/equipment'
-const linked = { id: 'homebrew.benchmark', name: 'Benchmark item', kind: 'melee', stockUnit: 'weapon', attackType: 'Melee' }
-const catalogBody = JSON.stringify({ items: [...listCampaignEquipment(), linked] })
-const profiles = [{ mbps: 10, latency: 80 }, { mbps: 3, latency: 150 }]
+const equipment = listCampaignEquipment()
+const linked = nodeHost ? equipment.find(item => item.kind === 'melee' && item.stockUnit === 'weapon')
+  : { id: 'homebrew.benchmark', name: 'Benchmark item', kind: 'melee', stockUnit: 'weapon', attackType: 'Melee' }
+const catalogBody = nodeHost ? null : JSON.stringify({ items: [...equipment, linked] })
 const cases = [
   { size: 0 }, { size: 1 }, { size: 25 },
-  ...['success', 'slow', 'failure'].map(catalog => ({ size: 25, catalog })),
+  ...(nodeHost ? ['success'] : ['success', 'slow', 'failure']).map(catalog => ({ size: 25, catalog })),
 ]
 
 function fixture({ size, catalog }) {
@@ -65,10 +60,13 @@ function observe({ catalog, itemName }) {
     if (document.querySelector('.quick-skills .status')?.textContent === '1 check found.') {
       stats.searchMs ??= performance.now()
     }
-    if (catalog && (catalog === 'failure'
-      ? document.querySelector('.quick-attacks')?.textContent.includes('Retry catalog')
-      : document.querySelector('.quick-attack strong')?.textContent === itemName)) {
-      stats.catalogOutcomeMs ??= performance.now()
+    // A built-in item may already be visible while its catalog is still loading.
+    if (catalog && !stats.catalogOutcomeMs) {
+      const panel = document.querySelector('.quick-attacks')?.textContent
+      const retry = panel?.includes('Retry catalog')
+      const ready = !retry && !panel?.includes('Loading equipped items')
+        && document.querySelector('.quick-attack strong')?.textContent === itemName
+      if (catalog === 'failure' ? retry : ready) stats.catalogOutcomeMs = performance.now()
     }
     if (stats.searchMs && (!catalog || stats.catalogOutcomeMs)) observer.disconnect()
   }).observe(document, { subtree: true, childList: true, characterData: true })
@@ -92,13 +90,21 @@ async function measure(page, scenario, url, cache) {
     const entries = [...performance.getEntriesByType('navigation'), ...performance.getEntriesByType('resource')]
     return {
       ...window.benchmark, fcpMs: performance.getEntriesByName('first-contentful-paint')[0].startTime,
+      assetTransferBytes: entries.filter(entry => new URL(entry.name).pathname.startsWith('/assets/'))
+        .reduce((total, entry) => total + entry.transferSize, 0),
       encodedBytes: entries.reduce((total, entry) => total + entry.encodedBodySize, 0),
       transferBytes: entries.reduce((total, entry) => total + entry.transferSize, 0),
     }
   })
+  assert(!paths.some(path => path.startsWith('/compendium')), 'Unexpected manual request')
   stats.requests = paths.length
   stats.catalogRequests = paths.filter(path => path.startsWith('/api/')).length
   assert.equal(stats.catalogRequests, Number(Boolean(scenario.catalog)))
+  if (scenario.catalog === 'success') {
+    const responseEnd = await page.evaluate(path =>
+      performance.getEntriesByName(location.origin + path)[0]?.responseEnd, equipmentPath)
+    assert(responseEnd > 0 && stats.catalogOutcomeMs >= responseEnd, 'Catalog readiness preceded response')
+  }
   await page.locator('.character-header summary').click()
   await page.locator('#edit-name').fill('Edited')
   await page.evaluate(() => {
@@ -117,7 +123,7 @@ async function measure(page, scenario, url, cache) {
   return stats
 }
 
-async function runPair(browser, origin, profile, scenario, run) {
+async function runPair(browser, origin, profile, scenario, report) {
   const localStorage = fixture(scenario)
   const context = await browser.newContext({
     viewport: { width: 1366, height: 768 }, storageState: { cookies: [], origins: [{ origin, localStorage }] },
@@ -138,29 +144,13 @@ async function runPair(browser, origin, profile, scenario, run) {
         for (const { name, value } of entries) localStorage.setItem(name, value)
       }, localStorage)
       const metrics = await measure(page, scenario, origin, cache)
-      console.log(JSON.stringify({ chrome: browser.version(), run, ...profile, ...scenario, cache, ...metrics }))
+      report({ ...scenario, cache, ...metrics })
     }
   } finally {
     await context.close()
   }
 }
 
-const server = await preview({
-  logLevel: 'error', plugins: [{ name: 'benchmark-catalog', configurePreviewServer }],
-  preview: { host: '127.0.0.1', port: 4196 },
+await profileWeb(4196, configurePreviewServer, async (browser, origin, profile, report) => {
+  for (current of cases) await runPair(browser, origin, profile, current, report)
 })
-try {
-  const browser = await chromium.launch({ channel: 'chrome', headless: true })
-  try {
-    const origin = new URL(server.resolvedUrls.local[0]).origin
-    for (let run = 1; run <= runs; run++) {
-      for (const profile of profiles) {
-        for (current of cases) await runPair(browser, origin, profile, current, run)
-      }
-    }
-  } finally {
-    await browser.close()
-  }
-} finally {
-  await server.close()
-}
