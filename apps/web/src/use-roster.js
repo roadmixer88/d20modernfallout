@@ -41,9 +41,10 @@ export function useRoster(storage) {
     if (!roster.some(member => member.id === id)) return false
     const status = selectSavedCharacter(storage, id, blocked, versions)
     setSession(previous => ({ ...previous, activeId: id }))
-    setCreationStatus(status === 'Saved.' && pending.has(id)
-      ? 'Session only. This character has unsaved changes.' : status)
-    return true
+    const message = status === 'Saved.' && pending.has(id)
+      ? 'Session only. This character has unsaved changes.' : status
+    setCreationStatus(message)
+    return { warning: message !== 'Saved.' }
   }
 
   function removeCharacter() {

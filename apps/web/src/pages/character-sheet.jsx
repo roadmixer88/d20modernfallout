@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from 'react'
 import { CharacterHeader } from '../components/character-header.jsx'
-import { OptionDialog } from '../components/option-dialog.jsx'
+import { RosterControls } from '../components/roster-controls.jsx'
 import { RollHistory } from '../components/rolls.jsx'
 import { maximumHpChange } from '../../../../packages/rules/character-totals.js'
 import { SectionNav } from '../components/section-nav.jsx'
@@ -22,7 +22,6 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('all')
   const [creating, setCreating] = useState(false)
-  const [removing, setRemoving] = useState(false)
   const { noteDrafts, forgetDraft, saveNotebook } = useNotebookDrafts(character, persist)
   const sheet = useRef(null)
   const [screens, setScreens] = useState(() => ({ overview: Overview, ...initialScreens }))
@@ -72,9 +71,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     }
   }
 
-  const { addInventory, editInventory, removeInventory, linkInventory, toggleEquipment, useConsumable,
-    addWithdrawal, dismissCondition, saveCustomCondition, handleAddiction, updateTemporaryHp, onDamageChange } =
-    inventoryActions({ character, equipment, catalog, consumables, recordRoll, persist })
+  const inventory = inventoryActions({ character, equipment, catalog, consumables, recordRoll, persist })
 
   function toggleFavorite(name) {
     const favorites = character.favoriteSkills ?? []
@@ -91,15 +88,25 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     return persist(updated)
   }
 
-  function finishRemoval(confirmed) {
-    setRemoving(false)
-    if (!confirmed || !removeCharacter()) return
-    forgetDraft()
-    removeHistory()
+  function resetSection(target) {
     setQuery('')
     setFilter('all')
+    navigate('overview', target)
+  }
+
+  function selectCharacter(id) {
+    const result = switchCharacter(id)
+    if (!result) return
+    resetTurn()
+    resetSection(result.warning ? 'roster-status' : 'section-heading')
+  }
+
+  function removeActive() {
+    if (!removeCharacter()) return
+    forgetDraft()
+    removeHistory()
     dismissGearNotice()
-    navigate('overview')
+    resetSection()
   }
 
   function cancelCreation() {
@@ -114,46 +121,53 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
   if (creating) return <View onCancel={cancelCreation} onCreate={created => {
     createCharacter(created)
     resetTurn()
-    setQuery('')
-    setFilter('all')
     setCreating(false)
-    navigate('overview')
+    resetSection()
   }} />
 
-  const names = roster.map(row => row.name)
-  function rosterLabel(index) {
-    const name = names[index]
-    return names.indexOf(name) === names.lastIndexOf(name) ? name : `${name} (slot ${index + 1})`
+  function viewProps() {
+    const loadout = { ...equipment, catalog }
+    const rolls = { character, onRoll: sheetRoll }
+    const combat = { combatChoices, onCombatChange, equipment: loadout }
+    const skills = { favoriteSkills: character.favoriteSkills ?? [], onToggleFavorite: toggleFavorite,
+      activeArmor: equipment.activeArmor }
+    const situationalAbilities = <SituationalAbilities hasTurn={!!Object.keys(combatChoices ?? {}).length}
+      character={character} roster={roster} equipment={equipment} onAction={handleAbility} />
+
+    switch (location.section) {
+      case 'overview':
+        return { ...rolls, ...combat, ...skills, situationalAbilities,
+          onNavigate: navigate, onEdit: edit, onPreviewSearch: searchFromPreview,
+          onSaveCondition: inventory.saveCustomCondition, onDismissCondition: inventory.dismissCondition,
+          onAddictionEvent: inventory.handleAddiction, onUpdateTemporaryHp: inventory.updateTemporaryHp }
+      case 'skills':
+        return { ...rolls, ...skills, situationalAbilities, skillsLocation: location,
+          query, filter, onSearch: setQuery, onFilter: setFilter, onSaveSkillModifiers: saveSkillModifiers }
+      case 'combat':
+        return { ...rolls, ...combat, situationalAbilities, loadCatalog, latestRoll: history[0],
+          onDamageChange: inventory.onDamageChange, onDelayDamage: saveAbility, onResolveRoll: resolveRoll }
+      case 'gear':
+        return { character, onNavigate: navigate, loadCatalog, equipment: loadout, consumables,
+          onAddInventory: inventory.addInventory, onEditInventory: inventory.editInventory,
+          onRemoveInventory: inventory.removeInventory, onLinkInventory: inventory.linkInventory,
+          onToggleEquipment: inventory.toggleEquipment, onUseConsumable: inventory.useConsumable,
+          onAddWithdrawal: inventory.addWithdrawal }
+      case 'catalog':
+        return { character, equipment: loadout, onAddInventory: inventory.addInventory, onNavigate: navigate }
+      case 'progression':
+        return { ...rolls, onSaveProgression: persist }
+      case 'campaign':
+        return { character, noteDrafts, onSaveNotebook: saveNotebook }
+      case 'rules':
+        return {}
+    }
   }
 
   return (
     <div className="sheet" ref={sheet}>
       <CharacterHeader key={character.id} character={character} onNavigate={navigate} onEdit={edit} />
-      <div className="creation-entry">
-        <button id="create-character" type="button" onClick={() => setCreating(true)}>Create character</button>
-        {roster.length > 1 && <label>Active character <select value={character.id ?? ''} onChange={event => {
-          if (!switchCharacter(event.target.value)) return
-          resetTurn()
-          setQuery('')
-          setFilter('all')
-          navigate('overview')
-        }}>
-          {roster.map((record, index) => <option key={record.id} value={record.id}>{rosterLabel(index)}</option>)}
-        </select></label>}
-        {character.created && <button type="button" aria-haspopup="dialog" className="remove-character"
-          onClick={() => setRemoving(true)}>Remove character</button>}
-        {removing && <OptionDialog title="Remove saved character?" onFinish={finishRemoval}>
-          {finish => <div className="remove-character-confirm">
-            <strong>{rosterLabel(roster.findIndex(row => row.id === character.id))}</strong>
-            <p>{[character.player && 'Player ' + character.player, 'Level ' + character.level,
-              character.classes.map(entry => entry.name).join(', '), character.species].filter(Boolean).join(' · ')}</p>
-            <p>Removing this character also deletes their gear, notes and saved conditions from this browser. This cannot be undone.</p>
-            {roster.length === 1 && <p>The sample character will open.</p>}
-            <button type="button" onClick={finish}>Permanently remove</button>
-          </div>}
-        </OptionDialog>}
-        {creationStatus && <span className="status" role="status">{creationStatus}</span>}
-      </div>
+      <RosterControls character={character} roster={roster} status={creationStatus}
+        onCreate={() => setCreating(true)} onSwitch={selectCharacter} onRemove={removeActive} />
       <SectionNav active={location.section} onNavigate={navigate} />
       {gearNotice && <p role="status" className="status">{gearNotice}{' '}
         <button type="button" onClick={dismissGearNotice}>Dismiss</button>
@@ -163,22 +177,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
           onRoll={customRoll} />
         <main>
           {!View ? <PendingScreen key={location.section} name={location.section} setScreens={setScreens} /> :
-          <View key={character.id} character={character} latestRoll={history[0]}
-            onDelayDamage={saveAbility} onResolveRoll={resolveRoll}
-            combatChoices={combatChoices} onCombatChange={onCombatChange} onNavigate={navigate} onEdit={edit} onPreviewSearch={searchFromPreview}
-            query={query} filter={filter} onSearch={setQuery} onFilter={setFilter} skillsLocation={location}
-            loadCatalog={loadCatalog} onAddInventory={addInventory} onSaveProgression={persist}
-            onEditInventory={editInventory} onRemoveInventory={removeInventory} onLinkInventory={linkInventory}
-            favoriteSkills={character.favoriteSkills ?? []} onToggleFavorite={toggleFavorite}
-            onSaveSkillModifiers={saveSkillModifiers}
-            noteDrafts={noteDrafts} onSaveNotebook={saveNotebook}
-            equipment={{ ...equipment, catalog }} activeArmor={equipment.activeArmor} onToggleEquipment={toggleEquipment}
-            consumables={consumables} onUseConsumable={useConsumable} onAddWithdrawal={addWithdrawal} onDismissCondition={dismissCondition}
-            onDamageChange={onDamageChange}
-            onSaveCondition={saveCustomCondition}
-            onAddictionEvent={handleAddiction} onUpdateTemporaryHp={updateTemporaryHp} onRoll={sheetRoll}
-            situationalAbilities={<SituationalAbilities hasTurn={!!Object.keys(combatChoices ?? {}).length} character={character} roster={roster} equipment={equipment}
-              onAction={handleAbility} />} />}
+            <View key={character.id} {...viewProps()} />}
         </main>
       </div>
     </div>

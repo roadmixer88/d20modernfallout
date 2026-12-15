@@ -43,6 +43,19 @@ test('canceling removal leaves the roster and current character intact', () => {
   expect(localStorage.getItem(rosterKey)).toBe(initial)
 })
 
+test('switching focuses Overview on success and the warning if the destination changed in another tab', () => {
+  const { sheet } = setup([first, second])
+  const selector = sheet.querySelector('.creation-entry select')
+  changeValue(selector, second.id)
+  expect(document.activeElement).toBe(sheet.querySelector('#section-heading'))
+  const newer = JSON.stringify({ activeId: second.id, characters: [{ ...first, hp: 3 }, second] })
+  localStorage.setItem(rosterKey, newer)
+  changeValue(selector, first.id)
+  expect(document.activeElement).toBe(sheet.querySelector('.creation-entry [role=status]'))
+  expect(document.activeElement.textContent).toContain('another tab')
+  expect(localStorage.getItem(rosterKey)).toBe(newer)
+})
+
 test('removes only the selected id when two characters share a name and retains the survivor on reload', () => {
   const { sheet, open, confirm, reload } = setup([first, second])
   const selector = sheet.querySelector('.creation-entry select')
