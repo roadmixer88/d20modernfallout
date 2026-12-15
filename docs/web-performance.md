@@ -103,3 +103,33 @@ Run both checks above after editing these imports, the reviewed data or Vite con
 On Chrome 159 at 3 Mbps, 150 ms latency and 4× CPU slowdown, five alternating pairs of fresh sample loads gave median largest contentful paint of 1,552 ms in Phase 2 and 1,460 ms in Phase 3. After loading Overview, disconnecting each context and rolling Survival and Initiative with the same random input produced identical sheet text.
 
 All 24 startup and 16 first-open smoke scenarios completed. With 25 characters and no catalog dependency at 3 Mbps, cold largest contentful paint was 1,476 ms, warm paint was 508 ms and first successful search was 1,643 ms. A name edit still wrote 95,017 bytes. First screen mounts ranged from 209 to 341 ms. Rules search still took 3,029 ms including 2,719 ms of catalog wait. These are single-run observations for the smoke scenarios, not release percentiles.
+
+## Phase 4 comparison
+
+The sheet at `b34472c` selects the active character by ID from one roster. The sample remains separate. On a normal mount with a saved roster and no catalog changes, the sheet reads the roster once, restores each member once and writes nothing. The saved keys and record format are unchanged.
+
+| Responsibility | Owner |
+| --- | --- |
+| Roster, selection, session-only changes and grouped retries | `use-roster.js` |
+| Validation, latest-record comparisons and browser storage I/O | `character-storage.js` |
+| Turn state and per-character history | `use-rolls.js` |
+| Catalog refresh and inventory edits | `use-sheet-gear.js` and `inventory-actions.js` |
+| Cross-section draft retention and local editing | `use-notebook-drafts.js` and `views/notebook.jsx` |
+| Navigation and props for each screen | `pages/character-sheet.jsx` |
+
+Paths are relative to `apps/web/src`. The sheet component shrank from 463 to 185 lines. The added conflict checks increased initial compressed JavaScript from 244,424 to 245,850 bytes, within the 252,885-byte budget.
+
+The sheet compares the affected records with their last known versions before writing. A failed multi-character edit stays grouped for retry. A switch updates the selected ID without replacing character fields. In two Chrome tabs, an older edit previously replaced a newer saved name. The same sequence now preserves the newer name in storage and warns that the local edit is session-only. Concurrent read and write operations across browser tabs are still not atomic.
+
+### Large roster and first opens
+
+All 24 startup and 16 first-open scenarios completed on Chrome 159. At 3 Mbps with 25 characters and no linked catalog, the single-run comparison against Phase 3 (`23a844f`) showed the following results.
+
+| Measurement | Phase 3 | Phase 4 |
+| --- | ---: | ---: |
+| Cold largest contentful paint | 1,476 ms | 1,488 ms |
+| Warm largest contentful paint | 508 ms | 528 ms |
+| Cold first successful skill search | 1,643 ms | 1,641 ms |
+| Bytes written on a name edit | 95,017 | 95,017 |
+
+The small timing differences do not establish a speed change. A single edit still serializes the full roster. On the same network profile the sample's secondary screens mounted in 214–346 ms. Rules search took 3,008 ms including 2,694 ms of catalog wait. Profile the catalog request and interaction costs in Phase 5.

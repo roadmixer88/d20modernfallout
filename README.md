@@ -14,6 +14,12 @@ The application has no writable HTTP endpoints. The Node API accepts only `GET` 
 
 Only the GM publishes catalog changes through deployment. The CLI's `--append` and `--update` commands edit the local working copy. They never contact the server. Deploy the reviewed files and restart the API to make changes available to players.
 
+## Editing in more than one tab
+
+Use one tab per character when possible. The sheet checks the latest saved records before writing. If another tab already changed or removed a character involved in an edit, the sheet keeps your edits in the current tab and shows a **Session only** warning. Switching characters does not overwrite the newer record.
+
+Copy any changes you want to keep before reloading or closing that tab. Reload to see the latest saved version and reapply your changes there. Browser storage cannot lock simultaneous writes across tabs.
+
 ## Campaign notebook
 
 Open **Campaign & notes** to search the active character's plain-text notes by title or content. Filter by category or choose **Pin note** and **Save** to keep an entry at the top. Within each group the most recently saved notes appear first. Existing notes appear as **Campaign notes**.
