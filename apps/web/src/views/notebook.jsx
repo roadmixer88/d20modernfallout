@@ -13,23 +13,46 @@ function byPriority(a, b) {
   return Number(b.pinned) - Number(a.pinned) || (b.updatedAt ?? '').localeCompare(a.updatedAt ?? '')
 }
 
+function sameContent(a, b) {
+  return Object.keys(empty).every(key => a[key] === b[key])
+}
+
+function resume(notes, previous) {
+  if (!previous) return notes[0] ?? empty
+  const current = notes.find(note => note.id === previous.id)
+  if (!previous.draft) return current ?? (previous.id ? notes[0] : null) ?? empty
+  if (!previous.original || (current && sameContent(current, previous.original))) return previous.draft
+  // A roster refresh replaced or deleted the original. Keep the edit as a copy.
+  return { ...previous.draft, id: undefined }
+}
+
 export function Notebook({ character, drafts, onSave }) {
   const notes = [...notesFor(character)].sort(byPriority)
-  const [draft, setDraft] = useState(() => drafts?.current.get(character.id) ?? notes[0] ?? empty)
+  const [previous] = useState(() => drafts?.read())
+  const [draft, setDraft] = useState(() => resume(notes, previous))
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('')
-  const [status, setStatus] = useState('')
+  const [status, setStatus] = useState(previous?.original && !draft.id
+    ? 'The original note changed or was removed. Save creates a new note.' : '')
   const title = useRef(null)
   const saved = notes.find(note => note.id === draft.id)
-  const dirty = Object.keys(empty).some(key => draft[key] !== (saved ?? empty)[key])
+  const dirty = !sameContent(draft, saved ?? empty)
   const search = query.trim().toLowerCase()
   const matches = notes.filter(note => (!category || note.category === category) &&
     (note.title.toLowerCase().includes(search) || note.body.toLowerCase().includes(search)))
 
   function show(note, message = '') {
-    drafts?.current.set(character.id, note)
+    drafts?.remember({ id: note.id })
     setDraft(note)
     setStatus(message)
+  }
+
+  function edit(changes) {
+    const next = { ...draft, ...changes }
+    drafts?.remember(sameContent(next, saved ?? empty) ? { id: next.id } :
+      { id: next.id, draft: next, original: saved })
+    setDraft(next)
+    setStatus('')
   }
 
   function open(note) {
@@ -98,22 +121,22 @@ export function Notebook({ character, drafts, onSave }) {
         <form className="note-editor" onSubmit={save}>
           <label>Title
             <input ref={title} value={draft.title} placeholder="Defaults to the first line"
-              onChange={event => show({ ...draft, title: event.target.value })} />
+              onChange={event => edit({ title: event.target.value })} />
           </label>
           <div className="note-bar">
             <label>Category
-              <select value={draft.category} onChange={event => show({ ...draft, category: event.target.value })}>
+              <select value={draft.category} onChange={event => edit({ category: event.target.value })}>
                 {categories.map(name => <option key={name}>{name}</option>)}
               </select>
             </label>
             <label className="note-pin">
               <input type="checkbox" checked={draft.pinned}
-                onChange={event => show({ ...draft, pinned: event.target.checked })} /> Pin note
+                onChange={event => edit({ pinned: event.target.checked })} /> Pin note
             </label>
           </div>
           <label>Note
             <textarea id="edit-notes" rows="10" value={draft.body} placeholder="Write a note…"
-              onChange={event => show({ ...draft, body: event.target.value })} />
+            onChange={event => edit({ body: event.target.value })} />
           </label>
           {saved && <small>
             {saved.createdAt && <>Created {dateFormat.format(new Date(saved.createdAt))} · </>}

@@ -7,6 +7,7 @@ import { SectionNav } from '../components/section-nav.jsx'
 import { Overview } from '../views/overview.jsx'
 import { PendingScreen } from './screens.jsx'
 import { applyCharacterEdit, browserStorage } from '../character-storage.js'
+import { useNotebookDrafts } from '../use-notebook-drafts.js'
 import { useRoster } from '../use-roster.js'
 import { fetchEquipmentCatalog } from '../equipment-catalog.js'
 import { inventoryActions } from '../inventory-actions.js'
@@ -22,7 +23,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
   const [filter, setFilter] = useState('all')
   const [creating, setCreating] = useState(false)
   const [removing, setRemoving] = useState(false)
-  const noteDrafts = useRef(new Map())
+  const { noteDrafts, forgetDraft, saveNotebook } = useNotebookDrafts(character, persist)
   const sheet = useRef(null)
   const [screens, setScreens] = useState(() => ({ overview: Overview, ...initialScreens }))
   const View = screens[creating ? 'creation' : location.section]
@@ -90,15 +91,10 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     return persist(updated)
   }
 
-  function saveNotebook(notebook) {
-    const updated = { ...character, notebook, notes: '' }
-    return persist(updated)
-  }
-
   function finishRemoval(confirmed) {
     setRemoving(false)
     if (!confirmed || !removeCharacter()) return
-    noteDrafts.current.delete(character.id)
+    forgetDraft()
     removeHistory()
     setQuery('')
     setFilter('all')

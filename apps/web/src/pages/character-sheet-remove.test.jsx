@@ -108,6 +108,35 @@ test('saving HP after removal preserves recent notes from another tab on the sur
   expect(sheet.querySelector('#edit-hp').value).toBe('9')
 })
 
+test.each([false, true])('refreshes selected notes after removal without losing a local draft (edited: %s)', edited => {
+  const original = { id: 'log', title: 'Journal', body: 'First version' }
+  const sibling = { ...second, notebook: [{ id: 'pinned', title: 'Pinned', pinned: true }, original] }
+  const { sheet, open, confirm } = setup([first, sibling])
+  const select = sheet.querySelector('.creation-entry select')
+  const campaign = () => changeValue(sheet.querySelector('#section'), 'campaign')
+  const body = () => sheet.querySelector('#edit-notes')
+  changeValue(select, sibling.id)
+  campaign()
+  click(sheet.querySelectorAll('.note-list button')[1])
+  if (edited) changeValue(body(), 'Local draft')
+  changeValue(select, first.id)
+  open()
+  const latest = { ...original, body: 'Other tab' }
+  localStorage.setItem(rosterKey, JSON.stringify({ activeId: first.id,
+    characters: [first, { ...sibling, notebook: [latest] }] }))
+  confirm()
+  campaign()
+  expect(body().value).toBe(edited ? 'Local draft' : latest.body)
+  if (edited) {
+    expect(sheet.querySelector('.note-editor .status').textContent).toContain('Save creates a new note')
+    click(sheet.querySelector('.note-editor button[type=submit]'))
+    const [copy, current] = JSON.parse(localStorage.getItem(rosterKey)).characters[0].notebook
+    expect(copy.id).not.toBe(latest.id)
+    expect(copy.body).toBe('Local draft')
+    expect(current).toMatchObject(latest)
+  }
+})
+
 test('a failed storage write preserves both characters and reports the failure', () => {
   const fail = () => { throw new Error('Storage blocked') }
   const { sheet, open, confirm, initial } = setup([first, second], {
