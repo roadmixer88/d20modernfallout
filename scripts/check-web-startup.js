@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { gzipSync } from 'node:zlib'
 import { JSDOM } from 'jsdom'
 import { build } from 'vite'
+import { sheetInputs } from '../packages/compendium/sheet-records.js'
 
 const deferred = [
   'pages/character-creation.jsx',
@@ -26,6 +27,7 @@ for (const tag of document.querySelectorAll('link[rel~="modulepreload"],script[t
 // Set iteration visits newly added static imports, including shared dependencies, once.
 let gzipBytes = 0
 const eagerScreens = []
+const rulesInputs = []
 for (const name of initial) {
   const chunk = chunks.get(name)
   assert(chunk, 'Unexpected startup module ' + name)
@@ -33,9 +35,16 @@ for (const name of initial) {
   gzipBytes += gzipSync(chunk.code).length
   for (const id of Object.keys(chunk.modules)) {
     if (deferred.some(screen => id.endsWith('/apps/web/src/' + screen))) eagerScreens.push(id)
+    if (id.includes('/rules/') && id.split('?')[0].endsWith('.json')) rulesInputs.push(id.split('/rules/').at(-1))
   }
 }
-console.log(JSON.stringify({ initial: [...initial], gzipBytes, eagerScreens }))
+console.log(JSON.stringify({ initial: [...initial], gzipBytes, eagerScreens, rulesInputs: rulesInputs.sort() }))
 assert(initial.size > 0, 'Missing startup JavaScript')
 assert.deepEqual(eagerScreens, [], 'Deferred screen modules loaded on startup')
-assert(gzipBytes <= 300000, 'Startup JavaScript exceeds 300,000 gzip bytes')
+for (const file of Object.keys(sheetInputs)) {
+  const source = 'converted/' + file
+  const imports = rulesInputs.filter(id => id.split('?')[0] === source)
+  assert.deepEqual(imports, [source + '?sheet'], 'Expected only the sheet projection of ' + source)
+}
+// Keep at least 10% of the Phase 2 startup payload (280,984 gzip bytes) off the critical path.
+assert(gzipBytes <= 252885, 'Startup JavaScript exceeds 252,885 gzip bytes')

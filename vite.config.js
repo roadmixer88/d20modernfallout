@@ -1,5 +1,29 @@
 import { fileURLToPath } from 'node:url'
-import { defineConfig } from 'vite'
+import { defineConfig, normalizePath } from 'vite'
+import { sheetInputs, sheetRecords } from './packages/compendium/sheet-records.js'
+
+const compendium = normalizePath(fileURLToPath(new URL('./packages/compendium/', import.meta.url)))
+const converted = normalizePath(fileURLToPath(new URL('./rules/converted/', import.meta.url)))
+
+// A separate module ID lets a full bundle and its sheet projection coexist.
+// Vite still reads and watches the original JSON, then handles serialization.
+const sheetData = {
+  name: 'sheet-data',
+  apply: 'build',
+  enforce: 'pre',
+  resolveId(source, importer) {
+    if (!source.startsWith('../../rules/converted/')) return
+    const file = source.slice('../../rules/converted/'.length)
+    if (sheetInputs[file]?.readers.some(reader => importer === compendium + reader)) {
+      return converted + file + '?sheet'
+    }
+  },
+  transform(source, id) {
+    if (!id.startsWith(converted) || !id.endsWith('.json?sheet')) return
+    const file = id.slice(converted.length, -'?sheet'.length)
+    return JSON.stringify(sheetRecords(file, JSON.parse(source)))
+  },
+}
 
 // Vite's development server falls back to the sheet for directory URLs in public/.
 function manualIndex(server) {
@@ -15,7 +39,7 @@ function manualIndex(server) {
 }
 
 export default defineConfig({
-  plugins: [{ name: 'manual-index', configureServer: manualIndex, configurePreviewServer: manualIndex }],
+  plugins: [sheetData, { name: 'manual-index', configureServer: manualIndex, configurePreviewServer: manualIndex }],
   root: fileURLToPath(new URL('./apps/web', import.meta.url)),
   build: {
     outDir: fileURLToPath(new URL('./dist', import.meta.url)),
@@ -26,7 +50,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('/rules/converted/') && id.endsWith('.json')) return 'rules-compendium'
+          if (id.startsWith(converted) && /\.json(\?sheet)?$/.test(id)) return 'rules-compendium'
         },
       },
     },

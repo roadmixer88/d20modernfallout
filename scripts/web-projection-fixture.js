@@ -1,0 +1,41 @@
+// This entry runs twice, directly in Node and through the production web build.
+import * as creation from '../packages/compendium/character-creation.js'
+import * as gear from '../packages/compendium/starting-equipment.js'
+import * as skills from '../packages/compendium/skills.js'
+import { inventoryProfiles, findCampaignConsumable } from '../packages/compendium/inventory-profiles.js'
+import { progressionCatalog } from '../packages/compendium/advancement.js'
+import { availableAbilities } from '../packages/rules/activations.js'
+import { rollWithTraits } from '../packages/rules/special-rolls.js'
+import { loadSheet } from '../apps/web/src/character-storage.js'
+import { equipmentLoadout } from '../apps/web/src/equipment.js'
+import { skillTotals } from '../apps/web/src/skill-totals.js'
+
+const inventory = inventoryProfiles()
+export const catalogs = {
+  creation: { ...creation },
+  gear: { ...gear },
+  inventory,
+  consumables: inventory.map(item => findCampaignConsumable({ catalogId: item.id })),
+  languages: [skills.languageSkills, skills.languageExamples],
+}
+
+export function options(character) {
+  return {
+    creation: skills.startingSkillOptions(character),
+    advancement: skills.levelSkillOptions(character),
+    checks: skills.skillAbilityChecks(character),
+    progression: progressionCatalog(character),
+  }
+}
+
+export function sheet(raw) {
+  const { character } = loadSheet({ getItem: key => key === 'd20-modern-fallout-created-v1' ? raw : null })
+  const equipment = equipmentLoadout(character)
+  const checks = skills.characterSkills(character).map(skill => {
+    const totals = skillTotals(character, skill, equipment.activeArmor)
+    const { total, rollRows } = totals.check
+    const result = rollWithTraits(character, { dice: '1d20', modifier: total, rows: rollRows }, () => 0.5)
+    return { skill, totals, result }
+  })
+  return { character, equipment, checks, abilities: availableAbilities(character) }
+}
