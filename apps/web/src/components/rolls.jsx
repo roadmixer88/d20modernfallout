@@ -1,4 +1,4 @@
-import React, { useId, useState } from 'react'
+import React, { memo, useId, useState } from 'react'
 import { specialRollOptions } from '../../../../packages/rules/special-rolls.js'
 import { checkModifier, diceFormula } from '../../../../packages/rules/dice.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
@@ -17,21 +17,20 @@ export function RollButton({ onRoll, label, dice = '1d20', modifier = 0, rows = 
   )
 }
 
-function RollActions({ entry, character, roster, onModify }) {
-  const [message, report] = useState('')
+function RollActions({ entry, character, roster, onModify, message }) {
   const options = specialRollOptions(character, roster, entry)
   if (!options.length && !message) return null
   return <div className="roll-actions">
     {options.map(option => <div key={option.id}>
       <button type="button" disabled={!!option.disabled} title={option.source}
-        onClick={() => report(onModify(option.id))}>{option.name}</button>
+        onClick={() => onModify(option.id)}>{option.name}</button>
       <small>{option.disabled || option.description}</small>
     </div>)}
     <div aria-live="polite">{message}</div>
   </div>
 }
 
-function RollEntry({ entry, children }) {
+const RollEntry = memo(function RollEntry({ entry, children }) {
   const { label, roll, rows, minimum } = entry
   const description = useId()
   const breakdown = [
@@ -57,6 +56,33 @@ function RollEntry({ entry, children }) {
       {children}
     </li>
   )
+})
+
+const pageSize = 25
+
+function RollPages({ entries, children }) {
+  const [selection, setSelection] = useState(null)
+  const latest = entries[0].id
+  const start = selection?.latest === latest ? selection.start : 0
+  return <>
+    {entries.length > pageSize && (
+      <select className="roll-pages" aria-label="Roll history page, newest first" value={start}
+        onChange={event => setSelection({ latest, start: Number(event.target.value) })}>
+        {Array.from({ length: Math.ceil(entries.length / pageSize) }, (_, page) => {
+          const offset = page * pageSize
+          const end = Math.min(offset + pageSize, entries.length)
+          return <option key={offset} value={offset}>
+            {page ? `Rolls ${entries.length - offset}–${entries.length - end + 1}` : `Newest ${end}`} of {entries.length}
+          </option>
+        })}
+      </select>
+    )}
+    <ol key={start} className="roll-list" start={start + 1}>
+      {entries.slice(start, start + pageSize).map(entry => (
+        <RollEntry key={entry.id} entry={entry}>{entry === entries[0] && children}</RollEntry>
+      ))}
+    </ol>
+  </>
 }
 
 function GeneralRoller({ character, onRoll }) {
@@ -93,8 +119,10 @@ function GeneralRoller({ character, onRoll }) {
 
 export function RollHistory({ character = {}, entries, onRoll, roster = [], onModify }) {
   const latest = entries[0]
-  const hasOptions = onModify && latest && specialRollOptions(character, roster, latest).some(option => !option.disabled)
+  // Save feedback belongs to the roll, even while its page is unmounted.
+  const [feedback, setFeedback] = useState(null)
   const [expanded, setExpanded] = useState(() => !globalThis.matchMedia?.('(max-width: 54rem)').matches)
+  const hasOptions = !expanded && onModify && latest && specialRollOptions(character, roster, latest).some(option => !option.disabled)
   const body = useId()
   return (
     <aside className={`panel roll-history${expanded ? '' : ' roll-history-collapsed'}`} aria-labelledby="roll-history-heading">
@@ -114,13 +142,13 @@ export function RollHistory({ character = {}, entries, onRoll, roster = [], onMo
             <GeneralRoller character={character} onRoll={onRoll} />
           </Disclosure>
         )}
-        {latest ? (
-          <ol className="roll-list">
-            {entries.map(entry => <RollEntry key={entry.id} entry={entry}>
-              {entry === latest && onModify && <RollActions {...{ entry, character, roster, onModify }} />}
-            </RollEntry>)}
-          </ol>
-        ) : <p className="roll-empty">No rolls yet.</p>}
+        {expanded && (latest ? (
+          <RollPages key={character.id} entries={entries}>
+            {onModify && <RollActions entry={latest} character={character} roster={roster}
+              message={feedback && feedback.id === latest.id ? feedback.message : ''}
+              onModify={option => setFeedback({ id: latest.id, message: onModify(option) })} />}
+          </RollPages>
+        ) : <p className="roll-empty">No rolls yet.</p>)}
       </div>
       {!expanded && latest && <p className="roll-latest" aria-hidden="true" title={latest.label}>
         <span>{latest.label}</span> <strong>{latest.result}</strong>

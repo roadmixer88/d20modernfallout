@@ -123,6 +123,7 @@ label { display: block; margin-bottom: .25rem; font-weight: 600; }
 .general-roller-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem; }
 .general-roller .status { margin: .35rem 0 0; }
 .roll-empty { margin: 0; color: var(--muted); }
+.roll-pages { width: 100%; margin-bottom: .5rem; }
 .roll-list { list-style: none; padding: 0; margin: 0; max-height: clamp(5rem, 100dvh - 16rem, 32rem); overflow: auto; }
 .roll-latest { margin: .4rem 0 0; color: var(--accent); font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap; }
 @media (min-width: 54.001rem) {
