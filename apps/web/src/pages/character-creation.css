@@ -8,12 +8,13 @@
 .creation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .65rem 1rem; }
 .creation label :is(select, textarea, input:not([type="radio"], [type="checkbox"])) { display: block; width: 100%; margin-top: .3rem; }
 .creation label { margin-bottom: .7rem; }
-.creation fieldset { border: 1px solid var(--border); border-radius: .35rem; margin: .7rem 0; min-width: 0; }
+/* Let nested pickers override these defaults regardless of import order. */
+.creation :where(fieldset) { border: 1px solid var(--border); border-radius: .35rem; margin: .7rem 0; min-width: 0; }
 .creation-method label { display: flex; align-items: center; gap: .55rem; margin: 0; }
 .occupation-skills .trait-chips { margin-bottom: .6rem; }
 .creation-budget { padding: .65rem .8rem; border: 1px solid var(--border); border-radius: .35rem; }
 .creation-budget strong { color: var(--accent); }
-.creation input:is([type="radio"], [type="checkbox"]) { min-height: 2rem; accent-color: var(--accent); }
+.creation input:where([type="radio"], [type="checkbox"]) { min-height: 2rem; accent-color: var(--accent); }
 .creation-review dd { white-space: pre-line; }
 .creation-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
 .creation .creation-check { display: flex; align-items: center; gap: .55rem; }
