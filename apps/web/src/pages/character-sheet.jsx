@@ -1,21 +1,16 @@
-import React, { useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
-import { useCatalog } from '../catalog.js'
+import React, { useLayoutEffect, useRef, useState } from 'react'
 import { CharacterHeader } from '../components/character-header.jsx'
 import { OptionDialog } from '../components/option-dialog.jsx'
 import { RollHistory } from '../components/rolls.jsx'
-import { addictionEvent, changeConditions, endDose, startWithdrawal, takeDose } from '../../../../packages/rules/chem-effects.js'
 import { maximumHpChange } from '../../../../packages/rules/character-totals.js'
-import { conditionTotal } from '../../../../packages/rules/conditions.js'
-import { spendTemporaryHp } from '../../../../packages/rules/damage.js'
 import { SectionNav } from '../components/section-nav.jsx'
 import { Overview } from '../views/overview.jsx'
 import { PendingScreen } from './screens.jsx'
 import { applyCharacterEdit, browserStorage } from '../character-storage.js'
 import { useRoster } from '../use-roster.js'
-import { carriedWeight, combineDoses, linkEquipment, prepareInventoryRow } from '../character-inventory.js'
 import { fetchEquipmentCatalog } from '../equipment-catalog.js'
-import { equipmentLoadout, equipmentSelection } from '../equipment.js'
-import { consumableProfile, consumableProfiles } from '../consumables.js'
+import { inventoryActions } from '../inventory-actions.js'
+import { useSheetGear } from '../use-sheet-gear.js'
 import { useRolls } from '../use-rolls.js'
 import { SituationalAbilities } from '../views/situational-abilities.jsx'
 
@@ -27,26 +22,13 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
   const [filter, setFilter] = useState('all')
   const [creating, setCreating] = useState(false)
   const [removing, setRemoving] = useState(false)
-  const [gearNotice, setGearNotice] = useState('')
   const noteDrafts = useRef(new Map())
   const sheet = useRef(null)
   const [screens, setScreens] = useState(() => ({ overview: Overview, ...initialScreens }))
   const View = screens[creating ? 'creation' : location.section]
-  const needsCatalog = ['gear', 'catalog'].includes(location.section) || character.inventory.some(item =>
-    item.catalogId && item.stockUnit !== 'finished-dose') ||
-    roster.some(record => record.inventory.some(item => item.catalogId?.startsWith('homebrew.')))
-  const catalog = useCatalog(needsCatalog && !creating ? loadCatalog : undefined)
-  const equipment = equipmentLoadout(character, catalog.items)
-  const consumables = consumableProfiles(catalog.items)
-
-  const refresh = useEffectEvent(refreshGear)
-  useLayoutEffect(() => {
-    if (catalog.status !== 'ready') return
-    const profiles = new Map(catalog.items.filter(item => item.id.startsWith('homebrew.')).map(item => [item.id, item]))
-    if (!profiles.size) return
-    const notices = refresh(profiles)
-    if (notices.length) setGearNotice(notices.join(' '))
-  }, [catalog.status, catalog.items, storage])
+  const { catalog, equipment, consumables, gearNotice, dismissGearNotice } = useSheetGear({
+    section: location.section, character, roster, loadCatalog: creating ? undefined : loadCatalog, refreshGear,
+  })
 
   useLayoutEffect(() => {
     if (!View || creating || !location.target || !sheet.current) return
@@ -89,120 +71,9 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     }
   }
 
-  function saveInventory(inventory, changes = {}) {
-    const updated = { ...character, ...changes, inventory, carriedWeight: carriedWeight(inventory),
-      equipped: changes.equipped ?? equipmentSelection(character, inventory) }
-    const message = persist(updated)
-    return { ok: true, message: message === 'Saved.' ? undefined : message }
-  }
-
-  function saveEffect({ conditions, hp, message, error }) {
-    if (error) return { ok: false, message: error }
-    if (!conditions) return { ok: true, message }
-    const actionPoints = character.actionPoints + (conditionTotal({ conditions }, 'stat.action-points')
-      - conditionTotal(character, 'stat.action-points'))
-    if (!Number.isSafeInteger(hp) || !Number.isSafeInteger(actionPoints)) {
-      return { ok: false, message: 'Use smaller adjustments for HP and Action Points.' }
-    }
-    const updated = { ...character, conditions, hp, actionPoints }
-    const status = persist(updated)
-    return { ok: true, message: status === 'Saved.' ? message : status }
-  }
-
-  function saveCustomCondition(draft, id) {
-    const current = character.conditions ?? []
-    const conditions = id
-      ? current.map(row => row.kind === 'custom' && row.id === id ? { ...row, ...draft } : row)
-      : [...current, { ...draft, kind: 'custom', id: crypto.randomUUID() }]
-    return saveEffect(changeConditions(character, conditions))
-  }
-
-  function dismissCondition(id) {
-    const ending = character.conditions.find(c => c.id === id)
-    if (!ending || ending.kind === 'failed-miracle') return
-    if (ending.kind === 'custom') {
-      return saveEffect(changeConditions(character, character.conditions.filter(row => row !== ending)))
-    }
-    return saveEffect(endDose(character, ending, recordRoll, equipment.activeArmor))
-  }
-
-  function updateTemporaryHp(id, rawValue) {
-    const amount = Number(rawValue)
-    const current = character.conditions ?? []
-    const dose = current.find(condition => condition.id === id)
-    if (!rawValue.trim() || !Number.isSafeInteger(amount) || amount < 0 || dose?.temporaryHp == null || amount > dose.temporaryHp) {
-      return { ok: false, message: `Enter a whole number from 0 to ${dose?.temporaryHp ?? 0}.` }
-    }
-    const result = saveEffect(changeConditions(character, spendTemporaryHp(current, id, dose.temporaryHp - amount)))
-    return { ...result, value: amount, message: result.message ?? 'Saved.' }
-  }
-
-  function addWithdrawal(sourceId) {
-    const profile = consumables.find(profile => profile.id === sourceId)
-    return saveEffect(startWithdrawal(character, profile, recordRoll))
-  }
-
-  function handleAddiction(id, event, treated) {
-    const condition = character.conditions.find(c => c.id === id)
-    if (event === 'withdraw') return addWithdrawal(condition.sourceId)
-    return saveEffect(addictionEvent(character, condition, event, treated, recordRoll))
-  }
-
-  function useConsumable(id, recoveryId, herbal) {
-    const item = character.inventory.find(item => item.id === id)
-    const profile = item && consumableProfile(item, consumables)
-    if (!profile || !item.quantity) return { ok: false, message: 'No units of this consumable are available.' }
-    if (profile.kind === 'chem' && character.specialAbilities?.some(({ name }) => name === 'Rabid')) {
-      return { ok: false, message: 'Chems have no effect on this character because of Rabid.' }
-    }
-    const { conditions, hp, error, message } = takeDose(character, profile, recordRoll, recoveryId, herbal)
-    if (error) return { ok: false, message: error }
-    const result = saveInventory(character.inventory.map(row => row.id === id
-      ? { ...row, quantity: row.quantity - 1 }
-      : row), { conditions, hp })
-    return { ...result, message: result.message ?? message }
-  }
-
-  function toggleEquipment(id, kind) {
-    const entry = equipment[kind]?.find(entry => entry.item.id === id)
-    if (!entry || entry.blocked || entry.item.quantity === 0) return { ok: false, message: 'This item cannot be equipped.' }
-    const equipped = equipmentSelection(character)
-    if (kind === 'armor') equipped.armorId = entry.equipped ? null : id
-    else equipped.weaponIds = entry.equipped ? equipped.weaponIds.filter(weaponId => weaponId !== id)
-      : [...equipped.weaponIds, id]
-    const updated = { ...character, equipped }
-    const message = persist(updated)
-    return { ok: true, message: message === 'Saved.' ? undefined : message }
-  }
-
-  function addInventory(fields) {
-    const { row, message } = prepareInventoryRow(fields)
-    if (!row) return { ok: false, message }
-    const id = globalThis.crypto.randomUUID()
-    const inventory = combineDoses([...character.inventory, { ...row, id }])
-    if (!inventory) return { ok: false, message: 'The combined dose quantity is too large.' }
-    return saveInventory(inventory)
-  }
-
-  function editInventory(id, fields) {
-    const existing = character.inventory.find(item => item.id === id)
-    if (!existing) return { ok: false, message: 'Inventory item could not be found.' }
-    const { row, message } = prepareInventoryRow(fields, existing)
-    if (!row) return { ok: false, message }
-    return saveInventory(character.inventory.map(item => item.id === id ? row : item))
-  }
-
-  function removeInventory(id) {
-    return saveInventory(character.inventory.filter(item => item.id !== id))
-  }
-
-  function linkInventory(id, catalogId) {
-    const item = character.inventory.find(row => row.id === id)
-    const profile = catalog.status === 'ready' && catalog.items.find(entry => entry.id === catalogId)
-    const linked = linkEquipment(item, profile)
-    if (!linked) return { ok: false, message: 'This item cannot be linked. Refresh the catalog and choose again.' }
-    return saveInventory(character.inventory.map(row => row === item ? linked : row), { equipped: character.equipped })
-  }
+  const { addInventory, editInventory, removeInventory, linkInventory, toggleEquipment, useConsumable,
+    addWithdrawal, dismissCondition, saveCustomCondition, handleAddiction, updateTemporaryHp, onDamageChange } =
+    inventoryActions({ character, equipment, catalog, consumables, recordRoll, persist })
 
   function toggleFavorite(name) {
     const favorites = character.favoriteSkills ?? []
@@ -231,7 +102,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     removeHistory()
     setQuery('')
     setFilter('all')
-    setGearNotice('')
+    dismissGearNotice()
     navigate('overview')
   }
 
@@ -289,7 +160,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
       </div>
       <SectionNav active={location.section} onNavigate={navigate} />
       {gearNotice && <p role="status" className="status">{gearNotice}{' '}
-        <button type="button" onClick={() => setGearNotice('')}>Dismiss</button>
+        <button type="button" onClick={dismissGearNotice}>Dismiss</button>
       </p>}
       <div className="sheet-content">
         <RollHistory character={character} entries={history} roster={roster} onModify={modifyRoll}
@@ -307,7 +178,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
             noteDrafts={noteDrafts} onSaveNotebook={saveNotebook}
             equipment={{ ...equipment, catalog }} activeArmor={equipment.activeArmor} onToggleEquipment={toggleEquipment}
             consumables={consumables} onUseConsumable={useConsumable} onAddWithdrawal={addWithdrawal} onDismissCondition={dismissCondition}
-            onDamageChange={(conditions, hp) => saveEffect(changeConditions(character, conditions, hp))}
+            onDamageChange={onDamageChange}
             onSaveCondition={saveCustomCondition}
             onAddictionEvent={handleAddiction} onUpdateTemporaryHp={updateTemporaryHp} onRoll={sheetRoll}
             situationalAbilities={<SituationalAbilities hasTurn={!!Object.keys(combatChoices ?? {}).length} character={character} roster={roster} equipment={equipment}
