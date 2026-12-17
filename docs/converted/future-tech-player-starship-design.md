@@ -1,6 +1,6 @@
-# Future Tech player rules — Starship design
+# Starship design
 
-Source: *D20 Future Tech*, physical PDF pages 33–39 (printed pages 32–38), through the system patrol craft example.
+Source: *D20 Future Tech*, physical PDF pages 33–39 (printed pages 32–38).
 
 ## Design sequence
 
@@ -46,7 +46,7 @@ Pick the ship’s Hit Dice within the entry’s range. Each Hit Die grants 20 hi
 
 ¹ Large starships are rare, and most are unmanned drones.
 
-The source column reads “Minimum Passenger.” The adjudicated heading reflects the maximum described in the passenger rules. The final three headings are visibly split as “Max Systems,” “Defense Systems,” and “Weapon Base Purchase DC.” The rules on physical page 38 give the same Hit Dice divisor for weapons and defenses. The table preserves the two range columns in their printed order.
+Treat the passenger count as a maximum, even though the table calls it “Minimum Passenger.” Use the same Hit Dice divisor for weapons and defenses (*d20 Future Tech*, PDF p. 38).
 
 ### Table 2-2: Starship Sizes
 
@@ -84,7 +84,7 @@ Additional cores follow the upgrade process. Only one core can be active. If the
 | Zero-point cell | 8 | — | 47 | Res (+2) | 8 |
 | Singularity generator | 9 | 47 | 50 | Res (+2) | 0 |
 
-## Sidebar — Core Containment
+## Core Containment
 
 When a defense system would be destroyed, core containment can take the damage instead. A breached containment field exposes crew to a moderately radioactive source. Power cells and solar cells are immune to core containment damage.
 
@@ -120,7 +120,7 @@ Fuel duration is 6 months. Dark-matter scoops can gather ambient fuel. Dark-matt
 
 ### Tachyonic collider (PL 7)
 
-Requires no fuel. A containment breach adds a time dilation effect of 60.2 until repaired. See the Time Dilation sidebar on printed page 100 of D20 Future.
+Requires no fuel. A containment breach adds a time dilation effect of 60.2 until repaired. See [Time Dilation](future-player-traveler-science.md#table-6-3--time-dilation) (*d20 Future*, p. 100).
 
 ### Dynamic mass reactor (PL 8)
 

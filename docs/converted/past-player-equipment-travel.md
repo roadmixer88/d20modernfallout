@@ -1,6 +1,8 @@
-# Past player equipment and travel
+# Equipment and travel
 
-Source: *d20 Past*, physical PDF pages 20–35 (printed pages 19–34), from Equipment through Ships and Winds. Introduction years are setting guidance for Fallout salvage and manufacture. The entries use tabletop statistics.
+Source: *d20 Past*, physical PDF pages 20–35 (printed pages 19–34).
+
+Introduction years guide Fallout salvage and manufacture.
 
 ## Equipment availability
 
@@ -266,7 +268,7 @@ Use the quarterstaff as a double weapon with normal two-weapon penalties, or att
 
 ## Armor
 
-All eight rows of Table 2-11 on physical page 28 are in the reviewed [Past armor reference](past-armor.md). Apply Core armor proficiency and movement rules. The descriptions on physical pages 28–29 add setting context and no additional character modifiers.
+See the [Past armor reference](past-armor.md). Apply Core armor proficiency and movement rules.
 
 ### Table 2-12 — Sailing Ships
 

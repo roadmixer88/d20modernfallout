@@ -1,4 +1,4 @@
-# Future player cybernetics
+# Cybernetics
 
 Source: *d20 Future*, physical PDF pages 193–200 (printed 192–199).
 

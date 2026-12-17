@@ -1,6 +1,8 @@
-# Core skills reference
+# Class skills and training requirements
 
-Table 2-4. PDF page 47, printed page 46.
+Source: *d20 Modern Core Rulebook*, Table 2-4. PDF page 47, printed page 46.
+
+**C** means class skill and **X** means cross-class skill. Apply any armor penalty to skills marked ¹. For actions marked ², see the individual skill description.
 
 | Skill | Ability | Untrained? | Strong | Fast | Tough | Smart | Ded | Char | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -71,12 +73,6 @@ Table 2-4. PDF page 47, printed page 46.
 | Swim | Str | Yes | C | X | X | X | X | X | Move or full |
 | Treat Injury | Wis | Yes | X | X | X | X | C | X | ² |
 | Tumble ¹ | Dex | No | X | C | X | X | X | X | React or move |
-
-C means class skill. X means cross-class skill.
-
-¹ Your armor penalty, if any, applies.
-
-² See the individual skill description for details.
 
 The table marks whether an untrained character can generally use a skill with 0 ranks. The skill’s specific rules can override these entries for particular checks. For example, the Repair entry permits a jury-rig check untrained, and Sleight of Hand and Ride describe specific armor-penalty rules. See printed pages 70 and 72 (PDF pages 71 and 73).
 

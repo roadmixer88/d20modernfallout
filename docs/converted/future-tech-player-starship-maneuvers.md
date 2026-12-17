@@ -1,6 +1,6 @@
-# Future Tech player rules — Starship maneuvers and crew actions
+# Starship maneuvers and crew actions
 
-Source: *D20 Future Tech*, physical PDF pages 39–41 (printed pages 38–40), through Restore Shields.
+Source: *D20 Future Tech*, physical PDF pages 39–41 (printed pages 38–40).
 
 ## Starship combat maneuvers
 
@@ -46,7 +46,7 @@ Make a Pilot check modified by ship type and size. The adjusted result grants th
 
 ### Sideswipe
 
-Enter the target’s square during movement at no additional movement cost. Pilots make opposed Pilot checks. If the initiator succeeds, both ships take collision damage with a multiplier of one-quarter. The target pilot can make a DC 15 Reflex save to halve that damage for both ships. At the start of its next turn, the target pilot must make a DC 15 Pilot check or lose control. The continuation also lists a base sideswipe DC of 15 with relative size modifiers.
+Enter the target’s square during movement at no additional movement cost. Pilots make opposed Pilot checks. If the initiator succeeds, both ships take collision damage with a multiplier of one-quarter. The target pilot can make a DC 15 Reflex save to halve that damage for both ships. At the start of its next turn, the target pilot must make a DC 15 Pilot check or lose control. The sideswipe rules also give a base sideswipe DC of 15 with relative size modifiers.
 
 ### Sideswipe DC modifiers
 

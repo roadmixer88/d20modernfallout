@@ -1,6 +1,6 @@
-# Apocalypse ruins, scavenging and trade
+# Ruins, scavenging and trade
 
-Source: *d20 Apocalypse*, physical PDF 16–24, Chapter 2 through Reliability. PDF and printed page numbers match.
+Source: *d20 Apocalypse*, physical PDF 16–24, Chapter 2 through Reliability.
 
 ## Structure condition
 
@@ -120,7 +120,7 @@ Roll Search once per 1,000 square feet. Each check takes ten minutes or 3 hours 
 | Moderately scavenged | -5 |
 | Heavily scavenged | -15 |
 
-## Sidebar — Why Can’t I Scavenge Everything?
+## Why Can’t I Scavenge Everything?
 
 Random salvage covers common findings. The GM places major finds such as functioning vehicles, armor or weapons as discoveries or adventure rewards.
 
@@ -205,11 +205,11 @@ Optional for a Fallout campaign. In the Apocalypse barter rules 1 TU is approxim
 
 Give an indifferent merchant twice the TU you receive. A friendly merchant asks 1½ times the TU and a helpful merchant trades at parity. A merchant who needs the offered item may offer parity even if indifferent.
 
-## Sidebar — Additional gear
+## Additional gear
 
 For an item from another book, match type and restriction to a similar purchase DC entry within the same equipment family. Use that item’s TU with GM judgment if the match is approximate.
 
-## Sidebar — Equipment availability
+## Equipment availability
 
 Starting gear choices use the TU budget. After play begins, availability depends on each trader. As a rough guide half the stock value is common 1–2 TU consumables, a quarter common 3–4 TU miscellaneous gear and a quarter valuable equipment. Trader personal equipment is in addition to these values.
 

@@ -1,6 +1,8 @@
-# Starting Occupations
+# Starting occupations
 
-Source: D20 Modern - Core Rulebook.pdf, PDF pages 33–35 (printed 32–34). Academic is in the separate pilot. PDF page 36 begins the next section.
+Source: D20 Modern - Core Rulebook.pdf, PDF pages 33–35 (printed 32–34).
+
+See [Academic](../rules-pilot.md#academic) for the academic occupation.
 
 Select one starting occupation for a 1st-level character. Its benefits apply once, at character creation. Each occupation may have prerequisites, provides permanent class skills chosen from its list, may provide a bonus feat or Reputation bonus, and increases Wealth. A selected permanent class skill remains a class skill; if already a class skill when selected, the character receives a one-time +1 competence bonus on checks with it. Occupation availability is subject to the GM.
 
@@ -28,8 +30,6 @@ For every entry below, choose the stated number of distinct skills as permanent 
 | White Collar (35 / 34) | Age 23+ | 2 | Computer Use, Diplomacy, Knowledge (art), Knowledge (business), Knowledge (civics), Knowledge (earth and life sciences), Knowledge (history), Knowledge (physical sciences), Knowledge (technology), Research | — | — | +3 |
 
 Student: for a college-age student, also pick a major field of study.
-
-The source contains no occupation tables or sidebars; the table above reorganizes the mechanics for comparison. Descriptions and the illustration caption follow.
 
 ## Occupation descriptions
 
@@ -68,6 +68,3 @@ The source contains no occupation tables or sidebars; the table above reorganize
 **Technician** (PDF 35 / printed 34). Scientists and engineers of all types fit within the scope of this starting occupation.
 
 **White Collar** (PDF 35 / printed 34). Office workers and desk jockeys, lawyers, accountants, insurance agents, bank personnel, financial advisors, tax preparers, clerks, sales personnel, real estate agents, and a variety of mid-level managers fall within the scope of this starting occupation.
-
-*Illustration caption, PDF 34 / printed 33:* Stephanie wound up on the wrong side of the law in her past.
-

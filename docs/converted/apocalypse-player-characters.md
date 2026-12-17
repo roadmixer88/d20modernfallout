@@ -1,6 +1,8 @@
-# Apocalypse character options
+# Character options
 
-Source: *d20 Apocalypse*, Chapter 3, physical and printed PDF pages 56–63. These are general player options for review in Atomic Sunrise and Plague World. Occupation and class changes apply in the Apocalypse campaign context. Core provides the underlying rules.
+Source: *d20 Apocalypse*, Chapter 3, PDF pages 56–63.
+
+These options build on the Core rules for [Atomic Sunrise](apocalypse-player-atomic-sunrise.md) and [Plague World](apocalypse-player-plague-world.md). Occupation and class changes apply within Apocalypse campaigns.
 
 ## Starting occupations
 
@@ -279,4 +281,4 @@ Once per day, upon finding miscellaneous items while scavenging, choose to roll 
 | 95–97 | Toiletries kit | True |
 | 98–100 | Undercover vest | False |
 
-¹ The ammunition kit, electrical generator and toiletries kit are described in Chapter 2. The two printed column pairs are combined into one ordered lookup.
+¹ The ammunition kit, electrical generator and toiletries kit are described in Chapter 2.

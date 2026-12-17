@@ -1,12 +1,14 @@
-# Core advanced classes, Part 4
+# Personality and Negotiator
 
-Source: D20 Modern - Core Rulebook.pdf, PDF pages 184–188 and printed pages 183–187. The Personality starts after Investigator’s Sixth Sense in the right column of PDF page 184. The Negotiator starts below Compelling Performance in the right column of PDF page 186 and ends with Sow Distrust on PDF page 188. Chapter Seven begins on its own page, PDF page 189. No boxed sidebar or table footnote appears in this range.
+Source: D20 Modern - Core Rulebook.pdf, PDF pages 184–188 and printed pages 183–187.
 
 **Shared advancement.** Each class gains 6 + half total character level, rounded down, in action points per class level. Apply Constitution to hit points and Intelligence to skill points, with the general minimums. Class bonus feats are gained at class levels 3, 6 and 9 and require their listed prerequisites.
 
 ## Personality
 
-PDF pages 184–186. Fame and a public career support the Personality’s influence and access. Read the right columns on PDF pages 184–185, then the table spanning page 186. Finish the bonus feat list and Royalty, Winning Smile, and Compelling Performance down its left column. Compelling Performance continues in the upper right before the Negotiator.
+Source: PDF pages 184–186.
+
+Fame and a public career support the Personality’s influence and access.
 
 **Requirements.** 6 ranks in Diplomacy, 6 ranks in one Perform specialty, and Renown.
 
@@ -14,7 +16,7 @@ PDF pages 184–186. Fame and a public career support the Personality’s influe
 
 ### Table 6-11 — The Personality
 
-PDF page 186.
+Source: PDF page 186.
 
 | Level | Base attack | Fort | Ref | Will | Special | Defense | Reputation |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
@@ -30,8 +32,6 @@ PDF page 186.
 | 10 | +5 | +5 | +5 | +3 | Compelling performance | +3 | +5 |
 
 **Bonus feats.** Alertness, Animal Affinity, Combat Expertise, Confident, Creative, Deceptive, Defensive Martial Arts, Educated, Trustworthy.
-
-**Illustration caption (PDF page 185).** Alexandra Gordon, Personality.
 
 **Unlimited Access (level 1).** Add Personality level to Diplomacy or Bluff checks to enter a private party or invitation-only event. The hero can also make a Diplomacy check to upgrade a purchased show or transportation ticket, or hotel room, using the DCs below.
 
@@ -58,7 +58,9 @@ PDF page 186.
 
 ## Negotiator
 
-PDF pages 186–188. The Negotiator specializes in bargaining and mediation. Its introduction starts in the right column of PDF page 186. The class details follow in the right column of 187. Talk Down continues under the table on PDF page 188, followed by No Sweat and Sow Distrust. Sow Distrust finishes at the top of the right column.
+Source: PDF pages 186–188.
+
+The Negotiator specializes in bargaining and mediation.
 
 **Requirements.** 6 ranks each in Bluff and Diplomacy, and Alertness.
 
@@ -66,7 +68,7 @@ PDF pages 186–188. The Negotiator specializes in bargaining and mediation. Its
 
 ### Table 6-12 — The Negotiator
 
-PDF page 188.
+Source: PDF page 188.
 
 | Level | Base attack | Fort | Ref | Will | Special | Defense | Reputation |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
@@ -83,8 +85,6 @@ PDF page 188.
 
 **Bonus feats.** Advanced Firearms Proficiency, Armor Proficiency (light), Armor Proficiency (medium), Attentive, Confident, Dead Aim, Deceptive, Educated, Far Shot, Iron Will, Personal Firearms Proficiency, Trustworthy.
 
-**Illustration caption (PDF page 187).** Troy Bellarosa, Negotiator.
-
 **Conceal Motive (level 1).** Add Negotiator level when opposing a Sense Motive check.
 
 **React First (level 2).** Contact and speak to the participants before combat. If another participant starts hostilities, gain a free readied move or attack action before initiative, with the effect of surprise.
@@ -98,5 +98,3 @@ PDF page 188.
 **Sow Distrust (level 8).** Use a full-round action and know both the target’s name and the name of the character the distrust is directed toward. The target must hear and understand the hero, and cannot be an ally. A failed Will save worsens its attitude toward the designated character by one step. Each use gives a new save. On reaching hostile, the target attacks the designated character. A successful save preserves existing shifts but makes the target immune to that Negotiator’s further attempts for 24 hours.
 
 **Talk Down, all opponents (level 10).** The range becomes 30 feet and the effect covers every opponent who can hear and understand the hero’s voice.
-
-**Illustration caption (PDF page 188).** Investigating a crime scene.

@@ -1,8 +1,6 @@
-# Future Tech mecha equipment and sample builds
+# Mecha equipment and sample builds
 
-Source: *d20 Future Tech*, physical PDF 72–82 (printed 71–81), from Mecha Movement Systems through Final Judge.
-
-Antigrav Cushion, Energy Shields, Barrage, Hunter, Sapper Tag, P–7 Rail Gun, BT–11 Laser Glaive, Dexterity Booster, Singularity Core, and Sledgehammer continue across columns or pages. The four power cores are grouped together under Miscellaneous equipment.
+Source: *d20 Future Tech*, physical PDF 72–82 (printed 71–81).
 
 ## Movement systems
 

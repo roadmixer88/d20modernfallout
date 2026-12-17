@@ -1,10 +1,12 @@
-# Fallout player equipment
+# Equipment
 
-Source: *Fallout d20 Rules*, Chapter 5, physical PDF pages 48–79 (chapter pages 1–32). Numeric prices are listed values in the campaign’s chosen currency or barter. The compact tables below read rows in the printed order and retain game-specific footnotes and conditions. When reading the scanned prose, finish the left column before moving to the right. Page 71 repeats part of its text on page 72. The chapter proceeds from currency and items to medical services and drugs, then weapons and ammunition, finishing with armor and vehicles.
+Source: *Fallout d20 Rules*, Chapter 5, PDF pages 48–79.
+
+Prices use the campaign’s currency or equivalent barter value.
 
 ## Currency, equipment and services
 
-On PDF 48, **Currency in the Wastes** continues from the bottom left to the top right. The GM determines usable currency and exchange or barter values. Supply depends on settlement size and whether salvage remains functional. High-technology goods generally cost proportionally more. PDF 50 notes that age and storage may affect scavenged or perishable items at GM discretion.
+The GM determines usable currency and exchange or barter values. Supply depends on settlement size and whether salvage remains functional. High-technology goods generally cost proportionally more. Age and storage may affect scavenged or perishable items at GM discretion.
 
 | Item or service | Price | Game rules | PDF page |
 | --- | ---: | --- | ---: |
@@ -29,7 +31,7 @@ On PDF 48, **Currency in the Wastes** continues from the bottom left to the top 
 
 ## Drugs and addiction
 
-PDF 51 introduces drug availability and PDF 52 specifies the main supplement’s addiction rules. See the [cross-supplement comparison](fallout-rules-conflicts.md) for differences from the standalone drug PDF.
+For the 2277 campaign, see [chem effects and withdrawal](drugs.md). The following rules come from *Fallout d20 Rules* (pp. 51–53). [Compare the two sets of drug rules](fallout-rules-conflicts.md).
 
 Addiction requires another dose every 24 hours to avoid withdrawal until reuse. Breaking addiction takes a daily DC 30 Fortitude save for one week. In the drug’s presence, a cured addict uses Will DC 25 and a current addict Will DC 30 to refrain.
 
@@ -53,7 +55,7 @@ Addiction requires another dose every 24 hours to avoid withdrawal until reuse. 
 
 ## Weapons and ammunition
 
-Weapon descriptions start in the lower right on PDF 53. The first conventional weapon table follows the trap entries on PDF 62. Prices below are from the item entries where given, separate from the original stat tables.
+These prices come from individual item descriptions and may differ from the weapon tables.
 
 - **Weapon availability and prices.** Simple melee items are generally available. Firearms and ammunition are scarcer, with energy weapons, special ammunition and power cells hardest to find. The source gives generic ammunition prices 2½–5×, common rifle/handgun ammunition 2–3× and guns 4–8× the referenced Core prices. Base equipment values and Core purchase DCs use different scales that need a campaign conversion. (PDF 54–70.)
 - **Minigun modes.** Optional minigun rules support mounted and handheld modes. Mounted allows use of Burst Fire and Strafe and multiplies the range increment by 1.5. Handheld requires Large size or Strength 18 or more, reduces range to 0.75, and allows only Burst Fire or Strafe for attacks. A natural 1 or 2 when firing handheld causes loss of control, with the item’s damage in an area equal to half the modified range. (PDF 62–67.)
@@ -63,7 +65,9 @@ Weapon descriptions start in the lower right on PDF 53. The first conventional w
 
 ### Table 5-1 · Conventional Handguns
 
-PDF 62 (printed 15). Proficiency: Personal Firearms Proficiency.
+Source: PDF 62 (printed 15).
+
+Proficiency: Personal Firearms Proficiency.
 
 | Weapon | Damage | Crit | Type | Range (ft.) | Rate | Magazine | Size | Weight (lb.) | Price |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -85,7 +89,9 @@ PDF 62 (printed 15). Proficiency: Personal Firearms Proficiency.
 
 ### Table 5-2 · Conventional Longarms
 
-PDF 63 (printed 16). Proficiency: Personal Firearms Proficiency.
+Source: PDF 63 (printed 16).
+
+Proficiency: Personal Firearms Proficiency.
 
 | Weapon | Damage | Crit | Type | Range (ft.) | Rate | Magazine | Size | Weight (lb.) | Price |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -128,7 +134,9 @@ Use the Medium profile in eligible Human and Ghoul starting pools. Super Mutants
 
 ### Table 5-3 · Miniguns
 
-PDF 63 (printed 16). Proficiency: Exotic Weapon Proficiency (minigun or energy weapon).
+Source: PDF 63 (printed 16).
+
+Proficiency: Exotic Weapon Proficiency (minigun or energy weapon).
 
 | Weapon | Damage | Crit | Type | Range (ft.) | Rate | Magazine | Size | Weight (lb.) | Price |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -142,7 +150,9 @@ PDF 63 (printed 16). Proficiency: Exotic Weapon Proficiency (minigun or energy w
 
 ### Table 5-4 · Machine Guns
 
-PDF 64 (printed 17). Proficiency: Exotic Firearms Proficiency.
+Source: PDF 64 (printed 17).
+
+Proficiency: Exotic Firearms Proficiency.
 
 | Weapon | Damage | Crit | Type | Range (ft.) | Rate | Magazine | Size | Weight (lb.) | Price |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -151,10 +161,11 @@ PDF 64 (printed 17). Proficiency: Exotic Firearms Proficiency.
 | B.A.R. (MMG) | 2d8 | 20 | Bal | 80 | A | 20 box (.30cal) | Large | 20 | 2750 |
 | M249 SAW (LMG) | 2d8 | 20 | Bal | 100 | A | 200 box (5.56mm) | Large | 15 | 2300 |
 
-
 ### Table 5-5 · Energy Handguns
 
-PDF 64 (printed 17). Proficiency: Exotic Weapons Proficiency (energy weapon).
+Source: PDF 64 (printed 17).
+
+Proficiency: Exotic Weapons Proficiency (energy weapon).
 
 | Weapon | Damage | Crit | Type | Range (ft.) | Rate | Magazine | Size | Weight (lb.) | Price |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -172,7 +183,9 @@ PDF 64 (printed 17). Proficiency: Exotic Weapons Proficiency (energy weapon).
 
 ### Table 5-6 · Energy Longarms
 
-PDF 65 (printed 18). Proficiency: Exotic Weapons Proficiency (energy weapon).
+Source: PDF 65 (printed 18).
+
+Proficiency: Exotic Weapons Proficiency (energy weapon).
 
 | Weapon | Damage | Crit | Type | Range (ft.) | Rate | Magazine | Size | Weight (lb.) | Price |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -188,7 +201,9 @@ PDF 65 (printed 18). Proficiency: Exotic Weapons Proficiency (energy weapon).
 
 ### Table 5-7 · Other Ranged Weapons
 
-PDF 65 (printed 18). Proficiency: None.
+Source: PDF 65 (printed 18).
+
+Proficiency: None.
 
 | Weapon | Damage | Crit | Type | Range (ft.) | Rate | Magazine | Size | Weight (lb.) | Price |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -201,7 +216,9 @@ PDF 65 (printed 18). Proficiency: None.
 
 ### Table 5-8 · Unarmed Melee Weapons
 
-PDF 65 (printed 18). Proficiency: Simple Weapons Proficiency.
+Source: PDF 65 (printed 18).
+
+Proficiency: Simple Weapons Proficiency.
 
 | Weapon | Damage | Crit | Type | Range (ft.) | Rate | Magazine | Size | Weight (lb.) | Price |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -216,7 +233,9 @@ PDF 65 (printed 18). Proficiency: Simple Weapons Proficiency.
 
 ### Table 5-9 · Melee Weapons
 
-PDF 66 (printed 19). Proficiency: Simple Weapons Proficiency.
+Source: PDF 66 (printed 19).
+
+Proficiency: Simple Weapons Proficiency.
 
 | Weapon | Damage | Crit | Type | Range (ft.) | Rate | Magazine | Size | Weight (lb.) | Price |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -228,7 +247,9 @@ PDF 66 (printed 19). Proficiency: Simple Weapons Proficiency.
 
 ### Table 5-10 · Powered Melee Weapons
 
-PDF 66 (printed 19). Proficiency: Powered Melee Weapon Proficiency.
+Source: PDF 66 (printed 19).
+
+Proficiency: Powered Melee Weapon Proficiency.
 
 | Weapon | Damage | Crit | Type | Range (ft.) | Rate | Magazine | Size | Weight (lb.) | Price |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -244,7 +265,7 @@ PDF 66 (printed 19). Proficiency: Powered Melee Weapon Proficiency.
 
 ### Table 5-11 · Explosives
 
-PDF 66 (printed 19).
+Source: PDF 66 (printed 19).
 
 | Weapon | Damage | Type | Area (ft.) | Reflex DC | Range (ft.) | Size | Weight (lb.) | Price |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -260,7 +281,7 @@ PDF 66 (printed 19).
 
 ### Table 5-12 · Traps and Landmines
 
-PDF 67 (printed 20).
+Source: PDF 67 (printed 20).
 
 | Weapon | Damage | Type | Area (ft.) | Reflex DC | Range (ft.) | Size | Weight (lb.) | Price |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -284,7 +305,7 @@ The Salvage Cutter is original campaign equipment. The T45LE's name and price co
 
 ### Table 5-13 · Ammunition Types
 
-PDF 69–70 (printed 22–23).
+Source: PDF 69–70 (printed 22–23).
 
 | Ammunition | Variant | Quantity | Price | Weight (lb.) | Damage |
 | --- | --- | --- | --- | --- | --- |
@@ -328,7 +349,7 @@ PDF 69–70 (printed 22–23).
 
 ### Table 5-14 · Firearm Modification
 
-PDF 70 (printed 23).
+Source: PDF 70 (printed 23).
 
 | Category | Cost | Weeks | DC |
 | --- | --- | --- | --- |
@@ -339,7 +360,7 @@ PDF 70 (printed 23).
 
 ### Table 5-16 · Reloading game Craft checks
 
-PDF 71 (printed 24).
+Source: PDF 71 (printed 24).
 
 | Component | Game skill | DC | Hours | Quantity | Failure (%) |
 | --- | --- | --- | --- | --- | --- |
@@ -362,7 +383,7 @@ PDF 71 (printed 24).
 
 ### Table 5-17 · Light Armor
 
-PDF 74 (printed 27).
+Source: PDF 74 (printed 27).
 
 | Armor | Type | Equip. Bonus | Nonproficiency Bonus | Max Dex Bonus | Armor Penalty | Speed (ft.) | Weight (lb.) | DR | Price |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -374,7 +395,7 @@ PDF 74 (printed 27).
 
 ### Table 5-18 · Medium Armor
 
-PDF 74 (printed 27).
+Source: PDF 74 (printed 27).
 
 | Armor | Type | Equip. Bonus | Nonproficiency Bonus | Max Dex Bonus | Armor Penalty | Speed (ft.) | Weight (lb.) | DR | Price |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -391,7 +412,7 @@ PDF 74 (printed 27).
 
 ### Table 5-19 · Powered Armor
 
-PDF 75 (printed 28).
+Source: PDF 75 (printed 28).
 
 | Armor | Type | Equip. Bonus | Nonproficiency Bonus | Max Dex Bonus | Armor Penalty | Speed (ft.) | Weight (lb.) | DR | Price |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -404,7 +425,7 @@ PDF 75 (printed 28).
 
 ### Table 5-20 · Scratch Built Armor
 
-PDF 77 (printed 30).
+Source: PDF 77 (printed 30).
 
 | Category | Material | Arms | Legs | Torso | Head |
 | --- | --- | --- | --- | --- | --- |
@@ -426,7 +447,7 @@ PDF 77 (printed 30).
 
 ### Table 5-21 · Vehicles
 
-PDF 79 (printed 32).
+Source: PDF 79 (printed 32).
 
 | Name | Crew | Passengers | Cargo | Initiative | Maneuver | Top Speed | Defense | DR | HP | Size | Cover |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -442,11 +463,10 @@ PDF 79 (printed 32).
 
 ### Table 5-22 · Vehicle Weapons
 
-PDF 79 (printed 32).
+Source: PDF 79 (printed 32).
 
 | Weapon | Damage | Crit | Type | Range (ft.) | Rate | Magazine | Size |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Sherman M3 75mm cannon | 7d12 | 20 | Bal | 300 | Single | 1 (75mm) | Huge |
 
-
-Armor modification, scratch-built armor qualities, and operating vehicles are covered in the [companion rules extract](fallout-armor-vehicle-rules.md).
+Armor modification, scratch-built armor qualities, and operating vehicles are covered in the [armor and vehicle rules](fallout-armor-vehicle-rules.md).

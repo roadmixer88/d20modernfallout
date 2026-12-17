@@ -1,16 +1,20 @@
-# Core player rules from Chapter Seven
+# Encounter rewards, contacts and environmental hazards
 
-Source: *d20 Modern Core Rulebook*, physical PDF pages 189–216 (printed 188–215). The extract follows page and column order for the material that governs player characters.
+Source: *d20 Modern Core Rulebook*, physical PDF pages 189–216 (printed 188–215).
 
-## PDF page 194 · Printed page 193 · Circumstance adjustments
+## Circumstance adjustments
+
+Source: PDF page 194.
 
 A favorable circumstance can add a +2 circumstance bonus to a d20 roll or lower the target DC by 2. An unfavorable circumstance can apply −2 to the roll or add 2 to the DC. Choose one application per circumstance. Additional distinct circumstances can contribute. The printed example makes a Gather Information DC of 25 into 23 because the hero has a favorable local reputation.
 
-## PDF page 197 · Printed page 196 · Optional character generation and massive damage setting
+## Optional character generation and massive damage setting
 
-The **Reality Level** sidebar changes point-buy budgets and the massive damage threshold according to the campaign’s selected mode. Heroic is the default.
+Source: PDF page 197.
 
-### Sidebar. Reality Level
+The **Reality Level** option changes point-buy budgets and the massive damage threshold according to the campaign’s selected mode. Heroic is the default.
+
+### Reality level
 
 | realityLevel | pointBuyBudget | massiveDamageThreshold |
 | --- | --- | --- |
@@ -18,9 +22,11 @@ The **Reality Level** sidebar changes point-buy budgets and the massive damage t
 | Heroic | 25 | Current Constitution score |
 | Super heroic | 32 | 50 |
 
-## PDF page 201 · Printed page 200 · Changing attitudes and encounter terrain
+## Changing attitudes and encounter terrain
 
-A hero can use Diplomacy to change a GM character’s attitude, or a Charisma check with no Diplomacy ranks. A poor result can worsen attitude. A hero generally cannot repeat the attempt. Each player retains control of their own hero’s attitude. The skill description supplies the attitude DCs. The terrain examples begin below the attitude discussion and continue into the top of the right column.
+Source: PDF page 201.
+
+A hero can use Diplomacy to change a GM character’s attitude, or a Charisma check with no Diplomacy ranks. A poor result can worsen attitude. A hero generally cannot repeat the attempt. Each player retains control of their own hero’s attitude. The skill description supplies the attitude DCs.
 
 ### Example terrain effects
 
@@ -32,9 +38,11 @@ A hero can use Diplomacy to change a GM character’s attitude, or a Charisma ch
 | Swamp or marsh | — | — | Half speed. A dropped item can be lost. |
 | Ice | Dexterity each round | 10 | Fall on failure. Standing takes a move action. |
 
-## PDF page 205 · Printed page 204 · Prices, wealth benchmarks, and rewards
+## Prices, wealth benchmarks, and rewards
 
-The purchase DC explanation starts in the left column and crosses to the top of the right. For unlisted equipment, select the nearest listed item cost that meets or exceeds the item’s value. Table 7-2 lists typical current Wealth as a benchmark. Its neighboring action-point estimate is half the hero’s level. These are estimates for an existing hero. Adventure monetary rewards use Table 7-3. To value a series of encounters, calculate a combined Encounter Level using their individual challenge ratings and divide the result by two.
+Source: PDF page 205.
+
+For unlisted equipment, select the nearest listed item cost that meets or exceeds the item’s value. Table 7-2 lists typical current Wealth as a benchmark. Its neighboring action-point estimate is half the hero’s level. These are estimates for an existing hero. Adventure monetary rewards use Table 7-3. To value a series of encounters, calculate a combined Encounter Level using their individual challenge ratings and divide the result by two.
 
 ### Table 7-1. Purchase DCs
 
@@ -142,11 +150,13 @@ These are reference values. The first level is +7 and the second is +5 in the pr
 | 19 | 22 |
 | 20 | 23 |
 
-## PDF page 206 · Printed page 205 · Encounter level inputs for hero awards
+## Encounter level inputs for hero awards
 
-The crew gains XP for completing encounter goals. Skill, roleplay, and combat can all overcome obstacles. The encounter’s EL measures challenge and feeds the XP table. The boxed shortcut describes using the single opponent’s CR in ordinary combat conditions.
+Source: PDF page 206.
 
-> **Sidebar · ELs for Simple Encounters.** In a typical battle against one opponent, the foe’s CR is the encounter level.
+The crew gains XP for completing encounter goals. Skill, roleplay, and combat can all overcome obstacles. The encounter’s EL measures challenge and feeds the XP table.
+
+> **ELs for Simple Encounters.** In a typical battle against one opponent, the foe’s CR is the encounter level.
 
 When calculating an encounter from multiple applicable obstacles, count obstacles encountered together. For unequal CRs, average and round down, then add the adjustment below. For a hazard without a save add 1 CR, and for a magical hazard add 1 CR. The ongoing damage column assumes at least two intervals of potential exposure. Essential unopposed skill checks use the skill-check CR table. Ancillary checks and checks opposed by already-counted opponents do not add another CR.
 
@@ -184,7 +194,9 @@ When calculating an encounter from multiple applicable obstacles, count obstacle
 | 5 | 5 |
 | 6+ | 6 |
 
-## PDF page 208 · Printed page 207 · Threat and circumstances
+## Threat and circumstances
+
+Source: PDF page 208.
 
 Apply the threat multiplier and adjust for an intrinsic scenario advantage. A distinct opposition advantage increases EL by one-third. A distinct opposition disadvantage decreases EL by one-third. Round the result down, potentially to 0. The paragraph referring to Table 7-6 before the encounter form table points to Table 7-7 by subject.
 
@@ -196,9 +208,11 @@ Apply the threat multiplier and adjust for an intrinsic scenario advantage. A di
 | Low threat | 0.5 |
 | No threat | 0.25 |
 
-## PDF page 209 · Printed page 208 · Experience point awards
+## Experience point awards
 
-Cross-reference average participating party level and encounter level for the recommended total. The printed table has two halves, with ELs 1–10 above ELs 11–20. Dashes below transcribe source cells with no recommendation. Divide the award among the heroes who participated. The example on PDF page 210 grants 2,100 total XP to five 5th-level heroes for an EL 6 encounter, or 420 XP each.
+Source: PDF page 209.
+
+Cross-reference average participating party level and encounter level for the recommended total. A dash means there is no recommended award. Divide the award among the heroes who participated. The example on PDF page 210 grants 2,100 total XP to five 5th-level heroes for an EL 6 encounter, or 420 XP each.
 
 ### Table 7-8. Experience Point Awards (EL 1–10)
 
@@ -248,9 +262,11 @@ Cross-reference average participating party level and encounter level for the re
 
 **Adjudication.** PDF page 210 says to use average party level and divide XP among participants, without specifying how to round either result. PDF page 208 permits EL 0, which Table 7-8 does not list. PDF page 205 does not specify rounding an odd combined EL for monetary rewards.
 
-## PDF page 212 · Printed page 211 · Favors and contacts
+## Favors and contacts
 
-The Favors section uses 1d20 + favor bonus against a GM-set DC. These are guideline DCs. The Charismatic Hero’s Favor talent supplies its own range, prerequisites and restrictions. Contacts continue to PDF page 213 in three groups. Information contacts provide leads, expert contacts provide capabilities, and resource contacts can provide gear, personnel, transportation or loans.
+Source: PDF page 212.
+
+For favors, roll 1d20 + favor bonus against a GM-set DC. These are guideline DCs. The Charismatic Hero’s Favor talent supplies its own range, prerequisites and restrictions. Information contacts provide leads, expert contacts provide capabilities, and resource contacts can provide gear, personnel, transportation or loans.
 
 ### Favor DC guidelines
 
@@ -260,9 +276,11 @@ The Favors section uses 1d20 + favor bonus against a GM-set DC. These are guidel
 | Problematic | 15 | Up to current Wealth bonus |
 | Difficult | 20 | Up to twice current Wealth bonus |
 
-## PDF page 214 · Printed page 213 · Resource access, lighting, and environmental exposure
+## Resource access, lighting, and environmental exposure
 
-The Resources entry begins on PDF page 213 and continues into the top of the left column. The Hero Skill Check Bonus applies when the hero uses the facility’s equipment. Resource Skill Mod applies when its personnel perform the check. The Time column gives the personnel turnaround. The Environment follows the resource table.
+Source: PDF page 214.
+
+The Hero Skill Check Bonus applies when the hero uses the facility’s equipment. Resource Skill Mod applies when its personnel perform the check. The Time column gives the personnel turnaround.
 
 ### Resource access guidelines
 
@@ -294,7 +312,7 @@ The Resources entry begins on PDF page 213 and continues into the top of the lef
 
 * The flashlight entry says 20 feet in the column. The footnote specifies a beam 30 feet long and 5 feet high. Preserve both figures pending interpretation.
 
-**Heat and Cold** begins at the bottom of the left column. For an unprotected hero, ordinary severe exposure calls for a Fortitude save each hour at DC 15 +1 per prior check, with 1d4 damage on failure. Searing heat or bitter cold changes the interval to 10 minutes and the damage to 1d6. Heavy clothing or armor generally imposes −4 against heat and provides a +4 equipment bonus against cold. A Survival check against DC 15 provides a +4 competence bonus on the save. Exposure damage makes a hero fatigued and cannot be healed before the conditions stop or are counteracted.
+**Heat and cold.** For an unprotected hero, ordinary severe exposure calls for a Fortitude save each hour at DC 15 +1 per prior check, with 1d4 damage on failure. Searing heat or bitter cold changes the interval to 10 minutes and the damage to 1d6. Heavy clothing or armor generally imposes −4 against heat and provides a +4 equipment bonus against cold. A Survival check against DC 15 provides a +4 competence bonus on the save. Exposure damage makes a hero fatigued and cannot be healed before the conditions stop or are counteracted.
 
 **Catching on Fire.** When exposure calls for the check, Reflex DC 15 prevents ignition. Ignition deals 1d6 damage. In each subsequent round, a successful Reflex save ends the fire, and a failure deals another 1d6. Sufficient water extinguishes it immediately. Rolling or smothering allows another save at +4.
 
@@ -302,7 +320,9 @@ The Resources entry begins on PDF page 213 and continues into the top of the lef
 
 **Suffocation and Drowning.** Hold breath for Constitution-score rounds, then make a Constitution check each round beginning at DC 10 and increasing by 1 per prior check. Failure causes unconsciousness and 0 HP on the next round, then dying at −1 HP on the following round and death on the third round after failure.
 
-## PDF page 215 · Printed page 214 · Smoke, strangulation, falling, and poison
+## Smoke, strangulation, falling, and poison
+
+Source: PDF page 215.
 
 **Smoke.** Each round calls for a Constitution check at DC 10 +1 per prior check. Failure spends the round choking and coughing. Two consecutive choking rounds deal 1d6 damage. Heavy smoke also grants one-half concealment, a 20% miss chance.
 
@@ -310,7 +330,7 @@ The Resources entry begins on PDF page 213 and continues into the top of the lef
 
 **Falling.** A fall deals 1d6 per 10 feet up to 20d6. A Reflex save at DC 10 +1 per 10 feet halves it. Tumble DC 15 treats the drop as 10 feet shorter for damage and DC.
 
-**Falling Objects.** An object falling 10 feet or less uses the table’s initial damage. For every additional 10 feet add 1d6, to the printed 20d6 maximum. Fine objects deal no damage. Reflex halves damage. If the target fails by at least 10 and the object is three or more size categories larger, the target is pinned without becoming helpless. A Strength check against the row DC or an Escape Artist check at DC 20 can free it. The GM can adjust escape DCs. The pinning paragraph crosses from the left to the right column above Table 7-10.
+**Falling Objects.** An object falling 10 feet or less uses the table’s initial damage. For every additional 10 feet add 1d6, to the printed 20d6 maximum. Fine objects deal no damage. Reflex halves damage. If the target fails by at least 10 and the object is three or more size categories larger, the target is pinned without becoming helpless. A Strength check against the row DC or an Escape Artist check at DC 20 can free it. The GM can adjust escape DCs.
 
 ### Table 7-10. Damage from Falling Objects
 
@@ -326,13 +346,15 @@ The Resources entry begins on PDF page 213 and continues into the top of the lef
 | Gargantuan | Piano | 8d6 | 30 | 40 |
 | Colossal | Vehicle | 10d6 | 35 | 50 |
 
-**Poison.** Save against the selected game poison’s Fortitude DC to avoid initial effects. Typically make another Fortitude save one minute later for secondary effects even if the initial save succeeded. The referenced poison catalogue is [Table 2-5 in the Core skills extract](core-skills-part-1.md). The game also uses a 5% accidental exposure chance when a character readies poison, and a Reflex DC 15 check to avoid accidental exposure after a natural 1 on an attack roll with a poisoned weapon.
+**Poison.** Save against the selected game poison’s Fortitude DC to avoid initial effects. Typically make another Fortitude save one minute later for secondary effects even if the initial save succeeded. The referenced poison catalogue is [Table 2-5 in the Core skills](core-skills-part-1.md). The game also uses a 5% accidental exposure chance when a character readies poison, and a Reflex DC 15 check to avoid accidental exposure after a natural 1 on an attack roll with a poisoned weapon.
 
 **Adjudication.** The smoke rule clearly applies damage when the second consecutive choking round is reached. It does not say whether a longer continuous sequence deals damage every subsequent round or once per pair of rounds. The falling-object cap is given as 20d6 in the sentence about extra dice. Decide how the cap interacts with initial damage for large objects.
 
-## PDF page 216 · Printed page 215 · Disease, ability loss, acid, and electricity
+## Disease, ability loss, acid, and electricity
 
-Table 7-11 spans the top of both columns. The disease explanation begins in the left column and finishes in the right above Acid. A PC makes a Fortitude save on exposure. Failure leads to initial damage after incubation. Make a further save daily thereafter. Each failure applies secondary damage. Two consecutive successes end the disease. The starred secondary entries require a further save to avoid permanently draining 1 point of the marked ability instead of damaging it.
+Source: PDF page 216.
+
+A PC makes a Fortitude save on exposure. Failure leads to initial damage after incubation. Make a further save daily thereafter. Each failure applies secondary damage. Two consecutive successes end the disease. The starred secondary entries require a further save to avoid permanently draining 1 point of the marked ability instead of damaging it.
 
 ### Table 7-11. Diseases
 
@@ -348,7 +370,7 @@ Table 7-11 spans the top of both columns. The disease explanation begins in the 
 
 * On damage, use the additional save above for the marked ability.
 
-> **Sidebar · Ability Score Loss.** Temporary ability damage can recover through rest or Treat Injury. Permanent drain is distinct. Constitution 0 is fatal. Any other ability score of 0 makes a character helpless and unable to move or act. Each point by which the Constitution modifier drops costs 1 HP per character level. The 7th-level example loses 14 HP for a two-point modifier drop, then another 28 HP for a four-point drop.
+> **Ability Score Loss.** Temporary ability damage can recover through rest or Treat Injury. Permanent drain is distinct. Constitution 0 is fatal. Any other ability score of 0 makes a character helpless and unable to move or act. Each point by which the Constitution modifier drops costs 1 HP per character level. The 7th-level example loses 14 HP for a two-point modifier drop, then another 28 HP for a four-point drop.
 
 Acid deals damage for each round of exposure. Fumes near a large acid source use a Fortitude DC 15 save or deal 1 Constitution damage, followed one minute later by a further save to avoid 1d4 Constitution damage. Electricity normally allows a Fortitude save for half damage. If the character is insulated or ungrounded, a successful save avoids damage entirely.
 

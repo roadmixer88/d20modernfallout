@@ -1,22 +1,24 @@
-# Core feat descriptions, Deceptive through Windfall
+# Feats from Deceptive through Windfall
 
-D20 Modern - Core Rulebook.pdf, physical pages 83–90 (printed 82–89). [Part 1](core-feats-part-1.md) includes Table 3-1 and the continuation of Dead Aim on PDF page 83.
+Source: *d20 Modern Core Rulebook*, PDF pages 83–90 (printed 82–89).
+
+See [feat prerequisites and benefits](core-feats-part-1.md) for Table 3-1 and Dead Aim.
 
 ## Deceptive
 
-PDF page 83.
+Source: PDF page 83.
 
 Gain +2 on Bluff and Disguise checks.
 
 ## Defensive Martial Arts
 
-PDF page 83.
+Source: PDF page 83.
 
 Gain +1 dodge Defense against melee attacks. Dodge bonuses stack and are lost with the Dexterity bonus to Defense.
 
 ## Dodge
 
-PDF page 83.
+Source: PDF page 83.
 
 **Prerequisites.** Dex 13.
 
@@ -24,7 +26,7 @@ During an action, select one opponent. Gain +1 dodge Defense against that oppone
 
 ## Double Tap
 
-PDF page 83.
+Source: PDF page 83.
 
 **Prerequisites.** Dex 13, Point Blank Shot.
 
@@ -32,19 +34,19 @@ With a semiautomatic firearm and at least two loaded rounds, spend two rounds on
 
 ## Drive-By Attack
 
-PDF page 83.
+Source: PDF page 83.
 
 Ignore the vehicle speed penalty when attacking from a moving vehicle. A driver can attack at any time during movement. Normally the driver attacks before or after movement and passengers can ready an attack for a location.
 
 ## Educated
 
-PDF page 83.
+Source: PDF page 83.
 
 Choose two Knowledge specialties and gain +2 on checks with both. Repeat up to seven times, choosing two new specialties each time.
 
 ## Elusive Target
 
-PDF page 83.
+Source: PDF page 83.
 
 **Prerequisites.** Dex 13, Defensive Martial Arts.
 
@@ -52,13 +54,13 @@ While you fight in melee, other enemies take an additional −4 on ranged attack
 
 ## Endurance
 
-PDF page 83.
+Source: PDF page 83.
 
 Gain +4 on hourly Swim checks to avoid fatigue, Constitution checks to keep running, hold your breath or avoid starvation and thirst damage, and Fortitude saves against hot or cold environments, suffocation or drowning. Sleep in light or medium armor without fatigue.
 
 ## Exotic Firearms Proficiency
 
-PDF page 83.
+Source: PDF page 83.
 
 **Prerequisites.** Personal Firearms Proficiency, Advanced Firearms Proficiency.
 
@@ -66,7 +68,7 @@ Choose cannons, heavy machine guns, grenade launchers or rocket launchers. Make 
 
 ## Exotic Melee Weapon Proficiency
 
-PDF pages 83–84.
+Source: PDF pages 83–84.
 
 **Prerequisites.** Base attack bonus +1.
 
@@ -74,19 +76,19 @@ Choose an exotic melee weapon from Table 4-7. Ignore the usual −4 nonproficien
 
 ## Far Shot
 
-PDF page 84.
+Source: PDF page 84.
 
 Multiply the range increment of firearms and archaic ranged weapons by 1.5. Double the range increment of thrown weapons.
 
 ## Focused
 
-PDF page 84.
+Source: PDF page 84.
 
 Gain +2 on Balance and Concentration checks.
 
 ## Force Stop
 
-PDF page 84.
+Source: PDF page 84.
 
 **Prerequisites.** Drive 4 ranks, Vehicle Expert.
 
@@ -94,23 +96,21 @@ After a successful surface-vehicle sideswipe check, with at least your vehicle�
 
 ## Frightful Presence
 
-PDF pages 84–85.
+Source: PDF pages 84–85.
 
 **Prerequisites.** Cha 15, Intimidate 9 ranks.
 
 Once per round as a free action, affect opponents within 10 feet whose level is lower and whose Intelligence is above 3. Will save DC is 10 + half your level + Charisma modifier, increased by 5 with Renown. Failure shakes the target for 1d6 + Charisma modifier rounds, imposing −2 on attack rolls, saves and skill checks. A success grants 24-hour immunity against your use.
 
-*PDF page 84 illustrates Far Shot and Frightful Presence.*
-
 ## Gearhead
 
-PDF page 85.
+Source: PDF page 85.
 
 Gain +2 on Computer Use and Repair checks. The individual skill descriptions still govern untrained use.
 
 ## Great Cleave
 
-PDF page 85.
+Source: PDF page 85.
 
 **Prerequisites.** Str 13, Power Attack, Cleave, base attack bonus +4.
 
@@ -118,19 +118,19 @@ Use Cleave without a per-round limit.
 
 ## Great Fortitude
 
-PDF page 85.
+Source: PDF page 85.
 
 Gain +2 on all Fortitude saves.
 
 ## Guide
 
-PDF page 85.
+Source: PDF page 85.
 
 Gain +2 on Navigate and Survival checks.
 
 ## Heroic Surge
 
-PDF page 85.
+Source: PDF page 85.
 
 Take an extra move or attack action before or after your regular actions. Use at most once per round, subject to the daily limit below.
 
@@ -144,7 +144,7 @@ Take an extra move or attack action before or after your regular actions. Use at
 
 ## Improved Brawl
 
-PDF page 85.
+Source: PDF page 85.
 
 **Prerequisites.** Brawl, base attack bonus +3.
 
@@ -152,7 +152,7 @@ Gain +2 competence on unarmed attack rolls and deal 1d8 + Strength modifier nonl
 
 ## Improved Bull Rush
 
-PDF page 85.
+Source: PDF page 85.
 
 **Prerequisites.** Str 13, Power Attack.
 
@@ -160,7 +160,7 @@ Your defender does not get an attack of opportunity for your bull rush.
 
 ## Improved Combat Martial Arts
 
-PDF page 85.
+Source: PDF page 85.
 
 **Prerequisites.** Combat Martial Arts, base attack bonus +4.
 
@@ -168,7 +168,7 @@ Unarmed attacks threaten on 19–20 instead of only 20.
 
 ## Improved Combat Throw
 
-PDF page 85.
+Source: PDF page 85.
 
 **Prerequisites.** Defensive Martial Arts, Combat Throw, base attack bonus +3.
 
@@ -176,13 +176,13 @@ When a melee opponent attacks and misses you, immediately attempt to trip that o
 
 ## Improved Damage Threshold
 
-PDF page 85.
+Source: PDF page 85.
 
 Add 3 to massive damage threshold, normally current Constitution. Repeat selections stack.
 
 ## Improved Disarm
 
-PDF page 85.
+Source: PDF page 85.
 
 **Prerequisites.** Int 13, Combat Expertise.
 
@@ -190,7 +190,7 @@ Your disarm attempt provokes no attack of opportunity and grants the target no c
 
 ## Improved Feint
 
-PDF page 85.
+Source: PDF page 85.
 
 **Prerequisites.** Int 13, Brawl, Streetfighting.
 
@@ -198,13 +198,13 @@ Feint in melee as a move action instead of an attack action. Gain +2 on the Bluf
 
 ## Improved Initiative
 
-PDF page 86.
+Source: PDF page 86.
 
 Gain +4 circumstance on initiative checks.
 
 ## Improved Knockout Punch
 
-PDF page 86.
+Source: PDF page 86.
 
 **Prerequisites.** Brawl, Knockout Punch, base attack bonus +6.
 
@@ -212,7 +212,7 @@ Your first unarmed attack against a flat-footed opponent, if it hits, is an auto
 
 ## Improved Trip
 
-PDF page 86.
+Source: PDF page 86.
 
 **Prerequisites.** Int 13, Combat Expertise.
 
@@ -220,7 +220,7 @@ An unarmed trip attempt does not provoke an attack of opportunity. After a succe
 
 ## Improved Two-Weapon Fighting
 
-PDF page 86.
+Source: PDF page 86.
 
 **Prerequisites.** Dex 13, Two-Weapon Fighting, base attack bonus +6.
 
@@ -228,13 +228,13 @@ Gain a second off-hand attack at −5 and may mix a melee and a ranged weapon. N
 
 ## Iron Will
 
-PDF page 86.
+Source: PDF page 86.
 
 Gain +2 on all Will saves.
 
 ## Knockout Punch
 
-PDF page 86.
+Source: PDF page 86.
 
 **Prerequisites.** Brawl, base attack bonus +3.
 
@@ -242,33 +242,31 @@ Your first unarmed attack against a flat-footed opponent is an automatic critica
 
 ## Lightning Reflexes
 
-PDF page 86.
+Source: PDF page 86.
 
 Gain +2 on all Reflex saves.
 
 ## Low Profile
 
-PDF page 86.
+Source: PDF page 86.
 
 Reduce Reputation by 3.
 
 ## Medical Expert
 
-PDF page 86.
+Source: PDF page 86.
 
 Gain +2 on Craft (pharmaceutical) and Treat Injury checks. Pharmaceutical Craft still requires training.
 
 ## Meticulous
 
-PDF page 86.
+Source: PDF page 86.
 
 Gain +2 on Forgery and Search checks.
 
-*PDF page 86 illustrates Moondog using Improved Two-Weapon Fighting.*
-
 ## Mobility
 
-PDF page 87.
+Source: PDF page 87.
 
 **Prerequisites.** Dex 13, Dodge.
 
@@ -276,25 +274,25 @@ Gain +4 dodge Defense against attacks of opportunity provoked by leaving a threa
 
 ## Nimble
 
-PDF page 87.
+Source: PDF page 87.
 
 Gain +2 on Escape Artist and Sleight of Hand checks. Sleight of Hand still requires training.
 
 ## Personal Firearms Proficiency
 
-PDF page 87.
+Source: PDF page 87.
 
 Ignore the usual −4 attack penalty with firearms designed to be carried and used by one person.
 
 ## Point Blank Shot
 
-PDF page 87.
+Source: PDF page 87.
 
 Gain +1 on ranged weapon attack and damage rolls against opponents within 30 feet.
 
 ## Power Attack
 
-PDF page 87.
+Source: PDF page 87.
 
 **Prerequisites.** Str 13.
 
@@ -302,7 +300,7 @@ Before the round’s attacks, trade a chosen amount up to your base attack bonus
 
 ## Precise Shot
 
-PDF page 87.
+Source: PDF page 87.
 
 **Prerequisites.** Point Blank Shot.
 
@@ -310,7 +308,7 @@ Remove the normal −4 for shooting or throwing at an opponent engaged in melee.
 
 ## Quick Draw
 
-PDF page 87.
+Source: PDF page 87.
 
 **Prerequisites.** Base attack bonus +1.
 
@@ -318,7 +316,7 @@ Draw as a free action and throw weapons at your full normal attack rate. Normall
 
 ## Quick Reload
 
-PDF page 87.
+Source: PDF page 87.
 
 **Prerequisites.** Base attack bonus +1.
 
@@ -326,19 +324,19 @@ Reload an already filled box magazine or speed loader as a free action, or an in
 
 ## Renown
 
-PDF page 87.
+Source: PDF page 87.
 
 Increase Reputation by +3.
 
 ## Run
 
-PDF page 87.
+Source: PDF page 87.
 
 Max running speed is five times normal, or four times in heavy armor. The normal multipliers are four and three. Gain +2 competence on long jump checks.
 
 ## Shot on the Run
 
-PDF page 87.
+Source: PDF page 87.
 
 **Prerequisites.** Dex 13, Point Blank Shot, Dodge, Mobility.
 
@@ -346,13 +344,13 @@ On a ranged attack action, split movement before and after the attack without ex
 
 ## Simple Weapons Proficiency
 
-PDF page 87.
+Source: PDF page 87.
 
 Ignore the normal −4 nonproficiency attack penalty with simple weapons.
 
 ## Skip Shot
 
-PDF pages 87–88.
+Source: PDF pages 87–88.
 
 **Prerequisites.** Point Blank Shot, Precise Shot.
 
@@ -360,7 +358,7 @@ A solid, relatively smooth surface within 10 feet of the target allows the in-ga
 
 ## Spring Attack
 
-PDF page 88.
+Source: PDF page 88.
 
 **Prerequisites.** Dex 13, Dodge, Mobility, base attack bonus +4.
 
@@ -368,13 +366,13 @@ On a melee weapon attack action, split movement before and after the attack with
 
 ## Stealthy
 
-PDF page 88.
+Source: PDF page 88.
 
 Gain +2 on Hide and Move Silently checks.
 
 ## Strafe
 
-PDF page 88.
+Source: PDF page 88.
 
 **Prerequisites.** Personal Firearms Proficiency, Advanced Firearms Proficiency.
 
@@ -382,7 +380,7 @@ An autofire attack can affect four consecutive 5-foot squares in a straight line
 
 ## Streetfighting
 
-PDF page 88.
+Source: PDF page 88.
 
 **Prerequisites.** Brawl, base attack bonus +2.
 
@@ -390,13 +388,13 @@ Once per round on a successful melee hit with an unarmed strike or light weapon,
 
 ## Studious
 
-PDF page 88.
+Source: PDF page 88.
 
 Gain +2 on Decipher Script and Research checks.
 
 ## Sunder
 
-PDF page 88.
+Source: PDF page 88.
 
 **Prerequisites.** Str 13, Power Attack.
 
@@ -404,17 +402,15 @@ Gain +4 when striking an object held or carried by an opponent, and that attack 
 
 ## Surface Vehicle Operation
 
-PDF pages 88–89.
+Source: PDF pages 88–89.
 
 **Prerequisites.** Drive 4 ranks.
 
 Select heavy wheeled, powerboat, sailboat, ship or tracked vehicles. Remove the usual −4 on Drive and vehicle weapon attacks for that class. General-purpose surface vehicles already have no penalty. Heavy wheeled includes trucks and wheeled construction and armored vehicles, powerboats are small single-operator powered vessels, sailboats are wind-powered, ships are larger and multicrewed, and tracked vehicles include bulldozers and tanks. Select up to five different classes.
 
-*PDF page 88 illustrates Russell benefiting from Stealthy.*
-
 ## Surgery
 
-PDF page 89.
+Source: PDF page 89.
 
 **Prerequisites.** Treat Injury 4 ranks.
 
@@ -422,13 +418,13 @@ Remove the usual −4 penalty on Treat Injury checks to perform surgery.
 
 ## Toughness
 
-PDF page 89.
+Source: PDF page 89.
 
 Gain +3 hit points. Repeat selections stack.
 
 ## Track
 
-PDF page 89.
+Source: PDF page 89.
 
 Use Survival to find tracks, follow them for a mile or continue when a trail becomes difficult. Follow at half speed without penalty, at full speed at −5, or at up to double speed at −20. Retry after one hour outdoors or ten minutes indoors. Without Track, Survival can find tracks and follow them only at DC 10 or less. Search can find footprints but cannot follow trails.
 
@@ -467,13 +463,13 @@ Very soft surfaces hold deep, clear prints. Soft surfaces hold frequent shallow 
 
 ## Trustworthy
 
-PDF page 89.
+Source: PDF page 89.
 
 Gain +2 on Diplomacy and Gather Information checks.
 
 ## Two-Weapon Fighting
 
-PDF page 89.
+Source: PDF page 89.
 
 **Prerequisites.** Dex 13.
 
@@ -481,7 +477,7 @@ Reduce two-weapon attack penalties by 2. The off hand can make an extra attack, 
 
 ## Unbalance Opponent
 
-PDF pages 89–90.
+Source: PDF pages 89–90.
 
 **Prerequisites.** Defensive Martial Arts, base attack bonus +6.
 
@@ -489,7 +485,7 @@ During an action, designate an opponent within one size category of you. Their p
 
 ## Vehicle Dodge
 
-PDF page 90.
+Source: PDF page 90.
 
 **Prerequisites.** Dex 13, Drive 6 ranks, Vehicle Expert.
 
@@ -497,13 +493,13 @@ While driving, designate one opposing vehicle or opponent during an action. The 
 
 ## Vehicle Expert
 
-PDF page 90.
+Source: PDF page 90.
 
 Gain +2 on Drive and Pilot checks.
 
 ## Weapon Finesse
 
-PDF page 90.
+Source: PDF page 90.
 
 **Prerequisites.** Proficient with weapon, base attack bonus +1.
 
@@ -511,7 +507,7 @@ Choose a light melee weapon, a rapier you can wield one-handed, or a chain. With
 
 ## Weapon Focus
 
-PDF page 90.
+Source: PDF page 90.
 
 **Prerequisites.** Proficient with weapon, base attack bonus +1.
 
@@ -519,7 +515,7 @@ With proficiency in the selected weapon and base attack bonus +1, gain +1 on att
 
 ## Whirlwind Attack
 
-PDF page 90.
+Source: PDF page 90.
 
 **Prerequisites.** Dex 13, Int 13, Combat Expertise, Dodge, Mobility, Spring Attack, base attack bonus +4.
 
@@ -527,12 +523,10 @@ As a full-round action, give up regular attacks for one melee attack at the high
 
 ## Windfall
 
-PDF page 90.
+Source: PDF page 90.
 
 Increase Wealth by 3 and gain +1 on Profession checks. Both effects stack if selected again.
 
-*PDF page 90 illustrates Elliot using Vehicle Expert.*
-
 ## Source differences
 
-Table 3-1 summarizes Far Shot broadly. Its description limits the 1.5 multiplier to firearms and archaic ranged weapons. The Run entry specifies long jumps and adds a heavy-armor speed rule that the table omits. Equipment begins on PDF page 91.
+Table 3-1 summarizes Far Shot broadly. Its description limits the 1.5 multiplier to firearms and archaic ranged weapons. The Run entry specifies long jumps and adds a heavy-armor speed rule that the table omits.

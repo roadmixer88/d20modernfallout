@@ -27,18 +27,13 @@ function columnLabel(text) {
     .replace(/^./, letter => letter.toUpperCase())
 }
 
-// Give page and part labels meaningful titles in the contents and search.
-const readingTitles = {
-  'core-pdf-page-010.md': 'Core combat round and action points',
-  'd20-future-pdf-page-016.md': 'Future feats, Tough Plus through Zero-G Training',
-  'core-advanced-classes-part-1.md': 'Core advanced classes, Soldier through Infiltrator',
-  'core-advanced-classes-part-2.md': 'Core advanced classes, Daredevil through Field Scientist',
-  'core-advanced-classes-part-4.md': 'Core advanced classes, Personality and Negotiator',
-  'core-skills-part-1.md': 'Core skill basics, Balance through Craft',
-  'core-skills-part-2.md': 'Core skills, Craft through Jump',
-  'core-equipment-part-2.md': 'Core concealment and ranged equipment',
-  'core-equipment-part-3.md': 'Core equipment, ammunition through armor',
-  '../rules-pilot.md': 'Core reference tables and selected rules',
+// Keep variants distinguishable in search and navigation, with the topic first.
+function sourceName(file) {
+  if (file === '../rules-pilot.md') return 'Core'
+  if (file === 'drugs.md') return 'Wasteland'
+  if (file.startsWith('future-tech-')) return 'Future Tech'
+  const family = file.replace(/^d20-/, '').split('-')[0]
+  return family[0].toUpperCase() + family.slice(1)
 }
 
 // Pass one builds the full set of destinations before resolving cross-book references.
@@ -104,14 +99,20 @@ function readPage(file, chapter, campaign) {
         }).join('')}</span>`
       }
     }
-    if (token.type === 'paragraph_open' && /^(?:Sources?:|D20 Modern - Core Rulebook\.pdf)/i.test(tokens[i + 1].content)) {
+    // Only dedicated citation paragraphs can be toggled. Never hide rules
+    // merely because they mention a page, table, or conflicting source.
+    if (token.type === 'paragraph_open' && token.level === 0 &&
+        tokens[i + 1].content.startsWith('Source: ')) {
       token.attrSet('class', 'source')
     }
   })
   for (const subject of subjects) {
     if (!used.has(subject)) throw new Error(`Missing art destination in ${file}: ${subject.heading || subject.cell}`)
   }
-  return { file, chapter, tokens, headings, communities, url, title: readingTitles[file] ?? headings[0].text, ids }
+  const guide = file.startsWith('guide-')
+  const origin = campaign || guide || file === '../fallout-ruleset.md' ? '' : sourceName(file)
+  const title = headings[0].text + (origin ? ' · ' + origin : '')
+  return { file, chapter, tokens, headings, communities, url, title, origin, ids, guide }
 }
 
 function figure(subject, chapter, opener) {
@@ -273,22 +274,34 @@ function layout(book, page, content, home, alternate) {
 }
 
 function indexContent(book, approved) {
+  const guides = book.flatMap(chapter => chapter.pages.filter(page => page.guide))
   const index = book.flatMap(chapter => chapter.pages.map(page => [
     chapter.title, page.url, page.headings.map((h, i) => [i ? h.text : page.title, h.id]).concat(page.communities),
   ]))
   return `<p class="eyebrow">${approved ? '2277 campaign reference' : 'All sources'}</p>
-    <h1>Table of contents</h1>
-    ${approved ? '<p class="scope-note">Showing the approved 2277 campaign catalog. Character prerequisites, faction access and campaign unlocks still apply.</p>' : ''}
+    <h1>Rules compendium</h1>
+    ${approved ? '<p class="scope-note">Character prerequisites, faction access and campaign unlocks still apply.</p>' :
+      '<p>Playing in 2277? Use <a href="fallout-ruleset.html">the campaign rules</a> when sources disagree. Turn on <strong>Fallout only</strong> to browse approved options.</p>'}
     <search class="lookup" hidden>
       <label for="query">Find a rule</label>
       <input type="search" id="query" placeholder="Try Survival, Knight or Barter" aria-controls="matches">
       <span role="status"></span>
       <ul id="matches"></ul>
     </search>
+    ${approved ? `<nav class="quick-links" aria-label="Common tasks">
+      ${anchor('approved-creation.html', 'Create a character')}
+      ${anchor('approved-skills.html', 'Check a skill')}
+      ${anchor('approved-starting.html', 'Choose equipment')}
+      ${anchor('approved-encounters.html', 'Resolve combat')}
+    </nav>` : `<nav class="topic guides" id="guides" aria-label="Common tasks">
+      <h2>Rules by topic</h2>
+      <p>Each guide brings the rules together across books and explains which version applies in 2277.</p>
+      ${list(guides.map(page => anchor(page.url, page.title)))}
+    </nav>`}
     <script type="application/json" id="rule-index">${JSON.stringify(index).replaceAll('<', '\\u003c')}</script>
     ${book.map(chapter => `<section class="topic">
       <h2 id="${chapter.id}">${chapter.number} / ${escape(chapter.title)}</h2>
-      ${list(chapter.pages.map(page => anchor(page.url, page.title)))}
+      ${list(chapter.pages.filter(page => !page.guide).map(page => anchor(page.url, page.title)))}
     </section>`).join('')}`
 }
 
@@ -305,10 +318,32 @@ function publish(output, book, approved) {
   const pages = book.flatMap(chapter => chapter.pages)
   const byPath = new Map(pages.map(page => [resolve(sources, page.file), page]))
   const rules = glossary(pages)
+  // Reverse the guides' explicit citations so a reader arriving at an
+  // individual source can jump back to the comparison that uses it.
+  const references = new Map()
+  for (const guide of pages.filter(page => page.guide)) {
+    for (const token of guide.tokens) {
+      for (const link of token.children ?? []) {
+        if (link.type !== 'link_open') continue
+        const url = resolveLink(link.attrGet('href'), guide, byPath)?.split('#')[0]
+        if (!url || url === guide.url) continue
+        if (!references.has(url)) references.set(url, new Set())
+        references.get(url).add(guide)
+      }
+    }
+  }
   writeFileSync(join(output, home), layout(book, null, indexContent(book, approved), home, alternate))
   pages.forEach((page, i) => {
     const { number, title } = page.chapter
-    const content = `<p class="eyebrow">${number} / ${escape(title)}</p>` +
+    const guides = page.origin && references.get(page.url)
+    const content = `<div class="reading-tools">
+      <a class="eyebrow" href="${home}#${page.chapter.id}">${number} / ${escape(title)}</a>
+      ${page.guide ? anchor(home + '#guides', 'All guides') : ''}
+      ${page.origin ? `<span>${escape(page.origin)}</span>` : ''}
+      <a href="${home}#query">Find a rule</a>
+      <button type="button" class="source-toggle" hidden>Show sources</button>
+    </div>` +
+      (guides ? `<nav class="guide-links" aria-label="Related guides">Compare rules · ${[...guides].map(g => anchor(g.url, g.title)).join(' · ')}</nav>` : '') +
       renderArticle(page, byPath, rules) + pager(pages[i - 1], pages[i + 1], home)
     writeFileSync(join(output, page.url), layout(book, page, content, home, alternate))
   })
@@ -318,7 +353,7 @@ function publish(output, book, approved) {
 // can share a name, as can a feat and a class (e.g. Negotiator).
 const counterparts = {
   campaign: ['fallout-ruleset'],
-  creation: ['fallout-ruleset', 'core-character-generation', 'core-introduction-reviewed', 'core-character-resources', 'core-advancement-multiclass'],
+  creation: ['guide-characters', 'guide-advancement', 'fallout-ruleset', 'core-character-generation', 'core-introduction-reviewed', 'core-character-resources', 'core-advancement-multiclass'],
   origins: ['fallout-character-creation'],
   occupations: ['core-occupations', 'future-starting-occupations-reviewed'],
   traits: ['fallout-player-traits'],
@@ -328,20 +363,20 @@ const counterparts = {
   advanced: ['future-player-classes-part-1', 'future-player-classes-part-2', 'apocalypse-player-characters',
     'past-player-options', 'apocalypse-player-atomic-sunrise', 'apocalypse-player-plague-world'],
   talents: ['core-basic-class-features', 'fallout-player-perks-classes'],
-  skills: ['core-skills-part-1', 'core-skills-part-2', 'core-skills-part-3', 'core-skill-table', 'fallout-player-perks-classes'],
+  skills: ['guide-skills', 'core-skills-part-1', 'core-skills-part-2', 'core-skills-part-3', 'core-skill-table', 'fallout-player-perks-classes'],
   feats: ['core-feats-part-1', 'core-feats-part-2', 'apocalypse-player-characters'],
   perks: ['fallout-player-perks-classes'],
   starting: ['fallout-ruleset'],
-  access: ['fallout-ruleset'],
+  access: ['guide-trade', 'guide-machines', 'guide-space', 'fallout-ruleset'],
   gear: ['fallout-player-equipment', 'core-general-equipment'],
-  protection: ['fallout-armor-vehicle-rules', 'past-armor', 'future-tech-armor'],
-  chems: ['drugs'],
-  transport: ['core-equipment-capacity-vehicles', 'fallout-armor-vehicle-rules'],
+  protection: ['guide-armor', 'fallout-armor-vehicle-rules', 'past-armor', 'future-tech-armor'],
+  chems: ['guide-health', 'drugs'],
+  transport: ['guide-vehicles', 'core-equipment-capacity-vehicles', 'fallout-armor-vehicle-rules'],
   arms: ['fallout-player-equipment', 'core-equipment-part-2', 'core-equipment-part-3'],
-  encounters: ['fallout-ruleset', 'core-combat-basics', 'core-combat-actions', 'core-combat-part-3',
+  encounters: ['guide-combat', 'fallout-ruleset', 'core-combat-basics', 'core-combat-actions', 'core-combat-part-3',
     'core-special-attacks-objects', 'core-player-hazards', 'core-vehicle-combat', 'apocalypse-player-ruins-trade'],
   tables: ['fallout-player-combat', 'core-basic-class-tables'],
-  mutations: ['apocalypse-player-hazards-mutations', 'future-player-mutations'],
+  mutations: ['guide-mutations', 'apocalypse-player-hazards-mutations', 'future-player-mutations'],
   powers: ['core-player-fx-powers'],
 }
 

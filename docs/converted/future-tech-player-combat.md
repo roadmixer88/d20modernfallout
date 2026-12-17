@@ -1,8 +1,6 @@
-# Future Tech mixed-scale combat
+# Mixed-scale combat
 
 Source: *d20 Future Tech*, physical PDF pages 93–98 (printed rules pages 92–96).
-
-Vehicle rules cross the PDF 94–95 break, Mecha Combat crosses PDF 95–96, and EV Characters crosses PDF 96–97. About the Authors is a biographical sidebar on PDF 97. The back cover on PDF 98 is publication and promotional matter.
 
 ### Choose the primary combat scale
 
@@ -95,7 +93,7 @@ Treat vehicles and mecha as ships for combat. Multiple smaller units can share a
 
 ### Converted Vehicle and Mecha Grapple Modifiers
 
-Editorial lookup of the modifiers printed in the conversion list.
+Use the vehicle or mecha’s size to find its grapple modifier.
 
 | Size | Grapple modifier |
 | --- | --- |

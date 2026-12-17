@@ -8,7 +8,7 @@ export const chapters = [
     ../fallout-ruleset core-introduction-basics core-pdf-page-010 core-introduction-reviewed
     future-player-opening future-tech-player-opening future-player-progress-levels`),
   chapter('characters', 'Characters', `
-    core-character-generation fallout-character-creation fallout-character-sheet-reference
+    guide-characters guide-advancement core-character-generation fallout-character-creation fallout-character-sheet-reference
     core-ability-foundations core-vital-statistics core-occupations future-starting-occupations-reviewed
     core-character-resources core-advancement-multiclass core-player-friends-and-foes future-player-xenobiology`),
   chapter('classes', 'Classes', `
@@ -17,43 +17,43 @@ export const chapters = [
     core-advanced-classes-part-4 future-player-classes-part-1 future-player-classes-part-2
     apocalypse-player-characters past-player-options past-player-age-options past-player-shadow-options past-player-pulp`),
   chapter('skills', 'Skills', `
-    core-skill-table core-skills-part-1 core-skills-part-2 core-skills-part-3 core-player-web-enhancement-craft`),
+    guide-skills core-skill-table core-skills-part-1 core-skills-part-2 core-skills-part-3 core-player-web-enhancement-craft`),
   chapter('feats', 'Feats & perks', `
     core-feats-part-1 core-feats-part-2 fallout-player-traits fallout-player-perks-classes d20-future-pdf-page-016`),
   chapter('equipment', 'Equipment', `
-    core-equipment-purchasing core-equipment-part-2 core-equipment-part-3 core-equipment-descriptions
+    guide-trade guide-armor core-equipment-purchasing core-equipment-part-2 core-equipment-part-3 core-equipment-descriptions
     core-general-equipment core-web-equipment fallout-player-equipment fallout-armor-vehicle-rules
     past-armor past-player-equipment-travel future-tech-armor apocalypse-player-equipment-travel`),
   chapter('combat', 'Combat', `
-    core-combat-basics core-combat-actions core-combat-part-3 core-special-attacks-objects
+    guide-combat core-combat-basics core-combat-actions core-combat-part-3 core-special-attacks-objects
     fallout-player-combat future-tech-player-combat`),
   chapter('vehicles', 'Vehicles', `
-    core-equipment-capacity-vehicles core-vehicle-combat core-maneuvers-vehicle-scale future-player-vehicles`),
+    guide-vehicles core-equipment-capacity-vehicles core-vehicle-combat core-maneuvers-vehicle-scale future-player-vehicles`),
   chapter('survival', 'Wasteland survival', `
-    apocalypse-player-ruins-trade apocalypse-player-hazards-mutations core-player-hazards
+    guide-health apocalypse-player-ruins-trade apocalypse-player-hazards-mutations core-player-hazards
     core-player-web-enhancement-radiation fallout-bestiary-player-effects drugs fallout-rules-conflicts`),
   chapter('campaigns', 'Campaigns & factions', `
     apocalypse-player-campaign-foundations apocalypse-player-atomic-sunrise apocalypse-player-plague-world
     future-player-campaigns core-player-campaign-options`),
   chapter('powers', 'Powers & magic', `
-    core-player-fx-procedures core-player-fx-class-lists core-player-fx-spells-part-1
+    guide-mutations core-player-fx-procedures core-player-fx-class-lists core-player-fx-spells-part-1
     core-player-fx-spells-middle core-player-fx-spells-later core-player-fx-powers core-player-fx-items
     core-player-web-enhancement-spells`),
   chapter('technology', 'Future technology', `
-    future-player-scientific-engineering future-player-gear-pl5-6 future-player-gear-pl7-8
+    guide-machines future-player-scientific-engineering future-player-gear-pl5-6 future-player-gear-pl7-8
     future-player-gear-gadgets future-tech-player-advanced-gear future-tech-player-fusion-equipment
     future-tech-player-systems future-player-cybernetics future-player-mutations future-player-robotics
     future-tech-player-robotics future-player-mecha future-tech-player-mecha-models
     future-tech-player-mecha-equipment future-tech-player-mecha-combat`),
   chapter('space', 'Space travel', `
-    future-player-traveler-science future-player-environments future-player-starship-systems
+    guide-space future-player-traveler-science future-player-environments future-player-starship-systems
     future-player-starship-profiles future-player-starship-combat future-tech-player-starship-design
     future-tech-player-starship-engines future-tech-player-starship-systems
     future-tech-player-starships-templates future-tech-player-starship-maneuvers`),
 ]
 
 export const artSubjects = chapters.map(({ id, title, files }) => ({
-  id, title, file: files[0], heading: null,
+  id, title, file: files.find(file => !file.startsWith('guide-')), heading: null,
 }))
 
 function sketches(source, headings) {

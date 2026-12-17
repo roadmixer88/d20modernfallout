@@ -1,16 +1,16 @@
-# Future player skills and feats
+# Skills and feats
 
-Source: *D20 Future*, physical PDF pages 9–16 (printed 8–15). The chapter’s left column precedes the right column. On page 9 the opener and occupations follow the illustration on the right. On page 15, Starship Battle Run continues below the left-column illustration.
+Source: *D20 Future*, physical PDF pages 9–16 (printed 8–15).
 
-## Chapter opening and starting occupations · PDF 9–10
+## Starting occupations
 
-Use Core character creation and advancement. The GM decides campaign availability of Future options and whether the Core occupations are available. The reviewed [starting occupations](future-starting-occupations-reviewed.md) include all eight new occupations and their bonuses. Colonist begins at the bottom of PDF 9 then continues at the top of PDF 10. Heir begins in the lower left of PDF 10 and continues at the top right. The asterisk beneath Astronaut Trainee, Colonist and Transporter identifies a feat described in this chapter.
+Use Core character creation and advancement. Ask the GM which of the [eight Future occupations](future-starting-occupations-reviewed.md) and [Core occupations](core-occupations.md) are available. An asterisk marks a Future feat for Astronaut Trainee, Colonist and Transporter.
 
-## Expanded skills · PDF 11–12
+## Expanded skills
 
 - **Bluff (Cha).** A starship feint takes an attack action. The target’s pilot opposes it with Sense Motive. Success removes the target pilot’s Dexterity bonus to Defense against the next attack from the feinting ship. A ship on autopilot cannot be feinted. Starship Feint grants +2 and reduces the action to a move.
 - **Computer Use (Int).** Active sensor scans take a move action at DC 15. At great distance or in interference, the GM applies a penalty of −5 or more. Routine transmissions take a move action at DC 10. Correcting long-range distortion uses DC 20. These tasks work untrained. Jamming requires training. Oppose the receiver’s Computer Use check, or use DC 15 for an unattended receiver. Sending and jamming take move actions. Scrambling or unscrambling uses an opposed Computer Use check and a full-round action.
-- **Disable Device (Int).** Pin the robot or cybernetic wearer, then make a DC 30 full-round check. For cybernetics, only external attachments qualify. Repair can re-enable either target. This entry continues across the column break on PDF 11.
+- **Disable Device (Int).** Pin the robot or cybernetic wearer, then make a DC 30 full-round check. For cybernetics, only external attachments qualify. Repair can re-enable either target.
 - **Knowledge (technology) (Int).** Identify the type, subtype, superstructure or frame at DC 10, the function of a mechanical system or attachment at DC 15, and factory specifications at DC 20. For unfamiliar technology use the table. Identification grants understanding of the purpose. Item operation and proficiency follow their own rules.
 
 | Unfamiliar item | DC or modifier |
@@ -23,11 +23,11 @@ Use Core character creation and advancement. The GM decides campaign availabilit
 | Each progress level step in either direction | 5 |
 
 - **Navigate (Int).** Plotting a course is a full-round action and uses Core long-distance navigation. Starship plotting needs a functional Class II sensor array or better. Established routes and gates calibrated to a destination do not require this check. Chapter Six covers gate calibration.
-- **Pilot (Dex).** Operating a starship without Starship Operation for its type takes −4. Pilot can be used to escape grapplers and tractor beams. The Aircraft Operation (spacecraft) exception carries over to PDF 12 and removes the penalty only for PL 5 spacecraft.
-- **Repair (Int).** Work in a suitable facility for an hour. With no mechanical tool kit, take −4. Vehicles, starships and mecha use DC 20 and regain 2d6 HP. Robots, other constructs and cybernetic attachments use DC 30 and regain 1d10 HP. Repeat by the hour as needed. A target reduced to 0 HP is eligible for salvage. The Robot Resurrection sidebar on printed page 177 covers robot-brain transfers.
+- **Pilot (Dex).** Operating a starship without Starship Operation for its type takes −4. Pilot can be used to escape grapplers and tractor beams. Aircraft Operation (spacecraft) removes the penalty only for PL 5 spacecraft.
+- **Repair (Int).** Work in a suitable facility for an hour. With no mechanical tool kit, take −4. Vehicles, starships and mecha use DC 20 and regain 2d6 HP. Robots, other constructs and cybernetic attachments use DC 30 and regain 1d10 HP. Repeat by the hour as needed. A target reduced to 0 HP is eligible for salvage. For robot-brain transfers, see [Robot Resurrection](future-player-robotics.md#robot-resurrection) (*d20 Future*, p. 177).
 - **Treat Injury (Wis).** A living creature of another type uses Core DCs except in surgery. Surgery on a different type takes −8, reduced to −4 with Surgery or removed by Xenomedic. Treat Injury cannot treat constructs, undead or other nonliving or inorganic recipients.
 
-## Feats · PDF 12
+## Feats from Action Boost to Charismatic Plus
 
 - **Action Boost.** Roll d8s instead of d6s when boosting a result with an action point.
 - **Alien Weapons Proficiency.** Remove the −4 nonproficiency penalty when attacking with an alien weapon.
@@ -36,7 +36,7 @@ Use Core character creation and advancement. The GM decides campaign availabilit
 
 For each **Plus** feat, select two listed talents from different trees and meet both talents’ prerequisites. A repeated selection requires a different pair. Smart Plus additionally permits selecting Savant multiple times for different skills.
 
-## Feats · PDF 13
+## Feats from Craft Cybernetics to Mastercrafter
 
 - **Craft Cybernetics.** Requires Craft (electrical in print) 10 ranks, Craft (mechanical) 10 ranks and Knowledge (life sciences in print) 5 ranks. Make a Wealth check for components at the attachment’s listed purchase DC. After 24 hours, succeed at both DC 30 Craft checks. If either fails, spend another 24 hours and repeat both. An attachment cannot exceed the campaign Progress Level.
 - **Cybernetic Surgery.** Requires Treat Injury 8 ranks and Surgery. Install or remove a cybernetic attachment with a DC 20 Treat Injury check over 1d4 hours. Without a surgery kit or facility, take −4. Failure by at least 5 deals 1d4 temporary Constitution damage, or Constitution drain if failure is by at least 10. The patient is fatigued for 24 hours, reduced by 2 hours per point above the DC, to a minimum of 6 hours. Someone without Cybernetic Surgery takes −8 on this use, or −4 with Surgery.
@@ -52,7 +52,7 @@ For each **Plus** feat, select two listed talents from different trees and meet 
 | 2 | 5 |
 | 3 | 10 |
 
-## Feats · PDF 14
+## Feats from Nerve Pinch to Starship Battle Run
 
 - **Nerve Pinch.** Requires Combat Martial Arts and BAB +4. On a successful unarmed attack, deal no damage and call for Fortitude at DC 10 + half character level + Strength modifier. Failure paralyzes for 1d4+1 rounds. A damaging opportunity attack from the target interrupts the attempt. Targets need a suitable nervous system or anatomy.
 - **Oathbound.** Requires a declared allegiance. Choose it as primary. Successful aid gives +3 circumstance rather than +2 to an ally who shares it. Gain +1 attack against a creature without it. Breaking it permanently ends that selection’s benefits. A different allegiance can be chosen by taking the feat again.
@@ -78,9 +78,9 @@ For each **Plus** feat, select two listed talents from different trees and meet 
 
 - **Smart Plus.** Savant, linguist, exploit weakness, plan, trick.
 - **Spacer.** Gain +2 Computer Use with onboard spacecraft systems, +2 Navigate to plot a space course and +2 Pilot to fly spacecraft.
-- **Starship Battle Run.** Requires Dexterity 13, Starship Dodge and Starship Mobility. When firing a starship’s ranged weapon as an attack action, divide movement up to tactical speed before and after the attack. The continuation on PDF 15 excludes opportunity attacks from the attacked ship. Other ships can still react.
+- **Starship Battle Run.** Requires Dexterity 13, Starship Dodge and Starship Mobility. When firing a starship’s ranged weapon as an attack action, divide movement up to tactical speed before and after the attack. This movement does not provoke opportunity attacks from the ship you attack. Other ships can still react.
 
-## Feats · PDF 15
+## Feats from Starship Dodge to Strong Plus
 
 - **Starship Dodge.** Requires Dexterity 13, Pilot 6 ranks and operation proficiency for the ship type. Choose an opposing ship during the action. Gain +1 dodge Defense against that ship’s attacks. Change the designation on any action.
 - **Starship Feint.** Requires Pilot 9 ranks and operation proficiency for the ship type. Feint as a move action and add +2 to the Bluff check.
@@ -90,16 +90,16 @@ For each **Plus** feat, select two listed talents from different trees and meet 
 - **Starship Strafe.** Requires Starship Gunnery. Autofire can affect a straight area four 500-ft. squares long and one square wide. The ordinary area is 1,000 ft. by 1,000 ft.
 - **Strong Plus.** Improved extreme effort, advanced extreme effort, improved ignore hardness, advanced ignore hardness, improved melee smash, advanced melee smash.
 
-## Feats, sidebar and advanced class transition · PDF 16
+## Feats from Tough Plus to Zero-G Training
 
-The [earlier PDF 16 review](d20-future-pdf-page-016.md) covers Tough Plus, Ultra Immune System, Urban Tracking and its two tables, Xenomedic, and Zero-G Training.
+See [Tough Plus, Ultra Immune System, Urban Tracking, Xenomedic and Zero-G Training](d20-future-pdf-page-016.md) for benefits, prerequisites and tracking DCs.
 
-> **Sidebar · Everybody’s Human**
->
-> Human feat and skill point allowances are built into Future’s advanced classes. Chapter Thirteen’s nonhuman player species lack the extra human starting feat and skill points. Use the parenthetical class skill point amounts for those characters.
+## Advanced classes
 
-The right column ends with the advanced class introduction. Core advanced classes can be used with GM approval. Core and *Urban Arcana* advanced classes may also apply in campaigns featuring magic.
+Human feat and skill point allowances are built into Future’s advanced classes. Chapter Thirteen’s nonhuman player species lack the extra human starting feat and skill points. Use the parenthetical class skill point amounts for those characters.
+
+Core advanced classes can be used with GM approval. Core and *Urban Arcana* advanced classes may also apply in campaigns featuring magic. See [Ambassador through Explorer](future-player-classes-part-1.md) and [Field Officer through Xenophile](future-player-classes-part-2.md) for Future options.
 
 ## Adjudication notes
 
-The Craft Cybernetics and Mastercrafter entries print Craft (electrical). Craft Cybernetics also prints Knowledge (life sciences). The JSON provisionally maps those names to Core’s Craft (electronic) and Knowledge (earth and life sciences). A distinct specialty would require separate campaign rules.
+The Craft Cybernetics and Mastercrafter entries print Craft (electrical). Craft Cybernetics also prints Knowledge (life sciences). For now, use Core’s Craft (electronic) and Knowledge (earth and life sciences). A distinct specialty would require separate campaign rules.

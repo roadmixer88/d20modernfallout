@@ -1,10 +1,12 @@
-# Core advanced classes, Field Medic and Investigator
+# Field Medic and Investigator
 
-D20 Modern - Core Rulebook.pdf, physical pages 181–184 (printed 180–183). The Investigator ends immediately before Personality on PDF page 184.
+Source: D20 Modern - Core Rulebook.pdf, physical pages 181–184 (printed 180–183).
 
 ## Field Medic
 
-PDF pages 181–182. A Field Medic treats injury and disease under field conditions and can perform surgery. Dedicated hero is the fastest suggested route.
+Source: PDF pages 181–182.
+
+A Field Medic treats injury and disease under field conditions and can perform surgery. Dedicated hero is the fastest suggested route.
 
 ### Entry Requirements
 
@@ -18,11 +20,9 @@ Hit die 1d8 plus Constitution modifier per level. At each new class level gain 6
 
 Computer Use (Int), Concentration (Con), Craft (pharmaceutical) (Int), Diplomacy (Cha), Drive (Dex), Knowledge (behavioral sciences, current events, earth and life sciences, popular culture, technology) (Int), Listen (Wis), Pilot (Dex), Profession (Wis), Read/Write Language, Research (Int), Speak Language, Spot (Wis), and Treat Injury (Wis). The source prints “Concentrate,” normalized here to the Core skill name Concentration.
 
-*PDF page 181 illustration caption: Elliot Klein, Field Medic.*
-
 ### Table 6-9: The Field Medic
 
-PDF page 182, printed page 181.
+Source: PDF page 182, printed page 181.
 
 | Level | Base attack | Fort | Ref | Will | Special | Defense | Reputation |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
@@ -63,7 +63,7 @@ At Field Medic 10, provide aid to a character at −10 HP or below within three 
 
 ## Investigator
 
-PDF pages 182–184, ending before Personality. The class describes reporters, private investigators and detectives who use observation and deduction to solve cases. Dedicated hero is the fastest suggested route.
+Source: Core PDF pages 182–184.
 
 ### Entry Requirements
 
@@ -77,11 +77,9 @@ Hit die 1d6 plus Constitution modifier per level. At each new class level gain 6
 
 Bluff (Cha), Computer Use (Int), Disable Device (Dex as printed), Drive (Dex), Forgery (Int), Gather Information (Cha), Intimidate (Cha), Investigate (Int), Knowledge (behavioral sciences, civics, current events, streetwise) (Int), Listen (Wis), Profession (Wis), Read/Write Language, Research (Int), Search (Int), Sense Motive (Wis), Speak Language, and Spot (Wis).
 
-*PDF page 183 illustration caption: Lily Parrish, Investigator.*
-
 ### Table 6-10: The Investigator
 
-PDF page 183, printed page 182.
+Source: PDF page 183, printed page 182.
 
 | Level | Base attack | Fort | Ref | Will | Special | Defense | Reputation |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
@@ -110,7 +108,7 @@ At class levels 3, 6 and 9, choose one feat from the list and meet its prerequis
 
 ### Nonlethal Force
 
-From Investigator 4, choose to deal nonlethal damage with a normally lethal weapon without the normal −4 attack penalty. The description says “a weapon,” while the base conversion rule describes melee weapons and ranged weapons used as improvised melee. The JSON removes the penalty without assigning a new ranged damage type.
+From Investigator 4, choose to deal nonlethal damage with a normally lethal weapon without the normal −4 attack penalty. The description says “a weapon,” while the base conversion rule describes melee weapons and ranged weapons used as improvised melee. Removing this penalty does not specify a new ranged damage type.
 
 ### Discern Lie
 

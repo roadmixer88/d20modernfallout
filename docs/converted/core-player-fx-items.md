@@ -1,10 +1,12 @@
-# Core FX items for player characters
+# FX items
 
-Source: *d20 Modern Core Rulebook*, PDF pages 373–380 (printed pages 372–379). FX Items starts in the right column of PDF 373 after the final power. Command Word continues at top left on PDF 374. The example illustration identifies Potion of Stealth, Staff of Fire, Scroll of Raise Dead, Ring of the Ram, Wand of Web and Gauntlet of Lightning. The final illustration depicts crystal pistol and screaming amulet.
+Source: *d20 Modern Core Rulebook*, PDF pages 373–380 (printed pages 372–379).
 
 ## Activation and worn item limits
 
-PDF pages 373–375. Default to a command word when no activation method is stated or implied. Speaking it is a nonprovoking attack action. Knowledge (arcane lore) DC 30 can identify the word. After failure DC 25 can furnish a clue. FX completion uses a provoking attack action. Ordinary use activation takes an attack action if separate activity is necessary or a free action if part of routine use. The underlying activity can provoke. Worn items usually adjust size. Items carried in excess of their slot limit can be possessed but grant no additional benefit.
+Source: PDF pages 373–375.
+
+Default to a command word when no activation method is stated or implied. Speaking it is a nonprovoking attack action. Knowledge (arcane lore) DC 30 can identify the word. After failure DC 25 can furnish a clue. FX completion uses a provoking attack action. Ordinary use activation takes an attack action if separate activity is necessary or a free action if part of routine use. The underlying activity can provoke. Worn items usually adjust size. Items carried in excess of their slot limit can be possessed but grant no additional benefit.
 
 | group | maximum |
 | --- | --- |
@@ -23,15 +25,15 @@ PDF pages 373–375. Default to a command word when no activation method is stat
 | pair of boots, shoes, or sandals | 1 |
 | tattoos | 6 |
 
-
-
 Item saving throw bonuses equal 2 + one-half of caster or manifester level. Against an item effect, use the specific DC or the generic 10 + 1.5 × effect level.
 
 ## Armor and weapons
 
 An armor enhancement bonus stacks with equipment Defense and reduces armor penalty by 1. Special qualities require at least +1 enhancement. Command-activated properties use an attack action. Weapons add enhancement to attack and damage, without stacking mastercraft. Weapons with special properties likewise require at least +1. Thirty percent of magic or psionic weapons glow in a 20-foot radius and cannot suppress that light when drawn.
 
-### Armor purchase modifiers (PDF 375)
+### Armor purchase modifiers
+
+Source: PDF page 375.
 
 | enhancementBonus | purchaseDCModifier |
 | --- | --- |
@@ -39,17 +41,15 @@ An armor enhancement bonus stacks with equipment Defense and reduces armor penal
 | 2 | 13 |
 | 3 | 18 |
 
+### Weapon purchase modifiers
 
-
-### Weapon purchase modifiers (PDF 376)
+Source: PDF page 376.
 
 | enhancementBonus | purchaseDCModifier |
 | --- | --- |
 | 1 | 10 |
 | 2 | 15 |
 | 3 | 20 |
-
-
 
 ## Item categories
 
@@ -63,7 +63,9 @@ An armor enhancement bonus stacks with equipment Defense and reduces armor penal
 | Wand (PDF 379) | 24 + caster level + spell level | Match type. One spell up to 4th level, 50 nonrenewable charges, nonprovoking attack action. Reduce DC by 2 for 25 charges. Defense 7, hardness 5, HP 5, break DC 16. |
 | Wondrous item (PDF 379) | 25 + caster level + FX modifier | Command or ordinary use, normally nonprovoking attack action. |
 
-### Wondrous item FX modifiers (PDF 379)
+### Wondrous item FX modifiers
+
+Source: PDF page 379.
 
 | nature | fxModifier |
 | --- | --- |

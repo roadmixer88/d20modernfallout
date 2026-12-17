@@ -1,10 +1,12 @@
-# Core equipment, part 2
+# Concealment and ranged weapons
 
-Source: *d20 Modern Core Rulebook*, physical PDF pages 96–101 (printed pages 95–100). This extract records tabletop mechanics. Entries in Table 4-4 that refer to later item descriptions retain their source cross-references.
+Source: *d20 Modern Core Rulebook*, physical PDF pages 96–101 (printed pages 95–100).
 
-## Concealment, continued
+## Concealment
 
-PDF page 96, printed page 95. Concealing an object can use Sleight of Hand untrained, but the untrained character must take 10. The preceding page covers when circumstances permit taking 10.
+Source: PDF page 96, printed page 95.
+
+Concealing an object can use Sleight of Hand untrained, but the untrained character must take 10.
 
 ### Table 4-3. Concealing weapons and objects
 
@@ -28,7 +30,9 @@ A Spot check to see the object is opposed by the original concealment result. If
 
 ## Ranged weapons
 
-PDF pages 96–98, printed pages 95–97. Ranged attack rolls use Dexterity. Damage uses the amount and type in the table. Confirmed criticals deal double damage where a threat range is listed. Range imposes −2 to the attack per full increment. The range cap is ten increments for ranged weapons, or five for thrown weapons.
+Source: PDF pages 96–98, printed pages 95–97.
+
+Ranged attack rolls use Dexterity. Damage uses the amount and type in the table. Confirmed criticals deal double damage where a threat range is listed. Range imposes −2 to the attack per full increment. The range cap is ten increments for ranged weapons, or five for thrown weapons.
 
 Rate of fire **1** means one use per round followed by reload or replacement. **Single** allows only one shot per attack even when other options could allow more. **S** means semiautomatic, normally one shot per attack unless a feat changes that. **A** allows the autofire and related feat rules. A magazine shows capacity and type, and linked ammunition lacks a listed capacity. Box-magazine weapons come with one full magazine. In game, loading a filled box magazine or using a speed loader is a move action. Refilling a box magazine or speed loader, reloading a cylinder without a speed loader, reloading an internal magazine, and loading a linked belt are full-round actions. Linking belts is a move action.
 
@@ -36,7 +40,7 @@ A Medium-size or smaller weapon is usable one- or two-handed in general. A Large
 
 ### Table 4-4. Ranged weapons
 
-All entries below are game statistics. **S** and **A** have the meanings above. **cyl.** and **int.** mean cylinder and internal. Restriction prefixes are Licensed, Restricted and Military.
+**S** and **A** have the meanings above. **cyl.** and **int.** mean cylinder and internal. Restriction prefixes are Licensed, Restricted and Military.
 
 | Group | Weapon as listed | Damage | Critical | Damage type | Increment (ft.) | Rate | Magazine | Size | Weight (lb.) | Purchase DC | Restriction |
 | --- | --- | --- | --- | --- | ---: | --- | --- | --- | ---: | ---: | --- |
@@ -92,8 +96,8 @@ All entries below are game statistics. **S** and **A** have the meanings above. 
 
 Handguns and longarms use Personal Firearms Proficiency. Each heavy category uses the appropriate Exotic Firearms Proficiency. Other weapons give the feat type in parentheses. Later item descriptions cover the special damage or rules marked by footnotes 2 and 3.
 
-## Weapon-specific rules on these pages
+## Weapon-specific rules
 
-PDF pages 98–101, printed pages 97–100. The Beretta 93R, HK MP5 and HK MP5K use three ammunition units instead of five on the game’s Burst Fire attack when the feat applies. Without the feat, use a normal attack and still consume three. The M16A2 entry’s burst-rule continuation begins on PDF page 102. With its alternate listed magazine, the HK MP5K becomes Large and has a capacity of 30. It does not gain the MP5 mastercraft bonus. The HK PSG1 comes with a standard scope. The game lists the MAC Ingram M10 as accepting a suppressor. The TEC-9 rate column reads “S or A.” The description treats these as mutually exclusive game states and uses Repair DC 15 to change the default S state permanently to A. The Benelli M1 has prose on PDF page 101 but no row in Table 4-4. The Beretta M3P table lists S while the prose mentions single shots as well. The table retains the printed S.
+Source: PDF pages 98–101, printed pages 97–100.
 
-Illustration captions identify sample handguns on PDF page 99, submachine guns on page 100 and longarms on page 101.
+The Beretta 93R, HK MP5 and HK MP5K use three ammunition units instead of five on the game’s Burst Fire attack when the feat applies. Without the feat, use a normal attack and still consume three. With its alternate listed magazine, the HK MP5K becomes Large and has a capacity of 30. It does not gain the MP5 mastercraft bonus. The HK PSG1 comes with a standard scope. The game lists the MAC Ingram M10 as accepting a suppressor. The TEC-9 rate column reads “S or A.” The description treats these as mutually exclusive game states and uses Repair DC 15 to change the default S state permanently to A. The Benelli M1 has prose on PDF page 101 but no row in Table 4-4. The Beretta M3P table lists S while the prose mentions single shots as well. The table retains the printed S.

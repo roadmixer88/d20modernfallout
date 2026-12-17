@@ -29,6 +29,49 @@ test('all converted rule extracts have a single entry in the book', () => {
   for (const file of files) expect(index).toContain('href="' + basename(file, '.md') + '.html"')
 })
 
+test('readers can find topics without navigating the original page layout', () => {
+  for (const name of ['index.html', 'approved.html']) {
+    const index = pages.get(name)
+    expect(index).toContain('aria-label="Common tasks"')
+    for (const [, , headings] of searchIndex(index)) {
+      for (const [title] of headings) {
+        expect(title).not.toMatch(/^(PDF (?:page|\d)|Reading order|Sidebar [—·])/i)
+      }
+    }
+  }
+  for (const [name, html] of pages) {
+    const body = html.split('<main')[1].split('</main>')[0]
+    const layout = body.match(/\b(?:left|right)[ -]column|column break|across the gutter|illustration caption|Docling/i)
+    expect(layout?.[0], name).toBeUndefined()
+  }
+  const combat = pages.get('core-combat-basics.html')
+  expect(combat).toContain('class="source-toggle"')
+  expect(combat).toContain('<p class="source">Source: PDF pages 129–130.</p>')
+  expect(combat).toContain('<p>Combatants start flat-footed.')
+})
+
+test('topic guides connect the original variants without publishing them in Fallout only', () => {
+  const full = pages.get('index.html')
+  const directory = full.split('id="guides"')[1].split('</nav>')[0]
+  const guides = [...pages.keys()].filter(file => file.startsWith('guide-'))
+  expect(guides).toContain('guide-health.html')
+  for (const file of guides) {
+    const article = pages.get(file).split('<main')[1].split('</main>')[0]
+    expect(directory).toContain(`href="${file}"`)
+    expect(searchIndex(full).some(([, url]) => url === file)).toBe(true)
+    expect(article).toContain('class="source"')
+    expect(article).toContain('2277')
+    expect(pages.get('approved.html')).not.toContain(file)
+  }
+  for (const file of ['core-player-web-enhancement-radiation', 'fallout-player-combat', 'future-player-environments']) {
+    const article = pages.get(file + '.html').split('<main')[1]
+    expect(article).toContain('href="guide-health.html"')
+  }
+  const radiation = pages.get('guide-health.html').split('<main')[1]
+  expect(radiation).toContain('Where the radiation tables differ')
+  expect(radiation).toContain('Light area, 1 day</td>\n<td>Mild</td>\n<td>Low</td>')
+})
+
 test('section links and inter-book references resolve to unique targets', () => {
   const ids = new Map()
   for (const [name, html] of pages) {

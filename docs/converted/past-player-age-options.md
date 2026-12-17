@@ -1,12 +1,14 @@
-# Past — Age of Adventure player options
+# Age of Adventure
 
-Source: *d20 Past*, physical PDF 37–60 (printed 36–59). Use the portable class mechanics and ship-access options with GM approval. Spellcasting and draconic abilities depend on the campaign’s FX rules. Historical factions, sample NPCs and adventures remain setting references.
+Source: *d20 Past*, physical PDF 37–60 (printed 36–59).
+
+Use these classes and ship options with GM approval. Spellcasting and draconic abilities depend on the campaign’s FX rules.
 
 ### Age of Adventure campaign class profile
 
 The historical Age of Adventure profile excludes Field Medic, Gunslinger and Techie. Musketeer, Shaman and Sorcerer are the profile’s class additions. Apply these availability limits only when using that historical profile.
 
-### Sidebar — By Hook or by Crook
+### By Hook or by Crook
 
 A Charismatic hero with Favor can borrow a ship from a Helpful contact who has one. Favor check DC 30, with terms set by the GM. An agency member can use Core requisition procedures for a ship; equivalent checks may represent securing patronage, which can entail a share of profits. Unauthorized seizure has campaign consequences.
 
@@ -141,7 +143,7 @@ Level 8, 10. Merge with companion. Combine HP, become one size category larger t
 
 See the [Shaman spell list and new FX](past-player-pulp.md) from the appendix.
 
-### Sidebar — Animal Companions
+### Animal Companions
 
 Companion gains d8 HD, natural armor, Strength, Dexterity and bonus tricks by Shaman class level. BAB is three-quarters total HD and Fortitude and Reflex are good saves. Bonus HD grant no skill points or feats. Link allows free-action Handle Animal or move-action Push and +4 circumstance on companion checks. Share Spells requires the companion within 5 feet when casting; continuing effects stop if it leaves that distance. Devotion gives +4 morale versus enchantment. Multiattack grants the feat if eligible or a second primary natural attack at −5. Evasion and Improved Evasion follow their normal Reflex-save effects.
 

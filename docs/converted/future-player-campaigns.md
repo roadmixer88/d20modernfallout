@@ -1,5 +1,4 @@
-# d20 Future player campaign rules
-
+# Campaign settings and character options
 
 Source: D20 Future.pdf, physical pages 37–58 (printed 36–57), Chapter Two.
 
@@ -9,29 +8,25 @@ At PL 6 or higher, heroes are the Colonial Authority’s clones and use the clon
 
 ## Bughunter
 
-Physical PDF pages 39–40. Hit die 1d10 plus Constitution modifier. Each new class level grants 6 + half the character level (rounded down) action points. Skill points per level are 5 + Intelligence modifier (4 + Intelligence modifier for nonhumans).
+Source: Physical PDF pages 39–40.
 
-Requirements: base attack bonus 4, knowledge – tactics 3 ranks, Personal Firearms Proficiency, Advanced Firearms Proficiency.
+Hit die 1d10 plus Constitution modifier. Each new class level grants 6 + half the character level (rounded down) action points. Skill points per level are 5 + Intelligence modifier (4 + Intelligence modifier for nonhumans).
 
-Class skills: climb, demolitions, drive, handle-animal, intimidate, jump, knowledge.current-events, knowledge.earth-and-life-sciences, knowledge.popular-culture, knowledge.tactics, listen, pilot, profession, read-write-language.*, speak-language.*, spot, survival, swim, treat-injury.
+**Requirements.** base attack bonus 4, Knowledge (tactics) 3 ranks, Personal Firearms Proficiency, Advanced Firearms Proficiency.
 
+**Class skills.** Climb, Demolitions, Drive, Handle Animal, Intimidate, Jump, Knowledge (current events), Knowledge (earth and life sciences), Knowledge (popular culture), Knowledge (tactics), Listen, Pilot, Profession, Read Write Language (any), Speak Language (any), Spot, Survival, Swim, Treat Injury.
 
-- 1. Weapon Focus grants +1 to attacks with a chosen specific melee or ranged weapon. Choose unarmed strike or grapple in place of a weapon if desired. The benefit stacks with the Weapon Focus feat.
+- **Level 1.** Weapon Focus grants +1 to attacks with a chosen specific melee or ranged weapon. Choose unarmed strike or grapple in place of a weapon if desired. The benefit stacks with the Weapon Focus feat.
 
+- **Level 2.** Improved Reaction grants a +2 competence bonus to initiative.
 
-- 2. Improved Reaction grants a +2 competence bonus to initiative.
+- **Levels 3, 6, 9.** Select a bonus feat whose prerequisites you meet from: Advanced Combat Martial Arts, Archaic Weapons Proficiency, Armor Proficiency (light), Armor Proficiency (medium), Armor Proficiency (heavy), Brawl, Burst Fire, Cleave, Combat Martial Arts, Combat Reflexes, Double Tap, Endurance, Exotic Firearms Proficiency, Exotic Melee Weapon Proficiency, Far Shot, Great Cleave, Improved Brawl, Improved Combat Martial Arts, Point Blank Shot, Power Attack, Precise Shot, Shot on the Run, Strafe, Zero-G Training*.
 
+- **Levels 4, 7.** Select a weapon with Weapon Focus for +2 damage. At 7 this increases to +4 with the same weapon.
 
-- 3, 6, 9. Select a bonus Whose prerequisites you meet from: Advanced Combat Martial Arts, Archaic Weapons Proficiency, Armor Proficiency (light), Armor Proficiency (medium), Armor Proficiency (heavy), Brawl, Burst Fire, Cleave, Combat Martial Arts, Combat Reflexes, Double Tap, Endurance, Exotic Firearms Proficiency, Exotic Melee Weapon Proficiency, Far Shot, Great Cleave, Improved Brawl, Improved Combat Martial Arts, Point Blank Shot, Power Attack, Precise Shot, Shot on the Run, Strafe, Zero-G Training*.
+- **Levels 5, 8.** Choose a previously encountered alien species or creature type. Gain +2 competence to Listen, Spot and Survival checks against it and +2 weapon damage against it. Both bonuses increase to +4 at 8.
 
-
-- 4, 7. Select a weapon with Weapon Focus for +2 damage. At 7 this increases to +4 with the same weapon.
-
-
-- 5, 8. Choose a previously encountered alien species or creature type. Gain +2 competence to Listen, Spot and Survival checks against it and +2 weapon damage against it. Both bonuses increase to +4 at 8.
-
-
-- 10. Controlled Autofire gives targets a −5 Reflex save penalty against the Bughunter’s autofire (normal DC 15 effectively becomes 20).
+- **Level 10.** Controlled Autofire gives targets a −5 Reflex save penalty against the Bughunter’s autofire (normal DC 15 effectively becomes 20).
 
 ### Table 2-1 Bughunter
 | Class level | Base attack | Fortitude | Reflex | Will | Special | Defense | Reputation |
@@ -53,35 +48,29 @@ Heroes are Nexus troubleshooters and use the dimensional travel rules in Chapter
 
 ## Dimension Ranger
 
-Physical PDF pages 42–43. Hit die 1d8 plus Constitution modifier. Each new class level grants 6 + half the character level (rounded down) action points. Skill points per level are 5 + Intelligence modifier (4 + Intelligence modifier for nonhumans).
+Source: Physical PDF pages 42–43.
 
-Requirements: knowledge – current events 8 ranks, knowledge – history 8 ranks, survival 6 ranks, Guide.
+Hit die 1d8 plus Constitution modifier. Each new class level grants 6 + half the character level (rounded down) action points. Skill points per level are 5 + Intelligence modifier (4 + Intelligence modifier for nonhumans).
 
-Class skills: balance, bluff, craft.electronic, investigate, knowledge.behavioral-sciences, knowledge.current-events, knowledge.history, knowledge.physical-sciences, knowledge.popular-culture, knowledge.theology-and-philosophy, listen, navigate, profession, read-write-language.*, speak-language.*, repair, research, sense-motive, spot, survival, treat-injury.
+**Requirements.** Knowledge (current events) 8 ranks, Knowledge (history) 8 ranks, survival 6 ranks, Guide.
 
+**Class skills.** Balance, Bluff, Craft (electronic), Investigate, Knowledge (behavioral sciences), Knowledge (current events), Knowledge (history), Knowledge (physical sciences), Knowledge (popular culture), Knowledge (theology and philosophy), Listen, Navigate, Profession, Read Write Language (any), Speak Language (any), Repair, Research, Sense Motive, Spot, Survival, Treat Injury.
 
-- 1. Earn a free dimension wand upon entry, with a replacement found or acquired at the Ranger’s expense if it is lost or destroyed. See Chapter 6.
+- **Level 1.** Earn a free dimension wand upon entry, with a replacement found or acquired at the Ranger’s expense if it is lost or destroyed. See Chapter 6.
 
+- **Level 2.** Gain a competence bonus equal to half Dimension Ranger level, rounded down, to Fortitude saves against dimensional static while traveling through unstable gates.
 
-- 2. Gain a competence bonus equal to half Dimension Ranger level, rounded down, to Fortitude saves against dimensional static while traveling through unstable gates.
+- **Levels 3, 6, 9.** Select a bonus feat whose prerequisites you meet from Advanced Firearms Proficiency, Alertness, Archaic Weapons Proficiency, Attentive, Blind-Fight, Deceptive, Educated, Far Shot, Medical Expert, Meticulous, Personal Firearms Proficiency, Surgery, Track, Weapon Focus.
 
+- **Level 4.** In a full-round action, reset the dimension wand to any of up to Ranger level familiar dimensions instead of spending 30 minutes.
 
-- 3, 6, 9. Select a bonus Whose prerequisites you meet from Advanced Firearms Proficiency, Alertness, Archaic Weapons Proficiency, Attentive, Blind-Fight, Deceptive, Educated, Far Shot, Medical Expert, Meticulous, Personal Firearms Proficiency, Surgery, Track, Weapon Focus.
+- **Level 5.** In the dimensional haven, recover 1 HP per character level and 1 point of ability damage per hour of rest. Complete bed rest doubles both rates.
 
+- **Level 7.** Spend 1 hour in dimensional travel to locate one equivalent alternate self. Only one may be present at a time, and it cannot summon another. The player or GM may play the ally at the GM’s discretion, but the original cannot control the alternate. Either may die independently. With GM permission the player may continue as the alternate.
 
-- 4. In a full-round action, reset the dimension wand to any of up to Ranger level familiar dimensions instead of spending 30 minutes.
+- **Level 8.** The advanced wand holds up to five preset coordinates. Selecting one is a move action.
 
-
-- 5. In the dimensional haven, recover 1 HP per character level and 1 point of ability damage per hour of rest. Complete bed rest doubles both rates.
-
-
-- 7. Spend 1 hour in dimensional travel to locate one equivalent alternate self. Only one may be present at a time, and it cannot summon another. The player or GM may play the ally at the GM’s discretion, but the original cannot control the alternate. Either may die independently. With GM permission the player may continue as the alternate.
-
-
-- 8. The advanced wand holds up to five preset coordinates. Selecting one is a move action.
-
-
-- 10. After one hour, locate up to the Ranger’s Wisdom bonus in dimensional allies.
+- **Level 10.** After one hour, locate up to the Ranger’s Wisdom bonus in dimensional allies.
 
 ### Table 2-2 Dimension Ranger
 | Class level | Base attack | Fortitude | Reflex | Will | Special | Defense | Reputation |
@@ -107,36 +96,31 @@ A hero may make a Wisdom check as a free action once per round to detect the Voi
 
 ## Purifier
 
-Physical PDF pages 44–46. Hit die 1d8 plus Constitution modifier. Each new class level grants 6 + half the character level (rounded down) action points. Skill points per level are 7 + Intelligence modifier (6 + Intelligence modifier for nonhumans).
+Source: Physical PDF pages 44–46.
 
-Requirements: base attack bonus 2, knowledge – theology and philosophy 6 ranks, Iron Will, the Church of the Stars as primary allegiance.
+Hit die 1d8 plus Constitution modifier. Each new class level grants 6 + half the character level (rounded down) action points. Skill points per level are 7 + Intelligence modifier (6 + Intelligence modifier for nonhumans).
 
-Class skills: bluff, concentration, decipher-script, diplomacy, gather-information, investigate, knowledge.history, knowledge.theology-and-philosophy, listen, profession, read-write-language.*, speak-language.*, research, sense-motive, spot, survival, treat-injury.
+**Requirements.** base attack bonus 2, Knowledge (theology and philosophy) 6 ranks, Iron Will, the Church of the Stars as primary allegiance.
 
+**Class skills.** Bluff, Concentration, Decipher Script, Diplomacy, Gather Information, Investigate, Knowledge (history), Knowledge (theology and philosophy), Listen, Profession, Read Write Language (any), Speak Language (any), Research, Sense Motive, Spot, Survival, Treat Injury.
 
-- 1. Steadfast Heart gives a morale bonus equal to Reputation on Will saves against the Void or its agents, including unnerving attack.
+- **Level 1.** Steadfast Heart gives a morale bonus equal to Reputation on Will saves against the Void or its agents, including unnerving attack.
 
+- **Level 2.** Know Evil adds competence equal to half Purifier level, rounded down, on Wisdom checks to detect the Void.
 
-- 2. Know Evil adds competence equal to half Purifier level, rounded down, on Wisdom checks to detect the Void.
+- **Levels 3, 6, 9.** Select a bonus feat whose prerequisites you meet from: Agile Riposte, Alertness, Archaic Weapons Proficiency, Attentive, Cleave, Combat Expertise, Dodge, Great Cleave, Improved Bull Rush, Improved Critical, Improved Disarm, Improved Initiative, Improved Trip, Mobility, Oathbound*, Power Attack, Quick Draw, Renown, Spring Attack, Sunder, Track, Trustworthy, Weapon Focus, Whirlwind Attack.
 
+- **Levels 4, 8.** Tohar mastery adds 1d6 damage against Void agents with a tohar shelahl, increasing to 2d6 at level 8. Do not multiply these dice on a critical hit.
 
-- 3, 6, 9. Select a bonus Whose prerequisites you meet from: Agile Riposte, Alertness, Archaic Weapons Proficiency, Attentive, Cleave, Combat Expertise, Dodge, Great Cleave, Improved Bull Rush, Improved Critical, Improved Disarm, Improved Initiative, Improved Trip, Mobility, Oathbound*, Power Attack, Quick Draw, Renown, Spring Attack, Sunder, Track, Trustworthy, Weapon Focus, Whirlwind Attack.
+- **Level 5.** Spend an action point to make a ranged touch attack against an agent, with no action point bonus on the attack. On a hit it makes a Fortitude save at DC 10 + half the Purifier character level + Charisma modifier. Failure banishes the agent into the Void and leaves the body lifeless. Success deals 1d6 damage per Purifier level to a maximum of 10d6. Every attempt provokes an attack of opportunity. A successful attack of opportunity does not interrupt the attempt.
 
+- **Level 7.** Allies within 30 ft gain the Purifier’s Reputation bonus as a morale bonus on Will saves against the Void and its agents. Spend an action point for a 1-round sacred Defense bonus of the highest of 1d6, 2d6 at character level 8–14 or 3d6 at 15+.
 
-- 4, 8. Tohar mastery adds 1d6 damage against Void agents with a tohar shelahl, increasing to 2d6 at level 8. Do not multiply these dice on a critical hit.
-
-
-- 5. Spend an action point to make a ranged touch attack against an agent, with no action point bonus on the attack. On a hit it makes a Fortitude save at DC 10 + half the Purifier character level + Charisma modifier. Failure banishes the agent into the Void and leaves the body lifeless. Success deals 1d6 damage per Purifier level to a maximum of 10d6. Every attempt provokes an attack of opportunity. A successful attack of opportunity does not interrupt the attempt.
-
-
-- 7. Allies within 30 ft gain the Purifier’s Reputation bonus as a morale bonus on Will saves against the Void and its agents. Spend an action point for a 1-round sacred Defense bonus of the highest of 1d6, 2d6 at character level 8–14 or 3d6 at 15+.
-
-
-- 10. Spend an action point to imbue the tohar shelahl for one round. An agent wounded by it must make a Fortitude save at DC 10 + half the Purifier character level + Charisma modifier or be destroyed. On success it still takes 10d6 damage in addition to normal weapon damage.
+- **Level 10.** Spend an action point to imbue the tohar shelahl for one round. An agent wounded by it must make a Fortitude save at DC 10 + half the Purifier character level + Charisma modifier or be destroyed. On success it still takes 10d6 damage in addition to normal weapon damage.
 
 ### The Tohar Shelahl
 
-Sidebar. The individualized, rune-inscribed tohar is a high-frequency sword (Chapter 3, Fusion Age weapons) used by Purifiers and associated with the Church of the Stars.
+The individualized, rune-inscribed tohar is a high-frequency sword (Chapter 3, Fusion Age weapons) used by Purifiers and associated with the Church of the Stars.
 
 ### Table 2-3 Purifier
 | Class level | Base attack | Fortitude | Reflex | Will | Special | Defense | Reputation |
@@ -190,29 +174,25 @@ At PL 7 or higher, travel uses Chapter 7 starship rules and Chapter 6 interstell
 
 ## Concord Administrator
 
-Physical PDF pages 51–52. Hit die 1d8 plus Constitution modifier. Each new class level grants 6 + half the character level (rounded down) action points. Skill points per level are 5 + Intelligence modifier (4 + Intelligence modifier for nonhumans).
+Source: Physical PDF pages 51–52.
 
-Requirements: investigate 6 ranks, knowledge – civics 6 ranks, sense motive 6 ranks, Iron Will, allegiance galactic-concord.
+Hit die 1d8 plus Constitution modifier. Each new class level grants 6 + half the character level (rounded down) action points. Skill points per level are 5 + Intelligence modifier (4 + Intelligence modifier for nonhumans).
 
-Class skills: bluff, computer-use, concentration, diplomacy, gather-information, intimidate, investigate, knowledge.behavioral-sciences, knowledge.civics, knowledge.current-events, knowledge.streetwise, profession, read-write-language.*, speak-language.*, research, search, sense-motive, spot, survival.
+**Requirements.** investigate 6 ranks, Knowledge (civics) 6 ranks, sense motive 6 ranks, Iron Will, allegiance to the Galactic Concord.
 
+**Class skills.** Bluff, Computer Use, Concentration, Diplomacy, Gather Information, Intimidate, Investigate, Knowledge (behavioral sciences), Knowledge (civics), Knowledge (current events), Knowledge (streetwise), Profession, Read Write Language (any), Speak Language (any), Research, Search, Sense Motive, Spot, Survival.
 
-- 1. Changing or abandoning Galactic Concord allegiance bars further advancement and removes lawful access to the issued tri-staff. Gain Exotic Melee Weapon Proficiency (tri-staff) and an issued tri-staff.
+- **Level 1.** Changing or abandoning Galactic Concord allegiance bars further advancement and removes lawful access to the issued tri-staff. Gain Exotic Melee Weapon Proficiency (tri-staff) and an issued tri-staff.
 
+- **Levels 2, 5, 8.** Add any one cross-class skill to this class’s class skills.
 
-- 2, 5, 8. Add any one cross-class skill to this class’s class skills.
+- **Levels 3, 6, 9.** Select a bonus feat whose prerequisites you meet from: Advanced Firearms Proficiency, Armor Proficiency (light), Armor Proficiency (medium), Armor Proficiency (heavy), Archaic Weapons Proficiency, Attentive, Blind-Fight, Combat Expertise, Defensive Martial Arts, Dodge, Double Tap, Far Shot, Improved Trip, Personal Firearms Proficiency, Point Blank Shot, Track, Weapon Focus.
 
+- **Level 4.** A Gather Information check (DC 15) with witnesses yields a physical description and distinctive mannerisms. Investigate (DC 15) at the crime scene or with other linked evidence adds a profile of the suspect’s methods, granting +2 circumstance on skill checks to uncover further evidence or locate and capture that suspect. The Gather Information check costs no money.
 
-- 3, 6, 9. Select a bonus Whose prerequisites you meet from: Advanced Firearms Proficiency, Armor Proficiency (light), Armor Proficiency (medium), Armor Proficiency (heavy), Archaic Weapons Proficiency, Attentive, Blind-Fight, Combat Expertise, Defensive Martial Arts, Dodge, Double Tap, Far Shot, Improved Trip, Personal Firearms Proficiency, Point Blank Shot, Track, Weapon Focus.
+- **Levels 4, 7, 10.** Before the attack roll, declare a stunning strike with the tri-staff. A damaged target must pass a Fortitude save (DC equals damage dealt) or be stunned for 1 round. A miss uses an attempt. The stunned target loses its Dexterity bonus to Defense and suffers −2 Defense, automatically. Creatures immune to stunning effects or critical hits are unaffected. Uses/day are 1, 2 and 3 respectively.
 
-
-- 4. A Gather Information check (DC 15) with witnesses yields a physical description and distinctive mannerisms. Investigate (DC 15) at the crime scene or with other linked evidence adds a profile of the suspect’s methods, granting +2 circumstance on skill checks to uncover further evidence or locate and capture that suspect. The Gather Information check costs no money.
-
-
-- 4, 7, 10. Before the attack roll, declare a stunning strike with the tri-staff. A damaged target must pass a Fortitude save (DC equals damage dealt) or be stunned for 1 round. A miss uses an attempt. The stunned target loses its Dexterity bonus to Defense and suffers −2 Defense, automatically. Creatures immune to stunning effects or critical hits are unaffected. Uses/day are 1, 2 and 3 respectively.
-
-
-- 10. When spending an action point to improve Gather Information, Investigate, Research, Search or Sense Motive, add another 1d6 to the result.
+- **Level 10.** When spending an action point to improve Gather Information, Investigate, Research, Search or Sense Motive, add another 1d6 to the result.
 
 ### Tri-staff weapon statistics
 
@@ -250,7 +230,7 @@ Each officer receives a titanium badge. Wearing or presenting it on United Front
 
 ### Ranger-class template
 
-Sidebar. Apply to an ultralight or light PL 6 starship of at least 15 HD. Install induction engine and thrusters (+1,000 ft tactical speed), cerametal armor (hardness 30), repair drones (free-action damage control, replacing one PL 5 or 6 defense system), Class V sensor array (+2 initiative), improved targeting (+5), drivesat comm array and mass transceiver, two fire-linked heavy particle beams (24d8, 5,000-ft increment; replace PL 5 or 6 fire-linked weapons), one mass reaction missile launcher (eight missiles, 20d8, 19–20 critical; replaces PL 5 or 6 launcher), and tractor beam emitter (replaces grapplers). Military (+3).
+Apply to an ultralight or light PL 6 starship of at least 15 HD. Install induction engine and thrusters (+1,000 ft tactical speed), cerametal armor (hardness 30), repair drones (free-action damage control, replacing one PL 5 or 6 defense system), Class V sensor array (+2 initiative), improved targeting (+5), drivesat comm array and mass transceiver, two fire-linked heavy particle beams (24d8, 5,000-ft increment; replace PL 5 or 6 fire-linked weapons), one mass reaction missile launcher (eight missiles, 20d8, 19–20 critical; replaces PL 5 or 6 launcher), and tractor beam emitter (replaces grapplers). Military (+3).
 
 ### Ranger-class escort statistics
 
@@ -302,7 +282,6 @@ Sidebar. Apply to an ultralight or light PL 6 starship of at least 15 HD. Instal
 
 | Restriction | Military (+3) |
 
-
 *Replace the starred values with the heroes’ modifiers as appropriate.*
 
 ### Ranger-class escort
@@ -311,20 +290,19 @@ PL 7 escort based on the standard PL 6 escort with the Ranger-class template. Th
 
 ## Star Law Officer
 
-Physical PDF pages 53–56. Hit die 1d8 plus Constitution modifier. Each new class level grants 6 + half the character level (rounded down) action points. Skill points per level are 5 + Intelligence modifier (4 + Intelligence modifier for nonhumans).
+Source: Physical PDF pages 53–56.
 
-Requirements: base attack bonus 2, knowledge – civics 6 ranks, knowledge – tactics 6 ranks, Armor Proficiency Light, Personal Firearms Proficiency, no conviction for a capital crime.
+Hit die 1d8 plus Constitution modifier. Each new class level grants 6 + half the character level (rounded down) action points. Skill points per level are 5 + Intelligence modifier (4 + Intelligence modifier for nonhumans).
 
-Class skills: bluff, computer-use, diplomacy, drive, gather-information, investigate, knowledge.civics, knowledge.streetwise, knowledge.tactics, pilot, profession, read-write-language.*, speak-language.*, repair, sense-motive, sleight-of-hand, spot, treat-injury.
+**Requirements.** base attack bonus 2, Knowledge (civics) 6 ranks, Knowledge (tactics) 6 ranks, Armor Proficiency Light, Personal Firearms Proficiency, no conviction for a capital crime.
 
+**Class skills.** Bluff, Computer Use, Diplomacy, Drive, Gather Information, Investigate, Knowledge (civics), Knowledge (streetwise), Knowledge (tactics), Pilot, Profession, Read Write Language (any), Speak Language (any), Repair, Sense Motive, Sleight of Hand, Spot, Treat Injury.
 
-- 1. Gain Armor Proficiency (medium) and Combat Martial Arts. Select Star Law as an allegiance. Abandoning it forfeits the badge and other property, Team Effort and further class advancement. See Star Law Equipment for limited free issue.
+- **Level 1.** Gain Armor Proficiency (medium) and Combat Martial Arts. Select Star Law as an allegiance. Abandoning it forfeits the badge and other property, Team Effort and further class advancement. See Star Law Equipment for limited free issue.
 
+- **Levels 2, 4, 6, 8, 10.** Select a bonus feat whose prerequisites you meet from: Advanced Combat Martial Arts, Aircraft Operation, Armor Proficiency (heavy), Armor Proficiency (powered)*, Brawl, Combat Expertise, Combat Throw, Dead Aim, Defensive Martial Arts, Double Tap, Elusive Target, Endurance, Far Shot, Force Stop, Improved Brawl, Improved Combat Martial Arts, Improved Combat Throw, Improved Disarm, Improved Knockout Punch, Improved Trip, Knockout Punch, Oathbound (Star Law)*, Point Blank Shot, Precise Shot, Quick Draw, Quick Reload, Run, Shot on the Run, Skip Shot, Starship Gunnery*, Starship Operation*, Surface Vehicle Operation, Trustworthy, Unbalance Opponent, Urban Tracking*, Vehicle Dodge, Vehicle Expert, Weapon Focus, Zero-G Training*.
 
-- 2, 4, 6, 8, 10. Select a bonus Whose prerequisites you meet from: Advanced Combat Martial Arts, Aircraft Operation, Armor Proficiency (heavy), Armor Proficiency (powered)*, Brawl, Combat Expertise, Combat Throw, Dead Aim, Defensive Martial Arts, Double Tap, Elusive Target, Endurance, Far Shot, Force Stop, Improved Brawl, Improved Combat Martial Arts, Improved Combat Throw, Improved Disarm, Improved Knockout Punch, Improved Trip, Knockout Punch, Oathbound (Star Law)*, Point Blank Shot, Precise Shot, Quick Draw, Quick Reload, Run, Shot on the Run, Skip Shot, Starship Gunnery*, Starship Operation*, Surface Vehicle Operation, Trustworthy, Unbalance Opponent, Urban Tracking*, Vehicle Dodge, Vehicle Expert, Weapon Focus, Zero-G Training*.
-
-
-- 5, 9. Spend an action point as a free action on your turn to give yourself and fellow Star Law Officers in the squad within sight or hearing a +1 morale bonus on attacks, skill checks and saves until the start of your next turn. Each recipient needs at least one Star Law Officer level. Uses/day are 1 and 2 respectively.
+- **Levels 5, 9.** Spend an action point as a free action on your turn to give yourself and fellow Star Law Officers in the squad within sight or hearing a +1 morale bonus on attacks, skill checks and saves until the start of your next turn. Each recipient needs at least one Star Law Officer level. Uses/day are 1 and 2 respectively.
 
 ### Table 2-5 Star Law Officer
 | Class level | Base attack | Fortitude | Reflex | Will | Special | Defense | Reputation |
@@ -350,26 +328,23 @@ Wealth represents trade goods. The GM may resolve exchanges with opposed Wealth 
 
 ## Nuclear Nomad
 
-Physical PDF pages 57–58. Hit die 1d10 plus Constitution modifier. Each new class level grants 6 + half the character level (rounded down) action points. Skill points per level are 7 + Intelligence modifier (6 + Intelligence modifier for nonhumans).
+Source: Physical PDF pages 57–58.
 
-Requirements: base attack bonus 2, base Fortitude save 2, survival 6 ranks.
+Hit die 1d10 plus Constitution modifier. Each new class level grants 6 + half the character level (rounded down) action points. Skill points per level are 7 + Intelligence modifier (6 + Intelligence modifier for nonhumans).
 
-Class skills: bluff, climb, craft.electronic, craft.mechanical, craft.pharmaceutical, decipher-script, disable-device, drive, gather-information, handle-animal, knowledge.history, knowledge.streetwise, knowledge.technology, navigate, perform.*, read-write-language.*, speak-language.*, repair, ride, sense-motive, sleight-of-hand, spot, survival, swim, treat-injury.
+**Requirements.** base attack bonus 2, base Fortitude save 2, survival 6 ranks.
 
+**Class skills.** Bluff, Climb, Craft (electronic), Craft (mechanical), Craft (pharmaceutical), Decipher Script, Disable Device, Drive, Gather Information, Handle Animal, Knowledge (history), Knowledge (streetwise), Knowledge (technology), Navigate, Perform (any), Read Write Language (any), Speak Language (any), Repair, Ride, Sense Motive, Sleight of Hand, Spot, Survival, Swim, Treat Injury.
 
-- 1. Danger Sense rerolls initiative once each day before the result is learned, keeping the better roll.
+- **Level 1.** Danger Sense rerolls initiative once each day before the result is learned, keeping the better roll.
 
+- **Levels 1, 4, 7.** Reroll a failed save against massive damage with Steadfast, 1, 2 and 3 times per day respectively.
 
-- 1, 4, 7. Reroll a failed save against massive damage with Steadfast, 1, 2 and 3 times per day respectively.
+- **Levels 2, 5, 8.** At the first two levels choose a minor mutation or increase radiation sickness Fortitude resistance by +2. At 8 choose a major or minor mutation or increase radiation sickness Fortitude resistance by +4. Mutations taken through this feature have no MP cost or offsetting drawback.
 
+- **Levels 3, 6, 9.** Choose a bonus For which you meet the prerequisites from Action Boost*, Alertness, Archaic Weapons Proficiency, Athletic, Endurance, Exotic Melee Weapon Proficiency, Great Fortitude, Guide, Improved Damage Threshold, Iron Will, Jack of All Trades*, Lightning Reflexes, Low Profile, Personal Firearms Proficiency, Renown, Salvage*, Toughness, Track, Ultra Immune System*.
 
-- 2, 5, 8. At the first two levels choose a minor mutation or increase radiation sickness Fortitude resistance by +2. At 8 choose a major or minor mutation or increase radiation sickness Fortitude resistance by +4. Mutations taken through this feature have no MP cost or offsetting drawback.
-
-
-- 3, 6, 9. Choose a bonus For which you meet the prerequisites from Action Boost*, Alertness, Archaic Weapons Proficiency, Athletic, Endurance, Exotic Melee Weapon Proficiency, Great Fortitude, Guide, Improved Damage Threshold, Iron Will, Jack of All Trades*, Lightning Reflexes, Low Profile, Personal Firearms Proficiency, Renown, Salvage*, Toughness, Track, Ultra Immune System*.
-
-
-- 5, 10. Detect harmful radiation and estimate relative distance and direction within 60 feet, increasing to 120 feet at level 10. A full-round action and Survival DC 20 identify light, moderate, high or severe irradiation or source radioactivity.
+- **Levels 5, 10.** Detect harmful radiation and estimate relative distance and direction within 60 feet, increasing to 120 feet at level 10. A full-round action and Survival DC 20 identify light, moderate, high or severe irradiation or source radioactivity.
 
 ### Table 2-6 Nuclear Nomad
 | Class level | Base attack | Fortitude | Reflex | Will | Special | Defense | Reputation |

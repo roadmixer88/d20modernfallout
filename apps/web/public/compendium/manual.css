@@ -197,6 +197,38 @@ main :target {
   font-weight: normal;
   margin: 1rem 0;
 }
+.quick-links, .reading-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .5rem 1.25rem;
+  margin-block: 1rem;
+  font-size: 1rem;
+}
+.reading-tools {
+  margin-top: 0;
+  font-family: var(--type);
+}
+.reading-tools .eyebrow { margin: 0; }
+.reading-tools span { margin-right: auto; }
+.source-toggle {
+  border: 0;
+  padding: .35rem 0;
+  background: none;
+  color: var(--olive);
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .14em;
+}
+.source-toggle:hover { color: var(--pencil); }
+@media screen {
+  .hide-sources .source { display: none; }
+}
+@media print {
+  .quick-links, .reading-tools { display: none; }
+}
 .illustration {
   float: right;
   clear: right;
@@ -258,6 +290,22 @@ tbody tr:nth-child(even) { background: var(--stripe); }
 .topic li, .related li {
   padding: .25rem 0;
   break-inside: avoid;
+}
+.guides ul {
+  columns: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0 1.5rem;
+}
+.guides li {
+  border-top: 1px dotted var(--olive);
+  padding: 0;
+}
+.guides a { display: block; padding-block: .65rem; }
+.guide-links {
+  font-size: 1rem;
+  max-width: 80ch;
+  margin-bottom: 1rem;
 }
 .pager {
   display: flex;

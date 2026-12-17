@@ -1,8 +1,8 @@
-# Future Tech player systems
+# Technology and everyday systems
 
 Source: *d20 Future Tech*, physical PDF pages 55–62 (printed 54–61).
 
-Communication starts on page 55 and continues into page 56. The retinal identification description crosses the columns on page 57. Advertising continues on pages 58–59, followed by Health Care. Home Life spans pages 60–61, and Travel continues through the Safety and Security sidebar on page 62. Progress Levels (PL) describe when a particular service or system is generally available in a campaign.
+Progress Levels (PL) describe when a particular service or system is generally available in a campaign.
 
 ## Communication
 
@@ -216,7 +216,7 @@ Where jump gates exist, ships commonly lay over at a jump station for a few days
 
 At PL 8, travel hubs operate transportals keyed to known destinations. Waiting depends on recharge between uses. Black-market stations also exist. Formal stations check travelers’ backgrounds and inspect luggage before a traveler comes within 500 feet of the portal.
 
-### Sidebar — Safety and Security
+### Safety and Security
 
 > The passenger-ship rules follow Information Age travel rules and continue into the Fusion Age.
 

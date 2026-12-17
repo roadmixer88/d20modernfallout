@@ -1,10 +1,10 @@
-# Fallout player perks, talents, Barter, and prestige classes
+# Perks, talents, Barter and prestige classes
 
-Source: *Fallout d20 Rules*, physical PDF 17–45. Chapter 2 starts this extract at printed page 3. Chapter 3’s printed numbering restarts at page 1 on physical page 23. Read the left column before the right, then the spanning progression table. The entries paraphrase the source’s game rules.
+Source: *Fallout d20 Rules*, PDF pages 17–45.
 
 ## Feats and perks
 
-Bracing continues at the top right of PDF 17. Drunken Master crosses to PDF 18, Swift Learner crosses from PDF 20’s left to right, and Way of the Fruit continues onto PDF 21. See the [earlier trait review](fallout-player-traits.md).
+For options chosen at character creation, see [Fallout traits](fallout-player-traits.md).
 
 | PDF | Feat | Prerequisites | Effect |
 | ---: | --- | --- | --- |
@@ -90,7 +90,7 @@ The source numbers the 12 possible outcomes but does not explicitly name a die.
 
 ## Talent trees
 
-Later tiers require the preceding talent. Hellfire and Brimstone requires membership in a notable religion or organization at the GM’s discretion. The Strong, Fast and Tough trees are right of the fruit continuation on PDF 21. The Smart, Dedicated and Charismatic trees occupy the left of PDF 22.
+Later tiers require the preceding talent. Hellfire and Brimstone requires membership in a notable religion or organization at the GM’s discretion.
 
 | Basic class | Tree | Tier 1 | Tier 2 | Tier 3 |
 | --- | --- | --- | --- | --- |
@@ -103,7 +103,7 @@ Later tiers require the preceding talent. Hellfire and Brimstone requires member
 
 ## Barter
 
-On PDF 22’s right column, add the Charisma-based Barter skill. Oppose the merchant’s Barter check while offering goods or money roughly equal to the desired goods. The check takes 20 minutes, allows retries, and cannot take 10 or 20. Apply the check difference to the trade value in favor of the winner. The worked example uses a 400-point price and a five-point margin, giving 360 when the hero wins and 440 when the merchant wins. The hero can decline the trade.
+Barter uses Charisma. Oppose the merchant’s Barter check while offering goods or money roughly equal to the desired goods. The check takes 20 minutes, allows retries, and cannot take 10 or 20. Apply the check difference to the trade value in favor of the winner. The worked example uses a 400-point price and a five-point margin, giving 360 when the hero wins and 440 when the merchant wins. The hero can decline the trade.
 
 | minimum | maximum | favorablePercent |
 | --- | --- | --- |
@@ -119,11 +119,13 @@ Resolve each trade with one procedure. For an abstract exchange, the GM can use 
 
 ## Prestige classes
 
-The chapter opens on PDF 23 and also allows Core Soldier, Martial Artist, Gunslinger, Bodyguard, and Field Medic. Each listed prestige class gives 6 + half total character level, rounded down, action points on gaining a level. Add Constitution to the Hit Die and Intelligence to skill points per level. Bonus feats require their ordinary prerequisites.
+You can also choose the Core classes Soldier, Martial Artist, Gunslinger, Bodyguard, and Field Medic. Each listed prestige class gives 6 + half total character level, rounded down, action points on gaining a level. Add Constitution to the Hit Die and Intelligence to skill points per level. Bonus feats require their ordinary prerequisites.
 
 ### Knight
 
-PDF 23. **Requirements.** BAB +3; Knowledge (tactics) 3, Knowledge (technology) 3. **Hit Die.** d8. **Skill points.** 3 + Intelligence modifier.
+Source: PDF 23.
+
+**Requirements.** BAB +3; Knowledge (tactics) 3, Knowledge (technology) 3. **Hit Die.** d8. **Skill points.** 3 + Intelligence modifier.
 
 **Class skills.** Craft (electronic, mechanical), Demolitions, Intimidate, Jump, Knowledge (current events, history, tactics, technology), Listen, Navigate, Profession, Read/Write Language, Repair, Speak Language, Spot, Survival, Swim.
 
@@ -148,7 +150,9 @@ PDF 23. **Requirements.** BAB +3; Knowledge (tactics) 3, Knowledge (technology) 
 
 ### Paladin
 
-PDF 24–25. **Requirements.** BAB +6; Knowledge (tactics) 6, Knowledge (technology) 4; Personal Firearms Proficiency and Advanced Firearms Proficiency. **Hit Die.** d10. **Skill points.** 5 + Intelligence modifier.
+Source: PDF 24–25.
+
+**Requirements.** BAB +6; Knowledge (tactics) 6, Knowledge (technology) 4; Personal Firearms Proficiency and Advanced Firearms Proficiency. **Hit Die.** d10. **Skill points.** 5 + Intelligence modifier.
 
 **Class skills.** Demolitions, Intimidate, Jump, Knowledge (current events, history, tactics, technology), Listen, Navigate, Profession, Read/Write Language, Speak Language, Spot, Survival, Swim.
 
@@ -181,7 +185,9 @@ PDF 24–25. **Requirements.** BAB +6; Knowledge (tactics) 6, Knowledge (technol
 
 ### Scribe
 
-PDF 25–26. **Requirements.** Computer Use 3, Craft (electronic or mechanical) 3, Disable Device 3, Knowledge (technology) 5. **Hit Die.** d6. **Skill points.** 7 + Intelligence modifier.
+Source: PDF 25–26.
+
+**Requirements.** Computer Use 3, Craft (electronic or mechanical) 3, Disable Device 3, Knowledge (technology) 5. **Hit Die.** d6. **Skill points.** 7 + Intelligence modifier.
 
 **Class skills.** Computer Use, Craft (chemical, electronic, mechanical, pharmaceutical, structural), Demolitions, Disable Device, Knowledge (behavioral sciences, earth and life sciences, physical sciences, technology), Navigate, Profession, Read/Write Language, Repair, Research, Speak Language, Spot.
 
@@ -214,7 +220,9 @@ PDF 25–26. **Requirements.** Computer Use 3, Craft (electronic or mechanical) 
 
 ### Overseer
 
-PDF 27. **Requirements.** Computer Use 3, Diplomacy 4, Knowledge (civics) 4. **Hit Die.** d6. **Skill points.** 5 + Intelligence modifier.
+Source: PDF 27.
+
+**Requirements.** Computer Use 3, Diplomacy 4, Knowledge (civics) 4. **Hit Die.** d6. **Skill points.** 5 + Intelligence modifier.
 
 **Class skills.** Bluff, Computer Use, Diplomacy, Gather Information, Intimidate, Knowledge (behavioral sciences, civics, current events, popular culture), Read/Write Language, Sense Motive, Speak Language, Spot.
 
@@ -247,7 +255,9 @@ PDF 27. **Requirements.** Computer Use 3, Diplomacy 4, Knowledge (civics) 4. **H
 
 ### Vault Security Officer
 
-PDF 28. **Requirements.** BAB +4; Diplomacy 3, Gather Information 3, Investigate 4; Personal Firearms Proficiency. **Hit Die.** d8. **Skill points.** 3 + Intelligence modifier.
+Source: PDF 28.
+
+**Requirements.** BAB +4; Diplomacy 3, Gather Information 3, Investigate 4; Personal Firearms Proficiency. **Hit Die.** d8. **Skill points.** 3 + Intelligence modifier.
 
 **Class skills.** Bluff, Computer Use, Diplomacy, Gather Information, Intimidate, Investigate, Knowledge (behavioral sciences, tactics), Listen, Read/Write Language, Speak Language, Spot.
 
@@ -280,7 +290,9 @@ PDF 28. **Requirements.** BAB +4; Diplomacy 3, Gather Information 3, Investigate
 
 ### Old Ass Ghoul
 
-PDF 29–30. **Requirements.** Ghoul; BAB +2; Bluff 4, Knowledge (history and streetwise) 3; Fear the Reaper. **Hit Die.** d8. **Skill points.** 6 + Intelligence modifier.
+Source: PDF 29–30.
+
+**Requirements.** Ghoul; BAB +2; Bluff 4, Knowledge (history and streetwise) 3; Fear the Reaper. **Hit Die.** d8. **Skill points.** 6 + Intelligence modifier.
 
 **Class skills.** Bluff, Computer Use, Disguise, Hide, Knowledge (current events, streetwise), Move Silently, Read/Write Language, Sense Motive, Speak Language.
 
@@ -313,7 +325,9 @@ PDF 29–30. **Requirements.** Ghoul; BAB +2; Bluff 4, Knowledge (history and st
 
 ### Glowing One
 
-PDF 30–31. **Requirements.** Ghoul; BAB +2; Rad Child. **Hit Die.** d10. **Skill points.** 3 + Intelligence modifier.
+Source: PDF 30–31.
+
+**Requirements.** Ghoul; BAB +2; Rad Child. **Hit Die.** d10. **Skill points.** 3 + Intelligence modifier.
 
 **Class skills.** Concentration, Intimidate, Listen, Move Silently, Read/Write Language, Speak Language, Survival.
 
@@ -346,7 +360,9 @@ PDF 30–31. **Requirements.** Ghoul; BAB +2; Rad Child. **Hit Die.** d10. **Ski
 
 ### Scourge of the Wastes
 
-PDF 31–32. **Requirements.** Super Mutant; BAB +6; Demolitions 6, Intimidate 6, Jump 6; Personal Firearms Proficiency, Advanced Firearms Proficiency. **Hit Die.** d10. **Skill points.** 3 + Intelligence modifier.
+Source: PDF 31–32.
+
+**Requirements.** Super Mutant; BAB +6; Demolitions 6, Intimidate 6, Jump 6; Personal Firearms Proficiency, Advanced Firearms Proficiency. **Hit Die.** d10. **Skill points.** 3 + Intelligence modifier.
 
 **Class skills.** Climb, Demolitions, Hide, Intimidate, Jump, Listen, Move Silently, Navigate, Read/Write Language, Search, Speak Language, Spot, Survival.
 
@@ -379,7 +395,9 @@ PDF 31–32. **Requirements.** Super Mutant; BAB +6; Demolitions 6, Intimidate 6
 
 ### Commander
 
-PDF 32–33. **Requirements.** Super Mutant; BAB +4; Demolitions 6, Diplomacy 6, Intimidate 6; Personal Firearms Proficiency, Advanced Firearms Proficiency. **Hit Die.** d8. **Skill points.** 5 + Intelligence modifier.
+Source: PDF 32–33.
+
+**Requirements.** Super Mutant; BAB +4; Demolitions 6, Diplomacy 6, Intimidate 6; Personal Firearms Proficiency, Advanced Firearms Proficiency. **Hit Die.** d8. **Skill points.** 5 + Intelligence modifier.
 
 **Class skills.** Bluff, Climb, Demolitions, Intimidate, Jump, Listen, Read/Write Language, Sense Motive, Speak Language.
 
@@ -412,7 +430,9 @@ PDF 32–33. **Requirements.** Super Mutant; BAB +4; Demolitions 6, Diplomacy 6,
 
 ### Cult of Tech
 
-PDF 34–35. **Requirements.** Reaver; Bluff 2, Computer Use 3, Craft (chemical, electronic or mechanical) 4, Knowledge (technology) 4. **Hit Die.** d6. **Skill points.** 5 + Intelligence modifier.
+Source: PDF 34–35.
+
+**Requirements.** Reaver; Bluff 2, Computer Use 3, Craft (chemical, electronic or mechanical) 4, Knowledge (technology) 4. **Hit Die.** d6. **Skill points.** 5 + Intelligence modifier.
 
 **Class skills.** Computer Use, Craft (chemical, electronic, mechanical), Disable Device, Diplomacy, Intimidate, Knowledge (technology, theology and philosophy), Read/Write Language, Sense Motive, Speak Language.
 
@@ -445,7 +465,9 @@ PDF 34–35. **Requirements.** Reaver; Bluff 2, Computer Use 3, Craft (chemical,
 
 ### Warlord
 
-PDF 35–36. **Requirements.** Reaver; BAB +4; Intimidate 2, Knowledge (tactics) 6, Knowledge (technology) 6; Personal Firearms Proficiency. **Hit Die.** d8. **Skill points.** 5 + Intelligence modifier.
+Source: PDF 35–36.
+
+**Requirements.** Reaver; BAB +4; Intimidate 2, Knowledge (tactics) 6, Knowledge (technology) 6; Personal Firearms Proficiency. **Hit Die.** d8. **Skill points.** 5 + Intelligence modifier.
 
 **Class skills.** Computer Use, Demolitions, Intimidate, Knowledge (tactics, technology), Listen, Read/Write Language, Sense Motive, Speak Language.
 
@@ -478,7 +500,9 @@ PDF 35–36. **Requirements.** Reaver; BAB +4; Intimidate 2, Knowledge (tactics)
 
 ### Master Tech
 
-PDF 36–37. **Requirements.** Reaver; Computer Use 3, Craft (chemical, electrical or mechanical) 4, Disable Device 3, Knowledge (technology and theology and philosophy) 2; Educated. **Hit Die.** d6. **Skill points.** 7 + Intelligence modifier.
+Source: PDF 36–37.
+
+**Requirements.** Reaver; Computer Use 3, Craft (chemical, electrical or mechanical) 4, Disable Device 3, Knowledge (technology and theology and philosophy) 2; Educated. **Hit Die.** d6. **Skill points.** 7 + Intelligence modifier.
 
 **Class skills.** Computer Use, Craft (chemical, electronic, mechanical, pharmaceutical, structural), Disable Device, Knowledge (technology, theology and philosophy), Read/Write Language, Repair, Research, Speak Language.
 
@@ -511,7 +535,9 @@ PDF 36–37. **Requirements.** Reaver; Computer Use 3, Craft (chemical, electric
 
 ### Raider Ringleader
 
-PDF 37–38. **Requirements.** BAB +4; Bluff 3, Intimidate 4, Knowledge (popular culture or streetwise) 3; Confident. **Hit Die.** d10. **Skill points.** 5 + Intelligence modifier.
+Source: PDF 37–38.
+
+**Requirements.** BAB +4; Bluff 3, Intimidate 4, Knowledge (popular culture or streetwise) 3; Confident. **Hit Die.** d10. **Skill points.** 5 + Intelligence modifier.
 
 **Class skills.** Bluff, Demolitions, Gamble, Intimidate, Knowledge (current events, streetwise, tactics), Move Silently, Read/Write Language, Speak Language, Spot, Survival.
 
@@ -544,7 +570,9 @@ PDF 37–38. **Requirements.** BAB +4; Bluff 3, Intimidate 4, Knowledge (popular
 
 ### Shaman
 
-PDF 38–39. **Requirements.** BAB +2; Craft (pharmaceutical) 4, Diplomacy 2, Knowledge (earth and life sciences) 3, Knowledge (theology and philosophy) 3. **Hit Die.** d6. **Skill points.** 7 + Intelligence modifier.
+Source: PDF 38–39.
+
+**Requirements.** BAB +2; Craft (pharmaceutical) 4, Diplomacy 2, Knowledge (earth and life sciences) 3, Knowledge (theology and philosophy) 3. **Hit Die.** d6. **Skill points.** 7 + Intelligence modifier.
 
 **Class skills.** Concentration, Craft (pharmaceutical, chemical), Diplomacy, Knowledge (earth and life sciences, history, theology and philosophy), Read/Write Language, Sense Motive, Speak Language, Survival, Treat Injury.
 
@@ -577,7 +605,9 @@ PDF 38–39. **Requirements.** BAB +2; Craft (pharmaceutical) 4, Diplomacy 2, Kn
 
 ### Chieftain
 
-PDF 39–40. **Requirements.** Diplomacy 4, Knowledge (current events) 3, Knowledge (history) 2. **Hit Die.** d8. **Skill points.** 5 + Intelligence modifier.
+Source: PDF 39–40.
+
+**Requirements.** Diplomacy 4, Knowledge (current events) 3, Knowledge (history) 2. **Hit Die.** d8. **Skill points.** 5 + Intelligence modifier.
 
 **Class skills.** Bluff, Diplomacy, Gather Information, Intimidate, Knowledge (current events, history), Sense Motive, Speak Language.
 
@@ -610,7 +640,9 @@ PDF 39–40. **Requirements.** Diplomacy 4, Knowledge (current events) 3, Knowle
 
 ### Hunter/Warrior
 
-PDF 40–42. **Requirements.** BAB +4; Hide 2, Move Silently 3, Navigate 2, Listen 2, Spot 2, Survival 3; Alertness, Weapon Focus (any). **Hit Die.** d10. **Skill points.** 5 + Intelligence modifier.
+Source: PDF 40–42.
+
+**Requirements.** BAB +4; Hide 2, Move Silently 3, Navigate 2, Listen 2, Spot 2, Survival 3; Alertness, Weapon Focus (any). **Hit Die.** d10. **Skill points.** 5 + Intelligence modifier.
 
 **Class skills.** Climb, Hide, Jump, Knowledge (earth and life sciences), Listen, Move Silently, Navigate, Search, Speak Language, Spot, Survival.
 
@@ -643,7 +675,9 @@ PDF 40–42. **Requirements.** BAB +4; Hide 2, Move Silently 3, Navigate 2, List
 
 ### Wanderer
 
-PDF 42–43. **Requirements.** BAB +3; 12 total skill ranks. **Hit Die.** d8. **Skill points.** 5 + Intelligence modifier.
+Source: PDF 42–43.
+
+**Requirements.** BAB +3; 12 total skill ranks. **Hit Die.** d8. **Skill points.** 5 + Intelligence modifier.
 
 **Class skills.** Disable Device, Gamble, Hide, Knowledge (current events, streetwise), Listen, Move Silently, Navigate, Repair, Search, Spot, Survival, Treat Injury.
 
@@ -668,7 +702,9 @@ PDF 42–43. **Requirements.** BAB +3; 12 total skill ranks. **Hit Die.** d8. **
 
 ### Den Mother
 
-PDF 43–44. **Requirements.** Female Deathclaw; BAB +4; Diplomacy 6, Intimidate 6. **Hit Die.** d10. **Skill points.** 3 + Intelligence modifier.
+Source: PDF 43–44.
+
+**Requirements.** Female Deathclaw; BAB +4; Diplomacy 6, Intimidate 6. **Hit Die.** d10. **Skill points.** 3 + Intelligence modifier.
 
 **Class skills.** Diplomacy, Intimidate, Jump, Move Silently, Survival.
 
@@ -693,7 +729,9 @@ PDF 43–44. **Requirements.** Female Deathclaw; BAB +4; Diplomacy 6, Intimidate
 
 ### Alpha Male
 
-PDF 44. **Requirements.** Male Deathclaw; BAB +4; Move Silently 6, Spot 6. **Hit Die.** d10. **Skill points.** 3 + Intelligence modifier.
+Source: PDF 44.
+
+**Requirements.** Male Deathclaw; BAB +4; Move Silently 6, Spot 6. **Hit Die.** d10. **Skill points.** 3 + Intelligence modifier.
 
 **Class skills.** Jump, Move Silently, Search, Spot, Survival.
 
@@ -718,7 +756,9 @@ PDF 44. **Requirements.** Male Deathclaw; BAB +4; Move Silently 6, Spot 6. **Hit
 
 ### Enclave Enhanced Deathclaw
 
-PDF 45. **Requirements.** Deathclaw; BAB +6. **Hit Die.** d10. **Skill points.** 4 + Intelligence modifier.
+Source: PDF 45.
+
+**Requirements.** Deathclaw; BAB +6. **Hit Die.** d10. **Skill points.** 4 + Intelligence modifier.
 
 **Class skills.** Climb, Computer Use, Hide, Jump, Move Silently, Spot, Survival.
 
@@ -743,11 +783,9 @@ PDF 45. **Requirements.** Deathclaw; BAB +6. **Hit Die.** d10. **Skill points.**
 
 ### Peacekeeper
 
-PDF 43 places Peacekeeper beneath Wanderer in the left column. It inherits Vault Security Officer progression and features, removes Computer Use as a class skill, grants five base skill points per level, and applies features for vault personnel to residents of the protected town.
+Peacekeeper inherits Vault Security Officer progression and features, removes Computer Use as a class skill, grants five base skill points per level, and applies features for vault personnel to residents of the protected town.
 
 ### Scribe Modify Item
-
-PDF 25 prints the equipment and armor rows in the right column below an unrelated repeated chapter heading. The weapon rows and the asterisk note continue in the upper-left column of PDF 26.
 
 | category | improvement | valueFraction | hours | craftDC |
 | --- | --- | --- | --- | --- |
@@ -773,8 +811,6 @@ Part of the Modify Item opening sentence appears absent or overwritten in PDF 25
 
 ### Hunter trap lookup
 
-This unnumbered table spans PDF 41 above the Hunter progression table. The corresponding Set Trap text is in the right column.
-
 | classLevel | trap | setupRounds | spotDC | disarmDC | breakOrEscapeDC | targets | damage |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 5 | Snare | 2 | 10 | 10 | 10 | 1 | — |
@@ -789,7 +825,7 @@ The level-8 prose says 2d6. The single-target damage row says 3d6.
 ## Questions for adjudication
 
 - **Feats.** Flexible’s movement specification and Hit the Deck’s damage fraction on PDF 18 are unclear. Confirm the exact 20% HP threshold for Die Hard, whether Brutish Hulk doubles Constitution’s contribution to HP, and how Sharpshooter’s post-five-increment penalty applies. Way of the Fruit numbers twelve outcomes without explicitly naming the die.
-- **Scribe.** Modify Item’s opening sentence ends abruptly on PDF 25, followed by an unrelated repeated chapter header. The tables, asterisk note, and upgrade consequences remain on PDF 25–26.
+- **Scribe.** The opening sentence of Modify Item is incomplete. See the upgrade tables and consequences on PDF pages 25–26.
 - **Vault Security Officer.** PDF 28’s table repeats Weapon Focus at level 5. Its prose describes only the level-1 selection.
 - **Glowing One.** PDF 30 says there is damage from severe exposure at level 4 within a feature that otherwise increases radiation immunity. Confirm the intended protection.
 - **Master Tech.** PDF 37’s feature says 8th/10th at the opening, then says 5th in one sentence. Table 3-12 prints 8th/10th.

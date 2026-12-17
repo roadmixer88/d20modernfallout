@@ -1,33 +1,33 @@
-# Fallout character creation and playable species
+# Character creation and playable species
 
-Source: *Fallout d20 Rules*, physical PDF pages 1–14. The PDF begins with licensing and credits on pages 1–2. Pages 3–5 contain the player setting introduction in two-column order. Pages 6–14 contain the character creation changes and playable choices. Printed page numbers restart in each chapter. The [structured rules](../../rules/converted/fallout-character-creation.json) preserve physical page references.
+Source: *Fallout d20 Rules*, PDF pages 1–14.
 
-## Player setting
+## Life in the wasteland
 
-PDF 3 describes the resource wars, the origins of the Vault program, and the Great War of 2077. The source dates the first Vault to 2054 as part of Project Safehouse, which the next page dates through 2069. The text places the Anchorage Front Line in 2059 and the invasion of Alaska in 2066. Fusion technology and powered armor changed the conflict before the bombs fell. The wartime technology and the Great War provide a backdrop for salvage, resilient equipment and surviving settlements.
+During the resource wars, Project Safehouse built its first Vault in 2054. The project ran through 2069. The Anchorage Front Line dates to 2059, and the invasion of Alaska began in 2066. Fusion technology and powered armor changed the conflict before the bombs fell in the Great War of 2077. Survivors still salvage wartime equipment.
 
-**Life After the Bomb** begins at the bottom right of PDF 3 and continues at the top left of PDF 4. Some Vaults opened comparatively early, others remained sealed for generations. Survivors established farms, settlements, and trading routes amid the ruins. **The World in Review** follows. Project Safehouse planned 122 Vaults, each nominally built to sustain 1,000 people. The shelters had supplies and tools to restart communities. The introduction presents the Vaults as covert experiments in isolation and settlement. It portrays Vault Dwellers as familiar with advanced technology and often unfamiliar with surface life. **Wastelanders**, at the lower right of PDF 4, range from survivors of older shelters to inhabitants of towns and tribes. Their descriptions continue at the top of PDF 5.
+Project Safehouse planned 122 Vaults. Each could shelter 1,000 people and held supplies and tools to restart a community. The Vaults also served as covert experiments in isolation and settlement. Some opened early, while others stayed sealed for generations. Vault Dwellers often know advanced technology better than life on the surface. Outside, Wastelanders built farms, settlements and trade routes among the ruins.
 
-PDF 5 then describes **Ghouls**, **Super Mutants**, and **Deathclaws**. The Super Mutant discussion continues across the gutter. Ghouls are long-lived survivors who sometimes form their own settlements after rejection elsewhere. Super Mutants are scattered after the fall of the Master's army. Deathclaws are portrayed as territorial, organized hunters whose capacity for speech is contested in the setting. A settlement's response to these characters can vary by campaign.
+Ghouls are long-lived survivors who sometimes form their own settlements after rejection elsewhere. Super Mutants are scattered after the fall of the Master's army. Deathclaws are territorial, organized hunters whose capacity for speech is contested in the setting. A settlement's response to these characters can vary by campaign.
 
-The introductory material on PDF 7–8 supplies backgrounds for who a Human character might be. Vault Dwellers come from shelter populations. Some paramilitary groups descend from troops that retained access to hardened military sites and equipment. Wastelanders include scavengers and settlers who make a living through salvage, farming and trade. Tribals are generally portrayed as less dependent on prewar technology. Beastlords are presented as a variety of Tribal society with a companion ability. PDF 8 continues the character descriptions into Deathclaws. The race sections on PDF 9–14 describe appearance and relations before the player traits. Ghouls have visibly altered bodies, Super Mutants are unusually large, and Deathclaws are visibly nonhuman. These descriptions give players possible social obstacles and character hooks, while the trait tables below supply the mechanical effects.
+Your background shapes how you survive and how settlements respond to you. Paramilitary groups may descend from troops who kept their military sites and equipment. Wastelanders live by salvage, farming and trade. Tribals rely less on prewar technology, and Beastlords have animal companions. A Ghoul’s altered appearance, a Super Mutant’s size or a Deathclaw’s unmistakable shape can complicate first encounters.
 
 ## Creating a character
 
-PDF 6 keeps the six Core basic classes and introduces species, human backgrounds, traits, perks and Barter. Its effective character level examples compare Human/Ghoul 3 to Super Mutant 1, and Human/Ghoul 4 or Super Mutant 2 to Deathclaw 1.
+Choose from the six [basic classes](core-basic-class-tables.md) and apply your species and background benefits. Fallout adds traits, perks and [Barter](fallout-player-perks-classes.md#barter). Compare characters by effective level. A 1st-level Super Mutant matches a 3rd-level Human or Ghoul. A 1st-level Deathclaw matches a 2nd-level Super Mutant or a 4th-level Human or Ghoul.
 
 1. Confirm the campaign's player species and variant rules with the GM.
-2. Generate ability scores. The Fallout text specifies 3d6 as its standard.
+2. Generate ability scores. The standard Fallout roll is 3d6.
 3. Choose one of the six basic classes and a playable species. Choose a background for a Human.
 4. Use the species or background's starting equipment. The player or GM chooses the specific permitted items.
 5. Record species, background and class features.
 6. Choose zero, one or two permitted traits.
-7. Choose starting feats. The general text gives two. Species or backgrounds can grant or alter these.
+7. Choose starting feats. The usual starting number is two. Species or backgrounds can grant or alter these.
 8. Buy skills with class and Intelligence skill points, observing the first-level availability list.
 9. Calculate combat and skill statistics. The printed Fallout example gives a Strong Hero with Constitution 16 a starting total of 27 HP from maximum d8, modifier +3 and score 16. This differs from Core's first-level HP calculation.
 10. Choose the character's name and personal details.
 
-The PDF 7 checklist moves from step 7 at the bottom of the left column to step 8 at the top of the right. On PDF 6 the barred lists are generally initial restrictions. Later access can depend on encountering the relevant equipment. The generalized higher-level starting note retains restrictions on Drive/Pilot-dependent feats. The species and background sections specify exceptions. PDF 6 also points to the energy weapon proficiency and expanded Demolitions rules in the supplement.
+Most restrictions apply at character creation. You may gain access to an option later when you encounter the necessary equipment. Restrictions on feats that depend on Drive or Pilot still apply when starting at a higher level. Check your species and background for exceptions. See [Fallout equipment](fallout-player-equipment.md) for energy weapon proficiency and expanded Demolitions rules.
 
 ## Playable species
 
@@ -40,7 +40,7 @@ The PDF 7 checklist moves from step 7 at the bottom of the left column to step 8
 
 ### Deathclaw
 
-PDF 8 introduces the species. PDF 9 lists player traits down the left column and resumes skill and feat restrictions underneath the right-column language sidebar. Deathclaws use their own language and are initially illiterate. They cannot use weapons, take occupations or begin with the listed technology and knowledge skills. Drive, Pilot, Profession, Research and Ride remain barred. The table below compares the three natural attacks. Fire deals an additional 1d6 damage. They receive one extra starting feat and new feats every third level. The listed starting feat exclusions include proficiency, combat, technology and vehicle options. Educated and Studious are explicitly learnable later.
+Deathclaws use their own language and are initially illiterate. They cannot use weapons, take occupations or begin with the listed technology and knowledge skills. Drive, Pilot, Profession, Research and Ride remain barred. Fire deals an additional 1d6 damage. They receive one extra starting feat and new feats every third level. The listed starting feat exclusions include proficiency, combat, technology and vehicle options. Educated and Studious are explicitly learnable later.
 
 **Fallout campaign starting equipment.** A Deathclaw starts with a carrying harness or sling, a water skin, and one week of suitable food. The package grants no manufactured weapon.
 
@@ -50,17 +50,17 @@ PDF 8 introduces the species. PDF 9 lists player traits down the left column and
 | Gore | 2d6 | 18–20 |
 | Slam | 1d8 | 19–20 |
 
-> **Sidebar · Talking Deathclaws?** An Enclave-lineage variant limits human speech to members or descendants of that program. Spend 2 skill points per spoken language and another 2 to read it. Under the Tactics variant a Deathclaw begins with broken human speech. Spend 1 point to improve the most-used language or 2 for others, and another 2 per language to read it.
+> **Talking Deathclaws?** An Enclave-lineage variant limits human speech to members or descendants of that program. Spend 2 skill points per spoken language and another 2 to read it. Under the Tactics variant a Deathclaw begins with broken human speech. Spend 1 point to improve the most-used language or 2 for others, and another 2 per language to read it.
 
 ### Ghoul
 
-PDF 10 gives the background and traits. Playable Ghouls begin with worn clothes, one conventional firearm from the listed nonautomatic options, two reloads, water, a week of food and a utility knife. The text bars Knowledge (arcane lore) and later says Ghouls can have any skill or feat. Keep the specific exclusion visible.
+Playable Ghouls begin with worn clothes, one conventional firearm from the listed nonautomatic options, two reloads, water, a week of food and a utility knife. The general permission to choose any skill or feat conflicts with a specific ban on Knowledge (arcane lore).
 
 **Fallout campaign equipment.** Choose one eligible nonautomatic firearm directly from local trade or salvage, with two spare reloads. Use the [Vault Dweller weapon list](#vault-dweller) with local availability, including the Colt 6520 as selected PL 5 gear where stocked.
 
 ### Super Mutant
 
-The traits begin in the right column of PDF 13 and continue above Robots on PDF 14. The player options allow large or bigger ranged weapons and medium or bigger melee weapons. First-level Drive, Pilot and four vehicle feats are barred, with later use tied to a suitably large vehicle. Windfall stays barred. The barred occupations are Athlete, Celebrity, Creative, Dilettante and Student.
+Super Mutants can use large or bigger ranged weapons and medium or bigger melee weapons. First-level Drive, Pilot and four vehicle feats are barred, with later use tied to a suitably large vehicle. Windfall stays barred. The barred occupations are Athlete, Celebrity, Creative, Dilettante and Student.
 
 **Fallout campaign starting equipment.** Choose one PL 4 Large longarm: a Pipe Automatic Rifle sized for Super Mutants or a Bolt-Action Hunting Rifle with a three-round internal magazine. Add one reload for the chosen weapon, a canteen of water, one week of rations, and one stimpak. Use the normal firearms proficiency rules. [Campaign starting equipment](../design/fallout-starting-equipment.md#super-mutant-weapon-choices)
 
@@ -71,11 +71,11 @@ The traits begin in the right column of PDF 13 and continue above Robots on PDF 
 | 20–85 | Subtract 2. |
 | 86–100 | Add 1d4. |
 
-The published ranges overlap at 20. The equipment lists also differ. PDF 13 gives a heavy weapon with three reloads, two canteens, food and current clothing. PDF 14 gives a heavy weapon or energy rifle with one reload, one canteen, one week of rations and a stim pack. The file retains both source options. Robots are explicitly unavailable as a player species on PDF 14.
+The published ranges overlap at 20. The equipment lists also differ. PDF 13 gives a heavy weapon with three reloads, two canteens, food and current clothing. PDF 14 gives a heavy weapon or energy rifle with one reload, one canteen, one week of rations and a stim pack. Use the campaign package above for 2277. Robots are unavailable as a player species.
 
 ## Human backgrounds
 
-Read Paramilitary, Wastelander and Vault Dweller on PDF 11, then finish the Vault Dweller entry at the top of PDF 12. Reaver begins in the left column of 12 and runs to the right. Beastlord continues onto PDF 13 before Tribal.
+Choose one background for a Human character. Check its starting benefits and restrictions before spending skill points or selecting feats.
 
 | Background | Starting benefits | Notable skill or feat rules |
 | --- | --- | --- |
@@ -86,7 +86,7 @@ Read Paramilitary, Wastelander and Vault Dweller on PDF 11, then finish the Vaul
 | Beastlord | 3 ranks in Handle Animal and the animal companion option. Clothing, water or milk, food and a weapon. | Technology-related skills are always cross-class. Animal Affinity has twice its usual bonus. Only Religious and Rural occupations allowed. A weapon has a 40% chance of being a firearm with two reloads. |
 | Tribal | 3 ranks in Survival in place of Handle Animal, and the character knows the lands around their home well enough to avoid getting lost there. Start with clothing, a skin of water or milk, and a week of scavenged food. | No animal companion. If eligible local stock is available, roll a 40% chance to choose a stocked conventional revolver, Pipe Rifle, Medium Bolt-Action Hunting Rifle, Winchester 94, or conventional shotgun with two spare reloads. Otherwise choose a club, spear, or hand axe. |
 
-Beastlords may teach three tricks or tasks per companion Intelligence point. The total companion Hit Dice cannot exceed twice the character's level. Companions can be dismissed to obtain others and must be treated as companions. Exact occupation, feat, and skill lists and all loadout details are in the JSON. The four vehicle feat exclusions referred to above are Aircraft Operation, Drive-By Attack, Surface Vehicle Operation and Vehicle Expert. Windfall is the fifth and is permanently barred where the specific text says so.
+Beastlords may teach three tricks or tasks per companion Intelligence point. The total companion Hit Dice cannot exceed twice the character's level. Companions can be dismissed to obtain others and must be treated as companions. See [starting restrictions by origin](#complete-starting-restrictions-by-origin) for individual options. The four vehicle feat exclusions referred to above are Aircraft Operation, Drive-By Attack, Surface Vehicle Operation and Vehicle Expert. Windfall is the fifth and is permanently barred where the specific text says so.
 
 ## Complete starting restrictions by origin
 

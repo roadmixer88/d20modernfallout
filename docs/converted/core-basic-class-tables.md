@@ -1,10 +1,12 @@
-# Core basic class progression tables 1-4 through 1-8
+# Basic class progression
 
-Use the current class level for that class’s contribution. Keep class bonuses separate so the rules engine can combine them across classes. Derive extra attacks from the character’s combined base attack bonus.
+Use the [Strong Hero table](../rules-pilot.md#table-1-3-the-strong-hero) for Strength or choose one of the other five classes below. For talents and bonus feats, see [Strong Hero](core-class-rules-strong.md) or [the other basic classes](core-basic-class-features.md).
+
+Use the current class level for that class’s contribution. Add bonuses across classes. Derive extra attacks from the character’s combined base attack bonus.
 
 ## Table 1-4: The Fast Hero
 
-PDF page 23, printed page 22.
+Source: PDF page 23, printed page 22.
 
 | Class level | Base attack bonus | Fort save | Ref save | Will save | Class features | Defense bonus | Reputation bonus |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
@@ -19,11 +21,11 @@ PDF page 23, printed page 22.
 | 9 | +6/+1 | +3 | +4 | +3 | Talent | +7 | +3 |
 | 10 | +7/+2 | +3 | +5 | +3 | Bonus feat | +8 | +3 |
 
-The scan shows +5 Defense at 7th level, after +6 at 6th level. The transcription preserves both values as printed.
+The Fast Hero table lists +5 Defense at 7th level, down from +6 at 6th level.
 
 ## Table 1-5: The Tough Hero
 
-PDF page 25, printed page 24.
+Source: PDF page 25, printed page 24.
 
 | Class level | Base attack bonus | Fort save | Ref save | Will save | Class features | Defense bonus | Reputation bonus |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
@@ -40,7 +42,7 @@ PDF page 25, printed page 24.
 
 ## Table 1-6: The Smart Hero
 
-PDF page 27, printed page 26.
+Source: PDF page 27, printed page 26.
 
 | Class level | Base attack bonus | Fort save | Ref save | Will save | Class features | Defense bonus | Reputation bonus |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
@@ -57,7 +59,7 @@ PDF page 27, printed page 26.
 
 ## Table 1-7: The Dedicated Hero
 
-PDF page 29, printed page 28.
+Source: PDF page 29, printed page 28.
 
 | Class level | Base attack bonus | Fort save | Ref save | Will save | Class features | Defense bonus | Reputation bonus |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
@@ -74,7 +76,7 @@ PDF page 29, printed page 28.
 
 ## Table 1-8: The Charismatic Hero
 
-PDF page 31, printed page 30.
+Source: PDF page 31, printed page 30.
 
 | Class level | Base attack bonus | Fort save | Ref save | Will save | Class features | Defense bonus | Reputation bonus |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |

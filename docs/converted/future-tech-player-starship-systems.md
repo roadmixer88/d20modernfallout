@@ -1,14 +1,12 @@
-# Future Tech player rules — Starship defenses, sensors, and weapons
+# Starship defenses, sensors, and weapons
 
-Source PDF is *D20 Modern - D20 Future Tech.pdf*. Physical pages 42–44 (printed pages 41–43), from Starship Defense Systems through Blink Cannons.
-
-Defense systems start at the bottom left of physical page 42 and continue below the Shields box on the right. Nanite Cloud continues at the top left of page 43. The sensor list runs from the bottom left into the top right of page 43. Starship Weapons starts at the bottom right and continues with Table 2-8 and its footnote, followed by the left-column weapon descriptions on page 44.
+Source: *d20 Future Tech*, PDF pages 42–44 (printed pages 41–43).
 
 ## Starship Defense Systems
 
 Install a defense system only on a ship that meets its requirements.
 
-> **Sidebar — New Defense System: Shields**
+> **New Defense System: Shields**
 >
 > Shields add a pool of bonus hit points. Shield Hit Dice equal one-quarter of the ship’s total Hit Dice, rounded down with a minimum of 1. Each shield Hit Die provides 20 hit points. Damage removes shield hit points before normal ship hit points. Critical hits bypass shields and reduce normal ship hit points directly.
 
@@ -117,8 +115,6 @@ Purchase DC 24 (Huge), 29 (Gargantuan), 34 (Colossal). Restriction Restricted (+
 Install a weapons system only on a ship that meets its requirements.
 
 ### Table 2-8. Starship Weapons
-
-The scanned header splits the labels for Damage Type, Range Increment, Rate of Fire, Minimum Ship Size, and Purchase DC across adjacent columns. The labels below follow the values in each column.
 
 | PL | Weapon | Damage (average) | Critical | Damage type | Range increment | Rate of fire | Minimum ship size | Purchase DC | Restriction |
 | ---: | --- | --- | --- | --- | ---: | --- | --- | ---: | --- |

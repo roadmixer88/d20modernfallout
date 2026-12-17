@@ -66,7 +66,7 @@ List suits, matching helmets, and replacement parts separately when inventories 
 
 Track the vehicle, its compatible fuel or power supply, and replacement parts as separate stock entries. Vehicle fuel is exceptionally scarce in 2277. The struggle over fuel was the primary cause of the war that ended the prewar world. An operational vehicle may still sit idle for lack of compatible fuel or power. Use the published gasoline and fusion rules when a vehicle's power source is known. Retain the approved Buggy top speed of 80 (8), Scouter's passenger-instead-of-cargo option, and Stripped Frame's one-time +200 lb. cargo adjustment. A source can have pieces or repair services without having an operational vehicle for sale.
 
-*Fallout d20 Rules*, PDF pp. 78–79, and *d20 Apocalypse*, vehicle fuel and modifications. [Vehicles and fuel](../converted/fallout-armor-vehicle-rules.md#vehicles--pdf-7879) · [Fallout vehicle table](../converted/fallout-player-equipment.md#table-5-21--vehicles) · [Apocalypse equipment and travel](../converted/apocalypse-player-equipment-travel.md)
+*Fallout d20 Rules*, PDF pp. 78–79, and *d20 Apocalypse*, vehicle fuel and modifications. [Vehicles and fuel](../converted/fallout-armor-vehicle-rules.md#vehicles) · [Fallout vehicle table](../converted/fallout-player-equipment.md#table-5-21--vehicles) · [Apocalypse equipment and travel](../converted/apocalypse-player-equipment-travel.md)
 
 ## Medical and survival equipment (approved)
 

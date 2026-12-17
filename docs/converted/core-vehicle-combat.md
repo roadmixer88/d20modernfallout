@@ -1,12 +1,14 @@
-# Core vehicle movement and combat
+# Vehicle movement and combat
 
-Source: D20 Modern - Core Rulebook.pdf, PDF pages 157–164 (printed pages 156–163). Advanced Classes begins on PDF page 165.
+Source: D20 Modern - Core Rulebook.pdf, PDF pages 157–164 (printed pages 156–163).
 
-## PDF page 157 / printed page 156
+## Character scale and speed
 
-### Figure: Character Scale Fire Arcs
+Source: PDF page 157.
 
-The left panel shows a diagonally facing car with distinct front, right, rear and left fire arcs. The right panel shows the same four arcs relative to a straight-facing car. See the diagram for squares at each arc boundary.
+### Character Scale Fire Arcs
+
+Measure the front, right, rear and left fire arcs relative to the vehicle’s facing, including when it faces diagonally. Use the character-scale diagram (PDF page 157) for exact boundary squares.
 
 ### Mounted fire arcs
 
@@ -40,11 +42,13 @@ At the start of the driver’s action, declare the speed category. It may remain
 
 3. A stationary vehicle cannot move or maneuver.
 
-## PDF page 158 / printed page 157
+## Chase scale and movement
 
-### Figure: Chase Scale Fire Arcs
+Source: PDF page 158.
 
-The diagonally facing car and the straight-facing car each show front, rear, left and right arcs relative to the vehicle’s facing. The wider grid squares represent chase-scale distances. Consult the panels for precise arc boundaries.
+### Chase Scale Fire Arcs
+
+The same four arcs apply at chase scale. Use the chase-scale diagram (PDF page 158) for exact boundary squares.
 
 ### Moving and the Effects of Speed
 
@@ -54,7 +58,9 @@ Use a number of squares within the category and at or below the vehicle’s top 
 
 Driving is one move action. Simple maneuvers during movement are free actions, consume movement as specified, have no skill check, and can be repeated. A stunt requires a Drive check. The driver can perform one stunt as part of moving and can also use the attack action for a second stunt.
 
-## PDF page 159 / printed page 158
+## Turns and obstacles
+
+Source: PDF page 159.
 
 ### 45-Degree Turn
 
@@ -87,11 +93,13 @@ When entering a hazard square, roll Drive against the hazard DC to continue with
 
 Move straight at least the turn number ahead. On a successful Drive check, change facing by the intended amount and end movement stationary. On failure, turn only 45 degrees and make a control check at the attempted stunt DC.
 
-### Figure: Example of Vehicle Movement
+### Example of Vehicle Movement
 
 The numbered diagram charges 4 squares forward, 3 for a sideslip, 5 forward, 1 for a 45-degree turn, 6 for 4 diagonals, and 3 for the final sideslip. Total movement cost is 22 squares.
 
-## PDF page 160 / printed page 159
+## Stunts, jumps and sideswipes
+
+Source: PDF page 160.
 
 **Bootleg Turn difficulty**
 
@@ -151,9 +159,11 @@ At character scale, travel side by side in the same direction and spend one squa
 | Smaller | 5 |
 | Absolute speed category difference | -2 |
 
-## PDF page 161 / printed page 160
+## Driver actions and collisions
 
-### Sidebar: Driver Options
+Source: PDF page 161.
+
+### Driver Options
 
 Choose a speed category first. Optionally use the attack action before moving, which limits movement to one stunt. Then move within the category, paying for simple maneuvers. Attempt one stunt as part of movement, or two if using the attack action for the second. If the attack action has not been spent, it may follow movement.
 
@@ -206,7 +216,9 @@ Base occupant damage is a percentage of collision damage to the vehicle, accordi
 | One-half | 0.25 |
 | Three-quarters or more | 0 |
 
-## PDF page 162 / printed page 161
+## Losing control and evasion
+
+Source: PDF page 162.
 
 ### Losing Control, Spin and Roll
 
@@ -220,9 +232,9 @@ Use normal Hide rules and size modifiers in heavy traffic, gaining +8 for blendi
 
 Use the usual two moves, one move and one attack, or one full-round action plus permitted free actions. Changing positions is usually a move action, but a short unobstructed move can count as a 5-foot step. Occupants may use personal weapons, and drivers and gunners can use mounts controlled from their seats. The driver ordinarily spends a move action driving. A full-round action must normally be split into its start and complete actions over two turns for the driver.
 
-*Illustration caption: Fighting from a vehicle sometimes provides that extra edge for victory.*
+## Crew quality and vehicle attacks
 
-## PDF page 163 / printed page 162
+Source: PDF page 163.
 
 ### Crew Quality
 
@@ -292,7 +304,9 @@ The vehicle gains +2 dodge Defense and occupants take −4 on attacks until the 
 
 The vehicle gains +4 dodge Defense, the driver cannot attack, and gunners and passengers take −8 on attacks. Lasts until the driver’s next round of actions.
 
-## PDF page 164 / printed page 163
+## Attacking occupants
+
+Source: PDF page 164.
 
 ### Targeting Occupants and Cover
 
@@ -302,14 +316,14 @@ Attacks against a vehicle use its Defense adjusted by speed. Attacks against a s
 
 Subtract hardness from damage. A vehicle at 0 HP is disabled and ceases functioning. If moving, it loses a speed category each round until stopped and can attempt only the simple 45-degree turn. Destruction occurs when the vehicle has lost twice its full normal HP, equivalent to current HP at negative maximum. A destroyed vehicle cannot be repaired. Treat vehicles as objects against energy attacks. A disabling hit dealing at least half maximum HP triggers an explosion after 1d6 rounds, dealing 10d6 inside (Reflex DC 20 half) and half that damage within 30 feet outside (Reflex DC 15 half). Each hour of repair uses a suitable facility and a mechanical tool kit. Without the kit, apply −4. Repair DC 20 restores 2d6 HP on success. Repeat until repaired.
 
-### Sidebar: Taking out the Tires
+### Taking out the Tires
 
 A normal tire has 2 HP. Puncture-resistant tires on some heavy wheeled vehicles have hardness 3 and 5 HP. Tire damage counts toward vehicle HP. A tire goes flat at 0 HP and imposes −4 Drive. On a vehicle with four or fewer tires, each occasion on which tires go flat calls for Drive DC 15 to retain control. More than half the tires destroyed limits speed to street. Tire Defense is 10 before speed and cover. Front or rear approaches normally provide three-quarters cover to the tire. Caltrops only attack tires on a failed avoid-hazard check. A spike strip cannot be avoided once crossed and deals 2 damage to each tire that touches it.
 
-### Sidebar: Windows and Windshields
+### Windows and Windshields
 
 Typical windows have hardness 3 and 2 HP. Damage counts toward vehicle HP. Speed modifies front and rear window Defense 10 and side-window Defense 12. For a successful attack through a closed intact window at an occupant, apply damage to the glass first and pass surplus to the target after the glass breaks. A miss damages neither. An open or destroyed window does not absorb damage. In the 9-damage example, glass absorbs 5 (3 hardness and 2 HP) and the occupant takes 4.
 
 ## Source notes
 
-The nine-foot boundary in the jump table is clear, but the printed eight-foot width belongs to two rows. Both rows are preserved. The speed table explicitly includes open-ended all-out bands. The blank stationary check modifier is preserved rather than converted to zero. The collision text uses the printed rules for both the general target save and the chase-scale ram exception.
+The jump table assigns an eight-foot gap to two rows. Ask the GM which DC applies. All-out speed bands have no upper limit in the table. The stationary check modifier is unspecified.

@@ -1,6 +1,6 @@
-# Future Tech player mecha models, modifications and armor
+# Mecha models, modifications and armor
 
-Source: *d20 Future Tech*, physical PDF pages 67–72 (printed 66–71), from New Mecha Base Models through Photonic Antiplasma Armor. The Heavy Assault slot list carries onto page 68, the Siege entry carries onto page 69, and Chromatic Antilaser Armor carries onto page 72.
+Source: *d20 Future Tech*, physical PDF pages 67–72 (printed 66–71).
 
 ## New Mecha Base Models
 
@@ -300,7 +300,7 @@ Choose two same-size forms. An alternate form can be a mecha, vehicle or starshi
 
 Use the higher of the two forms' purchase DCs and add +4 for the transformation option.
 
-### Sidebar — Colossal Transforming Mecha
+### Colossal Transforming Mecha
 
 Choose a Colossal alternate form with size and mass comparable to the mecha. Starships above the Light subtype are typically unsuitable for this option.
 

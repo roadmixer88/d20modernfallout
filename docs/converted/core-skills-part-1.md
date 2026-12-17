@@ -1,10 +1,10 @@
-# Core skills, part 1
+# Skill basics, Balance through Craft
 
-Source: *d20 Modern Core Rulebook*. This section follows the main text from PDF pages 43–56 (printed pages 42–55). Sidebars are placed after the paragraphs they supplement. Rules text is paraphrased. Tables retain source values and exceptions.
+Source: *d20 Modern Core Rulebook*, PDF pages 43–56 (printed 42–55).
 
 ## Skill basics and acquiring ranks
 
-PDF pages 43–45, printed pages 42–44.
+Source: PDF pages 43–45, printed pages 42–44.
 
 A skill check is 1d20 + whole skill ranks + key ability modifier + miscellaneous modifiers. Keep half ranks on the character sheet, but they contribute only when two halves form a whole rank. Untrained checks omit ranks and still include relevant modifiers. A natural 20 or 1 gives no automatic outcome on a skill check. A check against a fixed DC must meet or exceed it. In an opposed check, higher result wins. Break ties using the higher key ability score, then roll again if the scores match.
 
@@ -21,7 +21,7 @@ Skill points are spent at the level received. A point buys 1 rank in a class ski
 | Dedicated | (5 + Int modifier) × 4 | 5 + Int modifier |
 | Charismatic | (7 + Int modifier) × 4 | 7 + Int modifier |
 
-> **Sidebar — Character Skills (PDF 44).** Purchased ranks reflect training beyond everyday familiarity. Routine tasks often need no check, and ordinary DCs rarely exceed 10 or 15. Characters may perform many mundane tasks beyond the skills they invest in.
+> **Character Skills (PDF 44).** Purchased ranks reflect training beyond everyday familiarity. Routine tasks often need no check, and ordinary DCs rarely exceed 10 or 15. Characters may perform many mundane tasks beyond the skills they invest in.
 
 ### Table 2-2. Difficulty Class examples
 
@@ -53,11 +53,11 @@ These are examples and the specific skill rules supply the actual DC. For exampl
 
 ## Check conditions and timing
 
-PDF pages 45–49, printed pages 44–48.
+Source: PDF pages 45–49, printed pages 44–48.
 
 Retries depend on each skill and may carry consequences. For example, a failed check may trip an alarm or cause a fall. A trained-only skill requires at least 1 full rank unless its description supplies an exception.
 
-[Table 2-4, Skills](core-skill-table.md) occupies PDF page 47 and includes the class columns, trained-only restrictions, action types and both footnotes. C and X mean class and cross-class. Footnote 1 applies armor penalty, if any. Footnote 2 refers readers to the skill description. One round is six seconds. A concentrating character in close combat may provoke an attack of opportunity.
+[Table 2-4, Skills](core-skill-table.md) lists class skills, training requirements and action types. C and X mean class and cross-class. Footnote 1 applies armor penalty, if any. Footnote 2 refers readers to the skill description. One round is six seconds. A concentrating character in close combat may provoke an attack of opportunity.
 
 The GM may apply +2 or −2 circumstance modifiers for especially favorable or unfavorable conditions affecting performance. When conditions alter the required difficulty, decrease or increase the DC by 2 instead. Missing required tools generally incurs −4. GM-approved improvised tools can reduce this to −2, may take time to assemble, and can require their own check.
 
@@ -76,13 +76,15 @@ The GM may apply +2 or −2 circumstance modifiers for especially favorable or u
 | Recognize a stranger seen before | Wisdom |
 | Get noticed in a crowd | Charisma |
 
-> **Sidebar — Modifier Types and Stacking (PDF 49).** For bonuses of the same specified type, normally keep the highest. Dodge and synergy bonuses stack. Circumstance bonuses stack only when circumstances differ. Competence, cover, equipment, morale, natural armor and size bonuses do not stack with their own type. The same applies to deflection, enhancement, enlargement, haste, inherent, insight, luck, profane, resistance and sacred bonuses. Untyped bonuses stack, and all penalties stack regardless of type.
+> **Modifier Types and Stacking (PDF 49).** For bonuses of the same specified type, normally keep the highest. Dodge and synergy bonuses stack. Circumstance bonuses stack only when circumstances differ. Competence, cover, equipment, morale, natural armor and size bonuses do not stack with their own type. The same applies to deflection, enhancement, enlargement, haste, inherent, insight, luck, profane, resistance and sacred bonuses. Untyped bonuses stack, and all penalties stack regardless of type.
 
 Skill descriptions specify the key ability, when training and armor penalty apply, what a check does, and its retry, special, untrained and time rules. If no retry restriction is listed, the check can be retried at the cost of extra time. Speak Language and Read/Write Language have no key ability and require no check.
 
 ## Balance (Dexterity)
 
-PDF page 50, printed page 49. Armor penalty applies. A successful move action covers half speed. Failure means no progress, and failure by at least 5 causes a fall. A balancing character is flat-footed with fewer than 5 ranks. Taking damage requires another check to remain standing. Accelerating to full speed gives −5, and two move actions require two checks. A charge requires one check at −5 for each speed multiple or fraction crossed. Take 10 is allowed subject to normal eligibility, take 20 is unavailable. Focused grants +2.
+Source: PDF page 50, printed page 49.
+
+Armor penalty applies. A successful move action covers half speed. Failure means no progress, and failure by at least 5 causes a fall. A balancing character is flat-footed with fewer than 5 ranks. Taking damage requires another check to remain standing. Accelerating to full speed gives −5, and two move actions require two checks. A charge requires one check at −5 for each speed multiple or fraction crossed. Take 10 is allowed subject to normal eligibility, take 20 is unavailable. Focused grants +2.
 
 | Narrow surface | DC |
 | --- | ---: |
@@ -99,7 +101,9 @@ Footnote: Add +5 if a narrow surface is slippery or angled, or +10 if both.
 
 ## Bluff (Charisma)
 
-PDF pages 50–51, printed pages 49–50. Ordinary Bluff is opposed by Sense Motive and requires interaction with a target aware of the character. Success can induce a fleeting action or a belief. The GM may distinguish disbelief from simply declining a risky request based on whether the target would have prevailed without its risk modifier. Failure normally prevents another attempt under unchanged circumstances. Feints can be tried again freely.
+Source: PDF pages 50–51, printed pages 49–50.
+
+Ordinary Bluff is opposed by Sense Motive and requires interaction with a target aware of the character. Success can induce a fleeting action or a belief. The GM may distinguish disbelief from simply declining a risky request based on whether the target would have prevailed without its risk modifier. Failure normally prevents another attempt under unchanged circumstances. Feints can be tried again freely.
 
 | Circumstance | Target Sense Motive modifier |
 | --- | ---: |
@@ -116,7 +120,9 @@ PDF pages 50–51, printed pages 49–50. Ordinary Bluff is opposed by Sense Mot
 
 ## Climb (Strength)
 
-PDF pages 51–52, printed pages 50–51. Armor penalty applies. A slope is under 60 degrees, and a wall is at least 60. Failure gives no progress. Failure by at least 5 causes a fall unless secured. A climb shorter than 10 feet reduces DC by 5. A climber is flat-footed and must check again upon taking damage, falling on failure. Climbing covers half speed per full round or one-quarter per move action. Accelerated climbing imposes −5 and covers full speed per full round or half per move action. One check is required for each applicable movement action. Catching a fall requires wall DC +20 or slope DC +10. Rope hauling capacity is twice maximum load. Pitons give DC 15 handholds, one every 3 feet and one minute each. The GM can waive the normal −4 penalty for missing climbing gear when the surface requires less gear. Athletic grants +2. Take 10 is allowed, take 20 is unavailable.
+Source: PDF pages 51–52, printed pages 50–51.
+
+Armor penalty applies. A slope is under 60 degrees, and a wall is at least 60. Failure gives no progress. Failure by at least 5 causes a fall unless secured. A climb shorter than 10 feet reduces DC by 5. A climber is flat-footed and must check again upon taking damage, falling on failure. Climbing covers half speed per full round or one-quarter per move action. Accelerated climbing imposes −5 and covers full speed per full round or half per move action. One check is required for each applicable movement action. Catching a fall requires wall DC +20 or slope DC +10. Rope hauling capacity is twice maximum load. Pitons give DC 15 handholds, one every 3 feet and one minute each. The GM can waive the normal −4 penalty for missing climbing gear when the surface requires less gear. Athletic grants +2. Take 10 is allowed, take 20 is unavailable.
 
 | Surface or task | DC |
 | --- | ---: |
@@ -139,7 +145,9 @@ Footnote: Apply all relevant Climb DC modifiers cumulatively.
 
 ## Computer Use (Intelligence)
 
-PDF pages 52–54, printed pages 51–53. Ordinary computer use needs no check. Finding files on unfamiliar private systems uses the table below. Public information generally uses Research. A system administrator can oppose Computer Use to end an intruder’s session (full round) or identify them (one minute, and they must remain connected). A failed security or remote-device check by at least 5 alerts the administrator. Beating the security DC by at least 10 grants automatic success on subsequent security checks at the site in that session. The security application is trained-only. Skill use takes at least a full round. Take 10 is allowed, and take 20 applies only when failure has no penalty and is explicitly excluded for security offense or defense. Gearhead grants +2. A single-purpose program takes one hour and DC 20 to create, granting +2 circumstance on its particular operation and target.
+Source: PDF pages 52–54, printed pages 51–53.
+
+Ordinary computer use needs no check. Finding files on unfamiliar private systems uses the table below. Public information generally uses Research. A system administrator can oppose Computer Use to end an intruder’s session (full round) or identify them (one minute, and they must remain connected). A failed security or remote-device check by at least 5 alerts the administrator. Beating the security DC by at least 10 grants automatic success on subsequent security checks at the site in that session. The security application is trained-only. Skill use takes at least a full round. Take 10 is allowed, and take 20 applies only when failure has no penalty and is explicitly excluded for security offense or defense. Gearhead grants +2. A single-purpose program takes one hour and DC 20 to create, granting +2 circumstance on its particular operation and target.
 
 | Find file site size | DC | Time |
 | --- | ---: | --- |
@@ -174,11 +182,13 @@ Each additional computer adds +2 DC. A crash takes one minute to restart. Destru
 | Exceptional security | +10 | — |
 | Maximum security | +15 | — |
 
-> **Sidebar — Computer Hacking (PDF 53).** The source describes fictional skill-check stages. A session starts by accessing the site and ends when the character disconnects. A character can make an optional DC 20 check before access to impose −5 on later identification. Finding a site online uses DC 10, followed by the relevant security check. Finding the target resource uses the file-search rules, and additional security may require separate checks. Viewing information once it is located usually needs no check. Other actions use the applicable game operation.
+> **Computer Hacking (PDF 53).** The source describes fictional skill-check stages. A session starts by accessing the site and ends when the character disconnects. A character can make an optional DC 20 check before access to impose −5 on later identification. Finding a site online uses DC 10, followed by the relevant security check. Finding the target resource uses the file-search rules, and additional security may require separate checks. Viewing information once it is located usually needs no check. Other actions use the applicable game operation.
 
 ## Concentration (Constitution)
 
-PDF page 54, printed page 53. Check when distraction threatens an action that requires full attention. Success allows the action to continue, failure wastes the action. Retrying does not undo earlier consequences. A DC 15 defensive check can prevent the action’s attacks of opportunity, excluding unrelated actions such as movement. Failure wastes the action. No take 10 or 20. Focused grants +2. The check is part of the action or a reaction and takes no separate action. Specific magic and psionic classes supply their own rules.
+Source: PDF page 54, printed page 53.
+
+Check when distraction threatens an action that requires full attention. Success allows the action to continue, failure wastes the action. Retrying does not undo earlier consequences. A DC 15 defensive check can prevent the action’s attacks of opportunity, excluding unrelated actions such as movement. Failure wastes the action. No take 10 or 20. Focused grants +2. The check is part of the action or a reaction and takes no separate action. Specific magic and psionic classes supply their own rules.
 
 | Distraction | DC |
 | --- | --- |
@@ -197,7 +207,9 @@ PDF page 54, printed page 53. Check when distraction threatens an action that re
 
 ## Craft (Intelligence)
 
-PDF pages 54–56, printed pages 53–55. Chemical, electronic, mechanical, pharmaceutical, structural, visual arts and writing are separate skills. Normally obtain the required raw materials using a Wealth check against the purchase DC, then roll against the Craft DC. Failure wastes materials unless specified otherwise. Suitable tools are needed. Taking 10 is generally allowed. Taking 20 is generally unavailable because materials would be consumed, except for writing, which uses no raw materials or Wealth check. Contemporary mass production often makes buying finished items more practical. The detail for structural Craft continues on PDF page 57.
+Source: PDF pages 54–56, printed pages 53–55.
+
+Chemical, electronic, mechanical, pharmaceutical, structural, visual arts and writing are separate skills. Normally obtain the required raw materials using a Wealth check against the purchase DC, then roll against the Craft DC. Failure wastes materials unless specified otherwise. Suitable tools are needed. Taking 10 is generally allowed. Taking 20 is generally unavailable because materials would be consumed, except for writing, which uses no raw materials or Wealth check. Contemporary mass production often makes buying finished items more practical. See [structural Craft](core-skills-part-2.md).
 
 ### Chemical Craft
 
@@ -258,7 +270,9 @@ A dash in the last two columns indicates that the entry cannot be made with the 
 
 ### Electronic, mechanical, pharmaceutical and structural Craft
 
-PDF page 56. The GM judges electronic or mechanical complexity relative to current technology. Electronic and mechanical Craft are trained only, impose −4 without the corresponding tool kit, and list Builder at +2. Pharmaceutical Craft is trained only, imposes −4 without a pharmacist kit, and lists Medical Expert at +2. A crafted medicine gives +2 circumstance to Fortitude saves against the treatable disease. Structural Craft includes wood, concrete, metal and related finishing or repair trades.
+Source: PDF page 56.
+
+The GM judges electronic or mechanical complexity relative to current technology. Electronic and mechanical Craft are trained only, impose −4 without the corresponding tool kit, and list Builder at +2. Pharmaceutical Craft is trained only, imposes −4 without a pharmacist kit, and lists Medical Expert at +2. A crafted medicine gives +2 circumstance to Fortitude saves against the treatable disease. Structural Craft includes wood, concrete, metal and related finishing or repair trades.
 
 | Craft category | Tier or disease save DC | Purchase DC | Craft DC | Hours |
 | --- | --- | ---: | ---: | ---: |
@@ -281,4 +295,4 @@ PDF page 56. The GM judges electronic or mechanical complexity relative to curre
 
 Examples in the source include timers, radio direction finders, cell phones and computers for electronics. Mechanical examples progress from a simple trigger through engine components, automobile engines and jet engines. Structural examples include a bookcase, shed, bunker and house.
 
-> **Sidebar — Time on Long Projects (PDF 56).** Listed time is labor and can span days. Generally a character can work up to 12 hours per day. Above 12 hours, make a DC 15 Fortitude save or become fatigued. Above 18 hours fatigue is automatic. Fatigue applies to the relevant project checks and clears after eight hours of sleep.
+> **Time on Long Projects (PDF 56).** Listed time is labor and can span days. Generally a character can work up to 12 hours per day. Above 12 hours, make a DC 15 Fortitude save or become fatigued. Above 18 hours fatigue is automatic. Fatigue applies to the relevant project checks and clears after eight hours of sleep.

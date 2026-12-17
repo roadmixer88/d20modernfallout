@@ -1,8 +1,8 @@
-# Past player rules — Pulp Heroes and New FX
+# Pulp Heroes and new FX
 
-Source: *d20 Past*, physical PDF pages 77–101. Printed page numbers are one less than physical pages in the main text. The Pulp Heroes chapter ends on PDF 92, sharing that page with the New FX appendix. New FX ends on PDF 97. PDF 98 is the back cover and PDF 99–101 is an appended annotated bibliography.
+Source: *d20 Past*, PDF pages 77–97.
 
-Flying Ace and Gangster are transferable archetypes for campaigns that support air combat or syndicate contacts. Scientist, invention feats, psionics, and the appendix spells require campaign approval. Pulp Heroes replaces the Field Scientist and Techie within its own campaign model. Ready-to-use characters, faction adversaries, and scripted encounters supply setting context.
+Flying Ace and Gangster are transferable archetypes for campaigns that support air combat or syndicate contacts. Scientist, invention feats, psionics, and the appendix spells require campaign approval. Pulp Heroes replaces the Field Scientist and Techie within its own campaign model.
 
 ### Pulp Heroes character options
 
@@ -259,7 +259,9 @@ As a reusable campaign reward, drinking directly at the spring restores 1d4 HP p
 
 ## Appendix — New FX
 
-### Shaman spell list, PDF 92–93
+### Shaman spell list
+
+Source: PDF 92–93.
 
 | Shaman level | Spell list |
 | --- | --- |

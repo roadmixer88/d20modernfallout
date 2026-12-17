@@ -1,10 +1,8 @@
-# D20 Future - PDF page 16 (printed page 15)
+# Feats from Tough Plus through Zero-G Training
 
-Source: D20 Future.pdf, PDF page 16, printed page 15. Docling 2.157.0 full-page OCR; compared with the source page. Sidebar marked; table dice and sign errors corrected. This is a single-page extract, not the complete book.
+Source: D20 Future.pdf, PDF page 16, printed page 15.
 
-<!-- image -->
-
-## TOUGH PLUS
+## Tough Plus
 
 Advancements in science coupled with your drive to excel enable you to progress faster toward becoming a truly tough hero.
 
@@ -14,7 +12,7 @@ Damage Reduction 2/—, Damage Reduction 3/—, Energy Resistance (choose one en
 
 Special: You may select this feat multiple times. Each time you select this feat, you must choose a different pair of talents.
 
-## ULTRA IMMUNE SYSTEM
+## Ultra Immune System
 
 You are less susceptible to the ravages of poison, disease, and radiation poisoning.
 
@@ -22,7 +20,7 @@ Prerequisite: Constitution 13.
 
 Benefits: You gain a +2 bonus on Fortitude saving throws to resist poisons, diseases, and radiation sickness. Furthermore, any permanent ability drain inflicted upon you is treated as temporary ability damage instead.
 
-## URBAN TRACKING
+## Urban Tracking
 
 You can track down the location of missing persons or wanted individuals.
 
@@ -51,17 +49,13 @@ Normal: A character without this feat can use Gather Information to find out inf
 
 Special: You can cut the time per Gather Information check in half (to 30 minutes per check rather than 1 hour per check), but you suffer a -5 penalty on the check.
 
-<!-- image -->
+## Human and nonhuman heroes
 
-## Sidebar: Everybody's Human
+Future advanced classes include the extra skill points and first-level feat that humans receive.
 
-If you're familiar with the DuNGEONs &amp; DRAGONs® game, you probably remember that those rules give an extra feat to all human characters at 1st level and extra skills.
+Heroes from the [nonhuman species](future-player-xenobiology.md) receive neither benefit. Use the skill points in parentheses for these characters.
 
-The d20 Future rules, like the d20 Modern Roleplaying Game rules, assume that all characters are human. Therefore, the advanced classes in this chapter have those extra skill points and the extra feat built into them.
-
-Chapter Thirteen: Xenobiology introduces new species that can be played as characters. These species do not gain an extra feat at 1st level and do not gain extra skill points, like human characters do. Therefore, the appropriate number of skill points for nonhuman characters is given parenthetically.
-
-## XENOMEDIC
+## Xenomedic
 
 You know how to provide safe medical treatment to alien life forms.
 
@@ -73,7 +67,7 @@ Normal: Characters without this feat take a -8 penalty on Treat Injury checks (-
 
 Special: This feat cannot be used to heal or repair nonliving or inorganic creatures such as constructs or undead.
 
-## ZERO-G TRAINING
+## Zero-G Training
 
 You can function normally in low gravity or zero gravity.
 
@@ -83,10 +77,10 @@ Normal: Without this feat, you take a -4 penalty on attack rolls while operating
 
 Benefits: You take no penalty on attack rolls in low-gravity or zero-gravity environments. In addition, you do not suffer the debilitating effects of space sickness.
 
-## ADVANCEDCLASSES
+## Choosing an advanced class
 
-New advanced classes are introduced throughout this book. Some, such as the Dimension Ranger and the Mecha Jockey, are presented in other chapters because they are specific to a particular campaign setting or require a specific set of rules to play. The advanced classes presented in this chapter fit well into many different types of science fiction campaign settings.
+Choose a class that fits the campaign. The [Dimension Ranger](future-player-campaigns.md) needs a setting with dimensional travel, and the [Mecha Jockey](future-player-mecha.md) needs the mecha rules.
 
-All the advanced classes presented in Chapter Six: Advanced Classes of the d20 Modern Roleplaying Game are appropriate choices for a d20 Future campaign, with the GM's approval.
+With GM approval you can choose any advanced class from Chapter Six of the Core Rulebook.
 
-A d20 Future campaign that features magic may include the Acolyte, Mage, Occultist, and Shadow Slayer advanced classes (all of which are described in Chapter Nine: Campaign Models of the d20 Modern Roleplaying Game), as well as all the advanced classes introduced in the URBAN ARCANA™~ Campaign Setting.
+Campaigns with magic may also allow [Acolyte, Mage, Occultist and Shadow Slayer](core-player-campaign-options.md) from Core Chapter Nine and all advanced classes from *Urban Arcana*.

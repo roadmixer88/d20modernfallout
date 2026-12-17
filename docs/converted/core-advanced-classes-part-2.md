@@ -1,10 +1,14 @@
-# Core advanced classes, part 2
+# Daredevil, Bodyguard and Field Scientist
 
-Source: *d20 Modern Core Rulebook*, physical PDF pages 172–178 (printed pages 171–177). The section starts at Daredevil on PDF page 172 and ends at Major Breakthrough, immediately before Techie on PDF page 178. All three classes gain 6 + half total character level, rounded down, in action points each time they advance a level in the class. Constitution modifier applies to hit points.
+Source: *d20 Modern Core Rulebook*, physical PDF pages 172–178 (printed pages 171–177).
+
+All three classes gain 6 + half total character level, rounded down, in action points each time they advance a level in the class. Constitution modifier applies to hit points.
 
 ## Daredevil
 
-PDF pages 172–174. The class specializes in stunts and physically demanding risks. Tough Hero is the most direct typical route. The illustration identifies Stephanie Lynch as a Daredevil.
+Source: PDF pages 172–174.
+
+The class specializes in stunts and physically demanding risks. Tough Hero is the most direct typical route.
 
 **Requirements.** Base attack bonus +2, 6 ranks each in Concentration and Drive, and Endurance.
 
@@ -37,7 +41,9 @@ PDF pages 172–174. The class specializes in stunts and physically demanding ri
 
 ## Bodyguard
 
-PDF pages 174–176. The class specializes in personal security and keeping an ally safe. Tough Hero is the most direct typical route. The illustration identifies Morris “Moondog” Greenberg as a Bodyguard.
+Source: PDF pages 174–176.
+
+The class specializes in personal security and keeping an ally safe. Tough Hero is the most direct typical route.
 
 **Requirements.** Base attack bonus +2, 6 ranks each in Concentration and Intimidate, and Personal Firearms Proficiency. The class entry uses the printed form “Concentrate” for the Concentration skill.
 
@@ -70,7 +76,9 @@ PDF pages 174–176. The class specializes in personal security and keeping an a
 
 ## Field Scientist
 
-PDF pages 176–178. The class specializes in scientific work outside a laboratory. Smart Hero is the most direct typical route. The illustration identifies Roberta Cain as a Field Scientist.
+Source: PDF pages 176–178.
+
+The class specializes in scientific work outside a laboratory. Smart Hero is the most direct typical route.
 
 **Requirements.** 6 ranks in Craft (chemical) or Craft (electronic), 6 ranks in one of Knowledge (earth and life sciences), Knowledge (physical sciences) or Knowledge (technology), and 6 ranks in Research.
 

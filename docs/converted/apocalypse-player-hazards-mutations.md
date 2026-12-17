@@ -1,6 +1,6 @@
-# Apocalypse hazards, mutations and illness
+# Hazards, mutations and illness
 
-Source: *d20 Apocalypse*, physical and printed PDF pages 39–55. Covers environmental hazards, character mutations and fictional disease checks. Pages 44–53 also contain encounter-only creature material.
+Source: *d20 Apocalypse*, physical and printed PDF pages 39–55.
 
 ## Acid Rain
 
@@ -37,9 +37,9 @@ Optional supernatural hazard. Spot DC 15 warns 20 minutes ahead plus two minutes
 
 Spot DC 10 warns ten minutes ahead plus one minute per point above DC. Lasts 2d8 rounds. Each round has a 50% chance of targeting a random exposed or lightly covered creature for 6d6 damage, Reflex DC 15 half. In large areas roll per 100-foot square. Buildings protect. When a vehicle occupant is targeted, the vehicle takes full damage and the occupant takes half.
 
-## Sidebar — More Realistic Mutations
+## More Realistic Mutations
 
-A grounded campaign can limit player mutations to cosmetic changes or permit plausible beneficial mutations in place of a feat. The printed sidebar describes non-player background outcomes and leaves the choice to the GM.
+A grounded campaign can limit player mutations to cosmetic changes or permit plausible beneficial mutations in place of a feat. The GM decides which outcomes apply to nonplayer characters.
 
 ## Fantastic mutation rewards and templates
 
@@ -224,7 +224,7 @@ Major, 6 MP cost. Gain +4 natural armor Defense. Incompatible with thin skin, th
 
 Use these fictional game conditions after the GM establishes exposure. Make the listed Fortitude save and apply the printed dice and conditions after incubation. Recover after two consecutive successful daily saves and gain immunity to the original form. The chapter supplies a carrier rule for marked conditions. When the initial save succeeds by five or fewer, apply the listed carrier duration after incubation.
 
-## Sidebar — Superviruses in Play
+## Superviruses in Play
 
 Use illness as a story obstacle with warning and opportunities to counter it, such as a time-limited search for an in-game remedy.
 

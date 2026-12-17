@@ -164,7 +164,11 @@ The switch remembers your preference when you return to `/compendium/` with brow
 
 `npm run dev:web` generates the manual before starting Vite, including when launched by `npm run dev`. `npm run build` also generates it. After changing a source during development, run `npm run build:compendium` and refresh. The combined Node server redirects `/compendium` to `/compendium/` and serves the manual index there. Missing pages and assets return 404.
 
-[The inventory](scripts/manual-inventory.js) determines reading order and illustration placements. It includes the top-level rule extracts in `docs/converted/`, the 2277 campaign ruleset and the Core pilot. The conversion tracker and draft OCR are excluded. The manual preserves source-specific variants and review notes. Consult the campaign ruleset for applicability.
+[The inventory](scripts/manual-inventory.js) determines reading order and illustration placements. It includes the top-level rules in `docs/converted/`, the 2277 campaign ruleset and the Core pilot. The conversion tracker and draft OCR are excluded. Consult the campaign ruleset for applicability.
+
+Write each article around a player task or rule. Use descriptive headings and link related topics directly. Keep page layout, OCR notes and reading order instructions in the review archive. Put citations in standalone paragraphs beginning with `Source: `. **Show sources** reveals these citations across both editions. They also appear in print and without JavaScript. Keep rules, eligibility restrictions and meaningful differences between sources in the main text.
+
+**Rules by topic** combines procedures from multiple books. Register each `guide-*.md` in its subject chapter in the inventory and pair it with a relevant campaign page in `scripts/build-compendium.js`. Link the original articles directly in the guide so those articles automatically link back to the comparison. Update both the guide and its source articles when a ruling changes. The guides include variants, so the Fallout-only edition continues to use the approved catalog.
 
 ## Project layout
 

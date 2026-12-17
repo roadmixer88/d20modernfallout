@@ -1,56 +1,56 @@
-# Core feats and Table 3-1
+# Choosing feats and checking prerequisites
 
-Source: D20 Modern - Core Rulebook.pdf. Covers the chapter opener and printed pages 77–81, plus the continuation of Dead Aim on printed page 82.
+Source: *d20 Modern Core Rulebook*, PDF pages 77–83.
 
 ## Feats and prerequisites
 
-PDF pages 77–78. A feat adds or improves a capability and has no ranks. Choose two feats at character creation, then one at character levels 3, 6, 9, 12, 15 and 18. Multiclass characters count total character level. Occupations and class bonus lists can grant extra feats. Numerical prerequisites are minimum values. A character can choose a feat at the same level they meet its prerequisites and loses use of a feat while any prerequisite is missing.
+Source: PDF pages 77–78.
+
+A feat adds or improves a capability and has no ranks. Choose two feats at character creation, then one at character levels 3, 6, 9, 12, 15 and 18. Multiclass characters count total character level. Occupations and class bonus lists can grant extra feats. Numerical prerequisites are minimum values. A character can choose a feat at the same level they meet its prerequisites and loses use of a feat while any prerequisite is missing.
 
 Descriptions list prerequisites, benefits, normal rules and special provisions where relevant.
 
-*PDF page 77 illustration caption: The Combat Martial Arts feat in action.*
-
-## Feat descriptions preceding Table 3-1
+## Acrobatic through Aircraft Operation
 
 ### Acrobatic
 
-PDF page 78.
+Source: PDF page 78.
 
 Gain +2 on Jump and Tumble checks. Tumble still requires training.
 
 ### Advanced Combat Martial Arts
 
-PDF page 78.
+Source: PDF page 78.
 
 Requires Combat Martial Arts, Improved Combat Martial Arts and base attack bonus +8. Unarmed critical hits deal triple damage instead of double.
 
 ### Advanced Firearms Proficiency
 
-PDF page 78.
+Source: PDF page 78.
 
 Requires Personal Firearms Proficiency. Removes the −4 autofire attack penalty on personal firearms with an autofire setting.
 
 ### Advanced Two-Weapon Fighting
 
-PDF page 78.
+Source: PDF page 78.
 
 Requires Dexterity 13, Two-Weapon Fighting, Improved Two-Weapon Fighting and base attack bonus +11. Grants a third off-hand attack at −10 and allows a melee weapon in one hand and a ranged weapon in the other.
 
 ### Agile Riposte
 
-PDF page 78.
+Source: PDF page 78.
 
 Requires Dexterity 13 and Dodge. Once per round, when your designated Dodge target misses a melee or melee touch attack against you, you may make a melee attack of opportunity against it. Resolve both attacks simultaneously. This uses your normal attack-of-opportunity allowance even with Combat Reflexes.
 
 ### Aircraft Operation
 
-PDF page 78.
+Source: PDF page 78.
 
 Requires 4 Pilot ranks. Choose heavy aircraft, helicopters, jet fighters or spacecraft. Ignore the −4 penalty on Pilot checks and aircraft weapon attacks for that class. General-purpose aircraft already have no penalty. You can gain this feat again for a different class. Heavy aircraft include large passenger and cargo aircraft, heavy bombers and other aircraft with three or more engines. The other classes cover transport or combat helicopters, fighter and ground attack jets, and spacecraft such as shuttles or landers.
 
 ## Table 3-1: Feats
 
-PDF pages 79–80, printed pages 78–79. Indentation follows the source table.
+Source: PDF pages 79–80, printed pages 78–79.
 
 | Feat | Prerequisite | Benefit |
 | --- | --- | --- |
@@ -154,136 +154,134 @@ PDF pages 79–80, printed pages 78–79. Indentation follows the source table.
 
 ² You can take this feat multiple times. Its effects stack.
 
-## Feat descriptions following Table 3-1
+## Alertness through Dead Aim
 
 ### Alertness
 
-PDF page 80.
+Source: PDF page 80.
 
 Gain +2 on Listen and Spot checks.
 
 ### Animal Affinity
 
-PDF page 80.
+Source: PDF page 80.
 
 Gain +2 on Handle Animal and Ride checks. Handle Animal still requires training.
 
 ### Archaic Weapons Proficiency
 
-PDF page 80.
+Source: PDF page 80.
 
 Use archaic weapons such as swords, bows and axes without the usual −4 nonproficiency penalty.
 
 ### Armor Proficiency (heavy)
 
-PDF pages 80–81.
+Source: PDF pages 80–81.
 
 Requires light and medium armor proficiency. Use the full equipment bonus of heavy armor. A nonproficient wearer uses only the nonproficient equipment bonus and takes the armor penalty on Balance, Climb, Escape Artist, Hide, Jump, Move Silently and Tumble checks.
 
 ### Armor Proficiency (light)
 
-PDF page 81.
+Source: PDF page 81.
 
 Use the full equipment bonus of light armor. A nonproficient wearer uses only the nonproficient equipment bonus and takes the armor penalty on Balance, Climb, Escape Artist, Hide, Jump, Move Silently and Tumble checks.
 
 ### Armor Proficiency (medium)
 
-PDF page 81.
+Source: PDF page 81.
 
 Requires light armor proficiency. Use the full equipment bonus of medium armor. A nonproficient wearer uses only the nonproficient equipment bonus and takes the armor penalty on Balance, Climb, Escape Artist, Hide, Jump, Move Silently and Tumble checks.
 
 ### Athletic
 
-PDF page 81.
+Source: PDF page 81.
 
 Gain +2 on Climb and Swim checks.
 
 ### Attentive
 
-PDF page 81.
+Source: PDF page 81.
 
 Gain +2 on Investigate and Sense Motive checks. Investigate still requires training.
 
 ### Blind-Fight
 
-PDF page 81.
+Source: PDF page 81.
 
 Reroll concealment miss chance once per applicable melee miss. Poor visibility reduces movement to three-quarters speed instead of one-half.
 
 ### Brawl
 
-PDF page 81.
+Source: PDF page 81.
 
 Gain a +1 competence bonus on unarmed attacks and deal nonlethal damage equal to 1d6 plus Strength modifier. Normal unarmed damage is 1d3 plus Strength modifier, nonlethal.
 
 ### Builder
 
-PDF page 81.
+Source: PDF page 81.
 
 Choose two Craft specialties (chemical, electronic, mechanical or structural) and gain +2 on their checks. You can take this feat twice and must choose the other pair the second time. Chemical, electronic and mechanical Craft still require training.
 
-*PDF page 81 illustration caption: Roberta selected the Builder feat.*
-
 ### Burst Fire
 
-PDF pages 81–82.
+Source: PDF pages 81–82.
 
 Requires Wisdom 13, Personal Firearms Proficiency and Advanced Firearms Proficiency. With an automatic firearm, make one attack against one target at −4 and add two damage dice. A burst requires and uses five loaded rounds, or three if the firearm has a three-round burst setting. Ordinary autofire uses ten rounds and targets a 10-by-10-foot area. Aiming autofire at one target without the feat counts as an ordinary attack and wastes the additional rounds.
 
 ### Cautious
 
-PDF page 82.
+Source: PDF page 82.
 
 Gain +2 on Demolitions and Disable Device checks. Both still require training.
 
 ### Cleave
 
-PDF page 82.
+Source: PDF page 82.
 
 Requires Strength 13 and Power Attack. If your damage drops an opponent below 0 HP or knocks them out through massive damage, make an immediate melee attack against another adjacent opponent. Use the same weapon and attack bonus. You cannot take a 5-foot step before this attack. Use once per round.
 
 ### Combat Expertise
 
-PDF page 82.
+Source: PDF page 82.
 
 Requires Intelligence 13. On a melee attack action or full attack, trade up to 5 points of attack bonus for an equal dodge bonus to Defense. The trade cannot exceed base attack bonus. Lasts until your next action and stacks with other dodge bonuses. The normal defensive attack option gives −4 attack and +2 dodge Defense.
 
 ### Combat Martial Arts
 
-PDF page 82.
+Source: PDF page 82.
 
 Requires base attack bonus +1. Choose lethal or nonlethal damage of 1d4 plus Strength modifier. Unarmed attacks count as armed, do not provoke attacks of opportunity for being unarmed and can be used to make attacks of opportunity.
 
 ### Combat Reflexes
 
-PDF page 82.
+Source: PDF page 82.
 
 Make up to 1 + Dexterity modifier attacks of opportunity each round, including while flat-footed. The limit remains one against any single opponent. Opportunist remains limited to one use per round.
 
 ### Combat Throw
 
-PDF page 82.
+Source: PDF page 82.
 
 Requires Defensive Martial Arts. Gain +2 on opposed Strength and Dexterity checks to attempt or resist a trip or grapple.
 
 ### Confident
 
-PDF page 82.
+Source: PDF page 82.
 
 Gain +2 on Gamble and Intimidate checks, and +2 on level checks to resist intimidation.
 
 ### Creative
 
-PDF page 82.
+Source: PDF page 82.
 
 Choose two of Craft (visual art), Craft (writing), or Perform (act, dance, keyboards, percussion instruments, sing, stand-up, string instruments or wind instruments). Gain +2 on those checks. You can take this feat up to five times, choosing two new skills each time.
 
 ### Dead Aim
 
-PDF pages 82–83.
+Source: PDF pages 82–83.
 
 Requires Wisdom 13 and Far Shot. Spend a full-round action aiming before a ranged attack for +2 circumstance to your next attack roll. Moving before the attack, even 5 feet, ends the benefit. Being attacked or having your concentration disrupted before your next action also ends it.
 
 ## Source differences
 
-Table 3-1 describes Cleave as dropping a target to 0 HP. The detailed feat requires below 0 HP or a massive-damage knockout, so the JSON uses that condition. The Confident table row omits its bonus on level checks to resist intimidation. The chapter opener has a 1st-level Fast hero choose Combat Martial Arts, but the individual feat requires base attack bonus +1 and the Fast hero starts at +0.
+Table 3-1 describes Cleave as dropping a target to 0 HP. The detailed feat requires below 0 HP or a massive-damage knockout. The Confident table row omits its bonus on level checks to resist intimidation. The chapter opener has a 1st-level Fast hero choose Combat Martial Arts, but the individual feat requires base attack bonus +1 and the Fast hero starts at +0.

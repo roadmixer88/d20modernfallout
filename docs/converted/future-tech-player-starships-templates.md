@@ -1,14 +1,16 @@
-# Future Tech starships, stations and templates
+# Starships, stations and templates
 
-Source: *d20 Future Tech*, physical PDF pages 44–54 (printed 43–53), starting at Starships.
+Source: *d20 Future Tech*, physical PDF pages 44–54 (printed 43–53).
 
-Use the vessels as base designs or customize them with components and templates. The Drone and Escape Pod text crosses columns and pages. The Drop Ship, Maintenance Tug, Ravager, Flagship, Orbital Colony, Archer and Aleerin entries also continue across a column or page break. The tables below retain their individual stat-block values.
+Use the vessels as base designs or customize them with components and templates.
 
 ## Starships
 
 ### Drone (PL 5)
 
-Physical PDF 44. Ultralight. An unmanned ship for remote operation, autopilot, sensor work and communications relay.
+Source: Physical PDF 44.
+
+Ultralight. An unmanned ship for remote operation, autopilot, sensor work and communications relay.
 
 | Statistic | Value |
 | --- | --- |
@@ -51,7 +53,9 @@ Physical PDF 44. Ultralight. An unmanned ship for remote operation, autopilot, s
 
 ### Escape Pod (PL 5)
 
-Physical PDF 44–45. Ultralight. Carries one pilot and up to four passengers. Consumables support five humans for up to three days. It has limited controls and can land if a suitable environment is nearby.
+Source: Physical PDF 44–45.
+
+Ultralight. Carries one pilot and up to four passengers. Consumables support five humans for up to three days. It has limited controls and can land if a suitable environment is nearby.
 
 | Statistic | Value |
 | --- | --- |
@@ -94,7 +98,9 @@ Physical PDF 44–45. Ultralight. Carries one pilot and up to four passengers. C
 
 ### Bomber (PL 6)
 
-Physical PDF 45. Ultralight. An attack design that carries a heavy payload for large targets.
+Source: Physical PDF 45.
+
+Ultralight. An attack design that carries a heavy payload for large targets.
 
 | Statistic | Value |
 | --- | --- |
@@ -137,7 +143,9 @@ Physical PDF 45. Ultralight. An attack design that carries a heavy payload for l
 
 ### Drop Ship (PL 6)
 
-Physical PDF 45–46. Ultralight. A transport designed to deploy passengers between orbit and the surface or into another ship’s hangar.
+Source: Physical PDF 45–46.
+
+Ultralight. A transport designed to deploy passengers between orbit and the surface or into another ship’s hangar.
 
 | Statistic | Value |
 | --- | --- |
@@ -180,7 +188,9 @@ Physical PDF 45–46. Ultralight. A transport designed to deploy passengers betw
 
 ### Light Freighter (PL 6)
 
-Physical PDF 46. Light. A common personal or commercial ship with more cargo capacity than a fast freighter.
+Source: Physical PDF 46.
+
+Light. A common personal or commercial ship with more cargo capacity than a fast freighter.
 
 | Statistic | Value |
 | --- | --- |
@@ -225,7 +235,9 @@ The stat block gives both 3,000 feet and 7 squares. Both figures are retained. T
 
 ### Blockade Runner (PL 7)
 
-Physical PDF 47. Mediumweight. An armored vessel with powerful engines for breaking blockades.
+Source: Physical PDF 47.
+
+Mediumweight. An armored vessel with powerful engines for breaking blockades.
 
 | Statistic | Value |
 | --- | --- |
@@ -268,7 +280,9 @@ Physical PDF 47. Mediumweight. An armored vessel with powerful engines for break
 
 ### Maintenance Tug (PL 6)
 
-Physical PDF 47–48. Heavy. A mobile shipyard for servicing ships, with hangars for smaller craft.
+Source: Physical PDF 47–48.
+
+Heavy. A mobile shipyard for servicing ships, with hangars for smaller craft.
 
 | Statistic | Value |
 | --- | --- |
@@ -311,7 +325,9 @@ Physical PDF 47–48. Heavy. A mobile shipyard for servicing ships, with hangars
 
 ### Ravager (PL 7)
 
-Physical PDF 48. Heavy. A slow, heavily armed vessel adapted from an asteroid-breaking design.
+Source: Physical PDF 48.
+
+Heavy. A slow, heavily armed vessel adapted from an asteroid-breaking design.
 
 | Statistic | Value |
 | --- | --- |
@@ -354,7 +370,9 @@ Physical PDF 48. Heavy. A slow, heavily armed vessel adapted from an asteroid-br
 
 ### Flagship (PL 7)
 
-Physical PDF 48–49. Superheavy. A fleet command ship carrying command staff and supporting fighter and bomber deployment.
+Source: Physical PDF 48–49.
+
+Superheavy. A fleet command ship carrying command staff and supporting fighter and bomber deployment.
 
 | Statistic | Value |
 | --- | --- |
@@ -399,7 +417,9 @@ The attack block calls the plasma cannons heavy. The standard design list calls 
 
 ### Fortress Ship (PL 8)
 
-Physical PDF 49. Superheavy. An interstellar carrier and mobile habitat designed to house many smaller ships.
+Source: Physical PDF 49.
+
+Superheavy. An interstellar carrier and mobile habitat designed to house many smaller ships.
 
 | Statistic | Value |
 | --- | --- |
@@ -448,7 +468,9 @@ Stations use starship rules. They are Colossal and have at most thrusters for pr
 
 ### Spacedock (PL 5)
 
-Physical PDF 49–50. Light. A small early orbital facility. It can normally berth one or two ships and has no internal hangar.
+Source: Physical PDF 49–50.
+
+Light. A small early orbital facility. It can normally berth one or two ships and has no internal hangar.
 
 | Statistic | Value |
 | --- | --- |
@@ -491,7 +513,9 @@ Physical PDF 49–50. Light. A small early orbital facility. It can normally ber
 
 ### Orbital Colony (PL 6)
 
-Physical PDF 50–51. Superheavy. A permanent orbital habitat, generally in a fixed orbit around a planet or moon.
+Source: Physical PDF 50–51.
+
+Superheavy. A permanent orbital habitat, generally in a fixed orbit around a planet or moon.
 
 | Statistic | Value |
 | --- | --- |
@@ -536,7 +560,9 @@ The attack block describes the pair of CHE missile launchers as fire-linked. The
 
 ### Military Base (PL 6)
 
-Physical PDF 51. Superheavy. A defended orbital base for staging spacecraft and personnel.
+Source: Physical PDF 51.
+
+Superheavy. A defended orbital base for staging spacecraft and personnel.
 
 | Statistic | Value |
 | --- | --- |
@@ -579,7 +605,9 @@ Physical PDF 51. Superheavy. A defended orbital base for staging spacecraft and 
 
 ### Deep Space Outpost (PL 7)
 
-Physical PDF 51. Light. A lightly crewed listening station designed for long service far from settled areas.
+Source: Physical PDF 51.
+
+Light. A lightly crewed listening station designed for long service far from settled areas.
 
 | Statistic | Value |
 | --- | --- |

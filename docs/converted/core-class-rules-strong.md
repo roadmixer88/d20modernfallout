@@ -1,10 +1,12 @@
-# Core class rules and the Strong Hero
+# Class rules and the Strong Hero
 
-Source: D20 Modern - Core Rulebook.pdf, physical pages 20–22 and printed pages 19–21. The Fast Hero begins midway down the right column of PDF page 22 and continues in [Core basic class features](core-basic-class-features.md).
+Source: D20 Modern - Core Rulebook.pdf, physical pages 20–22 and printed pages 19–21.
+
+See [other basic classes](core-basic-class-features.md) for the Fast Hero and the remaining classes.
 
 ## How to read a basic class
 
-PDF page 20, printed page 19. Read the left column from Hit Die through the first entries of Class Table, then the top of the right column for the remaining table entries and class features. The boxed glossary guidance appears before Class and Character Level.
+Source: Core PDF page 20.
 
 ### Hit Die
 
@@ -22,7 +24,7 @@ The action point entry gives the gain per level. Each class also provides a clas
 
 A class skill costs one skill point per rank and has a cap of total character level +3. A cross-class skill grants half a rank per skill point and has half the class skill cap. At first character level those caps are 4 and 2 respectively. See the multiclass rules for the interaction between current class and skills purchased through prior classes.
 
-**Printed discrepancy.** The general example on this page describes a Dedicated Hero with a base of 7 skill points, Intelligence modifier +1, and therefore 8 points per level or 32 at first level. The Dedicated class entry on PDF page 29, printed page 28, explicitly gives a base of 5. The specific entry yields 6 points per level or 24 at first level for Intelligence modifier +1. The example’s cap of 4 ranks per class skill at first level is consistent with the general cap.
+**Printed discrepancy.** The general example on Core PDF page 20 describes a Dedicated Hero with a base of 7 skill points, Intelligence modifier +1, and therefore 8 points per level or 32 at first level. The Dedicated class entry on PDF page 29, printed page 28, explicitly gives a base of 5. The specific entry yields 6 points per level or 24 at first level for Intelligence modifier +1. The example’s cap of 4 ranks per class skill at first level is consistent with the general cap.
 
 ### Starting Feats
 
@@ -45,19 +47,15 @@ The Starting Feats entry lists the feats attained at 1st level in the class. The
 
 Basic classes award a talent at each odd class level and a bonus feat at each even class level. Talents are extraordinary abilities. Check each talent or feat’s prerequisites before selection. The class bonus feats are additional to general character-level feats.
 
-> **Sidebar — What Does That Mean?** The rulebook explains unfamiliar game terminology in later chapters. The index also locates definitions and topics by name.
-
 ### Class and Character Level
 
 Class level tracks levels in one class. Character level counts all class levels together. A Strong Hero 4 has both character level 4 and Strong level 4. A Fast Hero 2 / Smart Hero 3 has character level 5, Fast level 2, and Smart level 3.
 
 ## The Strong Hero
 
-PDF pages 21–22, printed pages 20–21. The class overview, Examples subsection, game statistics, and initial class skill list occupy the right column of PDF page 21. Table 1-3 spans the page bottom. On PDF page 22 the class skill entry continues at the top left, followed by Starting Feats, Talents, Extreme Effort, and Ignore Hardness. Melee Smash and Bonus Feats appear at the top right, above the Fast Hero heading.
+Source: Core PDF pages 21–22.
 
-**Illustration caption.** Russell Whitfield, Strong Hero (PDF page 21).
-
-Strong Heroes emphasize physical strength and power in melee or in activities that reward physical force. The Examples subsection includes boxers, martial artists, soldiers, strength athletes, and physical laborers. Strength is the key ability. The entry also suggests Constitution, Dexterity, and at least one nonphysical ability.
+Strong Heroes emphasize physical strength and power in melee or in activities that reward physical force. Examples include boxers, martial artists, soldiers, strength athletes, and physical laborers. Strength is the key ability. Also consider Constitution, Dexterity, and at least one nonphysical ability.
 
 **Hit die.** 1d8 plus Constitution modifier, with 8 replacing the roll at first character level.
 
@@ -67,11 +65,11 @@ Strong Heroes emphasize physical strength and power in melee or in activities th
 
 **Starting feat.** Simple Weapons Proficiency, in addition to the two general starting feats.
 
-**Table 1-3.** The [Strong Hero progression table](../rules-pilot.md#table-1-3-the-strong-hero) preserves all ten levels. No footnote appears under the printed table.
+See [Strong Hero progression](../rules-pilot.md#table-1-3-the-strong-hero) for all ten levels.
 
 ### Talents
 
-Select one at Strong levels 1, 3, 5, 7, and 9. The first selections listed are Extreme Effort, Ignore Hardness, and Melee Smash. A hero can choose from different trees as prerequisites allow, with one selection per talent unless the talent says otherwise.
+Select one of the [Strong Hero talents](../../rules/core-pilot.json) at Strong levels 1, 3, 5, 7, and 9. The first selections listed are Extreme Effort, Ignore Hardness, and Melee Smash. A hero can choose from different trees as prerequisites allow, with one selection per talent unless the talent says otherwise.
 
 - **Extreme Effort.** Declare before a Strength check or Strength-based skill check. Spend a full-round action for +2. Improved Extreme Effort requires Extreme Effort and adds another +2 for +4 total. Advanced Extreme Effort requires both preceding talents and adds another +2 for +6 total.
 - **Ignore Hardness.** Ignore 1 point of an object’s hardness when making a melee attack to break it. Improved Ignore Hardness requires Ignore Hardness and ignores 1 additional point for 2 total. Advanced Ignore Hardness requires both preceding talents and ignores another point for 3 total.
@@ -80,5 +78,3 @@ Select one at Strong levels 1, 3, 5, 7, and 9. The first selections listed are E
 ### Bonus Feats
 
 At Strong levels 2, 4, 6, 8, and 10 select one eligible feat from Animal Affinity, Archaic Weapons Proficiency, Athletic, Blind-Fight, Brawl, Cleave, Combat Martial Arts, Combat Reflexes, Great Cleave, Improved Brawl, Improved Combat Martial Arts, Power Attack, and Weapon Focus.
-
-The [Strong Hero and its nine talent records](../../rules/core-pilot.json) model these mechanics. The source-checked progression and talents agree with the existing records.

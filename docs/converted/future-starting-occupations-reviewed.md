@@ -1,6 +1,6 @@
-# D20 Future — Starting occupations
+# Starting occupations
 
-Source: `D20 Future.pdf`, PDF pages 9–10 (printed pages 8–9). The mechanical entries below were checked against both source pages. Descriptive flavor text is omitted; this is a reviewed rules extract, not a complete transcription of the chapter.
+Source: `D20 Future.pdf`, PDF pages 9–10 (printed pages 8–9).
 
 The existing d20 Modern starting occupations are available with the GM's permission. For each occupation below, a chosen permanent class skill that is already a class skill instead grants a +1 competence bonus on checks using that skill.
 

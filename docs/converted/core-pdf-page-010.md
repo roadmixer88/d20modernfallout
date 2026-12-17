@@ -1,10 +1,10 @@
-# Core Rulebook: PDF page 10
+# Combat rounds and action points
 
-Source: D20 Modern - Core Rulebook.pdf, PDF page 10 (printed page 9). Continuation from previous page. Visually checked against page image.
+Source: D20 Modern - Core Rulebook.pdf, PDF page 10 (printed page 9).
 
-## PDF page 10 (printed page 9)
+## Attacks and damage
 
-character uses a tonfa, a successful attack deals 1d4 points of damage plus your Strength bonus.
+For example, a hit with a tonfa deals 1d4 points of damage plus your Strength bonus.
 
 Damage reduces hit points. When all of a character's hit points are gone, the character falls unconscious and is dying.
 
@@ -12,7 +12,7 @@ A critical hit (a potent result on an attack) deals double the amount of damage.
 
 Important! There are two types of attacks in the game. A ranged attack uses a weapon that attacks opponents at a distance, such as a pistol or a grenade. A melee attack uses a weapon that attacks opponents in close quarters, such as a club, knife, or your fists. Your character might have a different attack bonus for each type of attack.
 
-## THE COMBAT ROUND
+## The combat round
 
 Most of the time, game play is relaxed and casual. The GM sets the scene, and players take turns describing what their characters are doing. When the situation calls for it, the GM has the players make die rolls (skill checks or ability checks) to determine the results of their characters' actions. But when a scene involves combat or the imminent threat of combat, a structured sequence of combat rounds governs play.
 
@@ -53,10 +53,8 @@ Every character starts play with action points. Action points provide a player w
 
 In some cases (as noted in the rules), a character must spend an action point to perform a certain activity, An action point spent in this way does not provide an increase to a d20 roll.
 
-## WHAT'S NEXT?
+## Create a character
 
-If you're new to roleplaying games, you might be wondering how to proceed. After you've read over these basics to get an understanding of the game, check out the example of play on the next page. It provides some insight into how a roleplaying game session plays out. Then review the first few chapters of the book. When you're ready, use the Character Creation Summary (page 12) and a copy of the character sheet from the back of the book to create a character. When you, your GM, and the other players are ready, start playing!
-
+Follow the [character creation steps](core-introduction-reviewed.md) to build your first hero.
 
 ---
-

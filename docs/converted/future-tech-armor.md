@@ -1,8 +1,8 @@
-# Future Tech progress-level armor
+# Armor by progress level
 
 ## Table 1-5: Progress Level 6 Armor
 
-PDF page 16, printed page 15.
+Source: PDF page 16, printed page 15.
 
 | Armor | Group | Type | Equipment bonus | Nonproficient bonus | Max Dex bonus | Armor penalty | Speed (30 ft./20 ft.) | Weight (lb.) | Purchase DC | Restriction | Footnote |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -11,7 +11,7 @@ PDF page 16, printed page 15.
 
 ## Table 1-11: Progress Level 7 Armor
 
-PDF page 22, printed page 21.
+Source: PDF page 22, printed page 21.
 
 | Armor | Group | Type | Equipment bonus | Nonproficient bonus | Max Dex bonus | Armor penalty | Speed (30 ft./20 ft.) | Weight (lb.) | Purchase DC | Restriction | Footnote |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -23,7 +23,7 @@ Footnote 1 refers to the armor description under Gravity Age Psitech. PAT Series
 
 ## Table 1-15: Progress Level 8 Armor
 
-PDF page 24, printed page 23.
+Source: PDF page 24, printed page 23.
 
 | Armor | Group | Type | Equipment bonus | Nonproficient bonus | Max Dex bonus | Armor penalty | Speed (30 ft./20 ft.) | Weight (lb.) | Purchase DC | Restriction | Footnote |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ PDF page 24, printed page 23.
 
 ## Table 1-18: Progress Level 9 Armor
 
-PDF page 27, printed page 26.
+Source: PDF page 27, printed page 26.
 
 | Armor | Group | Type | Equipment bonus | Nonproficient bonus | Max Dex bonus | Armor penalty | Speed (30 ft./20 ft.) | Weight (lb.) | Purchase DC | Restriction | Footnote |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

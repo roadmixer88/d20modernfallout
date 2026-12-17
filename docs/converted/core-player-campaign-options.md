@@ -1,16 +1,20 @@
-# Core campaign player options
+# Shadow Chasers, Agents of PSI and Urban Arcana
 
-Source: *d20 Modern Core Rulebook*, Chapter Nine, PDF pages 285–328. The retained sections describe player classes and related mechanics, with campaign and eligibility limits given by each class. Page identifiers below use the physical PDF numbering.
+Source: *d20 Modern Core Rulebook*, Chapter Nine, PDF pages 285–328.
 
-> **Sidebar · Shadow Chasers PC options (PDF 287).** Shadow Slayer and Occultist can operate with limited arcane or spell-like effects. Their access to magic items is intentionally limited by the campaign.
+Check the campaign and class requirements before selecting a class.
 
-> **Sidebar · Agents of PSI PC options (PDF 300).** Heroes may select Wild Talent. The Chapter Six classes, Telepath, and Battle Mind are available. The campaign uses psionics and excludes magic.
+> **Shadow Chasers PC options (PDF 287).** Shadow Slayer and Occultist can operate with limited arcane or spell-like effects. Their access to magic items is intentionally limited by the campaign.
 
-> **Sidebar · Urban Arcana PC options (PDF 314).** Arcane and divine magic are available, including Mage and Acolyte. Shadow Slayer and Occultist can also be offered. Psionics is outside this campaign model.
+> **Agents of PSI PC options (PDF 300).** Heroes may select Wild Talent. The Chapter Six classes, Telepath, and Battle Mind are available. The campaign uses psionics and excludes magic.
+
+> **Urban Arcana PC options (PDF 314).** Arcane and divine magic are available, including Mage and Acolyte. Shadow Slayer and Occultist can also be offered. Psionics is outside this campaign model.
 
 ## Shadow Slayer
 
-PDF pages 291–293. Hit Die 1d8. Skill points per level are 3 + Intelligence modifier. Gain 6 + half the new total character level, rounded down, action points with each class level.
+Source: PDF pages 291–293.
+
+Hit Die 1d8. Skill points per level are 3 + Intelligence modifier. Gain 6 + half the new total character level, rounded down, action points with each class level.
 
 **Class skills.** balance, climb, concentration, gather-information, intimidate, jump, knowledge.current-events, knowledge.popular-culture, knowledge.streetwise, listen, profession, read-write-language.*, sense-motive, speak-language.*, spot, tumble.
 
@@ -18,7 +22,7 @@ PDF pages 291–293. Hit Die 1d8. Skill points per level are 3 + Intelligence mo
 
 ### Table 9-1 · Shadow Slayer
 
-PDF page 291 · Printed page 290.
+Source: PDF page 291 · Printed page 290.
 
 | Level | BAB | Fort | Ref | Will | Special | Defense | Reputation |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -39,7 +43,7 @@ PDF page 291 · Printed page 290.
 
 ### Shadow aura rating
 
-PDF page 292 · Printed page 291.
+Source: PDF page 292 · Printed page 291.
 
 | Source | Rating |
 | --- | --- |
@@ -50,7 +54,7 @@ PDF page 292 · Printed page 291.
 
 ### Shadow aura power and persistence
 
-PDF page 292 · Printed page 291.
+Source: PDF page 292 · Printed page 291.
 
 | Rating | Power | Persistence |
 | --- | --- | --- |
@@ -67,7 +71,7 @@ PDF page 292 · Printed page 291.
 
 ### Shadow Enemy choices
 
-PDF page 293 · Printed page 292.
+Source: PDF page 293 · Printed page 292.
 
 | Type | Example |
 | --- | --- |
@@ -88,7 +92,7 @@ PDF page 293 · Printed page 292.
 
 ### Word of Slaying
 
-PDF page 293 · Printed page 292.
+Source: PDF page 293 · Printed page 292.
 
 | Target Hit Dice | Effect | Duration |
 | --- | --- | --- |
@@ -101,7 +105,9 @@ PDF page 293 · Printed page 292.
 
 ## Occultist
 
-PDF pages 293–296. Hit Die 1d6. Skill points per level are 5 + Intelligence modifier. Gain 6 + half the new total character level, rounded down, action points with each class level.
+Source: PDF pages 293–296.
+
+Hit Die 1d6. Skill points per level are 5 + Intelligence modifier. Gain 6 + half the new total character level, rounded down, action points with each class level.
 
 **Class skills.** craft.visual-art, craft.writing, decipher-script, drive, escape-artist, forgery, investigate, knowledge.arcane-lore, knowledge.history, knowledge.theology-and-philosophy, profession, read-write-language.*, research, sleight-of-hand, speak-language.*, use-magic-device.
 
@@ -109,7 +115,7 @@ PDF pages 293–296. Hit Die 1d6. Skill points per level are 5 + Intelligence mo
 
 ### Table 9-2 · Occultist
 
-PDF page 294 · Printed page 293.
+Source: PDF page 294 · Printed page 293.
 
 | Level | BAB | Fort | Ref | Will | Special | Defense | Reputation |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -130,7 +136,7 @@ PDF page 294 · Printed page 293.
 
 ### Use Magic Device DCs
 
-PDF page 294 · Printed page 293.
+Source: PDF page 294 · Printed page 293.
 
 | Task | DC |
 | --- | --- |
@@ -146,7 +152,7 @@ Blind activation has +2 if previously activated and a mishap for failure by 10 o
 
 ### Occultist scrolls gained each level
 
-PDF page 295 · Printed page 294.
+Source: PDF page 295 · Printed page 294.
 
 | Class level | Spell 1 | Spell 2 | Spell 3 | Spell 4 | May pick | Research DC |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -168,7 +174,9 @@ PDF page 295 · Printed page 294.
 
 ## Telepath
 
-PDF pages 306–308. Hit Die 1d6. Skill points per level are 5 + Intelligence modifier. Gain 6 + half the new total character level, rounded down, action points with each class level.
+Source: PDF pages 306–308.
+
+Hit Die 1d6. Skill points per level are 5 + Intelligence modifier. Gain 6 + half the new total character level, rounded down, action points with each class level.
 
 **Class skills.** autohypnosis, bluff, concentration, diplomacy, gather-information, knowledge.behavioral-sciences, knowledge.current-events, knowledge.popular-culture, knowledge.theology-and-philosophy, profession, psicraft, read-write-language.*, sense-motive, speak-language.*.
 
@@ -176,7 +184,7 @@ PDF pages 306–308. Hit Die 1d6. Skill points per level are 5 + Intelligence mo
 
 ### Table 9-3 · Telepath
 
-PDF page 306 · Printed page 305.
+Source: PDF page 306 · Printed page 305.
 
 | Level | BAB | Fort | Ref | Will | Special | Defense | Reputation |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -195,7 +203,7 @@ PDF page 306 · Printed page 305.
 
 ### Autohypnosis DCs (Telepath and Battle Mind)
 
-PDF page 306 · Printed page 305.
+Source: PDF page 306 · Printed page 305.
 
 | Task | DC |
 | --- | --- |
@@ -210,7 +218,7 @@ Resist fear on the next action grants a new save with +4 morale on success. Memo
 
 ### Psicraft DCs
 
-PDF page 307 · Printed page 306.
+Source: PDF page 307 · Printed page 306.
 
 | Task | DC |
 | --- | --- |
@@ -223,7 +231,7 @@ These uses cannot be retried. Normally a move action.
 
 ### Telepath points per day and total discovered powers
 
-PDF page 308 · Printed page 307.
+Source: PDF page 308 · Printed page 307.
 
 | Level | Points | 0 | 1 | 2 | 3 | 4 | 5 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -240,7 +248,7 @@ PDF page 308 · Printed page 307.
 
 ### Telepath Charisma bonus points per day
 
-PDF page 308 · Printed page 307.
+Source: PDF page 308 · Printed page 307.
 
 | Charisma | Bonus |
 | --- | --- |
@@ -255,7 +263,7 @@ PDF page 308 · Printed page 307.
 
 ### Trigger Power check DCs
 
-PDF page 308 · Printed page 307.
+Source: PDF page 308 · Printed page 307.
 
 | Power level | DC |
 | --- | --- |
@@ -266,7 +274,9 @@ PDF page 308 · Printed page 307.
 
 ## Battle Mind
 
-PDF pages 308–311. Hit Die 1d8. Skill points per level are 3 + Intelligence modifier. Gain 6 + half the new total character level, rounded down, action points with each class level.
+Source: PDF pages 308–311.
+
+Hit Die 1d8. Skill points per level are 3 + Intelligence modifier. Gain 6 + half the new total character level, rounded down, action points with each class level.
 
 **Class skills.** autohypnosis, balance, climb, concentration, drive, jump, knowledge.current-events, knowledge.streetwise, profession, read-write-language.*, speak-language.*, spot, swim.
 
@@ -274,7 +284,7 @@ PDF pages 308–311. Hit Die 1d8. Skill points per level are 3 + Intelligence mo
 
 ### Table 9-4 · Battle Mind
 
-PDF page 309 · Printed page 308.
+Source: PDF page 309 · Printed page 308.
 
 | Level | BAB | Fort | Ref | Will | Special | Defense | Reputation |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -293,7 +303,7 @@ PDF page 309 · Printed page 308.
 
 ### Battle Mind points per day and total discovered powers
 
-PDF page 310 · Printed page 309.
+Source: PDF page 310 · Printed page 309.
 
 | Level | Points | 0 | 1 | 2 | 3 | 4 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -312,7 +322,9 @@ PDF page 310 · Printed page 309.
 
 ## Mage
 
-PDF pages 319–323. Hit Die 1d6. Skill points per level are 7 + Intelligence modifier. Gain 6 + half the new total character level, rounded down, action points with each class level.
+Source: PDF pages 319–323.
+
+Hit Die 1d6. Skill points per level are 7 + Intelligence modifier. Gain 6 + half the new total character level, rounded down, action points with each class level.
 
 **Class skills.** computer-use, concentration, craft.chemical, craft.pharmaceutical, craft.writing, decipher-script, investigate, knowledge.arcane-lore, knowledge.art, knowledge.current-events, knowledge.earth-and-life-sciences, knowledge.physical-sciences, knowledge.popular-culture, knowledge.technology, profession, read-write-language.*, research, speak-language.*, spellcraft.
 
@@ -320,7 +332,7 @@ PDF pages 319–323. Hit Die 1d6. Skill points per level are 7 + Intelligence mo
 
 ### Table 9-5 · Mage
 
-PDF page 319 · Printed page 318.
+Source: PDF page 319 · Printed page 318.
 
 | Level | BAB | Fort | Ref | Will | Special | Defense | Reputation |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -339,7 +351,7 @@ PDF page 319 · Printed page 318.
 
 ### Mage arcane spell failure in armor
 
-PDF page 319 · Printed page 318.
+Source: PDF page 319 · Printed page 318.
 
 | Armor type | Proficient percent | Nonproficient percent |
 | --- | --- | --- |
@@ -349,7 +361,7 @@ PDF page 319 · Printed page 318.
 
 ### Mage Spellcraft DCs
 
-PDF page 320 · Printed page 319.
+Source: PDF page 320 · Printed page 319.
 
 | Task | DC | Condition |
 | --- | --- | --- |
@@ -367,7 +379,7 @@ PDF page 320 · Printed page 319.
 
 ### Mage base spell slots per day
 
-PDF page 320 · Printed page 319.
+Source: PDF page 320 · Printed page 319.
 
 | Level | 0 | 1 | 2 | 3 | 4 | 5 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -384,7 +396,7 @@ PDF page 320 · Printed page 319.
 
 ### Mage Intelligence bonus spell slots
 
-PDF page 320 · Printed page 319.
+Source: PDF page 320 · Printed page 319.
 
 | Intelligence | 0 | 1 | 2 | 3 | 4 | 5 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -399,7 +411,7 @@ PDF page 320 · Printed page 319.
 
 ### Familiar benefits to the Mage
 
-PDF page 322 · Printed page 321.
+Source: PDF page 322 · Printed page 321.
 
 | Familiar | Special benefit |
 | --- | --- |
@@ -414,7 +426,7 @@ PDF page 322 · Printed page 321.
 
 ### Table 9-6 · Familiar Special Abilities
 
-PDF page 322 · Printed page 321.
+Source: PDF page 322 · Printed page 321.
 
 | Mage class level | Natural armor | Familiar Intelligence | Master benefits | Familiar abilities |
 | --- | --- | --- | --- | --- |
@@ -432,7 +444,9 @@ PDF page 322 · Printed page 321.
 
 ## Acolyte
 
-PDF pages 323–326. Hit Die 1d8. Skill points per level are 5 + Intelligence modifier. Gain 6 + half the new total character level, rounded down, action points with each class level.
+Source: PDF pages 323–326.
+
+Hit Die 1d8. Skill points per level are 5 + Intelligence modifier. Gain 6 + half the new total character level, rounded down, action points with each class level.
 
 **Class skills.** concentration, craft.structural, craft.visual-art, craft.writing, diplomacy, knowledge.behavioral-sciences, knowledge.earth-and-life-sciences, knowledge.theology-and-philosophy, listen, profession, read-write-language.*, sense-motive, speak-language.*, spellcraft, treat-injury.
 
@@ -440,7 +454,7 @@ PDF pages 323–326. Hit Die 1d8. Skill points per level are 5 + Intelligence mo
 
 ### Table 9-7 · Acolyte
 
-PDF page 323 · Printed page 322.
+Source: PDF page 323 · Printed page 322.
 
 | Level | BAB | Fort | Ref | Will | Special | Defense | Reputation |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -459,7 +473,7 @@ PDF page 323 · Printed page 322.
 
 ### Acolyte Spellcraft DCs
 
-PDF page 324 · Printed page 323.
+Source: PDF page 324 · Printed page 323.
 
 | Task | DC | Condition |
 | --- | --- | --- |
@@ -475,7 +489,7 @@ PDF page 324 · Printed page 323.
 
 ### Acolyte base spell slots per day
 
-PDF page 325 · Printed page 324.
+Source: PDF page 325 · Printed page 324.
 
 | Level | 0 | 1 | 2 | 3 | 4 | 5 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -492,7 +506,7 @@ PDF page 325 · Printed page 324.
 
 ### Acolyte Wisdom bonus spell slots
 
-PDF page 325 · Printed page 324.
+Source: PDF page 325 · Printed page 324.
 
 | Wisdom | 0 | 1 | 2 | 3 | 4 | 5 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -507,7 +521,7 @@ PDF page 325 · Printed page 324.
 
 ### Acolyte turning check and maximum individual HD
 
-PDF page 325 · Printed page 324.
+Source: PDF page 325 · Printed page 324.
 
 | Turning check | Acolyte level offset |
 | --- | --- |

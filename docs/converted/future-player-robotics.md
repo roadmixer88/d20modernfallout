@@ -1,6 +1,6 @@
-# Future player robotics
+# Robotics
 
-Source: *d20 Future*, physical PDF 175–192 (printed 174–191). Rules for robot heroes, player-built frames, purchasable equipment and operating a robot. Sample nonhero robots appear as purchase references.
+Source: *d20 Future*, physical PDF 175–192 (printed 174–191).
 
 ## Robot heroes
 
@@ -18,7 +18,7 @@ PL 6. Starting Charisma 5. Spot DC 10 distinguishes it from its emulated species
 
 PL 7. Starting Charisma 10. Spot DC 20 distinguishes it from its emulated species; Disguise can raise the DC. Starts with Class VII sensors. It does not inherit the emulated species’ natural armor.
 
-## Sidebar — Robot Resurrection
+## Robot Resurrection
 
 Destruction permanently drains one Charisma from the robot’s brain. At Charisma 0 the brain is lost. With at least 1 remaining, transfer it to an intact frame of the same size and type in 10 minutes with a mechanical kit and Repair. Without the kit take −4. The DC is 20 for an armature or biomorph, 30 for a biodroid, 40 for a bioreplica and 50 for liquid-state. Memories, recoverable skill and feat software, and mental upgrades carry over. Physical upgrades and the destroyed body’s accessories do not.
 
@@ -109,7 +109,7 @@ The frame includes chassis and power. Component purchase costs are separate. Bas
 
 Reshape and reattach components at the same progress level or lower. Changing shape does not grant another movement type, powers or coloration. Gain +5 natural Defense, +10 Escape Artist, fast healing 10 until destroyed, and take 50% extra fire damage. It has two natural appendage attacks per round with bludgeoning, piercing or slashing type chosen by shaping them. Damage by size Fine through Colossal is 1, 1d2, 1d3, 1d4, 1d6, 1d8, 2d6, 2d8, 4d6.
 
-## Sidebar — Asimov’s Laws of Robotics
+## Asimov’s Laws of Robotics
 
 Optional fictional directives prioritize protecting humans from harm, then obeying their orders, then self-preservation. A later overriding directive prioritizes humanity as a whole. These are setting principles for robot conduct.
 
@@ -312,7 +312,7 @@ PL 8. Purchase DC 26. Audio, olfactory, tactile and visual. Scent plus +2 on the
 
 PL 8. Purchase DC 28. Adds taste; scent, +4 on the seven sensor skills and +3 initiative. The prose in this entry calls the equipped unit Class IX. Darkvision 180 feet.
 
-## Sidebar — Programming vs. Artificial Intelligence
+## Programming vs. Artificial Intelligence
 
 PL 5 processors act within programmed conditions. PL 6 neural networks can learn and make autonomous decisions. PL 7 AI can plan, create and imitate independent behavior.
 
@@ -320,7 +320,7 @@ PL 5 processors act within programmed conditions. PL 6 neural networks can learn
 
 Program up to the creator’s ranks in the skill. Buy components and spend 12 hours, then Computer Use DC 20 + installed ranks. Installed skills become class skills. Software can survive destruction except a skill web.
 
-## Sidebar — Heroic droids with skill or feat software
+## Heroic droids with skill or feat software
 
 With GM permission, heroic robots can use software. Installing skill software removes all class-earned skills and bars future class skill points. Installing feat software removes all class-earned feats and bars future feats from level advancement.
 
@@ -477,7 +477,7 @@ Unrestricted PL 5 storage holds objects at least two size categories smaller tha
 
 PL 5, unrestricted. Fixed mounts on Diminutive or larger non-liquid frames carry a weapon through one size larger than the frame. Mount costs exclude the weapon and ammunition. Mounted and handheld weapons are separate configurations.
 
-## Sidebar — Robot Weapon Rules
+## Robot Weapon Rules
 
 In a round, choose either natural manipulators, handheld weapons, or mounted weapons. Natural manipulator attacks do not provoke. Apply normal two-weapon penalties to handheld attacks. Choose one primary mounted attack; additional mounted attacks take −5. Mounted ranged attacks provoke.
 
@@ -510,7 +510,7 @@ PL 6, Military (+3). Install with Demolitions DC 20 instead of Craft. Failure by
 | Diminutive | — | 15 |
 | Fine | — | 15 |
 
-## Sidebar — A Robot’s Total Purchase DC
+## A Robot’s Total Purchase DC
 
 Translate each separately purchased component’s DC to dollars using Table 7-16. Add the amounts and convert the total back to purchase DC. The printed worked Large biomorph totals $25,870, yielding DC 29.
 

@@ -1,10 +1,8 @@
-# Future player vehicles
+# Vehicles
 
 Source: *d20 Future*, physical PDF pages 147–152 (printed 146–151).
 
-The police cruiser, AutoMac, Hecaton, Turtledove, and gunner autocomp descriptions continue across page breaks. The vehicle statistic tables retain the printed speed pairs and cargo-size codes.
-
-### Sidebar — Vehicles and Progress Levels
+### Vehicles and Progress Levels
 
 Adjust top speed, initiative, maneuver and purchase DC when adapting a vehicle to a different era. Earlier versions have lower ratings; later versions have higher ratings. See the item progress-level purchase rules.
 

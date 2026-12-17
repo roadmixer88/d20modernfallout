@@ -1,6 +1,6 @@
-# Future player gear — Progress Levels 5 and 6
+# Gear — Progress Levels 5 and 6
 
-Source: *d20 Future*, physical PDF pages 64–72 (printed 63–71). PL 5 begins partway down page 64. PL 6 begins in the right column of page 67. Tables are placed alongside their respective equipment categories. Both columns of each page are read top-to-bottom, and entries continuing across page breaks are joined.
+Source: *d20 Future*, physical PDF pages 64–72 (printed 63–71).
 
 Weapons, armor and gear of each era remain available at later progress levels. Era-specific gadgets may apply to equipment at that era or later when their restrictions are met.
 
@@ -28,7 +28,7 @@ Weapons, armor and gear of each era remain available at later progress levels. E
 
 ¹ See the weapon description for details.
 
-The printed table labels these columns Range Increment, Rate of Fire, and Magazine. The corrected headings follow the layout of Table 3-8 and retain the printed values.
+Use burst radius, Reflex DC and range increment for these grenades, as in Table 3-8. Table 3-2 mislabels these values as range increment, rate of fire and magazine.
 
 #### Falcon .45
 
@@ -54,7 +54,7 @@ A sniper rifle with a rangefinding scope that links to Land Warrior armor, a fla
 
 A reduced-recoil, belt-fed machine gun designed for a gunner and an ammunition aide. Its accuracy and long range are represented in the weapon table.
 
-#### Sidebar — Grenades, Missiles, and Mines
+#### Grenades, Missiles, and Mines
 
 Grenade stats can model launcher ammunition after adjusting the range increment to reflect missile travel. A mine must be placed and has no range increment. The primary payload effect is shared across the three delivery methods.
 

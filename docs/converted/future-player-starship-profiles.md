@@ -1,6 +1,8 @@
-# Future starship models and class templates
+# Starship models and class templates
 
-Source: *d20 Future*, physical PDF 120–132, from Ultralight Starship Subtypes through the Katana-class example. Each model has its full profile. All weapon attacks below are ranged unless the printed line specifically says otherwise.
+Source: *d20 Future*, physical PDF 120–132.
+
+All weapon attacks are ranged unless otherwise specified.
 
 ## Ultralight subtype rules
 
@@ -8,7 +10,9 @@ Use thrusters, plus another engine at PL 6 or above, and one armor type. Allow a
 
 ### Orbital Shuttle (PL 5)
 
-Ultralight. Physical PDF 120.
+Source: Physical PDF 120.
+
+Ultralight.
 
 | Statistic | Value |
 | --- | --- |
@@ -49,7 +53,9 @@ Ultralight. Physical PDF 120.
 
 ### Courier (PL 6)
 
-Ultralight. Physical PDF 120, 121.
+Source: Physical PDF 120, 121.
+
+Ultralight.
 
 | Statistic | Value |
 | --- | --- |
@@ -90,7 +96,9 @@ Ultralight. Physical PDF 120, 121.
 
 ### Escort (PL 6)
 
-Ultralight. Physical PDF 121.
+Source: Physical PDF 121.
+
+Ultralight.
 
 | Statistic | Value |
 | --- | --- |
@@ -131,7 +139,9 @@ Ultralight. Physical PDF 121.
 
 ### Fast Freighter (PL 6)
 
-Ultralight. Physical PDF 121.
+Source: Physical PDF 121.
+
+Ultralight.
 
 | Statistic | Value |
 | --- | --- |
@@ -172,7 +182,9 @@ Ultralight. Physical PDF 121.
 
 ### Fighter (PL 6)
 
-Ultralight. Physical PDF 121, 122.
+Source: Physical PDF 121, 122.
+
+Ultralight.
 
 | Statistic | Value |
 | --- | --- |
@@ -211,13 +223,15 @@ Ultralight. Physical PDF 121, 122.
 - **Weapons** — Two fire-linked fusion beams (3,000 ft.)
 - **Grappling systems** — None
 
-## Sidebar — Ultralight Starship Wings
+## Ultralight Starship Wings
 
 Form a wing of two to four ultralights of identical subtype and design in the same 500-foot square. Treat it as one ship governed by its commander. If the commander is destroyed or grappled, choose a replacement next wing turn. Speed is the slowest member’s. Only the commander attacks, while wingmen can only aid an attack or Pilot check and each grants the commander +1 cover Defense. Treat point-defense opportunity attacks as hitting the wing; the commander allocates damage and each assigned portion is individually reduced by hardness. Grapples can target individual ships and remove them from formation.
 
 ### Launch (PL 6)
 
-Ultralight. Physical PDF 122.
+Source: Physical PDF 122.
+
+Ultralight.
 
 | Statistic | Value |
 | --- | --- |
@@ -258,7 +272,9 @@ Ultralight. Physical PDF 122.
 
 ### Scout (PL 6)
 
-Ultralight. Physical PDF 122, 123.
+Source: Physical PDF 122, 123.
+
+Ultralight.
 
 | Statistic | Value |
 | --- | --- |
@@ -299,7 +315,9 @@ Ultralight. Physical PDF 122, 123.
 
 ### Assault Fighter (PL 7)
 
-Ultralight. Physical PDF 123.
+Source: Physical PDF 123.
+
+Ultralight.
 
 | Statistic | Value |
 | --- | --- |
@@ -344,7 +362,9 @@ Thrusters plus one engine and one armor type. Allow at most one defense and one 
 
 ### Corvette (PL 6)
 
-Light. Physical PDF 123, 124.
+Source: Physical PDF 123, 124.
+
+Light.
 
 | Statistic | Value |
 | --- | --- |
@@ -385,7 +405,9 @@ Light. Physical PDF 123, 124.
 
 ### Destroyer (PL 6)
 
-Light. Physical PDF 124.
+Source: Physical PDF 124.
+
+Light.
 
 | Statistic | Value |
 | --- | --- |
@@ -428,7 +450,9 @@ Light. Physical PDF 124.
 
 ### Frigate (PL 6)
 
-Light. Physical PDF 124, 125.
+Source: Physical PDF 124, 125.
+
+Light.
 
 | Statistic | Value |
 | --- | --- |
@@ -469,7 +493,9 @@ Light. Physical PDF 124, 125.
 
 ### Hauler (PL 6)
 
-Light. Physical PDF 125.
+Source: Physical PDF 125.
+
+Light.
 
 | Statistic | Value |
 | --- | --- |
@@ -514,7 +540,9 @@ Thrusters plus one engine and one armor type. Allow at most one defense and one 
 
 ### Bulk Freighter (PL 6)
 
-Mediumweight. Physical PDF 125, 126.
+Source: Physical PDF 125, 126.
+
+Mediumweight.
 
 | Statistic | Value |
 | --- | --- |
@@ -555,7 +583,9 @@ Mediumweight. Physical PDF 125, 126.
 
 ### Clipper (PL 6)
 
-Mediumweight. Physical PDF 126.
+Source: Physical PDF 126.
+
+Mediumweight.
 
 | Statistic | Value |
 | --- | --- |
@@ -596,7 +626,9 @@ Mediumweight. Physical PDF 126.
 
 ### Cruiser (PL 6)
 
-Mediumweight. Physical PDF 126.
+Source: Physical PDF 126.
+
+Mediumweight.
 
 | Statistic | Value |
 | --- | --- |
@@ -639,7 +671,9 @@ Mediumweight. Physical PDF 126.
 
 ### Strike Cruiser (PL 7)
 
-Mediumweight. Physical PDF 126, 127.
+Source: Physical PDF 126, 127.
+
+Mediumweight.
 
 | Statistic | Value |
 | --- | --- |
@@ -684,7 +718,9 @@ Thrusters plus one engine and one armor type. Allow at most one defense and one 
 
 ### Battleship (PL 6)
 
-Heavy. Physical PDF 127.
+Source: Physical PDF 127.
+
+Heavy.
 
 | Statistic | Value |
 | --- | --- |
@@ -727,7 +763,9 @@ Heavy. Physical PDF 127.
 
 ### Fleet Carrier (PL 6)
 
-Heavy. Physical PDF 127, 128.
+Source: Physical PDF 127, 128.
+
+Heavy.
 
 | Statistic | Value |
 | --- | --- |
@@ -770,7 +808,9 @@ Holds 16 fighters or assault fighters outside ordinary cargo capacity. Pilots us
 
 ### Heavy Transport (PL 6)
 
-Heavy. Physical PDF 128.
+Source: Physical PDF 128.
+
+Heavy.
 
 | Statistic | Value |
 | --- | --- |
@@ -813,7 +853,9 @@ Heavy. Physical PDF 128.
 
 ### Tanker (PL 6)
 
-Heavy. Physical PDF 128.
+Source: Physical PDF 128.
+
+Heavy.
 
 | Statistic | Value |
 | --- | --- |
@@ -854,7 +896,9 @@ Heavy. Physical PDF 128.
 
 ### Battle Cruiser (PL 7)
 
-Heavy. Physical PDF 128, 129.
+Source: Physical PDF 128, 129.
+
+Heavy.
 
 | Statistic | Value |
 | --- | --- |
@@ -897,7 +941,9 @@ Heavy. Physical PDF 128, 129.
 
 ### Liner (PL 7)
 
-Heavy. Physical PDF 129.
+Source: Physical PDF 129.
+
+Heavy.
 
 | Statistic | Value |
 | --- | --- |
@@ -942,7 +988,9 @@ Thrusters plus up to two other engines and one armor type. Allow at most one def
 
 ### Colony Ship (PL 7)
 
-Superheavy. Physical PDF 129, 130.
+Source: Physical PDF 129, 130.
+
+Superheavy.
 
 | Statistic | Value |
 | --- | --- |
@@ -983,7 +1031,9 @@ Superheavy. Physical PDF 129, 130.
 
 ### Dreadnought (PL 7)
 
-Superheavy. Physical PDF 130.
+Source: Physical PDF 130.
+
+Superheavy.
 
 | Statistic | Value |
 | --- | --- |
@@ -1026,7 +1076,9 @@ Fighting space is 6×6 squares.
 
 ### Star Carrier (PL 7)
 
-Superheavy. Physical PDF 130, 131.
+Source: Physical PDF 130, 131.
+
+Superheavy.
 
 | Statistic | Value |
 | --- | --- |
@@ -1069,7 +1121,9 @@ Fighting space is 6×6 squares. Holds 72 fighters or assault fighters outside or
 
 ### Star Freighter (PL 7)
 
-Superheavy. Physical PDF 131.
+Source: Physical PDF 131.
+
+Superheavy.
 
 | Statistic | Value |
 | --- | --- |
@@ -1114,7 +1168,9 @@ PL 7. Applies to a PL 6 light ship. Install induction engine and thrusters (+1,0
 
 ### Lightning-Class Frigate (PL 7)
 
-Light. Physical PDF 131, 132.
+Source: Physical PDF 131, 132.
+
+Light.
 
 | Statistic | Value |
 | --- | --- |
@@ -1159,7 +1215,9 @@ PL 8. Applies to ultralight fighter or assault fighter. Add 1d20 Hit Dice. Insta
 
 ### Katana-Class Assault Fighter (PL 8)
 
-Ultralight. Physical PDF 132.
+Source: Physical PDF 132.
+
+Ultralight.
 
 | Statistic | Value |
 | --- | --- |

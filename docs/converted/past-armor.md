@@ -1,8 +1,8 @@
-# D20 Past armor
+# Historical armor
 
 ## Table 2-11: Armor
 
-PDF page 28, printed page 27.
+Source: PDF page 28, printed page 27.
 
 | Armor | Category | Type | Equipment bonus | Nonproficient bonus | Max Dex bonus | Armor penalty | Speed (base 30 ft.) | Weight (lb.) | Purchase DC | Restriction | Year |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
-# Apocalypse equipment and travel
+# Equipment and travel
 
-Source: *d20 Apocalypse*, physical PDF 24–39, New Equipment through Mounted Combat. PDF and printed page numbers match.
+Source: *d20 Apocalypse*, physical PDF 24–39, New Equipment through Mounted Combat.
 
 ### Table 2-7 — Food
 
@@ -109,7 +109,7 @@ Treat as a moderately radioactive source that affects creatures within 5 feet if
 | Enhanced sports pads | Medium | Impromptu | 5 | 3 | 2 | -5 | 20 | 15 | 8 |
 | Improvised shield | Shield | Impromptu | 2 | 1 | — | -1 | — | 7 | 3 |
 
-The printed headers are offset; bonus columns follow the row values and the standard armor table sequence.
+Use the standard armor bonus order shown here. The original table misaligns its headings.
 
 ## Fire resistant suit
 
@@ -281,7 +281,7 @@ Use mechanical or electrical parts appropriate to the task. Have at least enough
 | Craft | Complex | 35 | 10 |
 | Craft | Advanced | 50 | 20 |
 
-## Sidebar — Why Use Parts?
+## Why Use Parts?
 
 Generic mechanical and electrical parts abstract salvage and repair supplies, making parts interchangeable within each category.
 
@@ -400,7 +400,7 @@ Use Jump DC by distance, modified by fastest vehicle’s speed and relative dire
 
 Move at up to half speed on top of a moving vehicle. Each move or attack action requires Balance DC 10 with the speed modifier. Failure allows Reflex DC 15 with the same modifier. A successful save leaves you prone holding the vehicle and dropping held items. On failure you fall.
 
-## Sidebar — New Stunt: Shake Off
+## New Stunt: Shake Off
 
 Drive DC 15. Reduce speed by one category; exterior riders roll Balance DC 20 or fall. Failure turns the vehicle 45 degrees and requires Drive DC 15 to regain control.
 
@@ -450,7 +450,7 @@ Double normal speed-category check and roll modifiers. Drivers take an additiona
 
 One travel day is eight hours. Multiply applicable travel rate by the terrain factor. Use highway condition to determine effective route type.
 
-## Sidebar — Only 30 Miles per Hour?
+## Only 30 Miles per Hour?
 
 Long-haul rates account for cautious travel past unexpected damage and abandoned obstacles. Over short stretches a vehicle can travel more quickly.
 
@@ -497,7 +497,7 @@ Clear roads have normal rates. Minor damage imposes −2 Drive. Major damage als
 
 Increase damage by one step in a damage zone, two in a destruction zone and three in a devastation zone.
 
-## Sidebar — Road Realities
+## Road Realities
 
 Major obstacles, settlements and encounters can reduce travel distances beyond the normal road damage rates.
 

@@ -1,14 +1,14 @@
-# Core player options from Friends and Foes
+# Energy drain, creature traits and transformations
 
-Source: Core PDF pages 227–231, 248–252, 264–265 and 269. This extract covers rules applied to player characters. Page numbers are physical.
+Source: *d20 Modern Core Rulebook*, PDF pages 227–231, 248–252, 264–265 and 269.
 
 ## Energy drain on a character
 
-Read the Energy Drain paragraph at the bottom-right of PDF 227 into the upper-left of PDF 228. Per negative level, apply −1 on skill checks, ability checks, attacks, and saves, and reduce effective level or Hit Dice by one for calculations. Spellcasters lose access to one player-chosen spell at the highest castable level. After 24 hours, make a separate Fortitude save against the originating effect for each remaining negative level. Success removes it. Failure removes it and lowers actual level by one. Losing every level or Hit Die is fatal.
+Per negative level, apply −1 on skill checks, ability checks, attacks, and saves, and reduce effective level or Hit Dice by one for calculations. Spellcasters lose access to one player-chosen spell at the highest castable level. After 24 hours, make a separate Fortitude save against the originating effect for each remaining negative level. Success removes it. Failure removes it and lowers actual level by one. Losing every level or Hit Die is fatal.
 
 ## Moreau characters
 
-PDF 248 introduces covert, moderate and overt forms in the left column. The player-character considerations continue in the right, then Tables 8-24 and 8-25 follow. With GM permission, use the species modifiers below. Moreaus get four fewer first-level skill points, one fewer at subsequent levels, and one starting bonus feat instead of the human two. The general descriptions grant low-light vision to covert and moderate forms. Overt Dolphin and Rat examples also list it. Initial animal attitudes are at most unfriendly, and checks to improve them take −4. Moderate forms take −10 to Disguise checks to pass as human in the described clothing and shadows. Overt forms take −20 under the described bulky-clothing and very dark conditions.
+Moreaus can be covert, moderate or overt. With GM permission, use the species modifiers below. Moreaus get four fewer first-level skill points, one fewer at subsequent levels, and one starting bonus feat instead of the human two. The general descriptions grant low-light vision to covert and moderate forms. Overt Dolphin and Rat examples also list it. Initial animal attitudes are at most unfriendly, and checks to improve them take −4. Moderate forms take −10 to Disguise checks to pass as human in the described clothing and shadows. Overt forms take −20 under the described bulky-clothing and very dark conditions.
 
 | Species | Degree | Str | Dex | Con | Int | Wis | Cha |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -72,9 +72,9 @@ Printed footnotes give physical adjustments of −1, −2, and −3 at the three
 
 ## Lycanthropy as an Affliction
 
-PDF 265 is a boxed player-facing section. Read the left column for onset and cure, then the right column for **Control Shape**. The first onset is the first night of the next full moon. The character changes involuntarily, remains in animal form until dawn, and forgets the incident. Afterward check at full-moon moonrise and at each quarter of maximum HP lost in combat.
+The first onset is the first night of the next full moon. The character changes involuntarily, remains in animal form until dawn, and forgets the incident. Afterward check at full-moon moonrise and at each quarter of maximum HP lost in combat.
 
-The game cure rules allow one qualifying Fortitude DC 20 attempt within one hour of the inflicting attack, or remove curse or break enchantment during the full moon followed by a Will DC 20 save. See the boxed source for the qualifying circumstances and secondary effects.
+The game cure rules allow one qualifying Fortitude DC 20 attempt within one hour of the inflicting attack, or remove curse or break enchantment during the full moon followed by a Will DC 20 save. See Core PDF page 265 for the qualifying circumstances and secondary effects.
 
 A character aware of the condition can learn trained-only Control Shape (Wisdom) as a class skill. Taking 10 is allowed and taking 20 is barred. After an involuntary transformation and return, a DC 15 Wisdom check identifies the affliction. A failed attempt to resume humanoid form delays return until dawn. A voluntary animal or hybrid transformation changes the two strongest allegiances to chaos and evil permanently.
 
@@ -94,7 +94,7 @@ The Special paragraph says a voluntary change attempt is a standard action. The 
 
 ## Researching creatures
 
-The hero’s **Researching Creatures** procedure begins at the bottom left of PDF 269 and continues into the right column before the table. Roll 1d4 hours, plus 1d4 if the creature is unique or has traits unlike others of its species.
+Roll 1d4 hours, plus 1d4 if the creature is unique or has traits unlike others of its species.
 
 | Information revealed | Research DC |
 | --- | ---: |
@@ -133,7 +133,11 @@ Table 8-20 on PDF 231 provides base skill points by class for nonhuman PCs. Add 
 | Telepath | 4 |
 | Battle Mind | 2 |
 
-PDF 227–229 define senses granted by some Moreau entries. Blindsight functions within the stated range despite invisibility and darkness and usually does not require Spot or Listen to notice creatures. Low-light vision doubles normal sight distance in poor light and preserves color. Scent starts at 30 feet, 60 upwind, and 15 downwind. Strong and overpowering smells extend these ranges. A move or attack action gives direction, and scent pinpoints within 5 feet. Tracking uses Wisdom, normally DC 10 for a fresh trail and +2 per hour.
+### Moreau senses
+
+Source: PDF pages 227–229.
+
+Some Moreau characters gain special senses. Blindsight functions within the stated range despite invisibility and darkness and usually does not require Spot or Listen to notice creatures. Low-light vision doubles normal sight distance in poor light and preserves color. Scent starts at 30 feet, 60 upwind, and 15 downwind. Strong and overpowering smells extend these ranges. A move or attack action gives direction, and scent pinpoints within 5 feet. Tracking uses Wisdom, normally DC 10 for a fresh trail and +2 per hour.
 
 ## Hero defenses against special attacks
 
@@ -143,7 +147,7 @@ The default negative-level Fortitude DC is 10 + half source Hit Dice + source Ch
 
 ## Acquired werewolf template
 
-The template begins below the preceding entry in the left column of PDF 264 and continues up the right column through the PC feature and allegiance rules. The bonus feats line resumes below the player-facing box on PDF 265. A qualifying bite exposes a humanoid to the curse, with Fortitude DC 15 to resist. Add 2d8 Hit Dice, +1 BAB, +3 Fortitude and Reflex, +4 Constitution, +2 Wisdom, +1 Hide, +2 Move Silently, +3 Spot, +5 Listen, Iron Will and Weapon Finesse (bite).
+A qualifying bite exposes a humanoid to the curse, with Fortitude DC 15 to resist. Add 2d8 Hit Dice, +1 BAB, +3 Fortitude and Reflex, +4 Constitution, +2 Wisdom, +1 Hide, +2 Move Silently, +3 Spot, +5 Listen, Iron Will and Weapon Finesse (bite).
 
 Wolf and hybrid forms add Str +2, Dex +4 and +2 nonstacking natural armor. Use speed 50 ft., a 1d6 + Strength bite, darkvision 60 ft., scent, DR 15/silver (also bypassed by +1 or better magic), and +4 Survival to track by scent. Wolf form can attempt a free trip after a successful bite without another touch attack. Wolf empathy gives +4 species to Diplomacy when influencing wolves in any form. The ordinary transformation entry gives a move action and healing as a day of rest. Afflicted heroes use the Control Shape rules to manage transformations.
 

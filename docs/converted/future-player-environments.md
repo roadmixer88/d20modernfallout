@@ -1,12 +1,12 @@
-# Future player environments
+# Environments
 
-Source: *d20 Future*, physical PDF pages 81–86 (printed 80–85). Radiation Sickness continues from 81 onto 82. Read the left-column high-gravity continuation on 83 before the right-column falling and long-term effects. Vacuum crosses from the right column on 84 into the left column on 85. Star Systems starts in the right column on 85 and continues onto 86.
+Source: *d20 Future*, physical PDF pages 81–86 (printed 80–85).
 
 ## Radiation Sickness
 
 Use the Core disease procedure. Distinguish time spent in an irradiated area from exposure to a particular radioactive source. Add time exposed within a 24-hour period and round up to the next time column. Four exposures of three rounds total 12 rounds and use the 10-minute column. Use the resulting degree to look up the Fortitude DC, incubation, and Constitution damage.
 
-The Future tables below preserve their printed values. Apply the [Core web enhancement’s radiation rules](core-player-web-enhancement-radiation.md) where their overlapping entries differ. Future also gives an incubation schedule and a moderately radioactive source row, which the [Future Tech Core Containment sidebar](future-tech-player-starship-design.md) uses for a breached core.
+Apply the [Core web enhancement’s radiation rules](core-player-web-enhancement-radiation.md) where their overlapping entries differ. Future also gives an incubation schedule and a moderately radioactive source row, which the [Future Tech Core Containment rules](future-tech-player-starship-design.md#core-containment) uses for a breached core.
 
 ### Table 4-1 — Radiation Exposure
 
@@ -57,7 +57,7 @@ In gravity above 1.0 g, reduce every movement mode by 5 feet to a minimum of 0. 
 
 Attack rolls take −2 for characters who are not native to high gravity. Falling damage is 1d8 per 10 feet. After at least 120 hours in high gravity, returning to normal gravity deals 1d6 temporary Dexterity damage.
 
-## Sidebar — Weight vs. Mass
+## Weight vs. Mass
 
 A weightless object keeps its mass and momentum. A moving object can still cause crushing damage if it pins someone against a solid surface. Apply the zero-gravity +20 circumstance bonus to Strength checks for lifting or moving an object. Use the normal Strength check when stopping one already moving.
 
@@ -147,7 +147,7 @@ Classes F, G and K are likeliest to have naturally hospitable planets, while O, 
 | Non-main | Brown dwarf | — | lightly irradiated | 1d4+1 |
 | Non-main | Red supergiant | — | highly irradiated | 1d4−1 |
 
-¹ Use Table 4-1 to determine the exposure degree. Star colors and planet dice are preserved as game source values.
+¹ Use Table 4-1 to determine the exposure degree.
 
 ## Stellar Hazards
 

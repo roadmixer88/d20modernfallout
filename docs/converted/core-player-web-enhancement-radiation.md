@@ -1,6 +1,6 @@
-# Player radiation rules from Even More Modern
+# Radiation exposure and sickness
 
-Source: the *Even More Modern* web enhancement appended to the Core PDF, physical pages 395–396, enhancement pages 8–9. The radiation text starts below the spells in the right column of page 395, then continues in the left column of page 396. The two tables precede the repeat-exposure rule. Use these as tabletop mechanics.
+Source: the *Even More Modern* web enhancement appended to the Core PDF, physical pages 395–396, enhancement pages 8–9.
 
 Radiation sickness uses the Core disease rules. Separate an irradiated area from a radioactive source. Add the time exposed during one 24-hour period and round up to the next time column. The printed example totals 12 rounds and uses the 10-minute column because 12 rounds is more than one minute.
 

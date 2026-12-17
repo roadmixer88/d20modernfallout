@@ -1,6 +1,6 @@
-# Fallout character sheet reference
+# Character sheet reference
 
-Source: *Fallout d20 Rules*, physical PDF pages 92–93. The front groups character identity above the combat and skill values. Gear, feats, talents and notes continue on the reverse.
+Source: *Fallout d20 Rules*, physical PDF pages 92–93.
 
 | Group | Fields shown |
 | --- | --- |
@@ -14,8 +14,8 @@ Source: *Fallout d20 Rules*, physical PDF pages 92–93. The front groups charac
 | Armor | Two entries for type, equipment bonus, proficiency, armor penalty, weight, speed, size, maximum Dexterity, DR and special properties |
 | Skills | Class-skill checkboxes, key ability, rank caps, ranks, modifier components, and space for specialties and languages |
 | Campaign and advancement | Campaign and XP |
-| Gear | Item and weight columns with total carried weight |
+| Gear | Items, individual weights and total carried weight |
 | Feats and talents | Feats, talents and special abilities |
-| Notes | Unlabeled writing area on reverse |
+| Notes | Additional character details |
 
-The skills column includes **Barter** with Charisma as its key ability. At the foot of the front, a solid square identifies a trained-only skill and an asterisk indicates the armor penalty applies when present. The armor blocks show **DR** separately from the equipment bonus. The sheet provides a short Defense breakdown. Use the Core and Fallout rules and their adjudication entries for questions about how those inputs interact.
+**Barter** uses Charisma. A solid square marks a trained-only skill. An asterisk marks a skill affected by armor penalties. Record damage reduction (DR) separately from the equipment bonus to Defense.

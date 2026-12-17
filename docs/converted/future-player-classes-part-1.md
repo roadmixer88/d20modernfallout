@@ -1,18 +1,16 @@
-# Future advanced classes, Ambassador through Explorer
+# Ambassador through Explorer
 
-Source: *D20 Future*, physical PDF 17–26 (printed 16–25). These five advanced class entries use the human skill point rate first and an alternate rate for nonhumans. They award action points equal to 6 + half total character level, rounded down, each time the character gains a level in the class. The entry order ends before Field Officer on PDF 26.
+Source: *D20 Future*, physical PDF 17–26 (printed 16–25).
 
-## Reading order and sidebar
+Each time you gain a level in one of these classes, gain 6 action points plus half your total character level, rounded down. Use the first skill point rate for humans and the alternate rate for nonhumans.
 
-On PDF 17 the Ambassador begins below Alexandra’s illustration and continues in the right column, with Table 1-2 across the foot. PDF 18 opens with Table 1-3 across both columns. Information Access crosses from the bottom of the left column to the top right. Dogfighter begins near the end of PDF 18 and concludes near the top of PDF 20, before Dreadnought. The Dreadnought’s bonus feat list crosses from PDF 21’s lower left to its top right. Engineer begins below Heavy Artillery on PDF 21. Improve Kit’s deluxe mechanical entry continues beneath Brandon’s illustration on PDF 22. PDF 23 puts Superior Repair on the left and continues Reconfigure Weapon on the right. PDF 24 concludes Engineer before Explorer and its illustration. PDF 25 begins with Explorer’s progression and ends with its lore table. Extra Step and Evasion conclude at the top of PDF 26.
+> **Dogfighters and starships.** Check with the GM before choosing Dogfighter. This class requires a campaign with [starship combat](future-player-starship-combat.md) (*d20 Future*, pp. 19 and 109–120).
 
-> **Sidebar · Dogfighters and Starships (PDF 19).** This class requires a campaign with starships and starship battles. Consult the GM before choosing it. Its ship rules refer to Chapter Seven.
-
-Asterisks in the bonus feat lists indicate entries introduced in the Future chapter. The progression and ancillary tables below have no separate numbered footnotes.
+Asterisks in the bonus feat lists indicate entries introduced in the Future chapter.
 
 ## Ambassador
 
-A representative whose diplomatic privileges apply where the represented polity or faction is recognized. The source suggests Charismatic Hero as the fastest path. Alexandra is the illustrated Ambassador.
+A representative whose diplomatic privileges apply where the represented polity or faction is recognized. Charismatic Hero is the fastest suggested path.
 
 **Requirements.** Diplomacy 6 ranks, Knowledge (civics) 6 ranks, Knowledge (theology and philosophy) 6 ranks, Charismatic talents Charm and Favor, and primary allegiance to the represented faction, nation, world, or empire.
 
@@ -20,7 +18,7 @@ A representative whose diplomatic privileges apply where the represented polity 
 
 ### Table 1-2: The Ambassador
 
-PDF 17, printed 16. Base Attack Bonus shown as printed.
+Source: PDF 17, printed 16.
 
 | Level | Base attack | Fort | Ref | Will | Special | Defense | Reputation |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
@@ -61,7 +59,7 @@ PDF 17, printed 16. Base Attack Bonus shown as printed.
 
 ## Dogfighter
 
-A starship pilot specializing in space combat. Fast Hero is the suggested path. Adam is the illustrated Dogfighter.
+A starship pilot specializing in space combat. Fast Hero is the suggested path.
 
 **Requirements.** Pilot 6 ranks, Starship Operation (ultralight), and base Reflex save +2.
 
@@ -69,7 +67,7 @@ A starship pilot specializing in space combat. Fast Hero is the suggested path. 
 
 ### Table 1-4: The Dogfighter
 
-PDF 19, printed 18. Base Attack Bonus shown as printed.
+Source: PDF 19, printed 18.
 
 | Level | Base attack | Fort | Ref | Will | Special | Defense | Reputation |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
@@ -94,11 +92,9 @@ PDF 19, printed 18. Base Attack Bonus shown as printed.
 
 **Keep It Together (level 8).** Pilot a ship at negative HP. It may take one move or attack action each round, cannot be repaired, and loses 1 HP each round until it reaches its destruction threshold. Everyone aboard is shaken.
 
-
-
 ## Dreadnought
 
-A resilient close-combat specialist who can stand against forced movement. Tough Hero is the suggested path. Stephanie is the illustrated Dreadnought.
+A resilient close-combat specialist who can stand against forced movement. Tough Hero is the suggested path.
 
 **Requirements.** Intimidate 6 ranks, Improved Damage Threshold, and any two Tough Hero talents.
 
@@ -106,7 +102,7 @@ A resilient close-combat specialist who can stand against forced movement. Tough
 
 ### Table 1-5: The Dreadnought
 
-PDF 20, printed 19. Base Attack Bonus shown as printed.
+Source: PDF 20, printed 19.
 
 | Level | Base attack | Fort | Ref | Will | Special | Defense | Reputation |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
@@ -139,11 +135,9 @@ PDF 20, printed 19. Base Attack Bonus shown as printed.
 
 **Heavy Artillery (level 8).** Treat weapons as one size smaller for one-handed use and light-weapon classification.
 
-
-
 ## Engineer
 
-A field technician who builds, repairs, modifies and disables equipment. Smart Hero is the suggested path. Brandon is the illustrated Engineer.
+A field technician who builds, repairs, modifies and disables equipment. Smart Hero is the suggested path.
 
 **Requirements.** Computer Use 6 ranks, Craft (electrical as printed) 6, Craft (mechanical) 6, Knowledge (technology) 6, and Repair 6.
 
@@ -151,7 +145,7 @@ A field technician who builds, repairs, modifies and disables equipment. Smart H
 
 ### Table 1-6: The Engineer
 
-PDF 22, printed 21. Base Attack Bonus shown as printed.
+Source: PDF 22, printed 21.
 
 | Level | Base attack | Fort | Ref | Will | Special | Defense | Reputation |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
@@ -212,7 +206,7 @@ PDF 22, printed 21. Base Attack Bonus shown as printed.
 
 ## Explorer
 
-A scout and investigator mapping uncharted places or learning about lost cultures. Dedicated Hero is the suggested path. Lily is the illustrated Explorer.
+A scout and investigator mapping uncharted places or learning about lost cultures. Dedicated Hero is the suggested path.
 
 **Requirements.** Knowledge (earth and life sciences) 6 ranks, one of Knowledge (history), Knowledge (physical sciences), or Knowledge (theology and philosophy) 4 ranks, Search 4 ranks, Survival 6 ranks, and the Dedicated Hero talent Aware.
 
@@ -220,7 +214,7 @@ A scout and investigator mapping uncharted places or learning about lost culture
 
 ### Table 1-9: The Explorer
 
-PDF 25, printed 24. Base Attack Bonus shown as printed.
+Source: PDF 25, printed 24.
 
 | Level | Base attack | Fort | Ref | Will | Special | Defense | Reputation |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |

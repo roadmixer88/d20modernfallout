@@ -1,6 +1,8 @@
-# Future starship combat
+# Starship combat
 
-Source: *d20 Future*, physical PDF 109–120 (printed 108–119), through the general Starship Statistics rules. Character crew options continue in the separate Heroes in Starships section.
+Source: *d20 Future*, physical PDF 109–120 (printed 108–119).
+
+For [crew roles](future-player-starship-systems.md), choose duties that suit each hero’s skills.
 
 ## Fighting space and ship types
 
@@ -58,7 +60,7 @@ Baseline crews are trained. Crew skill, pilot Dexterity/class Defense, gunner at
 
 Subtract ship hardness from damage to a minimum of zero, then deduct damage from current hit points. Armor grants hardness instead of Defense. Confirm critical threats with another attack roll at the same modifiers. Multiply damage with modifiers as in character combat. Extra damage dice, including Engineer upgrades, are not multiplied.
 
-## Sidebar — Optional Critical Hit Results
+## Optional Critical Hit Results
 
 On a confirmed critical, roll d100 and consult Table 7-4 if adopting this variant. A normal critical uses its ordinary multiplier. A severe critical instead uses ×10 and shakes the crew for one round.
 
@@ -105,7 +107,7 @@ Below zero HP the ship is immobile and helpless, cannot act or be repaired, and 
 | Heavy | -80 |
 | Superheavy | -100 |
 
-## Sidebar — Starship Condition Summary
+## Starship Condition Summary
 
 Apply compatible conditions together. When incompatible, use the more severe. Blinded ship sensors grant targets total concealment (50% miss). Dazed prevents ship, crew and passenger actions, usually for one round, with no Defense penalty. Flat-footed removes pilot Dexterity from Defense.
 
@@ -168,7 +170,7 @@ Move up to tactical speed per move action. A ship may take a 500-foot shift if i
 
 ## Ranged attacks, aid, defense and objects
 
-An attack action fires one or more weapons at targets in range and line of sight. Assign later weapons after seeing earlier results. A target adjacent to an ally imposes −4. Ranged attacks themselves do not provoke. Cover and concealment follow Core's rules (sidebar).
+An attack action fires one or more weapons at targets in range and line of sight. Assign later weapons after seeing earlier results. A target adjacent to an ally imposes −4. Ranged attacks themselves do not provoke. Cover and concealment follow Core's rules.
 
 Aid another requires an attack against Defense 10 within weapon range. On success the ally gets a +2 circumstance bonus to attack rolls or Defense against the opponent for their next turn. Total defense spends the ship’s attack and grants +4 dodge Defense for one round. Fighting defensively grants +2 dodge Defense for the round at −4 attacks. Bluff feints and sensor or comm actions follow the expanded skills. Colossal space objects occupy 2×2 squares, others one.
 
@@ -215,7 +217,7 @@ Surge forward as a full-round action with afterburners for up to four times tact
 
 Free actions include turning and short communications. Facing has no effect on firing. Delay and ready follow Core.
 
-## Sidebar — Moving on a Grid
+## Moving on a Grid
 
 Use one-inch physical squares to represent 500 feet. Move through allied, nonopposing and unresisting enemy ships safely. Moving through a resisting enemy’s space can provoke installed point defense. Moving through a hazard requires a Pilot check.
 

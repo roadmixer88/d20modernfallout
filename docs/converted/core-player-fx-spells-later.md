@@ -1,10 +1,14 @@
-# Core FX spells · Lesser Restoration through Zone of Truth
+# Spells from Lesser Restoration through Zone of Truth
 
-Source: *d20 Modern Core Rulebook*, physical PDF pages 351–361. The first entry here starts after the Knock continuation. The final entry ends immediately before Psionics. Close range is 25 feet + 5 per two caster levels. Medium is 100 feet + 10 per caster level. Long is 400 feet + 40 per caster level.
+Source: *d20 Modern Core Rulebook*, physical PDF pages 351–361.
+
+Close range is 25 feet + 5 per two caster levels. Medium is 100 feet + 10 per caster level. Long is 400 feet + 40 per caster level.
 
 ## Lesser Restoration
 
-PDF 351. Conjuration (Healing). Acolyte 2. Components V, S. 3 rounds. Range touch.
+Source: PDF 351.
+
+Conjuration (Healing). Acolyte 2. Components V, S. 3 rounds. Range touch.
 
 **Target or area.** Creature touched. **Duration.** Instantaneous. **Save.** Will negates (harmless). **Spell resistance.** Yes (harmless).
 
@@ -12,7 +16,9 @@ Remove magical reduction to one ability score or cure 1d4 temporary damage to on
 
 ## Levitate
 
-PDF 351. Transmutation. Mage 2. Components V, S, F. Attack action. Range personal or close.
+Source: PDF 351.
+
+Transmutation. Mage 2. Components V, S, F. Attack action. Range personal or close.
 
 **Target or area.** Self, willing creature, or unattended or willing-held object, up to 100 lb. per level. **Duration.** 1 round per level (dismissible). **Save.** None. **Spell resistance.** No.
 
@@ -20,7 +26,9 @@ Move the subject vertically up to 20 feet per round as a move-equivalent action.
 
 ## Light
 
-PDF 351. Evocation [Light]. Acolyte 0, Mage 0. Components V, M/DF. Attack action. Range touch.
+Source: PDF 351.
+
+Evocation [Light]. Acolyte 0, Mage 0. Components V, M/DF. Attack action. Range touch.
 
 **Target or area.** Object touched. **Duration.** 10 minutes per level (dismissible). **Save.** None. **Spell resistance.** No.
 
@@ -28,7 +36,9 @@ The touched site or item sheds torchlight in a 20-foot radius. Magical darkness 
 
 ## Lightning Bolt
 
-PDF 351. Evocation [Electricity]. Mage 3. Components V, S, M. Attack action. Range 100 ft. + 10 ft. per level or 50 ft. + 5 ft. per level.
+Source: PDF 351.
+
+Evocation [Electricity]. Mage 3. Components V, S, M. Attack action. Range 100 ft. + 10 ft. per level or 50 ft. + 5 ft. per level.
 
 **Target or area.** Longer option is 5 feet wide, shorter option 10 feet wide. **Duration.** Instantaneous. **Save.** Reflex half. **Spell resistance.** Yes.
 
@@ -36,7 +46,9 @@ Deal electricity damage of 1d6 per caster level, capped at 10d6. Damage can igni
 
 ## Locate Object
 
-PDF 351. Divination. Acolyte 3. Components V, S, DF. Attack action. Range long.
+Source: PDF 351.
+
+Divination. Acolyte 3. Components V, S, DF. Attack action. Range long.
 
 **Target or area.** Circle centered on caster within long range. **Duration.** 1 minute per level. **Save.** None. **Spell resistance.** No.
 
@@ -44,7 +56,9 @@ Sense direction to the nearest instance of a type, or to a correctly visualized 
 
 ## Mage Armor
 
-PDF 351. Conjuration (Creation) [Force]. Mage 1. Components V, S, F. Attack action. Range touch.
+Source: PDF 351.
+
+Conjuration (Creation) [Force]. Mage 1. Components V, S, F. Attack action. Range touch.
 
 **Target or area.** Creature touched. **Duration.** 1 hour per level (dismissible). **Save.** Will negates (harmless). **Spell resistance.** Yes (harmless).
 
@@ -52,7 +66,9 @@ Grant +4 equipment Defense, without armor penalty, Dexterity cap, casting failur
 
 ## Mage Hand
 
-PDF 352. Transmutation. Mage 0. Components V, S. Attack action. Range close.
+Source: PDF 352.
+
+Transmutation. Mage 0. Components V, S. Attack action. Range close.
 
 **Target or area.** Unattended nonmagical object weighing at most 5 lb.. **Duration.** Concentration. **Save.** None. **Spell resistance.** No.
 
@@ -60,7 +76,9 @@ Move the object up to 15 feet in any direction with a move action. Moving the ob
 
 ## Magic Missile
 
-PDF 352. Evocation [Force]. Mage 1. Components V, S. Attack action. Range medium.
+Source: PDF 352.
+
+Evocation [Force]. Mage 1. Components V, S. Attack action. Range medium.
 
 **Target or area.** Up to five creatures, clustered within 15 feet of each other. **Duration.** Instantaneous. **Save.** None. **Spell resistance.** Yes.
 
@@ -68,7 +86,9 @@ Each missile automatically deals 1d4+1 force damage, subject to applicable total
 
 ## Magic Mouth
 
-PDF 352. Illusion. Mage 2. Components V, S, M. Attack action. Range close.
+Source: PDF 352.
+
+Illusion. Mage 2. Components V, S, M. Attack action. Range close.
 
 **Target or area.** One creature or object. **Duration.** Permanent until discharged. **Save.** Will negates (object). **Spell resistance.** Yes (object).
 
@@ -76,7 +96,9 @@ Record a message of at most 25 words for a designated audible or visible trigger
 
 ## Magic Weapon
 
-PDF 352. Transmutation. Acolyte 1, Mage 1. Components V, S, DF. Attack action. Range touch.
+Source: PDF 352.
+
+Transmutation. Acolyte 1, Mage 1. Components V, S, DF. Attack action. Range touch.
 
 **Target or area.** Weapon touched. **Duration.** 1 minute per level. **Save.** Will negates (harmless, object). **Spell resistance.** Yes (harmless, object).
 
@@ -84,7 +106,9 @@ Grant +1 enhancement to attack and damage with the affected weapon. Natural weap
 
 ## Mass Cure Light Wounds
 
-PDF 352. Conjuration (Healing). Acolyte 5. Components V, S. Attack action. Range close.
+Source: PDF 352.
+
+Conjuration (Healing). Acolyte 5. Components V, S. Attack action. Range close.
 
 **Target or area.** One creature per level, each within 30 feet of every other. **Duration.** Instantaneous. **Save.** Will half (harmless). **Spell resistance.** Yes (harmless).
 
@@ -92,7 +116,9 @@ Positive energy heals living allies or harms undead for 1d8 + caster level.
 
 ## Mass Inflict Light Wounds
 
-PDF 352–353. Necromancy. Acolyte 5. Components V, S. Attack action. Range close.
+Source: PDF 352–353.
+
+Necromancy. Acolyte 5. Components V, S. Attack action. Range close.
 
 **Target or area.** One creature per level, each within 30 feet of every other. **Duration.** Instantaneous. **Save.** Will half (harmless). **Spell resistance.** Yes (harmless).
 
@@ -100,7 +126,9 @@ Negative energy damages living targets or heals undead for 1d8 + caster level. T
 
 ## Message
 
-PDF 353. Transmutation [Language-Dependent]. Mage 0. Components V, S, F. Attack action. Range medium.
+Source: PDF 353.
+
+Transmutation [Language-Dependent]. Mage 0. Components V, S, F. Attack action. Range medium.
 
 **Target or area.** One creature per level. **Duration.** 10 minutes per level. **Save.** None. **Spell resistance.** No.
 
@@ -108,7 +136,9 @@ Permit a two-way whispered exchange over range, with a shared language. Magical 
 
 ## Minor Globe of Invulnerability
 
-PDF 353. Abjuration. Mage 4. Components V, S, M. Attack action. Range 10 feet.
+Source: PDF 353.
+
+Abjuration. Mage 4. Components V, S, M. Attack action. Range 10 feet.
 
 **Target or area.** 10-foot-radius sphere centered on caster. **Duration.** 1 round per level. **Save.** None. **Spell resistance.** No.
 
@@ -116,7 +146,9 @@ A stationary globe excludes level 0–3 spell effects from outside. Low-level sp
 
 ## Neutralize Poison
 
-PDF 353. Conjuration (Healing). Acolyte 4. Components V, S, M/DF. Attack action. Range touch.
+Source: PDF 353.
+
+Conjuration (Healing). Acolyte 4. Components V, S, M/DF. Attack action. Range touch.
 
 **Target or area.** One creature or object of up to 1 cubic foot per level. **Duration.** 10 minutes per level. **Save.** Will negates (harmless, object). **Spell resistance.** Yes (harmless, object).
 
@@ -124,7 +156,9 @@ Neutralize poison, halt delayed damage, remove temporary ongoing effects and gra
 
 ## Passwall
 
-PDF 353. Transmutation. Mage 5. Components V, S, M. Attack action. Range close.
+Source: PDF 353.
+
+Transmutation. Mage 5. Components V, S, M. Attack action. Range close.
 
 **Target or area.** Opening 5 feet by 8 feet, 1 foot deep per level. **Duration.** 1 hour per level (dismissible). **Save.** None. **Spell resistance.** No.
 
@@ -132,7 +166,9 @@ Create a passage through wood, plaster or stone. Metal and harder barriers are i
 
 ## Phantom Watchdog
 
-PDF 353–354. Conjuration (Creation). Mage 5. Components V, S, M. Attack action. Range close.
+Source: PDF 353–354.
+
+Conjuration (Creation). Mage 5. Components V, S, M. Attack action. Range close.
 
 **Target or area.** Phantom watchdog. **Duration.** 1 hour per level before trigger, then 1 round per level. **Save.** None. **Spell resistance.** No.
 
@@ -140,7 +176,9 @@ The stationary watchdog is invisible to everyone except the caster. A Small or l
 
 ## Power Device
 
-PDF 354. Transmutation. Mage 1. Components V, S. Attack action. Range touch.
+Source: PDF 354.
+
+Transmutation. Mage 1. Components V, S. Attack action. Range touch.
 
 **Target or area.** One electrical or mechanical device. **Duration.** 10 minutes per level. **Save.** None. **Spell resistance.** No.
 
@@ -148,7 +186,9 @@ Power an otherwise functional household or handheld device, scratch-built robot,
 
 ## Prayer
 
-PDF 354. Conjuration (Creation). Acolyte 3. Components V, S, DF. Attack action. Range 30 feet.
+Source: PDF 354.
+
+Conjuration (Creation). Acolyte 3. Components V, S, DF. Attack action. Range 30 feet.
 
 **Target or area.** Allies and foes within a 30-foot-radius burst centered on caster. **Duration.** 1 round per level. **Save.** None. **Spell resistance.** Yes.
 
@@ -156,7 +196,9 @@ Grant allies +1 luck on attack, weapon damage, saves and skill checks. Foes take
 
 ## Prestidigitation
 
-PDF 354. Universal. Mage 0. Components V, S. Attack action. Range 10 feet.
+Source: PDF 354.
+
+Universal. Mage 0. Components V, S. Attack action. Range 10 feet.
 
 **Target or area.** See effect. **Duration.** 1 hour. **Save.** See text. **Spell resistance.** No.
 
@@ -164,7 +206,9 @@ Lift at most 1 lb. slowly. Color, clean or soil up to a 1-foot cube per round, o
 
 ## Protection from Arrows/Bullets
 
-PDF 354–355. Abjuration. Mage 2. Components V, S, F. Attack action. Range touch.
+Source: PDF 354–355.
+
+Abjuration. Mage 2. Components V, S, F. Attack action. Range touch.
 
 **Target or area.** Creature touched. **Duration.** 10 minutes per level or discharged. **Save.** Will negates (harmless). **Spell resistance.** Yes (harmless).
 
@@ -172,7 +216,9 @@ DR 10/+1 against arrows, bullets and bolts, increasing to 10/+2 at caster level 
 
 ## Raise Dead
 
-PDF 355. Conjuration (Healing). Acolyte 5. Components V, S, M, DF. 1 minute. Range touch.
+Source: PDF 355.
+
+Conjuration (Healing). Acolyte 5. Components V, S, M, DF. 1 minute. Range touch.
 
 **Target or area.** Dead creature touched. **Duration.** Instantaneous. **Save.** None (see text). **Spell resistance.** Yes (harmless).
 
@@ -180,7 +226,9 @@ Restore eligible dead subjects within one day per level. HP returns to 1 per HD 
 
 ## Ray of Fatigue
 
-PDF 355. Necromancy. Mage 1. Components V, S, M. Attack action. Range close.
+Source: PDF 355.
+
+Necromancy. Mage 1. Components V, S, M. Attack action. Range close.
 
 **Target or area.** Ray. **Duration.** 1 minute per level. **Save.** No. **Spell resistance.** Yes.
 
@@ -188,7 +236,9 @@ Ranged touch attack fatigues an eligible target. This gives −2 Strength and De
 
 ## Read Magic
 
-PDF 355. Universal. Acolyte 0, Mage 0. Components V, S, F. Attack action. Range personal.
+Source: PDF 355.
+
+Universal. Acolyte 0, Mage 0. Components V, S, F. Attack action. Range personal.
 
 **Target or area.** Self. **Duration.** 10 minutes per level. **Save.** Unspecified. **Spell resistance.** Unspecified.
 
@@ -196,7 +246,9 @@ Read magical inscriptions at about 250 words per minute without activating their
 
 ## Remove Curse
 
-PDF 355. Abjuration. Acolyte 3, Mage 4. Components V, S. Attack action. Range touch.
+Source: PDF 355.
+
+Abjuration. Acolyte 3, Mage 4. Components V, S. Attack action. Range touch.
 
 **Target or area.** Creature or item touched. **Duration.** Instantaneous. **Save.** Will negates (harmless). **Spell resistance.** Yes (harmless).
 
@@ -204,7 +256,9 @@ Remove curses such as lycanthropy, subject to special exceptions and minimum cas
 
 ## Remove Disease
 
-PDF 355. Conjuration (Healing). Acolyte 3. Components V, S. Attack action. Range touch.
+Source: PDF 355.
+
+Conjuration (Healing). Acolyte 3. Components V, S. Attack action. Range touch.
 
 **Target or area.** Creature touched. **Duration.** Instantaneous. **Save.** Fortitude negates (harmless). **Spell resistance.** Yes (harmless).
 
@@ -212,7 +266,9 @@ Cure all treatable diseases on the subject. Later exposure can reinfect.
 
 ## Remove Fear
 
-PDF 355. Abjuration. Acolyte 1. Components V, S. Attack action. Range close.
+Source: PDF 355.
+
+Abjuration. Acolyte 1. Components V, S. Attack action. Range close.
 
 **Target or area.** One creature plus one per four levels, within 30 feet of each other. **Duration.** 10 minutes. **Save.** Will negates (harmless). **Spell resistance.** Yes (harmless).
 
@@ -220,7 +276,9 @@ Grant +4 morale against fear, including a rerolled save for existing fear. Count
 
 ## Remove Paralysis
 
-PDF 356. Conjuration (Healing). Acolyte 2. Components V, S. Attack action. Range close.
+Source: PDF 356.
+
+Conjuration (Healing). Acolyte 2. Components V, S. Attack action. Range close.
 
 **Target or area.** Up to four creatures within 30 feet of each other. **Duration.** Instantaneous. **Save.** Will negates (harmless). **Spell resistance.** Yes (harmless).
 
@@ -228,7 +286,9 @@ Remove paralysis or slow on a single target. For two, grant a new save at +4 res
 
 ## Resist Energy
 
-PDF 356. Abjuration. Acolyte 2, Mage 2. Components V, S, DF. Attack action. Range touch.
+Source: PDF 356.
+
+Abjuration. Acolyte 2, Mage 2. Components V, S, DF. Attack action. Range touch.
 
 **Target or area.** Creature touched. **Duration.** 10 minutes per level. **Save.** Fortitude negates (harmless). **Spell resistance.** Yes (harmless).
 
@@ -236,7 +296,9 @@ Choose acid, cold, electricity, fire, or sonic/concussion. Reduce each damage in
 
 ## Resistance
 
-PDF 356. Abjuration. Acolyte 0, Mage 0. Components V, S, M/DF. Attack action. Range touch.
+Source: PDF 356.
+
+Abjuration. Acolyte 0, Mage 0. Components V, S, M/DF. Attack action. Range touch.
 
 **Target or area.** Creature touched. **Duration.** 1 minute. **Save.** Will negates (harmless). **Spell resistance.** Yes (harmless).
 
@@ -244,7 +306,9 @@ Grant +1 resistance on saving throws. Arcane material is a multivitamin.
 
 ## Restoration
 
-PDF 356. Conjuration (Healing). Acolyte 4. Components V, S, M. 3 rounds. Range touch.
+Source: PDF 356.
+
+Conjuration (Healing). Acolyte 4. Components V, S, M. 3 rounds. Range touch.
 
 **Target or area.** Creature touched. **Duration.** Instantaneous. **Save.** Will negates (harmless). **Spell resistance.** Yes (harmless).
 
@@ -252,7 +316,9 @@ Cure temporary ability damage and one ability's permanent drain, remove negative
 
 ## Searing Light
 
-PDF 356. Evocation. Acolyte 3. Components V, S. Attack action. Range medium.
+Source: PDF 356.
+
+Evocation. Acolyte 3. Components V, S. Attack action. Range medium.
 
 **Target or area.** Ray. **Duration.** Instantaneous. **Save.** None. **Spell resistance.** Yes.
 
@@ -260,7 +326,9 @@ Ranged touch attack for 1d8 per two caster levels, maximum 5d8. Undead instead t
 
 ## See Invisibility
 
-PDF 356. Divination. Mage 2. Components V, S, M. Attack action. Range medium.
+Source: PDF 356.
+
+Divination. Mage 2. Components V, S, M. Attack action. Range medium.
 
 **Target or area.** Cone. **Duration.** 10 minutes per level (dismissible). **Save.** None. **Spell resistance.** No.
 
@@ -268,7 +336,9 @@ See invisible creatures and objects within the cone. Ordinary concealment, munda
 
 ## Shield
 
-PDF 356. Abjuration [Force]. Mage 1. Components V, S. Attack action. Range personal.
+Source: PDF 356.
+
+Abjuration [Force]. Mage 1. Components V, S. Attack action. Range personal.
 
 **Target or area.** Self. **Duration.** 1 minute per level (dismissible). **Save.** Unspecified. **Spell resistance.** Unspecified.
 
@@ -276,7 +346,9 @@ Mobile disk negates Magic Missile against the caster and adds +4 Defense, withou
 
 ## Shield of Faith
 
-PDF 357. Abjuration. Acolyte 1. Components V, S, M. Attack action. Range touch.
+Source: PDF 357.
+
+Abjuration. Acolyte 1. Components V, S, M. Attack action. Range touch.
 
 **Target or area.** Creature touched. **Duration.** 1 minute per level. **Save.** Will negates (harmless). **Spell resistance.** Yes (harmless).
 
@@ -284,7 +356,9 @@ Give +2 deflection Defense, or +3 from caster level 6. Material is paper or parc
 
 ## Shout
 
-PDF 357. Evocation [Sonic]. Mage 4. Components V. Attack action. Range close.
+Source: PDF 357.
+
+Evocation [Sonic]. Mage 4. Components V. Attack action. Range close.
 
 **Target or area.** Cone. **Duration.** Instantaneous. **Save.** Fortitude partial (object). **Spell resistance.** Yes (object).
 
@@ -292,7 +366,9 @@ Creatures take 2d6 sonic damage and are deafened for 2d6 rounds. Fortitude succe
 
 ## Silence
 
-PDF 357. Illusion. Acolyte 2. Components V, S. Attack action. Range long.
+Source: PDF 357.
+
+Illusion. Acolyte 2. Components V, S. Attack action. Range long.
 
 **Target or area.** 15-foot-radius emanation centered on a creature, object or point. **Duration.** 1 minute per level. **Save.** Will negates or none (object). **Spell resistance.** Yes or no (object).
 
@@ -300,7 +376,9 @@ Suppress all sound and verbal components in the area. The source follows a mobil
 
 ## Sleep
 
-PDF 357. Enchantment [Mind-Affecting]. Mage 1. Components V, S, M. Attack action. Range medium.
+Source: PDF 357.
+
+Enchantment [Mind-Affecting]. Mage 1. Components V, S, M. Attack action. Range medium.
 
 **Target or area.** Living creatures in a 15-foot-radius burst. **Duration.** 1 minute per level. **Save.** Will negates. **Spell resistance.** Yes.
 
@@ -308,7 +386,9 @@ Affect 2d4 total HD, lowest HD then closest first. Creatures of 5 or more HD, co
 
 ## Slow
 
-PDF 357. Transmutation. Mage 3. Components V, S, M. Attack action. Range close.
+Source: PDF 357.
+
+Transmutation. Mage 3. Components V, S, M. Attack action. Range close.
 
 **Target or area.** One creature per level, pairwise within 30 feet. **Duration.** 1 round per level. **Save.** Will negates. **Spell resistance.** Yes.
 
@@ -316,7 +396,9 @@ One move or attack action each turn with no full-round actions. −2 Defense, me
 
 ## Spider Climb
 
-PDF 357–358. Transmutation. Acolyte 2, Mage 2. Components V, S, M. Attack action. Range touch.
+Source: PDF 357–358.
+
+Transmutation. Acolyte 2, Mage 2. Components V, S, M. Attack action. Range touch.
 
 **Target or area.** Creature touched. **Duration.** 10 minutes per level. **Save.** Will negates (harmless). **Spell resistance.** Yes (harmless).
 
@@ -324,7 +406,9 @@ With hands free, climb walls and ceilings at 20 feet without Climb checks. Mater
 
 ## Status
 
-PDF 358. Divination. Acolyte 3. Components V, S. Attack action. Range touch.
+Source: PDF 358.
+
+Divination. Acolyte 3. Components V, S. Attack action. Range touch.
 
 **Target or area.** One creature touched per three levels. **Duration.** 1 hour per level. **Save.** Will negates (harmless). **Spell resistance.** Yes (harmless).
 
@@ -332,7 +416,9 @@ Know direction, distance and general condition of each recipient. Distance no lo
 
 ## Stoneskin
 
-PDF 358. Abjuration. Mage 4. Components V, S, M. Attack action. Range touch.
+Source: PDF 358.
+
+Abjuration. Mage 4. Components V, S, M. Attack action. Range touch.
 
 **Target or area.** Creature touched. **Duration.** 10 minutes per level or discharged. **Save.** Will negates (harmless). **Spell resistance.** Yes (harmless).
 
@@ -340,7 +426,9 @@ DR 10/— against physical attacks. Discharge after preventing 10 damage per lev
 
 ## Telekinesis
 
-PDF 358. Transmutation. Mage 5. Components V, S. Attack action. Range long.
+Source: PDF 358.
+
+Transmutation. Mage 5. Components V, S. Attack action. Range long.
 
 **Target or area.** One or more creatures or objects as appropriate. **Duration.** Concentration up to 1 round per level or instantaneous. **Save.** Will negates where applicable (object). **Spell resistance.** Yes where applicable (object).
 
@@ -348,7 +436,9 @@ Both modes move up to 25 lb. per level. Sustained force moves up to 20 feet per 
 
 ## Tongues
 
-PDF 359. Divination. Acolyte 4, Mage 3. Components V, M/DF. Attack action. Range touch.
+Source: PDF 359.
+
+Divination. Acolyte 4, Mage 3. Components V, M/DF. Attack action. Range touch.
 
 **Target or area.** Creature touched. **Duration.** 10 minutes per level. **Save.** Will negates (harmless). **Spell resistance.** No.
 
@@ -356,7 +446,9 @@ Speak and understand languages of intelligent creatures. One spoken language at 
 
 ## True Seeing
 
-PDF 359. Divination. Acolyte 5. Components V, S, M. Attack action. Range touch.
+Source: PDF 359.
+
+Divination. Acolyte 5. Components V, S, M. Attack action. Range touch.
 
 **Target or area.** Creature touched. **Duration.** 1 minute per level. **Save.** Will negates (harmless). **Spell resistance.** Yes (harmless).
 
@@ -364,7 +456,9 @@ Perceive true forms, invisible things, magical darkness and certain magical or i
 
 ## True Strike
 
-PDF 359. Divination. Mage 1. Components V, F. Attack action. Range personal.
+Source: PDF 359.
+
+Divination. Mage 1. Components V, F. Attack action. Range personal.
 
 **Target or area.** Self. **Duration.** Next attack before end of the next round. **Save.** Unspecified. **Spell resistance.** Unspecified.
 
@@ -372,7 +466,9 @@ Grant +20 insight on the next qualifying attack and ignore its concealment miss 
 
 ## Virtue
 
-PDF 359. Transmutation. Acolyte 0. Components V, S, DF. Attack action. Range touch.
+Source: PDF 359.
+
+Transmutation. Acolyte 0. Components V, S, DF. Attack action. Range touch.
 
 **Target or area.** Creature touched. **Duration.** 1 minute. **Save.** Yes (harmless). **Spell resistance.** Yes (harmless).
 
@@ -380,7 +476,9 @@ Grant one temporary hit point.
 
 ## Wall of Fire
 
-PDF 359. Evocation [Fire]. Mage 4. Components V, S, M. Attack action. Range medium.
+Source: PDF 359.
+
+Evocation [Fire]. Mage 4. Components V, S, M. Attack action. Range medium.
 
 **Target or area.** Opaque sheet 20 feet long per level or ring with 5-foot radius per two levels, either 20 feet high. **Duration.** Concentration plus 1 round per level. **Save.** See effect. **Spell resistance.** Yes.
 
@@ -388,7 +486,9 @@ Hot side deals 2d4 within 10 feet and 1d4 from 11 to 20 feet. Passing through de
 
 ## Wall of Force
 
-PDF 359. Evocation [Force]. Mage 5. Components V, S, M. Attack action. Range close.
+Source: PDF 359.
+
+Evocation [Force]. Mage 5. Components V, S, M. Attack action. Range close.
 
 **Target or area.** One 10-foot square per level or sphere or hemisphere with radius 1 foot per level. **Duration.** 1 minute per level (dismissible). **Save.** None. **Spell resistance.** No.
 
@@ -396,7 +496,9 @@ Invisible stationary barrier immune to ordinary damage and dispelling. Spell fai
 
 ## Wall of Ice
 
-PDF 360. Evocation [Cold]. Mage 4. Components V, S, M. Attack action. Range medium.
+Source: PDF 360.
+
+Evocation [Cold]. Mage 4. Components V, S, M. Attack action. Range medium.
 
 **Target or area.** Anchored 10-foot squares, one per level, or hemisphere radius 3 feet plus 1 foot per level. **Duration.** 1 minute per level. **Save.** See effect. **Spell resistance.** Yes.
 
@@ -404,7 +506,9 @@ Ice plane thickness one inch per level, 3 HP per inch per square. Strength break
 
 ## Wall of Iron
 
-PDF 360. Conjuration (Creation). Mage 5. Components V, S, M. Attack action. Range medium.
+Source: PDF 360.
+
+Conjuration (Creation). Mage 5. Components V, S, M. Attack action. Range medium.
 
 **Target or area.** Wall of up to one 5-foot square per level. **Duration.** Instantaneous. **Save.** See effect. **Spell resistance.** No.
 
@@ -412,7 +516,9 @@ Flat vertical iron. One inch thick per four levels, or double area at half thick
 
 ## Wall of Stone
 
-PDF 360–361. Conjuration (Creation). Acolyte 5, Mage 5. Components V, S, M/DF. Attack action. Range medium.
+Source: PDF 360–361.
+
+Conjuration (Creation). Acolyte 5, Mage 5. Components V, S, M/DF. Attack action. Range medium.
 
 **Target or area.** Shapeable wall up to one 5-foot square per level. **Duration.** Instantaneous. **Save.** See effect. **Spell resistance.** No.
 
@@ -420,7 +526,9 @@ One inch thick per four levels or double area at half thickness. Merge with supp
 
 ## Water Breathing
 
-PDF 361. Transmutation. Acolyte 3, Mage 3. Components V, S, M/DF. Attack action. Range touch.
+Source: PDF 361.
+
+Transmutation. Acolyte 3, Mage 3. Components V, S, M/DF. Attack action. Range touch.
 
 **Target or area.** Living creatures touched. **Duration.** 2 hours per level divided evenly among recipients. **Save.** Will negates (harmless). **Spell resistance.** Yes (harmless).
 
@@ -428,7 +536,9 @@ Recipients breathe underwater while retaining ability to breathe air. Arcane mat
 
 ## Web
 
-PDF 361. Conjuration (Creation). Mage 2. Components V, S, M. Attack action. Range medium.
+Source: PDF 361.
+
+Conjuration (Creation). Mage 2. Components V, S, M. Attack action. Range medium.
 
 **Target or area.** 20-foot-radius spread. **Duration.** 10 minutes per level. **Save.** Reflex negates (see effect). **Spell resistance.** Yes.
 
@@ -436,7 +546,9 @@ Two opposed anchors required. Initial Reflex success avoids sticking. Stuck crea
 
 ## Zone of Truth
 
-PDF 361. Enchantment [Mind-Affecting]. Acolyte 2. Components V, S, DF. Attack action. Range close.
+Source: PDF 361.
+
+Enchantment [Mind-Affecting]. Acolyte 2. Components V, S, DF. Attack action. Range close.
 
 **Target or area.** 5-foot-radius emanation per level. **Duration.** 1 minute per level. **Save.** Will negates. **Spell resistance.** Yes.
 
@@ -444,4 +556,6 @@ Creatures save when cast or on first entry. Affected creatures know the effect a
 
 ## Shatter · Class-list entry
 
-PDF page 339, printed page 338. Acolyte 2. Sonic vibration damages objects or crystalline creatures. The alphabetical spell descriptions have no entry between See Invisibility and Shield on PDF page 356. Adjudicate missing casting and damage statistics before use.
+Source: PDF page 339, printed page 338.
+
+Acolyte 2. Sonic vibration damages objects or crystalline creatures. The class list gives no casting or damage statistics, and the full spell description is missing. Agree on those details with the GM before use.

@@ -1,6 +1,6 @@
-# Future player gear — Progress Levels 7 and 8
+# Gear — Progress Levels 7 and 8
 
-Source: *d20 Future*, physical PDF 73–80 (printed 72–79), from Progress Level 7 Gear through HUD Software, Biosensor. The Gravity Snare, plasma weapons, medium combat armor, GalPos, medicomp, Cryonic Rifle, Morphic Metal Alloy, hologram player, neural computer link, and neural recorder continue across a column or page break. The numbered tables retain the book’s footnotes. The weapon illustrations have labels and contain no additional rules.
+Source: *d20 Future*, physical PDF 73–80 (printed 72–79).
 
 ## Progress Level 7 — Gravity Age
 

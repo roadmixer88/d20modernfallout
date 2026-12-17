@@ -1,6 +1,6 @@
 # Fallout campaign ruleset
 
-Rules for the 2277 campaign using the d20 Modern Core system. Use this document for campaign decisions, character creation, equipment access, and encounter procedures. The linked rules references supply full stat blocks, class tables, and other Core procedures. PDF page citations count physical pages unless stated otherwise.
+Use these rules for the 2277 campaign. Start with character creation, then check which equipment your faction can supply. For encounters, use the procedures below alongside the d20 Modern Core rules.
 
 - [Campaign technology and faction access](#campaign-technology-and-faction-access)
 - [Character creation at a glance](#character-creation-at-a-glance)
@@ -10,7 +10,7 @@ Rules for the 2277 campaign using the d20 Modern Core system. Use this document 
 - [Encounter procedures](#encounter-procedures)
 - [Rules precedence and encounter exceptions](#rules-precedence-and-encounter-exceptions)
 - [Detailed rules and adjudication record](#detailed-rules-and-adjudication-record)
-- [Open items before implementation](#open-items-before-implementation)
+- [Decisions at the table](#decisions-at-the-table)
 
 ## Campaign technology and faction access
 
@@ -37,15 +37,17 @@ A faction's primary PL describes the infrastructure it can sustain. Imported, pr
 | Capital Wasteland Super Mutants | 1–2 | Little manufacturing. Some individuals scavenge PL 5 heavy weapons or PL 6 energy weapons. |
 | Point Lookout Tribals and Swampfolk | 1–3 | Subsistence communities using axes, herbal remedies, double-barrel shotguns, and black-powder lever-action rifles. |
 
-Source: campaign faction brief for 2277. See *d20 Future*, PDF pp. 6–8, for the [Progress Level framework](converted/future-player-progress-levels.md).
+Source: campaign faction brief for 2277.
+
+See *d20 Future*, PDF pp. 6–8, for the [Progress Level framework](converted/future-player-progress-levels.md).
 
 ## Character creation at a glance
 
-1. Set the party's starting effective level. Choose a playable species, one of the six basic classes, and a Human background if applicable. Effective level is total class levels plus species level adjustment.
+1. Set the party's starting effective level. Choose a [playable species](#playable-species-and-backgrounds), one of the six [basic classes](converted/core-basic-class-tables.md), and a Human background if applicable. Effective level is total class levels plus species level adjustment.
 2. Start each ability score at 8 and spend 30 points using the table below, or enter rolled scores. Apply species and background adjustments after score generation.
-3. Choose an eligible occupation and record any granted ranks and feats. Choose zero, one, or two eligible Fallout traits and select starting feats. A Deathclaw starts with Toughness and two starting feat choices.
+3. Choose an eligible [occupation](converted/core-occupations.md) and record any granted ranks and feats. Choose zero, one, or two eligible Fallout traits and select starting feats. A Deathclaw starts with Toughness and two starting feat choices.
 4. Spend skill points using the class and campaign restrictions. At the first character level, apply the minimum before the first-level multiplier. Track acquired languages and literacy separately.
-5. Issue the approved starting package. Record actual equipment, loaded ammunition, and spare reloads. Apply the applicable rules if a character starts with extra campaign resources.
+5. Issue the [approved starting package](#starting-packages). Record actual equipment, loaded ammunition, and spare reloads. Apply the applicable rules if a character starts with extra campaign resources.
 6. Calculate HP using the maximum applicable starting Hit Die plus Constitution modifier and any eligible adjustments. Apply subsequent Hit Dice under Core. Record Defense, saves, attack bonuses, action points, carrying capacity, and any active modifiers.
 
 | Score | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |
@@ -54,7 +56,9 @@ Source: campaign faction brief for 2277. See *d20 Future*, PDF pp. 6–8, for th
 
 For Super Mutant Intelligence, apply the species roll exactly once: 1–10 replaces Intelligence with 1d6, 11–20 subtracts 1d4, 21–85 subtracts 2, and 86–100 adds 1d4.
 
-*Fallout d20 Rules*, PDF pp. 6–14, and *d20 Modern Core Rulebook*, PDF pp. 13–20. [Ability generation and advancement tables](converted/core-character-generation.md) · [FALLOUT-09 through FALLOUT-13](rules-adjudication-questions.md#fallout-and-other-supplements)
+[Ability generation and advancement tables](converted/core-character-generation.md)
+
+Source: *Fallout d20 Rules*, PDF pp. 6–14, and *d20 Modern Core Rulebook*, PDF pp. 13–20. [FALLOUT-09 through FALLOUT-13](rules-adjudication-questions.md#fallout-and-other-supplements)
 
 ## Character options
 
@@ -73,7 +77,9 @@ For Super Mutant Intelligence, apply the species roll exactly once: 1–10 repla
 
 Apply the approved 30-point buy or allow players to enter their rolled scores. Use the Core HP calculation and apply the character's applicable Hit Die. Keep adjudicated starting benefits, including the Tribal's 3 Survival ranks. Keep background availability and item access local to the character's origin.
 
-*Fallout d20 Rules*, PDF pp. 6–14 and 45. [Species and backgrounds](converted/fallout-character-creation.md) · [Approved starting packages](design/fallout-starting-equipment.md) · [Adjudication log](rules-adjudication-questions.md)
+[Species and backgrounds](converted/fallout-character-creation.md)
+
+Source: *Fallout d20 Rules*, PDF pp. 6–14 and 45. [Approved starting packages](design/fallout-starting-equipment.md) · [Adjudication log](rules-adjudication-questions.md)
 
 ### Basic classes and starting occupations
 
@@ -88,7 +94,9 @@ Apply the approved 30-point buy or allow players to enter their rolled scores. U
 
 Apply any overlap rule in the occupation entry when a chosen permanent class skill is already a class skill. Keep listed occupation Wealth benefits within the existing campaign economy rules. Resolve negotiated trades with Fallout Barter by default. When an occupation's required benefits offer too few eligible choices because of starting restrictions, select a different occupation. Apply explicit background allowlists, including Beastlord's Religious or Rural choices.
 
-*Fallout d20 Rules*, PDF pp. 6–14, *d20 Modern Core Rulebook*, PDF pp. 20–35, *d20 Future*, PDF pp. 9–10, and *d20 Future Tech*, PDF pp. 29–30. [Core class features](converted/core-basic-class-features.md) · [Core occupations](converted/core-occupations.md) · [Future occupations](converted/future-starting-occupations-reviewed.md) · [Adjudication log](rules-adjudication-questions.md)
+[Core class features](converted/core-basic-class-features.md) · [Core occupations](converted/core-occupations.md) · [Future occupations](converted/future-starting-occupations-reviewed.md)
+
+Source: *Fallout d20 Rules*, PDF pp. 6–14, *d20 Modern Core Rulebook*, PDF pp. 20–35, *d20 Future*, PDF pp. 9–10, and *d20 Future Tech*, PDF pp. 29–30. [Adjudication log](rules-adjudication-questions.md)
 
 ### Advanced and prestige classes
 
@@ -102,7 +110,9 @@ Apply any overlap rule in the occupation entry when a chosen permanent class ski
 
 Keep Expedition Explorer and Ruins Explorer as separate classes, with their own prerequisites, progressions, and adjudications. At a bonus feat level, choose from that class's list and meet both the feat prerequisites and campaign eligibility rules. For Expedition Explorer, keep Aircraft Operation available for an eligible conventional aircraft type. For Ruins Explorer, Aircraft Operation (spacecraft) and Spacer remain reference only. Apply the same spacecraft-feat filter to other selectable classes. Restricted equipment keeps its normal access requirements when a class lists a proficiency or depends on that equipment.
 
-*Fallout d20 Rules*, PDF pp. 23–45, *d20 Modern Core Rulebook*, PDF pp. 165–188, *d20 Apocalypse*, PDF pp. 61–62 and 85, *d20 Past*, PDF pp. 35–36, and *d20 Future*, PDF pp. 17–26. [Fallout classes](converted/fallout-player-perks-classes.md#prestige-classes) · [Core advanced classes](converted/core-advanced-classes-part-1.md) · [Expedition Explorer](converted/past-player-options.md#explorer-advanced-class) · [Ruins Explorer](converted/future-player-classes-part-1.md#explorer) · [Adjudication log](rules-adjudication-questions.md)
+[Fallout classes](converted/fallout-player-perks-classes.md#prestige-classes) · [Core advanced classes](converted/core-advanced-classes-part-1.md) · [Expedition Explorer](converted/past-player-options.md#explorer-advanced-class) · [Ruins Explorer](converted/future-player-classes-part-1.md#explorer)
+
+Source: *Fallout d20 Rules*, PDF pp. 23–45, *d20 Modern Core Rulebook*, PDF pp. 165–188, *d20 Apocalypse*, PDF pp. 61–62 and 85, *d20 Past*, PDF pp. 35–36, and *d20 Future*, PDF pp. 17–26. [Adjudication log](rules-adjudication-questions.md)
 
 ### Feats, perks, and starting traits
 
@@ -120,7 +130,9 @@ Scribe and Master Tech share Exotic Weapon Proficiency (Energy Weapons). Persona
 
 For a class bonus feat, use the intersection of the class list and the campaign's eligible feats. Keep the approved class-specific rulings, including the two Explorer lists. Shared faction allegiance can satisfy applicable prerequisites where the character actually holds that allegiance. Exclude choices that require an alignment the campaign does not use.
 
-*Fallout d20 Rules*, PDF pp. 15–21, *d20 Modern Core Rulebook*, PDF pp. 79–90, *d20 Future*, PDF pp. 9–16, and *d20 Apocalypse*, chapter 4. [Fallout traits](converted/fallout-player-traits.md) · [Fallout perks](converted/fallout-player-perks-classes.md#feats-and-perks) · [Core feats](converted/core-feats-part-1.md) · [Future feats](converted/future-player-opening.md) · [Apocalypse feats](converted/apocalypse-player-characters.md#feats) · [Adjudication log](rules-adjudication-questions.md)
+[Fallout traits](converted/fallout-player-traits.md) · [Fallout perks](converted/fallout-player-perks-classes.md#feats-and-perks) · [Core feats](converted/core-feats-part-1.md) · [Future feats](converted/future-player-opening.md) · [Apocalypse feats](converted/apocalypse-player-characters.md#feats)
+
+Source: *Fallout d20 Rules*, PDF pp. 15–21, *d20 Modern Core Rulebook*, PDF pp. 79–90, *d20 Future*, PDF pp. 9–16, and *d20 Apocalypse*, chapter 4. [Adjudication log](rules-adjudication-questions.md)
 
 ### Mutations and psionic progression
 
@@ -134,7 +146,9 @@ For a class bonus feat, use the intersection of the class list and the campaign'
 
 Track Mutation Points, unlocked options, and acquired feats and powers separately. A psionic unlock can enable a feat without opening the Core psionic advanced classes. Keep the existing ruling for the separate Wild Talent use limit and the shared pool for any separately authorized psionic class. Aura Sight and magic FX stay reference only.
 
-*d20 Apocalypse*, PDF pp. 39–55 and 95–96, *d20 Future*, PDF pp. 201–210, and *d20 Modern Core Rulebook*, PDF pp. 361–363. [Apocalypse mutations](converted/apocalypse-player-hazards-mutations.md) · [Future mutations](converted/future-player-mutations.md) · [Psionic procedures](converted/core-player-fx-procedures.md) · [Adjudication log](rules-adjudication-questions.md)
+[Apocalypse mutations](converted/apocalypse-player-hazards-mutations.md) · [Future mutations](converted/future-player-mutations.md) · [Psionic procedures](converted/core-player-fx-procedures.md)
+
+Source: *d20 Apocalypse*, PDF pp. 39–55 and 95–96, *d20 Future*, PDF pp. 201–210, and *d20 Modern Core Rulebook*, PDF pp. 361–363. [Adjudication log](rules-adjudication-questions.md)
 
 ### Skills, languages, and training
 
@@ -148,7 +162,9 @@ Track Mutation Points, unlocked options, and acquired feats and powers separatel
 
 Record granted ranks separately from purchased ranks so the source of each grant is clear. Keep approved skill rulings, including Tribal's 3 Survival ranks and Disable Device using Intelligence by default or Dexterity when the GM judges that manual precision governs the approach. Use Fallout Barter by default for negotiated trades, including trades valued in optional Trade Units. Opposed Wealth is an optional alternative procedure for a trade.
 
-*Fallout d20 Rules*, PDF pp. 6–14, 22 and 45, *d20 Modern Core Rulebook*, PDF pp. 47–76, and *d20 Apocalypse*, PDF pp. 23–24. [Fallout character creation](converted/fallout-character-creation.md) · [Fallout Barter](converted/fallout-player-perks-classes.md#barter) · [Core skills](converted/core-skills-part-1.md) · [Adjudication log](rules-adjudication-questions.md)
+[Fallout character creation](converted/fallout-character-creation.md) · [Fallout Barter](converted/fallout-player-perks-classes.md#barter) · [Core skills](converted/core-skills-part-1.md)
+
+Source: *Fallout d20 Rules*, PDF pp. 6–14, 22 and 45, *d20 Modern Core Rulebook*, PDF pp. 47–76, and *d20 Apocalypse*, PDF pp. 23–24. [Adjudication log](rules-adjudication-questions.md)
 
 ### Allegiances, Reputation, and faction standing
 
@@ -162,7 +178,9 @@ Record granted ranks separately from purchased ranks so the source of each grant
 
 When an allegiance changes, apply only the consequences specified by the affected class, feat, or campaign feature. Update faction standing when the story warrants it. Use Trade Units to value Community Support goods and the approved Barter procedure for any later negotiated exchange.
 
-*d20 Modern Core Rulebook*, PDF pp. 11–15, *Fallout d20 Rules*, PDF pp. 6–14 and 23–45, and *d20 Apocalypse*, PDF pp. 76–85. [Core character creation](converted/core-introduction-reviewed.md) · [Fallout faction classes](converted/fallout-player-perks-classes.md#prestige-classes) · [Lawbringer](converted/apocalypse-player-atomic-sunrise.md#lawbringer) · [Adjudication log](rules-adjudication-questions.md)
+[Core character creation](converted/core-introduction-reviewed.md) · [Fallout faction classes](converted/fallout-player-perks-classes.md#prestige-classes) · [Lawbringer](converted/apocalypse-player-atomic-sunrise.md#lawbringer)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 11–15, *Fallout d20 Rules*, PDF pp. 6–14 and 23–45, and *d20 Apocalypse*, PDF pp. 76–85. [Adjudication log](rules-adjudication-questions.md)
 
 ### Companions, sidekicks, and followers
 
@@ -176,7 +194,9 @@ When an allegiance changes, apply only the consequences specified by the affecte
 
 Track each companion or follower's stat block, source of access, training or role, and current availability separately from the hero's character statistics. Use eligible campaign options when building sidekicks. The GM roleplays NPCs and may delegate their routine combat turns to a player. A companion or sidekick retains its own actions and statistics.
 
-*Fallout d20 Rules*, PDF pp. 12–13, and *d20 Past*, PDF pp. 13–20 and 35–36. [Beastlord and Tribal backgrounds](converted/fallout-character-creation.md#human-backgrounds) · [Sidekick rules](converted/past-player-options.md#sidekick) · [Approved transport and robotics rules](design/fallout-equipment-availability.md)
+[Beastlord and Tribal backgrounds](converted/fallout-character-creation.md#human-backgrounds) · [Sidekick rules](converted/past-player-options.md#sidekick)
+
+Source: *Fallout d20 Rules*, PDF pp. 12–13, and *d20 Past*, PDF pp. 13–20 and 35–36. [Approved transport and robotics rules](design/fallout-equipment-availability.md)
 
 ### Experience, level advancement, and multiclassing
 
@@ -189,7 +209,9 @@ Track each companion or follower's stat block, source of access, training or rol
 
 Track XP, levels in each class, total character level, and effective character level separately. Keep Core HP and applicable species or class exceptions. Apply advancement prerequisites before selecting a new advanced or prestige class. At effective level 4 on the Core XP table, the next level threshold is 10,000 XP for every character in the example.
 
-*Fallout d20 Rules*, PDF p. 6, and *d20 Modern Core Rulebook*, PDF pp. 16–20, 40–42, and 208–210. [Fallout character creation](converted/fallout-character-creation.md#creating-a-character) · [Core advancement and multiclassing](converted/core-advancement-multiclass.md) · [XP adjudication](rules-adjudication-questions.md)
+[Fallout character creation](converted/fallout-character-creation.md#creating-a-character) · [Core advancement and multiclassing](converted/core-advancement-multiclass.md)
+
+Source: *Fallout d20 Rules*, PDF p. 6, and *d20 Modern Core Rulebook*, PDF pp. 16–20, 40–42, and 208–210. [XP adjudication](rules-adjudication-questions.md)
 
 ### Talents and action-point features
 
@@ -202,7 +224,9 @@ Track XP, levels in each class, total character level, and effective character l
 
 Track selected talents, current action points, and the source of each level's action-point award. Keep approved feature rulings, including partial healing from Second Wind and Improved Iron Fist's unarmed-hit trigger and same-round damage bonus. Class talent slots, class bonus feat slots, and general feat slots follow their own progressions.
 
-*Fallout d20 Rules*, PDF pp. 21–22, and *d20 Modern Core Rulebook*, PDF pp. 19–31, 37, 41, and 169. [Fallout talent trees](converted/fallout-player-perks-classes.md#talent-trees) · [Core class features](converted/core-basic-class-features.md) · [Core action points](converted/core-vital-statistics.md#action-point-dice-rolled) · [Adjudication log](rules-adjudication-questions.md)
+[Fallout talent trees](converted/fallout-player-perks-classes.md#talent-trees) · [Core class features](converted/core-basic-class-features.md) · [Core action points](converted/core-vital-statistics.md#action-point-dice-rolled)
+
+Source: *Fallout d20 Rules*, PDF pp. 21–22, and *d20 Modern Core Rulebook*, PDF pp. 19–31, 37, 41, and 169. [Adjudication log](rules-adjudication-questions.md)
 
 ### Age, physical details, and carrying capacity
 
@@ -216,7 +240,9 @@ Track selected talents, current action points, and the source of each level's ac
 
 Record mechanical aging modifiers separately from base ability scores so they are applied once. Use the approved effective-level rules for starting level. Carrying calculations use the Strength score that applies to lifting and carrying.
 
-*d20 Modern Core Rulebook*, PDF pp. 36–37 and 122–123, and *Fallout d20 Rules*, PDF pp. 9–15. [Core age and physical details](converted/core-vital-statistics.md) · [Core carrying capacity](converted/core-equipment-capacity-vehicles.md#carrying-capacity) · [Fallout species](converted/fallout-character-creation.md#playable-species) · [Fallout traits](converted/fallout-player-traits.md)
+[Core age and physical details](converted/core-vital-statistics.md) · [Core carrying capacity](converted/core-equipment-capacity-vehicles.md#carrying-capacity) · [Fallout species](converted/fallout-character-creation.md#playable-species) · [Fallout traits](converted/fallout-player-traits.md)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 36–37 and 122–123, and *Fallout d20 Rules*, PDF pp. 9–15.
 
 ### Starting resources, personal purchases, and requisitions
 
@@ -230,7 +256,9 @@ Record mechanical aging modifiers separately from base ability scores so they ar
 
 Track Wealth, currency by type, owned gear, and issued gear with return obligations separately. Keep Trade Unit valuations on goods when used. Apply existing class grants, such as Lawbringer Community Support, according to their own terms. A character who starts above first class level uses the same species or background package; any additional starting resources are set by the GM for the campaign.
 
-*Fallout d20 Rules*, PDF pp. 9–14, 22 and 48, *d20 Modern Core Rulebook*, PDF pp. 91–95 and 205, and *d20 Apocalypse*, PDF pp. 23–24. [Approved starting packages](design/fallout-starting-equipment.md) · [Fallout Barter and Trade Units](converted/fallout-player-perks-classes.md#barter) · [Core purchases and requisitions](converted/core-equipment-purchasing.md) · [Adjudication log](rules-adjudication-questions.md)
+[Fallout Barter and Trade Units](converted/fallout-player-perks-classes.md#barter) · [Core purchases and requisitions](converted/core-equipment-purchasing.md)
+
+Source: *Fallout d20 Rules*, PDF pp. 9–14, 22 and 48, *d20 Modern Core Rulebook*, PDF pp. 91–95 and 205, and *d20 Apocalypse*, PDF pp. 23–24. [Approved starting packages](design/fallout-starting-equipment.md) · [Adjudication log](rules-adjudication-questions.md)
 
 ### Downtime training, projects, and retraining
 
@@ -244,7 +272,9 @@ Track Wealth, currency by type, owned gear, and issued gear with return obligati
 
 Track downtime commitments and progress on each project separately. A project that takes time uses the campaign calendar and its own listed duration.
 
-*d20 Modern Core Rulebook*, PDF pp. 40–42 and 54–76, and *Fallout d20 Rules*, PDF pp. 6–14 and 25–26. [Core advancement](converted/core-advancement-multiclass.md) · [Craft and related skills](converted/core-skills-part-2.md) · [Profession and Repair](converted/core-skills-part-3.md) · [Scribe Modify Item](converted/fallout-player-perks-classes.md#scribe-modify-item)
+[Core advancement](converted/core-advancement-multiclass.md) · [Craft and related skills](converted/core-skills-part-2.md) · [Profession and Repair](converted/core-skills-part-3.md) · [Scribe Modify Item](converted/fallout-player-perks-classes.md#scribe-modify-item)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 40–42 and 54–76, and *Fallout d20 Rules*, PDF pp. 6–14 and 25–26.
 
 ### Injury, recovery, and persistent character effects
 
@@ -258,7 +288,9 @@ Track downtime commitments and progress on each project separately. A project th
 
 Apply the existing effect and stacking rules when two conditions or treatments overlap. Track when a condition is suppressed separately from when it ends. Use the campaign calendar for timers that extend beyond an encounter.
 
-*d20 Modern Core Rulebook*, PDF pp. 139–148 and 395–396, *Fallout d20 Rules*, PDF pp. 30 and 46–47, *d20 Future*, PDF pp. 81–82, and *Drugs in the Wasteland*, PDF pp. 1–2. [Injury and healing](converted/core-combat-part-3.md) · [Core radiation](converted/core-player-web-enhancement-radiation.md) · [Chem recovery](converted/drugs.md#addiction-and-withdrawal) · [Adjudication log](rules-adjudication-questions.md)
+[Injury and healing](converted/core-combat-part-3.md) · [Core radiation](converted/core-player-web-enhancement-radiation.md) · [Chem recovery](converted/drugs.md#addiction-and-withdrawal)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 139–148 and 395–396, *Fallout d20 Rules*, PDF pp. 30 and 46–47, *d20 Future*, PDF pp. 81–82, and *Drugs in the Wasteland*, PDF pp. 1–2. [Adjudication log](rules-adjudication-questions.md)
 
 ## Starting equipment
 
@@ -358,7 +390,9 @@ Sources for the first pass are the *Fallout d20 Rules* character packages (PDF p
 
 Track Small Energy Cells (SEC) and Micro Fusion Cells (MFC) as separate stock entries. Use the approved equipment entry to determine which cell a weapon takes. A trader can have the right cell without carrying the weapon, or vice versa. In a PL 4–5 settlement, cells can appear through trade or salvage without implying local manufacture. Track 2mm EC separately in the conventional ammunition inventory when the Gauss profiles are reviewed.
 
-*Fallout d20 Rules*, PDF pp. 63–65, weapon tables, and pp. 69–70, ammunition. [Energy weapon tables](converted/fallout-player-equipment.md#table-5-5--energy-handguns) · [Approved Wattz and Spasm Gun rulings](rules-adjudication-questions.md)
+[Energy weapon tables](converted/fallout-player-equipment.md#table-5-5--energy-handguns)
+
+Source: *Fallout d20 Rules*, PDF pp. 63–65, weapon tables, and pp. 69–70, ammunition. [Approved Wattz and Spasm Gun rulings](rules-adjudication-questions.md)
 
 ### Armor and protective equipment
 
@@ -374,7 +408,9 @@ Track Small Energy Cells (SEC) and Micro Fusion Cells (MFC) as separate stock en
 
 List suits, matching helmets, and replacement parts separately when inventories contain incomplete gear. Apply the existing helmet requirement to environmental protection. For powered suits, the approved benefit with a matching helmet is +5 on Fortitude saves against radiation and airborne pathogens. Keep the approved proficiency and species-fit rules. Previously issued starting armor, including Paramilitary Leather Armor, follows its package.
 
-*Fallout d20 Rules*, PDF pp. 72–77, armor, fit adjustments, and scratch-built suits. [Armor rules](converted/fallout-armor-vehicle-rules.md) · [Equipment tables](converted/fallout-player-equipment.md#table-5-17--light-armor) · [Approved armor rulings](rules-adjudication-questions.md)
+[Armor rules](converted/fallout-armor-vehicle-rules.md) · [Equipment tables](converted/fallout-player-equipment.md#table-5-17--light-armor)
+
+Source: *Fallout d20 Rules*, PDF pp. 72–77, armor, fit adjustments, and scratch-built suits. [Approved armor rulings](rules-adjudication-questions.md)
 
 ### Vehicles and transport
 
@@ -388,7 +424,9 @@ List suits, matching helmets, and replacement parts separately when inventories 
 
 Track the vehicle, its compatible fuel or power supply, and replacement parts as separate stock entries. Vehicle fuel is exceptionally scarce in 2277. The struggle over fuel was the primary cause of the war that ended the prewar world. An operational vehicle may still sit idle for lack of compatible fuel or power. Use the published gasoline and fusion rules when a vehicle's power source is known. Retain the approved Buggy top speed of 80 (8), Scouter's passenger-instead-of-cargo option, and Stripped Frame's one-time +200 lb. cargo adjustment. A source can have pieces or repair services without having an operational vehicle for sale.
 
-*Fallout d20 Rules*, PDF pp. 78–79, and *d20 Apocalypse*, vehicle fuel and modifications. [Vehicles and fuel](converted/fallout-armor-vehicle-rules.md#vehicles--pdf-7879) · [Fallout vehicle table](converted/fallout-player-equipment.md#table-5-21--vehicles) · [Apocalypse equipment and travel](converted/apocalypse-player-equipment-travel.md)
+[Vehicles and fuel](converted/fallout-armor-vehicle-rules.md#vehicles) · [Fallout vehicle table](converted/fallout-player-equipment.md#table-5-21--vehicles) · [Apocalypse equipment and travel](converted/apocalypse-player-equipment-travel.md)
+
+Source: *Fallout d20 Rules*, PDF pp. 78–79, and *d20 Apocalypse*, vehicle fuel and modifications.
 
 ### Medical and survival equipment
 
@@ -402,7 +440,9 @@ Track the vehicle, its compatible fuel or power supply, and replacement parts as
 
 Use the approved chem and Autodoc rulings for treatment effects, withdrawal, and operating limits. Approved starting packages still grant their listed consumables. Review implants, attribute enhancement, and nonmedical chems in their own equipment passes.
 
-*Fallout d20 Rules*, PDF pp. 48–53, and the approved *Drugs in the Wasteland* campaign rules. [Fallout equipment](converted/fallout-player-equipment.md#currency-equipment-and-services) · [Chem rules](converted/drugs.md) · [Adjudication log](rules-adjudication-questions.md)
+[Fallout equipment](converted/fallout-player-equipment.md#currency-equipment-and-services) · [Chem rules](converted/drugs.md)
+
+Source: *Fallout d20 Rules*, PDF pp. 48–53, and the approved *Drugs in the Wasteland* campaign rules. [Adjudication log](rules-adjudication-questions.md)
 
 ### Tools, communications, and field electronics
 
@@ -417,7 +457,9 @@ Use the approved chem and Autodoc rulings for treatment effects, withdrawal, and
 
 Track devices, compatible batteries or cells, removable media, and detachable modules as separate stock entries. A matching tape or module can be available independently of its host. The Stealth Boy continues to use SEC. Keep the existing kit requirements for skill checks and crafting.
 
-*Fallout d20 Rules*, PDF pp. 48–49, and *d20 Modern Core Rulebook*, professional equipment. [Fallout electronics](converted/fallout-player-equipment.md#currency-equipment-and-services) · [Core tool kits](converted/core-equipment-descriptions.md#professional-equipment)
+[Fallout electronics](converted/fallout-player-equipment.md#currency-equipment-and-services) · [Core tool kits](converted/core-equipment-descriptions.md#professional-equipment)
+
+Source: *Fallout d20 Rules*, PDF pp. 48–49, and *d20 Modern Core Rulebook*, professional equipment.
 
 ### Melee weapons and powered melee equipment
 
@@ -431,7 +473,9 @@ Track devices, compatible batteries or cells, removable media, and detachable mo
 
 Use each item's existing weapon profile and proficiency requirements. Its campaign PL does not change its printed classification, add a power requirement, or grant proficiency. Track SEC or other listed consumables separately where applicable.
 
-*Fallout d20 Rules*, PDF pp. 65–66, Tables 5-8 through 5-10. [Unarmed, conventional, and powered melee weapons](converted/fallout-player-equipment.md#table-5-8--unarmed-melee-weapons)
+[Unarmed, conventional, and powered melee weapons](converted/fallout-player-equipment.md#table-5-8--unarmed-melee-weapons)
+
+Source: *Fallout d20 Rules*, PDF pp. 65–66, Tables 5-8 through 5-10.
 
 ### Heavy firearms and Gauss weapons
 
@@ -446,7 +490,9 @@ Use each item's existing weapon profile and proficiency requirements. Its campai
 
 The PL 6 HK L30 follows the approved energy weapon availability rules. Keep each item's printed or adjudicated game profile and proficiency requirements. Approved starting packages determine starting weapons. Track ammunition separately, including 5mm, 4.73mm caseless, and 2mm EC according to each local inventory.
 
-*Fallout d20 Rules*, PDF pp. 63–65 and 69–70, and *d20 Future Tech*, PDF p. 19. [Fallout heavy weapons](converted/fallout-player-equipment.md#table-5-3--miniguns) · [Future Tech Gauss Rifle](converted/future-tech-player-advanced-gear.md#gauss-rifle)
+[Fallout heavy weapons](converted/fallout-player-equipment.md#table-5-3--miniguns) · [Future Tech Gauss Rifle](converted/future-tech-player-advanced-gear.md#gauss-rifle)
+
+Source: *Fallout d20 Rules*, PDF pp. 63–65 and 69–70, and *d20 Future Tech*, PDF p. 19.
 
 ### Grenades, traps, and breaching equipment
 
@@ -460,7 +506,9 @@ The PL 6 HK L30 follows the approved energy weapon availability rules. Keep each
 
 Keep the approved game profiles, including the Incendiary's initial and recurring damage, the T45LE and Salvage Cutter campaign records, and the PL 7 plasma grenade's separate profile. Table 5-12 footnote 4 remains unassigned. Track launchers, compatible ammunition, and separately listed consumables as independent stock.
 
-*Fallout d20 Rules*, PDF pp. 62 and 66–67, and *d20 Future Tech*, PDF pp. 20–21. [Fallout explosives and traps](converted/fallout-player-equipment.md#table-5-11--explosives) · [Future Tech prototype](converted/future-tech-player-advanced-gear.md#plasma-grenade)
+[Fallout explosives and traps](converted/fallout-player-equipment.md#table-5-11--explosives) · [Future Tech prototype](converted/future-tech-player-advanced-gear.md#plasma-grenade)
+
+Source: *Fallout d20 Rules*, PDF pp. 62 and 66–67, and *d20 Future Tech*, PDF pp. 20–21.
 
 ### Prosthetics, implants, and enhancement services
 
@@ -474,7 +522,9 @@ Keep the approved game profiles, including the Incendiary's initial and recurrin
 
 Track devices, installation and treatment services, and compatible replacement parts separately. Keep each entry's existing effects, prerequisites, and recovery terms. Attribute Enhancement is a one-time service under its Fallout entry. The Dermal Impact and Phoenix assault upgrades require their respective base implants.
 
-*Fallout d20 Rules*, PDF pp. 50–51, and *d20 Future*, PDF pp. 193–200. [Fallout equipment and enhancements](converted/fallout-player-equipment.md) · [Future cybernetics](converted/future-player-cybernetics.md)
+[Fallout equipment and enhancements](converted/fallout-player-equipment.md) · [Future cybernetics](converted/future-player-cybernetics.md)
+
+Source: *Fallout d20 Rules*, PDF pp. 50–51, and *d20 Future*, PDF pp. 193–200.
 
 ### Wasteland chems and addiction treatment
 
@@ -496,7 +546,9 @@ Standard Mentats grants a +2 enhancement bonus to Charisma and has a 20% addicti
 
 Chamelion grants +4 competence on Hide checks for 10 minutes after consumption. It grants no concealment or miss chance and has no addiction roll or crash. It remains PL 5 and uses its existing Craft (pharmaceuticals) DC 20 Lab recipe. *Drugs in the Wasteland*, PDF p. 3, with an approved campaign effect. [Chem entries](converted/drugs.md#new-and-completed-chem-entries)
 
-*Drugs in the Wasteland*, PDF pp. 1–3. [Chem rules and campaign rulings](converted/drugs.md) · [Adjudication log](rules-adjudication-questions.md)
+[Chem rules and campaign rulings](converted/drugs.md)
+
+Source: *Drugs in the Wasteland*, PDF pp. 1–3. [Adjudication log](rules-adjudication-questions.md)
 
 ### Robots, drones, and components
 
@@ -512,7 +564,9 @@ Robots up through PL 6 can be encountered outside the usual stock and salvage ch
 
 Track complete units, bare frames, compatible power supplies, controllers, software, replacement modules, and repair services separately. Use each component's own PL and check compatibility with the frame. A salvaged shell does not include working components unless the salvage record lists them. Approved starting packages determine issued gear. Player-character eligibility is a separate decision for the character options review.
 
-*Fallout d20 Rules*, PDF pp. 84–85, *d20 Future*, PDF pp. 175–192, and *d20 Future Tech*, PDF pp. 83–92. [Fallout robot encounter rules](converted/fallout-bestiary-player-effects.md) · [Future robotics](converted/future-player-robotics.md) · [Future Tech robotics](converted/future-tech-player-robotics.md)
+[Fallout robot encounter rules](converted/fallout-bestiary-player-effects.md) · [Future robotics](converted/future-player-robotics.md) · [Future Tech robotics](converted/future-tech-player-robotics.md)
+
+Source: *Fallout d20 Rules*, PDF pp. 84–85, *d20 Future*, PDF pp. 175–192, and *d20 Future Tech*, PDF pp. 83–92.
 
 ### Equipment modifications and gadget services
 
@@ -526,7 +580,9 @@ Track complete units, bare frames, compatible power supplies, controllers, softw
 
 Track base items, compatible modules and materials, and installation services separately. For a finished build, use the higher PL of the host and its fitted upgrades to assess access. A workshop can install a recovered module only if it has the tools and expertise the job requires. The PL assignments govern availability. Apply the approved Scribe Modify Item costs, time, checks, drawbacks, and one-upgrade limit when using that class feature. Use the applicable gadget's rules for other installations.
 
-*Fallout d20 Rules*, PDF pp. 25–26, and *d20 Future*, PDF pp. 59–64 and 75–77. [Scribe Modify Item](converted/fallout-player-perks-classes.md#scribe-modify-item) · [Universal gadgets](converted/future-player-gear-gadgets.md) · [PL 7 gadgets](converted/future-player-gear-pl7-8.md)
+[Scribe Modify Item](converted/fallout-player-perks-classes.md#scribe-modify-item) · [Universal gadgets](converted/future-player-gear-gadgets.md) · [PL 7 gadgets](converted/future-player-gear-pl7-8.md)
+
+Source: *Fallout d20 Rules*, PDF pp. 25–26, and *d20 Future*, PDF pp. 59–64 and 75–77.
 
 ### Piloted mecha, walking tanks, and support equipment
 
@@ -539,7 +595,9 @@ Track base items, compatible modules and materials, and installation services se
 
 Track complete machines, bare frames, compatible fuel or power supplies, fitted systems, ammunition, replacement parts, and repair services separately. A salvage site can yield a bare or incomplete frame. Apply each component's PL and compatibility requirements, and use the highest PL in a complete build for access. Keep approved slot, damage, and repair rulings. Use the armor rules for wearable power armor and the robotics rules for autonomous robots, even when those robots are walker-sized.
 
-*d20 Future*, PDF pp. 153–174, and *d20 Future Tech*, PDF pp. 64–82. [Mecha rules](converted/future-player-mecha.md) · [Walker models](converted/future-tech-player-mecha-models.md) · [Walking tanks](converted/future-tech-player-mecha-combat.md#mecha-as-walking-tanks)
+[Mecha rules](converted/future-player-mecha.md) · [Walker models](converted/future-tech-player-mecha-models.md) · [Walking tanks](converted/future-tech-player-mecha-combat.md#mecha-as-walking-tanks)
+
+Source: *d20 Future*, PDF pp. 153–174, and *d20 Future Tech*, PDF pp. 64–82.
 
 ### Spacecraft and orbital infrastructure
 
@@ -552,7 +610,9 @@ Track complete machines, bare frames, compatible fuel or power supplies, fitted 
 
 Spacecraft are rare campaign assets. Track craft, fitted systems, fuel or power, and ground or orbital support separately. A faction's control of an orbital installation does not by itself establish ownership of a working spacecraft.
 
-*d20 Future*, PDF pp. 120–146, and *d20 Future Tech*, PDF pp. 39–54. [Starship profiles](converted/future-player-starship-profiles.md) · [Starship systems](converted/future-player-starship-systems.md) · [Orbital stations](converted/future-tech-player-starships-templates.md) · [Generator reference](converted/future-tech-player-starship-design.md#singularity-generator-pl-9)
+[Starship profiles](converted/future-player-starship-profiles.md) · [Starship systems](converted/future-player-starship-systems.md) · [Orbital stations](converted/future-tech-player-starships-templates.md) · [Generator reference](converted/future-tech-player-starship-design.md#singularity-generator-pl-9)
+
+Source: *d20 Future*, PDF pp. 120–146, and *d20 Future Tech*, PDF pp. 39–54.
 
 ### Fabrication and industrial equipment
 
@@ -566,7 +626,9 @@ Spacecraft are rare campaign assets. Track craft, fitted systems, fuel or power,
 
 Track facilities, machines, compatible power, tooling, modules, feedstock, and production services separately. A settlement can offer the output of a working salvaged machine even when it lacks the infrastructure to build a replacement.
 
-*d20 Future Tech*, PDF pp. 55–62, and the campaign's 2277 faction technology notes. [Fabrication equipment reference](converted/future-tech-player-systems.md#home-life)
+[Fabrication equipment reference](converted/future-tech-player-systems.md#home-life)
+
+Source: *d20 Future Tech*, PDF pp. 55–62, and the campaign's 2277 faction technology notes.
 
 ### Settlement utilities and fixed infrastructure
 
@@ -580,7 +642,9 @@ Track facilities, machines, compatible power, tooling, modules, feedstock, and p
 
 Track fixed installations, controls, replacement parts, fuel or power, treatment consumables, and utility services separately. Record whether a site is operational, what it depends on, and who controls access. A settlement can run on a salvaged installation above its own PL if it can meet those dependencies. Use the existing equipment profiles where available and the medical and survival rules for portable supplies.
 
-*d20 Apocalypse*, PDF pp. 24–39, and the campaign's 2277 faction technology notes. [Electrical generator](converted/apocalypse-player-equipment-travel.md#electrical-generator)
+[Electrical generator](converted/apocalypse-player-equipment-travel.md#electrical-generator)
+
+Source: *d20 Apocalypse*, PDF pp. 24–39, and the campaign's 2277 faction technology notes.
 
 ## Encounter procedures
 
@@ -596,7 +660,9 @@ Track fixed installations, controls, replacement parts, fuel or power, treatment
 
 Track initiative order, awareness during surprise, and current posture separately. Use the approved injury rules for actions at 0 HP.
 
-*d20 Modern Core Rulebook*, PDF pp. 129–148, and *Fallout d20 Rules*, PDF pp. 15, 18, 46–47 and 91. [Core combat sequence](converted/core-combat-basics.md) · [Core actions](converted/core-combat-actions.md) · [Fallout combat](converted/fallout-player-combat.md) · [Adjudication log](rules-adjudication-questions.md)
+[Core combat sequence](converted/core-combat-basics.md) · [Core actions](converted/core-combat-actions.md) · [Fallout combat](converted/fallout-player-combat.md)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 129–148, and *Fallout d20 Rules*, PDF pp. 15, 18, 46–47 and 91. [Adjudication log](rules-adjudication-questions.md)
 
 ### Attack rolls, Defense, cover, and concealment
 
@@ -610,7 +676,9 @@ Track initiative order, awareness during surprise, and current posture separatel
 
 Track cover and concealment separately for each attack when position or visibility changes. Use the running and prone modifiers from the approved movement rules. Specific equipment and features apply their listed exceptions.
 
-*d20 Modern Core Rulebook*, PDF pp. 129–148, and *Fallout d20 Rules*, PDF pp. 15, 46–47, 72, and 75–77. [Core attack and Defense](converted/core-combat-basics.md) · [Core cover and concealment](converted/core-combat-part-3.md#cover) · [Fallout combat](converted/fallout-player-combat.md) · [Adjudication log](rules-adjudication-questions.md)
+[Core attack and Defense](converted/core-combat-basics.md) · [Core cover and concealment](converted/core-combat-part-3.md#cover) · [Fallout combat](converted/fallout-player-combat.md)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 129–148, and *Fallout d20 Rules*, PDF pp. 15, 46–47, 72, and 75–77. [Adjudication log](rules-adjudication-questions.md)
 
 ### Damage, critical hits, and follow-up attacks
 
@@ -624,7 +692,9 @@ Track cover and concealment separately for each attack when position or visibili
 
 Apply approved feature-specific procedures, including Improved Iron Fist's same bonus on the triggering unarmed hit and later hits that round. On a successful Reflex save that normally halves area damage, Hit the Deck reduces the damage to one-quarter of the original amount, rounded down.
 
-*d20 Modern Core Rulebook*, PDF pp. 82, 86, 129–148, 169, and 182–184, *Fallout d20 Rules*, PDF pp. 15–18, and *Drugs in the Wasteland*, PDF pp. 1–2. [Core critical hits](converted/core-combat-basics.md) · [Core damage and two-weapon fighting](converted/core-combat-part-3.md) · [Adjudication log](rules-adjudication-questions.md)
+[Core critical hits](converted/core-combat-basics.md) · [Core damage and two-weapon fighting](converted/core-combat-part-3.md)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 82, 86, 129–148, 169, and 182–184, *Fallout d20 Rules*, PDF pp. 15–18, and *Drugs in the Wasteland*, PDF pp. 1–2. [Adjudication log](rules-adjudication-questions.md)
 
 ### Grappling, disarming, and other special maneuvers
 
@@ -638,7 +708,9 @@ Apply approved feature-specific procedures, including Improved Iron Fist's same 
 
 Apply feat and class exceptions to the maneuver they modify. Track grappling, pinned, prone, and restrained states separately so each uses its applicable Defense, action, and escape rules.
 
-*d20 Modern Core Rulebook*, PDF pp. 61 and 149–156, *Fallout d20 Rules*, PDF p. 88, *d20 Future*, PDF p. 199, and *d20 Apocalypse*, PDF pp. 41 and 43–44. [Core special attacks](converted/core-special-attacks-objects.md) · [Core grappling and movement maneuvers](converted/core-maneuvers-vehicle-scale.md) · [Fallout creature effects](converted/fallout-bestiary-player-effects.md) · [Adjudication log](rules-adjudication-questions.md)
+[Core special attacks](converted/core-special-attacks-objects.md) · [Core grappling and movement maneuvers](converted/core-maneuvers-vehicle-scale.md) · [Fallout creature effects](converted/fallout-bestiary-player-effects.md)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 61 and 149–156, *Fallout d20 Rules*, PDF p. 88, *d20 Future*, PDF p. 199, and *d20 Apocalypse*, PDF pp. 41 and 43–44. [Adjudication log](rules-adjudication-questions.md)
 
 ### Ranged weapons, firing modes, and ammunition
 
@@ -652,7 +724,9 @@ Apply feat and class exceptions to the maneuver they modify. Track grappling, pi
 
 Check that the weapon has enough compatible ammunition for the selected attack or fire mode, and deduct the listed expenditure once when used. Carry the remaining loaded count between turns and encounters. A spare reload in a starting package uses the selected weapon's approved capacity.
 
-*d20 Modern Core Rulebook*, PDF pp. 82–84, 135–138, and 149–150, *Fallout d20 Rules*, PDF pp. 46–47 and 62–70, and *d20 Future*, PDF p. 64. [Core combat actions](converted/core-combat-actions.md) · [Core firearm modes](converted/core-special-attacks-objects.md) · [Fallout suppression](converted/fallout-player-combat.md#suppressing-or-covering-fire) · [Adjudication log](rules-adjudication-questions.md)
+[Core combat actions](converted/core-combat-actions.md) · [Core firearm modes](converted/core-special-attacks-objects.md) · [Fallout suppression](converted/fallout-player-combat.md#suppressing-or-covering-fire)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 82–84, 135–138, and 149–150, *Fallout d20 Rules*, PDF pp. 46–47 and 62–70, and *d20 Future*, PDF p. 64. [Adjudication log](rules-adjudication-questions.md)
 
 ### Area effects, traps, and environmental hazards
 
@@ -666,7 +740,9 @@ Check that the weapon has enough compatible ammunition for the selected attack o
 
 Record the affected area, when it expires, and which creatures have ongoing exposure or conditions. Apply each save to the effect it governs. When a profile calls for a follow-up save only after a failure, follow that sequence.
 
-*d20 Modern Core Rulebook*, PDF pp. 59–60, 145–152, and 212–216, *Fallout d20 Rules*, PDF pp. 18, 46–47, and 66–67, and *d20 Future*, PDF pp. 67–85. [Core hazards](converted/core-player-hazards.md) · [Fallout equipment](converted/fallout-player-equipment.md#table-5-11--explosives) · [Future environments](converted/future-player-environments.md) · [Adjudication log](rules-adjudication-questions.md)
+[Core hazards](converted/core-player-hazards.md) · [Fallout equipment](converted/fallout-player-equipment.md#table-5-11--explosives) · [Future environments](converted/future-player-environments.md)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 59–60, 145–152, and 212–216, *Fallout d20 Rules*, PDF pp. 18, 46–47, and 66–67, and *d20 Future*, PDF pp. 67–85. [Adjudication log](rules-adjudication-questions.md)
 
 ### Vehicle chases, collisions, and repairs
 
@@ -680,7 +756,9 @@ Record the affected area, when it expires, and which creatures have ongoing expo
 
 Track speed category, vehicle HP and disabled status, occupant conditions, fuel or power, and repair parts separately. Apply specific vehicle profiles and approved modifications, including Stripped Frame's one-time cargo increase and its occupant cover and hardness adjustments.
 
-*d20 Modern Core Rulebook*, PDF pp. 71, 78, 124, and 155–164, *Fallout d20 Rules*, PDF pp. 78–79, and *d20 Apocalypse*, PDF p. 33. [Core vehicle combat](converted/core-vehicle-combat.md) · [Fallout vehicles](converted/fallout-armor-vehicle-rules.md) · [Approved vehicle availability](design/fallout-equipment-availability.md#vehicles-and-transport-approved) · [Adjudication log](rules-adjudication-questions.md)
+[Core vehicle combat](converted/core-vehicle-combat.md) · [Fallout vehicles](converted/fallout-armor-vehicle-rules.md)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 71, 78, 124, and 155–164, *Fallout d20 Rules*, PDF pp. 78–79, and *d20 Apocalypse*, PDF p. 33. [Approved vehicle availability](design/fallout-equipment-availability.md#vehicles-and-transport-approved) · [Adjudication log](rules-adjudication-questions.md)
 
 ### Travel, scouting, and ruin exploration
 
@@ -695,7 +773,9 @@ Track speed category, vehicle HP and disabled status, occupant conditions, fuel 
 
 Track route progress, elapsed time, remaining supplies, site condition, searched areas, and recovered stock separately. Use the approved equipment access rules to place unusually advanced salvage and the approved hazard rules when a search exposes a danger.
 
-*d20 Apocalypse*, PDF pp. 16–24 and 24–39, *d20 Modern Core Rulebook*, PDF pp. 119–121 and 214, *d20 Past*, PDF pp. 35–36, and *d20 Future*, PDF p. 25. [Ruins and scavenging](converted/apocalypse-player-ruins-trade.md) · [Apocalypse travel](converted/apocalypse-player-equipment-travel.md) · [Core light and hazards](converted/core-player-hazards.md) · [Adjudication log](rules-adjudication-questions.md)
+[Ruins and scavenging](converted/apocalypse-player-ruins-trade.md) · [Apocalypse travel](converted/apocalypse-player-equipment-travel.md) · [Core light and hazards](converted/core-player-hazards.md)
+
+Source: *d20 Apocalypse*, PDF pp. 16–24 and 24–39, *d20 Modern Core Rulebook*, PDF pp. 119–121 and 214, *d20 Past*, PDF pp. 35–36, and *d20 Future*, PDF p. 25. [Adjudication log](rules-adjudication-questions.md)
 
 ### Social encounters, negotiation, and faction reactions
 
@@ -709,7 +789,9 @@ Track route progress, elapsed time, remaining supplies, site condition, searched
 
 Track scene-specific attitude, temporary influence, and lasting faction standing separately. Record obligations or changes in standing when they follow from the outcome. Use Core initiative and surprise if the encounter turns into combat.
 
-*d20 Modern Core Rulebook*, PDF pp. 57–76, 82, and 187–188, *Fallout d20 Rules*, PDF p. 22, and *d20 Future*, PDF p. 18. [Core social skills](converted/core-skills-part-2.md) · [Negotiator](converted/core-advanced-classes-part-4.md#negotiator) · [Fallout Barter](converted/fallout-player-perks-classes.md#barter) · [Approved faction standing](design/fallout-character-options.md#allegiances-reputation-and-faction-standing-approved)
+[Core social skills](converted/core-skills-part-2.md) · [Negotiator](converted/core-advanced-classes-part-4.md#negotiator) · [Fallout Barter](converted/fallout-player-perks-classes.md#barter)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 57–76, 82, and 187–188, *Fallout d20 Rules*, PDF p. 22, and *d20 Future*, PDF p. 18. [Approved faction standing](design/fallout-character-options.md#allegiances-reputation-and-faction-standing-approved)
 
 ### Encounter outcomes, rewards, and aftermath
 
@@ -723,7 +805,9 @@ Track scene-specific attitude, temporary influence, and lasting faction standing
 
 Record which participants received XP and which rewards or consequences remain outstanding. Use the approved level advancement rules when an XP award crosses a threshold.
 
-*d20 Modern Core Rulebook*, PDF pp. 40–42 and 205–210, *Fallout d20 Rules*, PDF pp. 22 and 48, and *d20 Apocalypse*, PDF pp. 23–24. [Core encounter rewards](converted/core-player-hazards.md) · [Fallout Barter and Trade Units](converted/fallout-player-perks-classes.md#barter) · [Approved advancement rules](design/fallout-character-options.md#experience-level-advancement-and-multiclassing-approved) · [Adjudication log](rules-adjudication-questions.md)
+[Core encounter rewards](converted/core-player-hazards.md) · [Fallout Barter and Trade Units](converted/fallout-player-perks-classes.md#barter)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 40–42 and 205–210, *Fallout d20 Rules*, PDF pp. 22 and 48, and *d20 Apocalypse*, PDF pp. 23–24. [Approved advancement rules](design/fallout-character-options.md#experience-level-advancement-and-multiclassing-approved) · [Adjudication log](rules-adjudication-questions.md)
 
 ### Creatures, NPCs, and encounter composition
 
@@ -737,7 +821,9 @@ Record which participants received XP and which rewards or consequences remain o
 
 Track each participant's profile, disposition, equipment, and ongoing effects separately. Record changes to the encounter setup before using the final EL for rewards. Apply the approved action, social, and aftermath rules as the encounter develops.
 
-*Fallout d20 Rules*, PDF pp. 80–90, *d20 Modern Core Rulebook*, PDF pp. 208–210, and *d20 Future Tech*, PDF pp. 89–90. [Fallout Bestiary effects](converted/fallout-bestiary-player-effects.md) · [Core encounter and XP rules](converted/core-player-hazards.md) · [Approved robotics access](design/fallout-equipment-availability.md#robots-drones-and-components-approved) · [Adjudication log](rules-adjudication-questions.md)
+[Fallout Bestiary effects](converted/fallout-bestiary-player-effects.md) · [Core encounter and XP rules](converted/core-player-hazards.md)
+
+Source: *Fallout d20 Rules*, PDF pp. 80–90, *d20 Modern Core Rulebook*, PDF pp. 208–210, and *d20 Future Tech*, PDF pp. 89–90. [Approved robotics access](design/fallout-equipment-availability.md#robots-drones-and-components-approved) · [Adjudication log](rules-adjudication-questions.md)
 
 ### Piloted mecha and walking tank encounters
 
@@ -751,13 +837,17 @@ Track each participant's profile, disposition, equipment, and ongoing effects se
 
 Track the crew, frame HP, slot and system condition, and power and ammunition separately. Use the approved equipment access rules when selecting frames, components, and prototypes.
 
-*d20 Future*, PDF pp. 153–174, and *d20 Future Tech*, PDF pp. 63–74. [Mecha rules](converted/future-player-mecha.md) · [Walking tanks and crew actions](converted/future-tech-player-mecha-combat.md) · [Approved mecha access](design/fallout-equipment-availability.md#piloted-mecha-walking-tanks-and-support-equipment-approved) · [Adjudication log](rules-adjudication-questions.md)
+[Mecha rules](converted/future-player-mecha.md) · [Walking tanks and crew actions](converted/future-tech-player-mecha-combat.md)
+
+Source: *d20 Future*, PDF pp. 153–174, and *d20 Future Tech*, PDF pp. 63–74. [Approved mecha access](design/fallout-equipment-availability.md#piloted-mecha-walking-tanks-and-support-equipment-approved) · [Adjudication log](rules-adjudication-questions.md)
 
 ### Spacecraft and orbital encounters
 
 Use the adjudicated starship rules when a named spacecraft or orbital asset enters play. Sideswipe requires the initiating pilot to win the opposed check and meet the size-adjusted DC before collision damage applies. Tactical Orders and Jam Targeting Data each expire just before the acting crew member's next turn. Use one shared shield HP pool per ship and each functioning shield's coverage. Apply qualifying damage once, with critical hits bypassing the pool. Reroute Power rounds down with a minimum adjustment of 1 HD and cannot drain an empty shield. Crew actions and fitted systems follow the approved profiles.
 
-*d20 Future Tech*, PDF pp. 39–44. [Starship maneuvers](converted/future-tech-player-starship-maneuvers.md) · [Starship systems](converted/future-tech-player-starship-systems.md) · [Approved spacecraft access](design/fallout-equipment-availability.md#spacecraft-and-orbital-infrastructure-resolved-under-delegated-spaceship-rulings)
+[Starship maneuvers](converted/future-tech-player-starship-maneuvers.md) · [Starship systems](converted/future-tech-player-starship-systems.md)
+
+Source: *d20 Future Tech*, PDF pp. 39–44. [Approved spacecraft access](design/fallout-equipment-availability.md#spacecraft-and-orbital-infrastructure-resolved-under-delegated-spaceship-rulings)
 
 ### Investigation, infiltration, and alarms
 
@@ -771,7 +861,9 @@ Use the adjudicated starship rules when a named spacecraft or orbital asset ente
 
 Track discovered evidence, unresolved leads, observer awareness, and alarm status separately. When an infiltration or investigation resolves the encounter objective, use the approved encounter reward procedure.
 
-*d20 Modern Core Rulebook*, PDF pp. 57–76 and 134–135. [Investigation and infiltration skills](converted/core-skills-part-2.md) · [Search and Move Silently](converted/core-skills-part-3.md) · [Core awareness and surprise](converted/core-combat-basics.md) · [Adjudication log](rules-adjudication-questions.md)
+[Investigation and infiltration skills](converted/core-skills-part-2.md) · [Search and Move Silently](converted/core-skills-part-3.md) · [Core awareness and surprise](converted/core-combat-basics.md)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 57–76 and 134–135. [Adjudication log](rules-adjudication-questions.md)
 
 ### Withdrawal, pursuit, surrender, and reinforcements
 
@@ -785,7 +877,9 @@ Track discovered evidence, unresolved leads, observer awareness, and alarm statu
 
 Track withdrawal, pursuit, surrender terms, and reinforcement arrivals separately. The GM uses the scene's stakes and NPC motives to determine reactions where no specific morale rule applies.
 
-*d20 Modern Core Rulebook*, PDF pp. 134–140 and 208–210. [Joining a battle](converted/core-combat-basics.md) · [Withdraw and threatened squares](converted/core-combat-part-3.md) · [Encounter objectives and rewards](converted/core-player-hazards.md)
+[Joining a battle](converted/core-combat-basics.md) · [Withdraw and threatened squares](converted/core-combat-part-3.md) · [Encounter objectives and rewards](converted/core-player-hazards.md)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 134–140 and 208–210.
 
 ### Allied support, orders, and communication
 
@@ -799,7 +893,9 @@ Track withdrawal, pursuit, surrender terms, and reinforcement arrivals separatel
 
 Track active orders, communication availability, and temporary support bonuses separately. Use the approved encounter-specific crew actions where they apply.
 
-*d20 Modern Core Rulebook*, PDF pp. 129–138 and 149, and *Fallout d20 Rules*, PDF pp. 37–38. [Core combat actions](converted/core-combat-actions.md) · [Core Aid Another](converted/core-special-attacks-objects.md) · [Raider Ringleader](converted/fallout-player-perks-classes.md#raider-ringleader) · [Adjudication log](rules-adjudication-questions.md)
+[Core combat actions](converted/core-combat-actions.md) · [Core Aid Another](converted/core-special-attacks-objects.md) · [Raider Ringleader](converted/fallout-player-perks-classes.md#raider-ringleader)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 129–138 and 149, and *Fallout d20 Rules*, PDF pp. 37–38. [Adjudication log](rules-adjudication-questions.md)
 
 ### Barriers, destructible objects, and equipment objectives
 
@@ -813,7 +909,9 @@ Track active orders, communication availability, and temporary support bonuses s
 
 Track object HP, whether the object functions, whether it still provides cover, and whether the route is open separately. Update the encounter objective when the relevant condition is met.
 
-*d20 Modern Core Rulebook*, PDF pp. 145–152, and *Fallout d20 Rules*, PDF pp. 62 and 66–67, with approved campaign equipment profiles. [Core object rules](converted/core-special-attacks-objects.md) · [Fallout campaign equipment](converted/fallout-player-equipment.md#table-5-12--traps-and-landmines) · [Approved breaching availability](design/fallout-equipment-availability.md#grenades-traps-and-breaching-equipment-approved)
+[Core object rules](converted/core-special-attacks-objects.md) · [Fallout campaign equipment](converted/fallout-player-equipment.md#table-5-12--traps-and-landmines)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 145–152, and *Fallout d20 Rules*, PDF pp. 62 and 66–67, with approved campaign equipment profiles. [Approved breaching availability](design/fallout-equipment-availability.md#grenades-traps-and-breaching-equipment-approved)
 
 ### Visibility, special senses, and detection
 
@@ -827,7 +925,9 @@ Track object HP, whether the object functions, whether it still provides cover, 
 
 Track light or visibility by area, active sensor or device effects, and observer awareness separately. Treat cover independently under the approved attack and Defense rules.
 
-*d20 Modern Core Rulebook*, PDF pp. 146–147, 214, and 227–229, and *d20 Future*, PDF pp. 75–77 and 186. [Core concealment](converted/core-combat-part-3.md#concealment) · [Core lighting](converted/core-player-hazards.md) · [Future gear and gadgets](converted/future-player-gear-pl7-8.md) · [Robotic sensors](converted/future-player-robotics.md) · [Adjudication log](rules-adjudication-questions.md)
+[Core concealment](converted/core-combat-part-3.md#concealment) · [Core lighting](converted/core-player-hazards.md) · [Future gear and gadgets](converted/future-player-gear-pl7-8.md) · [Robotic sensors](converted/future-player-robotics.md)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 146–147, 214, and 227–229, and *d20 Future*, PDF pp. 75–77 and 186. [Adjudication log](rules-adjudication-questions.md)
 
 ### Poison, disease, and radiation exposure
 
@@ -839,7 +939,9 @@ Track light or visibility by area, active sensor or device effects, and observer
 | Protection and separate effects | Qualifying total cover reduces radiation exposure by one degree per full 10 hardness and can reduce it to none, which requires no save. Use the listed immunity or bonus for the step it affects. A Radiation Beam hit resolves its direct damage separately from its Fortitude DC 18 radiation save. |
 | End of encounter | Record unresolved exposures, incubation, scheduled saves, and resulting damage or conditions separately. Continue their clocks across encounters and apply treatment on its existing terms. |
 
-*d20 Modern Core Rulebook*, PDF pp. 215–216 and 395–396, *Fallout d20 Rules*, PDF pp. 15–16 and 46–47, *d20 Future*, PDF pp. 81–82, *d20 Future Tech*, PDF p. 76, and *d20 Apocalypse*, PDF pp. 14–15 and 55. [Core poison and disease](converted/core-player-hazards.md) · [Core radiation](converted/core-player-web-enhancement-radiation.md) · [Approved character recovery](design/fallout-character-options.md#injury-recovery-and-persistent-character-effects-approved) · [Adjudication log](rules-adjudication-questions.md)
+[Core poison and disease](converted/core-player-hazards.md) · [Core radiation](converted/core-player-web-enhancement-radiation.md)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 215–216 and 395–396, *Fallout d20 Rules*, PDF pp. 15–16 and 46–47, *d20 Future*, PDF pp. 81–82, *d20 Future Tech*, PDF p. 76, and *d20 Apocalypse*, PDF pp. 14–15 and 55. [Approved character recovery](design/fallout-character-options.md#injury-recovery-and-persistent-character-effects-approved) · [Adjudication log](rules-adjudication-questions.md)
 
 ### Psionic effects and countermeasures
 
@@ -853,7 +955,9 @@ Track light or visibility by area, active sensor or device effects, and observer
 
 Track free uses, power points, active powers, and suppression separately. Apply the equipment availability rules to psionic devices. An encounter unlock or reward grants only the options specified by that feature.
 
-*d20 Modern Core Rulebook*, PDF pp. 361–373, and *d20 Future*, PDF p. 77. [Core manifestation procedures](converted/core-player-fx-procedures.md#psionic-manifestation) · [Psionic powers](converted/core-player-fx-powers.md) · [Approved psionic progression](design/fallout-character-options.md#mutations-and-psionic-progression-approved) · [Adjudication log](rules-adjudication-questions.md)
+[Core manifestation procedures](converted/core-player-fx-procedures.md#psionic-manifestation) · [Psionic powers](converted/core-player-fx-powers.md)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 361–373, and *d20 Future*, PDF p. 77. [Approved psionic progression](design/fallout-character-options.md#mutations-and-psionic-progression-approved) · [Adjudication log](rules-adjudication-questions.md)
 
 ### Mounted encounters and pack animals
 
@@ -867,7 +971,9 @@ Track free uses, power points, active powers, and suppression separately. Apply 
 
 Track mount HP and conditions, rider position, training, control, movement, and carried load separately. Use approved companion or equipment access rules to determine how the party acquired the animal. Apply Core initiative and surprise when combat begins.
 
-*d20 Modern Core Rulebook*, PDF pp. 72–73 and 122–123, and *d20 Apocalypse*, PDF p. 39. [Core Ride](converted/core-skills-part-3.md#ride) · [Apocalypse mounted combat](converted/apocalypse-player-equipment-travel.md#combat-while-mounted) · [Approved transport equipment](design/fallout-equipment-availability.md#vehicles-and-transport-approved)
+[Core Ride](converted/core-skills-part-3.md#ride) · [Apocalypse mounted combat](converted/apocalypse-player-equipment-travel.md#combat-while-mounted)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 72–73 and 122–123, and *d20 Apocalypse*, PDF p. 39. [Approved transport equipment](design/fallout-equipment-availability.md#vehicles-and-transport-approved)
 
 ### Field treatment, stabilization, and evacuation
 
@@ -881,7 +987,9 @@ Track mount HP and conditions, rider position, training, control, movement, and 
 
 Track patient HP and stabilization separately from treatment attempts and supplies spent. Record the carrier or vehicle moving the patient and any pending check or expiration that matters during transport.
 
-*d20 Modern Core Rulebook*, PDF pp. 75–76, 122–123, and 142–143, *Fallout d20 Rules*, PDF pp. 39 and 50, and *d20 Future Tech*, PDF p. 59. [Treat Injury](converted/core-skills-part-3.md#treat-injury) · [Core loads and movement](converted/core-equipment-capacity-vehicles.md#carrying-capacity) · [Adjudication log](rules-adjudication-questions.md)
+[Treat Injury](converted/core-skills-part-3.md#treat-injury) · [Core loads and movement](converted/core-equipment-capacity-vehicles.md#carrying-capacity)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 75–76, 122–123, and 142–143, *Fallout d20 Rules*, PDF pp. 39 and 50, and *d20 Future Tech*, PDF p. 59. [Adjudication log](rules-adjudication-questions.md)
 
 ### Terrain, vertical movement, and falls
 
@@ -895,7 +1003,9 @@ Track patient HP and stabilization separately from treatment attempts and suppli
 
 Track terrain, elevation, temporary surface effects, and a participant's resulting position separately. Reassess the route when a barrier or surface changes during play.
 
-*d20 Modern Core Rulebook*, PDF pp. 67, 76, 144, 149–155, and 215, *d20 Future*, PDF pp. 16 and 82–83, and *d20 Future Tech*, PDF pp. 15–18. [Core movement](converted/core-combat-part-3.md) · [Core skills](converted/core-skills-part-3.md) · [Core falling](converted/core-player-hazards.md) · [Future gravity](converted/future-player-environments.md) · [Adjudication log](rules-adjudication-questions.md)
+[Core movement](converted/core-combat-part-3.md) · [Core skills](converted/core-skills-part-3.md) · [Core falling](converted/core-player-hazards.md) · [Future gravity](converted/future-player-environments.md)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 67, 76, 144, 149–155, and 215, *d20 Future*, PDF pp. 16 and 82–83, and *d20 Future Tech*, PDF pp. 15–18. [Adjudication log](rules-adjudication-questions.md)
 
 ### Encounter checks, retries, and time pressure
 
@@ -909,7 +1019,9 @@ Track terrain, elevation, temporary surface effects, and a participant's resulti
 
 Track elapsed time, resolved consequences, and any pending or newly eligible attempt separately. Apply the approved action economy when checks occur in initiative.
 
-*d20 Modern Core Rulebook*, PDF pp. 43–49, *Fallout d20 Rules*, PDF pp. 15 and 22, *d20 Future*, PDF p. 25, and *d20 Future Tech*, PDF p. 13. [Core skill checks](converted/core-skills-part-1.md) · [Fallout traits](converted/fallout-player-traits.md) · [Adjudication log](rules-adjudication-questions.md)
+[Core skill checks](converted/core-skills-part-1.md) · [Fallout traits](converted/fallout-player-traits.md)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 43–49, *Fallout d20 Rules*, PDF pp. 15 and 22, *d20 Future*, PDF p. 25, and *d20 Future Tech*, PDF p. 13. [Adjudication log](rules-adjudication-questions.md)
 
 ### Encounter setup and scene transitions
 
@@ -923,7 +1035,9 @@ Track elapsed time, resolved consequences, and any pending or newly eligible att
 
 Track the scene objective, active procedure, scale, and handoff state separately. This section brings the approved encounter procedures together for use at the table.
 
-*d20 Modern Core Rulebook*, PDF pp. 129–135, 155–164, and 206–210. [Core combat sequence](converted/core-combat-basics.md) · [Core vehicle scales](converted/core-maneuvers-vehicle-scale.md) · [Core encounter difficulty](converted/core-player-hazards.md) · [Equipment availability](design/fallout-equipment-availability.md)
+[Core combat sequence](converted/core-combat-basics.md) · [Core vehicle scales](converted/core-maneuvers-vehicle-scale.md) · [Core encounter difficulty](converted/core-player-hazards.md)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 129–135, 155–164, and 206–210. [Equipment availability](design/fallout-equipment-availability.md)
 
 ### Readied actions, interruptions, and defensive turns
 
@@ -937,7 +1051,9 @@ Track the scene objective, active procedure, scale, and handoff state separately
 
 Track a readied action and its trigger, delayed initiative, attacks of opportunity used, and temporary Defense bonuses separately. Keep the approved one-action-point-per-round limit even when an action resolves outside the character's usual turn.
 
-*d20 Modern Core Rulebook*, PDF pp. 76, 135–148, and *Fallout d20 Rules*, PDF p. 15. [Core actions](converted/core-combat-actions.md) · [Core special initiative actions](converted/core-combat-part-3.md#special-initiative-actions-ready) · [Tumble](converted/core-skills-part-3.md#tumble) · [Adjudication log](rules-adjudication-questions.md)
+[Core actions](converted/core-combat-actions.md) · [Core special initiative actions](converted/core-combat-part-3.md#special-initiative-actions-ready) · [Tumble](converted/core-skills-part-3.md#tumble)
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 76, 135–148, and *Fallout d20 Rules*, PDF p. 15. [Adjudication log](rules-adjudication-questions.md)
 
 ## Rules precedence and encounter exceptions
 
@@ -961,22 +1077,15 @@ Two source items follow the approved PL ceiling. Hellgel is reference-only at it
 | --- | --- |
 | Species and background traits | [Fallout character creation](converted/fallout-character-creation.md#playable-species) |
 | Class progression and options | [Core basic class tables](converted/core-basic-class-tables.md), [Core class features](converted/core-basic-class-features.md), [Core Techie](converted/core-techie.md), [Fallout prestige classes](converted/fallout-player-perks-classes.md#prestige-classes) |
-| Skills, feats, and traits | [Core skill table](converted/core-skill-table.md), [Core feats part 1](converted/core-feats-part-1.md), [Core feats part 2](converted/core-feats-part-2.md), [Fallout traits](converted/fallout-player-traits.md) |
+| Skills, feats, and traits | [Core skill table](converted/core-skill-table.md), [Feat prerequisites](converted/core-feats-part-1.md), [Feats from Deceptive through Windfall](converted/core-feats-part-2.md), [Fallout traits](converted/fallout-player-traits.md) |
 | Campaign item profiles | [Fallout equipment](converted/fallout-player-equipment.md), [Armor and vehicles](converted/fallout-armor-vehicle-rules.md), [Chem effects and withdrawal](converted/drugs.md) |
 | Creature effects | [Fallout bestiary](converted/fallout-bestiary-player-effects.md) |
 | Exact rulings and physical PDF pages | [Adjudication record by source](rules-adjudication-questions.md) |
 
-When a linked conversion retains a conflicting printed value, apply the approved campaign text here or the applicable approved adjudication. A resolved source correction does not by itself make a reference-only option selectable.
+When a reference gives a different value, apply the approved campaign text here or the applicable approved adjudication. A resolved source correction does not by itself make a reference-only option selectable.
 
-## Open items before implementation
+## Decisions at the table
 
-### Structured data to reconcile
+The GM sets faction permissions, actual stock, site conditions and psionic progression milestones.
 
-| Area | Implementation risk |
-| --- | --- |
-| Source precedence and access | The converted bundles contain source values alongside campaign values. The initial equipment catalog publishes a limited set of approved longarms and chems with stock sources separate from PL. The wider compendium still needs campaign overrides and eligibility for selectable, progression-gated, NPC-only, and reference-only content. [Compendium package](../packages/compendium/README.md) |
-| Basic classes, feats, and combat | Converted records still include Fast Hero level-7 Defense +5, Linguist's extra Intelligence modifier, Combat Martial Arts with only BAB +1, and the original two-weapon feat text. Fallout combat also retains the printed prone attack bonus and longarm distance penalty. Apply CORE-02, CORE-05, CORE-13, CORE-21 and FALLOUT-14 to campaign-active records before importing them. [Class features](../rules/converted/core-basic-class-features.json) · [Core feats](../rules/converted/core-feats-part-1.json) · [Fallout combat](../rules/converted/fallout-player-combat.json) |
-| Advanced classes and Fallout features | Both source Explorer records are named Explorer. Keep their IDs distinct, expose the approved campaign names, and apply the approved Expedition Explorer progression and feat filters. Salvager Defense and Reputation also need campaign progression values. Fallout traits, Rule Through Fear, Herbal Master, native Deathclaw literacy, and the radscorpion squeeze still have pre-adjudication or incomplete source records. Use the approved rulings when defining active effects. [Adjudication log](rules-adjudication-questions.md) · [Fallout traits](../rules/converted/fallout-player-traits.json) · [Fallout classes](../rules/converted/fallout-player-perks-classes.json) · [Bestiary effects](../rules/converted/fallout-bestiary-player-effects.json) |
-| Chem effect ownership | Resolve in-game deadlines manually in Overview. Each Voodoo Plus dose has its own 30-minute timer and one-hour crash. Across active Voodoo and Voodoo Plus doses, use the highest bonus to each statistic and the highest remaining temporary HP. Spending these points reduces all overlapping Voodoo pools so the same protection cannot be spent twice. *Drugs in the Wasteland*, PDF p. 2, and campaign repeat-use ruling. [Chem records](../rules/converted/drugs.json) |
-
-Campaign setup also needs the GM to supply actual faction permission and stock, site conditions, and progression milestones for psionics. The rules specify how those inputs affect play.
+**Voodoo Plus.** Resolve in-game deadlines manually in Overview. Each Voodoo Plus dose has its own 30-minute timer and one-hour crash. Across active Voodoo and Voodoo Plus doses, use the highest bonus to each statistic and the highest remaining temporary HP. Spending these points reduces all overlapping Voodoo pools so the same protection cannot be spent twice. *Drugs in the Wasteland*, PDF p. 2, and campaign repeat-use ruling.

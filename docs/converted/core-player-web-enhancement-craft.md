@@ -1,6 +1,6 @@
-# Player Craft (chemical) poison design
+# Craft (chemical) and poison effects
 
-The tabletop rule begins beneath Creature Venoms on physical PDF 397 (enhancement p. 10). Read delivery and the effect selection prose in the left column, then the effect table, saving throw modifier, and continuation to the cost and time table at the top left of physical PDF 398.
+Source: *d20 Modern Core Rulebook*, web enhancement, PDF pages 397–398.
 
 For the fictitious Craft (chemical) check, add the base delivery DC, the selected initial and secondary effect modifiers, and 1 for each point of the Fortitude save DC above 10. The cost and time are based on the resulting Craft DC. The footnote doubles the effect modifier for Constitution damage. The printed example totals DC 28, purchase DC 12 and eight hours of in-game work, yielding 1d4 doses.
 

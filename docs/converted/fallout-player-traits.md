@@ -1,8 +1,8 @@
-# Fallout player traits
+# Traits
 
-Source: *Fallout d20 Rules*, physical PDF pages 15–16, Chapter 2 printed pages 1–2. PDF page 15 begins with trait, perk, talent and skill guidance, then lists traits down the left column. Finesse starts at the bottom left and continues at the top right. PDF page 16 resumes with Tech Wizard. The robot entries at the end follow the player entries. PDF page 14 identifies robots as unavailable to players. These trait pages contain no printed tables, boxed sidebars, or numbered footnotes.
+Source: *Fallout d20 Rules*, PDF pages 14–16.
 
-Choose zero, one or two traits from the GM’s available options.
+Choose zero, one or two traits from the GM’s available options. Robots are unavailable as player characters.
 
 | Trait | Player rule | PDF page |
 | --- | --- | ---: |
@@ -26,5 +26,3 @@ Choose zero, one or two traits from the GM’s available options.
 | Ham Fisted | Gain Brawl. Take −4 on Computer Use, all Craft specialties, and Disable Device. | 16 |
 | Domesticated | Deathclaw only. +1 Intelligence and −4 unarmed damage. | 16 |
 | Rabid | Deathclaw only. After killing a foe, take another attack at highest modifier against a foe already in reach. Chemicals, including chemical healing items, are ineffective. | 16 |
-
-The [earlier trait records](../../rules/converted/fallout-traits.json) cover Fast Metabolism, Small Frame and Kamikaze. The [player trait bundle](../../rules/converted/fallout-player-traits.json) covers the other entries and the selection rule. See the [adjudication tracker](../rules-adjudication-questions.md) for unresolved interactions with Core and wording that affects play.

@@ -7,6 +7,25 @@ const approved = scope.getAttribute('aria-checked') === 'true'
 const alternate = scope.getAttribute('href')
 const preference = 'field-manual-2277.fallout-only'
 
+// Keep citations visible in print and when JavaScript is unavailable.
+const sourceToggle = document.querySelector('.source-toggle')
+if (sourceToggle && document.querySelector('main .source')) {
+  const key = 'field-manual-2277.sources'
+  function showSources(show) {
+    document.body.classList.toggle('hide-sources', !show)
+    sourceToggle.textContent = show ? 'Hide sources' : 'Show sources'
+  }
+  let visible = false
+  try { visible = localStorage.getItem(key) === 'true' } catch { /* Optional preference. */ }
+  showSources(visible)
+  sourceToggle.hidden = false
+  sourceToggle.addEventListener('click', () => {
+    visible = !visible
+    showSources(visible)
+    try { localStorage.setItem(key, String(visible)) } catch { /* Session only. */ }
+  })
+}
+
 // Respect explicit links to either edition. Only the directory entry uses
 // the reader's preference, so shared links and Back stay predictable.
 try {
@@ -69,7 +88,8 @@ if (lookup) {
   const entries = index.flatMap(([chapter, url, headings]) =>
     headings.map(([name, id], i) => ({
       name, key: normalize(name), href: i ? url + '#' + id : url,
-      context: i ? headings[0][0] : chapter,
+      guide: url.startsWith('guide-'),
+      context: (url.startsWith('guide-') ? 'Topic guide · ' : '') + (i ? headings[0][0] : chapter),
     })))
 
   function showResults() {
@@ -78,9 +98,12 @@ if (lookup) {
     status.textContent = ''
     const query = normalize(input.value)
     if (!query) return
-    const rank = key => key === query ? 0 : key.startsWith(query) ? 1 : 2
+    // Put a combined procedure before equally relevant source variants.
+    const rank = ({ key, guide }) => key.startsWith(query)
+      ? guide ? 0 : key === query ? 1 : 2
+      : guide ? 3 : 4
     const found = entries.filter(entry => entry.key.includes(query))
-    found.sort((a, b) => rank(a.key) - rank(b.key))
+    found.sort((a, b) => rank(a) - rank(b))
     const limit = 30
     status.textContent = found.length > limit ? `First ${limit} of ${found.length} matches`
       : found.length === 1 ? '1 match' : `${found.length} matches`
@@ -98,6 +121,7 @@ if (lookup) {
   }
   input.value = new URLSearchParams(location.search).get('q') ?? ''
   lookup.hidden = false
+  if (location.hash === '#query') input.focus()
   input.addEventListener('input', showResults)
   window.addEventListener('pageshow', showResults)
 }

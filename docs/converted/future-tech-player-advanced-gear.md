@@ -1,8 +1,6 @@
-# Future Tech player rules — Progress Levels 7–9 and equipment packages
+# Progress Levels 7–9 and equipment packages
 
-Source: `D20 Modern - D20 Future Tech.pdf`, PDF pages 19–32 (printed 18–31). Physical page numbers are used below.
-
-The Progress Level 7 section starts in the right column of PDF 19. On PDF 20, the left-column antitank pistol entry continues in the right column. On PDF 21, the Nanoround settings and Needle Pistol entry follow the three top tables. PAT Series armor continues across PDF 22’s columns. Absorptive armor crosses the PDF 24–25 break. Hydromolecular Medium runs across PDF 26’s columns, with the PL 9 ranged weapon table at the foot of that page. The blackhole shield entry crosses the PDF 27–28 break. Equipment Packages starts at the foot of PDF 29’s right column. Adventurer, Emergency Services and Student continue into the right column of PDFs 30, 31 and 32 respectively. Creative and Law Enforcement continue onto the next page. The PDF includes no separately boxed rules sidebar in this span.
+Source: `D20 Modern - D20 Future Tech.pdf`, PDF pages 19–32 (printed 18–31).
 
 The general availability floor for gear is the Progress Level of its section. Gadgets may apply to equipment of that era or later when their individual restrictions allow it.
 

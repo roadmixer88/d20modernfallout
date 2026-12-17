@@ -1,10 +1,10 @@
-# Core web enhancement equipment and vehicles
+# Additional equipment and vehicles
 
-Source: *Even More Modern*, appended to the Core PDF. Physical PDF pages 389–393 correspond to enhancement pages 2–6. Equipment prose continues across the page 389–390 boundary, and PDF page 392 continues the Zodiac in its left column and begins aircraft in its right column. The last aircraft table and V22 rules conclude above Additional Spells on PDF page 393.
+Source: *Even More Modern*, Core PDF pages 389–393 (enhancement pages 2–6).
 
 ## Additional ammunition
 
-Physical PDF page 390 · Enhancement page 3.
+Source: Physical PDF page 390 · Enhancement page 3.
 
 | Ammunition | Quantity | Purchase DC |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ Physical PDF page 390 · Enhancement page 3.
 
 ## Additional heavy weapons
 
-Physical PDF page 390 · Enhancement page 3.
+Source: Physical PDF page 390 · Enhancement page 3.
 
 | Weapon | Damage | Critical | Damage type | Range increment ft | ROF | Magazine | Size | Weight lb | Purchase DC | Restriction |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -22,7 +22,7 @@ Physical PDF page 390 · Enhancement page 3.
 
 ## Additional explosives
 
-Physical PDF page 390 · Enhancement page 3.
+Source: Physical PDF page 390 · Enhancement page 3.
 
 | Weapon | Damage | Burst radius ft | Reflex DC | Range increment ft | Size | Weight lb | Purchase DC | Restriction |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ Physical PDF page 390 · Enhancement page 3.
 
 ## Additional general equipment · Surveillance gear
 
-Physical PDF page 391 · Enhancement page 4.
+Source: Physical PDF page 391 · Enhancement page 4.
 
 | Item | Size | Weight lb | Purchase DC | Restriction |
 | --- | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ Physical PDF page 391 · Enhancement page 4.
 
 ## Additional general equipment · Professional equipment
 
-Physical PDF page 391 · Enhancement page 4.
+Source: Physical PDF page 391 · Enhancement page 4.
 
 | Item | Size | Weight lb | Purchase DC | Restriction |
 | --- | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ Physical PDF page 391 · Enhancement page 4.
 
 ## Additional general equipment · Weapon accessory
 
-Physical PDF page 391 · Enhancement page 4.
+Source: Physical PDF page 391 · Enhancement page 4.
 
 | Item | Size | Weight lb | Purchase DC | Restriction |
 | --- | --- | --- | --- | --- |
@@ -76,7 +76,7 @@ Physical PDF page 391 · Enhancement page 4.
 
 ## Additional vehicles · Civilian motorcycles
 
-Physical PDF page 392 · Enhancement page 5.
+Source: Physical PDF page 392 · Enhancement page 5.
 
 | Name | Crew | Passengers | Cargo lb | Initiative | Maneuver | Top speed | Top speed chase | Defense | Hardness | HP | Size | Purchase DC | Restriction |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -85,7 +85,7 @@ Physical PDF page 392 · Enhancement page 5.
 
 ## Additional vehicles · Civilian trucks
 
-Physical PDF page 392 · Enhancement page 5.
+Source: Physical PDF page 392 · Enhancement page 5.
 
 | Name | Crew | Passengers | Cargo lb | Initiative | Maneuver | Top speed | Top speed chase | Defense | Hardness | HP | Size | Purchase DC | Restriction |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -94,7 +94,7 @@ Physical PDF page 392 · Enhancement page 5.
 
 ## Additional vehicles · Civilian water vehicles
 
-Physical PDF page 392 · Enhancement page 5.
+Source: Physical PDF page 392 · Enhancement page 5.
 
 | Name | Crew | Passengers | Cargo lb | Initiative | Maneuver | Top speed | Top speed chase | Defense | Hardness | HP | Size | Purchase DC | Restriction |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -103,7 +103,7 @@ Physical PDF page 392 · Enhancement page 5.
 
 ## Additional vehicles · Other civilian vehicles
 
-Physical PDF page 392 · Enhancement page 5.
+Source: Physical PDF page 392 · Enhancement page 5.
 
 | Name | Crew | Passengers | Cargo lb | Initiative | Maneuver | Top speed | Top speed chase | Defense | Hardness | HP | Size | Purchase DC | Restriction |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -112,7 +112,7 @@ Physical PDF page 392 · Enhancement page 5.
 
 ## Additional vehicles · Military aircraft
 
-Physical PDF page 393 · Enhancement page 6.
+Source: Physical PDF page 393 · Enhancement page 6.
 
 | Name | Crew | Passengers | Cargo lb | Initiative | Maneuver | Top speed | Top speed chase | Defense | Hardness | HP | Size | Purchase DC | Restriction |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

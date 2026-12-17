@@ -1,10 +1,10 @@
-# Future Tech Fusion Age equipment
+# Fusion Age equipment
 
-Source: *D20 Future Tech*, PDF pages 16–19 (printed 15–18), through Fusion Age Psitech Gadgets. The [armor review](future-tech-armor.md) holds Table 1-5 and Stun Shield.
+Source: *D20 Future Tech*, PDF pages 16–19 (printed 15–18).
 
-PDF 16 opens with Tables 1-4 and 1-5 above the two columns. The body starts with Jammer Round in the left column. Surveillance Round crosses into the right. Armorflex crosses the PDF 16–17 page break. PDF 17’s Table 1-6 sits below Chemical, Prolong in the left column. The chemical entries continue in the right column, followed by Health-Alert, Hydrate and Jumper Pack. Jumper Pack finishes on PDF 18, and Graphic Weave crosses into the right column below the AI sidebar. The computer gadgets continue on PDF 19 before Psitech and the opening of Progress Level 7 Gear.
+See [Fusion Age armor](future-tech-armor.md) for Table 1-5 and the Stun Shield.
 
-> **Sidebar · Computers and Artificial Intelligence, PDF 18**
+> **Computers and Artificial Intelligence, PDF 18**
 >
 > True AI first appears in the Fusion Age. Such a computer can have classes and levels. Its frame and software determine what it can do. Special abilities may require manipulators or sensors. The construction reference is the Robotics chapter of *d20 Future*.
 
@@ -41,8 +41,6 @@ Footnote 1 applies to Special damage in all four rows. Consult the individual de
 | Miscellaneous | Wallcrawler gear | small | 2 | 11 | — |
 | Psitech | Neural blanker | medium | 3 | 15 | Res (+2) |
 | Psitech | Psiblocker | tiny | 1 | 10 | Lic (+1) |
-
-
 
 ## Equipment and gadget effects
 

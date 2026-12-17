@@ -1,6 +1,6 @@
-# Fallout player combat and radiation
+# Combat modifiers and radiation
 
-Source: *Fallout d20 Rules*, physical pages 46–47 and 91. Chapter 4 printed pages 1–2. Read the left column of PDF 46 through Table 4-2, then the two attack footnotes at the top right, Cover and Concealment, and Radiation. Radiation continues at the top left of PDF 47. The final portion crosses into the top right before Suppressing/Covering Fire. The later Combat Summary is on PDF 91.
+Source: *Fallout d20 Rules*, PDF pages 46–47 and 91.
 
 ## Combat modifiers
 
@@ -67,8 +67,6 @@ The +4 ranged prone entry and −4 longarm beyond 10 ft. are supplemental discre
 | nine-tenths | 40 | false |
 | total | 50 | true |
 
-
-
 ## Radiation
 
 Use the disease rules. Distinguish time in an irradiated area from exposure to a radioactive material. Add all relevant exposure time within 24 hours and round up. The example totals 12 rounds and uses the 10-minute column because this exceeds one minute. A new dose increases an existing sickness only when its severity is higher.
@@ -105,7 +103,7 @@ The fictional combat action takes a full round and works within the first two ra
 
 ## Combat Summary
 
-The left column summarizes melee and ranged attacks, Defense, and action types. The withdraw paragraph crosses to the right column, where the starting square and movement-mode exceptions are given. The top right has the save formulas. Charge gives +2 attack and −2 Defense. Fighting defensively gives −4 attack and +2 Defense. Total Defense gives +4. Use the detailed Core procedures for common formulas and actions. The supplement’s abbreviated Defense and Attack modifiers leave out the Chapter 4 footnote qualifications. Its printed Run bonus and longarm distance wording require comparison with Core.
+Charge gives +2 attack and −2 Defense. Fighting defensively gives −4 attack and +2 Defense. Total Defense gives +4. See [combat statistics](core-combat-basics.md) and [actions in combat](core-combat-actions.md) for attack rolls, saves and withdrawal. The supplement’s abbreviated Defense and Attack modifiers leave out the Chapter 4 footnote qualifications. Its printed Run bonus and longarm distance wording require comparison with Core.
 
 ### Combat Summary · Cover
 
@@ -117,6 +115,4 @@ The left column summarizes melee and ranged attacks, Defense, and action types. 
 | nine-tenths | 10 | 4 | 40 |
 | total | — | — | 50 |
 
-The summary combines the separate Cover and Concealment columns and omits the label distinguishing the miss chance. Keep Chapter 4’s distinction. The summary footnote says a miss that would have hit without cover strikes the cover. At total concealment, guess the target’s location.
-
-PDF pages 80–90 are the Bestiary and its creature templates. PDFs 92–93 are character-sheet forms rather than additional rule tables.
+Apply the Defense and Reflex bonuses for cover and the miss chance for concealment. A miss that would have hit without cover strikes the cover. At total concealment, guess the target’s location.

@@ -1,4 +1,4 @@
-# Future player mutations
+# Mutations
 
 Source: *d20 Future*, physical PDF pages 201–210 (printed 200–209).
 
@@ -6,7 +6,7 @@ Source: *d20 Future*, physical PDF pages 201–210 (printed 200–209).
 
 The GM decides whether the campaign permits mutations and the fictional origins the setting uses. A player may select them at creation or later as the campaign allows. Ordinary radiation sickness has no built-in mutation roll. The source’s random mutation and drawback tables also support GM-controlled characters; player characters normally choose using Mutation Points.
 
-### Sidebar — Real-World Mutations
+### Real-World Mutations
 
 The transformations in this chapter are fictional tabletop effects. Real-life radiation exposure causes harm rather than granting superpowers.
 
@@ -16,7 +16,7 @@ Begin with zero MP; drawbacks add MP, beneficial mutations spend MP. Spending ca
 
 **Corrected example (PDF 204).** Ability Decay (4 MP), Light Sensitivity (1 MP), and Mindslave (2 MP) grant 7 MP. Enlarged Form costs 6 MP, leaving 1 MP unspent.
 
-### Sidebar — Mutation Bonuses
+### Mutation Bonuses
 
 Mutation bonuses stack with other bonus types, but two mutation bonuses do not stack with each other.
 
@@ -104,7 +104,7 @@ Elasticity’s descriptive entry gives MP 4; the table prints 5.
 
 ¹ Can be selected multiple times; effects stack. The printed Ability Decay example uses 3 MP. The corrected example uses the 4 MP listed in the table and description. Neutrad Dependency’s descriptive entry gives 6 rather than the table’s 5.
 
-### Sidebar — Hiding Physical Deformities
+### Hiding Physical Deformities
 
 For a Disguise check to conceal mutations, take −1 per physically apparent cosmetic mutation and −2 per physically apparent minor or major mutation. Penalties stack. Drawbacks impose no mutation-based Disguise penalty.
 

@@ -1,8 +1,6 @@
-# Future Tech robot heroes and equipment
+# Robot heroes and equipment
 
 Source: *d20 Future Tech*, physical PDF pages 83–92 (printed 82–91).
-
-Robot level adjustments start in the right column of PDF 83 and continue through the right column of PDF 84 into PDF 85. The boxed Wealth Check Ceiling is on PDF 85. Decentralized Components continues on PDF 86 and Psychocoder continues on PDF 89. Gun Drone, Intruder and PAR–3 continue across columns or pages.
 
 ## Playing robot heroes
 
@@ -12,7 +10,7 @@ Basic biodroids and bioreplicas start at level adjustment +0. The GM estimates a
 
 ### Robot level adjustment guidelines
 
-Editorial lookup of printed guidelines. The PDF presents these as prose, with judgment for their combined value and frequency of use.
+When combining capabilities, consider how often each one comes into play and how much they help together.
 
 | Capability | Suggested adjustment |
 | --- | --- |
@@ -35,7 +33,7 @@ Editorial lookup of printed guidelines. The PDF presents these as prose, with ju
 | Energy resistance | ½ per energy type, rounded up in total, plus +1 for each type above 10 |
 | Scent | +1 |
 
-### Sidebar — The Wealth Check Ceiling
+### The Wealth Check Ceiling
 
 The GM can have another party member pay for the robot. Alternatively, make a Wealth check using the party’s average Wealth. Taking 10 is permitted and taking 20 is prohibited. Success permits the proposed design. After failure, remove accessories, downgrade armor or manipulators, or otherwise reduce component cost until purchase DC matches the check result. With this latter method, nobody loses Wealth.
 

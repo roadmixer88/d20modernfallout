@@ -1,10 +1,12 @@
-# Core equipment, part 3
+# Weapons, ammunition and armor
 
-Source: *d20 Modern Core Rulebook*, physical PDF pages 102–110 (printed pages 101–109). This review records tabletop checks, conditions, and equipment statistics.
+Source: *d20 Modern Core Rulebook*, physical PDF pages 102–110 (printed pages 101–109).
 
-## Ranged weapons, continued
+## Ranged weapons
 
-PDF pages 102–104. The M16A2 and Steyr AUG consume three ammunition units for the Burst Fire option with the feat, and without the feat the option yields an ordinary attack while still consuming three. M-60 and M2HB use Exotic Firearms Proficiency (heavy machine guns).
+Source: PDF pages 102–104.
+
+The M16A2 and Steyr AUG consume three ammunition units for the Burst Fire option with the feat, and without the feat the option yields an ordinary attack while still consuming three. M-60 and M2HB use Exotic Firearms Proficiency (heavy machine guns).
 
 - **M72A3 LAW.** Use the rocket-launcher proficiency. Ready it as a move action. Minimum range is 30 feet. The 10d6 burst covers a 10-foot radius, with Reflex DC 18 for half. Ignore up to 10 hardness on the directly struck object, vehicle or building only.
 - **M79.** Use the grenade-launcher proficiency. Resolve as a ranged attack against a 5-foot square using the launcher’s range and the selected compatible game ammunition. Hand grenades use separate rules.
@@ -17,7 +19,7 @@ PDF pages 102–104. The M16A2 and Steyr AUG consume three ammunition units for 
 - **Taser.** An attack deals 1d4 electricity and calls for Fortitude DC 15 to avoid paralysis for 1d6 rounds. Reloading is a full-round action and provokes an attack of opportunity.
 - **Whip.** Maximum 15 feet and no range penalties. Trip with a ranged touch attack without provoking. Drop the whip to avoid being tripped back. Gain +2 on the opposed attack roll to disarm or to avoid being disarmed during your attempt.
 
-> **Sidebar — The Right Feat for the Right Job (PDF 102).** The quick-reference lists Advanced Firearms Proficiency, Archaic Weapons Proficiency, Burst Fire, Dead Aim, Double Tap, Exotic Firearms Proficiency, Far Shot, Personal Firearms Proficiency, Point Blank Shot, Precise Shot, Quick Draw, Quick Reload, Shot on the Run, Skip Shot, Strafe, and Two-Weapon Fighting. Use the detailed chapter entries for prerequisites and exceptions. The sidebar lists Far Shot alone under Dead Aim, while the detailed feat entry additionally requires Wisdom 13.
+> **The Right Feat for the Right Job (PDF 102).** The quick-reference lists Advanced Firearms Proficiency, Archaic Weapons Proficiency, Burst Fire, Dead Aim, Double Tap, Exotic Firearms Proficiency, Far Shot, Personal Firearms Proficiency, Point Blank Shot, Precise Shot, Quick Draw, Quick Reload, Shot on the Run, Skip Shot, Strafe, and Two-Weapon Fighting. Use the detailed chapter entries for prerequisites and exceptions. The sidebar lists Far Shot alone under Dead Aim, while the detailed feat entry additionally requires Wisdom 13.
 >
 > - **Advanced Firearms Proficiency:** Covers automatic use. Personal Firearms Proficiency is prerequisite. **Archaic Weapons Proficiency:** Covers archaic weapons including bows. **Personal Firearms Proficiency:** Covers handguns and longarms.
 > - **Burst Fire:** Automatic attack against one target. Requires both firearm proficiencies and Wisdom 13. **Dead Aim:** Full-round aim grants +2 on the next ranged attack. **Double Tap:** Two rounds for one attack at −2, adding one damage die. Requires Point Blank Shot and Dexterity 13.
@@ -27,10 +29,11 @@ PDF pages 102–104. The M16A2 and Steyr AUG consume three ammunition units for 
 > - **Shot on the Run:** Move before and after a ranged attack. Requires Point Blank Shot, Dexterity 13, Dodge and Mobility. **Skip Shot:** Ignore cover with −2 attack and one fewer damage die. Requires Point Blank Shot and Precise Shot.
 > - **Strafe:** 5-by-20-foot autofire area in place of 10-by-10. **Two-Weapon Fighting:** The sidebar lists a 2-point reduction to two-ranged-weapon penalties and Dexterity 13.
 
-
 ## Table 4-5. Ammunition
 
-PDF page 104, printed page 103. Quantity is per purchase. The equipment rules distinguish 7.62mmR from 7.62mm, and .50AE from .50.
+Source: PDF page 104, printed page 103.
+
+Quantity is per purchase. The equipment rules distinguish 7.62mmR from 7.62mm, and .50AE from .50.
 
 | Ammunition type | Quantity | Purchase DC |
 | --- | ---: | ---: |
@@ -55,11 +58,13 @@ PDF page 104, printed page 103. Quantity is per purchase. The equipment rules di
 
 ## Explosives and splash weapons
 
-PDF pages 104–107. Burst weapons affect creatures and objects in the radius. Apply Reflex against the listed DC for half damage. Splash weapons deal direct damage when the attack hits and listed splash damage within 5 feet of impact. A confirmed critical doubles damage for a direct splash-weapon hit only. Portable thrown uses require no proficiency feat. For a launcher use the proper proficiency or take −4. The range increment applies to thrown attacks where given. Purchase DC excludes any black-market surcharge.
+Source: PDF pages 104–107.
+
+Burst weapons affect creatures and objects in the radius. Apply Reflex against the listed DC for half damage. Splash weapons deal direct damage when the attack hits and listed splash damage within 5 feet of impact. A confirmed critical doubles damage for a direct splash-weapon hit only. Portable thrown uses require no proficiency feat. For a launcher use the proper proficiency or take −4. The range increment applies to thrown attacks where given. Purchase DC excludes any black-market surcharge.
 
 ### Table 4-6. Explosives and splash weapons
 
-PDF page 105, printed page 104.
+Source: PDF page 105, printed page 104.
 
 | Explosive | Damage | Critical | Damage type | Burst radius (ft.) | Reflex DC | Increment (ft.) | Size | Weight (lb.) | Purchase DC | Restriction |
 | --- | --- | --- | --- | --- | ---: | ---: | --- | ---: | ---: | --- |
@@ -91,15 +96,17 @@ PDF page 105, printed page 104.
 - **White phosphorus grenade.** A damaged target takes an extra 1d6 fire on the following round and risks catching fire. The smoke effect stays within 5 feet of the burst center.
 - **Molotov cocktail.** The fictional Craft (chemical) DC is 10 or Intelligence DC 15. Ready as a move action. Resolve on impact or after two rounds, whichever occurs first. A direct hit also deals 1d6 fire on the following round and risks catching fire.
 
-The Burst Radius illustration on PDF page 106 shows 5-, 10-, 15-, and 20-foot grid examples. Use the source diagram for exact covered squares.
+For exact grid coverage of 5-, 10-, 15- and 20-foot bursts, see the Burst Radius diagram on PDF page 106.
 
 ## Melee weapons
 
-PDF pages 107–109, printed pages 106–108. Melee attacks and damage add Strength, subject to specific exceptions such as Weapon Finesse changing the attack ability. A listed threat range doubles damage on a confirmed critical. Where a thrown range is listed, subtract 2 per full increment and cap at five increments. Medium or smaller weapons can use one or two hands, Large defaults to two, and Small or smaller is light. Simple, archaic and exotic groups identify the relevant feat. Exotic melee weapons take −4 without their specific proficiency. None of the rows below carries a restriction.
+Source: PDF pages 107–109, printed pages 106–108.
+
+Melee attacks and damage add Strength, subject to specific exceptions such as Weapon Finesse changing the attack ability. A listed threat range doubles damage on a confirmed critical. Where a thrown range is listed, subtract 2 per full increment and cap at five increments. Medium or smaller weapons can use one or two hands, Large defaults to two, and Small or smaller is light. Simple, archaic and exotic groups identify the relevant feat. Exotic melee weapons take −4 without their specific proficiency. None of the rows below carries a restriction.
 
 ### Table 4-7. Melee weapons
 
-PDF page 108, printed page 107.
+Source: PDF page 108, printed page 107.
 
 | Group | Weapon | Damage | Critical | Damage type | Increment (ft.) | Size | Weight (lb.) | Purchase DC | Restriction |
 | --- | --- | --- | --- | --- | ---: | --- | ---: | ---: | --- |
@@ -149,7 +156,9 @@ PDF page 108, printed page 107.
 
 ## Improvised weapons and armor
 
-PDF page 110, printed page 109. Improvised weapons take a −4 attack penalty that proficiency does not offset. Wield or throw an object of your size or smaller in one hand, or one size larger with two. Larger objects cannot be wielded effectively. Thrown increment is 10 feet by default, or 15 for Large, 30 for Huge, 60 for Gargantuan and 120 for Colossal wielders. Natural 20 threatens a critical. Damage is lethal by default, the GM may adjust for weight, and Strength damage applies only to Tiny or larger improvised objects. Fine objects deal no damage. Improvised objects have a 50% break chance each time they deal damage or, when thrown, hit a surface or an object larger than themselves.
+Source: PDF page 110, printed page 109.
+
+Improvised weapons take a −4 attack penalty that proficiency does not offset. Wield or throw an object of your size or smaller in one hand, or one size larger with two. Larger objects cannot be wielded effectively. Thrown increment is 10 feet by default, or 15 for Large, 30 for Huge, 60 for Gargantuan and 120 for Colossal wielders. Natural 20 threatens a critical. Damage is lethal by default, the GM may adjust for weight, and Strength damage applies only to Tiny or larger improvised objects. Fine objects deal no damage. Improvised objects have a 50% break chance each time they deal damage or, when thrown, hit a surface or an object larger than themselves.
 
 ### Table 4-8. Improvised weapon damage by size
 
@@ -164,4 +173,4 @@ PDF page 110, printed page 109. Improvised weapons take a −4 attack penalty th
 | Gargantuan | Desk, dumpster, file cabinet, large sofa, soda machine | 2d6 |
 | Colossal | Junked vehicle, stoplight, telephone pole | 2d8 |
 
-The Armor section begins at the right column of PDF page 110. Armor types, proficiency, Dexterity cap and penalty interpretation, and Table 4-9 are covered by the reviewed [Core rules conversion pilot](../rules-pilot.md). The armor-imposed Dexterity bonus cap can reach 0 without making the character flat-footed. Armor speed is listed for a base 30 feet.
+See [armor rules and Table 4-9](../rules-pilot.md) for armor types, proficiency, Dexterity caps and penalties. The armor-imposed Dexterity bonus cap can reach 0 without making the character flat-footed. Armor speed is listed for a base 30 feet.

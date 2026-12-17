@@ -1,8 +1,6 @@
-# Apocalypse player rules — Atomic Sunrise
+# Atomic Sunrise
 
 Source: *d20 Apocalypse*, physical and printed PDF pages 76–85.
-
-This campaign option follows the chapter sequence from the premise and hero roles, through allegiances, to Lawbringer. The Compound map and faction NPC stat blocks provide encounter context.
 
 ### Atomic Sunrise campaign choices
 

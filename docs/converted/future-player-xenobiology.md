@@ -1,8 +1,6 @@
-# Future heroic alien species and xenobiological hazards
+# Heroic alien species and xenobiological hazards
 
-Source: *d20 Future*, physical PDF pages 211–224 (printed pages 210–223). Heroic Alien Species begins at the foot of PDF 214 and continues on PDF 215. Alien Homeworlds runs from PDF 215 onto PDF 216. Dralasite, Fraal, Sesheyan, T’sa, Vrusk, Weren, and Yazirian descriptions run across columns or page breaks. Read each species’ trait block with its continuation.
-
-PDF 212’s Exploring the Monster Manual sidebar and the creature templates and sample adversaries on PDFs 212–214 are GM encounter material. PDF 225 is a D&D Rewards advertisement and PDF 226 is the back cover.
+Source: *d20 Future*, physical PDF pages 211–224 (printed pages 210–223).
 
 ## Xenobiological hazards
 
@@ -154,7 +152,7 @@ Medium Monstrous humanoid. Land speed 30 feet. -2 Strength, +2 Intelligence, +2 
 
 Large Giant. Land speed 30 feet. +4 Strength, -2 Dexterity, +2 Constitution. Level adjustment +1. Apply −1 size on Defense and attacks, −4 size on Hide, +4 size on grapple, and twice Medium lift/carry limits. A Huge weapon requires two hands and light weapons are Medium. Fighting space is 5 × 5 feet and natural reach is 10 feet. Only fitted armor can be worn and it costs +2 purchase DC. Small or smaller weapons cannot be effectively wielded. Extend or retract claws as a free action. Use one claw per attack for 1d6 lethal slashing plus Strength modifier. Claw attacks count as armed and do not provoke. Low-light vision lets the weren see twice as far as humans in dim light. Gain +4 Hide when moving no more than a five-foot step that turn. Free Read/Write and Speak skills for Weren.
 
-### Sidebar — The Weren and the Sasquatch
+### The Weren and the Sasquatch
 
 Weren and sasquatch are presented as distant relatives. They share a root language, and the weren language has the larger vocabulary. Origins are given as in-world hypotheses.
 

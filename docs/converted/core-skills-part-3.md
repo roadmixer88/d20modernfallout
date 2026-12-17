@@ -1,10 +1,12 @@
-# Core skill descriptions, Jump through Tumble
+# Skills from Jump through Tumble
 
-Source: D20 Modern - Core Rulebook.pdf, PDF pages 67–76 and printed pages 66–75. The Jump entry begins on the preceding PDF page. Sections follow the source reading order.
+Source: D20 Modern - Core Rulebook.pdf, PDF pages 67–76 and printed pages 66–75.
 
-## Jump continuation
+## Jump distances and heights
 
-PDF page 67. The running start for a long or high jump is 20 feet in a straight line. Without it, double the check DC. A long jump failed by fewer than 5 points allows a DC 15 Reflex save to catch the far edge. Pulling up from an edge or after a successful high jump requires a move action and a DC 15 Climb check. A failed high jump leaves the hero in the starting square.
+Source: PDF page 67.
+
+The running start for a long or high jump is 20 feet in a straight line. Without it, double the check DC. A long jump failed by fewer than 5 points allows a DC 15 Reflex save to catch the far edge. Pulling up from an edge or after a successful high jump requires a move action and a DC 15 Climb check. A failed high jump leaves the hero in the starting square.
 
 **Long Jump Distance.** PDF page 67.
 
@@ -52,19 +54,17 @@ For a long-bodied creature, use reach one size category smaller. Hopping onto a 
 
 ## Knowledge
 
-PDF pages 67–68.
+Source: PDF pages 67–68.
 
 Use a separate skill for each specialty. Easy questions are DC 10, basic 15, and tough 20–30. An untrained attempt is an Intelligence check for common knowledge only. When appraising, a success identifies the purchase DC. Failure yields an estimate 1d2 high or low, or 1d4+2 high or low on failure by 5 or more, with random direction. The GM may roll secretly. Checks may be reactions, otherwise full-round actions. Take 10 is allowed. Take 20 and retries are barred. Educated gives +2 to two selected specialties. The GM may allow +2 synergy on a related check with 5 ranks in the relevant specialty.
 
 The 14 specialties are Arcane Lore, Art, Behavioral Sciences, Business, Civics, Current Events, Earth and Life Sciences, History, Physical Sciences, Popular Culture, Streetwise, Tactics, Technology, and Theology and Philosophy.
 
-> **Sidebar — Player Knowledge versus Character Knowledge (PDF page 68).** Skill ranks can supply information a player lacks. Players and the GM decide how much a character can use the player’s outside knowledge. Conventions range from using player expertise freely to relying on the character’s skills and statistics.
-
-**Illustration caption (PDF page 68).** A little Knowledge goes a long way.
+> **Player Knowledge versus Character Knowledge (PDF page 68).** Skill ranks can supply information a player lacks. Players and the GM decide how much a character can use the player’s outside knowledge. Conventions range from using player expertise freely to relying on the character’s skills and statistics.
 
 ## Listen
 
-PDF pages 68–69.
+Source: PDF pages 68–69.
 
 Test against a sound DC or oppose Move Silently. The GM may roll secretly and can share a d20 roll among several listeners. Check as a reaction at each new opportunity, or use a move action to listen deliberately or retry. Take 10 or take 20. Taking 20 requires one minute. Alertness grants +2, sleep gives −10, distraction gives −5, and distance gives −1 per 10 feet.
 
@@ -93,13 +93,13 @@ Test against a sound DC or oppose Move Silently. The GM may roll secretly and ca
 
 ## Move Silently
 
-PDF page 69.
+Source: PDF page 69.
 
 Opposed by Listen. No speed penalty up to half speed, −5 above half and up to full, and −20 while attacking, running, or charging. Armor penalty applies. Take 10 is allowed and take 20 is barred. Stealthy grants +2. This is a move action.
 
 ## Navigate
 
-PDF page 69.
+Source: PDF page 69.
 
 For a long trip without directions, success chooses the best reasonable course. Failure doubles travel time. Failure by more than 5 makes the hero lost halfway after normal travel time. Recover with DC 20 and finish at twice normal travel time plus half a day per failed recovery attempt. At a branch, DC 20 identifies the way to a known destination, with later checks able to reveal a wrong turn. Determine position from natural landmarks or stars at DC 15 with a clear night sky. A check is full-round. Take 10 is allowed, and take 20 only for position. Guide gives +2.
 
@@ -114,7 +114,7 @@ For a long trip without directions, success chooses the best reasonable course. 
 
 ## Perform
 
-PDF page 70.
+Source: PDF page 70.
 
 Choose Act, Dance, Keyboards, Percussion Instruments, Sing, Stand-Up, Stringed Instruments, or Wind Instruments. Checks take several minutes to an hour or more. No retry with the same performance and audience. Take 10 is allowed and take 20 is barred. Keyboards, percussion, stringed and wind performances require the proper instrument or fail automatically. A GM-approved improvised instrument takes −4. Creative gives +2 for its selected specialties.
 
@@ -128,11 +128,9 @@ Choose Act, Dance, Keyboards, Percussion Instruments, Sing, Stand-Up, Stringed I
 | 25 | Memorable | Enthusiastic |
 | 30 | Masterful | Awed |
 
-**Illustration caption (PDF page 70).** Troy makes a Perform (stringed instruments) check.
-
 ## Pilot
 
-PDF pages 70–71.
+Source: PDF pages 70–71.
 
 Routine general-purpose fixed-wing aircraft operation needs no check. Use a move-action check in combat, extreme circumstances, special maneuvers or operation outside normal parameters. Apply the vehicle maneuver modifier. Vehicle Expert grants +2. Take 10 is allowed and take 20 is barred. Specialized aircraft require the corresponding Aircraft Operation feat to avoid its penalty.
 
@@ -140,7 +138,7 @@ Routine general-purpose fixed-wing aircraft operation needs no check. Use a move
 
 ## Profession
 
-PDF page 71.
+Source: PDF page 71.
 
 At every new level, check against current Wealth. On success raise Wealth by 1 plus 1 per five full points over the DC. The ranks table also adds to Wealth, including ranks just bought. Do not take 10 or 20 for Wealth. The GM can allow the Profession modifier on a career-related Reputation check. Windfall grants +1 cumulative per selection.
 
@@ -156,13 +154,13 @@ At every new level, check against current Wealth. On success raise Wealth by 1 p
 
 ## Read/Write Language
 
-PDF page 71.
+Source: PDF page 71.
 
 The hero can automatically read and write the native language without ranks. An additional language costs one rank, each rank choosing a different language. No checks. Speaking and literacy are separate. The GM can restrict available languages.
 
 ## Repair
 
-PDF pages 71–72.
+Source: PDF pages 71–72.
 
 The GM sets the difficulty and decides whether parts need a Wealth check. Use appropriate electrical, mechanical, or multipurpose tools or take −4. Gearhead gives +2 with at least one rank and relevant Craft can grant +2 synergy. Normal repairs permit retries and taking 10 or 20. An untrained hero can jury-rig one problem as quickly as a full-round action, for the current encounter only. Reduce purchase DC by 3 and check DC by 5. Jury-rigging bars taking 20. A jury-rig to start a game vehicle or device is at least DC 15.
 
@@ -177,7 +175,7 @@ The GM sets the difficulty and decides whether parts need a Wealth check. Use ap
 
 ## Research
 
-PDF page 72.
+Source: PDF page 72.
 
 Use written or electronic sources. The GM sets access and obscurity. A particular fact adds +5 to +15 DC. A check takes 1d4 hours and can be retried. Take 10 or 20. Studious grants +2. Computer Use can provide +2 synergy when searching computer records. Talking to people uses Gather Information or roleplaying.
 
@@ -192,11 +190,9 @@ Use written or electronic sources. The GM sets access and obscurity. A particula
 
 ¹ A restricted source such as a secure site or private archive is usually required before the check.
 
-**Illustration caption (PDF page 72).** Yoriko and Lily engage in some Research.
-
 ## Ride
 
-PDF pages 72–73.
+Source: PDF pages 72–73.
 
 An unsuitable mount imposes −2 and riding bareback imposes −5. Typical riding needs no check. Mount or dismount as a move action. Take 10 is allowed, take 20 is barred, and Animal Affinity grants +2. Ride is a move action except where the task describes a reaction or another action. The armor penalty applies specifically to fast mount or dismount.
 
@@ -214,7 +210,7 @@ An unsuitable mount imposes −2 and riding bareback imposes −5. Typical ridin
 
 ## Search
 
-PDF page 73.
+Source: PDF page 73.
 
 A full-round check within 10 feet examines a square or cube 5 feet on a side. It may reveal individual footprints, without their direction of travel or a trail to follow. Take 10 or 20. Meticulous gives +2.
 
@@ -226,31 +222,33 @@ A full-round check within 10 feet examines a square or cube 5 feet on a side. It
 | Typical secret compartment, simple trap, or obscure clue | 20 |
 | Complex or well-hidden compartment or trap, or extremely obscure clue | 25 |
 
-The final row is printed as DC 25+.
+The source gives DC 25+ for the final task.
 
 ## Sense Motive
 
-PDF page 73.
+Source: PDF page 73.
 
 Oppose Bluff as a reaction or assess behavior and trustworthiness at DC 20, taking at least one minute. Detect a hidden message against the sender’s Bluff result, understand it if beating DC by 5 or more, and misinterpret it on failure by 5 or more. No retry on the same bluff. Take 10 is allowed, take 20 is barred. Attentive gives +2.
 
 ## Sleight of Hand
 
-PDF pages 73–74.
+Source: PDF pages 73–74.
 
 An attack action. Unattended small objects and minor tricks are DC 10. Under close observation, Spot detects a trick without preventing it. Taking an item from a person requires a result of 20 and their Spot detects the attempt when it exceeds the Sleight of Hand result. A second attempt against the same target or observer after failure or discovery adds +10 DC. Take 10 is allowed and take 20 is barred. The only untrained use described here is concealing an item on the body, and it requires taking 10. Nimble gives +2 with at least one rank. The armor penalty applies despite the omitted marker in Table 2-4.
 
 ## Speak Language
 
-PDF page 74.
+Source: PDF page 74.
 
 The hero can automatically speak and understand the native language without ranks. An additional language costs one rank, each rank choosing a different language. No checks. Speaking and literacy are separate. The GM can restrict available languages.
 
-### Sidebar — Language Groups
+### Language groups
 
-PDF page 74. Language group does not change the rank cost of speaking or literacy. This non-exhaustive list supports the Smart Hero’s Linguist talent.
+Source: PDF page 74.
 
-**Language Groups in the Printed Sidebar.** PDF page 74.
+Language group does not change the rank cost of speaking or literacy. This non-exhaustive list supports the Smart Hero’s Linguist talent.
+
+Source: Core PDF page 74.
 
 | Group | Examples |
 | --- | --- |
@@ -275,17 +273,17 @@ PDF page 74. Language group does not change the rank cost of speaking or literac
 | Turkic | Azerbaijani, Turkish, Uzbek |
 | Ugric | Hungarian (aka Magyar) |
 
-† The original footnote identifies these as ancient languages spoken chiefly by scholars or sometimes by small isolated populations. Group labels are preserved as printed.
+† The original footnote identifies these as ancient languages spoken chiefly by scholars or sometimes by small isolated populations.
 
 ## Spot
 
-PDF pages 74–75.
+Source: PDF pages 74–75.
 
 React to a new opportunity or use a full-round action to look deliberately or retry. The GM may roll in secret. Oppose Hide for hidden creatures, or use the pertinent disguise or concealment rule. Take 10 and take 20. Distance gives −1 per 10 feet and being in the midst of activity gives another −5. Alertness adds +2.
 
 ## Survival
 
-PDF page 75.
+Source: PDF page 75.
 
 Basic checks occur daily or when a hazard arises. Tracking requires Track and follows the distance rules in that feat. Take 10 is allowed. Take 20 to track or if failure carries no penalty or danger, except on periodic subsistence checks. Guide grants +2.
 
@@ -299,7 +297,7 @@ Basic checks occur daily or when a hazard arises. Tracking requires Track and fo
 
 ## Swim
 
-PDF page 75.
+Source: PDF page 75.
 
 Check once per round. A move action swims one-quarter speed and a full-round action half speed. Failure prevents movement, and failure by 5 or more sends the hero underwater. Breath lasts for rounds equal to Constitution score with free or move actions only. An attack or full-round action consumes one additional round. After that make a Constitution check each round starting at DC 10 and increasing by 1 each round. Failure starts drowning. Each hour of swimming requires DC 20. Successive failures produce fatigue, exhaustion, and unconsciousness with immediate drowning. Retry next round. Take 10 but not take 20. Athletic grants +2. The specific carried-gear penalty is −1 per 5 pounds, including armor and weapons.
 
@@ -313,7 +311,7 @@ Check once per round. A move action swims one-quarter speed and a full-round act
 
 ## Treat Injury
 
-PDF pages 75–76.
+Source: PDF pages 75–76.
 
 Use the appropriate kit. The general missing-kit penalty is −4, while stabilizing explicitly requires a medical kit. Revive allows a first aid or medical kit. Treating oneself imposes −5 and is limited to first aid, disease, or poison. Take 10 is allowed. Take 20 only to restore HP or revive. Retry restoring, reviving, stabilizing, or performing surgery subject to the limits below. Medical Expert gives +2.
 
@@ -329,8 +327,6 @@ Use the appropriate kit. The general missing-kit penalty is −4, while stabiliz
 
 ## Tumble
 
-PDF page 76.
+Source: PDF page 76.
 
 Trained only and subject to armor penalty. DC 15 as a reaction reduces the effective falling distance by 10 feet, once per fall. DC 20 allows tumbling up to 20 feet past opponents or tumbling through their squares. Use a free action during a move action. Success avoids attacks of opportunity and failure moves as planned while provoking normally. No retries or take 20. Take 10 is allowed. With 5 ranks, fighting defensively gives +3 dodge instead of +2, and total defense gives +6 instead of +4. Acrobatic gives +2 if at least one rank.
-
-**Illustration caption (PDF page 76).** Adam employs the Tumble skill.

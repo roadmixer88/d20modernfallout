@@ -1,12 +1,14 @@
-# Core spell and power class lists
+# Spell and power class lists
 
-Source: *d20 Modern Core Rulebook*, PDF pages 338–339 and 364, printed pages 337–338 and 363. These are the class lists. Consult individual effects for actual targeting, duration and exceptions. No numbered footnotes appear in the lists.
+Source: *d20 Modern Core Rulebook*, PDF pages 338–339 and 364, printed pages 337–338 and 363.
 
-The Mage level-2 list continues across the column break at Resist Energy. The Acolyte level-3 list continues across the column break at Glyph of Warding. The Telepath level-5 list is at top right before the Battle Mind list. Caster level ordinarily comes from the applicable class. Header fields shared in spell and power chains appear in the base entry.
+Check individual effects for targeting, duration and exceptions.
+
+Caster level ordinarily comes from the applicable class. Header fields shared in spell and power chains appear in the base entry.
 
 ## Mage spells by level
 
-PDF page 338.
+Source: PDF page 338.
 
 | Level | Entries |
 | ---: | --- |
@@ -19,7 +21,7 @@ PDF page 338.
 
 ## Acolyte spells by level
 
-PDF page 339.
+Source: PDF page 339.
 
 | Level | Entries |
 | ---: | --- |
@@ -32,7 +34,7 @@ PDF page 339.
 
 ## Telepath powers by level
 
-PDF page 364.
+Source: PDF page 364.
 
 | Level | Entries |
 | ---: | --- |
@@ -45,7 +47,7 @@ PDF page 364.
 
 ## Battle Mind powers by level
 
-PDF page 364.
+Source: PDF page 364.
 
 | Level | Entries |
 | ---: | --- |

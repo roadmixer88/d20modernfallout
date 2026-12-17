@@ -1,8 +1,6 @@
-# Apocalypse player rules — Plague World
+# Plague World
 
 Source: *d20 Apocalypse*, physical and printed PDF pages 86–96.
-
-This campaign option follows the chapter sequence from the premise and hero roles, through allegiances and bunker equipment, to Evolutionary. The PDF 94 map is keyed to the bunker descriptions. Page 96 author biographies are back matter.
 
 ### Plague World campaign choices
 

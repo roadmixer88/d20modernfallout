@@ -1,32 +1,40 @@
-# Core general equipment table
+# General equipment table
 
-Source: *d20 Modern Core Rulebook*, PDF pages 111–114 (printed pages 110–113). The [approved pilot](../rules-pilot.md) transcribes Armor Table 4-9.
+Source: *d20 Modern Core Rulebook*, PDF pages 111–114 (printed pages 110–113).
 
-## PDF pages 111–112 · Printed pages 110–111
+See the [armor table](../rules-pilot.md) for armor statistics.
 
-Table 4-9 sits above both columns. The left column finishes purchase restrictions, then covers light armor. The Undercover Vest entry crosses to the right. It gives observers +2 to Spot checks to notice the armor. Medium armor follows, including the Concealable Vest, which gives observers +4. A pull-up pouch vest supplies no equipment bonus, armor penalty or maximum Dexterity bonus when undeployed. Deploy it as a move action. Plate Mail, Special Response Vest and Forced Entry Unit continue at the top of page 112.
+## Armor and equipment statistics
 
-**General Equipment** follows the armor descriptions. Normally ignore battery life. An optional rule rolls 1d20 at each use, with 1 meaning the battery fails. Replacements cost purchase DC 2 and take a move action to install. Size affects concealment and ordinarily determines how many hands are needed. Purchase DC in the table gives the base price, before the restriction modifier.
+Source: PDF pages 111–112.
 
-## PDF page 113 · Printed page 112
+Observers gain +2 on Spot checks to notice an Undercover Vest (light armor). Against a Concealable Vest (medium armor), they gain +4. A pull-up pouch vest supplies no equipment bonus, armor penalty or maximum Dexterity bonus when undeployed. Deploy it as a move action.
 
-> **Sidebar · Buying Used Equipment**
+Normally ignore battery life. An optional rule rolls 1d20 at each use, with 1 meaning the battery fails. Replacements cost purchase DC 2 and take a move action to install. Size affects concealment and ordinarily determines how many hands are needed. Purchase DC in the table gives the base price, before the restriction modifier.
+
+## Buying and carrying gear
+
+Source: PDF page 113.
+
+> **Buying Used Equipment**
 >
 > Eligible used items with new DC 16 or higher cost 1 less, subject to GM availability. Shopping takes twice as long. Repair checks for used items add 5 to DC. Licenses and other restrictions still apply.
 
-**Bags and Boxes** starts beneath the left sidebar and continues in the right. Briefcases hold 5 lb. with Disable Device DC 20 and break DC 10. Contractor’s field bags hold 10 lb., day packs 8 lb. and handbags 2 lb. Standard range packs hold 8 lb. inside and 4 lb. outside. Oversized ones hold 12 lb. inside and 6 lb. outside. A patrol box holds 5 lb., with Disable Device DC 25 and break DC 15.
+**Bags and boxes.** Briefcases hold 5 lb. with Disable Device DC 20 and break DC 10. Contractor’s field bags hold 10 lb., day packs 8 lb. and handbags 2 lb. Standard range packs hold 8 lb. inside and 4 lb. outside. Oversized ones hold 12 lb. inside and 6 lb. outside. A patrol box holds 5 lb., with Disable Device DC 25 and break DC 15.
 
-> **Sidebar · Living in Luxury**
+> **Living in Luxury**
 >
 > A luxury version generally adds 1 to purchase DC and carries no additional game benefit.
 
-**Clothing** begins below the right sidebar. Worn clothing does not count against encumbrance. The business outfit starts at the bottom of the page.
+Worn clothing does not count against encumbrance.
 
-## PDF page 114 · Printed page 113
+## Equipment prices and weights
+
+Source: PDF page 114.
 
 ### Table 4-10 · General Equipment
 
-Professional Equipment continues at the top of the right column. Variant titles identify the parent entry. A dash represents an empty cell or dash in the source.
+Variant titles identify the parent entry. A dash represents an empty cell or dash in the source.
 
 | Category | Item | Size | Weight (lb.) | Purchase DC | Restriction |
 | --- | --- | --- | ---: | --- | --- |
@@ -151,4 +159,4 @@ Professional Equipment continues at the top of the right column. Variant titles 
 | Weapon Accessories | Suppressor, pistol | Tiny | 1 | 12 | Mil (+3) |
 | Weapon Accessories | Suppressor, rifle | Small | 4 | 14 | Mil (+3) |
 
-There are no numbered footnotes. The individual equipment descriptions continue after the table.
+See [individual equipment descriptions](core-equipment-descriptions.md) for how to use each item.

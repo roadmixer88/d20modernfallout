@@ -1,6 +1,8 @@
-# Future Traveler Science
+# Traveler Science
 
-Source: *d20 Future*, physical PDF 99–108 (printed 98–107). Vacuum, radiation and weightlessness use the [Environments rules](future-player-environments.md). Travel and device descriptions use the game’s fictional technology.
+Source: *d20 Future*, physical PDF 99–108 (printed 98–107).
+
+For vacuum, radiation and weightlessness, use the [environment rules](future-player-environments.md).
 
 ## Meteoroids
 
@@ -73,7 +75,7 @@ Multiply time aboard by the dilation factor for elapsed time outside. Divide ela
 
 A PL 7 jump gate reduces effective travel distance by 1,000 and avoids time dilation. Fixed gates are one-way to one destination. DC 35 Navigate to align a gate. Failure by 5 or more destroys it. Gate purchase DC 75, Licensed (+1). Typical passage purchase DC is the distance in miles divided by 1,000,000.
 
-Sidebar — Jump Holes. Natural jump holes behave like gates. Roll d% each hour in transit. On 100 the hole collapses and ships enter normal space. Use the percentage of the journey remaining and real-space distance to locate each ship.
+Jump Holes. Natural jump holes behave like gates. Roll d% each hour in transit. On 100 the hole collapses and ships enter normal space. Use the percentage of the journey remaining and real-space distance to locate each ship.
 
 ## Jump network and jump drive
 

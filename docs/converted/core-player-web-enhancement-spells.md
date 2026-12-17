@@ -1,6 +1,6 @@
-# Player spells from Even More Modern
+# Additional spells
 
-The web enhancement’s **Additional Spells** section starts below the aircraft table on physical PDF 393. Read Caller ID across the first column break and Dataread across the page break to 394. Divination crosses to the right column. Red Light, Green Light’s material component resumes on PDF 395. Trace Purge starts at the bottom left of PDF 395 and continues at the top right, before Wirewalk and Radiation Sickness.
+Source: *Even More Modern*, Core PDF pages 393–395.
 
 | Spell | Class levels | Game effect |
 | --- | --- | --- |
@@ -18,4 +18,4 @@ The web enhancement’s **Additional Spells** section starts below the aircraft 
 | Trace Purge | acolyte 1 | Remove minute physical traces and accidental deposits from one touched subject in the game area. Larger disturbances and deliberate objects remain. |
 | Wirewalk | mage 4 | Arrive within 5 ft. of an answered telephone call. Any distance, with a combined extra limit of 25 lb./caster level. |
 
-The JSON records preserve casting time, range, components, duration, and source pages. See each printed entry for component objects, object saving throws, and spell resistance.
+See each printed entry for component objects, object saving throws, and spell resistance.

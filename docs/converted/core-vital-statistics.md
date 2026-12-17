@@ -1,10 +1,10 @@
-# Core vital statistics and character resources
+# Age, height, weight and starting resources
 
-Selected tables transcribed against rendered pages of the *d20 Modern Core Rulebook*.
+Source: *d20 Modern Core Rulebook*.
 
 ## Table 1-9: Aging Effects
 
-PDF page 36, printed page 35.
+Source: PDF page 36, printed page 35.
 
 | Category | Minimum age | Maximum age | Adjustments |
 | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ The middle-age, old, and venerable entries are cumulative steps. Child adjustmen
 
 ## Table 1-10: Starting Level and Age
 
-PDF page 36, printed page 35.
+Source: PDF page 36, printed page 35.
 
 | Category | Typical level |
 | --- | --- |
@@ -38,7 +38,7 @@ These are guidelines. Starting age still must meet the campaign and occupation m
 
 ## Table 1-11: Height and Weight
 
-PDF page 37, printed page 36.
+Source: PDF page 37, printed page 36.
 
 | Gender | Base height (in.) | Height modifier (in.) | Base weight (lb.) | Weight multiplier | Average height (in.) | Average weight (lb.) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ Add the height roll in inches to base height. Reuse that same height roll, multi
 
 ## Action Point Dice Rolled
 
-PDF page 37, printed page 36.
+Source: PDF page 37, printed page 36.
 
 | Minimum level | Maximum level | Dice |
 | --- | --- | --- |
@@ -61,7 +61,7 @@ Take the highest individual die. You can spend at most one action point in a rou
 
 ## Wealth Bonus and Financial Condition
 
-PDF page 39, printed page 38.
+Source: PDF page 39, printed page 38.
 
 | Minimum Wealth bonus | Maximum Wealth bonus | Condition |
 | --- | --- | --- |
@@ -75,7 +75,7 @@ PDF page 39, printed page 38.
 
 ## Reputation Check Modifiers
 
-PDF page 39, printed page 38.
+Source: PDF page 39, printed page 38.
 
 | Situation | Modifier |
 | --- | --- |

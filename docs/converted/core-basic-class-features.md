@@ -1,14 +1,14 @@
-# Core basic class features
+# Basic class features and talents
 
-Source: D20 Modern - Core Rulebook.pdf, PDF pages 22–32. These are source-checked rules summaries organized in the book’s class and talent-tree order.
+Source: D20 Modern - Core Rulebook.pdf, PDF pages 22–32.
 
-The Strong Hero material at the start of PDF page 22 is covered in [the Core rule pilot](../rules-pilot.md). The five numbered progression tables are preserved in [Core basic class tables](core-basic-class-tables.md). The Smart Hero’s unnumbered Plan table appears below. These pages contain illustration captions and Examples subsections, with no separate boxed sidebars or table footnotes.
+See [Strong Hero](core-class-rules-strong.md) and [class progression tables](core-basic-class-tables.md) for level bonuses and other class options.
 
 Each class grants 5 + half total character level, rounded down, in action points at first level and each time the hero gains a level in that class. The class grants Simple Weapons Proficiency in addition to the two general feats a new character receives. Select a talent at class levels 1, 3, 5, 7, and 9, or a bonus feat from the class list at levels 2, 4, 6, 8, and 10. Check prerequisites and select each talent only once unless its description permits repeat selection.
 
 ## Fast Hero
 
-PDF pages 22–24, printed pages 21–23.
+Source: PDF pages 22–24, printed pages 21–23.
 
 Fast Heroes develop hand-eye coordination, agility, and reflexes. Their defense and attack progression support work that rewards speed and precision.
 
@@ -21,8 +21,6 @@ Fast Heroes develop hand-eye coordination, agility, and reflexes. Their defense 
 **Class skills.** Balance, Craft (Mechanical), Drive, Escape Artist, Hide, Knowledge (Current Events), Knowledge (Popular Culture), Knowledge (Streetwise), Move Silently, Pilot, Profession, Read/Write Language, Speak Language, Ride, Sleight of Hand, Tumble. A starting occupation can supply additional class skills.
 
 **Skill points.** (5 + Intelligence modifier) × 4 at first character level and 5 + Intelligence modifier at subsequent levels.
-
-**Illustration caption (PDF page 23).** Yoriko Obato, Fast Hero.
 
 **Table 1-4.** [Fast Hero progression](core-basic-class-tables.md#table-1-4-the-fast-hero).
 
@@ -52,7 +50,7 @@ Fast Heroes develop hand-eye coordination, agility, and reflexes. Their defense 
 
 ## Tough Hero
 
-PDF pages 24–26, printed pages 23–25.
+Source: PDF pages 24–26, printed pages 23–25.
 
 Tough Heroes emphasize stamina, Fortitude, and the ability to withstand physical punishment.
 
@@ -65,8 +63,6 @@ Tough Heroes emphasize stamina, Fortitude, and the ability to withstand physical
 **Class skills.** Climb, Concentration, Craft (Mechanical), Craft (Structural), Drive, Intimidate, Knowledge (Current Events), Knowledge (Popular Culture), Knowledge (Streetwise), Profession, Read/Write Language, Speak Language, Ride, Spot, Survival. A starting occupation can supply additional class skills.
 
 **Skill points.** (3 + Intelligence modifier) × 4 at first character level and 3 + Intelligence modifier at subsequent levels.
-
-**Illustration caption (PDF page 25).** Moondog Greenberg, Tough Hero.
 
 **Table 1-5.** [Tough Hero progression](core-basic-class-tables.md#table-1-5-the-tough-hero).
 
@@ -106,7 +102,7 @@ Tough Heroes emphasize stamina, Fortitude, and the ability to withstand physical
 
 ## Smart Hero
 
-PDF pages 26–28, printed pages 25–27.
+Source: PDF pages 26–28, printed pages 25–27.
 
 Smart Heroes rely on academic or technical training, deduction, quick thinking, and research.
 
@@ -119,8 +115,6 @@ Smart Heroes rely on academic or technical training, deduction, quick thinking, 
 **Class skills.** Computer Use, Craft (Chemical), Craft (Electronic), Craft (Mechanical), Craft (Pharmaceutical), Craft (Structural), Craft (Visual Art), Craft (Writing), Decipher Script, Demolitions, Disable Device, Forgery, Investigate, Knowledge (Arcane Lore), Knowledge (Art), Knowledge (Behavioral Sciences), Knowledge (Business), Knowledge (Civics), Knowledge (Current Events), Knowledge (Earth And Life Sciences), Knowledge (History), Knowledge (Physical Sciences), Knowledge (Popular Culture), Knowledge (Streetwise), Knowledge (Tactics), Knowledge (Technology), Knowledge (Theology And Philosophy), Navigate, Profession, Read/Write Language, Speak Language, Repair, Research, Search. A starting occupation can supply additional class skills.
 
 **Skill points.** (9 + Intelligence modifier) × 4 at first character level and 9 + Intelligence modifier at subsequent levels.
-
-**Illustration caption (PDF page 27).** Brandon Cross, Smart Hero.
 
 **Table 1-6.** [Smart Hero progression](core-basic-class-tables.md#table-1-6-the-smart-hero).
 
@@ -153,7 +147,7 @@ Smart Heroes rely on academic or technical training, deduction, quick thinking, 
 
 ## Dedicated Hero
 
-PDF pages 28–30, printed pages 27–29.
+Source: PDF pages 28–30, printed pages 27–29.
 
 Dedicated Heroes develop perception, intuition, willpower, and practical judgment through devotion to a purpose.
 
@@ -166,8 +160,6 @@ Dedicated Heroes develop perception, intuition, willpower, and practical judgmen
 **Class skills.** Craft (Pharmaceutical), Craft (Visual Art), Craft (Writing), Gamble, Investigate, Knowledge (Arcane Lore), Knowledge (Art), Knowledge (Behavioral Sciences), Knowledge (Business), Knowledge (Civics), Knowledge (Current Events), Knowledge (Earth And Life Sciences), Knowledge (History), Knowledge (Physical Sciences), Knowledge (Popular Culture), Knowledge (Streetwise), Knowledge (Tactics), Knowledge (Technology), Knowledge (Theology And Philosophy), Listen, Profession, Read/Write Language, Speak Language, Sense Motive, Spot, Survival, Treat Injury. A starting occupation can supply additional class skills.
 
 **Skill points.** (5 + Intelligence modifier) × 4 at first character level and 5 + Intelligence modifier at subsequent levels.
-
-**Illustration caption (PDF page 29).** Lily Parrish, Dedicated Hero.
 
 **Table 1-7.** [Dedicated Hero progression](core-basic-class-tables.md#table-1-7-the-dedicated-hero).
 
@@ -203,7 +195,7 @@ Dedicated Heroes develop perception, intuition, willpower, and practical judgmen
 
 ## Charismatic Hero
 
-PDF pages 30–32, printed pages 29–31.
+Source: PDF pages 30–32, printed pages 29–31.
 
 Charismatic Heroes use presence, charm, negotiation, and interpersonal skills to influence others.
 
@@ -216,8 +208,6 @@ Charismatic Heroes use presence, charm, negotiation, and interpersonal skills to
 **Class skills.** Bluff, Craft (Visual Art), Craft (Writing), Diplomacy, Disguise, Gather Information, Handle Animal, Intimidate, Knowledge (Arcane Lore), Knowledge (Art), Knowledge (Behavioral Sciences), Knowledge (Business), Knowledge (Civics), Knowledge (Current Events), Knowledge (Popular Culture), Knowledge (Streetwise), Knowledge (Theology And Philosophy), Perform (Act), Perform (Dance), Perform (Keyboards), Perform (Percussion Instruments), Perform (Sing), Perform (Stand-up), Perform (Stringed Instruments), Perform (Wind Instruments), Profession, Read/Write Language, Speak Language. A starting occupation can supply additional class skills.
 
 **Skill points.** (7 + Intelligence modifier) × 4 at first character level and 7 + Intelligence modifier at subsequent levels.
-
-**Illustration caption (PDF page 31).** Troy Bellarosa, Charismatic Hero.
 
 **Table 1-8.** [Charismatic Hero progression](core-basic-class-tables.md#table-1-8-the-charismatic-hero).
 

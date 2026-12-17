@@ -1,8 +1,8 @@
-# Future player mecha
+# Mecha
 
 Source: *d20 Future*, physical PDF pages 153–174 (printed 152–173).
 
-Mecha use Core movement and combat with the exceptions below. Hull, sensor, shield, weapon and sample-build entries continue between columns and pages. The sample configurations follow the printed values.
+Mecha use Core movement and combat with the exceptions below.
 
 ### Table 9-1 — Mecha Sizes
 
@@ -29,7 +29,7 @@ Mecha use Core movement and combat with the exceptions below. Hull, sensor, shie
 
 25 slots (Helmet 2, Visor 1, Cranium 1, Back 2, Left arm 2, Left hand 1, Right arm 2, Right hand 1, Shoulders 2, Torso 4, Belt 2, Left leg 2, Right leg 2, Boots 1). Strength +32 equipment, Dexterity -4, Hide -16, attack/Defense size modifier -8. One slam deals 4d6 plus enhanced Strength modifier. Bonus HP 800 is lost before operator HP.
 
-### Sidebar — Quadrupedal Mecha
+### Quadrupedal Mecha
 
 Gain 10 feet base land speed and +4 stability against bull rush and trip. Large has 6 equipment slots and loses boots. Huge has 8, Gargantuan 14 and Colossal 22; each loses both hand slots and boots.
 
@@ -116,7 +116,7 @@ PL 7. Slots 1 boots. Purchase DC 10 + 0.25 × base mecha purchase DC. Persistent
 
 PL 8. Slots 1 boots. Purchase DC 10 + 0.25 × base mecha purchase DC. Persistent, no activation. Fly 200 feet (poor).
 
-### Sidebar — Leave Room for the Pilot
+### Leave Room for the Pilot
 
 The operator cockpit is included in base price and occupies two slots. On a Large hull choose two of helmet, torso and back. Huge and larger hulls can choose more freely. Copilot and passenger spaces are separate equipment.
 
@@ -124,7 +124,7 @@ The operator cockpit is included in base price and occupies two slots. On a Larg
 
 ### Using and building mecha sensors
 
-Passive sensing continuously surveys surroundings in all directions. An active scan needs a move action and Computer Use DC 15 and gives specified details for one nonliving target. Build a sensor system in 60 hours with Craft (electronic) DC 30 and Wealth against component DC. A character without the appropriate toolkit takes −4. The PDF writes Craft (electrical); the reviewed key follows Core Craft (electronic).
+Passive sensing continuously surveys surroundings in all directions. An active scan needs a move action and Computer Use DC 15 and gives specified details for one nonliving target. Build a sensor system in 60 hours with Craft (electronic) DC 30 and Wealth against component DC. A character without the appropriate toolkit takes −4. Craft (electrical) in *d20 Future* corresponds here to Core Craft (electronic).
 
 ### Class I Sensor System
 
@@ -401,7 +401,7 @@ PL 8. Slots 1. Purchase DC 15 + 0.25 × base mecha purchase DC. Automatically re
 
 ## Sample mecha
 
-### Sidebar — A Mecha’s Total Purchase DC
+### A Mecha’s Total Purchase DC
 
 Buy the base hull and components separately or calculate the equipped DC. Use Table 7-16 to convert each purchase DC to dollars, sum the dollars and convert the result back to a DC. Combined gear commonly increases the base DC by 1. The Myrmidon example totals $694,920 for DC 41.
 
@@ -508,11 +508,11 @@ Integrated hand-slot equipment may be stowed as a move action to free the hand f
 
 ## Mecha feats
 
-### Sidebar — Essential Mecha Feats
+### Essential Mecha Feats
 
 Without Mecha Operation, take −4 Balance, Climb, Drive, Escape Artist, Hide, Move Silently, Pilot and Tumble; cannot run or charge. Without Mecha Weapon Proficiency, take −4 on attacks and cannot apply firearm feats to its weapons.
 
-### Sidebar — Mecha and Core Feats
+### Mecha and Core Feats
 
 Mecha Weapon Proficiency extends relevant firearm feats to ranged mecha weapons. The Brawl and Combat Martial Arts trees do not normally apply. Mecha Operation allows an operator to threaten all squares within reach and make melee attacks without provoking. Defense Martial Arts feats function normally.
 

@@ -1,21 +1,18 @@
 # Drugs in the wasteland
 
-Source: `drugs.pdf`. Pages are PDF indices. The source has no printed folios. All three pages were checked against the PDF. These are Fallout tabletop mechanics.
+Source: *Drugs in the Wasteland* (drugs.pdf), pages 1–3.
 
-## PDF page 1
+## Finding chems
 
-Drugs in the wasteland
-Before the bombs dropped, drugs like stim packs and anti-radiation drugs were manufactured and sold by the truck load. As such, many of these are still found
-in pre-war ruins and scavenger caches.
-Most towns have a thriving community of abusers and more “recreational” drug users, however only the larger ones can make these drugs, many larger towns
-even have a stockpile of pre-war and recreations.
-### Addiction and recovery
+Prewar ruins and scavenger caches still hold mass-produced stimpaks and radiation treatments. Most towns have a market for chems, but only larger settlements can manufacture them or keep substantial stockpiles.
 
-Drug addiction is an inevitable facet of life in the wastes and swamps of the post-apocalypse. Once a user is addicted to a drug, they must consume that drug
-either once a week or every 24 hours (listed in each entry) or suffer the “withdrawal” listed for the entry until they can take their drug of choice.
-To break the addiction the person has several options, medical attention, cold turkey, Addictol, or Fixer. Cold turkey requires a Fortitude Save (DC 30) once a
-day for 5 days. Any cured addict requires a Will Save (DC 20) to resist taking the drug again, if ever in its presence. Any addict requires a Will Save (DC 25) to
-resist attempting to take the drug immediately if in its presence.
+## Addiction and recovery
+
+Once addicted, a character must take the chem weekly or every 24 hours, as specified for that chem. Missing a dose causes withdrawal until the next dose.
+
+Recovery options include medical attention, quitting cold turkey, Addictol and Fixer. Quitting cold turkey requires a DC 30 Fortitude save each day for five days. In the presence of the chem, an addicted character must make a DC 25 Will save to resist trying to take it immediately. After recovery, the Will save DC is 20.
+
+## Chem effects and withdrawal
 
 | Drug | Description | Intake | Effect | Withdrawal | Addiction chance | Reuse compulsion |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -27,11 +24,6 @@ resist attempting to take the drug immediately if in its presence.
 | Orange Mentats |  | Pill | +2 WIS +2 INT +1 CHA +2 Spot,Listen,Search 24 HR | -2 WIS -2 INT 12 HR awake or 8 HR of sleep | 40 | 1 WEEK |
 | Mutie | Invented by Vault-Tec to mimic the effects of failed FEV experiments. Rare and dangerous to use | Injector | +4 STR, CON -4 CHA, INT 12 HR | DC 15 Fort Save or take 2d6 bleeding damage | -- | -- |
 | Psycho | A horrifying concoction of chemicals, this mimics steroids and meth all shoved up your ass at once | Injector or suppository | +3 STR, DEX 5/* DR -3 INT 6HR | -3 STR,DEX 12 HR awake or 8 HR of sleep | 30% | 24 hours |
-
-## PDF page 2
-
-| Drug | Description | Intake | Effect | Withdrawal | Addiction chance | Reuse compulsion |
-| --- | --- | --- | --- | --- | --- | --- |
 | Radaway | From Gentech, #1 radiation treatment for the war of the future! | Injector | Removes all radiation damage, but not mutations | -2 all rolls for 2d6 hours, - 5 on Rad Fort Saves if addicted | 10% | 24 hours |
 | RAD-X | Sold by the truckload to a panicked populous, these pills are cumulative | Pill | +2 Fort Save vs Radiation (up to +10) | -- | -- | -- |
 | Stimpack | These wonder drug injectors were built for the military first, but leading up to the big war they became generally usable | Micro- injector | 1d8+1 HP | Thirst 10 minutes | -- | -- |
@@ -41,9 +33,7 @@ resist attempting to take the drug immediately if in its presence.
 | Voodoo | A wild concoction of animal parts, fats, chemicals and plant extractions (It'll expand your mind, dude!) | Thick Drink | +2 DEX, +2 to all d20 rolls, 1d8 Temp HP 1 HR | Loss of all temp HP, -2 DEX, -2 d20 rolls 1 HR | -- | -- |
 | Voodoo Plus | A wild concoction of animal parts, fats, chemicals and plant extractions (It'll expand your mind, dude!) | Pastey drink | +3 Dex, +2 to all d20, 2d8 temp HP 30 min | Loss of all temp HP, -3 DEX, -2 d20 rolls 1 HR |  |  |
 
-## PDF page 3
-
-### Crafting
+## Crafting chems
 
 The crafting of many of these drugs require a Chemistry Lab or Pharmaceutical Kit. The following table lists the ingredients, Craft DCs and if they require a
 specific setup to craft. Chemistry Lab gives a +2 to Craft (pharmaceuticals). Not using either a Pharma Kit or a Lab incurs a -4 penalty, unless the crafter has 10 or
@@ -77,7 +67,7 @@ There are many crafting ingredients in the wastelands, from hubflowers to steel 
 - The recovery schedule, Will DCs and selected drug effects differ from the Fallout supplement. [Existing comparison](fallout-rules-conflicts.md)
 - Mentats and Orange Mentats omit percent signs. Voodoo Plus has blank addiction and reuse cells. The campaign rolls addiction once per eligible dose.
 - The campaign follows fixed withdrawal durations where listed. Nonaddictive aftereffects use their own triggers.
-- The expansion defines Addictol. Medical attention, Fixer and the consequence of a failed cold-turkey check remain open.
+- **2277 recovery (DRUGS-02).** A failed daily save preserves progress. Only reuse resets it. Treat Injury DC 20 lowers that day’s Fortitude DC to 25 on success. Fixer suppresses withdrawal penalties for 24 hours while time continues to pass. Addictol ends one addiction and its withdrawal. See [the comparison of withdrawal rules](guide-health.md#chem-addiction-and-withdrawal).
 - Psycho prints DR 5/* with no asterisk definition. Page 2 gives RAD-X’s per-dose bonus and cap without a duration.
 - Page 3 gives required Lab or Kit setup separately from the tool penalty. Ten ranks explicitly remove the penalty when using neither tool.
 

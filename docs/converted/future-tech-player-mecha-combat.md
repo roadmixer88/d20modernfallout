@@ -1,8 +1,6 @@
-# Future Tech player mecha combat
+# Mecha combat
 
-Source: *d20 Future Tech*, physical PDF pages 63–67 (printed 62–66), from New Mecha Combat Rules through the Walking Tanks example. The next subsection is New Mecha Base Models on physical page 67.
-
-On page 64, read the copilot actions down the left column and continue with Provide Targeting Data at the top right. On page 65, Damaging Equipment Slots runs from the bottom left into the upper right. Disabled/Destroyed Mecha crosses from the end of page 65 to the top left of page 66. Walking Tanks starts beneath it, continues in the right column, and ends with Table 4-3 and the Tempest example on page 67.
+Source: *d20 Future Tech*, physical PDF pages 63–67 (printed 62–66).
 
 ## New Mecha Combat Rules
 

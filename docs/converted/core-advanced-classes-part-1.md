@@ -1,10 +1,10 @@
-# Core advanced classes, Part 1
+# Soldier, Martial Artist, Gunslinger and Infiltrator
 
-Source: D20 Modern - Core Rulebook.pdf, PDF pages 165–172 and printed pages 164–171. Includes the chapter introduction and the Soldier, Martial Artist, Gunslinger, and Infiltrator entries. The Daredevil starts below the Infiltrator entry on PDF page 172 and belongs to the next review. No boxed sidebar appears in this range.
+Source: D20 Modern - Core Rulebook.pdf, PDF pages 165–172 and printed pages 164–171.
 
 ## Qualifying for an Advanced Class
 
-Read the chapter introduction on PDF page 165, then the left column of PDF page 166. Advanced classes specialize a hero beyond the six basic classes. The GM determines which classes are available and may require in-game fees, instruction, or membership. Choose the class before receiving the new level’s benefits. An attack bonus, skill rank, or feat obtained through that level only qualifies the character on a later level. A planned build can qualify as early as 4th total character level.
+Advanced classes specialize a hero beyond the six basic classes. The GM determines which classes are available and may require in-game fees, instruction, or membership. Choose the class before receiving the new level’s benefits. An attack bonus, skill rank, or feat obtained through that level only qualifies the character on a later level. A planned build can qualify as early as 4th total character level.
 
 | Basic class¹ | Advanced classes |
 | --- | --- |
@@ -17,13 +17,13 @@ Read the chapter introduction on PDF page 165, then the left column of PDF page 
 
 ¹ The listed basic class usually provides the quickest route, but any character may qualify by meeting the actual prerequisites.
 
-**Illustration caption (PDF page 165).** Russell Whitfield, Soldier.
-
 **Shared advancement.** The following classes grant 6 + half total character level rounded down in action points per new class level. Apply Constitution modifier to the printed Hit Die and Intelligence modifier to the printed skill point base, subject to the general minimums. Each class awards a bonus feat at class levels 3, 6 and 9 from its own list. Apply the feat’s prerequisites.
 
 ## Soldier
 
-PDF pages 166–167. The Soldier combines melee and ranged expertise. The class starts at the bottom of the left column on PDF page 166 and ends before Martial Artist on PDF page 167. The bonus feat list crosses those pages.
+Source: PDF pages 166–167.
+
+The Soldier combines melee and ranged expertise.
 
 **Requirements.** +3 base attack bonus, 3 ranks in Knowledge (tactics), and Personal Firearms Proficiency.
 
@@ -31,7 +31,7 @@ PDF pages 166–167. The Soldier combines melee and ranged expertise. The class 
 
 ### Table 6-1 — The Soldier
 
-PDF page 167.
+Source: PDF page 167.
 
 | Level | Base attack | Fort | Ref | Will | Special | Defense | Reputation |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
@@ -64,7 +64,9 @@ PDF page 167.
 
 ## Martial Artist
 
-PDF pages 167–169. The Martial Artist specializes in unarmed combat and exotic melee fighting. The skill list crosses from PDF page 167 to 168. Iron Fist and Flurry of Blows appear on page 169 before the Gunslinger heading.
+Source: PDF pages 167–169.
+
+The Martial Artist specializes in unarmed combat and exotic melee fighting.
 
 **Requirements.** +3 base attack bonus, 3 ranks in Jump, Combat Martial Arts, and Defensive Martial Arts.
 
@@ -72,7 +74,7 @@ PDF pages 167–169. The Martial Artist specializes in unarmed combat and exotic
 
 ### Table 6-2 — The Martial Artist
 
-PDF page 168.
+Source: PDF page 168.
 
 | Level | Base attack | Fort | Ref | Will | Special | Defense | Reputation |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
@@ -89,8 +91,6 @@ PDF page 168.
 
 **Bonus feats.** Acrobatic, Advanced Combat Martial Arts, Archaic Weapons Proficiency, Combat Reflexes, Combat Throw, Elusive Target, Exotic Melee Weapon Proficiency, Improved Combat Throw, Unbalance Opponent.
 
-**Illustration caption (PDF page 168).** Roxanne Wallace, Martial Artist.
-
 **Living Weapon (level 1).** Unarmed strikes can use fists, elbows, knees, or feet, including when hands are full. They are never off-hand attacks. Use 1d6 base unarmed damage from levels 1–3, 1d8 at levels 4–7, and 1d10 at level 8 and later.
 
 **Flying Kick (level 2).** At the end of a charge, add Martial Artist level to damage from the unarmed strike.
@@ -103,7 +103,9 @@ PDF page 168.
 
 ## Gunslinger
 
-PDF pages 169–170. The Gunslinger specializes in personal firearms. The introduction and hit die are on PDF page 169, with action points through Bullseye on PDF page 170.
+Source: PDF pages 169–170.
+
+The Gunslinger specializes in personal firearms.
 
 **Requirements.** +2 base attack bonus, 6 ranks each in Sleight of Hand and Tumble, and Personal Firearms Proficiency.
 
@@ -111,7 +113,7 @@ PDF pages 169–170. The Gunslinger specializes in personal firearms. The introd
 
 ### Table 6-3 — The Gunslinger
 
-PDF page 170.
+Source: PDF page 170.
 
 | Level | Base attack | Fort | Ref | Will | Special | Defense | Reputation |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
@@ -127,8 +129,6 @@ PDF page 170.
 | 10 | +7 | +3 | +5 | +5 | Bullseye | +5 | +3 |
 
 **Bonus feats.** Advanced Firearms Proficiency, Advanced Two-Weapon Fighting, Burst Fire, Dead Aim, Double Tap, Far Shot, Improved Two-Weapon Fighting, Precise Shot, Quick Draw, Quick Reload, Shot on the Run, Skip Shot, Strafe, Two-Weapon Fighting.
-
-**Illustration caption (PDF page 169).** Adam Swift, Gunslinger.
 
 **Close Combat Shot (level 1).** A ranged shot with a Medium-size or smaller firearm in a threatened area does not provoke an attack of opportunity.
 
@@ -146,7 +146,9 @@ PDF page 170.
 
 ## Infiltrator
 
-PDF pages 171–172. The Infiltrator focuses on stealth and access in the game. The introduction starts beneath the left-column illustration and continues above Requirements at the top right on PDF page 171. Class features fill the left and upper-right columns of PDF page 172.
+Source: PDF pages 171–172.
+
+The Infiltrator focuses on stealth and access in the game.
 
 **Requirements.** +2 base attack bonus and 6 ranks each in Hide and Move Silently.
 
@@ -154,7 +156,7 @@ PDF pages 171–172. The Infiltrator focuses on stealth and access in the game. 
 
 ### Table 6-4 — The Infiltrator
 
-PDF page 171.
+Source: PDF page 171.
 
 | Level | Base attack | Fort | Ref | Will | Special | Defense | Reputation |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
@@ -170,8 +172,6 @@ PDF page 171.
 | 10 | +5 | +3 | +7 | +3 | Without a trace | +7 | +4 |
 
 **Bonus feats.** Acrobatic, Alertness, Armor Proficiency (light), Athletic, Attentive, Brawl, Cautious, Defensive Martial Arts, Dodge, Elusive Target, Meticulous, Mobility, Nimble, Renown, Run, Stealthy.
-
-**Illustration caption (PDF page 171).** Yoriko Obato, Infiltrator.
 
 **Sweep (level 1).** At encounter start gain +4 circumstance on Spot checks within 30 feet without checking behind the hero. Obvious subjects are DC 10 and concealed ones oppose Hide. The sweep can notice immediate threats, surveillance, traps, exits, or small valuable items.
 

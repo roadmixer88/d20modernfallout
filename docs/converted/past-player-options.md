@@ -1,6 +1,8 @@
-# d20 Past player options
+# Historical technology, occupations and Explorer
 
-History and setting context is reviewed on physical PDF pages 5–12. Mechanical options below come from pages 13–20 before Equipment and pages 35–36 for Explorer. Printed page numbers are one lower. Low-technology restrictions apply only when the campaign uses that technology profile. Modern and futuristic salvage can coexist with historical equipment in Fallout.
+Source: *d20 Past*, PDF pages 5–20 and 35–36.
+
+Low-technology restrictions apply only when the campaign uses that technology profile. Modern and futuristic salvage can coexist with historical equipment in Fallout.
 
 ## Historical technology availability
 

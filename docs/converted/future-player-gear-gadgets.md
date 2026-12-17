@@ -1,8 +1,8 @@
-# D20 Future gear and universal gadgets
+# Gear and universal gadgets
 
-Source: *D20 Future*, physical PDF pages 59–64 (printed pages 58–63). This review ends before Progress Level 5 Gear and Table 3-1 on physical page 64.
+Source: *D20 Future*, physical PDF pages 59–64 (printed pages 58–63).
 
-The gear introduction crosses from page 59 to the upper left of page 60. Its Cost by Progress Level sidebar is at upper right on page 60. Booby Trapped crosses 60–61, Variable Charge crosses the two columns of 62, and Satellite Datalink crosses 63–64.
+For weapons, armor and equipment, see [Progress Levels 5 and 6](future-player-gear-pl5-6.md) or [Progress Levels 7 and 8](future-player-gear-pl7-8.md).
 
 ## Gear purchasing and availability
 
@@ -12,11 +12,11 @@ The listed Progress Level identifies the era in which the item normally appears,
 
 The entries represent base models. The same function may look different across settings or Progress Levels. For example, a sonic grenade could shrink from tennis-ball size to marble size as the technology advances.
 
-> **Sidebar · Cost by Progress Level**
+> **Cost by Progress Level**
 >
 > If the GM establishes an otherwise out-of-era technology as normally available in the campaign, keep the listed purchase DC. The local economy treats it as ordinary equipment.
 >
-> For an individual purchase of gear that is normally out of era in that market, see the [Purchasing Items of Lower or Higher Progress Level sidebar](future-player-progress-levels.md) on physical page 6.
+> For an individual purchase of gear that is normally out of era in that market, see the [rules for purchasing items of lower or higher Progress Level](future-player-progress-levels.md) on physical page 6.
 
 ## The gadget system
 

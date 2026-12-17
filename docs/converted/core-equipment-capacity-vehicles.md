@@ -1,14 +1,12 @@
-# Core carrying capacity, lifestyle, services and vehicles
+# Carrying capacity, lifestyle, services and vehicles
 
-Source: D20 Modern - Core Rulebook.pdf, physical pages 122–128, printed pages 121–127. The review follows the column continuations and preserves the four numbered tables and two unnumbered speed tables. These pages contain no boxed sidebar.
+Source: D20 Modern - Core Rulebook.pdf, physical pages 122–128, printed pages 121–127.
 
 ## Carrying Capacity
 
-PDF pages 122–123. Read the encumbrance rules and speed tables in the left column, then Table 4-11 and the lifting, dragging, size, and high-Strength rules in the right column. The tremendous Strength example finishes at the top left of PDF page 123.
-
 ### Table 4-11 — Carrying Capacity
 
-PDF page 122, printed page 121.
+Source: PDF page 122, printed page 121.
 
 | Strength | Light load (lb.) | Medium load (lb.) | Heavy load (lb.) |
 | --- | --- | --- | --- |
@@ -49,7 +47,7 @@ A light load introduces no encumbrance adjustment. A medium load limits the rele
 
 ### Medium Load Speed
 
-PDF page 122, printed page 121.
+Source: PDF page 122, printed page 121.
 
 | Previous speed (ft.) | Current speed (ft.) |
 | --- | --- |
@@ -61,7 +59,7 @@ PDF page 122, printed page 121.
 
 ### Heavy Load Speed
 
-PDF page 122, printed page 121.
+Source: PDF page 122, printed page 121.
 
 | Previous speed (ft.) | Current speed (ft.) |
 | --- | --- |
@@ -91,11 +89,9 @@ The baseline applies to Medium-size bipeds. Size and body plan modify capacity. 
 
 ## Lifestyle
 
-PDF page 123. Housing spans both columns. Table 4-12 occupies the lower left. Entertainment, Meals and Transportation then continue in the right column.
-
 ### Table 4-12 — Lifestyle Items
 
-PDF page 123, printed page 122.
+Source: PDF page 123, printed page 122.
 
 | Category | Item | Purchase DC |
 | --- | --- | --- |
@@ -127,11 +123,9 @@ Housing DC covers a down payment and assumes standard construction in a typical 
 
 ## Services
 
-PDF pages 123–124. General services, Auto Repair and the start of Bail Bonds occupy the end of page 123. Bail Bonds, Table 4-13, and the Medical Services introduction occupy the left column of page 124. Medical Services conclude at the top right before Vehicles.
-
 ### Table 4-13 — Services
 
-PDF page 124, printed page 123.
+Source: PDF page 124, printed page 123.
 
 | Category | Service | Base purchase DC | Add ranks |
 | --- | --- | --- | --- |
@@ -161,13 +155,11 @@ The damage brackets “21 to 30” and “30+” overlap as printed. The source 
 
 ## Vehicles
 
-PDF pages 124–128. Read each vehicle category across the column and page continuations. The vehicle statistics table spans the bottom of PDF page 126. The weapon statistics table spans the top of PDF page 127, and the military descriptions conclude on PDF page 128.
-
 Crew is separate from passenger capacity. Each empty passenger spot can carry 100 lb. more cargo. Each 250 lb. of unused cargo capacity can accommodate one additional passenger, typically under cramped or unsafe conditions. Initiative applies to the operator. Maneuver applies to relevant Drive and Pilot checks. Top speed is squares per round at character scale with chase-scale squares in parentheses. Use listed Defense, hardness, hit points and vehicle size. Vehicle size uses the vehicle scale. Subtract hardness from damage. When buying on the black market, add the printed restriction modifier.
 
 ### Table 4-14 — Vehicles
 
-PDF page 126, printed page 125.
+Source: PDF page 126, printed page 125.
 
 | Category | Name | Crew | Passengers | Cargo (lb.) | Initiative | Maneuver | Top speed | Defense | Hardness | HP | Size | Purchase DC | Restriction |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -259,7 +251,7 @@ The AM General Hummer military configuration has puncture-resistant tires. The C
 
 ### Table 4-15 — Vehicle Weapons
 
-PDF page 127, printed page 126.
+Source: PDF page 127, printed page 126.
 
 | Weapon | Damage | Critical | Damage type | Range increment (ft.) | Rate of fire | Magazine | Size | Weight | Purchase DC | Restriction |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -269,6 +261,4 @@ PDF page 127, printed page 126.
 
 Cannons require Exotic Firearms Proficiency (cannons). The printed asterisks in weight, purchase DC, and restriction mean those fields do not apply because the weapons are part of their vehicles.
 
-The military description’s cannon references say Table 4-14. The weapon statistics appear on Table 4-15. Its asterisk footnote is preserved above.
-
-**Illustration caption (PDF page 128).** Eavesdropping from inside a converted minivan.
+The military description’s cannon references say Table 4-14. The weapon statistics appear on Table 4-15.

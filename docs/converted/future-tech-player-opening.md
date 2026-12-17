@@ -1,8 +1,8 @@
-# Future Tech player rules and personal gear, opening review
+# Gadgets, flaws and personal gear
 
-Source: *d20 Future Tech*, physical PDF pages 5–15, printed pages 4–14. Compare the [existing armor extract](future-tech-armor.md) for the Progress Level 6 armor table and later armor rules.
+Source: *d20 Future Tech*, physical PDF pages 5–15, printed pages 4–14.
 
-The introduction carries from the bottom of PDF 5 into the upper left of PDF 6. The GM sets the available Progress Level by technology field. A setting can advance faster in some fields than others. Chapter One starts on PDF 7 and introduces gear flaws as a way to reduce purchase DC at the expense of performance.
+The GM sets the available Progress Level for each field of technology. A setting can advance faster in some fields than others. Gear flaws reduce purchase DC at the expense of performance. See [Progress Level 6 armor](future-tech-armor.md) for armor options.
 
 | Progress Level | Era |
 | --- | --- |
@@ -16,11 +16,9 @@ The introduction carries from the bottom of PDF 5 into the upper left of PDF 6. 
 | 8 | Energy Age |
 | 9 and higher | Beyond the Energy Age |
 
-## Universal gadgets and flaws · PDF 7–13
+## Universal gadgets and flaws
 
-Read each page down the left column, then the right. Concealable continues from PDF 7 onto 8. Thermal Targeting continues onto 9. Reduced Damage crosses the gutter on PDF 9. Psitech Reduced Size continues from PDF 12 to 13, and Minimized Variables crosses the gutter on PDF 13.
-
-### weapon gadgets
+### Weapon gadgets
 
 | Gadget or flaw | Purchase DC change | Restriction | Game effect | PDF |
 | --- | --- | --- | --- | --- |
@@ -39,7 +37,7 @@ Read each page down the left column, then the right. Concealable continues from 
 | Thermal Targeting | 3 | Grenade, mine or automated ranged weapon | +2 circumstance attack bonus against the chosen temperature band and −4 against others. Changing the band is a full-round action. | 8–9 |
 | Voice-Activated | 2 | Ranged weapon | Switch modes by voice as a free action even without holding the item. The optional voice-recognition version is +4 DC and accepts only its registered owner. | 9 |
 
-### weapon flaws
+### Weapon flaws
 
 | Gadget or flaw | Purchase DC change | Restriction | Game effect | PDF |
 | --- | --- | --- | --- | --- |
@@ -51,7 +49,7 @@ Read each page down the left column, then the right. Concealable continues from 
 | Reduced Damage | -2 | Ranged weapon | −1 damage. | 9 |
 | Reduced Stopping Power | -5 | Ranged weapon with more than one damage die | Remove one damage die. | 9 |
 
-### ammunition gadgets
+### Ammunition gadgets
 
 | Gadget or flaw | Purchase DC change | Restriction | Game effect | PDF |
 | --- | --- | --- | --- | --- |
@@ -63,14 +61,14 @@ Read each page down the left column, then the right. Concealable continues from 
 | Improved Stopping Power | 10 | Ranged weapon | Add one die to the damage dice pool. | 10 |
 | Reduced Ammo Size | 3 | Ranged weapon | Increase magazine capacity by 50%. | 10 |
 
-### ammunition flaws
+### Ammunition flaws
 
 | Gadget or flaw | Purchase DC change | Restriction | Game effect | PDF |
 | --- | --- | --- | --- | --- |
 | Birdshot | -1 | Shotgun | Remove one damage die. | 10 |
 | Diffusing | -1 | Ranged energy weapon | Reduce damage by 2. | 10 |
 
-### armor gadgets
+### Armor gadgets
 
 | Gadget or flaw | Purchase DC change | Restriction | Game effect | PDF |
 | --- | --- | --- | --- | --- |
@@ -81,7 +79,7 @@ Read each page down the left column, then the right. Concealable continues from 
 | Segmented | 2 | Any armor | Reduce the magnitude of the armor penalty by 1 per selection, minimum zero. | 10 |
 | Voice-Activated | 1 | Powered armor | Activate suit functions by voice as a free action. The optional voice-recognition version is +3 DC and accepts only its registered owner. | 10 |
 
-### armor flaws
+### Armor flaws
 
 | Gadget or flaw | Purchase DC change | Restriction | Game effect | PDF |
 | --- | --- | --- | --- | --- |
@@ -91,7 +89,7 @@ Read each page down the left column, then the right. Concealable continues from 
 | Reduced Range of Motion | -2 | Any armor | Reduce maximum Dexterity bonus by 1 per selection. | 11 |
 | Rigid | -2 | Any armor | Increase the magnitude of the armor penalty by 1 per selection. | 11 |
 
-### equipment gadgets
+### Equipment gadgets
 
 | Gadget or flaw | Purchase DC change | Restriction | Game effect | PDF |
 | --- | --- | --- | --- | --- |
@@ -101,7 +99,7 @@ Read each page down the left column, then the right. Concealable continues from 
 | Reduced Weight | 2 | Any equipment | Reduce weight by 25%. | 11 |
 | Tough | 1 | Any equipment | +2 hardness per selection. | 11 |
 
-### equipment flaws
+### Equipment flaws
 
 | Gadget or flaw | Purchase DC change | Restriction | Game effect | PDF |
 | --- | --- | --- | --- | --- |
@@ -110,7 +108,7 @@ Read each page down the left column, then the right. Concealable continues from 
 | Increased Size | -2 | Any equipment | Increase size by one category. | 11 |
 | Increased Weight | -2 | Any equipment | Increase weight by 50%. | 11 |
 
-### computer gadgets
+### Computer gadgets
 
 | Gadget or flaw | Purchase DC change | Restriction | Game effect | PDF |
 | --- | --- | --- | --- | --- |
@@ -120,7 +118,7 @@ Read each page down the left column, then the right. Concealable continues from 
 | Reduced Weight | 2 | Any computer | Reduce weight by 25%. | 12 |
 | Tough | 1 | Any computer | +2 hardness per selection. | 12 |
 
-### computer flaws
+### Computer flaws
 
 | Gadget or flaw | Purchase DC change | Restriction | Game effect | PDF |
 | --- | --- | --- | --- | --- |
@@ -129,7 +127,7 @@ Read each page down the left column, then the right. Concealable continues from 
 | Increased Size | -2 | Any computer | Increase size by one category. | 12 |
 | Increased Weight | -2 | Any computer | Increase weight by 50%. | 12 |
 
-### psitech gadgets
+### Psitech gadgets
 
 | Gadget or flaw | Purchase DC change | Restriction | Game effect | PDF |
 | --- | --- | --- | --- | --- |
@@ -144,7 +142,7 @@ Read each page down the left column, then the right. Concealable continues from 
 | Reduced Weight | 2 | Any psitech | Reduce weight by 25%. | 13 |
 | Variable Energy Type | 4 | Psitech weapon | Switch configured energy type as a free action. Each repeat adds one choice from acid, cold, electricity, fire and sonic/concussion. | 13 |
 
-### psitech flaws
+### Psitech flaws
 
 | Gadget or flaw | Purchase DC change | Restriction | Game effect | PDF |
 | --- | --- | --- | --- | --- |
@@ -161,9 +159,9 @@ Read each page down the left column, then the right. Concealable continues from 
 
 The equipment Fragile flaw can be selected four times but gives no minimum HP. The computer version specifies minimum 1 HP. Increased Power Point Cost prints purchase DC **+1** under flaws, which the record preserves. Minimized Variables includes both reducing variables to 1 and using the item’s minimum random effects. The source does not settle cases with a natural minimum above 1.
 
-## Printed tables · PDF 8, 13–14
+## Gadget effects and Fusion Age weapons
 
-### Thermal Targeting temperature ranges · PDF 8
+### Thermal Targeting temperature ranges
 
 | band | examples |
 | --- | --- |
@@ -174,7 +172,7 @@ The equipment Fragile flaw can be selected four times but gives no minimum HP. T
 | Very high | Colossal reptiles, Gargantuan mammals, Huge robots or vehicles, bonfires, furnaces |
 | Extremely high | Colossal mammals, Gargantuan robots or vehicles, lava, lasers |
 
-### Increased Manifestation Time · PDF 13
+### Increased Manifestation Time
 
 | original | replacement |
 | --- | --- |
@@ -183,7 +181,7 @@ The equipment Fragile flaw can be selected four times but gives no minimum HP. T
 | Attack action | Full-round action |
 | Full-round action or longer | Double activation time |
 
-### Table 1-1 · Progress Level 6 Ranged Weapons · PDF 14
+### Table 1-1 · Progress Level 6 Ranged Weapons
 
 | name | damage | critical | type | rangeFeet | fireModes | magazine | size | weightLb | purchaseDC | restriction |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -199,16 +197,16 @@ The equipment Fragile flaw can be selected four times but gives no minimum HP. T
 
 ¹ Consult the weapon description. The printed Flechette pistol range also bears a ¹. The Sleep pistol description is outside this opening batch.
 
-### Table 1-2 · Progress Level 6 Melee Weapons · PDF 14
+### Table 1-2 · Progress Level 6 Melee Weapons
 
 | name | damage | critical | type | range | size | weightLb | purchaseDC | restriction |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Chainsword | 2d8 | 19–20 | Slashing | — | Large | 4 | 17 | Ill (+4) |
 | Ketch-all pole, electric¹ | 1d4¹ | 20 | Bludgeoning | — | Large | 8 | 14 | Lic (+1) |
 
-¹ Consult the weapon description. The electric ketch-all pole description follows in the later section.
+¹ Consult the weapon description.
 
-### Table 1-3 · Progress Level 6 Ammunition · PDF 14
+### Table 1-3 · Progress Level 6 Ammunition
 
 | name | quantity | damageType | purchaseDC | restriction |
 | --- | --- | --- | --- | --- |
@@ -217,9 +215,9 @@ The equipment Fragile flaw can be selected four times but gives no minimum HP. T
 | Microphone round | 1 | — | 14 | Res (+2) |
 | Surveillance round | 1 | — | 15 | Res (+2) |
 
-## Fusion Age item rules · PDF 13–15
+## Fusion Age item rules
 
-Fusion Age weapons enter at Progress Level 6. The Chainsword opens in the right column of PDF 13 and ends at the top left of PDF 14. The weapon and ammunition tables surround the item descriptions on PDF 14. The superadhesive and superlube entries sit between the sleep grenade and the two gyrojet entries on PDF 15.
+Fusion Age weapons enter at Progress Level 6.
 
 - **Chainsword battery (PDF 13–14).** Power lasts 20 minutes or 200 rounds. Replacement battery purchase DC 8, change as a move action.
 - **Compression gun recharge (PDF 14).** No ammunition is used. Recharge after each shot as a move action. Damage is nonlethal.

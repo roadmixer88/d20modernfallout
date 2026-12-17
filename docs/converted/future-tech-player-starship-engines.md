@@ -1,6 +1,6 @@
-# Future Tech player rules — Starship engines
+# Starship engines
 
-Source: *D20 Future Tech*, physical PDF pages 41–42 (printed pages 40–41), through Warpdrive.
+Source: *D20 Future Tech*, physical PDF pages 41–42 (printed pages 40–41).
 
 Ships start with thrusters. Afterburners improve tactical speed. Faster-than-light drives improve long-distance travel. These engines can be purchased during design or installed later if the ship meets the requirements.
 

@@ -1,6 +1,6 @@
-# Future starship systems, hero roles and purchase
+# Starship systems, hero roles and purchase
 
-Source: *d20 Future*, physical PDF 132–146, from Starship Engines through By Hook or by Crook.
+Source: *d20 Future*, physical PDF 132–146.
 
 ## Engine fabrication and installation
 
@@ -256,7 +256,7 @@ Requires targeting system without consuming a sensor slot. Increase beam, projec
 
 Build with Craft (electrical as printed) DC 30, one hour per ship Hit Die and Wealth against purchase DC. Install in 30 hours with Craft (mechanical) and Craft (electrical as printed) each at DC 30. Without the applicable tools take −4.
 
-## Sidebar — Internal Comm Systems
+## Internal Comm Systems
 
 Two-way audio from any equipped station. Purchase DC by ship type is 13 ultralight, 16 light, 19 mediumweight, 22 heavy and 25 superheavy. Add +2 DC for two-way video.
 
@@ -292,7 +292,7 @@ Weapons marked in Table 7-14 can change to semiautomatic or automatic fire with 
 
 Beam weapons have unlimited ammunition and maximum ten range increments. Projectiles have effectively unlimited ammunition and range in space. Missiles ignore range increment attack penalties. Each missile type requires its own launcher (DC 20), fires any direction and is sold in packs of eight. Beam and projectile mounts are included in cost and fire any direction.
 
-## Sidebar — Average Weapon Damage
+## Average Weapon Damage
 
 Use the parenthesized average damage in Table 7-14 instead of rolling if the table chooses this option.
 
@@ -308,7 +308,7 @@ A fire link uses one attack roll for identical weapons and increases base damage
 
 Only mediumweight, heavy and superheavy ships use batteries. Up to five identical weapons make one roll. Add +1 attack for each weapon after the first to maximum +4, deal damage as one weapon, and increase threat range by 1, stacking with Achilles. Batteries cannot fire pieces independently. Add +1 DC per weapon.
 
-## Sidebar — Starship Weapons on Autofire
+## Starship Weapons on Autofire
 
 Target a 1,000-foot-square area at Defense 10. If hit, each ship’s pilot rolls Pilot DC 15 or takes damage. Apply size modifier Huge −2, Gargantuan −4 or Colossal −8 to the check. Some weapons are automatic only.
 
@@ -506,7 +506,7 @@ Convert the base vessel and each system’s purchase DC to dollars using Table 7
 | 80 | 65000000000 |
 | 81 | 90000000000 |
 
-## Sidebar — By Hook or by Crook
+## By Hook or by Crook
 
 Borrow with the Favor talent, DC 30 and a helpful contact who has a ship; GM sets terms. Agency characters can requisition a ship with Core equipment rules. In campaigns that permit it, properly licensed characters can rent ultralight or light vessels rated Licensed or Restricted. Per day Wealth DC is one-quarter ship purchase DC, increased by 2 for interstellar outfit or trained crew, and renters cover damage.
 

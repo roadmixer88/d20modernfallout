@@ -1,6 +1,8 @@
-# Apocalypse campaign foundations
+# Campaign foundations
 
-Source: *d20 Apocalypse*, physical PDF pages 5–15. Atomic Sunrise and Plague World are the campaign models selected for Fallout review. These earlier pages provide shared setting choices and player-facing radiation rules.
+Source: *d20 Apocalypse*, physical PDF pages 5–15.
+
+Choose an era and decide how radiation affects the campaign. These rules apply to both [Atomic Sunrise](apocalypse-player-atomic-sunrise.md) and [Plague World](apocalypse-player-plague-world.md).
 
 ## Postapocalypse eras
 
@@ -35,7 +37,7 @@ Use Chapter 2 for active fallout. The GM assigns residual irradiated areas, from
 | Destruction zone | light | — | — | — |
 | Damage zone | — | — | — | — |
 
-## Sidebar — Radiation in Play
+## Radiation in Play
 
 Irradiated areas can shape a route or create a choice between a detour and short exposure. Persistent exposure can erode character abilities and impede play. The setting guidance favors using radiation for consequential choices.
 

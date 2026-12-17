@@ -1,16 +1,14 @@
-# Future advanced classes, Field Officer through Xenophile
+# Field Officer through Xenophile
 
-Source: *d20 Future*, physical PDF pages 26–36, printed pages 25–35. This closes the Characters chapter. Each class gains the listed Hit Die plus Constitution modifier at each class level. Each level grants action points equal to 6 + half total character level rounded down, except Swindler, which starts from 7. The first base skill-point value is for humans.
+Source: *d20 Future*, physical PDF pages 26–36, printed pages 25–35.
 
-## Reading order and notes
+Each class gains the listed Hit Die plus Constitution modifier at each class level. Each level grants action points equal to 6 + half total character level rounded down, except Swindler, which starts from 7. The first base skill-point value is for humans.
 
-Field Officer begins immediately after Explorer’s Evasion on PDF 26. On PDF 27, Field Officer features run down the left column through Tactical Mastery, then start in the right column with Commanding Presence. Helix Warrior begins below Action Trust and its features continue through the upper right of PDF 29, following Superior Conditioning at the bottom left. Space Monkey follows Decisive Attack. Its skills run across the PDF 29–30 break, and its features continue in the right column on PDF 30 before Swindler. Swindler’s talent requirements continue below the illustration on PDF 31 before the right-column class skills and features. Technosavant occupies PDF 32 and both columns of PDF 33 before Tracer. Tracer’s split requirements continue on PDF 34, its bonus feats continue at the top of PDF 35, and Xenophile opens below Swift Tracking. Xenophile’s Xenolore list crosses from PDF 35 to PDF 36, and its Xenotype explanation crosses to the top of PDF 36’s right column.
-
-The reviewed class entries have illustration captions and no boxed sidebars. In bonus feat lists, † marks a feat described in this chapter. Table 1-18 has two numbered source footnotes.
+In bonus feat lists, † marks a [Future feat](future-player-opening.md).
 
 ## Field Officer
 
-A tactical officer who leads allies in combat or crises. The recommended entry path is Charismatic Hero. The illustrated Field Officer is Russell.
+A tactical officer who leads allies in combat or crises. The recommended entry path is Charismatic Hero.
 
 **Requirements.** Base attack bonus +2, Diplomacy 6 ranks, Knowledge (tactics) 6 ranks, Personal Firearms Proficiency.
 
@@ -18,7 +16,7 @@ A tactical officer who leads allies in combat or crises. The recommended entry p
 
 ### Table 1-11: The Field Officer
 
-PDF 26, printed 25. Base Attack Bonus shown as printed.
+Source: PDF 26, printed 25.
 
 | Level | Base attack | Fort | Ref | Will | Special | Defense | Reputation |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
@@ -51,7 +49,7 @@ PDF 26, printed 25. Base Attack Bonus shown as printed.
 
 ## Helix Warrior
 
-An experimentally altered soldier with enhanced endurance, strength, and senses. The recommended entry path is Strong Hero. The illustrated Helix Warrior is Roxanne.
+An experimentally altered soldier with enhanced endurance, strength, and senses. The recommended entry path is Strong Hero.
 
 **Requirements.** Base attack bonus +3, Knowledge (tactics) 3 ranks, Endurance.
 
@@ -59,7 +57,7 @@ An experimentally altered soldier with enhanced endurance, strength, and senses.
 
 ### Table 1-12: The Helix Warrior
 
-PDF 28, printed 27. Base Attack Bonus shown as printed.
+Source: PDF 28, printed 27.
 
 | Level | Base attack | Fort | Ref | Will | Special | Defense | Reputation |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
@@ -94,7 +92,7 @@ PDF 28, printed 27. Base Attack Bonus shown as printed.
 
 ## Space Monkey
 
-A rugged astronaut who adapts to remote or hostile environments. The recommended entry path is Tough Hero. The illustrated Space Monkey is Moondog.
+A rugged astronaut who adapts to remote or hostile environments. The recommended entry path is Tough Hero.
 
 **Requirements.** Astronaut Trainee starting occupation, 6 ranks in Craft (mechanical or structural), Survival 6 ranks, and any one Tough Hero talent from the Unbreakable tree.
 
@@ -102,7 +100,7 @@ A rugged astronaut who adapts to remote or hostile environments. The recommended
 
 ### Table 1-13: The Space Monkey
 
-PDF 29, printed 28. Base Attack Bonus shown as printed.
+Source: PDF 29, printed 28.
 
 | Level | Base attack | Fort | Ref | Will | Special | Defense | Reputation |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
@@ -135,7 +133,7 @@ PDF 29, printed 28. Base Attack Bonus shown as printed.
 
 ## Swindler
 
-A gambler and manipulator who can change their own luck and that of others. The recommended entry path is Charismatic Hero. The illustrated Swindler is Troy.
+A gambler and manipulator who can change their own luck and that of others. The recommended entry path is Charismatic Hero.
 
 **Requirements.** Bluff 6 ranks, Disguise 4 ranks, Gamble 6 ranks, and any two of Charm, Coordinate, and Fast-Talk from Charismatic Hero.
 
@@ -143,7 +141,7 @@ A gambler and manipulator who can change their own luck and that of others. The 
 
 ### Table 1-14: The Swindler
 
-PDF 30, printed 29. Base Attack Bonus shown as printed.
+Source: PDF 30, printed 29.
 
 | Level | Base attack | Fort | Ref | Will | Special | Defense | Reputation |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
@@ -170,7 +168,7 @@ PDF 30, printed 29. Base Attack Bonus shown as printed.
 
 ## Technosavant
 
-An expert in robotics, cybernetics, and alien technology whose technical jargon forms a distinct dialect. The recommended entry path is Smart Hero. The illustrated Technosavant is Roberta.
+An expert in robotics, cybernetics, and alien technology whose technical jargon forms a distinct dialect. The recommended entry path is Smart Hero.
 
 **Requirements.** Computer Use 6 ranks, 6 ranks in Craft (electrical or mechanical), Disable Device 6 ranks, Knowledge (technology) 6 ranks.
 
@@ -178,7 +176,7 @@ An expert in robotics, cybernetics, and alien technology whose technical jargon 
 
 ### Table 1-15: The Technosavant
 
-PDF 32, printed 31. Base Attack Bonus shown as printed.
+Source: PDF 32, printed 31.
 
 | Level | Base attack | Fort | Ref | Will | Special | Defense | Reputation |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
@@ -193,7 +191,7 @@ PDF 32, printed 31. Base Attack Bonus shown as printed.
 | 9 | +6 | +3 | +4 | +4 | Bonus feat | +5 | +2 |
 | 10 | +7 | +3 | +5 | +5 | Build prototype | +5 | +3 |
 
-The Technosavant entry prints Craft (electrical). JSON uses Core Craft (electronic) provisionally, following FUTURE-02.
+For the Technosavant, treat Craft (electrical) as Core Craft (electronic) provisionally (FUTURE-02).
 
 **Salvage (level 1).** Gain Salvage at no cost. See printed Future p. 13.
 
@@ -225,7 +223,7 @@ The Technosavant list prints “Alien Weapon Proficiency” (singular). The feat
 
 ## Tracer
 
-A tracker who specializes in locating fugitives, missing people, or shipments. The recommended entry path is Dedicated Hero. The illustrated Tracer is Elliot.
+A tracker who specializes in locating fugitives, missing people, or shipments. The recommended entry path is Dedicated Hero.
 
 **Requirements.** Base attack bonus +2, Investigate 6 ranks, 6 ranks in Knowledge (behavioral sciences or streetwise), Survival 6 ranks, and Track.
 
@@ -233,7 +231,7 @@ A tracker who specializes in locating fugitives, missing people, or shipments. T
 
 ### Table 1-16: The Tracer
 
-PDF 34, printed 33. Base Attack Bonus shown as printed.
+Source: PDF 34, printed 33.
 
 | Level | Base attack | Fort | Ref | Will | Special | Defense | Reputation |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
@@ -262,7 +260,7 @@ PDF 34, printed 33. Base Attack Bonus shown as printed.
 
 ## Xenophile
 
-A researcher trained in alien physiology, culture, technology, and vulnerabilities. The recommended entry path is Smart Hero. The illustrated Xenophile is Yoriko.
+A researcher trained in alien physiology, culture, technology, and vulnerabilities. The recommended entry path is Smart Hero.
 
 **Requirements.** Knowledge (earth and life sciences) 6 ranks, Knowledge (technology) 6 ranks, and either Linguist or Exploit Weakness from Smart Hero.
 
@@ -270,7 +268,7 @@ A researcher trained in alien physiology, culture, technology, and vulnerabiliti
 
 ### Table 1-17: The Xenophile
 
-PDF 36, printed 35. Base Attack Bonus shown as printed.
+Source: PDF 36, printed 35.
 
 | Level | Base attack | Fort | Ref | Will | Special | Defense | Reputation |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
@@ -297,7 +295,7 @@ PDF 36, printed 35. Base Attack Bonus shown as printed.
 
 ### Table 1-18: Xenotypes
 
-PDF 36, printed 35.
+Source: PDF 36, printed 35.
 
 | Selected xenotype | Example¹ | Special prerequisite |
 | --- | --- | --- |

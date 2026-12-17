@@ -1,8 +1,12 @@
-# Core combat, injury, movement and initiative
+# Injury, movement and initiative
 
-D20 Modern - Core Rulebook.pdf, PDF pages 139–148 (printed 138–147). See [Combat actions](core-combat-actions.md) for the preceding material.
+Source: *d20 Modern Core Rulebook*, PDF pages 139–148 (printed 138–147).
 
-## PDF page 139 / printed page 138
+See [Actions in combat](core-combat-actions.md) for the actions available on your turn.
+
+## Two-weapon fighting and movement
+
+Source: PDF page 139.
 
 ### Attacking with Two Weapons
 
@@ -29,23 +33,27 @@ Full-round action to move up to double speed with no extra 5-foot step. Departur
 
 Feat, skill or talent timing depends on its description. Many combat skill and talent uses are attack actions. Others take a move action or a full round. Some feats grant actions, some modify existing actions, and some are used outside combat. The GM sets time and provocation for actions without an applicable rule.
 
-## PDF page 140 / printed page 139
+## Threatened squares and opportunity attacks
+
+Source: PDF page 140.
 
 ### Attacks of Opportunity
 
 Squares in your melee reach are threatened even outside your action. Use a melee weapon or an unarmed attack that counts as armed. Leaving a threatened square or performing a distracting action there, such as a ranged attack, can provoke. A single 5-foot step and withdrawing from the starting square are exceptions. An attack of opportunity is optional, normally at most one per round, and uses the normal single melee attack bonus.
 
-### Figure: Attacks of Opportunity
+### Examples of provoking attacks
 
 Russell provokes from Thug 1 when leaving a threatened square to attack Thug 2. Yoriko avoids provoking by taking only a 5-foot step. Brandon is threatened and would provoke by taking a distracting action such as a ranged attack. Moondog crosses three threatened squares and provokes when he leaves the first.
 
-### Injury and Death
+### Tracking hit points
 
-Subtract damage from current HP. HP represents enduring injury and deflecting serious blows, so the same amount of damage can represent a different degree of injury for different characters and levels. The text starts here and continues below the condition box on PDF page 141.
+Subtract damage from current HP. HP represents enduring injury and deflecting serious blows, so the same amount of damage can represent a different degree of injury for different characters and levels.
 
-## PDF page 141 / printed page 140
+## Character conditions
 
-### Sidebar: Character Condition Summary
+Source: PDF page 141.
+
+### Effects by condition
 
 Apply all conditions that can coexist. If they cannot coexist, use the most severe one.
 
@@ -76,7 +84,9 @@ Apply all conditions that can coexist. If they cannot coexist, use the most seve
 | Stunned | Lose Dexterity Defense bonus, drop held items, no move or attack actions, and −2 Defense. Typically lasts 1 round. |
 | Unconscious | Unable to defend, helpless and usually prone. |
 
-## PDF page 142 / printed page 141
+## Injury and death
+
+Source: PDF page 142.
 
 ### Damaging helpless defenders and hit point thresholds
 
@@ -96,11 +106,11 @@ Take either a single move or single attack action, without full-round actions. A
 
 ### Dying and Dead
 
-A dying character immediately becomes unconscious, may not act and loses 1 HP per round until death or stabilization. Death occurs at −10 HP or Constitution 0. The next page gives the stabilization procedure.
+A dying character immediately becomes unconscious, may not act and loses 1 HP per round until death or stabilization. Death occurs at −10 HP or Constitution 0.
 
-*Illustration caption: Stephanie recovers after a hazardous mission.*
+## Recovery and movement speed
 
-## PDF page 143 / printed page 142
+Source: PDF page 143.
 
 ### Stable Characters and Recovery
 
@@ -124,21 +134,25 @@ Record your prior HP when gaining temporary HP. On expiration, reduce current HP
 | Human-sized creature space | One five-foot square |
 | One round | 6 seconds |
 
-## PDF page 144 / printed page 143
+## Moving through occupied squares
+
+Source: PDF page 144.
 
 ### Tactical Movement and Passing Through
 
 Human base speed is 30 feet before armor or encumbrance. Move up to speed per move action, or exchange an attack action for another move. A full-round action generally allows only a 5-foot step unless it specifically includes movement. Darkness or inability to see halves speed. Blind-Fight modifies this. Move through friendly or nonresisting creatures. Overrun or trained Tumble can get past a resisting foe. A creature can also pass through the space of another creature at least three size categories larger or smaller.
 
-### Sidebar: Using a Grid
+### Using a Grid
 
 Move orthogonally or diagonally to neighboring squares. Alternate 5 and 10 feet of cost on diagonals, also when calculating range. Two diagonals count as 15 feet. A charge needs the most direct unobstructed path, even if the path does not align with the grid.
 
-### Figure: Moving on the Grid
+### Moving on the Grid
 
 Russell can charge along an unobstructed path at an angle to the grid. Moondog must go around an obstacle. The equal number of squares does not make his path a valid charge.
 
-## PDF page 145 / printed page 144
+## Flanking and combat modifiers
+
+Source: PDF page 145.
 
 ### Flanking
 
@@ -193,7 +207,9 @@ The last two rows refer to the Cover and Concealment rules. The printed table pl
 
 The GM judges cover based on protection, not literal body-area proportions. A wall covering the lower half might give one-quarter cover, while covering one side can give half. Cover may apply both ways in melee. If kneeling or another posture improves the degree of cover, do not stack its bonus on that improved cover. Reflex cover bonuses apply to area effects from the opposite side. An attack missing solely due to cover strikes the cover. If cover is a creature, the creature takes damage if the roll exceeds its Defense. If its Dexterity or dodge bonus prevents that hit, the original target is struck. The covering creature can forgo those bonuses to protect the target.
 
-## PDF page 146 / printed page 145
+## Cover
+
+Source: PDF page 146.
 
 **Table 5-6: Cover**
 
@@ -211,9 +227,9 @@ The GM judges cover based on protection, not literal body-area proportions. A wa
 
 Concealment interferes with accuracy without physically blocking attacks. Judge it from the attacker’s viewpoint. Darkvision negates ordinary darkness. Low-light vision handles moderate darkness and treats near-total darkness as half concealment. A hit checks against the percentile miss chance. The rolls may come in either order. Multiple sources use the highest chance, without adding them. Total concealment requires guessing target location.
 
-*Illustration caption: Despite cover, a skilled gunslinger bullseyes his targets.*
+## Concealment and firing into melee
 
-## PDF page 147 / printed page 146
+Source: PDF page 147.
 
 **Table 5-7: Concealment**
 
@@ -233,11 +249,13 @@ Bound, sleeping and unconscious targets are helpless. A sufficiently unaware tar
 
 A game action against a helpless target using a full round. It automatically hits and critically hits. A ranged attack requires adjacency. It provokes and cannot be used against critical-hit-immune creatures. Surviving damage triggers a Fortitude save at DC 10 + damage dealt, with death on failure.
 
-### Figure: Combat Situations
+### Combat Situations
 
 Brandon may attack one exposed mercenary normally. A second has half cover (+4 Defense) from a wall. Brandon takes −4 when firing into either shown melee, and Yoriko gives half cover to the nearer mercenary. Moondog and Russell get +2 melee for flanking. Yoriko would provoke from an adjacent mercenary if she made a ranged attack.
 
-## PDF page 148 / printed page 147
+## Knockouts and initiative options
+
+Source: PDF page 148.
 
 ### Knockout Blow
 
@@ -253,4 +271,4 @@ Declare an attack or move action and its trigger. Readying itself does not provo
 
 ## Source differences
 
-Table 5-3 gives Two-Weapon Fighting different reductions for primary and off-hand penalties. Use the dedicated table once, without applying the general feat reduction again. The Disabled sidebar implies damage after any action, while the detailed rule limits this to strenuous actions. The complete-bed-rest example conflicts with the stated twice-level rule. The modeled calculation follows the rule. The pinned entry in Table 5-4 requires effective Dexterity 0 when computing Defense.
+Table 5-3 gives Two-Weapon Fighting different reductions for primary and off-hand penalties. Use the dedicated table once, without applying the general feat reduction again. The Disabled sidebar implies damage after any action, while the detailed rule limits this to strenuous actions. The complete-bed-rest example conflicts with the stated twice-level rule. Use twice the character’s level. The pinned entry in Table 5-4 requires effective Dexterity 0 when computing Defense.

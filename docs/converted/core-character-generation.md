@@ -1,10 +1,12 @@
-# Core character generation and advancement tables
+# Ability scores and level benefits
 
-Reviewed against the scanned *d20 Modern Core Rulebook*. PDF page numbering includes the cover.
+Source: *d20 Modern Core Rulebook*.
 
 ## Planned generation
 
-PDF page 16, printed page 15. All six abilities start at 8. Spend from a 25-point budget using the total cost for the selected score.
+Source: PDF page 16, printed page 15.
+
+All six abilities start at 8. Spend from a 25-point budget using the total cost for the selected score.
 
 | Score | Cost |
 | ---: | ---: |
@@ -22,7 +24,7 @@ PDF page 16, printed page 15. All six abilities start at 8. Spend from a 25-poin
 
 ## Table 1-1. Ability Modifiers
 
-PDF page 16, printed page 15.
+Source: PDF page 16, printed page 15.
 
 | Score | Modifier |
 | --- | ---: |
@@ -46,7 +48,9 @@ PDF page 16, printed page 15.
 
 ## Table 1-2. Experience and Level-Dependent Benefits
 
-PDF page 19, printed page 18. Feat and ability-increase columns show the ordinal number of the award.
+Source: PDF page 19, printed page 18.
+
+Feat and ability-increase columns show the ordinal number of the award.
 
 | Character level | XP | Class skill max ranks | Cross-class skill max ranks | Feats | Ability increases |
 | ---: | ---: | ---: | ---: | --- | --- |

@@ -1,10 +1,14 @@
-# Core general equipment descriptions
+# General equipment descriptions
 
-Source: *d20 Modern Core Rulebook*, physical PDF pages 115–121 (printed pages 114–120). This continues the equipment descriptions after Table 4-10. Locate purchase DC, weight, size and restrictions in the previously reviewed table. Catalogue entries below emphasize in-game effects.
+Source: *d20 Modern Core Rulebook*, physical PDF pages 115–121 (printed pages 114–120).
+
+Use the [general equipment table](core-general-equipment.md) for purchase DC, weight, size and restrictions.
 
 ## Clothing and carrying items
 
-PDF page 115. A character normally owns everyday clothing appropriate to their lifestyle. Special formal outfits can cost more than the standard table entry. An appropriate uniform can support a disguise. Coats and other bulky outerwear can qualify for the loose-clothing adjustment when relevant.
+Source: PDF page 115.
+
+A character normally owns everyday clothing appropriate to their lifestyle. Special formal outfits can cost more than the standard table entry. An appropriate uniform can support a disguise. Coats and other bulky outerwear can qualify for the loose-clothing adjustment when relevant.
 
 | Item | In-game effect |
 | --- | --- |
@@ -14,11 +18,13 @@ PDF page 115. A character normally owns everyday clothing appropriate to their l
 | Photojournalist’s vest | Counts as loose or bulky clothing for Small or smaller weapons and as specially modified clothing for Tiny or smaller objects. Use the two applicable modifiers from Table 4-3. |
 | Tool belt | Holds about 10 pounds. Open pockets can spill contents if tipped. |
 
-> **Sidebar — Do Clothes Matter? (PDF 115).** Everyday clothing is assumed. Unusual clothing is purchased as equipment. It matters chiefly when dressing to support a Disguise check and when using Sleight of Hand to conceal an item. Consult the Disguise description and Table 4-3 for modifiers for appropriate costumes, tight clothing, and clothing designed for concealment.
+> **Do Clothes Matter? (PDF 115).** Everyday clothing is assumed. Unusual clothing is purchased as equipment. It matters chiefly when dressing to support a Disguise check and when using Sleight of Hand to conceal an item. Consult the Disguise description and Table 4-3 for modifiers for appropriate costumes, tight clothing, and clothing designed for concealment.
 
 ## Computers and consumer electronics
 
-PDF pages 115–116. Where a monthly subscription normally applies, the Table 4-10 purchase DC covers it along with the initial purchase.
+Source: PDF pages 115–116.
+
+Where a monthly subscription normally applies, the Table 4-10 purchase DC covers it along with the initial purchase.
 
 | Item | In-game effect |
 | --- | --- |
@@ -43,7 +49,7 @@ PDF pages 115–116. Where a monthly subscription normally applies, the Table 4-
 
 ## Surveillance gear
 
-PDF pages 116–117. The following are game effects and check values.
+Source: PDF pages 116–117.
 
 | Item | In-game effect |
 | --- | --- |
@@ -58,11 +64,11 @@ PDF pages 116–117. The following are game effects and check values.
 | Receiver tap | Repair DC 5 in the equipment entry, or Computer Use DC 15 to detect with a tap detector. |
 | Telephone line tracer | Full-round Computer Use DC 10. Each success yields one digit of the incoming number, in order. A caller ID defeater does not block it. |
 
-The cellular interceptor item gives DC 10 for a known number. The Computer Use skill gives DC 25 for that condition on PDF page 53. The item’s specific rule and the conflicting skill entry are both recorded here for implementation review.
+The cellular interceptor item gives DC 10 for a known number. The Computer Use skill gives DC 25 for that condition on PDF page 53.
 
 ## Professional equipment
 
-PDF pages 117–119.
+Source: PDF pages 117–119.
 
 | Item | In-game effect |
 | --- | --- |
@@ -93,7 +99,7 @@ PDF pages 117–119.
 | Search-and-rescue kit | Includes a first aid kit, compass, emergency blanket, flashlight, 50 feet of rope, two smoke grenades, one flare, and waterproof matches. |
 | Spike strip | An active strip makes a BAB +0 touch attack against a creature moving through above half speed or fighting there for a round. A hit deals 2 damage and halves foot speed until Treat Injury DC 15 succeeds or after a day’s rest. Wheeled vehicles are automatically hit, except those with puncture-resistant tires. |
 
-> **Sidebar — The Right Tool for the Job (PDF 119).** Missing a suitable kit typically imposes −4. Restocking a kit costs the original purchase DC minus 5. Some checks require the item itself, such as performing on a keyboard.
+> **The Right Tool for the Job (PDF 119).** Missing a suitable kit typically imposes −4. Restocking a kit costs the original purchase DC minus 5. Some checks require the item itself, such as performing on a keyboard.
 
 | Skill | Associated item |
 | --- | --- |
@@ -124,7 +130,7 @@ PDF pages 117–119.
 
 ## Survival gear
 
-PDF pages 119–121.
+Source: PDF pages 119–121.
 
 | Item | In-game effect |
 | --- | --- |
@@ -155,7 +161,7 @@ All three flashlight types negate darkness penalties in the illuminated area.
 
 ## Weapon accessories
 
-PDF page 121. This is a reference to item mechanics in the tabletop game.
+Source: PDF page 121.
 
 | Item | In-game effect |
 | --- | --- |

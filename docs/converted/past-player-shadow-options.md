@@ -1,6 +1,8 @@
-# Past — Shadow Stalkers player options
+# Shadow Stalkers
 
-Source: *d20 Past*, physical PDF 61–76 (printed 60–75). Frontier Marshal is a portable prestige class. Mesmerist and Spiritualist require campaign approval for FX. Sample adventures, organizations without player mechanics and encounter stat blocks remain setting references.
+Source: *d20 Past*, physical PDF 61–76 (printed 60–75).
+
+Frontier Marshal is a prestige class. Mesmerist and Spiritualist require campaign approval for FX.
 
 ### Shadow Stalkers campaign class profile
 
