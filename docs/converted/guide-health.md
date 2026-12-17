@@ -165,6 +165,8 @@ Prices come from Fallout, in local currency. A missing price does not imply free
 
 **Overlapping doses.** A fresh Voodoo ends an ongoing Voodoo crash, restarts the hour and replaces the remaining temporary HP with a fresh roll. Track each Plus dose and crash separately. Across both formulations use the highest active bonus to each statistic and the highest remaining temporary HP. Spending those HP reduces all overlapping pools.
 
+**Psychotic in 2277.** Psycho gives +6 Strength and Dexterity, −6 Intelligence and DR 10. Withdrawal gives −1 Strength and Dexterity. Keep the usual addiction chance and timing (Fallout pp. 19, 52–53).
+
 ### Chem variants by source
 
 **When penalties begin.** In *Fallout d20 Rules* (pp. 52–53), the penalties follow the dose even without addiction. After Burner wears off after 1 hour, Jet after about 5 hours, Psycho after 6 hours, and Buffout and standard Mentats after 24 hours. *Drugs in the Wasteland* (p. 1) lists these penalties under withdrawal, triggered when an addicted character misses the next dose.
@@ -207,6 +209,8 @@ None of these items requires an addiction roll. Track the delayed effects separa
 | Super Stimpack | 500 | 2d8+2 HP | 2d8+1 HP | Lose 1d4−1 HP after one hour |
 | Trauma Pack (Trama Pack in Drugs) | 600 | 3d8+3 HP | 3d8+1 HP | Lose 2d4−1 HP after one hour |
 | Ultra Stimpack | 1,000 | Full HP | Full HP | After 1d6 hours, Fortitude DC 15. Lose the amount healed on failure or half on success. |
+
+**Glowing One in 2277.** From class level 7, multiply the healing roll by ¾ and round down before applying the HP cap. This includes Healing Powder. Ultra Stimpack restores ¾ of missing HP, rounded down. With 7 HP missing it restores 5 HP, then costs 5 HP on a failed save or 2 on success. The Glowing One starting trait alone leaves healing unchanged (Fallout pp. 30–31).
 
 **Herbal Master in 2277.** After successfully restoring HP with Treat Injury, a level 5 Shaman can spend one dose of Healing Powder for an extra 1d8 HP without the usual penalty. Each patient can benefit once per 24 hours.
 

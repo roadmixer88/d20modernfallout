@@ -3,14 +3,34 @@ import { conditionEffects } from './conditions.js'
 import { featCount, hasMutation } from './passives.js'
 import { checkModifier } from './dice.js'
 
+// D20 Future PDF pp. 206, 209. Each attack can repeat on a full attack.
+const naturalMutations = [
+  ['Fangs', 'Bite', 'Piercing', 206],
+  ['Tail', 'Slam', 'Bludgeoning', 209],
+  ['Tentacle', 'Slam', 'Bludgeoning', 209],
+]
+
+export function mutationAttacks(character, species) {
+  const damage = { small: '1d4', large: '1d8' }[species?.size] ?? '1d6'
+  return naturalMutations.filter(([name]) => hasMutation(character, name)).map(([name, form, type, page]) => {
+    const reachFeet = name === 'Tentacle' ? 10 : species?.reachFeet ?? 5
+    return {
+      id: 'natural-' + name.toLowerCase(), name, attackType: 'Melee', damage, damageAbility: 'STR',
+      reachFeet, repeatableNatural: true, source: 'D20 Future.pdf · PDF p. ' + page,
+      details: [['Natural attack', form], ['Damage type', type], ['Reach', reachFeet + ' ft'],
+        ['Provokes an attack of opportunity', 'No']],
+    }
+  })
+}
+
 export function grappleBonuses(character, targets = ['attack.roll', 'attack.grapple.roll']) {
   const bonuses = classRollEffects(character, 'Grapple').attack
-  // Future PDF pp. 205–206. Earlier sheets may have a manual Grapple bonus.
-  const extraArms = hasMutation(character, 'Extra Arms')
+  // Future PDF pp. 205–206, 209. Earlier sheets may have a manual Grapple bonus.
+  const sources = ['Extra Arms', 'Tentacle'].filter(name => hasMutation(character, name))
   const effects = conditionEffects(character, ['roll.all', 'roll.d20', ...targets])
-  let mutation = extraArms ? ['Extra Arms', 4] : null
+  let mutation = sources.length ? [sources[0], 4] : null
   for (const { source, value, bonusType } of effects) {
-    if (extraArms && source?.trim().toLowerCase() === 'extra arms' && value === 4) continue
+    if (value === 4 && sources.some(name => source?.trim().toLowerCase() === name.toLowerCase())) continue
     if (bonusType === 'mutation' && value > 0) {
       if (!mutation || value > mutation[1]) mutation = [source, value]
     } else bonuses.push([source, value])

@@ -4,11 +4,31 @@ import { inventoryProfiles } from '../../../packages/compendium/inventory-profil
 import { addictionEvent, changeConditions, endDose, startWithdrawal, takeDose } from '../../../packages/rules/chem-effects.js'
 import { maximumHp, savingThrow } from '../../../packages/rules/character-totals.js'
 import { getAbilityCheck } from '../../../packages/rules/ability-check.js'
+import { damageReduction } from '../../../packages/rules/damage.js'
 
 const profiles = inventoryProfiles()
 const profile = name => profiles.find(item => item.name === name)
 
 const flower = { ...sampleCharacter, feats: [{ name: 'Flower Child' }] }
+
+test('Psychotic scales Psycho magnitudes without changing timing, risk or the next patient’s dose', () => {
+  const hero = { ...sampleCharacter, species: 'Super Mutant', feats: [{ name: 'Psychotic' }] }
+  const psycho = profile('Psycho')
+  const active = { ...hero, ...takeDose(hero, psycho, () => 30) }
+  expect(active.conditions).toMatchObject([{ kind: 'addiction', reuseIntervalHours: 24 }, { durationMinutes: 360 }])
+  expect(['STR', 'DEX', 'INT'].map(key => getAbilityCheck(active, key).effectiveScore)).toEqual([20, 20, 8])
+  expect(damageReduction(active)).toBe(10)
+  const expired = { ...active, ...endDose(active, active.conditions[1]) }
+  const withdrawal = startWithdrawal(expired, psycho).conditions.at(-1)
+  expect(withdrawal.effects.map(e => e.value)).toEqual([-1, -1])
+  expect(withdrawal.durationText).toMatch(/12 hours awake.*8 hours/)
+  const reliant = { ...hero, specialAbilities: [{ name: 'Chemical Reliant' }] }
+  const split = takeDose(reliant, psycho, () => 100).conditions
+  expect(split.map(c => c.durationMinutes)).toEqual([360, 180])
+  expect(split[1].effects[0].value).toBe(-6)
+  expect(takeDose(hero, psycho, () => 31).conditions).toHaveLength(1)
+  expect(takeDose(sampleCharacter, psycho, () => 31).conditions[0].effects.map(e => e.value)).toEqual([3, 3, -3, 5])
+})
 
 test.each([
   [[], 45, 300, 30],
@@ -110,6 +130,30 @@ test('Chemical Resistance halves addiction chance and durations, preserving inst
   expect(jet.conditions).toMatchObject([{ name: 'Jet', durationMinutes: 150 }])
   const voodoo = takeDose(character, profile('Voodoo Plus'), () => 14)
   expect(voodoo.conditions).toMatchObject([{ temporaryHp: 14, durationMinutes: 15, crash: { durationMinutes: 30 } }])
+})
+
+test('Glowing One class level 7 reduces rolled healing before the cap, leaving temporary HP alone', () => {
+  const patient = { ...sampleCharacter, hp: 1, specialAbilities: [{ name: 'Glowing One' }] }
+  for (const levels of [0, 6, 7, 10]) {
+    const hero = { ...patient, classes: [{ name: 'Glowing One', levels }] }
+    expect(takeDose(hero, profile('Stimpak'), () => 8).hp).toBe(levels >= 7 ? 7 : 9)
+    for (const name of ['Healing Powder', 'Super Stimpack', 'Trauma Pack']) {
+      expect(takeDose(hero, profile(name), () => 7).hp).toBe(levels >= 7 ? 6 : 8)
+    }
+    expect(takeDose({ ...hero, hp: 23 }, profile('Stimpak'), () => 8).hp).toBe(24)
+    expect(takeDose(hero, profile('Voodoo'), () => 8).conditions.at(-1).temporaryHp).toBe(8)
+  }
+})
+
+test('Ultra Stimpack scales missing HP and bases both delayed loss outcomes on actual healing', () => {
+  const hero = { ...sampleCharacter, classes: [{ name: 'Glowing One', levels: 7 }], hp: 17 }
+  const ultra = profile('Ultra Stimpack')
+  const active = { ...hero, ...takeDose(hero, ultra, () => 1) }
+  expect(active.hp).toBe(22)
+  expect(active.conditions[0].healed).toBe(5)
+  expect(endDose(active, active.conditions[0], () => 5).hp).toBe(17)
+  expect(endDose(active, active.conditions[0], () => 21).hp).toBe(20)
+  expect(takeDose({ ...hero, hp: 23 }, ultra, () => 1).hp).toBe(23)
 })
 
 test('Herbal Master skips the powder penalty once per patient in 24 hours', () => {

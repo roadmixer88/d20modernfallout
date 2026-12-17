@@ -6,8 +6,10 @@ const conflicts = [
   ['Pheromone Attraction', 'Pheromone Repulsion'], ['Skeletal Reinforcement', 'Brittle Bones'],
   ['Ultra Immune System', 'Weak Immune System'],
   ['Scaly Armor', 'Exoskeleton'], ['Scaly Armor', 'Chitin'], ['Exoskeleton', 'Scaly Skin'],
+  // Future pp. 208–209. Check coverings in either acquisition order.
+  ['Thin Fur Coat', 'Thick Fur Coat'], ['Scaly Skin', 'Chitin'],
   ...['Thin Fur Coat', 'Thick Fur Coat'].flatMap(coat =>
-    [['Scaly Armor', coat], ['Exoskeleton', coat]]),
+    ['Scaly Skin', 'Scaly Armor', 'Chitin', 'Exoskeleton'].map(other => [other, coat])),
   ...['Thick Hide', 'Very Thick Hide'].flatMap(hide =>
     ['Thin Skin', 'Thick Hide', 'Very Thick Hide', 'Extremely Thick Hide', 'Scaly Armor']
       .filter(name => name !== hide).map(name => [hide, name])),

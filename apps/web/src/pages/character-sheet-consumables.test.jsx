@@ -13,6 +13,33 @@ const saved = () => JSON.parse(localStorage.getItem(storageKey))
 const loadCatalog = async () => catalog
 afterEach(() => vi.restoreAllMocks())
 
+async function chemSheet(name, hero) {
+  const item = catalog.find(row => row.name === name)
+  const inventory = [{ id: item.id, name, catalogId: item.id, stockUnit: item.stockUnit, quantity: 1 }]
+  saveCharacter(localStorage, { ...sampleCharacter, created: true, id: 'chem-test', hp: 17, inventory, ...hero })
+  const sheet = render(<CharacterSheet loadCatalog={loadCatalog} />)
+  await act(async () => changeValue(sheet.querySelector('#section'), 'gear'))
+  return sheet
+}
+
+test('Gear previews and applies Glowing One healing to Ultra Stimpack', async () => {
+  const sheet = await chemSheet('Ultra Stimpack', { species: 'Ghoul', classes: [{ name: 'Glowing One', levels: 7 }] })
+  expect(sheet.textContent).toContain('Restore ¾ of missing HP')
+  click(sheet.querySelector('[aria-label="Use Ultra Stimpack"]'))
+  expect(loadCharacter(localStorage).hp).toBe(22)
+})
+
+test('Gear and Overview show Psychotic effects through withdrawal', async () => {
+  const sheet = await chemSheet('Psycho', { species: 'Super Mutant', feats: [{ name: 'Psychotic' }] })
+  expect(sheet.textContent).toContain('Psychotic · +6 Strength')
+  vi.spyOn(Math, 'random').mockReturnValue(.04)
+  click(sheet.querySelector('[aria-label="Use Psycho"]'))
+  await act(async () => changeValue(sheet.querySelector('#section'), 'overview'))
+  expect(sheet.querySelector('.conditions').textContent).toContain('Reduce HP damage by 10')
+  click(sheet.querySelector('[aria-label^="Start withdrawal for Psycho"]'))
+  expect(sheet.querySelector('.conditions').textContent).toContain('−1 Strength and Dexterity')
+})
+
 test('Gear and Overview show the same Flower Child risk and withdrawal as the dose roll', async () => {
   const jet = catalog.find(item => item.name === 'Jet')
   saveCharacter(localStorage, { ...sampleCharacter, created: true, id: 'flower', feats: [{ name: 'Flower Child' }],

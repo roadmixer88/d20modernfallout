@@ -11,6 +11,17 @@ const actor = { ...sampleCharacter, id: 'hero', created: true, actionPoints: 2 }
 const button = (root, name) => [...root.querySelectorAll('button')].find(b => b.textContent === name)
 const roll = root => click(root.querySelector('[aria-label="Roll Dexterity"]'))
 
+test('Hypersensitivity allows one Blind-Fight reroll on the custom percentile roll', () => {
+  saveCharacter(localStorage, { ...actor, feats: [], mutations: [{ name: 'Hypersensitivity' }] })
+  const root = sheet()
+  const history = root.querySelector('.roll-history')
+  changeValue(history.querySelector('input'), '1d100')
+  click(history.querySelector('[type="submit"]'))
+  click(button(history, 'Blind-Fight'))
+  expect(button(history, 'Blind-Fight')).toBeUndefined()
+  expect(history.querySelector('.roll-entry').textContent).toContain('Blind-Fight')
+})
+
 // Core PDF pp. 37, 131–132, Fallout p. 15. Always test the retained die for exceptions.
 test.each([
   [10, 15, false, 'Miss', 'Hit'],

@@ -27,7 +27,7 @@ function SavingThrow({ character, stat, onRoll, activeArmor }) {
     ? [name, signedModifier(modifier), rows.map(([label, amount], index) => [label, signedModifier(amount), index])]
     : stat
   const hazards = onRoll && name === 'Fortitude' ? [
-    ['radiation', 'Radiation'], ['poison', 'Poison'], ['airborne', 'Airborne pathogens'],
+    ['radiation', 'Radiation'], ['poison', 'Poison'], ['disease', 'Disease'], ['airborne', 'Airborne pathogens'],
   ].flatMap(([against, label]) => {
     const save = savingThrow(character, name, { activeArmor, against })
     if (save.modifier === modifier && save.rows.length === rows.length) return []

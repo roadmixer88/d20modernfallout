@@ -29,6 +29,7 @@ export function conditionTargets(character, equipment) {
       'save.fortitude': 'Fortitude', 'save.reflex': 'Reflex', 'save.will': 'Will',
       'save.radiation': 'Fortitude versus radiation only',
       'save.poison': 'Fortitude versus poison only',
+      'save.disease': 'Fortitude versus non-airborne disease only',
       'save.airborne': 'Fortitude versus airborne pathogens only',
     }),
     ...choices('Ability scores', { 'ability.all.score': 'All ability scores' }),

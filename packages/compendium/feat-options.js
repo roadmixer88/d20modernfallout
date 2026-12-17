@@ -2,6 +2,7 @@ import { startingFeats, startingSpecies, startingBackgrounds } from './character
 
 // Shared by campaign publication and the offline level preview.
 export const featCorrections = {
+  Psychotic: ['FALLOUT-52', 'Psycho grants +6 Strength and Dexterity, −6 Intelligence and DR 10. Withdrawal gives −1 Strength and Dexterity. Timing and addiction chance are unchanged.'],
   'Flower Child': ['FALLOUT-49', 'Halve addiction risk and timed aftereffect durations. Multiply with chemical traits before capping at 100% and rounding the chance down.'],
   Mutate: ['FALLOUT-51', 'Replace one owned starting trait with another eligible trait. Reverse the old benefits and penalties, apply the new ones and preserve prerequisites.'],
   'Brutish Hulk': ['FALLOUT-38', 'On future level gains, double the Hit Die result, then add Constitution and other HP bonuses once.'],

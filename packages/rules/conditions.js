@@ -58,15 +58,20 @@ function stackEffects(matches) {
   }).map(candidate => candidate.effect)
 }
 
+// Resolve older saved effects consistently for roll bonuses and consumption.
+export function effectTarget(condition, effect) {
+  if (condition.sourceId === 'fallout.perk.snake-eater' && effect.target === 'save.fortitude') return 'save.poison'
+  if (effect.target === 'skill.check' && effect.scope?.skill) return `skill.${effect.scope.skill}.check`
+  return effect.target
+}
+
 export function conditionEffects(character, targets, scopeMatches = () => false) {
   const suppressed = withdrawalSuppressed(character)
   const matches = (character.conditions ?? []).flatMap(condition => {
     if (!conditionActive(condition)) return []
     if (suppressed && condition.kind === 'withdrawal') return []
     return (condition.effects ?? []).flatMap(effect => {
-      // Legacy Berry Mentats used skill.check with a scoped skill slug.
-      const target = effect.target === 'skill.check' && effect.scope?.skill
-        ? `skill.${effect.scope.skill}.check` : effect.target
+      const target = effectTarget(condition, effect)
       if (!targets.includes(target) || effect.op !== 'add' || !Number.isSafeInteger(effect.value)) return []
       const contextual = Object.keys(effect.scope ?? {}).some(key => !key.startsWith('duration'))
       if (contextual && !scopeMatches(effect.scope)) return []

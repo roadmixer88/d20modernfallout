@@ -43,7 +43,7 @@ For options chosen at character creation, see [Fallout traits](fallout-player-tr
 | 19 | Negotiator | — | +2 Barter. |
 | 19 | Night Vision | — | In total darkness, treat the surrounding 5-foot radius as candlelit. |
 | 19 | Pickpocket | Sleight of Hand 9 ranks, Dex 16 | The target takes −5 on Spot against the pickpocket attempt. |
-| 19 | Psychotic | Mutant, Con 13 | Double Psycho effects and halve its withdrawal effects. |
+| 19 | Psychotic | Mutant, Con 13 | Double Psycho’s effects and halve its withdrawal penalties. In 2277 gain +6 Str and Dex, −6 Int and DR 10. Withdrawal gives −1 Str and Dex. Timing and addiction risk stay the same. |
 | 19 | Pyromaniac | BAB +7 | Weapons that deal fire damage gain 1d6 damage. |
 | 19 | Quick Pockets | Dex 13, character level 3 | Retrieving stored equipment does not provoke. |
 | 19 | Quick Recovery | Dex 13 | Stand as a free action after being knocked down by an attack, unless grappling, pinned, or unconscious. |
@@ -344,7 +344,7 @@ Source: PDF 30–31.
 - **2 · Increased Healing.** Natural healing in radiation becomes 3 HP.
 - **4 · Ignore Radiation.** Fallout p. 30 describes taking severe radiation damage despite increasing immunity. In 2277 ignore that damage too. Continue tracking exposure and buildup.
 - **5 · Increased Damage.** Unarmed and melee damage ×1.5.
-- **7 · Increased Healing.** Natural radiation healing rises to 4 HP, while healing chemicals restore about ¾ normal HP.
+- **7 · Increased Healing.** Natural radiation healing rises to 4 HP, while healing chemicals restore about ¾ normal HP. In 2277 round down before applying the HP cap. Ultra Stimpack restores ¾ of missing HP, rounded down.
 - **8 · Gain DR.** Gain DR 4.
 - **10 · Ignore Massive Damage.** Ignore effects of massive damage.
 

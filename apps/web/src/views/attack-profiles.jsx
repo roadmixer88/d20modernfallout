@@ -5,7 +5,7 @@ import { conditionRows, d20ConditionRows } from '../../../../packages/rules/cond
 import { checkModifier, diceFormula } from '../../../../packages/rules/dice.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { combatStrengthCheck, meleeSmash } from '../../../../packages/rules/passive-combat.js'
-import { grappleBonuses, unarmedProfile } from '../../../../packages/rules/unarmed.js'
+import { grappleBonuses, mutationAttacks, unarmedProfile } from '../../../../packages/rules/unarmed.js'
 import { meleeTrades, namedOptions, improvisedAttack } from '../../../../packages/rules/attack-options.js'
 import { weaponRestriction } from '../../../../packages/rules/weapon-restrictions.js'
 import { oneHanderModifier } from '../../../../packages/rules/paired-attacks.js'
@@ -180,6 +180,7 @@ export function weaponRolls(profile, character, onRoll, onChange, showTotals = f
   const attackTotal = options.chooseHands ? 'pending' : signedModifier(attack.modifier)
   const damageTotal = damageFormula(damage, damageRoll.modifier) + (options.extraDice ? ' + ' + options.extraDice : '')
   const actions = onRoll && <>
+    {profile.weapon.repeatableNatural && <small>{profile.weapon.reachFeet} ft reach · Does not provoke</small>}
     {options.chooseHands && <small>One Hander pending. Select this weapon in Full attack and choose its use.</small>}
     <NamedActions {...{ profile, character, onRoll, onChange, showTotals, attackTotal, damageTotal }} />
   </>
@@ -196,7 +197,8 @@ export function namedAttacks(character, species, weapons, includeUnequipped = fa
   const selected = includeUnequipped ? weapons : weapons.filter(entry => entry.equipped)
   const choices = character.combatChoices
   const improvised = improvisedAttack(character, species, choices?.size, choices?.thrown)
-  return [...(improvised ? [improvised] : []), ...standalone, ...naturalAttacks(species), ...inventoryAttacks(selected, species)]
+  return [...(improvised ? [improvised] : []), ...standalone, ...naturalAttacks(species),
+    ...mutationAttacks(character, species), ...inventoryAttacks(selected, species)]
 }
 
 export function combatConditionTargets(character, equipment = equipmentLoadout(character)) {

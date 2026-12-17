@@ -44,7 +44,7 @@ export function PairedAttacks({ character, profiles, activeArmor, onRoll, contex
   const change = (key, value) => (onChange ?? setLocal)({ ...choices, [key]: value })
   const size = startingSpecies.find(species => species.name === character.species)?.size
   const items = profiles.filter(({ weapon, type }) =>
-    !weapon.id?.startsWith('natural-') && ['Melee', 'Ranged'].includes(type)).map(profile => {
+    (weapon.repeatableNatural || !weapon.id?.startsWith('natural-')) && ['Melee', 'Ranged'].includes(type)).map(profile => {
     const { weapon } = profile
     const key = weapon.inventoryId ?? weapon.id
     const known = handUse(weapon, size)
@@ -52,12 +52,13 @@ export function PairedAttacks({ character, profiles, activeArmor, onRoll, contex
   })
   if (!items.length || !onRoll) return null
   const primary = items.find(item => item.key === choices.primary) ?? items[0]
-  const off = items.find(item => item.key === choices.off)
+  const offItems = items.filter(item => !item.weapon.repeatableNatural)
+  const off = !primary.weapon.repeatableNatural && offItems.find(item => item.key === choices.off)
   const result = fullAttack(character, primary, off, activeArmor)
   const pick = (hand, label, selected) => <label>{label}
     <select value={selected?.key ?? ''} onChange={event => change(hand, event.target.value)}>
       {hand === 'off' && <option value="">None</option>}
-      {items.map(({ key, weapon }, index) => <option key={key} value={key}>
+      {(hand === 'off' ? offItems : items).map(({ key, weapon }, index) => <option key={key} value={key}>
         {weapon.name}{items.some(item => item.key !== key && item.weapon.name === weapon.name) ? ' #' + (index + 1) : ''}
       </option>)}
     </select>
@@ -65,7 +66,7 @@ export function PairedAttacks({ character, profiles, activeArmor, onRoll, contex
   return <Disclosure label="Full attack" summary={off ? 'Two hands' : result.error ? 'Choose use' : result.hands[0].attacks.length + ' primary'}>
     <div className="paired-attacks">
       {pick('primary', 'Primary hand', primary)}
-      {pick('off', 'Off hand', off)}
+      {!primary.weapon.repeatableNatural && pick('off', 'Off hand', off)}
       {items.filter(item => !item.known && (item === primary || item === off) &&
         (off || item.options?.chooseHands || item.use)).map(item =>
         <label key={item.key}>{item.weapon.name} use

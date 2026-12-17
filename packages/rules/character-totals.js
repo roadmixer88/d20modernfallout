@@ -1,7 +1,7 @@
 import { maximumHp, getAbilityCheck } from './ability-check.js'
 import { d20ConditionRows } from './conditions.js'
 import { checkModifier } from './dice.js'
-import { activeSaveDrawbacks, featCount, passiveStatRows, withoutPassiveDuplicates } from './passives.js'
+import { activeSaveDrawbacks, featCount, hasMutation, immuneHazards, passiveStatRows, withoutPassiveDuplicates } from './passives.js'
 export { maximumHp, maximumHitPoints } from './ability-check.js'
 
 // Fallout PDF p. 17, campaign ruling. Include exactly one fifth of maximum HP.
@@ -48,6 +48,10 @@ export function savingThrow(character, name, { activeArmor, radiation = false, a
   if (hazard) {
     const trait = label => character.specialAbilities?.some(item => (item.name ?? item) === label)
     const protection = []
+    // Future pp. 16, 210. The mutation grants the same feat, even below Con 13.
+    if (immuneHazards.includes(hazard) && (featCount(character, 'Ultra Immune System') || hasMutation(character, 'Ultra Immune System'))) {
+      protection.push(['Ultra Immune System', 2])
+    }
     if (hazard === 'radiation' && trait('Glowing One')) protection.push(['Glowing One', 2])
     if (['radiation', 'poison'].includes(hazard) && trait('Fast Metabolism')) protection.push(['Fast Metabolism', -4])
     if (['radiation', 'airborne'].includes(hazard) && activeArmor?.matchingHelmet && !activeArmor.fitting?.stripped) {
@@ -56,8 +60,8 @@ export function savingThrow(character, name, { activeArmor, radiation = false, a
     credits.push(...protection)
     rows.push(...withoutPassiveDuplicates(protection, rows))
   }
-  const drawback = activeSaveDrawbacks(character).find(item => item.save === name)
-  if (drawback) {
+  for (const drawback of activeSaveDrawbacks(character)) {
+    if (drawback.save !== name || (drawback.hazards && !drawback.hazards.includes(hazard))) continue
     const penalty = [drawback.name, -2]
     credits.push(penalty)
     rows.push(...withoutPassiveDuplicates([penalty], rows))

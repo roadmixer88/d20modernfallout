@@ -36,12 +36,17 @@ register('Ranger', ['Knowledge (earth and life sciences)'])
 register('Survivalist', ['Survival'])
 register('Thief', ['Disable Device', 'Move Silently'])
 
-// Future PDF pp. 205–206. Check bonuses disappear when the mutation is exchanged.
+// Future PDF pp. 205–210. Equal mutation bonuses apply once, including
+// when one of the sources already has an award on the sheet.
 const mutationSkills = new Map([
-  ['Escape Artist', ['Elasticity', 10]],
-  ['Climb', ['Extra Arms', 4]],
-  ['Search', ['Gazing Eye', 2]],
-  ['Spot', ['Gazing Eye', 2]],
+  ['Escape Artist', [10, 'Elasticity']],
+  ['Climb', [4, 'Extra Arms']],
+  ['Search', [2, 'Gazing Eye', 'Hypersensitivity']],
+  ['Spot', [2, 'Gazing Eye', 'Hypersensitivity']],
+  ['Listen', [2, 'Hypersensitivity']],
+  ['Jump', [10, 'Leaper']],
+  ['Swim', [4, 'Webbed Digits']],
+  ['Balance', [2, 'Tail', 'Prehensile Tail']],
 ])
 
 // Creation stores e.g. Creative (Perform String instruments, Perform Stand up).
@@ -76,8 +81,9 @@ export function passiveSkillEffects(character, skill) {
     if (amount > 0) effects.push({ source, amount, type })
   }
   const { name } = skill
-  const mutation = mutationSkills.get(name)
-  if (mutation && hasMutation(character, mutation[0])) add(...mutation, 'mutation')
+  const [bonus, ...sources] = mutationSkills.get(name) ?? []
+  const held = sources.filter(source => hasMutation(character, source))
+  if (held.length) add(held.find(source => recordedBonus(character, skill, source)) ?? held[0], bonus, 'mutation')
   for (const [feat, amount] of skillFeats.get(name) ?? []) {
     if (featCount(character, feat)) add(feat, amount)
   }

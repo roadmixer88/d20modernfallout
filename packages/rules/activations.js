@@ -1,4 +1,5 @@
 import { coreActivations } from './core-activations.js'
+import { effectTarget } from './conditions.js'
 import { hasJinx, jinxedFailure } from './jinxed.js'
 import { falloutActivations, rollFruit } from './fallout-activations.js'
 import { actionPointLimit } from './special-rolls.js'
@@ -234,7 +235,7 @@ export function activateAbility(actor, roster, request, { roll, resolveCheck, ch
 }
 
 export function matchingRoll(sheet, targets = []) {
-  return activeAbilities(sheet).filter(row => row.effects.some(e => targets.includes(e.target)))
+  return activeAbilities(sheet).filter(row => row.effects.some(e => targets.includes(effectTarget(row, e))))
 }
 
 export function consumeRoll(sheet, targets) {

@@ -1,6 +1,6 @@
 import { generalFeats, permanentRestrictions } from '../compendium/feat-options.js'
 import { featLimit, featSpecialization, parseStartingFeat, prerequisiteChecks } from './starting-feats.js'
-import { activeSaveDrawbacks } from './passives.js'
+import { activeSaveDrawbacks, hasMutation } from './passives.js'
 import { heldTraits } from './mutate.js'
 
 const byId = new Map(generalFeats.map(feat => [feat.id, feat]))
@@ -36,6 +36,8 @@ export function previewFeats(character, state, option, increase) {
   if (!bonus && !general) return { bonus, general }
 
   const counts = acquired(character.feats, bonus)
+  // Future PDF pp. 207–208. The grant lasts only while the mutation is held.
+  if (hasMutation(character, 'Hypersensitivity')) counts.set('core.feat.blind-fight', 1)
   const known = new Set(counts.keys())
   const barred = permanentRestrictions(character)
   const scores = {}

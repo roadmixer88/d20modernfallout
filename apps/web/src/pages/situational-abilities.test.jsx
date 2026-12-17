@@ -8,6 +8,7 @@ import { CharacterSheet } from './test-sheet.jsx'
 import { activeAbilities, activateAbility } from '../../../../packages/rules/activations.js'
 import { conditionRows } from '../../../../packages/rules/conditions.js'
 import { applyDamage } from '../../../../packages/rules/damage.js'
+import { savingThrow } from '../../../../packages/rules/character-totals.js'
 
 const sheet = key => render(<CharacterSheet key={key} loadCatalog={async () => []} />)
 const active = () => activeAbilities(loadCharacter(localStorage))
@@ -17,6 +18,52 @@ function choose(root, id) {
   click(root.querySelector('.situational summary'))
   changeValue(root.querySelector('[aria-label="Situational ability"]'), id)
 }
+
+test.each([1, 2])('Snake Eater ×%i survives unrelated saves and is spent only on poison (Fallout pp. 15, 20)', count => {
+  saveCharacter(localStorage, { ...sampleCharacter, created: true, id: 'snake',
+    specialAbilities: [{ name: 'Fast Metabolism' }], feats: Array(count).fill({ name: 'Snake Eater' }) })
+  const root = sheet(1)
+  choose(root, 'fallout.perk.snake-eater')
+  click(button(root, 'Activate Snake Eater'))
+  const fort = (suffix = '') => root.querySelector('[aria-label="Roll Fortitude' + suffix + '"]')
+  expect(active()[0].effects[0].target).toBe('save.poison')
+  if (count === 1) {
+    const saved = loadCharacter(localStorage)
+    saved.conditions.find(c => c.sourceId === 'fallout.perk.snake-eater').effects[0].target = 'save.fortitude'
+    saveCharacter(localStorage, saved)
+    sheet(2)
+  }
+  expect(root.querySelector('.ability-active').textContent).toContain('Fortitude versus poison only')
+  click(fort())
+  expect(root.querySelector('.roll-entry').textContent).not.toContain('Snake Eater')
+  click(fort(' versus radiation'))
+  expect(root.querySelector('.roll-entry').textContent).not.toContain('Snake Eater')
+  expect(active()).toHaveLength(1)
+  expect(fort(' versus poison').textContent).toContain('+' + count * 2)
+  click(fort(' versus poison'))
+  expect(root.querySelector('.roll-entry').textContent).toContain('Snake Eater')
+  expect(active()).toHaveLength(0)
+})
+
+const ultra = { name: 'Ultra Immune System' }
+test.each([
+  [{ feats: [ultra] }, 6],
+  [{ mutations: [ultra] }, 6],
+  [{ mutations: [ultra], feats: [ultra] }, 6],
+  [{ drawbacks: [{ name: 'Weak Immune System' }] }, 2],
+])('immune changes affect only applicable Fortitude rolls (Future pp. 16, 210) %j', (traits, expected) => {
+  const actor = { ...sampleCharacter, ...traits, created: true, id: 'immune' }
+  saveCharacter(localStorage, actor)
+  const root = sheet(1)
+  expect(savingThrow(actor, 'Fortitude').modifier).toBe(4)
+  expect(savingThrow(actor, 'Fortitude', { against: 'airborne', activeArmor: { matchingHelmet: true } }).modifier).toBe(expected + 5)
+  for (const hazard of ['poison', 'radiation', 'disease', 'airborne pathogens']) {
+    const roll = root.querySelector('[aria-label="Roll Fortitude versus ' + hazard + '"]')
+    expect(roll.textContent).toContain('+' + expected)
+    click(roll)
+    expect(root.querySelector('.roll-entry').textContent).toContain('Immune System')
+  }
+})
 
 test('Sudden Action changes the initiative count, not the base modifier (Core PDF p. 175)', () => {
   saveCharacter(localStorage, { ...sampleCharacter, created: true, id: 'guard', classes: [{ name: 'Bodyguard', levels: 4 }] })

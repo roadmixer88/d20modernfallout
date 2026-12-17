@@ -9,6 +9,7 @@ export function AttackOptions({ character, onCombatChange, attacks, species }) {
   const choices = character.combatChoices ?? {}
   const { maxPower, maxExpertise, power, expertise } = meleeTrades(character, choices)
   const ranged = attacks.some(item => item.attackType === 'Ranged')
+  const usesDistance = ranged || attacks.some(item => item.reachFeet)
   const melee = attacks.some(item => item.attackType === 'Melee')
   const sunder = featCount(character, 'Sunder') > 0
   const fastShot = character.specialAbilities?.some(row => row.name === 'Fast Shot')
@@ -23,7 +24,7 @@ export function AttackOptions({ character, onCombatChange, attacks, species }) {
   const canThrow = !!improvisedAttack(character, species, choices.size, true)
   if (!onCombatChange) return null
   const summary = [power && 'Power Attack ' + power, expertise && 'Expertise ' + expertise,
-    ranged && choices.distance !== '' && choices.distance != null && choices.distance + ' ft',
+    usesDistance && choices.distance !== '' && choices.distance != null && choices.distance + ' ft',
     longarm && adjacentTarget(choices) && 'Adjacent',
     choices.intoMelee && 'Into melee', choices.nonlethal && 'Nonlethal', choices.object && (sunder ? 'Sunder' : 'Held object'),
     choices.speed, choices.size && 'Improvised · ' + choices.size, choices.mode].filter(Boolean)
@@ -40,7 +41,7 @@ export function AttackOptions({ character, onCombatChange, attacks, species }) {
         {sunder && <option value="carried">Carried but not held</option>}
         <option value="held">Held object or weapon</option>
       </select></label>}
-      {ranged && number('Distance (ft)', 'distance', choices.distance ?? '')}
+      {usesDistance && number('Distance (ft)', 'distance', choices.distance ?? '')}
       {longarm && <label><input type="checkbox" checked={adjacentTarget(choices)}
         onChange={e => set('adjacent', e.target.checked)} /> Adjacent target (−4 with longarms)</label>}
       {ranged && <label><input type="checkbox" checked={!!choices.intoMelee}

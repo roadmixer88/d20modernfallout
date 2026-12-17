@@ -87,7 +87,7 @@ export function namedOptions(hero, armor, item, type, dice, choices = {}, reach 
   const thrown = item.thrown || item.category === 'thrown'
   const increment = Number(item.rangeIncrementFeet) * (has('Far Shot') ? thrown ? 2 : 1.5 : 1)
   if (ranged && isLongarm(item) && adjacentTarget(choices)) attack.push(['Adjacent longarm attack', -4])
-  let beyond = false
+  let beyond = melee && item.reachFeet != null && distance > item.reachFeet
   if (ranged && distance >= 0) {
     if (distance <= 30 && has('Point Blank Shot')) {
       attack.push(['Point Blank Shot', 1])

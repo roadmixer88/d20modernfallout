@@ -4,8 +4,10 @@ import { signedModifier } from './skill-check.js'
 export const hasMutation = (character, name) =>
   character.mutations?.some(item => (item.name ?? item) === name) ?? false
 
-// D20 Future PDF pp. 206–207. These penalties disappear on drawback removal.
+// D20 Future PDF pp. 16, 206–210. These penalties disappear on drawback removal.
+export const immuneHazards = ['poison', 'radiation', 'airborne', 'disease']
 const saveDrawbacks = [
+  { name: 'Weak Immune System', save: 'Fortitude', incompatible: 'Ultra Immune System', hazards: immuneHazards },
   { name: 'Frailty', save: 'Fortitude', incompatible: 'Great Fortitude' },
   { name: 'Lethargy', save: 'Reflex', incompatible: 'Lightning Reflexes' },
   { name: 'Mindslave', save: 'Will', incompatible: 'Iron Will' },

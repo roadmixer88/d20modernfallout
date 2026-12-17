@@ -1,6 +1,7 @@
 import { getAbilityCheck } from './ability-check.js'
 import { rollDice } from './dice.js'
 import { combatActionBlock } from './total-defense.js'
+import { hasMutation } from './passives.js'
 
 const roundKey = 'round:action-point'
 const fateKey = 'day:future.swindler.cheat-fate'
@@ -112,7 +113,7 @@ export function specialRollOptions(character, roster, entry) {
     description: 'Reroll before the outcome is known. Keep the new result even if lower.',
     disabled: uses(character, fateKey) ? 'Already used today.' : undefined,
   })
-  if (has(character.feats, 'Blind-Fight') && targets.includes('roll.custom') &&
+  if ((has(character.feats, 'Blind-Fight') || hasMutation(character, 'Hypersensitivity')) && targets.includes('roll.custom') &&
       roll.count === 1 && roll.sides === 100 && !entry.blindFight) options.push({
     id: 'blind-fight', name: 'Blind-Fight', source: 'Core PDF p. 81',
     description: 'Only for a failed melee concealment miss chance. Reroll once.',

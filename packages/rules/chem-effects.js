@@ -21,6 +21,17 @@ export function addictionChance(character, base) {
 const id = () => globalThis.crypto.randomUUID()
 const phases = ['withdrawal', 'addiction', 'recovery']
 
+// Fallout pp. 19, 52–53, FALLOUT-52. Change magnitudes only, never the shared catalog.
+export function psychoticApplies(character, profile) {
+  return profile?.id === 'drugs.drug.psycho' && featCount(character, 'Psychotic') > 0
+}
+
+// Fallout pp. 30–31, FALLOUT-53. The starting trait does not grant the class feature.
+export function reducedChemHealing(character, profile) {
+  return profile?.kind === 'chem' && profile.instantEffects?.some(effect => effect.target === 'hp.current')
+    && character.classes?.some(c => c.name === 'Glowing One' && c.levels >= 7)
+}
+
 export function changeConditions(character, conditions, hp = character.hp) {
   // Constitution changes grant or remove normal HP once, including on expiry.
   const currentDelta = conditionTotal({ conditions }, 'stat.current-hp') - conditionTotal(character, 'stat.current-hp')
@@ -82,6 +93,10 @@ export function startWithdrawal(character, profile, roll, { manual = false } = {
     effects: profile.withdrawalEffects, durationMinutes, durationText,
     description: profile.id === 'drugs.drug.radaway' ? '−2 on all rolls.'
       : profile.withdrawal.replace(/\s+(?:for )?\d+ (?:HR|hours).*$/i, '') }
+  if (psychoticApplies(character, profile)) {
+    withdrawal.effects = withdrawal.effects.map(effect => ({ ...effect, value: Math.trunc(effect.value / 2) }))
+    withdrawal.description = '−1 Strength and Dexterity.'
+  }
   return changeConditions(character, [...current.filter(c => c.sourceId !== profile.id || !phases.includes(c.kind)),
     { ...state, withdrawalStarted: true }, withdrawal])
 }
@@ -103,6 +118,10 @@ function activeDose(character, profile) {
     name: profile.name, kind: 'consumable', action: profile.conditionAction,
     description: profile.conditionText ?? profile.effect, durationMinutes: profile.durationMinutes,
     effects: profile.activeEffects ?? [] }
+  if (psychoticApplies(character, profile)) {
+    dose.effects = dose.effects.map(effect => ({ ...effect, value: effect.value * 2 }))
+    dose.description = '+6 Strength and Dexterity, −6 Intelligence. Reduce HP damage by 10 per hit.'
+  }
   if (profile.crash) {
     const durationMinutes = profile.crash.durationMinutes * aftereffectFactor(character)
     dose.crash = { ...profile.crash, durationMinutes,
@@ -173,11 +192,12 @@ export function takeDose(character, profile, roll, recoveryId, herbal) {
     const penalties = dose.effects.filter(effect => effect.value < 0)
     dose.effects = dose.effects.filter(effect => !penalties.includes(effect))
     const mutie = dose.save === 'bleeding'
+    const scale = psychoticApplies(character, profile) ? 2 : 1
     dose.description = mutie ? '+4 Strength and Constitution. On expiry, Fortitude DC 15 or take 2d6 damage.'
-      : '+3 Strength and Dexterity. Reduce HP damage by 5 per hit.'
+      : `+${3 * scale} Strength and Dexterity. Reduce HP damage by ${5 * scale} per hit.`
     conditions.push({ ...dose, id: id(), parentId: dose.id, save: undefined, name: dose.name + ' penalties',
       effects: penalties, durationMinutes: dose.durationMinutes / 2,
-      description: mutie ? '−4 Charisma and Intelligence.' : '−3 Intelligence.' })
+      description: mutie ? '−4 Charisma and Intelligence.' : `−${3 * scale} Intelligence.` })
   }
   if (dose.durationMinutes && dose.durationMinutes !== profile.durationMinutes && profile.durationMinutes) {
     dose.description = dose.description.replace(/(?:for )?\d+ (?:hours?|HR|minutes?)/i, 'for ' + dose.durationMinutes + ' minutes')
@@ -197,7 +217,8 @@ export function takeDose(character, profile, roll, recoveryId, herbal) {
       dose.temporaryHp = amount
       messages.push(profile.name + ' active for ' + dose.durationMinutes + ' minutes. Rolled ' + amount + ' temporary HP.')
     } else {
-      const healed = Math.max(0, Math.min(amount, maximum - state.hp))
+      const healing = reducedChemHealing(character, profile) ? Math.floor(amount * 3 / 4) : amount
+      const healed = Math.max(0, Math.min(healing, maximum - state.hp))
       state.hp += healed
       messages.push('Restored ' + healed + ' HP.')
       if (dose.save === 'healing') {

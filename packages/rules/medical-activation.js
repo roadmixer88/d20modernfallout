@@ -1,6 +1,7 @@
 import { maximumHp, maximumHpChange, savingThrow } from './character-totals.js'
 import { applyNetDamage } from './damage.js'
 import { injuryStatus } from './injury-recovery.js'
+import { effectTarget } from './conditions.js'
 
 // Core PDF pp. 24, 26, 75–76, 141–143, 182. Validate before rolling
 // or charging AP. The player declares timing and access to the kit.
@@ -87,7 +88,7 @@ function miracle(sheet, ability, roll, total, resolveCheck, failedByJinx) {
     const spec = resolveCheck(sheet, { save: 'Fortitude' })
     const result = roll({ ...spec, dice: '1d20', label: sheet.name + ' · Fortitude DC ' + saveDC })
     const conditions = (sheet.conditions ?? []).filter(row => !(row.kind === 'ability' && row.duration === 'roll' &&
-      row.effects.some(effect => ['save.all', 'save.fortitude'].includes(effect.target))))
+      row.effects.some(effect => ['save.all', 'save.fortitude'].includes(effectTarget(row, effect)))))
     sheet = { ...sheet, conditions }
     message = sheet.name + ' rolled ' + result + ' vs Fortitude DC ' + saveDC + '. '
     if (passedSave(result, spec.modifier, saveDC)) {

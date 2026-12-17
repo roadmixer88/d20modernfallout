@@ -78,8 +78,8 @@ export function falloutActivations(character) {
     'roll', [effect('damage.roll', 0)], { extraDamageDice: 1 })
   if (feat('Rad Resistance')) add('Perk', '19', 'Rad Resistance', 'Use the Fortitude versus radiation roll.',
     'roll', [effect('save.radiation', Math.min(2, feat('Rad Resistance')))])
-  if (feat('Snake Eater')) add('Perk', '20', 'Snake Eater', 'Save against poison.',
-    'roll', [effect('save.fortitude', 2 * Math.min(2, feat('Snake Eater')))])
+  if (feat('Snake Eater')) add('Perk', '20', 'Snake Eater', 'Use the Fortitude versus poison roll.',
+    'roll', [effect('save.poison', 2 * Math.min(2, feat('Snake Eater')))])
   if (feat('Stonewall')) add('Perk', '20', 'Stonewall', 'Resist a bull rush.',
     'roll', bonuses(['ability.STR.check', 'ability.DEX.check'], 2, 'stability'))
   if (feat('Stunt Man')) add('Perk', '20', 'Stunt Man', 'Reduce incoming damage from a fall or explosion.',

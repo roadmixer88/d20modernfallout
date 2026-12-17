@@ -16,6 +16,12 @@ function preview(classes, changes = {}, increase = '') {
 }
 const find = (list, name) => list.find(item => item.name === name)
 
+test('Hypersensitivity supplies Blind-Fight while held (Future pp. 207–208)', () => {
+  const status = mutations => find(preview({ Strong: 2 }, { mutations }).general, 'Blind-Fight').status
+  expect(status([{ name: 'Hypersensitivity' }])).toBe('owned')
+  expect(status([])).toBe('available')
+})
+
 test.each([['Frailty', 'Great Fortitude'], ['Lethargy', 'Lightning Reflexes'], ['Mindslave', 'Iron Will']])(
   '%s bars %s in the preview and a submitted level award', (name, feat) => {
     const sheet = { ...character, level: 2, classes: [{ name: 'Strong', levels: 2 }], drawbacks: [{ name }] }

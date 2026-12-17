@@ -3,7 +3,7 @@ import { useCatalog } from '../catalog.js'
 import { combatActionBlock, isDefending } from '../../../../packages/rules/total-defense.js'
 import { supportsPowerHelmet } from '../../../../packages/rules/armor-fitting.js'
 import { injuryStatus } from '../../../../packages/rules/injury-recovery.js'
-import { addictionChance } from '../../../../packages/rules/chem-effects.js'
+import { addictionChance, psychoticApplies, reducedChemHealing } from '../../../../packages/rules/chem-effects.js'
 import { Disclosure } from '../components/disclosure.jsx'
 import { Total } from '../components/totals.jsx'
 import { EquipmentCatalog, EquipmentDetails } from './equipment-catalog.jsx'
@@ -326,6 +326,8 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
         </div>}
         {stockType && <p>Stock type: {stockTypes[stockType]}</p>}
         {consumable?.addictionChancePercent > 0 && <p>Personal addiction chance · {addictionChance(character, consumable.addictionChancePercent)}%</p>}
+        {psychoticApplies(character, consumable) && <p>Psychotic · +6 Strength and Dexterity, −6 Intelligence and DR 10. Withdrawal gives −1 Strength and Dexterity.</p>}
+        {reducedChemHealing(character, consumable) && <p>Glowing One · Restore ¾ of {consumable.id === 'drugs.drug.ultra-stimpack' ? 'missing HP' : 'the healing roll'}, rounded down.</p>}
         {consumable?.effect && !record && <p>{consumable.effect}</p>}
         {!record && !item.catalogId && !consumable?.effect && <p>{note || 'Not recorded'}</p>}
         {capacity != null && (

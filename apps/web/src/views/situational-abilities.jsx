@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { hasJinx } from '../../../../packages/rules/jinxed.js'
+import { effectTarget } from '../../../../packages/rules/conditions.js'
 import { combatActionBlock, totalDefenseBonus, totalDefenseId } from '../../../../packages/rules/total-defense.js'
 import { actionPointLimit, trustRecipients } from '../../../../packages/rules/special-rolls.js'
 import { spentThisRound, recoveryKinds, targetCount, activeAbilities, availableAbilities, blocked, targetAllowed, used } from '../../../../packages/rules/activations.js'
@@ -15,7 +16,9 @@ function duration(row) {
 
 function effects(row, labels) {
   const groups = new Map()
-  for (const { target, value } of row.effects) {
+  for (const effect of row.effects) {
+    const { value } = effect
+    const target = effectTarget(row, effect)
     if (!value) continue
     const amount = (value > 0 ? '+' : '') + value
     if (!groups.has(amount)) groups.set(amount, [])
