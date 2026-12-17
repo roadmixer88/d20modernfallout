@@ -2,10 +2,25 @@ import { expect, test } from 'vitest'
 import { activateAbility, advanceAbilities, availableAbilities } from '../../../packages/rules/activations.js'
 import { getAbilityCheck } from '../../../packages/rules/ability-check.js'
 import { sampleCharacter } from './sample.js'
+import { activationCheck } from './ability-activation.js'
+
+test.each([
+  [false, false, false, -8], [true, false, false, -4], [false, true, false, -4],
+  [false, false, true, -4], [true, false, true, 0], [true, true, false, 0],
+])('Surgery feat %s, carried kit %s, external kit %s (Core pp. 75–76)', (feat, carried, externalKit, penalty) => {
+  const actor = { ...medic, feats: feat ? medic.feats : [], inventory: carried ? medic.inventory : [] }
+  const rolls = []
+  activateAbility(actor, [patient], { id: 'core.surgery', targets: [patient.id], externalKit }, {
+    resolveCheck: activationCheck, roll: spec => { rolls.push(spec); return 1 },
+  })
+  expect(rolls[0].modifier).toBe(activationCheck(actor, { skill: 'treat-injury' }).modifier + penalty)
+  expect(rolls[0].rows.filter(([label]) => label.startsWith('Missing '))).toHaveLength(-penalty / 4)
+})
 
 const patient = { ...sampleCharacter, id: 'ally', name: 'Kit', hp: 4 }
 const medic = {
   ...sampleCharacter, id: 'doc', level: 10, classes: [{ name: 'Field Medic', levels: 10 }],
+  inventory: [{ name: 'Surgery kit', quantity: 1 }],
   feats: [{ name: 'Surgery' }], talents: [{ name: 'Healing Touch 1' }],
 }
 const hero = talent => ({ ...sampleCharacter, id: 'actor', actionPoints: 3, talents: [{ name: talent }] })

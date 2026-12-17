@@ -5,6 +5,7 @@ import { activateAbility, rollTargetCount, advanceAbilities, consumeRoll, active
 import { activationCheck, activationChoices } from './ability-activation.js'
 import { carriedWeight } from './character-inventory.js'
 import { equipmentLoadout } from './equipment.js'
+import { isDefending, startTotalDefense } from '../../../packages/rules/total-defense.js'
 
 export function useRolls({ character, roster, equipment, catalog, persist, setCreationStatus }) {
   const [rolls, setRolls] = useState(() => new Map())
@@ -53,6 +54,17 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
   }
 
   function handleAbility(event) {
+    if (event.type === 'total-defense') {
+      const result = startTotalDefense(character)
+      if (!result.error) {
+        resolveRoll()
+        onCombatChange({ defense: combatChoices?.defense })
+      }
+      return saveAbility(result)
+    }
+    if (isDefending(character) && ['transfer', 'count', 'start'].includes(event.type)) {
+      return 'Only movement is allowed during Total Defense.'
+    }
     if (event.type === 'transfer') return saveAbility(transferPoints(character, roster, event.recipient, event.amount))
     if (event.type === 'count') return saveAbility(rollTargetCount(character, event.id, recordRoll))
     const result = event.type === 'activate'
@@ -80,6 +92,7 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
 
   function sheetRoll(spec) {
     const { targets = [] } = spec
+    if (isDefending(character) && targets.some(target => /^(attack|damage)\./.test(target))) return
     if (targets.includes('damage.roll')) {
       const extras = spec.extraDice ? [{ extra: spec.extraDice, name: spec.extraName ?? 'Streetfighting' }] : []
       for (const row of activeAbilities(character)) {

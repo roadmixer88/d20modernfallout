@@ -1755,7 +1755,7 @@
         ]
       },
       "notes": [
-        "The table prints Sweep at levels 1 and 2, Defense +6 at levels 8–9 and +5 at 10, and Reputation +4 at levels 7–9 and +7 at 10."
+        "The table prints Sweep at level 2, Defense +6 at levels 8–9 and +5 at 10, and Reputation +4 at levels 7–9 and +7 at 10."
       ],
       "columns": [
         "level",
@@ -1776,7 +1776,7 @@
           "will": 0,
           "defense": 1,
           "reputation": 2,
-          "features": "Track, sweep"
+          "features": "Track"
         },
         {
           "level": 2,
@@ -1999,7 +1999,7 @@
                 "op": "add"
               }
             ],
-            "featureChoice": "Track, sweep"
+            "featureChoice": "Track"
           },
           {
             "level": 2,
@@ -2438,7 +2438,7 @@
         ]
       },
       "notes": [
-        "At the start of an encounter, check terrain and objects of interest within 30 feet in front or to the sides with +4 circumstance Spot. Spot DC 10 finds obvious targets. Concealed targets use the result of their Hide check. The progression prints Sweep at both levels 1 and 2 without describing a second benefit."
+        "At the start of an encounter, check terrain and objects of interest within 30 feet in front or to the sides with +4 circumstance Spot. Spot DC 10 finds obvious targets. Concealed targets use the result of their Hide check. In *d20 Past* you gain Sweep at level 2 with Trailblazing."
       ],
       "effects": [
         {
@@ -2524,7 +2524,7 @@
         ]
       },
       "notes": [
-        "At level 5 retain Dexterity to Defense while flat-footed or attacked by a hidden foe except while immobilized. Existing Uncanny Dodge 1 instead upgrades to Uncanny Dodge 2."
+        "At level 5 you gain Uncanny Dodge 1 even without Evasion. Retain Dexterity to Defense while flat-footed or attacked by a hidden foe except while immobilized. Existing Uncanny Dodge 1 instead upgrades to Uncanny Dodge 2."
       ],
       "effects": []
     },

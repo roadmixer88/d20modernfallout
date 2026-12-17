@@ -27,7 +27,7 @@ test('Rowan can reserve Extreme Effort for Strength or a Strength skill, never a
   const strong = hero('Strong', 5, 'Extreme Effort', 'Improved Extreme Effort', 'Advanced Extreme Effort')
   expect(coreActivations(strong)).toMatchObject([{ name: 'Advanced Extreme Effort', effects: expect.arrayContaining([
     { target: 'skill.swim.check', value: 6 },
-  ]) }])
+  ]) }, { id: 'core.surgery' }])
 })
 
 test('Second Wind spends an action point only when healing is possible (Core p. 26)', () => {
@@ -105,7 +105,9 @@ test('Daredevil 8 chooses two scores and becomes fatigued after the rush (Core p
 test('Healing Touch adds to Expert Healer after a successful medical kit check (Core pp. 30, 75–76, 182)', () => {
   const medic = hero('Field Medic', 3, 'Healing Touch 1', 'Healing Touch 2')
   const patient = { ...ally, hp: 10 }
-  expect(coreActivations(medic)).toMatchObject([{ healDice: '1d4+7', check: { skill: 'treat-injury', dc: 15 } }])
+  expect(coreActivations(medic)).toMatchObject([
+    { healDice: '1d4+7', check: { skill: 'treat-injury', dc: 15 } }, { id: 'core.surgery' },
+  ])
   expect(use(medic, 'restore-hp', [14], [patient]).others).toEqual([])
   const { others } = use(medic, 'restore-hp', [15, 9], [patient])
   expect(others[0].hp).toBe(19)

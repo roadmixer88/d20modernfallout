@@ -85,6 +85,7 @@ const catalog = [
     record.name = 'Expedition Explorer'
     record.advancement = advancedClassAwards(record)
     const rows = record.progression.rows
+    rows.find(row => row.level === 1).featureChoice = 'Track, sweep'
     rows.find(row => row.level === 2).featureChoice = 'Trailblazing'
     const capstone = rows.find(row => row.level === 10)
     capstone.effects.find(effect => effect.target === 'defense.class').value = 7

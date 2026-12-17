@@ -4,6 +4,7 @@ import { spendTemporaryHp } from '../../../packages/rules/damage.js'
 import { carriedWeight, combineDoses, linkEquipment, prepareInventoryRow } from './character-inventory.js'
 import { equipmentSelection } from './equipment.js'
 import { armorFitting } from '../../../packages/rules/armor-fitting.js'
+import { isDefending } from '../../../packages/rules/total-defense.js'
 import { consumableProfile } from './consumables.js'
 
 export function inventoryActions({ character, equipment, catalog, consumables, recordRoll, persist }) {
@@ -55,18 +56,19 @@ export function inventoryActions({ character, equipment, catalog, consumables, r
     return { ...result, value: amount, message: result.message ?? 'Saved.' }
   }
 
-  function addWithdrawal(sourceId) {
+  function addWithdrawal(sourceId, manual = true) {
     const profile = consumables.find(profile => profile.id === sourceId)
-    return saveEffect(startWithdrawal(character, profile, recordRoll))
+    return saveEffect(startWithdrawal(character, profile, recordRoll, { manual }))
   }
 
   function handleAddiction(id, event, treated) {
     const condition = character.conditions.find(c => c.id === id)
-    if (event === 'withdraw') return addWithdrawal(condition.sourceId)
+    if (event === 'withdraw') return addWithdrawal(condition.sourceId, false)
     return saveEffect(addictionEvent(character, condition, event, treated, recordRoll))
   }
 
   function useConsumable(id, recoveryId, herbal) {
+    if (isDefending(character)) return { ok: false, message: 'Only movement is allowed during Total Defense.' }
     const item = character.inventory.find(item => item.id === id)
     const profile = item && consumableProfile(item, consumables)
     if (!profile || !item.quantity) return { ok: false, message: 'No units of this consumable are available.' }
@@ -82,6 +84,7 @@ export function inventoryActions({ character, equipment, catalog, consumables, r
   }
 
   function toggleEquipment(id, kind) {
+    if (isDefending(character)) return { ok: false, message: 'Only movement is allowed during Total Defense.' }
     const entry = equipment[kind]?.find(entry => entry.item.id === id)
     if (!entry || entry.blocked || entry.item.quantity === 0) return { ok: false, message: 'This item cannot be equipped.' }
     const equipped = equipmentSelection(character)

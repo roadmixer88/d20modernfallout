@@ -319,7 +319,7 @@ Use the appropriate kit. The general missing-kit penalty is −4, while stabiliz
 | Restore HP | 15 | A full-round action with a medical kit restores 1d4 HP up to normal maximum, once successfully per patient per day. |
 | Revive | 15 | An attack action removes dazed, stunned or unconscious. Stabilize an unconscious patient at −1 HP or lower first. |
 | Stabilize | 15 | An attack action requiring a medical kit stops HP loss without restoring HP. |
-| Surgery | 20 | Use a surgery kit and spend 1d4 hours plus one hour per HP below zero. Take −4 on the check without the Surgery feat. Restore 1d6 HP per patient level up to normal maximum, once successfully per 24 hours. Fatigue lasts 24 hours minus 2 per point over DC, minimum 6 hours. |
+| Surgery | 20 | Spend 1d4 hours plus one hour per HP below zero. Take −4 without the Surgery feat and −4 without a surgery kit (−8 if both are missing). A borrowed or clinic kit counts. Restore 1d6 HP per patient level up to normal maximum, once successfully per 24 hours. Fatigue lasts 24 hours minus 2 per point over DC, minimum 6 hours. |
 | Treat disease | 15 | A medical kit and 10 minutes. On success add caregiver ranks to a save against disease effects after initial contamination. |
 | Treat poison | 15 | A medical kit and an attack action. On success add caregiver ranks to the patient’s save against secondary poison effects. |
 

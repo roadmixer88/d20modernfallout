@@ -1973,7 +1973,8 @@
         ]
       },
       "notes": [
-        "Drink as a full-round action. After 3 rounds, gain the encoded skill ranks or feat for 5 minutes. Take the higher of existing and granted ranks, gain no duplicate feat, and meet all feat prerequisites."
+        "Drink as a full-round action. After 3 rounds, gain the encoded skill ranks or feat for 5 minutes. Take the higher of existing and granted ranks, gain no duplicate feat, and meet all feat prerequisites.",
+        "A basic recollection remains when the benefit expires. Repeated use has no lasting side effects."
       ],
       "effects": [
         {
@@ -2719,7 +2720,8 @@
         ]
       },
       "notes": [
-        "Inhale as a move action; the cloud is a 10-ft. cube and all creatures inside gain the data next round for 5 minutes. Use the higher of learned and recorded skill ranks. No duplicate feat is granted and prerequisites apply."
+        "Inhale as a move action; the cloud is a 10 ft × 10 ft area and all characters inside gain the data next round for 5 minutes. Use the higher of learned and recorded skill ranks. No duplicate feat is granted and prerequisites apply.",
+        "A basic recollection remains when the benefit expires. Repeated use has no lasting side effects."
       ],
       "effects": [
         {
@@ -2729,7 +2731,12 @@
         },
         {
           "op": "set",
-          "target": "equipment.cloudCubeSideFeet",
+          "target": "equipment.cloudLengthFeet",
+          "value": 10
+        },
+        {
+          "op": "set",
+          "target": "equipment.cloudWidthFeet",
           "value": 10
         },
         {

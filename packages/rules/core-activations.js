@@ -275,11 +275,11 @@ function advancedActivations({ character, levels, mod, add, talent }) {
   }
   const surgery = character.feats?.some(f => f.name === 'Surgery' || f.id === 'core.feat.surgery')
   const kit = character.inventory?.some(item => item.name?.toLowerCase() === 'surgery kit' && (item.quantity ?? 1) > 0)
-  if (surgery || kit) {
+  {
     const bonus = (expert ? medic : 0) + touch
-    const operation = { medical: 'surgery', recipient: 'ally', duration: 'instant', healingBonus: bonus, healingDie: healer ? 12 : 6 }
-    const check = { skill: 'treat-injury', dc: 20, bonus: surgery ? 0 : -4 }
-    const text = (healer ? 'Healer (Fallout PDF p. 18). ' : '') + 'With a surgery kit, restore 1d' + operation.healingDie + ' HP per patient level' + (bonus ? ' + ' + bonus : '') +
+    const operation = { medical: 'surgery', carriedKit: Boolean(kit), recipient: 'ally', duration: 'instant', healingBonus: bonus, healingDie: healer ? 12 : 6 }
+    const check = { skill: 'treat-injury', dc: 20, bonus: surgery ? 0 : -4, bonusLabel: 'Missing Surgery feat' }
+    const text = (healer ? 'Healer (Fallout PDF p. 18). ' : '') + 'Restore 1d' + operation.healingDie + ' HP per patient level' + (bonus ? ' + ' + bonus : '') +
       ' once per 24 hours. Roll for time and track fatigue on success.' + (surgery ? '' : ' Includes −4 without the Surgery feat.')
     add('surgery', 'Surgery', '75–76', text, [], { ...operation, check })
     if (medic >= 4) add('surgery-mastery', 'Surgery · Medical Mastery', 182,

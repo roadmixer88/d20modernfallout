@@ -2,6 +2,7 @@ import { getAbilityCheck } from './ability-check.js'
 import { conditionTotal } from './conditions.js'
 import { checkModifier } from './dice.js'
 import { startingSpecies } from '../compendium/character-creation.js'
+import { masterDefenderBonus } from './total-defense.js'
 
 const effect = (target, value, bonusType) => bonusType ? { target, value, bonusType } : { target, value }
 const skill = (id, value, type) => effect('skill.' + id + '.check', value, type)
@@ -59,8 +60,8 @@ export function supplementActivations(character) {
     dread.add('steamroller', 'Steamroller', 'Trip a foe blocking your overrun.', [effect('ability.STR.check', 2)])
   }
   if (dread.level >= 4) dread.add('master-defender', 'Master Defender',
-    'While wearing medium, heavy or powered armor and fighting defensively or using total defense. Apply the ordinary defensive action separately.',
-    [defense(2 * tier(dread.level, 7, 10))], oneRound)
+    'Use while fighting defensively in medium, heavy or powered armor. Total Defense adds this bonus automatically.',
+    [defense(masterDefenderBonus(dread.level))], oneRound)
 
   const engineer = from('future.class.engineer', 'Engineer', future, 'pp. 22–23')
   if (engineer.level) {

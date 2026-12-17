@@ -10,6 +10,7 @@ import { equipmentLoadout } from '../equipment.js'
 import { AttackOptions } from './attack-options.jsx'
 import { attackCheck, namedAttacks, sourceLabel, Strike, weaponProfile, weaponRolls } from './attack-profiles.jsx'
 import { Damage } from './damage.jsx'
+import { isDefending } from '../../../../packages/rules/total-defense.js'
 
 function liveCombatStat(stat, attack) {
   return attack.modifier !== checkModifier(stat[1])
@@ -45,9 +46,10 @@ function ActiveArmor({ activeArmor, profile }) {
   </Disclosure>
 }
 
-export function Combat({ situationalAbilities, character, onRoll, loadCatalog, equipment, onDamageChange,
+export function Combat({ situationalAbilities, character, onRoll: sheetRoll, loadCatalog, equipment, onDamageChange,
   latestRoll, onDelayDamage, onResolveRoll, combatChoices, onCombatChange }) {
   const savedCharacter = character
+  const onRoll = isDefending(character) ? undefined : sheetRoll
   const [local, setLocal] = useState({})
   character = { ...character, combatChoices: onCombatChange ? combatChoices : local }
   onCombatChange ??= setLocal
@@ -83,7 +85,7 @@ export function Combat({ situationalAbilities, character, onRoll, loadCatalog, e
       <Strike {...{ character, species, activeArmor, onRoll, onCombatChange, profiles }} />
       <h3 id="armor" tabIndex={-1}>Armor and protective items</h3>
       {activeArmor ? <ActiveArmor activeArmor={activeArmor} profile={armorProfile} /> : <p>No armor equipped.</p>}
-      {onDamageChange && <Damage onDelayDamage={onDelayDamage} latestRoll={latestRoll} onResolveRoll={onResolveRoll} onRoll={onRoll} character={savedCharacter} activeArmor={activeArmor} onDamageChange={onDamageChange} />}
+      {onDamageChange && <Damage onDelayDamage={onDelayDamage} latestRoll={latestRoll} onResolveRoll={onResolveRoll} onRoll={sheetRoll} character={savedCharacter} activeArmor={activeArmor} onDamageChange={onDamageChange} />}
     </section>
   )
 }

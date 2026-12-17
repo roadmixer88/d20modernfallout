@@ -6,6 +6,7 @@ import { supplementActivations, matchingCondition } from './supplement-activatio
 import { changeConditions } from './chem-effects.js'
 import { maximumHp } from './character-totals.js'
 import { settleDelayedHit } from './damage.js'
+import { isDefending, totalDefenseId } from './total-defense.js'
 
 export const activeAbilities = sheet => (sheet.conditions ?? []).filter(row => row.kind === 'ability')
 const groupOf = ability => ability.group ?? ability.id
@@ -58,6 +59,7 @@ export function rollTargetCount(actor, id, roll) {
 }
 
 export function blocked(actor, ability, targets) {
+  if (isDefending(actor)) return 'Only movement is allowed during Total Defense.'
   if (ability.disabled) return ability.disabled
   if (ability.opportunity && (actor.abilityUses?.['round:opportunity'] ?? 0) >= ability.opportunity) {
     return 'No attacks of opportunity left this round.'
@@ -139,6 +141,10 @@ export function activateAbility(actor, roster, request, { roll, resolveCheck, ch
   if (check) {
     const spec = resolveCheck(actor, check)
     if (!spec || spec.modifier == null) return { error: 'The required check is unavailable.' }
+    if (ability.medical === 'surgery' && !ability.carriedKit && request.externalKit !== true) {
+      spec.modifier -= 4
+      spec.rows = [...(spec.rows ?? []), ['Missing surgery kit', -4]]
+    }
     const dc = check.dc == null ? null : check.dc + targets.length * (check.perTarget ?? 0)
     total = check.take10 || ability.take10 ? 10 + spec.modifier : roll({ ...spec, dice: '1d20', label: name + (dc == null ? '' : ' · DC ' + dc) })
     updated = consumeRoll(updated, spec.targets)
@@ -227,6 +233,9 @@ export function consumeRoll(sheet, targets) {
 // the other characters' rounds remain independent. Core PDF p. 141, Future p. 21.
 export function advanceAbilities(sheet, event, roll) {
   const { type, id, prevent } = event
+  if (type === 'end' && sheet.conditions?.some(row => row.id === id && row.sourceId === totalDefenseId)) {
+    return { error: 'Total Defense lasts until the next round.' }
+  }
   const periods = { round: ['round'], combat: ['round', 'combat'], day: ['round', 'day', 'combat'], week: ['round', 'week', 'day', 'combat'] }[type]
   const uses = Object.fromEntries(Object.entries(sheet.abilityUses ?? {}).filter(([key]) => !periods?.includes(key.split(':')[0])))
   let actionPoints = sheet.actionPoints

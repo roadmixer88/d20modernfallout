@@ -847,7 +847,7 @@
         ]
       },
       "keyAbility": "intelligence",
-      "description": "The GM sets the difficulty and decides whether parts need a Wealth check. Use appropriate electrical, mechanical, or multipurpose tools or take −4. Gearhead gives +2 with at least one rank and relevant Craft can grant +2 synergy. Normal repairs permit retries and taking 10 or 20. An untrained hero can jury-rig one problem as quickly as a full-round action, for the current encounter only. Reduce purchase DC by 3 and check DC by 5. Jury-rigging bars taking 20. A jury-rig to start a game vehicle or device is at least DC 15.",
+      "description": "The GM sets the difficulty and decides whether parts need a Wealth check. Use appropriate electrical, mechanical, or multipurpose tools or take −4. Gearhead gives +2 with at least one rank and relevant Craft can grant +2 synergy. Normal repairs permit retries and taking 10 or 20. An untrained hero can jury-rig one problem as quickly as a full-round action. The fix lasts until the end of the scene or encounter. You must then make a full repair. Reduce purchase DC by 3 and check DC by 5. Jury-rigging bars taking 20. A jury-rig to start a game vehicle or device is at least DC 15.",
       "effects": [
         {
           "op": "add",
@@ -886,10 +886,11 @@
       "trainedOnly": true,
       "untrainedException": "jury-rig",
       "juryRig": {
-        "duration": "current-encounter",
+        "duration": "until-end-of-scene-or-encounter",
         "maximumProblems": 1,
         "earliestAction": "full-round",
-        "startDeviceMinimumDC": 15
+        "startDeviceMinimumDC": 15,
+        "fullRepairRequiredAfterward": true
       }
     },
     {

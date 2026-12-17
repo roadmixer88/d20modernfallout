@@ -45,12 +45,16 @@ function recover(conditions, target) {
     { id: id(), sourceId: target.sourceId, kind: 'recovery', name: 'Recovered from ' + name, effects: [] }]
 }
 
-export function startWithdrawal(character, profile, roll) {
+export function startWithdrawal(character, profile, roll, { manual = false } = {}) {
   if (!profile?.addictionChancePercent) return { error: 'Choose a chem with a withdrawal effect.' }
   const current = character.conditions ?? []
   const same = current.filter(c => c.sourceId === profile.id)
   if (same.some(c => c.kind === 'withdrawal')) return { error: 'That withdrawal is already tracked.' }
-  const state = same.find(c => c.kind === 'addiction') ?? addiction(profile)
+  const tracked = same.find(c => c.kind === 'addiction')
+  if (tracked?.withdrawalStarted) return { error: 'Withdrawal already started for this dose interval.' }
+  if (manual && tracked) return { error: 'Use the addiction in Overview when the reuse deadline passes.' }
+  if (!manual && !tracked) return { error: 'Withdrawal requires an existing addiction.' }
+  const state = tracked ?? addiction(profile)
   let durationMinutes = profile.withdrawalDurationMinutes
   let durationText = profile.withdrawalDuration
   if (profile.id === 'drugs.drug.radaway') {

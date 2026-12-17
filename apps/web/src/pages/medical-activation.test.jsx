@@ -34,6 +34,9 @@ test('a Field Medic operating from Overview saves healing and fatigue on the pat
   saveCharacter(localStorage, { ...ally, id: 'doc', name: 'Ash', hp: 22, level: 5,
     classes: [{ name: 'Field Medic', levels: 5 }], feats: [{ name: 'Surgery' }] })
   const form = choose('surgery')
+  expect(form.textContent).toContain('Equipment and feat adjustment · -4')
+  click(form.querySelector('input[type=checkbox]'))
+  expect(form.textContent).toContain('Equipment and feat adjustment · 0')
   click(form.querySelector('input[type=radio]'))
   const random = vi.spyOn(Math, 'random').mockReturnValue(.99)
   try {

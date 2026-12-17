@@ -7,6 +7,23 @@ import { getAbilityCheck } from '../../../packages/rules/ability-check.js'
 
 const profiles = inventoryProfiles()
 const profile = name => profiles.find(item => item.name === name)
+
+test('Jet withdrawal ends on reuse or expiry and cannot restart within the same interval (FALLOUT-45)', () => {
+  const jet = profile('Jet')
+  expect(startWithdrawal(sampleCharacter, jet).error).toMatch(/existing addiction/)
+  const manual = startWithdrawal(sampleCharacter, jet, undefined, { manual: true })
+  expect(manual.conditions.map(c => c.kind)).toEqual(expect.arrayContaining(['withdrawal', 'addiction']))
+  const hero = { ...sampleCharacter, ...takeDose(sampleCharacter, jet, () => 1) }
+  expect(startWithdrawal(hero, jet, undefined, { manual: true }).error).toMatch(/Overview/)
+  const missed = { ...hero, ...startWithdrawal(hero, jet) }
+  const withdrawal = missed.conditions.find(c => c.kind === 'withdrawal')
+  expect(withdrawal.durationMinutes).toBe(60)
+  const expired = { ...missed, ...endDose(missed, withdrawal) }
+  for (const manual of [true, false]) expect(startWithdrawal(expired, jet, undefined, { manual }).error).toMatch(/interval/)
+  const reused = { ...missed, ...takeDose(missed, jet, () => 100) }
+  expect(reused.conditions.some(c => c.kind === 'withdrawal')).toBe(false)
+  expect(startWithdrawal(reused, jet).conditions.some(c => c.kind === 'withdrawal')).toBe(true)
+})
 const withTrait = name => ({ ...sampleCharacter, specialAbilities: [{ name }] })
 
 test('missing maximum preserves current HP and prevents uncapped healing before any roll', () => {
@@ -33,7 +50,7 @@ test('Chemical Reliant caps Jet addiction, halves withdrawal and separates mixed
   const character = withTrait('Chemical Reliant')
   const jet = takeDose(character, profile('Jet'), () => 100)
   expect(jet.conditions).toMatchObject([{ kind: 'addiction' }, { name: 'Jet', durationMinutes: 300 }])
-  const withdrawal = startWithdrawal(character, profile('Jet'))
+  const withdrawal = startWithdrawal({ ...character, ...jet }, profile('Jet'))
   expect(withdrawal.conditions.at(-1).durationMinutes).toBe(30)
   const active = { ...character, ...takeDose(character, profile('Psycho'), () => 100) }
   expect(active.conditions.map(c => c.durationMinutes)).toEqual([360, 180])

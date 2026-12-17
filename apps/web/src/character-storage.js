@@ -282,6 +282,7 @@ function loadSample(storage, versions) {
     if (saved?.equipped && typeof saved.equipped === 'object') character.equipped = saved.equipped
     character.favoriteSkills = restoreFavorites(saved?.favoriteSkills)
     if (saved?.allegiances) character.allegiances = saved.allegiances
+    if (saved?.injuryRecovery) character.injuryRecovery = saved.injuryRecovery
     character.notebook = restoreNotebook(saved?.notebook)
     character.skillModifiers = saved.skillModifiers ?? {}
     for (const key of editableFields) {
@@ -341,6 +342,7 @@ export function saveCharacter(storage, character, others = [], blocked = {}, ver
       skillModifiers: character.skillModifiers,
       favoriteSkills: character.favoriteSkills,
       allegiances: character.allegiances,
+      injuryRecovery: character.injuryRecovery,
     })
     storage.setItem(storageKey, serialized)
     versions?.set(sampleVersion, serialized)

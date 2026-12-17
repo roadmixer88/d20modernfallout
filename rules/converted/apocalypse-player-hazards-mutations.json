@@ -241,14 +241,17 @@
         ]
       },
       "notes": [
-        "Use the [Future mutation rules](future-player-mutations.md) and agree on which characters may start mutated or gain mutations in play. As a reward, distribute half the usual Wealth bonus in MP, rounded down as in the example. Players may spend MP, combine it with points from drawbacks, or buy a bonus feat for 5 MP or an ability increase for 10 MP per point. The optional mutation template gives 8 MP per +1 effective level."
+        "Use the Future mutation rules and agree on which characters may start mutated or gain mutations in play. As a reward, distribute half the usual Wealth bonus in MP, rounded down. For example, four heroes split a total of 4 MP for a +9 Wealth award. Players may spend MP, combine it with points from drawbacks, or buy a bonus feat for 5 MP or an ability increase for 10 MP per point.",
+        "Optional mutation template. The GM can apply this template to heroes or foes and may allow it to stack. Each application grants 8 MP and increases effective level or Challenge Rating by 1 (*d20 Apocalypse*, PDF p. 42)."
       ],
       "effects": [],
       "parameters": {
         "featCostMP": 5,
         "abilityPointCostMP": 10,
         "templateMPPerLevelAdjustment": 8,
-        "rewardWealthFraction": 0.5
+        "rewardWealthFraction": 0.5,
+        "templateMPPerCRIncrease": 8,
+        "templateStacksWithGMApproval": true
       }
     },
     {
@@ -1462,13 +1465,17 @@
         ]
       },
       "notes": [
-        "Fortitude DC 22. Incubation 1d4 days. Carrier duration 1d6 days. Every 1d8 hours, roll on the psionic power table. Manifest at level 10 with no point cost and take 1d6 Intelligence drain. Intelligence zero puts the character in a coma."
+        "Fortitude DC 22. Incubation 1d4 days. Carrier duration 1d6 days. Every 1d8 hours, roll on the psionic power table. Manifest at level 10 with no point cost and take 1d6 Intelligence drain. At Intelligence 0, the character falls into an irreversible coma and needs hospital care to avoid starvation (Apocalypse pp. 54–55)."
       ],
       "effects": [],
       "parameters": {
         "fortitudeDC": 22,
         "incubation": "1d4 days",
-        "carrierDuration": "1d6 days"
+        "carrierDuration": "1d6 days",
+        "atIntelligenceZero": {
+          "coma": "irreversible",
+          "hospitalCareRequiredToAvoidStarvation": true
+        }
       }
     },
     {
@@ -1556,13 +1563,17 @@
         ]
       },
       "notes": [
-        "Fortitude DC 5 + character age. Incubation 1d4 days. Carrier duration 2d10 days. One point of Intelligence drain per day. Intelligence zero puts the character in a coma."
+        "Fortitude DC 5 + character age. Incubation 1d4 days. Carrier duration 2d10 days. One point of Intelligence drain per day. At Intelligence 0, the character falls into an irreversible coma and needs hospital care to avoid starvation (Apocalypse pp. 54–55)."
       ],
       "effects": [],
       "parameters": {
         "fortitudeDC": "5 + character age",
         "incubation": "1d4 days",
-        "carrierDuration": "2d10 days"
+        "carrierDuration": "2d10 days",
+        "atIntelligenceZero": {
+          "coma": "irreversible",
+          "hospitalCareRequiredToAvoidStarvation": true
+        }
       }
     },
     {

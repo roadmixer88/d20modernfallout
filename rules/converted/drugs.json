@@ -1950,14 +1950,15 @@
         "addictionTracking": "per drug",
         "startClock": "dose that causes addiction",
         "resetClock": "dose of the same drug",
-        "fixedWithdrawalDurationTakesPriority": true,
+        "fixedWithdrawalDurationTakesPriority": false,
+        "withdrawalEndsOnFirstOf": ["reuse", "recovery", "listed expiry"],
         "withdrawalFallback": "until reuse or recovery",
         "nonaddictiveAftereffectsUseSeparateTrigger": true
       },
       "notes": [
         "Roll once per dose when an addiction chance applies. Track addictions by named drug, including combinations.",
         "The dose that causes addiction starts the reuse clock. A dose of the same drug resets it. An overdue dose starts the listed withdrawal.",
-        "Apply the printed duration where specified. Otherwise withdrawal lasts until reuse or recovery. A nonaddictive crash or delayed effect follows its own trigger."
+        "Withdrawal ends on reuse, recovery or listed expiry, whichever comes first (FALLOUT-45). A nonaddictive crash or delayed effect follows its own trigger."
       ],
       "effects": []
     },

@@ -40,7 +40,7 @@ export function activationCheck(actor, check, armor) {
   }
   if (modifier == null) return
   if (check.bonus) {
-    rows = [...rows, ['Class feature', check.bonus]]
+    rows = [...rows, [check.bonusLabel ?? 'Class feature', check.bonus]]
     modifier += check.bonus
   }
   return { modifier, rows, targets }

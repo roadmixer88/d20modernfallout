@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { isDefending, totalDefenseBonus, totalDefenseId } from '../../../../packages/rules/total-defense.js'
 import { actionPointLimit, trustRecipients } from '../../../../packages/rules/special-rolls.js'
 import { spentThisRound, recoveryKinds, targetCount, activeAbilities, availableAbilities, blocked, targetAllowed, used } from '../../../../packages/rules/activations.js'
 import { activationChoices } from '../ability-activation.js'
@@ -35,6 +36,7 @@ function AbilityForm({ character, roster, equipment, ability, labels, act }) {
   const options = activationChoices(recipient, recipient === character ? equipment : undefined, ability)
   const [amount, setAmount] = useState('')
   const [option, setOption] = useState('')
+  const [externalKit, setExternalKit] = useState(false)
   const count = targetCount(character, ability)
   const max = count ?? ability.maxTargets ?? 1
   const { input } = ability
@@ -53,6 +55,13 @@ function AbilityForm({ character, roster, equipment, ability, labels, act }) {
       limit && (limit.uses - used(character, ability)) + ' of ' + limit.uses + ' left this ' + limit.period,
       check && check.dc != null && 'DC ' + (check.dc + (ability.choice === 'craft' ? Number(amount) : targets.length * (check.perTarget ?? 0))),
       ability.plan ? null : dice ? '+' + dice : effects(ability, labels)].filter(Boolean).join(' · ')}</strong>
+    {ability.medical === 'surgery' && <>
+      {ability.carriedKit ? <p>Using a carried surgery kit.</p> :
+        <label><input type="checkbox" checked={externalKit} onChange={e => setExternalKit(e.target.checked)} />
+          Use a borrowed or clinic surgery kit</label>}
+      <small>Equipment and feat adjustment · {check.bonus - (ability.carriedKit || externalKit ? 0 : 4)}
+        {!ability.carriedKit && !externalKit && ' (includes −4 without a kit)'}</small>
+    </>}
     {input && <label>{input.label}
       <input type="number" min={input.min} max={input.max} step="1" value={amount}
         onChange={event => setAmount(event.target.value)} />
@@ -83,7 +92,7 @@ function AbilityForm({ character, roster, equipment, ability, labels, act }) {
     <small>{ability.source}</small>
     {reason && <p>{reason}</p>}
     <button type="button" disabled={!!reason || !!invalid || (!!ability.choice && !options.some(item => item.target === choice))}
-      onClick={() => act({ type: 'activate', id: ability.id, targets: ids, choice, input: Number(amount), option })}>
+      onClick={() => act({ type: 'activate', id: ability.id, targets: ids, choice, input: Number(amount), option, externalKit })}>
       {check?.take10 || ability.take10 ? 'Take 10 ·' : check ? 'Roll to activate' : 'Activate'} {ability.name}
     </button>
   </div>
@@ -123,12 +132,18 @@ export function SituationalAbilities({ hasTurn, character, roster, equipment, on
   if (hasTurn && !periods.includes('round')) periods.push('round')
   const officers = trustRecipients(character, roster)
   if (character.conditions?.some(row => recoveryKinds.includes(row.kind)) && !periods.includes('day')) periods.push('day')
-  if (!abilities.length && !active.length && !periods.length && !officers.length && character.initiativeCount == null) return null
+  const defending = isDefending(character)
   const labels = new Map(conditionTargets(character, equipment).map(item => [item.target, item.label]))
-  const ability = abilities.find(item => item.id === selected) ?? abilities[0]
+  const ability = abilities.find(item => item.id === selected) ??
+    abilities.find(item => item.id !== 'core.surgery' || item.carriedKit || !item.check.bonus) ?? abilities[0]
   const act = event => report(onAction(event))
   return <div className="situational">
-    {ability && <details>
+    {defending ? <p>Movement only until your next turn. Moving can still provoke attacks of opportunity.</p> :
+      <button type="button" onClick={() => act({ type: 'total-defense' })}
+        title="Spend your attack action for one round. You may move but take no other actions.">
+        Total Defense · +{totalDefenseBonus(character)} dodge
+      </button>}
+    {ability && !defending && <details>
       <summary><span>Situational abilities</span> ({abilities.length})</summary>
       <select aria-label="Situational ability" value={ability.id}
         onChange={event => { select(event.target.value); report('') }}>
@@ -136,7 +151,7 @@ export function SituationalAbilities({ hasTurn, character, roster, equipment, on
       </select>
       <AbilityForm key={ability.id + ':' + targetCount(character, ability)} {...{ character, roster, equipment, ability, labels, act }} />
     </details>}
-    {officers.length > 0 && <TransferPoints {...{ officers, character, act }} />}
+    {!defending && officers.length > 0 && <TransferPoints {...{ officers, character, act }} />}
     {character.initiativeCount != null && <p>Current initiative <strong>{character.initiativeCount}</strong></p>}
     {spentThisRound(character) > 0 && <p>{spentThisRound(character)} of {actionPointLimit(character)} AP spent this round</p>}
     {active.map(row => <div className="ability-active" key={row.id}>
@@ -144,10 +159,10 @@ export function SituationalAbilities({ hasTurn, character, roster, equipment, on
         <p>{effects(row, labels) || row.choice || row.description}</p>
         {row.fatigue && <small>Fatigue follows when this ends.</small>}
       </div>
-      {row.readyRounds && <button type="button" onClick={() => act({ type: 'start', id: row.id })}>
+      {!defending && row.readyRounds && <button type="button" onClick={() => act({ type: 'start', id: row.id })}>
         Use item · {row.readyRounds} rounds
       </button>}
-      {!row.delayedHit && <button type="button" aria-label={'End ' + row.name} onClick={() => act({ type: 'end', id: row.id })}>End</button>}
+      {!row.delayedHit && row.sourceId !== totalDefenseId && <button type="button" aria-label={'End ' + row.name} onClick={() => act({ type: 'end', id: row.id })}>End</button>}
       {row.avoidFatigue && <button type="button" disabled={character.actionPoints < 1 || spentThisRound(character) >= actionPointLimit(character)}
         onClick={() => act({ type: 'end', id: row.id, prevent: true })}>End without fatigue · 1 AP</button>}
     </div>)}

@@ -5,6 +5,7 @@ import { checkModifier } from './dice.js'
 import { signedModifier } from './skill-check.js'
 import { featCount } from './passives.js'
 import { meleeTrades } from './attack-options.js'
+import { isDefending, masterDefenderBonus } from './total-defense.js'
 
 // Apocalypse PDF p. 44. These mutations increase existing natural armor.
 const hideBonuses = new Map([['Thick Hide', 2], ['Very Thick Hide', 4]])
@@ -68,7 +69,7 @@ export function defenseSituation(character, context = {}) {
     if (context.vehicle && featCount(character, 'Vehicle Dodge')) adjustments.push(['Vehicle Dodge', 1])
     if (!context.ranged && featCount(character, 'Defensive Martial Arts')) adjustments.push(['Defensive Martial Arts', 1])
     if (context.moving && !context.ranged && featCount(character, 'Mobility')) adjustments.push(['Mobility', 4])
-    if (context.expertise > 0) {
+    if (context.expertise > 0 && !isDefending(character)) {
       const { expertise } = meleeTrades(character, context)
       if (expertise) adjustments.push(['Combat Expertise', expertise])
     }
@@ -109,6 +110,11 @@ export function resolveDefense(character, stat, activeArmor, classes, origin, co
 
   const { losesDex, adjustments } = context ? defenseSituation(character, context) : { losesDex: false, adjustments: [] }
   const bonuses = passiveDefenseRows(character).concat(adjustments)
+  if (isDefending(character) && ['medium', 'heavy', 'powered'].includes(activeArmor?.category)) {
+    const dread = character.classes?.find(c => c.id ? c.id === 'future.class.dreadnought' : c.name === 'Dreadnought')
+    const bonus = masterDefenderBonus(dread?.levels)
+    if (bonus) bonuses.push(['Master Defender', bonus])
+  }
   const matches = ([source, value], [name, amount]) =>
     source?.trim().toLowerCase() === name.toLowerCase() && checkModifier(value) === amount
   for (const bonus of bonuses) {

@@ -13,6 +13,7 @@ import { NamedActions } from './attack-options.jsx'
 import { PairedAttacks } from './paired-attacks.jsx'
 import { DefenseContext } from './defense-context.jsx'
 import { Unarmed } from './unarmed.jsx'
+import { isDefending } from '../../../../packages/rules/total-defense.js'
 
 const abilityForAttack = { Melee: 'STR', Ranged: 'DEX', Grapple: 'STR' }
 const sizes = ['tiny', 'small', 'medium', 'large', 'huge']
@@ -205,6 +206,10 @@ export function combatConditionTargets(character, equipment = equipmentLoadout(c
 
 export function Strike({ character, species, activeArmor, onRoll, onCombatChange, profiles }) {
   const context = character.combatChoices ?? {}
+  if (isDefending(character)) {
+    return <DefenseContext character={character} activeArmor={activeArmor} context={context.defense}
+      onChange={onCombatChange && (defense => onCombatChange({ ...context, defense }))} />
+  }
   const attack = attackCheck(character, species, activeArmor, 'Melee', undefined, undefined, 'unarmed')
   const damage = damageCheck(character, activeArmor, { id: 'unarmed', damageAbility: 'STR' }, 'Melee', '1d3')
   const strike = unarmedProfile(character, attack, damage, context.unarmed?.choices)

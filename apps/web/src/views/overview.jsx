@@ -2,10 +2,12 @@ import React, { useState } from 'react'
 import { CustomCondition, DeleteCondition } from './custom-condition.jsx'
 import { conditionTargets, otherStats } from './condition-targets.js'
 import { Addiction } from './addiction.jsx'
+import { InjuryRecovery } from './injury-recovery.jsx'
 import { QuickSkills } from './quick-skills.jsx'
 import { activeTemporaryPools, damageReduction } from '../../../../packages/rules/damage.js'
 import { EditField } from '../components/edit-field.jsx'
 import { RollButton } from '../components/rolls.jsx'
+import { Weather } from './weather.jsx'
 import { OverviewRow } from '../components/overview-row.jsx'
 import { defenseTotal } from '../defense.js'
 import { QuickAttacks } from './quick-attacks.jsx'
@@ -198,6 +200,7 @@ function Conditions({ character, equipment, onSave, onDismiss, onEvent }) {
 }
 
 export function Overview({ combatChoices, onCombatChange, situationalAbilities, character, onNavigate, onEdit, onPreviewSearch, onRoll, activeArmor, equipment,
+  latestRoll, onResolveRoll, onRecovery,
   favoriteSkills, onToggleFavorite, onSaveCondition, onDismissCondition, onAddictionEvent, onUpdateTemporaryHp }) {
   const physicalReduction = damageReduction(character, activeArmor, true)
   const saves = character.saves.filter(([name]) => Object.hasOwn(saveAbilities, name))
@@ -221,6 +224,7 @@ export function Overview({ combatChoices, onCombatChange, situationalAbilities, 
           <OverviewRow stat={['Current HP', character.hp]}>
             <EditField field="hp" label="Current HP" value={character.hp} type="number" required onEdit={onEdit} />
           </OverviewRow>
+          <InjuryRecovery key={character.id} {...{ character, activeArmor, onRoll, latestRoll, onResolveRoll, onRecovery }} />
           {activeTemporaryPools(character).map(condition =>
             <OverviewRow key={condition.id} stat={[`Temporary HP (${condition.name})`, condition.temporaryHp]}>
               <p>Deduct damage here first. Apply any excess to Current HP.</p>
@@ -279,6 +283,7 @@ export function Overview({ combatChoices, onCombatChange, situationalAbilities, 
         <div className="overview-rows">{saves.map(stat => (
           <SavingThrow key={stat[0]} character={character} stat={stat} onRoll={onRoll} activeArmor={activeArmor} />
         ))}</div>
+        {onRoll && <Weather key={character.id} {...{ character, activeArmor, onRoll }} />}
         <h3>Level checks</h3>
         <div className="overview-rows">
           <ResistIntimidation character={character} activeArmor={activeArmor} onRoll={onRoll} />

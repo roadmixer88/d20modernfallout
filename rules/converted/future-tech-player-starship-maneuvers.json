@@ -248,7 +248,7 @@
         ]
       },
       "notes": [
-        "Enter the target’s square during movement at no additional movement cost. Pilots make opposed Pilot checks. If the initiator succeeds, both ships take collision damage with a multiplier of one-quarter. The target pilot can make a DC 15 Reflex save to halve that damage for both ships. At the start of its next turn, the target pilot must make a DC 15 Pilot check or lose control. The continuation also lists a base sideswipe DC of 15 with relative size modifiers."
+        "Enter the target’s square during movement at no additional movement cost. Pilots make opposed Pilot checks. For a sideswipe in 2277, the initiator must beat the opposing pilot and meet the size-adjusted DC. On success, both ships take collision damage with a multiplier of one-quarter. The target pilot can make a DC 15 Reflex save to halve that damage for both ships. At the start of its next turn, the target pilot must make a DC 15 Pilot check or lose control. The sideswipe rules also give a base sideswipe DC of 15 with relative size modifiers. In 2277, neither ship takes damage on failure (FUTURE-15)."
       ],
       "effects": [
         {
@@ -267,16 +267,13 @@
           "value": 15
         }
       ],
-      "manualResolution": [
-        {
-          "condition": "resolve initiating Pilot check",
-          "reason": "The starship text presents opposed checks and a modified fixed DC without explaining which controls."
-        },
-        {
-          "condition": "resolve collision damage on a failed check",
-          "reason": "Future Tech conditions collision damage on success. The Core vehicle rule also applies it on failure."
-        }
-      ]
+      "campaignCheck": {
+        "ruling": "FUTURE-15",
+        "basePilotDC": 15,
+        "modifiersTable": "future-tech.table.starship-sideswipe-dc",
+        "mustWinOpposedPilotCheck": true,
+        "damageOnFailure": false
+      }
     },
     {
       "id": "future-tech.table.starship-sideswipe-dc",
@@ -306,7 +303,7 @@
         }
       ],
       "notes": [
-        "The prose also mentions relative speed. The printed table gives only size modifiers. See the adjudication questions."
+        "The prose mentions relative speed, but the table supplies only size modifiers. In 2277 apply these modifiers to DC 15 (FUTURE-15)."
       ]
     },
     {

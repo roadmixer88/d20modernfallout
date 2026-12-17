@@ -3626,7 +3626,7 @@
         ]
       },
       "notes": [
-        "PL 6. Slots 1 torso. Purchase DC 15 + 0.25 × base mecha purchase DC. Move action to eject and fly normally, or free action to fly straight up to speed and stop moving for the round. Fly 90 feet (clumsy), 50 HP, hardness 10, Defense 18. Fuel expires after three rounds."
+        "PL 6. Slots 1 torso. Purchase DC 15 + 0.25 × base mecha purchase DC. Eject as a move action and fly normally, or eject as a free action and pilot the pod up to its fly speed. The free action allows no further movement that round. Fly 90 feet (clumsy), 50 HP, hardness 10, Defense 18. Fuel expires after three rounds."
       ],
       "effects": [],
       "component": {

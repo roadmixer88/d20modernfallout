@@ -161,6 +161,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     switch (location.section) {
       case 'overview':
         return { ...rolls, ...combat, ...skills, situationalAbilities,
+          latestRoll: history[0], onResolveRoll: resolveRoll, onRecovery: saveAbility,
           onNavigate: navigate, onEdit: edit, onPreviewSearch: searchFromPreview,
           onSaveCondition: inventory.saveCustomCondition, onDismissCondition: inventory.dismissCondition,
           onAddictionEvent: inventory.handleAddiction, onUpdateTemporaryHp: inventory.updateTemporaryHp }

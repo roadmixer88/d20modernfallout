@@ -294,7 +294,7 @@
       "savingThrow": "Will negates (object)",
       "spellResistance": "Yes (object)",
       "effects": [],
-      "description": "Record a message of at most 25 words for a designated audible or visible trigger. Trigger range is 15 feet per caster level. The speech cannot produce a verbal spell component or magic activation. Material purchase DC 12."
+      "description": "Record up to 25 words in a language you know. The mouth can deliver the message over up to 10 minutes. It cannot supply verbal spell components, speak command words or activate magical effects. The material component is honeycomb and jade dust (purchase DC 12). Choose a trigger within 15 feet per caster level and within sight or hearing of the mouth. Disguises and illusions can fool it. It can infer allegiance, level, HD or class only from outward dress. Ordinary darkness allows visual triggers, but magical darkness and invisibility defeat them. Silent movement or magical silence defeats audible triggers."
     },
     {
       "id": "core.spell.magic-weapon",
@@ -714,7 +714,7 @@
       "savingThrow": "None (see text)",
       "spellResistance": "Yes (harmless)",
       "effects": [],
-      "description": "Restore eligible dead subjects within one day per level. HP returns to 1 per HD and zero ability scores to 1. Normal poison and diseases are cured. The subject loses a level, or 1 Constitution at first level, permanently. Prepared and unspent spells have a 50% loss chance according to caster type. Constructs, elementals, outsiders, undead, those made undead, and old age deaths are excluded. Material is a diamond, DC 26."
+      "description": "Restore eligible dead subjects within one day per level. HP returns to 1 per HD and zero ability scores to 1. Cure ordinary poisons and diseases. Magical diseases, curses and the subject’s possessions are unaffected. Core requires a whole body but also says missing parts remain absent. The subject permanently loses one level, or 1 Constitution at first level. In addition to slots lost with the level, a caster who prepares spells has a 50% chance to lose each prepared spell. Constructs, elementals, outsiders, undead, those made undead, and old age deaths are excluded. Material is a diamond, DC 26. 2277 (CORE-52). An otherwise eligible subject can return with missing parts, which remain missing. For a caster who does not prepare spells, apply level loss first. Each remaining unspent slot has a 50% chance of being lost for the current casting period. Slots recover normally and spells known are unaffected."
     },
     {
       "id": "core.spell.ray-of-fatigue",

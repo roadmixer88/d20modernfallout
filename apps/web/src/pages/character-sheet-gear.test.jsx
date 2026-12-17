@@ -255,10 +255,11 @@ test('uses consumables and tracks, suppresses, treats and dismisses withdrawal c
   } finally {
     random.mockRestore()
   }
-  const withdrawal = disclosure(sheet, 'Track withdrawal')
+  const withdrawal = disclosure(sheet, 'Record existing withdrawal')
   click(withdrawal.querySelector('summary'))
   changeValue(field(withdrawal, 'Chem'), medX.id)
-  click(button(withdrawal, 'Add withdrawal'))
+  click(button(withdrawal, 'Record addiction and withdrawal'))
+  expect([...field(withdrawal, 'Chem').options].some(o => o.value === medX.id)).toBe(false)
 
   await go('Overview')
   expect(conditions().textContent).toContain('Berry Mentats')

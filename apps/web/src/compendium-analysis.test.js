@@ -45,7 +45,7 @@ describe('source analysis pilot', () => {
     const results = find({})
     expect(results).toHaveLength(3879)
     expect(results.filter(e => e.effects.length)).toHaveLength(1840)
-    expect(summarize(results).effects).toBe(10351)
+    expect(summarize(results).effects).toBe(10353)
     expect(results.every(e => e.classification.topic && e.classification.subject && e.classification.basis)).toBe(true)
     expect(search(buildIndex('rules'))).toHaveLength(963)
     const indexedEquipment = search(buildIndex('equipment'))

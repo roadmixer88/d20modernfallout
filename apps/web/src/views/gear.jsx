@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react'
 import { useCatalog } from '../catalog.js'
+import { isDefending } from '../../../../packages/rules/total-defense.js'
 import { Disclosure } from '../components/disclosure.jsx'
 import { Total } from '../components/totals.jsx'
 import { EquipmentCatalog, EquipmentDetails } from './equipment-catalog.jsx'
@@ -214,11 +215,12 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
   const [linking, setLinking] = useState(null)
   const profiles = consumables ?? consumableProfiles(catalog.items)
   const current = character.conditions ?? []
+  const defending = isDefending(character)
   const withdrawals = current.filter(c => c.kind === 'withdrawal')
   const treatments = [...withdrawals, ...current.filter(c => c.kind === 'addiction'
     && !withdrawals.some(w => w.sourceId === c.sourceId))]
   const withdrawalProfiles = profiles.filter(profile => profile.conditionAction !== 'tracking-only'
-    && profile.withdrawal && !/^none\.?$/i.test(profile.withdrawal))
+    && profile.addictionChancePercent && !treatments.some(c => c.sourceId === profile.id))
   const catalogItems = new Map(catalog.items.map(item => [item.id, item]))
   const classified = new Set([...loadout.weapons, ...loadout.armor].map(entry => entry.item))
   const supplies = character.inventory.flatMap(item => {
@@ -284,7 +286,7 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
     const target = entry?.legacyId ?? item.equipment ?? `inventory-${id}`
     const action = entry?.equipped ? 'Unequip' : 'Equip'
     const equipAction = entry && onToggleEquipment && (
-      <button type="button" aria-label={`${action} ${name}`} disabled={quantity === 0 || Boolean(entry.blocked)}
+      <button type="button" aria-label={`${action} ${name}`} disabled={defending || quantity === 0 || Boolean(entry.blocked)}
         onClick={() => {
           const result = onToggleEquipment(id, kind)
           setEquipStatus(result.message || (result.ok ? `${name} ${entry.equipped ? 'unequipped' : 'equipped'}.` : 'Equipment could not be changed.'))
@@ -294,7 +296,7 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
     )
     const treatment = consumable?.conditionAction === 'recover'
     const useAction = consumable && !treatment && onUseConsumable && (
-      <button type="button" aria-label={`Use ${name}`} disabled={quantity === 0} onClick={() => useItem(item)}>
+      <button type="button" aria-label={`Use ${name}`} disabled={defending || quantity === 0} onClick={() => useItem(item)}>
         Use
       </button>
     )
@@ -323,7 +325,7 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
         </div>}
         {consumable?.id === 'drugs.drug.healing-powder' && onUseConsumable && <>
           <p>After a successful Treat Injury check by a Herbal Master, restore 1d8 HP without the penalty. Once per patient per 24 hours.</p>
-          <button type="button" disabled={!quantity || current.some(c => c.kind === 'herbal')}
+          <button type="button" disabled={defending || !quantity || current.some(c => c.kind === 'herbal')}
             onClick={() => useItem(item, undefined, true)}>Use with Herbal Master</button>
         </>}
         {treatment && onUseConsumable && (
@@ -337,7 +339,7 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
                 {treatments.map(condition => <option key={condition.id} value={condition.id}>{condition.name}</option>)}
               </select>
             </label>
-            <button type="submit" disabled={quantity === 0}>Use {name}</button>
+            <button type="submit" disabled={defending || quantity === 0}>Use {name}</button>
           </form> : <p>Track an addiction or withdrawal before using {name}.</p>
         )}
         {onEditInventory && <InventoryEditor item={item} record={record} onEdit={onEditInventory} onRemove={removeItem} />}
@@ -351,6 +353,7 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
         <h2 id="section-heading" tabIndex={-1}>Gear</h2>
         {onNavigate && onAddInventory && <button type="button" onClick={() => onNavigate('catalog')}>Browse equipment catalog</button>}
       </div>
+      {defending && <p>Only movement is allowed during Total Defense. Advance to the next round before equipping or using gear.</p>}
       <div className="gear-weight" aria-live="polite">
         <Total stat={character.carriedWeight} />
         {unknown > 0 && <p>{unknown} {unknown === 1 ? 'entry is' : 'entries are'} missing weight. Expand each marked item to enter its weight.</p>}
@@ -369,7 +372,8 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
       <p className="status gear-equip-status" role="status">{equipStatus}</p>
       {groupHeading('Consumables', supplies.map(entry => entry.item))}
       {supplies.length ? supplies.map(({ item, profile }) => inventoryRow(item, null, null, profile)) : <p>No consumables recorded.</p>}
-      {onAddWithdrawal && withdrawalProfiles.length > 0 && <Disclosure label="Track withdrawal">
+      {onAddWithdrawal && withdrawalProfiles.length > 0 && <Disclosure label="Record existing withdrawal">
+        <p>Manual entry adds both an addiction and its withdrawal. Use this only for an unrecorded addiction after a missed dose. For tracked addictions, start withdrawal in Overview.</p>
         <form className="gear-form" onSubmit={event => {
           event.preventDefault()
           const result = onAddWithdrawal(new FormData(event.currentTarget).get('withdrawal'))
@@ -382,7 +386,7 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
               {withdrawalProfiles.map(profile => <option key={profile.id} value={profile.id}>{profile.name}</option>)}
             </select>
           </label>
-          <button type="submit">Add withdrawal</button>
+          <button type="submit">Record addiction and withdrawal</button>
         </form>
       </Disclosure>}
       <p className="status gear-equip-status" role="status">{useStatus}</p>

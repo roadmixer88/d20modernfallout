@@ -12,6 +12,16 @@ const character = { ...sampleCharacter, classes: [{ name: 'Evolutionary', levels
 const catalog = progressionCatalog(character, listCampaignRules())
 const hero = catalog.classes.find(c => c.name === 'Evolutionary')
 
+test('Enlarged Form explains defensive size benefits on purchase (Future PDF p. 205)', () => {
+  const purchase = resolve({ mutationPurchase: 'Enlarged Form · 6 MP' }, { mutationPoints: 6 })
+  expect(purchase.errors).toEqual([])
+  const mutation = purchase.features.find(feature => feature.name === 'Enlarged Form')
+  const benefit = mutation.details.find(([label]) => label === 'Benefit')[1]
+  expect(benefit).toContain('maximum height for your size category')
+  expect(benefit).toContain('space and reach stay the same')
+  expect(benefit).toContain('improved grab or swallow whole can affect you')
+})
+
 // Apocalypse p. 44. Existing natural armor and mutation increases are both ignored on touch.
 test.each([['Thick Hide', 3, 2], ['Very Thick Hide', 6, 4]])('%s increases Defense only while held', (name, cost, bonus) => {
   const purchase = resolve({ mutationPurchase: name + ' · ' + cost + ' MP' }, { mutationPoints: 2 })

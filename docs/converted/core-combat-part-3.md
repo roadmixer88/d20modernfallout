@@ -85,7 +85,9 @@ Damage does not ordinarily reduce functionality while HP remains positive. At 0 
 
 ### Massive Damage
 
-A single hit exceeding the current Constitution-based damage threshold is massive. The Improved Damage Threshold feat can increase the threshold. If the hit leaves the character above 0 HP and the character is not immune to critical hits, Fortitude DC 15 or immediately set HP to −1. A success leaves only the ordinary damage.
+**2277.** A single hit that meets or exceeds your current Constitution-based damage threshold is massive. Improved Damage Threshold can raise that threshold. If the hit leaves you above 0 HP and you are susceptible to critical hits, make a DC 15 Fortitude save. On failure, your HP drops to −1. On success, you take only the ordinary damage.
+
+Core’s general rule (PDF p. 142) says the hit must exceed the threshold. The Daredevil example (PDF p. 174) includes an exact match. In 2277, follow the example (CORE-56).
 
 ### Nonlethal Damage
 

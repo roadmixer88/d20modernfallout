@@ -125,12 +125,12 @@ Source: *d20 Modern Core Rulebook*, PDF p. 216, Table 7-11. *d20 Apocalypse*, PD
 
 In 2277, resolve differences [one chem at a time](#chem-variants-by-source). In other campaigns, use Core where it covers the rule. Otherwise, agree on a formulation and recovery schedule before use. Neither supplement automatically takes priority.
 
-**2277.** Track each named chem separately, including combinations. Roll addiction once per eligible dose. Start the reuse clock with the dose that causes addiction. A new dose of that chem resets the clock. Missing the deadline triggers withdrawal for the listed duration, or until reuse or recovery if no duration is given. Track crashes separately even for nonaddictive chems.
+**2277.** Track each named chem separately, including combinations. Roll addiction once per eligible dose. Start the reuse clock with the dose that causes addiction. A new dose of that chem resets the clock. Missing the deadline triggers withdrawal once for that interval. It ends as soon as the character takes another dose of that chem, recovers from addiction or reaches the end of the listed duration. Expiry alone does not cure addiction. Track crashes separately even for nonaddictive chems.
 
 | Check | 2277 | Fallout d20 Rules | Drugs in the Wasteland |
 | --- | --- | --- | --- |
 | Reuse | Use the chem’s own interval | Every 24 hours | Every 24 hours or weekly by entry |
-| Withdrawal after a missed dose | Listed duration, otherwise until reuse or recovery | Begins immediately and lasts until the next dose | Until the next dose |
+| Withdrawal after a missed dose | Earliest of reuse, recovery or listed expiry | Begins immediately and lasts until the next dose | Until the next dose |
 | Resist when present, addicted / recovered | Will DC 25 / 20 | Will DC 30 / 25 | Will DC 25 / 20 |
 | Cold turkey | Five successful daily Fortitude DC 30 saves | Daily DC 30 for one week | Daily DC 30 for five days |
 | Buffout addiction | 20% | 25% | 20% |
