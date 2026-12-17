@@ -160,7 +160,7 @@ At every new level, check against current Wealth. On success raise Wealth by 1 p
 
 Source: PDF pages 71–72.
 
-The GM sets the difficulty and decides whether parts need a Wealth check. Use appropriate electrical, mechanical, or multipurpose tools or take −4. Gearhead gives +2 with at least one rank and relevant Craft can grant +2 synergy. Normal repairs permit retries and taking 10 or 20. An untrained hero can jury-rig one problem as quickly as a full-round action, for the current encounter only. Reduce purchase DC by 3 and check DC by 5. Jury-rigging bars taking 20. A jury-rig to start a game vehicle or device is at least DC 15.
+The GM sets the difficulty and decides whether parts need a Wealth check. Use appropriate electrical, mechanical, or multipurpose tools or take −4. Gearhead gives +2 with at least one rank and relevant Craft can grant +2 synergy. Normal repairs permit retries and taking 10 or 20. An untrained hero can jury-rig one problem as quickly as a full-round action. The fix lasts until the end of the scene or encounter. You must then make a full repair. Reduce purchase DC by 3 and check DC by 5. Jury-rigging bars taking 20. A jury-rig to start a game vehicle or device is at least DC 15.
 
 **Repair Task, Purchase DC, Repair DC and Time.** PDF page 71.
 
@@ -290,7 +290,7 @@ Basic checks occur daily or when a hazard arises. Tracking requires Track and fo
 | Task | DC |
 | --- | --- |
 | Subsist by hunting and foraging while moving up to half speed. Feed one extra person per 2 points over DC. | 10 |
-| Severe weather. +2 circumstance to Fortitude while moving up to half speed, or +4 if stationary. Extend to one other person per point over DC. | 15 |
+| Severe weather. +2 circumstance to Fortitude while moving up to half speed, or +4 if stationary. Extend to one other person per point over DC. In 2277, if the [heat or cold bonus](guide-health.md#resource-access-lighting-and-environmental-exposure) also applies, use the higher Survival bonus for each person. | 15 |
 | Avoid getting lost or natural hazards. | 18 |
 
 ## Swim
@@ -319,7 +319,7 @@ Use the appropriate kit. The general missing-kit penalty is −4, while stabiliz
 | Restore HP | 15 | A full-round action with a medical kit restores 1d4 HP up to normal maximum, once successfully per patient per day. |
 | Revive | 15 | An attack action removes dazed, stunned or unconscious. Stabilize an unconscious patient at −1 HP or lower first. |
 | Stabilize | 15 | An attack action requiring a medical kit stops HP loss without restoring HP. |
-| Surgery | 20 | A surgery kit and 1d4 hours plus one hour per point below zero. Restore 1d6 HP per patient level up to normal maximum, once successfully per 24 hours. Fatigue lasts 24 hours minus 2 per point over DC, minimum 6 hours. |
+| Surgery | 20 | Use a surgery kit and spend 1d4 hours plus one hour per HP below zero. Take −4 on the check without the Surgery feat. Restore 1d6 HP per patient level up to normal maximum, once successfully per 24 hours. Fatigue lasts 24 hours minus 2 per point over DC, minimum 6 hours. |
 | Treat disease | 15 | A medical kit and 10 minutes. On success add caregiver ranks to a save against disease effects after initial contamination. |
 | Treat poison | 15 | A medical kit and an attack action. On success add caregiver ranks to the patient’s save against secondary poison effects. |
 

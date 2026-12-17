@@ -51,7 +51,7 @@ For options chosen at character creation, see [Fallout traits](fallout-player-tr
 | 19 | Rad Resistance | Con 15, Int 13, unavailable to Ghouls | Up to two selections. Each grants +1 Fortitude against radiation and its effects. |
 | 19 | Ranger | — | +2 Knowledge (earth and life sciences). |
 | 19 | Salesman | — | +5% in the character’s favor on Barter checks. |
-| 19 | Sharpshooter | Dex 16, Int 16, BAB +11 | With a handgun or longarm, range increments past 5 incur only a −1 attack penalty. |
+| 19 | Sharpshooter | Dex 16, Int 16, BAB +11 | With a handgun or longarm, Fallout gives a −1 penalty beyond five range increments. In 2277 keep normal penalties through five, then add −1 per extra increment. At seven increments, add −2 to the penalty for the first five. |
 | 19 | Silent Death | Move Silently 8 ranks, BAB +7, Brawl and Improved Brawl or Combat Martial Arts and Advanced Combat Martial Arts | On a successful Move Silently approach, double unarmed attack damage against that enemy. |
 | 19 | Silent Running | Move Silently 7 ranks, Dex 16 | Move Silently at full speed without movement penalty. Attacking, running, and charging still incur a penalty. |
 | 20 | Slayer | Improved Knockout Punch or Advanced Combat Martial Arts, BAB +11, Str 16, Dex 16 | Unarmed threats automatically confirm. |
@@ -69,7 +69,7 @@ For options chosen at character creation, see [Fallout traits](fallout-player-tr
 | 20 | Tough Hide | — | +7 Defense and +3 additional DR. |
 | 20 | Way of the Fruit | Cha 16, Knowledge (earth and life sciences) 9 ranks | Eat the whole fruit for one random effect. Fallout lists twelve outcomes without naming a die. In 2277 roll 1d12 once. |
 
-Source: *Fallout d20 Rules*, PDF pp. 17–21. Campaign rulings FALLOUT-25, 26, 38 and 39.
+Source: *Fallout d20 Rules*, PDF pp. 17–21. Campaign rulings FALLOUT-25, FALLOUT-26, FALLOUT-38, FALLOUT-39 and FALLOUT-43.
 
 ### Way of the Fruit outcomes
 
@@ -814,8 +814,6 @@ Fallout p. 41 gives 2d6 in the level 8 description. In 2277 use the table’s 3d
 
 ## Questions for adjudication
 
-**Sharpshooter.** Agree with the GM on how the −1 penalty applies beyond five range increments. Fallout p. 19 leaves its application unclear.
-
 **Scribe.** The opening of Modify Item is incomplete. Use the [upgrade tables](#scribe-modify-item) and the [campaign procedure](guide-armor.md#modify-or-replace-armor).
 
-Source: *Fallout d20 Rules*, PDF pp. 19, 25–26, 28, 30, 37–39, 41 and 45. Campaign rulings FALLOUT-27 through FALLOUT-34.
+Source: *Fallout d20 Rules*, PDF pp. 25–26, 28, 30, 37–39, 41 and 45. Campaign rulings FALLOUT-27 through FALLOUT-34.

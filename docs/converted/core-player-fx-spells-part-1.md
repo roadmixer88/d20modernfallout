@@ -144,7 +144,7 @@ Source: PDF 343.
 
 Enchantment [Mind-Affecting]. mage 4. Components V,S,M. Action attack. Range medium. Target or area creatures in 15-foot radius. Duration 1 round/level. Save Will negates. Resistance yes.
 
-Roll on the [Confusion behavior table](#confusion-behavior). Re-roll each turn except after wandering. An attacked confused creature attacks its attackers on its next turn. Arcane component three nutshells.
+Roll on the [Confusion behavior table](#confusion-behavior). Re-roll each turn except after wandering. Attackers gain no special advantage against a wandering creature. An attacked confused creature attacks its attackers on its next turn. Arcane component three nutshells.
 
 ## Create Water
 

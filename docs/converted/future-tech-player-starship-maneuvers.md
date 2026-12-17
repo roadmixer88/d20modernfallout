@@ -46,7 +46,7 @@ Make a Pilot check modified by ship type and size. The adjusted result grants th
 
 ### Sideswipe
 
-Enter the target’s square during movement at no additional movement cost. Pilots make opposed Pilot checks. If the initiator succeeds, both ships take collision damage with a multiplier of one-quarter. The target pilot can make a DC 15 Reflex save to halve that damage for both ships. At the start of its next turn, the target pilot must make a DC 15 Pilot check or lose control. The sideswipe rules also give a base sideswipe DC of 15 with relative size modifiers.
+Enter the target’s square during movement at no additional movement cost. Pilots make opposed Pilot checks. For a [sideswipe in 2277](guide-space.md#pick-a-maneuver), the initiator must beat the opposing pilot and meet the size-adjusted DC. On success, both ships take collision damage with a multiplier of one-quarter. The target pilot can make a DC 15 Reflex save to halve that damage for both ships. At the start of its next turn, the target pilot must make a DC 15 Pilot check or lose control. The sideswipe rules also give a base sideswipe DC of 15 with relative size modifiers.
 
 ### Sideswipe DC modifiers
 
@@ -55,7 +55,7 @@ Enter the target’s square during movement at no additional movement cost. Pilo
 | Each size category larger | -5 |
 | Each size category smaller | 5 |
 
-The prose also mentions relative speed. The printed table gives only size modifiers. See the adjudication questions.
+The prose also mentions relative speed. The printed table gives only size modifiers.
 
 ## Expanded crew actions
 

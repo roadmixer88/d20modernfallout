@@ -43,7 +43,9 @@ A grounded campaign can limit player mutations to cosmetic changes or permit pla
 
 ## Fantastic mutation rewards and templates
 
-Use the [Future mutation rules](future-player-mutations.md) and agree on which characters may start mutated or gain mutations in play. As a reward, distribute half the usual Wealth bonus in MP, rounded down as in the example. Players may spend MP, combine it with points from drawbacks, or buy a bonus feat for 5 MP or an ability increase for 10 MP per point. The optional mutation template gives 8 MP per +1 effective level.
+Use the [Future mutation rules](future-player-mutations.md) and agree on which characters may start mutated or gain mutations in play. As a reward, distribute half the usual Wealth bonus in MP, rounded down. For example, four heroes split a total of 4 MP for a +9 Wealth award. Players may spend MP, combine it with points from drawbacks, or buy a bonus feat for 5 MP or an ability increase for 10 MP per point.
+
+**Optional mutation template.** The GM can apply this template to heroes or foes and may allow it to stack. Each application grants 8 MP and increases effective level or Challenge Rating by 1 (*d20 Apocalypse*, PDF p. 42).
 
 ### Table 2-25 — Mutations
 
@@ -230,7 +232,18 @@ Use illness as a story obstacle with warning and opportunities to counter it, su
 
 ## Brain Blast
 
-Fortitude DC 22. Incubation 1d4 days. Carrier duration 1d6 days. Every 1d8 hours, roll on the psionic power table. Manifest at level 10 with no point cost and take 1d6 Intelligence drain. Intelligence zero puts the character in a coma.
+Fortitude DC 22. Incubation 1d4 days. Carrier duration 1d6 days. Every 1d8 hours, roll on the psionic power table. Manifest at level 10 with no point cost and take 1d6 Intelligence drain. At Intelligence 0, the character falls into an irreversible coma and needs hospital care to avoid starvation (Apocalypse pp. 54–55).
+
+### Brain Blast — Psionic powers
+
+| roll | power |
+| --- | --- |
+| 01–15 | Lightning strike |
+| 16–35 | Concussion |
+| 36–50 | Levitate |
+| 51–70 | Mind darts |
+| 71–85 | Fire bolt |
+| 86–100 | Brain lock |
 
 ## Ebola game profile
 
@@ -246,7 +259,7 @@ Fortitude DC 19. Incubation 1d4 days. Carrier duration none. Shaken and 1d6 Cons
 
 ## Miry Virus
 
-Fortitude DC 5 + character age. Incubation 1d4 days. Carrier duration 2d10 days. One point of Intelligence drain per day. Intelligence zero puts the character in a coma.
+Fortitude DC 5 + character age. Incubation 1d4 days. Carrier duration 2d10 days. One point of Intelligence drain per day. At Intelligence 0, the character falls into an irreversible coma and needs hospital care to avoid starvation (Apocalypse pp. 54–55).
 
 ## Smallpox game profile
 
@@ -255,17 +268,6 @@ Fortitude DC 20. Incubation 2d8 days. Carrier duration 2d6 days. 1d3 Constitutio
 ## Super Flu
 
 Fortitude DC 24. Incubation 2 days. Carrier duration 1d6 days. Exhausted, without improvement from rest, and 1d4 Constitution damage per day.
-
-### Brain Blast — Psionic powers
-
-| roll | power |
-| --- | --- |
-| 01–15 | Lightning strike |
-| 16–35 | Concussion |
-| 36–50 | Levitate |
-| 51–70 | Mind darts |
-| 71–85 | Fire bolt |
-| 86–100 | Brain lock |
 
 ## Secondary infections
 

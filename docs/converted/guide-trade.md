@@ -34,7 +34,9 @@ Offer goods or money roughly equal to the asking price. Take 20 minutes and roll
 
 **Apocalypse merchant attitudes.** Multiply the value of the goods you want by 2 for an indifferent merchant, 1½ for a friendly one or 1 for a helpful one. On a 40 TU purchase you would offer 80, 60 or 40 TU respectively. A trader who needs your goods may offer parity even when indifferent. One TU represents roughly a day’s food, one handgun cartridge or a gallon of gasoline.
 
-**Apocalypse starting economy.** If the entire barter system replaces Wealth, the starting budget is 2 × (4d10 + occupation Wealth bonus) TU. Unspent TU are lost. Wealth advancement, Wealth-granting features, Windfall and Profession no longer fund purchases. Just using TU to value goods in 2277 does not activate this variant.
+**Apocalypse barter economy.** When this system replaces Wealth, the starting budget is 2 × (4d10 + occupation Wealth bonus) TU. Unspent TU are lost. Characters gain no Wealth when advancing levels, and Wealth bonuses from feats, skills and class abilities do not apply. The Windfall feat and Profession skill are unavailable and have no effect.
+
+**2277.** Using Trade Units to value goods does not, by itself, activate these restrictions.
 
 **Future’s Wasteland.** Wealth represents the goods available to trade. Each trader makes a Wealth check. The GM may first call for opposed Diplomacy checks, giving the winner +2 on the Wealth check. Both parties get the goods. Only the loser reduces Wealth by 1.
 
@@ -69,7 +71,7 @@ Only successful purchases reduce Wealth. Add the loss from each applicable row.
 
 With Wealth 9, buying a DC 13 item costs 1 Wealth and a DC 22 item costs 1d6 + 1 Wealth on success. One helper may assist. Success grants +2 on your check and costs the helper 1 Wealth.
 
-**Selling.** For a working, undamaged item, subtract 3 from the new purchase DC and another 3 for an illegal sale. Use that sale value in the loss table to find the seller’s Wealth gain. A sale value of at least 15 always adds at least 1 Wealth.
+**Selling.** Under Core rules, you cannot legally sell an item reported stolen or a restricted item you lack a license to own. An illegal sale usually requires black market contacts. For a working, undamaged item, subtract 3 from the new purchase DC and another 3 for an illegal sale. Use that sale value in the loss table to find the seller’s Wealth gain. A sale value of at least 15 always adds at least 1 Wealth. (*d20 Modern Core Rulebook*, PDF pp. 94–95.)
 
 ### Special purchases
 
@@ -89,7 +91,7 @@ A drop in Wealth limits future spending. You keep what you already own. Everyday
 
 **Wealth Awards** add the stated bonus and should be split among the team as evenly as possible.
 
-**On-hand objects.** With GM approval, check Wealth at −10 to see if you already have a plausible mundane item with purchase DC 10 or less. Taking 10 or 20 is prohibited. Success does not reduce Wealth.
+**On-hand objects.** During play, with GM approval, make a Wealth check at −10 to determine whether you already have a mundane object with a purchase DC of 10 or less. You must be somewhere the object could reasonably be found. You cannot take 10 or 20, and you cannot make this check during character creation or between adventures. Success does not reduce Wealth.
 
 Source: *d20 Modern Core Rulebook*, PDF pp. 93–94.
 

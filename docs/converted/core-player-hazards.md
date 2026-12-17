@@ -312,7 +312,7 @@ The Hero Skill Check Bonus applies when the hero uses the facility’s equipment
 
 * The flashlight entry says 20 feet in the column. The footnote specifies a beam 30 feet long and 5 feet high. Preserve both figures pending interpretation.
 
-**Heat and cold.** For an unprotected hero, ordinary severe exposure calls for a Fortitude save each hour at DC 15 +1 per prior check, with 1d4 damage on failure. Searing heat or bitter cold changes the interval to 10 minutes and the damage to 1d6. Heavy clothing or armor generally imposes −4 against heat and provides a +4 equipment bonus against cold. A Survival check against DC 15 provides a +4 competence bonus on the save. Exposure damage makes a hero fatigued and cannot be healed before the conditions stop or are counteracted.
+**Heat and cold.** For an unprotected hero, ordinary severe exposure calls for a Fortitude save each hour at DC 15 +1 per prior check, with 1d4 damage on failure. Searing heat or bitter cold changes the interval to 10 minutes and the damage to 1d6. Heavy clothing or armor generally imposes −4 against heat and provides a +4 equipment bonus against cold. A DC 15 Survival check gives a +4 competence bonus on the save (Core p. 214). The [Survival skill](guide-skills.md#survival) also describes a shareable circumstance bonus against severe weather (Core p. 75). In 2277, use only the higher applicable Survival bonus for each person. For example, a traveler who qualifies for both +2 and +4 adds +4. Exposure damage makes a hero fatigued and cannot be healed before the conditions stop or are counteracted.
 
 **Catching on Fire.** When exposure calls for the check, Reflex DC 15 prevents ignition. Ignition deals 1d6 damage. In each subsequent round, a successful Reflex save ends the fire, and a failure deals another 1d6. Sufficient water extinguishes it immediately. Rolling or smothering allows another save at +4.
 
@@ -372,7 +372,7 @@ Use the [disease procedure](guide-health.md#poison-and-disease) for incubation, 
 
 > **Ability Score Loss.** Temporary ability damage can recover through rest or Treat Injury. Permanent drain is distinct. Constitution 0 is fatal. Any other ability score of 0 makes a character helpless and unable to move or act. Each point by which the Constitution modifier drops costs 1 HP per character level. The 7th-level example loses 14 HP for a two-point modifier drop, then another 28 HP for a four-point drop.
 
-Acid deals damage for each round of exposure. Fumes near a large acid source use a Fortitude DC 15 save or deal 1 Constitution damage, followed one minute later by a further save to avoid 1d4 Constitution damage. Electricity normally allows a Fortitude save for half damage. If the character is insulated or ungrounded, a successful save avoids damage entirely.
+Acid deals damage for each round of exposure. For most acids, anyone within 5 feet of a large body of acid must save against the fumes (Fortitude DC 15) or take 1 Constitution damage. Save again one minute later to avoid 1d4 Constitution damage (Core p. 216). Electricity normally allows a Fortitude save for half damage. If the character is insulated or ungrounded, a successful save avoids damage entirely.
 
 ### Table 7-12. Acid Damage
 

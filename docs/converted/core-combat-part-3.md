@@ -107,7 +107,13 @@ Source: PDF page 143.
 
 ### Stable Characters and Recovery
 
-One hour after stabilization, an unattended stable character makes Fortitude DC 20 to wake and become disabled at the existing negative HP total. Failure leaves them unconscious. An unaided conscious stable character below 0 HP makes Fortitude DC 20 daily to start natural healing. Failure costs 1 HP. Once natural recovery starts, this extra risk ends. A tended character attempts Fortitude DC 20 to wake one hour after stabilization and repeats hourly until conscious. The tended character can heal naturally while unconscious and returns to normal activity at 1 HP.
+**Regaining consciousness.** In 2277, make a DC 20 Fortitude save one hour after stabilization, whether or not anyone is tending you. On failure, repeat every hour until you wake. On success, you become conscious and disabled at your current negative HP total.
+
+**Recovering without help.** Once conscious, make a DC 20 Fortitude save each day to start natural healing. Each failure costs 1 HP. Once natural healing begins, you no longer risk losing HP this way.
+
+**Recovering with help.** A tended character heals naturally even while unconscious and returns to normal activity at 1 HP.
+
+Core’s general rule (PDF p. 132) calls for hourly saves. The detailed procedure (PDF p. 143) explicitly repeats the save for tended patients and describes only the first save for unattended patients.
 
 ### Healing and Natural Healing
 

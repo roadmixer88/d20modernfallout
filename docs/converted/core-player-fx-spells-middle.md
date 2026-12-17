@@ -174,7 +174,7 @@ Source: PDF pages 349–350.
 
 Conjuration (Summoning) • Acolyte 5 • Components V, S, DF • Casting Full-round action • Range Long (400 ft. + 40 ft. per caster level) • Effect Insect cloud 180 ft. in diameter • Duration 1 minute per caster level • Save Will negates flight for subjects with 3–5 HD • Spell resistance No
 
-Vision inside the insects is limited to 10 feet, and spellcasting is impossible. Creatures inside take 1 damage per round regardless of Defense. Invisibility does not help. Creatures with 2 HD or fewer flee at full speed until 100 feet away. Subjects with 3–5 HD do likewise unless they pass a Will save. Heavy smoke and fire drive insects from their bounds. Fireball clears its own area for 1 round. A single torch, lightning, cold, or ice is ineffective. Wind of 21 mph or more covering the complete area ends the spell.
+Vision inside the insects is limited to 10 feet, and spellcasting is impossible. Each creature inside takes 1 damage at the end of its turn regardless of Defense. Invisibility does not help. Creatures with 2 HD or fewer flee at full speed in a random direction until 100 feet away. Subjects with 3–5 HD do likewise unless they pass a Will save. Heavy smoke and fire drive insects from their bounds. Fireball clears its own area for 1 round. A single torch, lightning, cold, or ice is ineffective. Wind of 21 mph or more covering the complete area ends the spell.
 
 ## Invisibility
 

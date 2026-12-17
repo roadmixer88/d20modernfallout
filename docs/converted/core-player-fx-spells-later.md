@@ -92,7 +92,9 @@ Illusion. Mage 2. Components V, S, M. Attack action. Range close.
 
 **Target or area.** One creature or object. **Duration.** Permanent until discharged. **Save.** Will negates (object). **Spell resistance.** Yes (object).
 
-Record a message of at most 25 words for a designated audible or visible trigger. Trigger range is 15 feet per caster level. The speech cannot produce a verbal spell component or magic activation. Material purchase DC 12.
+Record up to 25 words in a language you know. The mouth can deliver the message over up to 10 minutes. It cannot supply verbal spell components, speak command words or activate magical effects. The material component is honeycomb and jade dust (purchase DC 12).
+
+Choose a trigger within 15 feet per caster level and within sight or hearing of the mouth. Disguises and illusions can fool it. It can infer allegiance, level, HD or class only from outward dress. Ordinary darkness allows visual triggers, but magical darkness and invisibility defeat them. Silent movement or magical silence defeats audible triggers.
 
 ## Magic Weapon
 
@@ -118,7 +120,9 @@ Positive energy heals living allies or harms undead for 1d8 + caster level.
 
 Source: PDF 352–353.
 
-Necromancy. Acolyte 5. Use the casting time, components, range, targets and duration of [Mass Cure Light Wounds](#mass-cure-light-wounds). Negative energy damages living targets or heals undead for 1d8 + caster level. Core lists the same harmless qualifiers for Will half and spell resistance, even when the spell deals damage.
+Necromancy. Acolyte 5. Use the casting time, components, range, targets and duration of [Mass Cure Light Wounds](#mass-cure-light-wounds). The target line allows one creature per level. The effect describes negative energy dealing 1d8 + caster level damage to living enemies or healing undead by the same amount. Core marks both Will half and spell resistance as harmless.
+
+**2277 (CORE-51).** The harmless qualifiers apply only to undead being healed. Living targets get a Will save for half damage and normal spell resistance.
 
 ## Message
 
@@ -218,7 +222,11 @@ Conjuration (Healing). Acolyte 5. Components V, S, M, DF. 1 minute. Range touch.
 
 **Target or area.** Dead creature touched. **Duration.** Instantaneous. **Save.** None (see text). **Spell resistance.** Yes (harmless).
 
-Restore eligible dead subjects within one day per level. HP returns to 1 per HD and zero ability scores to 1. Normal poison and diseases are cured. The subject loses a level, or 1 Constitution at first level, permanently. Prepared and unspent spells have a 50% loss chance according to caster type. Constructs, elementals, outsiders, undead, those made undead, and old age deaths are excluded. Material is a diamond, DC 26.
+Restore eligible dead subjects within one day per level. HP returns to 1 per HD and zero ability scores to 1. Cure ordinary poisons and diseases. Magical diseases, curses and the subject’s possessions are unaffected. Core requires a whole body but also says missing parts remain absent.
+
+The subject permanently loses one level, or 1 Constitution at first level. In addition to slots lost with the level, a caster who prepares spells has a 50% chance to lose each prepared spell. Constructs, elementals, outsiders, undead, those made undead, and old age deaths are excluded. Material is a diamond, DC 26.
+
+**2277 (CORE-52).** An otherwise eligible subject can return with missing parts, which remain missing. For a caster who does not prepare spells, apply level loss first. Each remaining unspent slot has a 50% chance of being lost for the current casting period. Slots recover normally and spells known are unaffected.
 
 ## Ray of Fatigue
 
@@ -339,6 +347,8 @@ Abjuration [Force]. Mage 1. Components V, S. Attack action. Range personal.
 **Target or area.** Self. **Duration.** 1 minute per level (dismissible). **Save.** Unspecified. **Spell resistance.** Unspecified.
 
 Mobile disk negates Magic Missile against the caster and adds +4 Defense, without armor penalty or arcane spell failure chance. The printed description does not name a bonus type.
+
+**2277 (CORE-50).** Treat the +4 as a shield bonus. It stacks with armor and deflection bonuses. Only the highest shield bonus applies.
 
 ## Shield of Faith
 

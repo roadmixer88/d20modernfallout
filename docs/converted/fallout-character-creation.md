@@ -16,7 +16,9 @@ Your background shapes how you survive and how settlements respond to you. Param
 
 Follow the [character creation guide](guide-characters.md) and check available species and variants with your GM. At effective level 3, a 1st-level Super Mutant can join 3rd-level Humans and Ghouls.
 
-Most restrictions apply at character creation. You may gain access to an option later when you encounter the necessary equipment. Restrictions on feats that depend on Drive or Pilot still apply when starting at a higher level. Check your species and background for exceptions. See [Fallout equipment](fallout-player-equipment.md) for energy weapon proficiency and expanded Demolitions rules.
+**Fallout.** If you start at level 2 or higher, most computer and technology skills and feats are available. Restrictions on feats that depend on Drive or Pilot still apply. Check your species and background for specific exceptions (*Fallout d20 Rules*, PDF p. 6).
+
+**2277.** Follow each option’s starting and training requirements. You may gain access to an option later when you encounter the necessary equipment. See [Fallout equipment](fallout-player-equipment.md) for energy weapon proficiency and expanded Demolitions rules.
 
 ## Playable species
 
@@ -30,7 +32,7 @@ Apply the [species adjustments](guide-characters.md#choose-your-species-and-star
 
 ### Deathclaw
 
-Deathclaws speak their own language and begin illiterate. They fight with natural weapons and take an additional 1d6 damage from fire. Their extra starting feat is [Toughness in 2277](guide-characters.md#select-an-occupation-traits-and-feats). They gain new feats every third level. See [origin restrictions](#complete-starting-restrictions-by-origin) for barred choices and later training.
+Deathclaws speak their own language and begin illiterate. They cannot wield ranged or melee weapons at any level. Their natural attacks are claw, bite, gore and slam. They take an additional 1d6 damage from fire. Their extra starting feat is [Toughness in 2277](guide-characters.md#select-an-occupation-traits-and-feats). They gain new feats every third level. See [origin restrictions](#complete-starting-restrictions-by-origin) for barred choices and later training.
 
 **Fallout campaign starting equipment.** A Deathclaw starts with a carrying harness or sling, a water skin, and one week of suitable food. The package grants no manufactured weapon.
 
@@ -44,7 +46,9 @@ Deathclaws speak their own language and begin illiterate. They fight with natura
 
 ### Ghoul
 
-**Fallout campaign equipment.** Choose one eligible nonautomatic firearm directly from local trade or salvage. Use the [Vault Dweller weapon list](#vault-dweller) with local availability, including the Colt 6520 as selected PL 5 gear where stocked. Take worn clothes, two spare reloads, water, a week of food and a utility knife.
+**Starting equipment.** A Ghoul begins with worn clothes, one conventional revolver, pistol or longarm, two spare reloads, a canteen of water, one week of scavenged food and a utility knife. Machine guns and automatic weapons are excluded.
+
+**2277.** Select the firearm from the [Vault Dweller weapon list](#vault-dweller), subject to local trade or salvage availability. The Colt 6520 is available as a selected PL 5 option where stocked.
 
 ### Super Mutant
 

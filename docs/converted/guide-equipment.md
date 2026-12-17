@@ -32,7 +32,9 @@ Future Tech offers two ways to borrow a skill or feat for five minutes. Use the 
 | Medium | Action | Who benefits | Effect begins |
 | --- | --- | --- | --- |
 | Hydromolecular (PL 8) | Drink as a full-round action | Drinker | After 3 rounds |
-| Atomic (PL 9) | Inhale as a move action | All creatures in the 10-foot cube | Next round |
+| Atomic (PL 9) | Inhale as a move action | Every character in the 10 ft. × 10 ft. cloud | Next round |
+
+After five minutes, the skill or feat benefit ends. A basic recollection remains, much like remembering a book you read. Repeated use of either medium has no lasting side effects.
 
 Both media cost purchase DC 2 per skill rank or DC 15 per feat. Either encoder adds +4 to the purchase DC and has no restriction.
 

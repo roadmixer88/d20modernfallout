@@ -138,7 +138,7 @@ Identify size, means of locomotion and current direction or trajectory.
 
 PL 6 · Purchase DC 21 · Unrestricted · +2 Navigate and Spot · 1-mile radius.
 
-Also identify occupants, structure, armor and which weapons work or are disabled.
+Also count living creatures aboard, identify the structure and armor, and determine which weapons work or are disabled. The scan gives a count without identifying individuals.
 
 ### Class III Sensor System
 
@@ -162,7 +162,7 @@ Also check which defenses and sensors work or are disabled.
 
 PL 8 · Purchase DC 32 · Licensed (+1) · +8 Navigate and Spot · 100-mile radius · Darkvision 180 feet.
 
-Also determine remaining hit points.
+Also determine remaining hit points. Class VI radar can penetrate nearly any barrier.
 
 ### Enigma Sensor Suite
 
@@ -383,7 +383,7 @@ PL 5. Slots 1 equivalent. Purchase DC 14. Persistent closed system protects oper
 
 ### HV-5 Haven Escape Pod
 
-PL 6. Slots 1 torso. Purchase DC 15 + 0.25 × base mecha purchase DC. Move action to eject and fly normally, or free action to fly straight up to speed and stop moving for the round. Fly 90 feet (clumsy), 50 HP, hardness 10, Defense 18. Fuel expires after three rounds.
+PL 6. Slots 1 torso. Purchase DC 15 + 0.25 × base mecha purchase DC. Eject as a move action and fly normally, or eject as a free action and pilot the pod up to its fly speed. The free action allows no further movement that round. Fly 90 feet (clumsy), 50 HP, hardness 10, Defense 18. Fuel expires after three rounds.
 
 ### Space Skin
 

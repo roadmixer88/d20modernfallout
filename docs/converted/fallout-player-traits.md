@@ -26,3 +26,16 @@ Choose zero, one or two traits from the GM’s available options. Robots are una
 | Ham Fisted | Gain Brawl. Take −4 on Computer Use, all Craft specialties, and Disable Device. | 16 |
 | Domesticated | Deathclaw only. +1 Intelligence and −4 unarmed damage. | 16 |
 | Rabid | Deathclaw only. After killing a foe, take another attack at highest modifier against a foe already in reach. Chemicals, including chemical healing items, are ineffective. | 16 |
+
+### Robot traits for NPCs
+
+Robots are unavailable as player characters in Fallout and 2277. The GM can use these traits for robot NPCs.
+
+| Trait | Benefit and drawback |
+| --- | --- |
+| Tight Nuts | Gain 2 additional points of damage reduction. The base DC to repair the robot is 20. |
+| Targeting Computer | Take an aimed shot at +2 to hit. The robot cannot move that turn. |
+| EMP Shielding | Take 5 fewer points of electrical damage. Move 5 feet less whenever the robot moves. |
+| Beta Software | The robot can learn skills through instruction instead of programming. Its experimental software is prone to unexpected glitches. |
+
+Source: *Fallout d20 Rules*, PDF pp. 14 and 16.

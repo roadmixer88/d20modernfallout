@@ -12,7 +12,7 @@ Ultralight (up to 250 feet long) uses a 250-foot square, four fitting in one gri
 
 ## Combat sequence, initiative and surprise
 
-Each ship opens flat-footed and loses that status after acting. Make one awareness check per ship if required. If some ships are aware, they roll initiative and act once (move or attack) in a surprise round. Then roll all remaining initiatives and take regular turns. Crew act on their ship’s turn. New arrivals roll initiative when joining.
+Each ship opens flat-footed and loses that status after acting. Make one awareness check per ship if required. A surprise round occurs only when some ships are aware and others are unaware. Aware ships roll initiative and act once (move or attack), then the remaining ships roll initiative. If all ships are aware or all are surprised, everyone rolls initiative and begins regular rounds immediately. Crew act on their ship’s turn. New arrivals roll initiative when joining.
 
 Initiative uses the pilot’s Dexterity modifier or +0 with no pilot. Improved Initiative adds +4. Break ties by total modifier and then a die roll.
 

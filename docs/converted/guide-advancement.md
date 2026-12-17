@@ -80,7 +80,7 @@ Keep unused action points. Add the base award for the class just advanced plus h
 
 Normally spend at most one point per round. A [Daredevil](core-advanced-classes-part-2.md#daredevil) with Action Boost can spend a second. To improve an attack, save, skill, ability or level check, spend it after rolling if you wish, before the GM reveals the result. Taking 10 or 20 makes the check ineligible. Roll **1d6 at levels 1–7**, **2d6 at 8–14** or **3d6 at 15–20** and add only the highest die. At level 15, rolls of 1, 2 and 4 give +4.
 
-When a feature costs a point, use its own trigger and effect without the ordinary roll boost. For example, in 2277 a Tough Hero using Second Wind with Constitution +3 and just 1 HP missing recovers 1 HP. The Core example describes a full 3 HP recovery.
+Spend an action point to activate a class talent or feature on your turn unless it specifies another time. Apply its effect without the ordinary roll boost. For example, in 2277 a Tough Hero using Second Wind with Constitution +3 and just 1 HP missing recovers 1 HP. The Core example describes a full 3 HP recovery.
 
 Source: *d20 Modern Core Rulebook*, PDF pp. 20–32, 36–39, 40–42 and 165–167. *Fallout d20 Rules*, PDF p. 23. *d20 Apocalypse*, PDF pp. 61–63. *d20 Past*, PDF pp. 35–36. *d20 Future*, PDF pp. 24–26 and 30–31. Campaign ruling CORE-04.
 
@@ -92,11 +92,11 @@ Both classes use a d8 and reach base attack +7 at class level 10. Their entry re
 | --- | --- | --- |
 | Entry | Base attack +2, Spot 4 ranks, Survival 6 ranks and Guide | Aware talent, Search 4, Survival 6, Knowledge (earth and life sciences) 6 and 4 ranks in one of Knowledge (history), (physical sciences) or (theology and philosophy) |
 | Skill points before Int modifier | 7 | Human 7, nonhuman 6 |
-| First level | Track and Sweep | Explorer Lore and Survivalist, granting Guide and Track |
+| First level in 2277 | Track and Sweep | Explorer Lore and Survivalist, granting Guide and Track |
 | Bonus feat levels | 4 and 8 | 3, 6 and 9 |
 | Level 10 in 2277 | Sidekick, Defense +7 and Reputation +5 | Extra Step, Trap Sense +3, Defense +5 and Reputation +3 |
 
-**Past differences.** The original table repeats Sweep at level 2 and ends with Defense +5 and Reputation +7. In 2277 take Sweep once at level 1 and Trailblazing at level 2. Aircraft Operation remains available for eligible conventional aircraft.
+**Past differences.** The original table grants Track at level 1 and both Trailblazing and Sweep at level 2. It ends with Defense +5 and Reputation +7. In 2277 take Sweep once at level 1 and Trailblazing at level 2. Aircraft Operation remains available for eligible conventional aircraft.
 
 **Future differences.** The Lore rules conflict about taking 10. In 2277 you may take 10 under ordinary conditions, must roll for magic or psionic items and cannot take 20. Level 8 Evasion counts for prerequisites without using a Fast Hero talent slot. Spacecraft operation and Spacer remain reference only.
 

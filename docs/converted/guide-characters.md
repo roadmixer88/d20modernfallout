@@ -33,7 +33,7 @@ Choose a method the GM allows. Each Core roll produces a score from 3 to 18 befo
 | Method | How to generate scores |
 | --- | --- |
 | **2277** | Start at 8 in each ability and spend 30 points, or enter your rolled scores. |
-| Core planned generation | Use the same costs with a 25-point budget. |
+| Core planned generation | Choose your class before generating scores. Use the same costs with a 25-point budget. |
 | Core random generation | Roll 4d6, drop the lowest die and total the rest. Repeat six times and assign the results. You may reroll the whole set if the modifiers total 0 or less or the highest score is 13 or less. |
 | Core standard package | Assign 15, 14, 13, 12, 10 and 8 once each. |
 | Fallout standard roll | Roll 3d6 for each score. |
@@ -92,7 +92,9 @@ Source: *d20 Modern Core Rulebook*, PDF pp. 19–20, 29 and 43–49. *Fallout d2
 
 ## Issue equipment and finish the sheet
 
-**2277.** Take the [starting package](../fallout-ruleset.md#starting-packages) for your species or Human background free of charge, even when starting above level 1. Check local stock, record the weapon and loaded ammunition, then count spare reloads separately. The GM sets any additional resources.
+**Fallout.** If your species or background grants starting weapons, you can choose from the allowed weapons or the GM can assign them. The GM decides what additional equipment is available.
+
+**2277.** Take the [starting package](../fallout-ruleset.md#starting-packages) for your species or Human background free of charge, even when starting above level 1. Whoever selects the weapons must follow the package restrictions, check local stock and make any required rolls. Record the weapon and loaded ammunition, then count spare reloads separately.
 
 **Super Mutant example.** Fallout offers two different loadouts. One includes a heavy weapon, three reloads, two canteens, food and current clothing. The other gives a heavy weapon or energy rifle, one reload, one canteen, a week of rations and a stimpak. In 2277 choose a PL 4 Large Pipe Automatic Rifle or Large Bolt-Action Hunting Rifle with a three-round internal magazine. Take one spare reload, a canteen, a week of rations and one stimpak.
 

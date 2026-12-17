@@ -1047,7 +1047,7 @@ Source: *d20 Modern Core Rulebook*, PDF pp. 129–135, 155–164, and 206–210.
 | Delay | Move the character's turn to a later initiative position using Core's delay rules. Delay cannot interrupt another action. Apply the approved Bruiser ordering before resolving position within that group. |
 | Provocation | Readying itself does not provoke. The action taken when the trigger occurs may provoke normally. Resolve an applicable attack of opportunity at its Core timing and then determine whether the interrupted action can continue. |
 | Fighting defensively | Apply the normal −4 attack penalty and +2 dodge Defense for the round. With at least 5 ranks in Tumble, the dodge bonus is +3. |
-| Total defense | Spend an attack action for +4 dodge Defense for one round, starting immediately. With at least 5 ranks in Tumble, use +6 instead. Apply Core's restrictions on attacks of opportunity and other concurrent options. |
+| Total defense | Spend an attack action for +4 dodge Defense for one round, starting immediately. With at least 5 ranks in Tumble, use +6 instead. You may move but take no other actions. Total defense itself does not provoke an attack of opportunity, but movement can. |
 
 Track a readied action and its trigger, delayed initiative, attacks of opportunity used, and temporary Defense bonuses separately. Keep the approved one-action-point-per-round limit even when an action resolves outside the character's usual turn.
 

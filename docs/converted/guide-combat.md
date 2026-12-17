@@ -7,7 +7,7 @@ In **2277**, use the Core procedure below with the marked campaign changes. Fall
 Combatants start flat-footed. Until they act, they lose their Dexterity bonus to Defense unless a specific ability says otherwise. The GM determines awareness, using Listen or Spot checks when needed.
 
 1. **Check surprise.** If only some combatants are aware, they get a surprise round in initiative order. Each can take one move or attack action. Skip this round if everyone or no one is aware.
-2. **Set initiative.** Each player rolls for their hero. The GM can roll for opponents as a group, in groups or individually. Anyone who has yet to roll does so before the first regular round. Act from highest to lowest result. Break ties by total initiative modifier, then reroll ties. Newcomers roll when they enter.
+2. **Set initiative.** Roll 1d20 + Dexterity modifier + any initiative modifiers for each hero. Improved Initiative adds +4. In 2277, Bruisers act after all other combatants who can act each round. Use normal initiative and tiebreaks within the Bruiser group. The GM can roll for opponents as a group, in groups or individually. Anyone who has yet to roll does so before the first regular round. Act from highest to lowest result. Break ties by total initiative modifier, then reroll ties. Newcomers roll when they enter.
 3. **Take turns.** Keep the same order each round unless someone [delays or readies an action](core-combat-part-3.md#special-initiative-actions-delay). A round lasts about six seconds. A duration measured in rounds usually ends just before the initiative count on which it began.
 
 Source: *d20 Modern Core Rulebook*, PDF pp. 10, 129–130 and 134–135.
@@ -46,7 +46,7 @@ Read each modifier from the correct side of the attack. A prone target is harder
 
 | Situation | Core and 2277 | Fallout supplement |
 | --- | --- | --- |
-| Attacker prone | −4 melee, no ranged bonus. Some weapons, including bows, cannot be used prone. | Table 4-2 gives +4 to ranged attacks. |
+| Attacker prone | −4 melee, no ranged bonus. Some weapons, including bows, cannot be used prone. | Table 4-2 gives +4 to ranged attacks. Bows, slings and throwing knives cannot be used prone (Fallout p. 46, note 2). |
 | Target prone | −4 Defense in melee, +4 against ranged attacks | Same Defense modifiers |
 | Target sitting or kneeling | −2 Defense in melee, +2 against ranged attacks | Same Defense modifiers. Table 4-2 also lists −2 melee and +2 ranged for a kneeling attacker. |
 | Target running | Lose Dexterity bonus, gain +2 Defense only against ranged attacks | Table 4-1 distinguishes melee and ranged. The summary abbreviates the bonus. |
@@ -54,7 +54,7 @@ Read each modifier from the correct side of the attack. A prone target is harder
 
 **2277 rulings.** Use the Core column for the prone, running and longarm conflicts. Standing from prone, kneeling or sitting costs a move action. The Core action table says none provoke, but the specific standing rule and the campaign make standing from prone provoke. Flexible allows standing and moving up to 10 feet as one move action, subject to normal speed and provocation.
 
-**Attack and Defense trade-offs.** For the bonuses and costs of [charging, fighting defensively and using Total Defense](core-combat-actions.md#defense-movement-and-full-round-actions), Core and the Fallout summary on p. 91 agree.
+**Total Defense.** Both sources grant +4 Defense. In 2277, follow Core (p. 138) and allow movement only. Fallout (p. 91) forbids even movement. See [defensive actions and the Tumble bonus](core-combat-actions.md#defense-movement-and-full-round-actions).
 
 **Other attack modifiers.** Higher ground gives +1 melee. Check [flanking](core-combat-part-3.md#flanking) in melee and the [penalty and exceptions for shooting into melee](core-combat-actions.md#unarmed-and-ranged-attacks) at range. Intervening cover applies separately.
 

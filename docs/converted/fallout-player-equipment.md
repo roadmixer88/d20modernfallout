@@ -39,8 +39,8 @@ These prices come from individual item descriptions and may differ from the weap
 
 - **Weapon availability and prices.** Simple melee items are generally available. Firearms and ammunition are scarcer, with energy weapons, special ammunition and power cells hardest to find. The source gives generic ammunition prices 2½–5×, common rifle/handgun ammunition 2–3× and guns 4–8× the referenced Core prices. Base equipment values and Core purchase DCs use different scales that need a campaign conversion. (PDF 54–70.)
 - **Minigun modes.** Optional minigun rules support mounted and handheld modes. Mounted allows use of Burst Fire and Strafe and multiplies the range increment by 1.5. Handheld requires Large size or Strength 18 or more, reduces range to 0.75, and allows only Burst Fire or Strafe for attacks. A natural 1 or 2 when firing handheld causes loss of control, with the item’s damage in an area equal to half the modified range. (PDF 62–67.)
-- **Special ammunition effects.** Depleted uranium .50 ignores 7 armor DR. In-game shotgun EMP against electronics expands threat to 18–20 and adds one damage die, and does not affect living targets. Flechette adds 2 damage against no or light armor. Against other armor it instead gives −1 attacks. Improved flamer fuel ignores 3 DR. AP needles ignore 2 Defense. EMP rockets add one damage die against electronics. AP rockets ignore 15 armor DR and have a 5-ft. splash radius. (PDF 67–68.)
-- **Game ammunition reliability.** Defects cause a misfire. Identify defective game rounds with Spot DC 25. Hot-loaded variants can add +1 or +2 damage and jam on natural 1 or 2. The +2 option has a 25% in-game failure effect specified in the source. Cold-loaded variants impose −1 or −2 damage per range increment and change listening DCs to 25 or 35. The −2 cold-loading paragraph ends at an unexplained 25% chance. (PDF 71.)
+- **Special ammunition effects.** Depleted uranium .50 ignores 7 armor DR. In-game shotgun EMP against electronics expands threat to 18–20 and adds one damage die, and does not affect living targets. Apply the [Core shotgun range rule](core-equipment-part-2.md#ranged-weapons) as usual for 12 ga. flechette. Also add 2 damage against unarmored or lightly armored targets, or take −1 on the attack roll against other armor. Improved flamer fuel ignores 3 DR. AP needles ignore 2 Defense. EMP rockets add one damage die against electronics. AP rockets ignore 15 armor DR and have a 5-ft. splash radius. (PDF 67–68.)
+- **Game ammunition reliability.** Defects cause a misfire. Identify defective game rounds with Spot DC 25. Hot-loaded variants can add +1 or +2 damage and jam on natural 1 or 2. The +2 variant also has a 25% chance to explode, dealing its damage to everyone within 5 feet of the firer instead of the target. Cold-loaded variants reduce damage by 1 or 2 per range increment. For the −1 variant, the Listen DC is 25 if the weapon has a silencer and the listener is outside visual range. For the −2 variant, the Listen DC is 35. (PDF 71–72.)
 - **Expanded Wattz capacity.** In this item’s game description, charge spent from the source gives twice as many charges to the rifle, and transferring back halves the charge, rounded down. The magazine type differs between prose and table. (PDF 59.)
 
 ### Table 5-1 · Conventional Handguns
@@ -64,7 +64,7 @@ Proficiency: Personal Firearms Proficiency.
 | S&W M29 | 2d8 | 20 | Bal | 30 | S | 6 cyl (.44) | Medium | 4 | 1300 |
 
 - Needler: applies an existing game poison effect as its payload.
-- SIG Sauer 14mm ignores 2 points of Defense and DR with the printed AP round.
+- SIG Sauer 14mm ignores 2 points of Defense and DR with the printed AP round. In 2277 use the handgun’s 2d8−1 damage (FALLOUT-21, PDF 62 and 69).
 - FALLOUT-19 uses Colt 6520 from PDF 55, correcting the printed table's 6250.
 
 ### Table 5-2 · Conventional Longarms
@@ -325,7 +325,7 @@ Source: PDF 69–70 (printed 22–23).
 | Rocket | EM | 1 | 2000 | 3 | 10d6 |
 | Small Energy Cell (1 cell) | — | 40 | 800 | 3 | Per weapon |
 
-- The 2mm EC damage expression is printed as 3d6/10+5. Resolve per weapon. 14mm damage conflicts with the handgun table. No generic precedence inferred.
+- The 2mm EC damage expression is printed as 3d6/10+5. Resolve per weapon. The 14mm AP round lists 2d10−1. For the SIG Sauer 14mm specifically, use the [handgun’s 2d8−1](#table-5-1--conventional-handguns) in 2277 (FALLOUT-21).
 
 ### Table 5-14 · Firearm Modification
 
@@ -359,7 +359,7 @@ Source: PDF 71 (printed 24).
 | Powder | Craft (chemical) | 25 | 1 | 20 cartridge/30 shotgun | 5 |
 | Wad | Craft (mechanical) | 10 | 1 | 50 wads | 5 |
 
-- The GM checks failure and defective game ammunition needs Spot DC 25 to identify. Caseless rounds are excluded. One paragraph repeats across PDF 71–72. The cut-off paragraph describing −2 damage cold-loaded rounds ends with an unresolved 25% chance.
+- The GM checks failure and defective game ammunition needs Spot DC 25 to identify. Caseless rounds are excluded. In 2277 the −2 cold-loaded variant has no additional 25% check (FALLOUT-22).
 
 ### Table 5-17 · Light Armor
 
@@ -439,7 +439,12 @@ Source: PDF 79 (printed 32).
 | Tank | 2 | 0 | 300 | -4 | -4 | 26(2) | 6 | 20 | 64 | G | full |
 | Vertibird | 2 | 9 | 5000 | -4 | -4 | 484(48) | 6 | 5 | 52 | G | three-quarters crew, nine-tenths passengers |
 
-- Cover values from the descriptions on PDF 78–79. Buggy prose says 45 mph, while table gives game top speed 80(8). Scouter table gives zero passengers while its prose allows a passenger instead of cargo.
+- **APC.** Occupants have full cover and can fire outside through ports on both sides. The APC has no mounted weapons of its own.
+- **Highwayman.** Its fusion engine runs on Micro Fusion Cells.
+- **Vertibird.** Two crew operate the aircraft. An additional Mr. Handy handles maintenance and loading.
+- Buggy prose says 45 mph, while table gives game top speed 80(8). Scouter table gives zero passengers while its prose allows a passenger instead of cargo.
+
+Source: *Fallout d20 Rules*, PDF pp. 78–79.
 
 ### Table 5-22 · Vehicle Weapons
 

@@ -199,7 +199,7 @@ Balance, Climb, Decipher Script, Disable Device, Drive, Gather Information, Hand
 
 | level | attack | fortitude | reflex | will | defense | reputation | features |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 0 | 2 | 2 | 0 | 1 | 2 | Track, sweep |
+| 1 | 0 | 2 | 2 | 0 | 1 | 2 | Track |
 | 2 | 1 | 3 | 3 | 0 | 2 | 2 | Trailblazing, sweep |
 | 3 | 2 | 3 | 3 | 1 | 2 | 2 | Endurance, bonus language |
 | 4 | 3 | 4 | 4 | 1 | 3 | 3 | Bonus feat |
@@ -210,7 +210,7 @@ Balance, Climb, Decipher Script, Disable Device, Drive, Gather Information, Hand
 | 9 | 6 | 6 | 6 | 3 | 6 | 4 | Bonus language |
 | 10 | 7 | 7 | 7 | 3 | 5 | 7 | Sidekick |
 
-The table prints Sweep at levels 1 and 2, Defense +6 at levels 8–9 and +5 at 10, and Reputation +4 at levels 7–9 and +7 at 10.
+The table prints Defense +6 at levels 8–9 and +5 at 10, and Reputation +4 at levels 7–9 and +7 at 10.
 
 ### Explorer Track
 
@@ -222,7 +222,7 @@ In poor weather or difficult terrain, Survival 15 reduces long-distance travel b
 
 ### Explorer Sweep
 
-At the start of an encounter, check terrain and objects of interest within 30 feet in front or to the sides with +4 circumstance Spot. Spot DC 10 finds obvious targets. Concealed targets use the result of their Hide check. The progression prints Sweep at both levels 1 and 2 without describing a second benefit.
+At the start of an encounter, check terrain and objects of interest within 30 feet in front or to the sides with +4 circumstance Spot. Spot DC 10 finds obvious targets. Concealed targets use the result of their Hide check. In *d20 Past* you gain Sweep at level 2 with Trailblazing. In 2277 you gain Sweep once at level 1 and Trailblazing at level 2 (PAST-01).
 
 ### Explorer Endurance
 
@@ -238,7 +238,7 @@ At levels 4 and 8 choose Aircraft Operation, Alertness, Animal Affinity, Cautiou
 
 ### Explorer Uncanny Dodge
 
-At level 5 retain Dexterity to Defense while flat-footed or attacked by a hidden foe except while immobilized. Existing Uncanny Dodge 1 instead upgrades to Uncanny Dodge 2.
+At level 5 you gain Uncanny Dodge 1 even without Evasion. Retain Dexterity to Defense while flat-footed or attacked by a hidden foe except while immobilized. Existing Uncanny Dodge 1 instead upgrades to Uncanny Dodge 2.
 
 ### Explorer Skill Mastery
 

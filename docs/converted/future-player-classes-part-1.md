@@ -214,7 +214,7 @@ A scout and investigator mapping uncharted places or learning about lost culture
 
 ### Table 1-9: The Explorer
 
-Source: PDF 25, printed 24.
+Source: PDF 25, printed 24. Campaign ruling FUTURE-94.
 
 | Level | Base attack | Fort | Ref | Will | Special | Defense | Reputation |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
@@ -235,7 +235,7 @@ Source: PDF 25, printed 24.
 
 **Survivalist (level 1).** Gain Guide and Track as bonus feats.
 
-**Resolve (level 2).** Add half Explorer class level rounded down as a morale bonus on saves against fear effects and Intimidate checks.
+**Resolve (level 2).** Add half Explorer class level rounded down as a morale bonus on saving throws to resist fear effects or another character’s Intimidate check. In 2277, apply the same bonus to the level check to resist Intimidate. For example, a 4th-level Explorer adds +2 to resist intimidation.
 
 **Skilled Searcher (level 2).** Add half Explorer class level rounded down to active Search for traps and secret doors.
 

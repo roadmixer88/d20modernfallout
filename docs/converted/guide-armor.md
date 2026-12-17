@@ -114,6 +114,6 @@ Source: *d20 Future Tech*, PDF page 27, printed page 26.
 
 **Psychoactive armor.** Handle the spheres for 3 rounds to attune them. When attacked, gain +8 dodge to Defense. The table lists +8 as equipment and points to the PL 9 Psitech description for the effect.
 
-**Blackhole singularity shield.** Prime the shield as a move action. Until your next turn, you can negate damage from an incoming weapon by winning an opposed attack roll. Recharge for 10 rounds after use. The shield’s nonproficient bonus (+6) exceeds its equipment bonus (+2) in Table 1-18.
+**Blackhole singularity shield.** Prime the shield as a move action. Until your next turn, you can negate damage from an incoming weapon by winning an opposed attack roll. Recharge for 10 rounds after use. Table 1-18 lists +2 equipment Defense and +6 when nonproficient. [FUTURE-01](guide-campaign.md#detailed-rules-and-adjudication-record) reverses these bonuses to +6 when proficient and +2 when nonproficient. The PL 9 shield is reference only in 2277.
 
 Source: *d20 Future Tech*, PDF pp. 27–29.

@@ -4,7 +4,7 @@ Source: *d20 Future*, physical PDF pages 201–210 (printed 200–209).
 
 ### Campaign use of mutations
 
-The GM decides which mutations exist, how they arise and when characters may acquire them. Players normally choose mutations with MP at creation or during play. The GM can use the random tables for other characters. Check the [campaign costs and corrections](guide-mutations.md#spend-mutation-points) before using a result in 2277.
+The GM decides which mutations exist, how they arise and when characters may acquire them. Players normally choose mutations with MP at creation or during play. The GM can use the random tables for other characters. *Future* (PDF pp. 203–204) allows the GM to introduce random mutations in special circumstances, including radiation exposure, but advises against forcing unwanted mutations on players. Check the [campaign costs and corrections](guide-mutations.md#spend-mutation-points) before using a result in 2277.
 
 ### Real-World Mutations
 
@@ -240,7 +240,7 @@ Major, 4 MP. Choose acid, cold, electricity, fire or sonic/concussion. Gain resi
 
 ### Enlarged Form
 
-Major, 6 MP. Physical body remains its size and reaches no farther. Treat as one size larger when advantageous for opposed-check size modifiers, for qualification for size-based special attacks, and wielding weapons intended for one size larger without penalty.
+Major, 6 MP. Grow to the maximum height for your size category (8 feet for Medium, 4 feet for Small). Your space and reach stay the same. When advantageous, count as one size larger for opposed checks with size modifiers and when determining whether attacks such as improved grab or swallow whole can affect you. You can wield weapons intended for creatures one size larger without penalty.
 
 ### Exoskeleton
 

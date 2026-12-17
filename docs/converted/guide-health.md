@@ -87,6 +87,8 @@ Source: *Even More Modern*, Core PDF pp. 395–396. *D20 Future*, PDF pp. 81–8
 
 ## Poison and disease
 
+**Check immunity first.** A creature is immune to its own natural poison. Nonliving creatures and creatures without a metabolism are immune to poison. Check the creature’s entry for additional immunities before rolling a save (Core p. 215).
+
 | Step | Poison | Disease |
 | --- | --- | --- |
 | On exposure | Fortitude against the poison DC. Failure causes the initial effect. | Fortitude against the disease DC. Failure starts incubation. |
@@ -128,11 +130,12 @@ In 2277, resolve differences [one chem at a time](#chem-variants-by-source). In 
 | Check | 2277 | Fallout d20 Rules | Drugs in the Wasteland |
 | --- | --- | --- | --- |
 | Reuse | Use the chem’s own interval | Every 24 hours | Every 24 hours or weekly by entry |
+| Withdrawal after a missed dose | Listed duration, otherwise until reuse or recovery | Begins immediately and lasts until the next dose | Until the next dose |
 | Resist when present, addicted / recovered | Will DC 25 / 20 | Will DC 30 / 25 | Will DC 25 / 20 |
 | Cold turkey | Five successful daily Fortitude DC 30 saves | Daily DC 30 for one week | Daily DC 30 for five days |
 | Buffout addiction | 20% | 25% | 20% |
 
-**Drugs in the Wasteland** lists medical care, Fixer and Addictol as alternatives to quitting cold turkey. Its general rule keeps withdrawal in effect until the next dose. In 2277, use the specific duration first.
+**Drugs in the Wasteland** lists medical care, Fixer and Addictol as alternatives to quitting cold turkey.
 
 **Recovery in 2277.** A failed save keeps progress. Reuse resets it. Before that day’s save, Treat Injury DC 20 lowers the Fortitude DC to 25 on success. For temporary relief or an immediate cure, see [Fixer and Addictol](drugs.md#new-and-completed-chem-entries).
 
@@ -140,7 +143,9 @@ Source: *Fallout d20 Rules*, PDF pp. 52–53. *Drugs in the Wasteland*, PDF pp. 
 
 ## Chem effects by dose
 
-Use the **2277** effects below with the [addiction procedure](#chem-addiction-and-withdrawal). Prices come from Fallout, in local currency. A missing price does not imply free access. Check [local stock](../fallout-ruleset.md#wasteland-chems-and-addiction-treatment) before buying. See [healing items](#healing-items) for powders, packs and stimpaks, or [additional chems](drugs.md#new-and-completed-chem-entries) for Fixer, Addictol, Med-X and combinations.
+**2277 timing.** For After Burner, Buffout, Jet, Mentats, Orange Mentats, Psycho and RadAway, apply withdrawal penalties only when an addicted user misses the [reuse deadline](#chem-addiction-and-withdrawal). For example, Jet’s benefits end after 5 hours without a crash. Its one-hour penalty starts only if an addicted user misses the 24-hour deadline. Mutie’s save and both Voodoo crashes occur when the dose wears off.
+
+Prices come from Fallout, in local currency. A missing price does not imply free access. Check [local stock](../fallout-ruleset.md#wasteland-chems-and-addiction-treatment) before buying. See [healing items](#healing-items) for powders, packs and stimpaks, or [additional chems](drugs.md#new-and-completed-chem-entries) for Fixer, Addictol, Med-X and combinations.
 
 | Chem | Price | Effect | Addiction / reuse | Withdrawal or delayed effect |
 | --- | ---: | --- | --- | --- |
@@ -160,6 +165,8 @@ Use the **2277** effects below with the [addiction procedure](#chem-addiction-an
 
 ### Chem variants by source
 
+**When penalties begin.** In *Fallout d20 Rules* (pp. 52–53), the penalties follow the dose even without addiction. After Burner wears off after 1 hour, Jet after about 5 hours, Psycho after 6 hours, and Buffout and standard Mentats after 24 hours. *Drugs in the Wasteland* (p. 1) lists these penalties under withdrawal, triggered when an addicted character misses the next dose.
+
 | Chem | Fallout d20 Rules | Drugs in the Wasteland |
 | --- | --- | --- |
 | Buffout | Calls Dexterity “Agility” | Uses Dexterity |
@@ -172,7 +179,7 @@ Use the **2277** effects below with the [addiction procedure](#chem-addiction-an
 | Voodoo | 30 minutes, +2 on all rolls, then −2 on all rolls during the hour-long crash | 1 hour, bonus and crash penalty apply to d20 rolls |
 | Voodoo Plus | No corresponding entry | No addiction or reuse values given. The campaign keeps the crash without an addiction roll. |
 
-Source: *Fallout d20 Rules*, PDF pp. 52–53. *Drugs in the Wasteland*, PDF pp. 1–2. FALLOUT-01, FALLOUT-02, FALLOUT-23, DRUGS-03, DRUGS-04 and [2277 repeat use](../fallout-ruleset.md#decisions-at-the-table).
+Source: *Fallout d20 Rules*, PDF pp. 52–53. *Drugs in the Wasteland*, PDF pp. 1–2. FALLOUT-01, FALLOUT-02, FALLOUT-23, FALLOUT-42, DRUGS-03, DRUGS-04 and [2277 repeat use](../fallout-ruleset.md#decisions-at-the-table).
 
 ## Field treatment and healing
 

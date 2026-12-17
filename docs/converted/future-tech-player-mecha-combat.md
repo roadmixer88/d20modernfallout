@@ -114,7 +114,7 @@ This optional variant gives a mecha its own base Strength, Dexterity, hit points
 
 **Hit points and Defense.** Add the bonus hit points from size and equipment to its base HP. Defense uses the base value, the mecha’s armor bonus, and the pilot’s Dexterity modifier and class Defense bonus.
 
-**Initiative and attacks.** For initiative, combine the Dexterity penalty based on the mecha’s base Dexterity score and the pilot’s initiative modifier. For attacks, use the mecha’s Strength and Dexterity modifiers, the pilot’s base attack bonus, and equipment modifiers. Apply the mecha’s targeting bonus to ranged attacks only.
+**Initiative and attacks.** For initiative, combine the Dexterity penalty based on the mecha’s base Dexterity score and the pilot’s initiative modifier. For attacks, combine the mecha’s relevant ability modifier, the pilot’s base attack bonus and equipment modifiers. For ranged attacks, *Future Tech* (PDF p. 67) adds the pilot’s Dexterity bonus separately, even though it already contributes to the mecha’s Dexterity score. Apply the mecha’s targeting bonus only to ranged attacks.
 
 **Saves.** Fortitude uses the mecha’s Strength bonus. Reflex and Will use the pilot’s saves, with the mecha’s Dexterity modifying Reflex.
 
