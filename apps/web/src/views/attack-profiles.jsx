@@ -2,6 +2,7 @@ import React from 'react'
 import { startingSpecies } from '../../../../packages/compendium/character-creation.js'
 import { getAbilityCheck } from '../../../../packages/rules/ability-check.js'
 import { conditionRows, d20ConditionRows } from '../../../../packages/rules/conditions.js'
+import { vehicleAdjustments } from '../../../../packages/rules/vehicle-speed.js'
 import { checkModifier, diceFormula } from '../../../../packages/rules/dice.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { combatStrengthCheck, meleeSmash } from '../../../../packages/rules/passive-combat.js'
@@ -50,12 +51,7 @@ export function attackCheck(character, species, activeArmor, type, recorded, rec
   if (type) targets.push(typeTarget('attack', type))
   if (attackId) targets.push(namedTarget('attack', attackId))
   const conditions = type === 'Grapple' ? grappleBonuses(character, targets) : d20ConditionRows(character, targets)
-  // Core PDF pp. 83, 157. Drive-By Attack exempts the attack roll.
-  const speed = character.combatChoices?.speed
-  if (['Street', 'Highway', 'All-out'].includes(speed)) {
-    const exempt = character.feats?.some(row => row.name === 'Drive-By Attack')
-    conditions.push(exempt ? ['Drive-By Attack', 0] : ['Vehicle speed', { Street: -1, Highway: -2, 'All-out': -4 }[speed]])
-  }
+  conditions.push(...vehicleAdjustments(character, true))
   if (type === 'Melee') {
     const { power, expertise } = meleeTrades(character, character.combatChoices)
     if (power) conditions.push(['Power Attack', -power])

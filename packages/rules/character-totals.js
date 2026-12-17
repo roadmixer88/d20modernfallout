@@ -55,8 +55,9 @@ export function savingThrow(character, name, { activeArmor, radiation = false, a
     if (hazard === 'radiation' && trait('Glowing One')) protection.push(['Glowing One', 2])
     if (['radiation', 'poison'].includes(hazard) && trait('Fast Metabolism')) protection.push(['Fast Metabolism', -4])
     if (['radiation', 'airborne'].includes(hazard) && activeArmor?.matchingHelmet && !activeArmor.fitting?.stripped) {
-      protection.push(['Matching helmet', 5])
+      protection.push(['Matching helmet', activeArmor.helmetBonus ?? 5])
     }
+    if (hazard === 'electrical' && activeArmor?.electricalBonus) protection.push(['Tesla Armor', activeArmor.electricalBonus])
     credits.push(...protection)
     rows.push(...withoutPassiveDuplicates(protection, rows))
   }

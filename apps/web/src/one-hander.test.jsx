@@ -2,7 +2,7 @@
 import React from 'react'
 import { expect, test } from 'vitest'
 import { STARTING_GEAR_ITEMS } from '../../../packages/compendium/starting-equipment.js'
-import { oneHanderModifier } from '../../../packages/rules/paired-attacks.js'
+import { handUse, oneHanderModifier } from '../../../packages/rules/paired-attacks.js'
 import { sampleCharacter } from './sample.js'
 import { CharacterSheet } from './pages/test-sheet.jsx'
 import { loadCharacter, saveCharacter } from './character-storage.js'
@@ -21,6 +21,22 @@ test.each([['browning-high-power', 1], ['m1-garand', -1]])('One Hander changes %
   expect(modified.attack.modifier).toBe(4 + bonus)
   expect(modified.attack.rows).toContainEqual(['One Hander', bonus])
   expect(modified.damageRoll).toEqual(base.damageRoll)
+})
+
+test.each(['pipe-rifle', 'sawed-off-shotgun'])('FALLOUT-54 forbids pairing %s in either hand', id => {
+  const attacks = [id, 'browning-high-power'].map(key => ({ ...STARTING_GEAR_ITEMS[key], id: key }))
+  expect(handUse(attacks[0], 'large')).toBe('two')
+  saveCharacter(localStorage, { ...actor, species: 'Human', inventory: [], attacks })
+  const root = render(<CharacterSheet />)
+  const panel = root.querySelector('.paired-attacks').closest('details')
+  const [primary, off] = panel.querySelectorAll('select')
+  expect(panel.querySelector('[aria-label^="Roll Primary"]').textContent).toContain('+3')
+  changeValue(off, 'browning-high-power')
+  expect(panel.textContent).toContain('require both hands')
+  expect(panel.querySelector('[aria-label^="Roll Primary"]')).toBeNull()
+  changeValue(primary, 'browning-high-power')
+  changeValue(off, id)
+  expect(panel.textContent).toContain('require both hands')
 })
 
 test('One Hander considers light and explicitly two-handed weapons, excluding natural and unarmed attacks', () => {

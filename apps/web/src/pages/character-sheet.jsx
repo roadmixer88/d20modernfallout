@@ -167,7 +167,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
           onSaveCondition: inventory.saveCustomCondition, onDismissCondition: inventory.dismissCondition,
           onAddictionEvent: inventory.handleAddiction, onUpdateTemporaryHp: inventory.updateTemporaryHp }
       case 'skills':
-        return { ...rolls, ...skills, situationalAbilities, skillsLocation: location,
+        return { ...rolls, ...skills, combatChoices, onCombatChange, situationalAbilities, skillsLocation: location,
           query, filter, onSearch: setQuery, onFilter: setFilter, onSaveSkillModifiers: saveSkillModifiers }
       case 'combat':
         return { ...rolls, ...combat, situationalAbilities, loadCatalog, latestRoll: history[0],

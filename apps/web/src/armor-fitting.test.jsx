@@ -55,6 +55,60 @@ test('resized and purpose-built powered armor remain distinct after reloading a 
   expect(active()).toBeNull()
 })
 
+test('Gear warns about a possible manual helmet duplicate and preserves the condition', async () => {
+  const manual = { id: 'old-bonus', kind: 'custom', name: 'Power Armor helmet',
+    effects: [{ op: 'add', target: 'save.radiation', value: 5 }] }
+  const sheet = await openGear({ ...mutant, species: 'Human', conditions: [manual] })
+  const row = sheet.querySelector('#gear-row-suit')
+  click(row.querySelector('input[type=checkbox]'))
+  expect(row.textContent).toContain('Possible duplicate helmet bonus from Power Armor helmet')
+  expect(loadCharacter(localStorage).conditions[0]).toMatchObject(manual)
+  await act(async () => changeValue(sheet.querySelector('#section'), 'overview'))
+  click(sheet.querySelector('[aria-label="Toggle Power Armor helmet"]'))
+  expect(sheet.querySelector('[aria-label="Roll Fortitude versus radiation"]').textContent).toContain('+9')
+  expect(loadCharacter(localStorage).conditions[0].active).toBe(false)
+})
+
+test.each([['Environmental Armor', 60, 10], ['Environmental Armor MkII', 90, 11]])(
+  '%s needs its helmet for separate avoidance and Fortitude rolls (Fallout p. 74)', async (name, chance, save) => {
+    const sheet = await openGear({ ...mutant, species: 'Human', inventory: [{ ...powered, name }],
+      armor: [], equipped: { armorId: 'suit', weaponIds: [] } })
+    const tab = name => act(async () => changeValue(sheet.querySelector('#section'), name))
+    const toggle = () => click(sheet.querySelector('#gear-row-suit input[type=checkbox]'))
+    const button = label => sheet.querySelector('[aria-label="Roll ' + label + '"]')
+    toggle()
+    const active = equipmentLoadout(loadCharacter(localStorage)).activeArmor
+    expect(active.avoidance).toBe(chance)
+    await tab('overview')
+    for (const target of ['radiation', 'airborne pathogens']) {
+      expect(button('Fortitude versus ' + target).textContent).toContain('+' + save)
+    }
+    expect(button('Fortitude versus poison')).toBeNull()
+    click(button('Avoid radiation or airborne pathogens ≤ ' + chance + '%'))
+    expect(sheet.querySelector('.roll-entry').textContent).toContain('1d100')
+    await tab('gear')
+    toggle()
+    await tab('overview')
+    expect(button('Fortitude versus radiation')).toBeNull()
+    expect(sheet.querySelector('[aria-label^="Roll Avoid radiation"]')).toBeNull()
+  })
+
+test('Tesla Armor gives +10 only on Fortitude against electrical damage while equipped', async () => {
+  const sheet = await openGear({ ...mutant, species: 'Human', inventory: [{ ...powered, name: 'Tesla Armor' }],
+    armor: [], equipped: { armorId: 'suit', weaponIds: [] } })
+  const tab = name => act(async () => changeValue(sheet.querySelector('#section'), name))
+  const electrical = () => sheet.querySelector('[aria-label="Roll Fortitude versus electrical damage"]')
+  await tab('overview')
+  expect(electrical().textContent).toContain('+14')
+  expect(sheet.querySelector('[aria-label="Roll Fortitude versus radiation"]')).toBeNull()
+  click(electrical())
+  expect(sheet.querySelector('.roll-entry').textContent).toContain('Tesla Armor+10')
+  await tab('gear')
+  click(sheet.querySelector('[aria-label="Unequip Tesla Armor"]'))
+  await tab('overview')
+  expect(electrical()).toBeNull()
+})
+
 test('matching helmets follow individual suits through Gear and Overview (Fallout pp. 73–75)', async () => {
   const other = { id: 'second', name: 'Advanced Power Armor MkII', quantity: 1 }
   const sheet = await openGear({ ...mutant, species: 'Human', inventory: [powered, other], feats: [] })

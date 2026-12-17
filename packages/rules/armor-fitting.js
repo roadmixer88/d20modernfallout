@@ -2,9 +2,14 @@
 // never a property of the shared equipment catalog or a legacy armor link.
 export const armorFits = ['resized', 'purpose-built']
 
-// Fallout Table 5-19, pp. 73–75 (FALLOUT-17). Other powered suits use their own rules.
-export function supportsPowerHelmet(profile) {
-  return profile?.category === 'powered' && profile.id?.startsWith('fallout.armor.')
+// Fallout Tables 5-18 and 5-19, pp. 74–75. Resolve the catalog ID before
+// the loadout replaces it with the individual inventory row ID.
+export function armorProtection(profile) {
+  if (profile?.id === 'fallout.armor.environmental-armor') return { helmetBonus: 6, avoidance: 60 }
+  if (profile?.id === 'fallout.armor.environmental-armor-mkii') return { helmetBonus: 7, avoidance: 90 }
+  if (profile?.id === 'fallout.armor.tesla-armor') return { electricalBonus: 10 }
+  if (profile?.category === 'powered' && profile.id?.startsWith('fallout.armor.')) return { helmetBonus: 5 }
+  return {}
 }
 
 export function armorFitting(species, profile, item) {

@@ -1,9 +1,10 @@
 import React, { useLayoutEffect, useRef } from 'react'
 import { skillAbilityChecks } from '../../../../packages/compendium/skills.js'
 import { SkillModifiers } from './skill-modifiers.jsx'
+import { VehicleSpeed } from './vehicle-speed.jsx'
 import { AbilityChecks, SkillRow, skillRows } from './skill-rows.jsx'
 
-export function Skills({ situationalAbilities, character, favoriteSkills = [], onToggleFavorite, query = '', filter = 'all', onSearch, onFilter, onSaveSkillModifiers, onRoll, skillsLocation, activeArmor }) {
+export function Skills({ situationalAbilities, character, combatChoices, onCombatChange, favoriteSkills = [], onToggleFavorite, query = '', filter = 'all', onSearch, onFilter, onSaveSkillModifiers, onRoll, skillsLocation, activeArmor }) {
   const heading = useRef(null)
   const searchInput = useRef(null)
   useLayoutEffect(() => {
@@ -12,7 +13,7 @@ export function Skills({ situationalAbilities, character, favoriteSkills = [], o
   }, [skillsLocation])
   const { class: classCap, crossClass } = character.rankCaps
   const search = query.trim().toLowerCase()
-  const matches = skillRows(character, activeArmor, search, filter, favoriteSkills)
+  const matches = skillRows({ ...character, combatChoices }, activeArmor, search, filter, favoriteSkills)
   const abilityChecks = filter === 'all'
     ? skillAbilityChecks(character).filter(check => check.name.toLowerCase().includes(search))
     : []
@@ -21,6 +22,7 @@ export function Skills({ situationalAbilities, character, favoriteSkills = [], o
     <section className="panel" aria-labelledby="section-heading">
       <h2 id="section-heading" tabIndex={-1} ref={heading}>Skills</h2>
       {situationalAbilities}
+      <VehicleSpeed choices={combatChoices} onChange={onCombatChange} />
       <div className="filters">
         <div>
           <label htmlFor="skill-search">Search skills</label>

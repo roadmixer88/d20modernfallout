@@ -85,7 +85,7 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
       const result = startTotalDefense(character)
       if (!result.error) {
         resolveRoll()
-        onCombatChange({ defense: combatChoices?.defense })
+        onCombatChange({ defense: combatChoices?.defense, speed: combatChoices?.speed })
       }
       return saveAbility(result)
     }
@@ -96,7 +96,7 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
         nearbyJinx,
         roll: recordRoll,
         choices: (ability, target) => activationChoices(target, target === character ? equipment : undefined, ability),
-        resolveCheck: (actor, check) => activationCheck(actor, check,
+        resolveCheck: (actor, check) => activationCheck(actor.id === character.id ? { ...actor, combatChoices } : actor, check,
           actor === character ? equipment.activeArmor : equipmentLoadout(actor, catalog.items).activeArmor),
       })
       : advanceAbilities(character, event, recordRoll)

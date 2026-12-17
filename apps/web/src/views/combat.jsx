@@ -33,7 +33,9 @@ function ActiveArmor({ activeArmor, profile }) {
   if (activeArmor.fitting?.stripped) {
     activeRows.push(['Strength bonus', 'None'], ['Environmental protection', 'None'])
   }
-  if (activeArmor.matchingHelmet) activeRows.push(['Matching helmet', '+5 Fortitude against radiation and airborne pathogens'])
+  if (activeArmor.matchingHelmet) activeRows.push(['Matching helmet', `+${activeArmor.helmetBonus ?? 5} Fortitude against radiation and airborne pathogens`])
+  if (activeArmor.avoidance) activeRows.push(['Exposure avoidance', activeArmor.avoidance + '% against radiation and airborne pathogens'])
+  if (activeArmor.electricalBonus) activeRows.push(['Electrical damage', '+' + activeArmor.electricalBonus + ' Fortitude'])
   if (dr != null) activeRows.push(['Damage reduction', dr])
   if (weightLb != null) activeRows.push(['Weight', `${weightLb} lb`])
   const overridden = new Set(activeRows.map(([label]) => label))

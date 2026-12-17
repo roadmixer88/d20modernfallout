@@ -1,3 +1,4 @@
+import { VehicleSpeed } from './vehicle-speed.jsx'
 import React from 'react'
 import { adjacentTarget, isLongarm, meleeTrades, objectSizes, improvisedAttack } from '../../../../packages/rules/attack-options.js'
 import { featCount } from '../../../../packages/rules/passives.js'
@@ -46,9 +47,7 @@ export function AttackOptions({ character, onCombatChange, attacks, species }) {
         onChange={e => set('adjacent', e.target.checked)} /> Adjacent target (−4 with longarms)</label>}
       {ranged && <label><input type="checkbox" checked={!!choices.intoMelee}
         onChange={e => set('intoMelee', e.target.checked)} /> Target in melee</label>}
-      <label>Vehicle speed for attacks<select value={choices.speed ?? ''} onChange={e => set('speed', e.target.value)}>
-        <option value="">No penalty</option><option>Street</option><option>Highway</option><option>All-out</option>
-      </select></label>
+      <VehicleSpeed choices={choices} onChange={onCombatChange} />
       {!!sizes.length && <label>Improvised attack<select value={sizes.includes(choices.size) ? choices.size : ''}
         onChange={e => onCombatChange({ ...choices, size: e.target.value, thrown, last: null })}>
         <option value="">Off</option>{sizes.map(size => <option key={size}>{size}</option>)}

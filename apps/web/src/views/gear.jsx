@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react'
 import { useCatalog } from '../catalog.js'
 import { combatActionBlock, isDefending } from '../../../../packages/rules/total-defense.js'
-import { supportsPowerHelmet } from '../../../../packages/rules/armor-fitting.js'
+import { armorProtection } from '../../../../packages/rules/armor-fitting.js'
 import { injuryStatus } from '../../../../packages/rules/injury-recovery.js'
 import { addictionChance, psychoticApplies, reducedChemHealing } from '../../../../packages/rules/chem-effects.js'
 import { Disclosure } from '../components/disclosure.jsx'
@@ -281,6 +281,10 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
       ? `${quantity} ${quantity === 1 ? 'dose' : 'doses'}`
       : `×${quantity}`
     const record = entry?.profile ?? catalogItems.get(item.catalogId)
+    const { helmetBonus, avoidance, electricalBonus } = armorProtection(entry?.profile)
+    const overlaps = helmetBonus && current.filter(c => c.kind === 'custom' && c.active !== false &&
+      c.name?.trim().toLowerCase() !== 'matching helmet' && c.effects?.some(effect =>
+        ['save.airborne', 'save.radiation', 'save.fortitude', 'save.all'].includes(effect.target) && effect.value === helmetBonus))
     const units = record?.packQuantity > 1 ? `${quantity} × ${record.packQuantity} pack` : stock
     const perItem = unitWeight(weight)
     const mass = perItem == null ? quantity > 0 && 'Weight missing'
@@ -314,14 +318,19 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
         )}
         {entry?.blocked && <p>{entry.blocked}</p>}
         {entry?.fitting && <ArmorFit entry={entry} onEdit={onEditInventory} onStatus={setEquipStatus} />}
-        {supportsPowerHelmet(entry?.profile) && !entry.fitting?.stripped && <div className="gear-form">
+        {electricalBonus && <p>While equipped, add +{electricalBonus} to Fortitude when taking electrical damage. Roll in Overview.</p>}
+        {helmetBonus && !entry.fitting?.stripped && <div className="gear-form">
           <label><input type="checkbox" checked={item.matchingHelmet === true}
             disabled={!onEditInventory || !quantity || !!entry.blocked || equipBlocked}
             onChange={event => {
               const result = onEditInventory(id, { matchingHelmet: event.target.checked })
               setEquipStatus(result.message || (result.ok ? 'Helmet status saved.' : 'Could not save helmet status.'))
             }} /> Wear matching helmet with {name}</label>
-          <small>While equipped, add +5 to Fortitude against radiation and airborne pathogens. Use the hazard saves in Overview.</small>
+          <small>While equipped, add +{helmetBonus} to Fortitude against radiation and airborne pathogens.
+            {avoidance ? ` Roll separately for a ${avoidance}% chance to avoid exposure.` : ''} Use the hazard rolls in Overview.</small>
+          {overlaps.length > 0
+            ? <p role="status">Possible duplicate helmet bonus from {overlaps.map(c => c.name).join(', ')}. Check Saved conditions in Overview and turn off any duplicate before rolling.</p>
+            : <small>Check Saved conditions in Overview for duplicate helmet bonuses before rolling.</small>}
           {quantity > 1 && <small>Track suits with different helmets on separate rows.</small>}
         </div>}
         {stockType && <p>Stock type: {stockTypes[stockType]}</p>}

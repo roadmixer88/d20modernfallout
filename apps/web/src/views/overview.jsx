@@ -28,6 +28,7 @@ function SavingThrow({ character, stat, onRoll, activeArmor }) {
     : stat
   const hazards = onRoll && name === 'Fortitude' ? [
     ['radiation', 'Radiation'], ['poison', 'Poison'], ['disease', 'Disease'], ['airborne', 'Airborne pathogens'],
+    ['electrical', 'Electrical damage'],
   ].flatMap(([against, label]) => {
     const save = savingThrow(character, name, { activeArmor, against })
     if (save.modifier === modifier && save.rows.length === rows.length) return []
@@ -36,6 +37,11 @@ function SavingThrow({ character, stat, onRoll, activeArmor }) {
       {label} {signedModifier(save.modifier)}
     </RollButton>]
   }) : []
+  if (onRoll && name === 'Fortitude' && activeArmor?.avoidance) {
+    const chance = activeArmor.avoidance
+    hazards.unshift(<RollButton key="avoid" onRoll={onRoll} dice="1d100" targets={['roll.exposure']}
+      label={`Avoid radiation or airborne pathogens ≤ ${chance}%`}>Avoid exposure ≤ {chance}%</RollButton>)
+  }
   return <OverviewRow stat={displayedStat}
     actions={onRoll && <RollButton onRoll={onRoll} label={name} targets={['save.all', 'save.' + name.toLowerCase()]} modifier={modifier} rows={rows} />}
     secondaryActions={hazards.length ? hazards : null} />
@@ -256,7 +262,7 @@ export function Overview({ combatChoices, onCombatChange, situationalAbilities, 
         <section className="panel quick-rolls" aria-labelledby="quick-rolls-heading">
           <h2 id="quick-rolls-heading">Quick Rolls</h2>
           <QuickAttacks combatChoices={combatChoices} onCombatChange={onCombatChange} character={character} equipment={equipment} onRoll={onRoll} onNavigate={onNavigate} />
-          <QuickSkills character={character} activeArmor={activeArmor} onRoll={onRoll}
+          <QuickSkills character={{ ...character, combatChoices }} activeArmor={activeArmor} onRoll={onRoll}
             favoriteSkills={favoriteSkills} onToggleFavorite={onToggleFavorite} onSearch={onPreviewSearch} />
         </section>
         {situationalAbilities}
@@ -289,7 +295,7 @@ export function Overview({ combatChoices, onCombatChange, situationalAbilities, 
         <div className="overview-rows">{saves.map(stat => (
           <SavingThrow key={stat[0]} character={character} stat={stat} onRoll={onRoll} activeArmor={activeArmor} />
         ))}</div>
-        {onRoll && <Weather key={character.id} {...{ character, activeArmor, onRoll }} />}
+        {onRoll && <Weather key={character.id} character={{ ...character, combatChoices }} activeArmor={activeArmor} onRoll={onRoll} />}
         <h3>Level checks</h3>
         <div className="overview-rows">
           <ResistIntimidation character={character} activeArmor={activeArmor} onRoll={onRoll} />

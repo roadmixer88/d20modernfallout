@@ -26,6 +26,7 @@ const sizes = ['fine', 'diminutive', 'tiny', 'small', 'medium', 'large', 'huge',
 // Core PDF pp. 99–100, 107–109, 137, 139. Legacy profiles can omit size.
 export function handUse(weapon, heroSize = 'medium') {
   if (weapon.id === 'unarmed') return 'light'
+  if (isLongarm(weapon)) return 'two'
   if (weapon.doubleWeapon || /^(chain|three-section staff)$/i.test(weapon.name)) return 'double'
   if (weapon.twoHanded || /^crossbow$/i.test(weapon.name)) return 'two'
   const size = weapon.size ?? weapon.details?.find(([label]) => label === 'Size')?.[1]
@@ -40,8 +41,6 @@ export function handUse(weapon, heroSize = 'medium') {
 export function oneHanderModifier(character, weapon, heroSize) {
   if (!character.specialAbilities?.some(trait => (trait.name ?? trait) === 'One Hander') ||
       weapon.id === 'unarmed' || weapon.id?.startsWith('natural-')) return 0
-  // Core pp. 99–100. In 2277, penalty-free longarm use requires both hands regardless of relative size.
-  if (isLongarm(weapon)) return -1
   const key = weapon.inventoryId ?? weapon.id
   const use = handUse(weapon, heroSize) ?? character.combatChoices?.pair?.['use-' + key]
   if (use === 'one' || use === 'light') return 1
@@ -97,6 +96,10 @@ function withExtraAttack(character, hands, armor) {
 }
 
 export function fullAttack(character, primary, off, armor) {
+  // FALLOUT-54 applies even when an imported hand choice says otherwise.
+  if (off && (isLongarm(primary.weapon) || isLongarm(off.weapon))) {
+    return { error: 'Longarms and shotguns require both hands. Use one as the primary weapon with no off-hand weapon.' }
+  }
   if (primary.options?.chooseHands || off?.options?.chooseHands) {
     return { error: 'Choose how you hold the weapon to apply One Hander.' }
   }

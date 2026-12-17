@@ -125,4 +125,6 @@ A second weapon grants an extra attack. Treat the second end of a double weapon 
 
 The final light-weapon benefit is a campaign addition. The general feat description and Table 5-3 describe the reduction differently. Use the table in 2277. The [Improved feat](core-feats-part-2.md#improved-two-weapon-fighting) still gives its second off-hand attack a separate −5. Unarmed strikes count as light.
 
+**Longarms and shotguns in 2277.** Use both hands regardless of weapon or wielder size. Even a Medium Pipe Rifle cannot be paired with a handgun. One Hander still imposes −1 on the attack (Core pp. 99–100, Fallout pp. 15, 63, FALLOUT-54).
+
 Source: *d20 Modern Core Rulebook*, PDF pp. 86 and 139, Table 5-3. Campaign decision CORE-21.

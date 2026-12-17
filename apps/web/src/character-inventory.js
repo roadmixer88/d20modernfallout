@@ -21,7 +21,8 @@ export function prepareInventoryRow(fields, existing) {
   }
   const helmet = Object.hasOwn(fields, 'matchingHelmet') ? fields.matchingHelmet : existing?.matchingHelmet
   delete row.matchingHelmet
-  if (helmet === true && row.quantity > 0 && !row.customEquipment && row.armorFit?.type !== 'resized' &&
+  const stripped = row.armorFit?.type === 'resized' && row.armorFit.category === 'powered'
+  if (helmet === true && row.quantity > 0 && !row.customEquipment && !stripped &&
       (!existing || row.name === existing.name)) row.matchingHelmet = true
   return result
 }

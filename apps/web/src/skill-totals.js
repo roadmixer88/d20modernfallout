@@ -1,3 +1,4 @@
+import { vehicleAdjustments } from '../../../packages/rules/vehicle-speed.js'
 import { skillCheck } from '../../../packages/rules/skill-check.js'
 import { skillCheckEffects, skillMastery } from '../../../packages/rules/class-effects.js'
 import { getAbilityCheck } from '../../../packages/rules/ability-check.js'
@@ -47,7 +48,7 @@ function skillBonuses(character, skill, livingTarget = false) {
 export function skillTotals(character, skill, activeArmor, armorRules = armorSkillRules(skill, activeArmor)) {
   const entries = character.skillModifiers?.[skill.id] ?? []
   const ability = getAbilityCheck(character, skill.ability, activeArmor)
-  const adjustments = [...ability.rows.slice(1), ...armorRules.modifiers]
+  const adjustments = [...ability.rows.slice(1), ...armorRules.modifiers, ...vehicleAdjustments(character)]
   const { bonuses, hasLivingSpot } = skillBonuses(character, skill)
   const manual = entries.filter(entry => entry.source !== 'Occupation competence bonus')
   const check = skillCheck(skill, manual, adjustments, bonuses)
