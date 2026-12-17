@@ -12,38 +12,27 @@ Wealth represents purchasing power. You can track a single bonus without account
 
 ## Gaining Experience and Levels
 
-The GM awards XP at the end of adventures for accomplishments such as overcoming opponents and completing adventures. Add those awards to the character’s running XP. Table 1-2 gives the thresholds.
+The GM awards XP at the end of adventures for accomplishments such as overcoming opponents and completing adventures. Add the award to your running total.
 
 ## Advancing a Level
 
-A character gains at most one level per award. If an award would grant two or more levels, advance once and cap XP at one below the threshold of the next level. In the example, a character at 5,000 XP gains 6,000, attains 4th level and ends at 9,999 XP.
+Compare your total with the [XP thresholds](guide-advancement.md#check-xp-and-level-benefits), applying the one-level limit for each award.
 
 ### Advancement checklist
 
-1. **Choose Class.** Advance an existing class or take the first level of another class.
-2. **Base Attack Bonus.** Update the character’s base attack bonus and recalculate melee and ranged attack bonuses.
-3. **Base Save Bonuses.** Update any affected base saves and recalculate the corresponding saving throw bonuses.
-4. **Class Features.** Apply features listed for the new class level, including new choices where applicable.
-5. **Defense Bonus.** Update the class contribution if it increased.
-6. **Reputation Bonus.** Update the class contribution if it increased.
-7. **Ability Score.** Raise one ability score by 1 at character levels 4, 8, 12, 16 and 20. If this raises the Constitution modifier by 1, add 1 HP for each previous character level before determining HP for the new level. The example raises Constitution from 11 to 12 at 4th level and adds 3 HP before the new Hit Die.
-8. **Hit Points.** Roll the class’s Hit Die and add the Constitution modifier. The increase is at least 1 HP.
-9. **Skill Points.** Use the skill points and class-skill list of the class advanced. One point buys 1 rank at the class-skill rate or ½ rank at the cross-class rate. The ordinary caps are character level + 3 and half that amount, respectively. Keep fractions. The purchase rate at this level depends on the class advanced.
-10. **Feats.** Gain a character-level feat at 3rd level and every third level thereafter through 18th level.
-11. **Action Points.** A basic class grants 5 + half the new character level, rounded down. Advanced classes use the advanced-class rules.
-12. **Check Wealth Bonus.** Make a Profession check to determine whether Wealth increases.
+Follow the [six level-up steps](guide-advancement.md#update-your-character-sheet). For example, raising Constitution from 11 to 12 at level 4 grants 3 HP for your earlier levels before you roll the new Hit Die.
 
 ## Multiclass Characters
 
-Character level is the total of all class levels and controls character-level feats and ability increases. Class level controls each class’s progression. Generally combine the benefits from all held classes.
+These examples show how to combine the entries on your class tables.
 
 ### Hit Points
 
-Add the new class Hit Die result and Constitution modifier to the prior HP each time a level is gained. The first character level uses its maximum die result. The example is Smart 4/Strong 2, with four d6 Hit Dice, two d8 Hit Dice and Constitution +1 applied to each total.
+A Smart 4/Strong 2 hero with Constitution +1 has four d6 and two d8 Hit Dice. Use the maximum for the very first die and add 1 HP for each of the six levels.
 
 ### Base Attack Bonus
 
-Sum the classes’ base attack bonuses before deriving additional attacks. In the example, Dedicated 6 (+4) and Strong 2 (+2) combine to +6 and qualify for a second attack at +1.
+Dedicated 6 (+4) and Strong 2 (+2) combine to +6 and qualify for a second attack at +1. A combined +12 gives three attacks at +12/+7/+2.
 
 | Combined base attack bonus | Additional attacks at |
 | ---: | --- |
@@ -71,19 +60,19 @@ Sum each contribution across the character’s classes. The book illustrates Tou
 
 ### Skills
 
-Use character level to calculate rank caps. A skill that is a class skill for any held class keeps the class-skill cap. The cost of buying ranks at a given advancement depends on the class just advanced. Skills that belong only to a different held class are bought at that advancement’s cross-class rate.
+A Smart 4/Strong 1 hero can hold 8 ranks in a Smart-only class skill. When taking that Strong level, buying a full rank in the skill costs 2 points.
 
 ### Class Features, Feats, and Ability Increases
 
-Retain class features earned from every class. Apply the global feat and ability increase schedules using total character level. Taking the first level of another class does not grant the two starting character feats again.
+A Smart 4/Strong 2 hero uses the level 6 row for [general benefits](guide-advancement.md#check-xp-and-level-benefits) and the Strong 2 row for the latest class feature.
 
 ### Adding a Second Class
 
-Choose a basic class or an advanced class for which the character qualifies. Gain that class’s 1st-level base attack, saves, class skills and features. Roll its Hit Die and use its ordinary per-level skill point formula. The first-character-level maximum Hit Die and ×4 skill points do not recur.
+Check [advanced class requirements](core-advanced-classes-part-1.md#qualifying-for-an-advanced-class) before counting any gains from your new level.
 
 ### Advancing a Level
 
-At each advancement, increase one held class by one level or enter a new class at first level. Use the chosen class’s new level for HP, attack, Defense, saves, class features and skill points. Spend the new skill points at the costs appropriate to that class.
+For a new class, add the first row. When returning to a class, replace its old contributions with those for the new class level.
 
 ### How Multiclassing Works
 

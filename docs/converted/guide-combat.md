@@ -4,7 +4,8 @@
 
 ## Resolve one attack
 
-1. **Choose the action.** A normal round allows a move and an attack, two moves or a full-round action, plus permitted free actions. Use a full attack for multiple attacks. Check threatened squares before making a ranged attack.
+1. **Choose the action.** Use a single attack to keep a move action available, or a full attack for multiple attacks. Check [actions that provoke](core-combat-actions.md#choosing-an-action) before making a ranged attack.
+
 2. **Roll to hit.** Roll 1d20 + base attack bonus + size modifier + Strength modifier for melee or Dexterity modifier for ranged attacks. Apply proficiency, position, range and firing mode modifiers. Ordinary nonproficiency costs −4.
 3. **Set Defense.** See [armor and protection](guide-armor.md) for equipment and Dexterity limits. Start at 10 and add Dexterity, class, equipment, size and other applicable modifiers. A touch attack ignores armor and equipment bonuses. Flat-footed characters keep class Defense. Losing a Dexterity bonus also removes dodge bonuses.
 4. **Compare.** Meeting Defense hits. A natural 1 misses and a natural 20 hits and threatens a critical, before exceptions. In 2277, Jinxed makes a natural 1 or 2 fail for the character and everyone within 30 feet, including on critical confirmations. Check concealment on a would-be hit.
@@ -30,7 +31,7 @@ Read each modifier from the correct side of the attack. A prone target is harder
 
 **2277 rulings.** Use the Core column for the prone, running and longarm conflicts. Standing from prone, kneeling or sitting costs a move action. The Core action table says none provoke, but the specific standing rule and the campaign make standing from prone provoke. Flexible allows standing and moving up to 10 feet as one move action, subject to normal speed and provocation.
 
-**Other attack modifiers.** Flanking with a threatening ally on the opposite side gives +2 melee. Higher ground gives +1 melee. Firing into melee normally costs −4. Check for intervening cover separately.
+**Other attack modifiers.** Higher ground gives +1 melee. Check [flanking](core-combat-part-3.md#flanking) in melee and the [penalty and exceptions for shooting into melee](core-combat-actions.md#unarmed-and-ranged-attacks) at range. Intervening cover applies separately.
 
 **Range.** Below one increment there is no range penalty. Subtract 2 for every full increment. Maximum range is ten increments for projectile weapons and five for thrown weapons. Far Shot multiplies the increment by 1.5 for firearms and archaic ranged weapons or by 2 for thrown weapons. Apply any weapon-specific damage falloff separately.
 
@@ -42,14 +43,14 @@ Source: *d20 Modern Core Rulebook*, PDF pp. 79–80, 96–101, 129–138 and 145
 
 Judge physical protection and visibility separately from the attacker’s position. The Fallout summary puts these values together, but Core, Fallout’s detailed tables and 2277 distinguish their effects. Read the first two bonuses using the degree of **cover**. Use the last column only for the degree of **concealment**.
 
-| Degree | Cover Defense | Cover Reflex | Concealment miss chance |
-| --- | ---: | ---: | ---: |
-| None | +0 | +0 | 0% |
-| One-quarter | +2 | +1 | 10% |
-| One-half | +4 | +2 | 20% |
-| Three-quarters | +7 | +3 | 30% |
-| Nine-tenths | +10 | +4 | 40% |
-| Total | Blocks direct attacks | — | Guess location, then 50% |
+| Degree | Cover example | Defense | Reflex | Concealment example | Miss chance |
+| --- | --- | ---: | ---: | --- | ---: |
+| None | Open ground | +0 | +0 | Clear view | 0% |
+| One-quarter | Behind a 3-foot wall | +2 | +1 | Light fog or foliage | 10% |
+| One-half | Corner, tree, open window or same-size creature | +4 | +2 | Shadows or dense fog at 5 feet | 20% |
+| Three-quarters | Peering around a corner or large tree | +7 | +3 | Dense foliage | 30% |
+| Nine-tenths | Arrow slit or slightly ajar door | +10 | +4 | Near-total darkness | 40% |
+| Total | Solid wall | Direct attacks blocked | — | Blindness, total darkness, smoke grenade or dense fog at 10 feet | Guess location, then 50% |
 
 Cover improves Reflex against area effects from the opposite side. At nine-tenths cover, a failed Reflex save gives half damage and success gives none. If posture improves cover, use the improved cover without counting that posture bonus again. A miss due solely to cover strikes the cover. For an intervening creature, use the [creature cover procedure](core-combat-part-3.md#cover).
 

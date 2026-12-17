@@ -24,32 +24,27 @@ The initiative order is Yoriko 19, Moondog 16, the opponents 14, Brandon 13 and 
 
 ## Character creation summary
 
-1. **Generate ability scores.** Obtain six scores using a Chapter One method.
-2. **Choose a class.** Select a starting class.
-3. **Assign ability scores.** Assign the six scores to Strength, Dexterity, Constitution, Intelligence, Wisdom and Charisma. Record the resulting modifiers.
-4. **Select a talent.** Choose an available first-level class talent.
-5. **Hit points.** Use the maximum of the initial class Hit Die plus the Constitution modifier. Apply other eligible adjustments such as Toughness. The Smart Hero example uses d6 and Constitution 12, giving 7 HP.
-6. **Defense.** Add 10, the class Defense bonus and the Dexterity modifier. Armor can provide an equipment bonus.
-7. **Speed and initiative.** The baseline human speed is 30 feet per move action. Initiative starts with the Dexterity modifier and incorporates specific adjustments such as Improved Initiative.
-8. **Base attack and Reputation.** Start from class progression. Specific feats, including Renown and Low Profile for Reputation, can modify the results.
-9. **Saving throws.** Add Constitution to the Fortitude base, Dexterity to the Reflex base and Wisdom to the Will base. Apply other relevant modifiers.
-10. **Melee and ranged attack.** Add Strength to base attack for ordinary melee attacks and Dexterity for ordinary ranged attacks. Apply specific feat and class modifiers.
+After [choosing a class](guide-characters.md#choose-a-class-and-calculate-starting-hp), use your ability modifiers and class bonuses to fill in your sheet. Apply any extra modifiers from size, gear, feats and other features.
 
-The Defense example on PDF page 13 uses a +2 class bonus for a Strong Hero and obtains Defense 13 with Dexterity 12. Table 1-3 gives a 1st-level Strong Hero +1 class Defense, which yields Defense 12 with the same Dexterity and no other modifiers. Use the class table for the first-level value.
+| Statistic | Calculation or example |
+| --- | --- |
+| Hit points | A Smart Hero with Constitution 12 starts with 6 + 1 = 7 HP. |
+| Defense | 10 + class Defense + Dexterity modifier + applicable equipment bonus. |
+| Speed and initiative | Humans normally move 30 feet per move action. Initiative uses Dexterity and bonuses such as Improved Initiative. |
+| Saving throws | Add Constitution to base Fortitude, Dexterity to base Reflex and Wisdom to base Will. |
+| Attacks | Add Strength to base attack for ordinary melee attacks and Dexterity for ordinary ranged attacks. |
+| Reputation | Adjust your class bonus for occupation and feats such as Renown or Low Profile. |
+
+**Strong Hero example.** With Dexterity 12, the introductory example gives Defense 13 using a class bonus of +2. Table 1-3 gives +1 at level 1. Use Defense 12 in 2277 before other adjustments.
 
 ## Action points, skills and equipment
 
-1. **Action points.** Start with 5.
-2. **Starting occupation.** Choose from those the GM makes available and record its class skills, skill bonuses, feats, Reputation and Wealth as applicable.
-3. **Skills.** The class and Intelligence modifier determine starting skill points. At character level 1, four points buy up to 4 class-skill ranks or 2 cross-class ranks. Add the ranks, ability modifier and other adjustments to determine the skill modifier. The worked example combines Climb 4 ranks and Strength modifier +2 for +6.
-4. **Feats.** Choose two starting feats. The summary also lists Simple Weapons Proficiency from the starting base class and any feat from the occupation.
-5. **Wealth and gear.** Start with the occupation bonus plus 2d4 and other applicable modifiers. Make Wealth checks to buy gear.
-6. **Finishing the character.** Record appearance, age, name, background and allegiances. Coordinate campaign details with the GM.
+To calculate a skill modifier, add whole ranks, the ability modifier and other adjustments. For example, 4 ranks in Climb and Strength +2 give +6. Use the [starting skill and equipment rules](guide-characters.md#spend-skill-points) and [action point rules](guide-advancement.md#gain-and-spend-action-points) for your remaining resources.
 
 ## Generating ability scores
 
-Ability modifiers affect applicable checks and other rolls. Choose a generation method allowed by the GM, generate six scores and assign them to the six abilities.
+Check the GM’s [allowed methods](guide-characters.md#generate-six-ability-scores) before rolling.
 
 ### Random Generation
 
-For each score, roll 4d6, drop the single lowest result and sum the other three. Repeat for six scores, then assign the results. Each generated score is between 3 and 18.
+Each Core roll gives a score from 3 to 18 before adjustments. See the [worked example](core-ability-foundations.md#ability-modifiers) for how to assign the results.

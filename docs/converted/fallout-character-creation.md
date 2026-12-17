@@ -14,33 +14,23 @@ Your background shapes how you survive and how settlements respond to you. Param
 
 ## Creating a character
 
-Choose from the six [basic classes](core-basic-class-tables.md) and apply your species and background benefits. Fallout adds traits, perks and [Barter](fallout-player-perks-classes.md#barter). Compare characters by effective level. A 1st-level Super Mutant matches a 3rd-level Human or Ghoul. A 1st-level Deathclaw matches a 2nd-level Super Mutant or a 4th-level Human or Ghoul.
-
-1. Confirm the campaign's player species and variant rules with the GM.
-2. Generate ability scores. The standard Fallout roll is 3d6.
-3. Choose one of the six basic classes and a playable species. Choose a background for a Human.
-4. Use the species or background's starting equipment. The player or GM chooses the specific permitted items.
-5. Record species, background and class features.
-6. Choose zero, one or two permitted traits.
-7. Choose starting feats. The usual starting number is two. Species or backgrounds can grant or alter these.
-8. Buy skills with class and Intelligence skill points, observing the first-level availability list.
-9. Calculate combat and skill statistics. The printed Fallout example gives a Strong Hero with Constitution 16 a starting total of 27 HP from maximum d8, modifier +3 and score 16. This differs from Core's first-level HP calculation.
-10. Choose the character's name and personal details.
+Follow the [character creation guide](guide-characters.md) and check available species and variants with your GM. At effective level 3, a 1st-level Super Mutant can join 3rd-level Humans and Ghouls.
 
 Most restrictions apply at character creation. You may gain access to an option later when you encounter the necessary equipment. Restrictions on feats that depend on Drive or Pilot still apply when starting at a higher level. Check your species and background for exceptions. See [Fallout equipment](fallout-player-equipment.md) for energy weapon proficiency and expanded Demolitions rules.
 
 ## Playable species
 
-| Species | Effective level adjustment | Ability adjustments | Size and other key traits |
-| --- | ---: | --- | --- |
-| Human | +0 | Background-dependent | Choose a Human background. |
-| Ghoul | +0 | Str −2, Dex −2, Int +2, Wis +2 | Medium, speed 30 ft., Toughness. Fortitude +10 against radiation and +5 against electrical damage. Unaffected by mild through moderate radiation. |
-| Super Mutant | +2 | Str +3, Dex −2, Con +2, Cha −2, variable Int | Large, space 10 × 10 ft., reach 10 ft. Attack and Defense −1, grapple +4, Hide −4 as size consequences. Fortitude +2 against radiation and poison. Feats every third level. |
-| Deathclaw | +3 | Str +4, Dex +3, Con +2, Int −3, Cha −3 | Large, speed 30 ft., space 10 × 10 ft., reach 10 ft. Attack and Defense −1, grapple +4, Hide −4 as size consequences. Natural Defense +3, Toughness, d10 Hit Die regardless of class, and +3 Fortitude against radiation. |
+Apply the [species adjustments](guide-characters.md#choose-your-species-and-starting-level) once. The following defenses and movement rules supplement those adjustments.
+
+| Species | Size and movement | Defenses and special rules |
+| --- | --- | --- |
+| Ghoul | Medium, speed 30 ft. | Fortitude +10 against radiation and +5 against electrical damage. Unaffected by mild through moderate radiation. |
+| Super Mutant | Large, space 10 × 10 ft., reach 10 ft. | Attack and Defense −1, grapple +4, Hide −4. Fortitude +2 against radiation and poison. Feats every third level. |
+| Deathclaw | Large, speed 30 ft., space 10 × 10 ft., reach 10 ft. | Attack and Defense −1, grapple +4, Hide −4. Natural Defense +3 and Fortitude +3 against radiation. |
 
 ### Deathclaw
 
-Deathclaws use their own language and are initially illiterate. They cannot use weapons, take occupations or begin with the listed technology and knowledge skills. Drive, Pilot, Profession, Research and Ride remain barred. Fire deals an additional 1d6 damage. They receive one extra starting feat and new feats every third level. The listed starting feat exclusions include proficiency, combat, technology and vehicle options. Educated and Studious are explicitly learnable later.
+Deathclaws speak their own language and begin illiterate. They fight with natural weapons and take an additional 1d6 damage from fire. Their extra starting feat is [Toughness in 2277](guide-characters.md#select-an-occupation-traits-and-feats). They gain new feats every third level. See [origin restrictions](#complete-starting-restrictions-by-origin) for barred choices and later training.
 
 **Fallout campaign starting equipment.** A Deathclaw starts with a carrying harness or sling, a water skin, and one week of suitable food. The package grants no manufactured weapon.
 
@@ -54,24 +44,13 @@ Deathclaws use their own language and are initially illiterate. They cannot use 
 
 ### Ghoul
 
-Playable Ghouls begin with worn clothes, one conventional firearm from the listed nonautomatic options, two reloads, water, a week of food and a utility knife. The general permission to choose any skill or feat conflicts with a specific ban on Knowledge (arcane lore).
-
-**Fallout campaign equipment.** Choose one eligible nonautomatic firearm directly from local trade or salvage, with two spare reloads. Use the [Vault Dweller weapon list](#vault-dweller) with local availability, including the Colt 6520 as selected PL 5 gear where stocked.
+**Fallout campaign equipment.** Choose one eligible nonautomatic firearm directly from local trade or salvage. Use the [Vault Dweller weapon list](#vault-dweller) with local availability, including the Colt 6520 as selected PL 5 gear where stocked. Take worn clothes, two spare reloads, water, a week of food and a utility knife.
 
 ### Super Mutant
 
-Super Mutants can use large or bigger ranged weapons and medium or bigger melee weapons. First-level Drive, Pilot and four vehicle feats are barred, with later use tied to a suitably large vehicle. Windfall stays barred. The barred occupations are Athlete, Celebrity, Creative, Dilettante and Student.
+Super Mutants can use Large or bigger ranged weapons and Medium or bigger melee weapons. Later access to driving and piloting depends on finding a suitably large vehicle. Use the [Intelligence roll](guide-characters.md#choose-your-species-and-starting-level) and [starting rifle comparison](guide-characters.md#issue-equipment-and-finish-the-sheet) for the 2277 rulings. Normal firearms proficiency rules apply.
 
-**Fallout campaign starting equipment.** Choose one PL 4 Large longarm: a Pipe Automatic Rifle sized for Super Mutants or a Bolt-Action Hunting Rifle with a three-round internal magazine. Add one reload for the chosen weapon, a canteen of water, one week of rations, and one stimpak. Use the normal firearms proficiency rules. [Campaign starting equipment](../design/fallout-starting-equipment.md#super-mutant-weapon-choices)
-
-| d100 | Intelligence change |
-| ---: | --- |
-| 1–10 | Replace the score with a 1d6 roll. |
-| 11–20 | Subtract 1d4. |
-| 20–85 | Subtract 2. |
-| 86–100 | Add 1d4. |
-
-The published ranges overlap at 20. The equipment lists also differ. PDF 13 gives a heavy weapon with three reloads, two canteens, food and current clothing. PDF 14 gives a heavy weapon or energy rifle with one reload, one canteen, one week of rations and a stim pack. Use the campaign package above for 2277. Robots are unavailable as a player species.
+Source: *Fallout d20 Rules*, PDF pp. 13–14. [Campaign starting equipment](../design/fallout-starting-equipment.md#super-mutant-weapon-choices)
 
 ## Human backgrounds
 

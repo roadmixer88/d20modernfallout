@@ -141,7 +141,7 @@ Level 8, 10. Merge with companion. Combine HP, become one size category larger t
 | 20–21 | — | 2 | 1 | 1 | 1 | 1 |
 | 22–23 | — | 2 | 2 | 1 | 1 | 1 |
 
-See the [Shaman spell list and new FX](past-player-pulp.md) from the appendix.
+See the [Shaman spell list and new FX](past-player-pulp.md#appendix--new-fx).
 
 ### Animal Companions
 
@@ -251,14 +251,7 @@ Level 10. Once per day for up to ten minutes, gain +5 enhancement to Strength, C
 
 ### Sorcerer — Charisma bonus spells
 
-| abilityScore | spell0 | spell1 | spell2 | spell3 | spell4 | spell5 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 12–13 | — | 1 | — | — | — | — |
-| 14–15 | — | 1 | 1 | — | — | — |
-| 16–17 | — | 1 | 1 | 1 | — | — |
-| 18–19 | — | 1 | 1 | 1 | 1 | — |
-| 20–21 | — | 2 | 1 | 1 | 1 | 1 |
-| 22–23 | — | 2 | 2 | 1 | 1 | 1 |
+Use the [bonus spells table](#shaman--wisdom-bonus-spells) with Charisma for a Sorcerer and Wisdom for a Shaman.
 
 ### Sorcerer — Spells known
 

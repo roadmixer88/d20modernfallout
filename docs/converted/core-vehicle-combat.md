@@ -26,21 +26,7 @@ Choose individual initiative or one initiative roll per vehicle using its initia
 
 At the start of the driver’s action, declare the speed category. It may remain unchanged or change by one category from last round. Stationary vehicles can begin at alley speed forward or in reverse. Most vehicles cannot exceed alley speed in reverse. Alley speed suits confined areas, street speed is up to about 35 mph, highway is about 35–80 mph, and all-out exceeds 80 mph.
 
-**Table 5-13: Vehicle Speeds and Modifiers**
-
-| speedCategory | characterMovementMin | characterMovementMax | characterTurnNumber | chaseMovementMin | chaseMovementMax | chaseTurnNumber | defenseModifier | checkRollModifier | rowFootnote |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Stationary | 0 | 0 | — | 0 | 0 | — | 0 | — | 3 |
-| Alley speed | 1 | 20 | 1 | 1 | 2 | 1 | 0 | 0 | — |
-| Street speed | 21 | 50 | 2 | 3 | 5 | 1 | 1 | -1 | — |
-| Highway speed | 51 | 150 | 4 | 6 | 15 | 2 | 2 | -2 | — |
-| All-out | 151 | — | 8 | 16 | — | 2 | 4 | -4 | — |
-
-1. Movement is the number of squares the vehicle can move at that speed. All-out is 151+ at character scale or 16+ at chase scale.
-
-2. Turn number is the number of squares the vehicle must move at that speed before turning.
-
-3. A stationary vehicle cannot move or maneuver.
+Use [Table 5-13](guide-vehicles.md#run-a-round-of-pursuit) for movement, turn numbers and speed modifiers. Stationary vehicles cannot move or maneuver. The all-out band has no upper limit beyond the vehicle’s top speed.
 
 ## Chase scale and movement
 
@@ -52,11 +38,11 @@ The same four arcs apply at chase scale. Use the chase-scale diagram (PDF page 1
 
 ### Moving and the Effects of Speed
 
-Use a number of squares within the category and at or below the vehicle’s top speed. Vehicles cannot double move, run, or otherwise extend movement except by changing speed category. Count diagonals like character movement, with every second diagonal costing two squares. Move in the facing direction or opposite if reversing. At street speed or faster, apply the Defense bonus and apply the check/roll penalty to onboard skills and attacks, including Drive.
+Move along the facing direction or opposite if reversing. Every second diagonal costs two squares. Vehicles cannot double move or run. Apply the [speed modifiers](guide-vehicles.md#run-a-round-of-pursuit) to Defense and all onboard attacks and skill checks, including Drive. Add the listed Maneuver modifier on relevant Drive or Pilot checks.
 
 ### Driving a Vehicle
 
-Driving is one move action. Simple maneuvers during movement are free actions, consume movement as specified, have no skill check, and can be repeated. A stunt requires a Drive check. The driver can perform one stunt as part of moving and can also use the attack action for a second stunt.
+Driving is one move action. Simple maneuvers are repeatable free actions with movement costs and no check. Stunts require a Drive check. See [driver options](#driver-options) for timing and limits.
 
 ## Turns and obstacles
 
@@ -126,30 +112,11 @@ Drive DC 15 to use the 45-degree maneuver after moving at least half of the turn
 
 Move straight for the turn number before attempting a gap. If remaining movement is insufficient, finish at the start of the next turn. Use the gap-width DC plus the speed-category modifier. Failure causes a collision with the gap or its far side. Treat depth 1–3 feet as a Medium-size object, 4–10 feet as Huge, and 11 or more feet as Colossal. The shallow far side may be avoidable as a hazard. Deep gaps may have walls too steep to leave. Water halves ground collision damage, but deep water or a soft bottom can immobilize the vehicle.
 
-**Jump gap width**
-
-| minimumFeet | maximumFeet | example | dc |
-| --- | --- | --- | --- |
-| 1 | 3 | Ditch | 15 |
-| 4 | 8 | Culvert | 20 |
-| 8 | 15 | Creek or small ravine | 25 |
-| 16 | 25 | Narrow road or small pond | 35 |
-| 26 | 40 | Wide road or small river | 45 |
-
-The source prints 8 feet in both the culvert and creek bands. No rule resolves that boundary in this table.
-
-**Jump speed modifier**
-
-| speedCategory | dcModifier |
-| --- | --- |
-| Alley | 10 |
-| Street | 5 |
-| Highway | 0 |
-| All-out | -5 |
+Use the [gap widths and speed adjustments](guide-vehicles.md#jump-a-gap) for the Drive DC, including the 2277 ruling for an eight-foot jump.
 
 ### Sideswipe
 
-At character scale, travel side by side in the same direction and spend one square. At chase scale, be in the same square and travel in the same direction, with no movement cost. Roll Drive DC 15 plus relative size and speed modifiers. Both vehicles take collision damage at ×¼, whether the check succeeds or fails. The target driver may roll Reflex DC 15 to halve damage to both. Only on a successful sideswipe does the target driver need Drive DC 15 to retain control at the start of their next action. A target one category smaller and two categories different in speed yields +1 DC.
+At character scale, travel side by side in the same direction and spend one square. At chase scale, be in the same square and travel in the same direction, with no movement cost. Roll Drive DC 15 with the modifiers below. Even on failure, apply the sideswipe multiplier in Table 5-15 to both vehicles. The target driver may roll Reflex DC 15 to halve damage to both. Only on a successful sideswipe does the target driver need Drive DC 15 to retain control at the start of their next action. A target one category smaller and two categories different in speed yields +1 DC.
 
 **Sideswipe DC modifiers**
 
@@ -205,16 +172,7 @@ Choose damage dice by highest speed and the number of dice by smallest object or
 
 ### Damage to Vehicle Occupants
 
-Base occupant damage is a percentage of collision damage to the vehicle, according to their cover. Each occupant rolls Reflex DC 15 for half damage.
-
-**Cover and occupant collision damage**
-
-| cover | vehicleDamageMultiplier |
-| --- | --- |
-| None | 1 |
-| One-quarter | 0.5 |
-| One-half | 0.25 |
-| Three-quarters or more | 0 |
+Multiply vehicle collision damage by each occupant’s [cover share](guide-vehicles.md#fire-from-a-vehicle-or-target-an-occupant). Each occupant rolls Reflex DC 15 to halve their own damage.
 
 ## Losing control and evasion
 
@@ -314,7 +272,7 @@ Attacks against a vehicle use its Defense adjusted by speed. Attacks against a s
 
 ### Damaging Vehicles and Repairing Damage
 
-Subtract hardness from damage. A vehicle at 0 HP is disabled and ceases functioning. If moving, it loses a speed category each round until stopped and can attempt only the simple 45-degree turn. Destruction occurs when the vehicle has lost twice its full normal HP, equivalent to current HP at negative maximum. A destroyed vehicle cannot be repaired. Treat vehicles as objects against energy attacks. A disabling hit dealing at least half maximum HP triggers an explosion after 1d6 rounds, dealing 10d6 inside (Reflex DC 20 half) and half that damage within 30 feet outside (Reflex DC 15 half). Each hour of repair uses a suitable facility and a mechanical tool kit. Without the kit, apply −4. Repair DC 20 restores 2d6 HP on success. Repeat until repaired.
+Subtract hardness from damage. A vehicle at 0 HP is disabled and ceases functioning. If moving, it loses a speed category each round until stopped and can attempt only the simple 45-degree turn. Destruction occurs when the vehicle has lost twice its full normal HP, equivalent to current HP at negative maximum. A destroyed vehicle cannot be repaired. Treat vehicles as objects against energy attacks. A disabling hit dealing at least half maximum HP triggers an explosion after 1d6 rounds, dealing 10d6 inside (Reflex DC 20 half) and half that damage within 30 feet outside (Reflex DC 15 half). For a repairable vehicle, choose [hourly repairs or paid service](guide-vehicles.md#disable-and-repair-a-vehicle).
 
 ### Taking out the Tires
 
@@ -326,4 +284,4 @@ Typical windows have hardness 3 and 2 HP. Damage counts toward vehicle HP. Speed
 
 ## Source notes
 
-The jump table assigns an eight-foot gap to two rows. Ask the GM which DC applies. All-out speed bands have no upper limit in the table. The stationary check modifier is unspecified.
+Core leaves the stationary check modifier unspecified. The [2277 jump ruling](guide-vehicles.md#jump-a-gap) resolves the overlapping distance bands.

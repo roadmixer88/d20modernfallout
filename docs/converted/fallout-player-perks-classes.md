@@ -103,19 +103,7 @@ Later tiers require the preceding talent. Hellfire and Brimstone requires member
 
 ## Barter
 
-Barter uses Charisma. Oppose the merchant’s Barter check while offering goods or money roughly equal to the desired goods. The check takes 20 minutes, allows retries, and cannot take 10 or 20. Apply the check difference to the trade value in favor of the winner. The worked example uses a 400-point price and a five-point margin, giving 360 when the hero wins and 440 when the merchant wins. The hero can decline the trade.
-
-| minimum | maximum | favorablePercent |
-| --- | --- | --- |
-| 1 | 9 | 10 |
-| 10 | 19 | 15 |
-| 20 | 29 | 20 |
-| 30 | 39 | 25 |
-| 40 | — | 30 |
-
-**Trade Units (TU).** The GM can value trade goods in TU using local prices. Use the Fallout Barter check above by default for a negotiated TU exchange and apply its percentage adjustment to the TU price. For example, winning by 5 on a trade priced at 40 TU lowers the price to 36 TU. Community Support grants expressed in TU represent goods of that value.
-
-Resolve each trade with one procedure. For an abstract exchange, the GM can use [opposed Wealth](future-player-campaigns.md#the-wasteland-barter). If using the [Apocalypse barter variant](apocalypse-player-ruins-trade.md#bartering), its merchant-attitude multipliers are an alternative procedure. See [Trade Units, starting gear, and Wealth](apocalypse-player-ruins-trade.md#trade-units-starting-gear-and-wealth) for valuation benchmarks and the broader optional economy.
+[Barter and Trade Units](guide-trade.md#barter-and-trade-units)
 
 ## Prestige classes
 

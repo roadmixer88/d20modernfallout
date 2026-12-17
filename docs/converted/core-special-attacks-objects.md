@@ -8,7 +8,7 @@ Source: PDF page 149.
 
 **Aid Another.** Make an attack roll against Defense 10 as an attack action when in position to help an ally in melee. On success choose a +2 circumstance bonus for the ally’s attack or Defense against that opponent on the ally’s next turn.
 
-**Firearms** distinguishes single shots, feat-dependent extra damage, and attacks of opportunity. Personal Firearms Proficiency removes the ordinary −4 nonproficiency penalty. The adjacent longarm penalty is −4. **Autofire** uses a 10-foot square with effective Defense 10, a −4 attack penalty without Advanced Firearms Proficiency, and a DC 15 Reflex save for each creature in the area on a successful attack. It expends 10 rounds. Burst Fire is a distinct feat against an individual target.
+**Firearms.** Personal Firearms Proficiency removes the ordinary −4 nonproficiency penalty. Advanced Firearms Proficiency addresses the separate autofire penalty. Use the [firing mode table](guide-combat.md#burst-fire-autofire-and-suppression) for the target, ammunition cost and save.
 
 A thrown explosive targets a five-foot square. Within one increment use the diagram’s 1d4 corner roll without an attack check. Beyond that range, roll against Defense 10 without a nonproficiency penalty.
 

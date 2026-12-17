@@ -30,7 +30,7 @@ As an attack action, a mecha at least two size categories larger makes a normal 
 
 ### Table 6-1 — Mecha Stomping Damage
 
-Printed lookup table.
+Add the Strength bonus adjustment described above to the base damage for the attacking mecha.
 
 | Mecha size | Stomping damage |
 | --- | --- |
@@ -49,7 +49,7 @@ Target an area from orbit or the atmosphere. The squares have Defense 10 and ran
 
 ### Table 6-2 — Orbital Bombardment Squares Targeted
 
-Printed lookup table.
+Use the ship’s size to determine the area affected by the strike.
 
 | Starship size | Targeted squares | Secondary squares (missile/explosive) |
 | --- | --- | --- |
@@ -61,7 +61,15 @@ Printed lookup table.
 
 ### Characters and mecha in a chase
 
-Convert a character’s normal speed or running speed to chase movement using Core Table 5-13. Running prevents ordinary attacks while moving. Use the character’s initiative, Defense, HP and size, with no hardness, Maneuver modifier or provided cover. Use Dexterity for stunt checks and appropriate Balance or Tumble in place of Drive or Pilot. The top speed is four times base land speed. Mecha use their own initiative, Dexterity modifier as Maneuver rating, four times applicable base movement as top speed, their own Defense and superstructure hardness, pilot HP plus mecha bonus HP, and the operator’s Drive or Pilot for maneuvers.
+Convert a character’s normal speed or running speed using the [chase movement table](guide-vehicles.md#run-a-round-of-pursuit). Running prevents ordinary attacks while moving.
+
+| Statistic | Character | Mecha |
+| --- | --- | --- |
+| Top speed | Four times base land speed | Four times applicable base movement |
+| Initiative and Defense | Character’s own | Mecha’s own |
+| Durability | Character HP and size, no hardness or provided cover | Pilot HP plus mecha bonus HP, superstructure hardness |
+| Maneuver | No modifier | Dexterity modifier |
+| Stunts | Dexterity or appropriate Balance or Tumble checks | Operator’s Drive or Pilot |
 
 ### Forced Boarding — vehicle
 

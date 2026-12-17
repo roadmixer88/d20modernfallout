@@ -26,4 +26,4 @@ Roll when the outcome is uncertain and matters to the story. Roll a d20 and add 
 
 ## Creating a hero
 
-Choose your abilities, class, skills, feats and starting occupation. Track hit points during play and earn XP to advance in level. Follow the [character creation steps](core-introduction-reviewed.md) to get started.
+[Create a character](guide-characters.md), then see how the heroes [play through their first encounter](core-introduction-reviewed.md#the-first-game-session). Track HP during play and [level up](guide-advancement.md) when your XP reaches the next threshold.

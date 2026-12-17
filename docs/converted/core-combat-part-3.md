@@ -10,16 +10,7 @@ Source: PDF page 139.
 
 ### Attacking with Two Weapons
 
-The second weapon grants an extra attack. Primary-hand attacks normally take −6 and the off hand −10. A light off-hand weapon reduces both penalties by 2. Unarmed strikes count as light. The Two-Weapon Fighting feat reduces the primary penalty by 2 and the off-hand penalty by 6. Treat the extra attack from a double weapon as having a light off-hand weapon.
-
-**Table 5-3: Two-Weapon Fighting Penalties**
-
-| circumstance | primaryHand | offHand |
-| --- | --- | --- |
-| Normal penalties | -6 | -10 |
-| Light off-hand weapon | -4 | -8 |
-| Two-Weapon Fighting feat | -4 | -4 |
-| Light off-hand weapon and feat | -2 | -2 |
+The second weapon grants an extra attack. For a double weapon, treat the extra attack as coming from a light off-hand weapon. Light weapons reduce both ordinary penalties by 2. Two-Weapon Fighting reduces the ordinary primary penalty by 2 and off-hand penalty by 6. The [combined penalty table](guide-combat.md#two-weapon-attacks) already includes these reductions.
 
 ### Run
 
@@ -160,86 +151,40 @@ A threatening ally directly opposite the attacker gives +2 to melee attack rolls
 
 ### Combat Modifiers
 
-The GM applies situational modifiers from the attacker to attack rolls and modifiers from the defender to Defense.
+Use the [posture and range table](guide-combat.md#position-range-and-movement) for sitting, kneeling, prone, running and higher ground. Apply the following conditions to the defender unless stated otherwise.
 
-**Table 5-4: Defense Modifiers**
+**Core Tables 5-4 and 5-5**
 
-| circumstance | melee | ranged | meleeFootnote | rangedFootnote |
-| --- | --- | --- | --- | --- |
-| Sitting or kneeling | -2 | 2 | — | 1 |
-| Prone | -4 | 4 | — | 1 |
-| Stunned or cowering | -2 | -2 | 2 | 2 |
-| Climbing | -2 | -2 | 2 | 2 |
-| Flat-footed | 0 | 0 | 2 | 2 |
-| Running | 0 | 2 | 2 | 2 |
-| Grappling, attacker not grappling | 0 | 0 | 2 | 3 |
-| Pinned | -4 | 0 | 4 | 4 |
-| Helpless | 0 | 0 | 2 | 2 |
-| Has cover | — | — | — | — |
-| Concealed or invisible | — | — | — | — |
+| Situation | Melee Defense | Ranged Defense | Additional effect |
+| --- | ---: | ---: | --- |
+| Stunned, cowering or climbing | −2 | −2 | Lose Dexterity bonus |
+| Flat-footed | +0 | +0 | Lose Dexterity bonus |
+| Grappling against an outside attacker | +0 | +0 | Lose Dexterity bonus. Randomize which grappler a ranged attack strikes. |
+| Pinned | −4 | +0 | Treat Dexterity as 0 (−5) |
+| Helpless | +0 | +0 | Lose Dexterity bonus. Use the specific helpless rules below. |
+| Attacker invisible | — | — | Defender loses Dexterity bonus and attacker gains +2 on melee and ranged attacks. |
 
-1. May improve the Defense bonus from cover instead.
-
-2. Defender loses any Dexterity bonus to Defense.
-
-3. Randomly determine which grappling combatant is struck. That combatant loses any Dexterity bonus to Defense.
-
-4. Treat Dexterity as 0 (−5 modifier).
-
-The last two rows refer to the Cover and Concealment rules. The printed table places the examples paralyzed, sleeping or bound beneath concealed or invisible. The specific Helpless Defenders text treats those states as helpless.
-
-**Table 5-5: Attack Roll Modifiers**
-
-| circumstance | melee | ranged | rowFootnote | meleeFootnote | rangedFootnote |
-| --- | --- | --- | --- | --- | --- |
-| Flanking | 2 | — | 1 | — | — |
-| Higher ground | 1 | 0 | — | — | — |
-| Prone | -4 | — | — | — | 2 |
-| Invisible | 2 | 2 | — | 3 | 3 |
-
-1. An ally on the opposite side must threaten the defender.
-
-2. Some ranged weapons cannot be used while prone.
-
-3. Defender loses their Dexterity bonus to Defense.
+Paralyzed, sleeping and bound targets count as helpless even though Table 5-4 groups those examples with concealment.
 
 ### Cover
 
-The GM judges cover based on protection, not literal body-area proportions. A wall covering the lower half might give one-quarter cover, while covering one side can give half. Cover may apply both ways in melee. If kneeling or another posture improves the degree of cover, do not stack its bonus on that improved cover. Reflex cover bonuses apply to area effects from the opposite side. An attack missing solely due to cover strikes the cover. If cover is a creature, the creature takes damage if the roll exceeds its Defense. If its Dexterity or dodge bonus prevents that hit, the original target is struck. The covering creature can forgo those bonuses to protect the target.
+If an intervening creature provides cover, a miss due solely to cover hits that creature when the attack roll exceeds its Defense. If its Dexterity or dodge bonus prevents that hit, the original target is struck. The covering creature can forgo those bonuses to protect the target.
 
 ## Cover
 
 Source: PDF page 146.
 
-**Table 5-6: Cover**
-
-| degree | example | defenseBonus | reflexBonus | footnote |
-| --- | --- | --- | --- | --- |
-| One-quarter | Behind a 3-foot wall | 2 | 1 | — |
-| One-half | Corner, tree, open window or same-size creature | 4 | 2 | — |
-| Three-quarters | Peering around a corner or large tree | 7 | 3 | — |
-| Nine-tenths | Arrow slit or slightly ajar door | 10 | 4 | 1 |
-| Total | Other side of a solid wall | — | — | — |
-
-1. Half damage on a failed Reflex save and no damage on a success.
+Judge cover by how well the obstacle protects the target. A wall covering the lower half might give one-quarter cover, while covering one side can give half. Cover may apply both ways in melee. Use the [combined cover and concealment table](guide-combat.md#cover-and-concealment).
 
 ### Concealment
 
-Concealment interferes with accuracy without physically blocking attacks. Judge it from the attacker’s viewpoint. Darkvision negates ordinary darkness. Low-light vision handles moderate darkness and treats near-total darkness as half concealment. A hit checks against the percentile miss chance. The rolls may come in either order. Multiple sources use the highest chance, without adding them. Total concealment requires guessing target location.
+Darkvision negates ordinary darkness. Low-light vision handles moderate darkness and treats near-total darkness as half concealment. The attack and percentile rolls can be made in either order.
 
 ## Concealment and firing into melee
 
 Source: PDF page 147.
 
-**Table 5-7: Concealment**
-
-| degree | example | missChancePercent | guessLocation |
-| --- | --- | --- | --- |
-| One-quarter | Light fog or foliage | 10 | False |
-| One-half | Shadows or dense fog at 5 feet | 20 | False |
-| Three-quarters | Dense foliage | 30 | False |
-| Nine-tenths | Near-total darkness | 40 | False |
-| Total | Blinded attacker, total darkness, smoke grenade or dense fog at 10 feet | 50 | True |
+Resolve [visibility and miss chance](guide-combat.md#cover-and-concealment) separately from the [risk of firing into melee](core-combat-actions.md#unarmed-and-ranged-attacks).
 
 ### Helpless Defenders and Regular Attacks
 

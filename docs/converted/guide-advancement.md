@@ -12,7 +12,7 @@ When your hero earns XP, check the next threshold before choosing a class. Keep 
 
 **Core and 2277.** Gain at most one level per award. If an award would grant two or more, advance once and stop 1 XP short of the following threshold. For example, 5,000 XP plus 6,000 XP gives level 4 and 9,999 XP.
 
-Use **effective level** for the XP row in 2277. Use **character level** for everything in the other columns. With no adjustment the rows coincide.
+Use **effective level** for the XP row in 2277. Use **character level** for everything in the other columns. With no adjustment the rows coincide. Your class skill cap equals character level + 3, and your cross-class cap is half that amount. Each ability increase adds 1 permanently to one score of your choice.
 
 | Level reached | Total XP | Class / cross-class rank cap | General benefit |
 | ---: | ---: | ---: | --- |
@@ -43,10 +43,10 @@ Source: *d20 Modern Core Rulebook*, PDF pp. 19 and 40–42. *Fallout d20 Rules*,
 
 ## Update your character sheet
 
-Use [Core advancement](core-advancement-multiclass.md) for the general procedure and [campaign progression](../fallout-ruleset.md#experience-level-advancement-and-multiclassing) for adjusted levels.
+For a worked example see [Brandon’s second class](core-advancement-multiclass.md#how-multiclassing-works). The [campaign progression rules](../fallout-ruleset.md#experience-level-advancement-and-multiclassing) cover mixed-level groups.
 
 1. **Choose one class.** Increase a held class by one or enter a new class at level 1. Meet entry requirements before using any benefits of the new level. Check [campaign access](../fallout-ruleset.md#advanced-and-prestige-classes), including membership and other prerequisites.
-2. **Update combat totals.** Replace the old row of the chosen class with its new row. Add each class’s current base attack, saves, Defense and Reputation to the corresponding totals. Derive extra attacks from the combined base attack bonus. Dedicated 6 (+4) and Strong 2 (+2) yield +6/+1 on a full attack.
+2. **Update combat totals.** Replace the old row of the chosen class with its new row. Add each class’s current base attack, saves, Defense and Reputation to the corresponding totals. Derive extra attacks from the combined base attack bonus. Recalculate your melee and ranged attack bonuses and saving throws. Use the [full attack table](core-advancement-multiclass.md#base-attack-bonus) for additional attacks.
 3. **Take class features.** Keep features from other classes. Use the new class level to select talents and class bonus feats. Check the general benefits table separately.
 4. **Apply any ability increase, then gain HP.** If Constitution’s modifier rises by 1, add 1 HP for each prior character level. Roll the applicable Hit Die and add the new Constitution modifier, gaining at least 1 HP. Deathclaws use d10. Taking another class for the first time does not repeat maximum starting HP.
 5. **Buy ranks.** Use the skill point base of the class you just advanced plus Intelligence modifier, minimum 1. Only the first character level gets ×4. A skill on any held class list keeps the higher cap. The class you just advanced sets the price. Each point buys 1 class rank or ½ cross-class rank. Keep fractions and respect permanent background restrictions.
@@ -68,7 +68,7 @@ Source: *d20 Modern Core Rulebook*, PDF pp. 19–32 and 77–90. *Fallout d20 Ru
 
 ## Gain and spend action points
 
-Keep unused [action points](core-character-resources.md). Add the base award for the class just advanced plus half your **new character level**, rounded down. Apply specific class exceptions.
+Keep unused action points. Add the base award for the class just advanced plus half your **new character level**, rounded down. Apply specific class exceptions.
 
 | Class advanced | Base | At character level 5 | At character level 6 |
 | --- | ---: | ---: | ---: |

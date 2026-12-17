@@ -511,7 +511,7 @@ Source: PDF page 90.
 
 **Prerequisites.** Proficient with weapon, base attack bonus +1.
 
-With proficiency in the selected weapon and base attack bonus +1, gain +1 on attacks with it. Unarmed strikes and grapple are eligible. Repeat for different weapons. See the approved pilot for its modeled rule.
+With proficiency in the selected weapon and base attack bonus +1, gain +1 on attacks with it. Unarmed strikes and grapple are eligible. Repeat for different weapons.
 
 ## Whirlwind Attack
 

@@ -5,23 +5,23 @@ function chapter(id, title, names) {
 
 export const chapters = [
   chapter('introduction', 'Getting started', `
-    ../fallout-ruleset core-introduction-basics core-pdf-page-010 core-introduction-reviewed
+    guide-campaign ../fallout-ruleset core-introduction-basics core-pdf-page-010 core-introduction-reviewed
     future-player-opening future-tech-player-opening future-player-progress-levels`),
   chapter('characters', 'Characters', `
     guide-characters guide-advancement core-character-generation fallout-character-creation fallout-character-sheet-reference
     core-ability-foundations core-vital-statistics core-occupations future-starting-occupations-reviewed
     core-character-resources core-advancement-multiclass core-player-friends-and-foes future-player-xenobiology`),
   chapter('classes', 'Classes', `
-    core-basic-class-tables core-class-rules-strong ../rules-pilot core-basic-class-features
+    guide-classes core-basic-class-tables core-class-rules-strong ../rules-pilot core-basic-class-features
     core-advanced-classes-part-1 core-advanced-classes-part-2 core-advanced-classes-part-3 core-techie
     core-advanced-classes-part-4 future-player-classes-part-1 future-player-classes-part-2
     apocalypse-player-characters past-player-options past-player-age-options past-player-shadow-options past-player-pulp`),
   chapter('skills', 'Skills', `
     guide-skills core-skill-table core-skills-part-1 core-skills-part-2 core-skills-part-3 core-player-web-enhancement-craft`),
   chapter('feats', 'Feats & perks', `
-    core-feats-part-1 core-feats-part-2 fallout-player-traits fallout-player-perks-classes d20-future-pdf-page-016`),
+    guide-feats core-feats-part-1 core-feats-part-2 fallout-player-traits fallout-player-perks-classes d20-future-pdf-page-016`),
   chapter('equipment', 'Equipment', `
-    guide-trade guide-armor core-equipment-purchasing core-equipment-part-2 core-equipment-part-3 core-equipment-descriptions
+    guide-trade guide-equipment guide-weapons guide-armor core-equipment-purchasing core-equipment-part-2 core-equipment-part-3 core-equipment-descriptions
     core-general-equipment core-web-equipment fallout-player-equipment fallout-armor-vehicle-rules
     past-armor past-player-equipment-travel future-tech-armor apocalypse-player-equipment-travel`),
   chapter('combat', 'Combat', `
@@ -36,7 +36,7 @@ export const chapters = [
     apocalypse-player-campaign-foundations apocalypse-player-atomic-sunrise apocalypse-player-plague-world
     future-player-campaigns core-player-campaign-options`),
   chapter('powers', 'Powers & magic', `
-    guide-mutations core-player-fx-procedures core-player-fx-class-lists core-player-fx-spells-part-1
+    guide-mutations guide-magic core-player-fx-procedures core-player-fx-class-lists core-player-fx-spells-part-1
     core-player-fx-spells-middle core-player-fx-spells-later core-player-fx-powers core-player-fx-items
     core-player-web-enhancement-spells`),
   chapter('technology', 'Future technology', `

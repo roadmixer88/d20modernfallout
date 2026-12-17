@@ -8,30 +8,30 @@ Prewar ruins and scavenger caches still hold mass-produced stimpaks and radiatio
 
 ## Addiction and recovery
 
-Once addicted, a character must take the chem weekly or every 24 hours, as specified for that chem. Missing a dose causes withdrawal until the next dose.
-
-Recovery options include medical attention, quitting cold turkey, Addictol and Fixer. Quitting cold turkey requires a DC 30 Fortitude save each day for five days. In the presence of the chem, an addicted character must make a DC 25 Will save to resist trying to take it immediately. After recovery, the Will save DC is 20.
+Check the [addiction chance and reuse deadline](guide-health.md#chem-effects-by-dose) for the chem taken. If the character is already addicted or recovered, use the [Will save and recovery schedule](guide-health.md#chem-addiction-and-withdrawal) for your campaign.
 
 ## Chem effects and withdrawal
 
-| Drug | Description | Intake | Effect | Withdrawal | Addiction chance | Reuse compulsion |
-| --- | --- | --- | --- | --- | --- | --- |
-| After Burner | This Gum was an attempt in the 21st century to package crystal meth for the "younger generations." It combines the feeling of bugs crawling under your skin with the spicy taste of cinnamon. | Gum | +1 STR,DEX 1 HR | -1 STR,DEX 1 HR | 30% | 24 hours |
-| Buffout | Steroids for the 21st century, increasing the muscles ability to function. True to stereotypes this includes mental limitations while used and with excess use, body acne, and violent mood swings. | Pill | +2 STR, DEX. +3 CON 24 HR | -2 STR, DEX -3 CON 48 HR | 20% | 1 WEEK |
-| Healing Powder | Home remedy refined with science | Powder | 1d8 HP | -1 to Attacks and Skill Checks for 1 HR | -- | -- |
-| Jet | Invented originally before the war, this cheap to make drug now is a favorite of the waste land. Made of Brahmin dung fumes and a makeshift atomizer these are good money | Inhaler | +1 STR,DEX +10 movement 5 HR | -1 STR,DEX -10 movement 1 HR | 90% | 24 hours |
-| Mentats | Popular with prewar students, even though originally invented in the early 20th for soldiers | Pill | +2 INT +1 CHA +2 Spot,Listen,Search 24 HR | -2 INT 12 HR awake or 8 HR of sleep | 20 | 1 WEEK |
-| Orange Mentats |  | Pill | +2 WIS +2 INT +1 CHA +2 Spot,Listen,Search 24 HR | -2 WIS -2 INT 12 HR awake or 8 HR of sleep | 40 | 1 WEEK |
-| Mutie | Invented by Vault-Tec to mimic the effects of failed FEV experiments. Rare and dangerous to use | Injector | +4 STR, CON -4 CHA, INT 12 HR | DC 15 Fort Save or take 2d6 bleeding damage | -- | -- |
-| Psycho | A horrifying concoction of chemicals, this mimics steroids and meth all shoved up your ass at once | Injector or suppository | +3 STR, DEX 5/* DR -3 INT 6HR | -3 STR,DEX 12 HR awake or 8 HR of sleep | 30% | 24 hours |
-| Radaway | From Gentech, #1 radiation treatment for the war of the future! | Injector | Removes all radiation damage, but not mutations | -2 all rolls for 2d6 hours, - 5 on Rad Fort Saves if addicted | 10% | 24 hours |
-| RAD-X | Sold by the truckload to a panicked populous, these pills are cumulative | Pill | +2 Fort Save vs Radiation (up to +10) | -- | -- | -- |
-| Stimpack | These wonder drug injectors were built for the military first, but leading up to the big war they became generally usable | Micro- injector | 1d8+1 HP | Thirst 10 minutes | -- | -- |
-| Super Stimpack | The larger more powerful military version of the stimpack, still instant injection | Injector | 2d8+2 HP | Lose 1d4-1 HP after 1 HR | -- | -- |
-| Trama Pack | Civilian answer to the Super Stimpack | Bandage Pack and Injector combo | 3d8+3 HP | Lose 2d4-1 HP after 1 HR | -- | -- |
-| Ultra Stimpack | Experimental savior injector for the military | Bandage Pack and Injector combo | Full Heal | In 1d6 hours, DC 15 Fort, lose healed HP on fail, half on save. | -- | -- |
-| Voodoo | A wild concoction of animal parts, fats, chemicals and plant extractions (It'll expand your mind, dude!) | Thick Drink | +2 DEX, +2 to all d20 rolls, 1d8 Temp HP 1 HR | Loss of all temp HP, -2 DEX, -2 d20 rolls 1 HR | -- | -- |
-| Voodoo Plus | A wild concoction of animal parts, fats, chemicals and plant extractions (It'll expand your mind, dude!) | Pastey drink | +3 Dex, +2 to all d20, 2d8 temp HP 30 min | Loss of all temp HP, -3 DEX, -2 d20 rolls 1 HR |  |  |
+Use [chem effects by dose](guide-health.md#chem-effects-by-dose) and [healing items](guide-health.md#healing-items) to resolve benefits, penalties and delayed effects. Identify the formulation by its form and appearance.
+
+| Chem | Form | Background |
+| --- | --- | --- |
+| After Burner | Gum | A 21st-century stimulant marketed to younger consumers. Cinnamon flavor accompanies a crawling sensation. |
+| Buffout | Pill | A performance steroid associated with mental impairment, acne and violent mood swings. |
+| Healing Powder | Powder | A refined home remedy. |
+| Jet | Inhaler | An inexpensive prewar stimulant traded widely in the wasteland. Improvised atomizers and Brahmin waste give it a distinctive reputation. |
+| Mentats | Pill | Developed for soldiers in the early 20th century and later popular among prewar students. |
+| Orange Mentats | Pill | A Mentats variant. |
+| Mutie | Injector | A rare and dangerous Vault-Tec imitation of failed FEV experiments. |
+| Psycho | Injector or suppository | A chem that mimics the effects of steroids and stimulants. |
+| RadAway | Injector | Gentech’s wartime radiation treatment. |
+| Rad-X | Pill | Sold in bulk to a frightened prewar public. |
+| Stimpak | Micro-injector | A military design that entered civilian use before the war. |
+| Super Stimpack | Injector | A larger, more powerful military injector. |
+| Trauma Pack | Bandage pack and injector | The civilian counterpart to the Super Stimpack. |
+| Ultra Stimpack | Bandage pack and injector | An experimental military treatment. |
+| Voodoo | Thick drink | A mixture of animal parts, fats, chemicals and plant extracts. |
+| Voodoo Plus | Paste-like drink | A thicker formulation of Voodoo. |
 
 ## Crafting chems
 
@@ -64,12 +64,7 @@ There are many crafting ingredients in the wastelands, from hubflowers to steel 
 
 ## Source ambiguities and campaign rulings
 
-- The recovery schedule, Will DCs and selected drug effects differ from the Fallout supplement. [Existing comparison](fallout-rules-conflicts.md)
-- Mentats and Orange Mentats omit percent signs. Voodoo Plus has blank addiction and reuse cells. The campaign rolls addiction once per eligible dose.
-- The campaign follows fixed withdrawal durations where listed. Nonaddictive aftereffects use their own triggers.
-- **2277 recovery (DRUGS-02).** A failed daily save preserves progress. Only reuse resets it. Treat Injury DC 20 lowers that day’s Fortitude DC to 25 on success. Fixer suppresses withdrawal penalties for 24 hours while time continues to pass. Addictol ends one addiction and its withdrawal. See [the comparison of withdrawal rules](guide-health.md#chem-addiction-and-withdrawal).
-- Psycho prints DR 5/* with no asterisk definition. Page 2 gives RAD-X’s per-dose bonus and cap without a duration.
-- Page 3 gives required Lab or Kit setup separately from the tool penalty. Ten ranks explicitly remove the penalty when using neither tool.
+For different addiction rates, ability bonuses and durations, compare [specific formulations](guide-health.md#chem-variants-by-source). For a treatment that restores HP, check the [amount healed and delayed HP loss](guide-health.md#healing-items) together.
 
 ## Fallout chem expansion
 
@@ -91,7 +86,7 @@ A combination consumes its parent doses and applies the finished entry's effects
 
 ### Addiction and withdrawal
 
-Roll addiction once per dose for chems with a listed chance. Track each named drug, including combinations, separately. The dose that causes addiction starts the reuse clock. A dose of the same drug resets it. Missing the reuse deadline triggers withdrawal for the listed duration. If no duration is listed, it lasts until reuse or recovery. Resolve nonaddictive crashes and delayed effects separately.
+Track a combination under its own name even when it shares a family with its ingredients. Use the finished chem’s interval for [withdrawal and recovery](guide-health.md#chem-addiction-and-withdrawal).
 
 ### New and completed chem entries
 

@@ -8,6 +8,8 @@ The main procedures below use the **2277 campaign**. Where books disagree, the c
 
 **If an attack gives an exposure degree**, go straight to [radiation sickness](#radiation-sickness). Otherwise, determine the degree from time and intensity.
 
+A [breached reactor](future-tech-player-starship-design.md#core-containment) counts as a moderately radioactive source even when the surrounding area is safe. Track exposure time between encounters and record any damage still due when combat ends.
+
 1. Decide whether the hero spent time in an irradiated **area** or near a radioactive **source**. A mildly radioactive object can cause more harm than a lightly irradiated area.
 2. Add the time exposed within 24 hours. Use the shortest duration that covers the total. Four visits of three rounds each make 12 rounds, so use 10 minutes.
 3. Read the exposure degree below. For qualifying **total cover**, reduce it one step per full 10 points of hardness. Step down from severe to high, moderate, low, mild, then none. At none, skip the save.
@@ -25,11 +27,11 @@ The main procedures below use the **2277 campaign**. Where books disagree, the c
 
 **Example.** Twelve rounds near a highly radioactive source give high exposure. Total cover with hardness 19 reduces that to moderate. The hero rolls Fortitude against DC 18.
 
-Source: *Even More Modern*, d20 Modern Core Rulebook PDF pp. 395–396, Radiation Exposure. *Fallout d20 Rules*, PDF pp. 46–47, Table 4-5. *D20 Future*, PDF pp. 81–82, Table 4-1. *d20 Apocalypse*, PDF pp. 14–15. Campaign rulings FUTURE-56 and APOCALYPSE-01.
+Source: *Even More Modern*, d20 Modern Core Rulebook PDF pp. 395–396 (enhancement pp. 8–9), Radiation Exposure. *Fallout d20 Rules*, PDF pp. 46–47, Table 4-5. *D20 Future*, PDF pp. 81–82, Table 4-1. *d20 Apocalypse*, PDF pp. 14–15. Campaign rulings FUTURE-56 and APOCALYPSE-01.
 
 ### Where the radiation tables differ
 
-[Core](core-player-web-enhancement-radiation.md) and [Fallout](fallout-player-combat.md#radiation) agree on every shared entry. In 2277, use those values and add the moderate source row and incubation times from [Future](future-player-environments.md#radiation-sickness).
+Core and Fallout agree on every shared entry. In 2277, use those values and add the moderate source row and incubation times from Future. Both “lightly radioactive” in Future and “mildly radioactive” in Core refer to the first source row. Future labels its times as minimums, but its worked example rounds up just as Core does.
 
 | Exposure | Core and Fallout | Future |
 | --- | --- | --- |
@@ -44,7 +46,7 @@ Source: *Even More Modern*, d20 Modern Core Rulebook PDF pp. 395–396, Radiatio
 
 See [creature attacks](fallout-bestiary-player-effects.md) for the other effects of a hit and [protective equipment](guide-armor.md#pick-protection-for-the-threat) for suit effects.
 
-For residual radiation from an original blast, use [Apocalypse](apocalypse-player-campaign-foundations.md) to choose an **area intensity**. A dash means no irradiation from this table. The GM can assign other local hazards.
+For residual radiation from an original blast, use the [campaign era](apocalypse-player-campaign-foundations.md#postapocalypse-eras) to choose an **area intensity**. A dash means no irradiation from this table. The GM can assign other local hazards.
 
 | Zone | Aftermath | Generation 0 | Dark Ages | New World |
 | --- | --- | --- | --- | --- |
@@ -67,7 +69,7 @@ Source: *d20 Apocalypse*, PDF pp. 14–15, Table 1-2 and Flash Radiation Exposur
 
 ## Radiation sickness
 
-Roll Fortitude when exposed. On failure, apply the listed Constitution damage after incubation. Then use the [daily disease saves](#poison-and-disease) rolling the listed damage on each failure. Damage cannot fall below zero. Further exposure only worsens existing sickness if the new degree is higher.
+Roll Fortitude when exposed. On failure, apply the listed Constitution damage after incubation. Then use the [daily disease saves](#poison-and-disease) rolling the listed damage on each failure. Damage cannot fall below zero. Even a failed save can result in zero damage at mild, low or moderate exposure. Fallout marks the minimum for mild and low, Future for all three. Further exposure only worsens existing sickness if the new degree is higher.
 
 | Degree | Fortitude DC | Incubation | Constitution damage |
 | --- | ---: | --- | --- |
@@ -77,9 +79,9 @@ Roll Fortitude when exposed. On failure, apply the listed Constitution damage af
 | High | 21 | 2d6 hours | 1d6 |
 | Severe | 24 | 1d6 hours | 2d6 |
 
-**Protection in 2277.** A powered suit with its matching helmet gives +5 on Fortitude saves against radiation and airborne pathogens. Each Rad-X dose adds +2 against radiation for one hour. Track each expiration separately and cap the Rad-X bonus at +10. A level 4 Glowing One’s Ignore Radiation protects against severe radiation damage too. Continue tracking exposure and buildup. The [prestige class](fallout-player-perks-classes.md) and the [trait](fallout-player-traits.md) have different effects.
+**Protection in 2277.** A powered suit with its matching helmet gives +5 on Fortitude saves against radiation and airborne pathogens. For temporary protection, see [Rad-X](#chem-effects-by-dose). A level 4 Glowing One’s Ignore Radiation protects against severe radiation damage too. Continue tracking exposure and buildup. The [prestige class](fallout-player-perks-classes.md#glowing-one) and the [trait](fallout-player-traits.md) have different effects.
 
-**Treatment.** Treat Injury works as for disease. The books describe Radaway differently. *Fallout d20 Rules* gives about an hour of administration and leaves the amount treated unspecified. *Drugs in the Wasteland* removes all radiation damage and leaves mutations intact.
+**Treatment.** Treat Injury works as for disease. For an existing injury, see [RadAway](#chem-effects-by-dose). Future also allows [advanced treatment](future-player-environments.md#treating-radiation-sickness) where available.
 
 Source: *Even More Modern*, Core PDF pp. 395–396. *D20 Future*, PDF pp. 81–82, Table 4-2 and Treating Radiation Sickness. *Fallout d20 Rules*, PDF pp. 30, 46–47, 52–53 and 73–75. *Drugs in the Wasteland*, PDF p. 2. Campaign rulings FALLOUT-17, FALLOUT-23 and FALLOUT-29.
 
@@ -124,11 +126,47 @@ Source: *d20 Modern Core Rulebook*, PDF p. 216, Table 7-11. *d20 Apocalypse*, PD
 | Cold turkey | Five successful daily Fortitude DC 30 saves | Daily DC 30 for one week | Daily DC 30 for five days |
 | Buffout addiction | 20% | 25% | 20% |
 
-**Recovery in 2277.** A failed save keeps progress. Reuse resets it. Before that day’s save, Treat Injury DC 20 lowers the Fortitude DC to 25 on success. Fixer suppresses withdrawal penalties for 24 hours while time continues to pass. Addictol immediately ends one chosen addiction and its withdrawal.
+**Drugs in the Wasteland** lists medical care, Fixer and Addictol as alternatives to quitting cold turkey. Its general rule keeps withdrawal in effect until the next dose. In 2277, use the specific duration first.
 
-**Other differences.** Standard Mentats grants +1 to Charisma-related skills in Fallout and +1 Charisma in *Drugs*. In 2277 it gives a +2 enhancement bonus to Charisma. Roll 20% addiction for Mentats and 40% for Orange Mentats. See the [chem profiles](drugs.md) for individual intervals and [drug comparison](fallout-rules-conflicts.md) for Mutie and Voodoo variants.
+**Recovery in 2277.** A failed save keeps progress. Reuse resets it. Before that day’s save, Treat Injury DC 20 lowers the Fortitude DC to 25 on success. Fixer suppresses withdrawal penalties for 24 hours without pausing withdrawal or altering addiction or recovery progress. Addictol immediately ends one chosen addiction and its withdrawal.
 
-Source: *Fallout d20 Rules*, PDF pp. 52–53. *Drugs in the Wasteland*, PDF pp. 1–2. Campaign rulings FALLOUT-01, FALLOUT-02 and DRUGS-02.
+Source: *Fallout d20 Rules*, PDF pp. 52–53. *Drugs in the Wasteland*, PDF pp. 1–2. Campaign rulings FALLOUT-01, FALLOUT-02 and DRUGS-01 through DRUGS-04.
+
+## Chem effects by dose
+
+Use the **2277** effects below with the [addiction procedure](#chem-addiction-and-withdrawal). Prices come from Fallout, in local currency. A missing price does not imply free access. Check [local stock](../fallout-ruleset.md#wasteland-chems-and-addiction-treatment) before buying. See [healing items](#healing-items) for powders, packs and stimpaks, or [additional chems](drugs.md#new-and-completed-chem-entries) for Fixer, Addictol, Med-X and combinations.
+
+| Chem | Price | Effect | Addiction / reuse | Withdrawal or delayed effect |
+| --- | ---: | --- | --- | --- |
+| After Burner | 350 | +1 Str and Dex for 1 hour | 30% / 24 hours | −1 Str and Dex for 1 hour |
+| Buffout | 200 | +2 Str and Dex, +3 Con for 24 hours. Adjust HP for Con. | 20% / weekly | −2 Str and Dex, −3 Con for 48 hours. Sleep does not shorten this. |
+| Jet | 100 | +1 Str and Dex, +10 ft. movement for 5 hours | 90% / 24 hours | −1 Str and Dex, −10 ft. movement for 1 hour |
+| Mentats | 280 | +2 Int, +2 enhancement to Cha, +2 Spot, Listen and Search for 24 hours | 20% / weekly | −2 Int for 12 hours awake or 8 hours of sleep |
+| Orange Mentats | — | +2 Wis and Int, +1 Cha, +2 Spot, Listen and Search for 24 hours | 40% / weekly | −2 Wis and Int for 12 hours awake or 8 hours of sleep |
+| Mutie | 2,000 | +4 Str and Con, −4 Cha and Int for 12 hours | None | At expiry, Fortitude DC 15 or take 2d6 damage once |
+| Psycho | 400 | +3 Str and Dex, −3 Int and DR 5 for 6 hours. Reduce each instance of HP damage to a minimum of 0. Use only the highest applicable flat reduction. | 30% / 24 hours | −3 Str and Dex for 12 hours awake or 8 hours of sleep |
+| RadAway | 1,500 | Removes radiation damage, leaves mutations intact | 10% / 24 hours | −2 on all rolls for 2d6 hours in withdrawal. While addicted take −5 on Fortitude saves against radiation. |
+| Rad-X | 300 | +2 Fortitude against radiation per dose, maximum +10. Each dose expires separately after 1 hour. | None | None |
+| Voodoo | 400 | +2 Dex, +2 on d20 rolls and 1d8 temporary HP for 1 hour | None | Remove remaining temporary HP from the dose, then −2 Dex and −2 on d20 rolls for 1 hour |
+| Voodoo Plus | — | +3 Dex, +2 on d20 rolls and 2d8 temporary HP for 30 minutes | None | Remove remaining temporary HP from the dose, then −3 Dex and −2 on d20 rolls for 1 hour |
+
+**Overlapping doses.** A fresh Voodoo ends an ongoing Voodoo crash, restarts the hour and replaces the remaining temporary HP with a fresh roll. Track each Plus dose and crash separately. Across both formulations use the highest active bonus to each statistic and the highest remaining temporary HP. Spending those HP reduces all overlapping pools.
+
+### Chem variants by source
+
+| Chem | Fallout d20 Rules | Drugs in the Wasteland |
+| --- | --- | --- |
+| Buffout | Calls Dexterity “Agility” | Uses Dexterity |
+| Mentats | +1 to Charisma-related skills | +1 to Charisma. The campaign reads the addiction figures of 20 and 40 for standard and Orange Mentats as percentages. |
+| Mutie | Endurance DC 15 or 2d6 damage | Fortitude DC 15 or 2d6 bleeding damage |
+| Mutagenic Serum | Kills a mutant target. This is a separate item from Mutie. | No corresponding entry |
+| Psycho | DR 5 | DR 5 with no specified exception. In 2277 it applies to all damage types. |
+| RadAway | Takes about an hour to administer. Treatment amount unspecified. −2 on actions for 2d6 hours afterward. | Removes all radiation damage. Lists −2 on all rolls for 2d6 hours under withdrawal. |
+| Rad-X | No duration given | No duration given |
+| Voodoo | 30 minutes, +2 on all rolls, then −2 on all rolls during the hour-long crash | 1 hour, bonus and crash penalty apply to d20 rolls |
+| Voodoo Plus | No corresponding entry | No addiction or reuse values given. The campaign keeps the crash without an addiction roll. |
+
+Source: *Fallout d20 Rules*, PDF pp. 52–53. *Drugs in the Wasteland*, PDF pp. 1–2. FALLOUT-01, FALLOUT-02, FALLOUT-23, DRUGS-03, DRUGS-04 and [2277 repeat use](../fallout-ruleset.md#decisions-at-the-table).
 
 ## Field treatment and healing
 
@@ -145,11 +183,15 @@ At 5th level, 2277 uses **10 HP** for complete bed rest. The Core example gives 
 
 ### Healing items
 
-| Item | 2277 and Drugs in the Wasteland | Fallout d20 Rules | Delayed effect in both books unless stated |
-| --- | --- | --- | --- |
-| Healing Powder | 1d8 HP | 1d8−1 HP | For one hour, −1 on attacks and skill checks in 2277 and Drugs, −1 on actions in Fallout |
-| Super Stimpack | 2d8+2 HP | 2d8+1 HP | Lose 1d4−1 HP after one hour |
-| Trauma Pack | 3d8+3 HP | 3d8+1 HP | Lose 2d4−1 HP after one hour |
+None of these items requires an addiction roll. Track the delayed effects separately from healing.
+
+| Item | Fallout price | 2277 and Drugs in the Wasteland | Fallout d20 Rules | Delayed effect in both books unless stated |
+| --- | ---: | --- | --- | --- |
+| Healing Powder | 100 | 1d8 HP | 1d8−1 HP | For one hour, −1 on attacks and skill checks in 2277 and Drugs, −1 on actions in Fallout |
+| Stimpak (Stimpack) | 150 | 1d8+1 HP | 1d8+1 HP | Thirst for 10 minutes in Drugs and 2277 only |
+| Super Stimpack | 500 | 2d8+2 HP | 2d8+1 HP | Lose 1d4−1 HP after one hour |
+| Trauma Pack (Trama Pack in Drugs) | 600 | 3d8+3 HP | 3d8+1 HP | Lose 2d4−1 HP after one hour |
+| Ultra Stimpack | 1,000 | Full HP | Full HP | After 1d6 hours, Fortitude DC 15. Lose the amount healed on failure or half on success. |
 
 **Herbal Master in 2277.** After successfully restoring HP with Treat Injury, a level 5 Shaman can spend one dose of Healing Powder for an extra 1d8 HP without the usual penalty. Each patient can benefit once per 24 hours.
 

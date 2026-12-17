@@ -13,15 +13,22 @@ Subtract the species adjustment from the party’s starting effective level to f
 | Super Mutant | +2 | Str +3, Dex −2, Con +2, Cha −2, variable Int | Large. Roll once for Intelligence. Check size and vehicle restrictions. |
 | Deathclaw | +3 | Str +4, Dex +3, Con +2, Int −3, Cha −3 | Large. Use a d10 Hit Die in every class, natural attacks and no occupation. |
 
-**Super Mutant Intelligence.** Roll d100 once. On 1–10 replace the score with 1d6. On 11–20 subtract 1d4, on 21–85 subtract 2 and on 86–100 subtract 1d4. The Fallout ranges overlap at 20. The campaign assigns 20 to the 1d4 reduction.
+**Super Mutant Intelligence.** Roll d100 once. The two Fallout ranges that include 20 overlap. The campaign assigns 20 to the 1d4 reduction.
 
-**Other settings.** Core assumes human heroes and already includes their starting feat and skill benefits. Future offers [alien species](future-player-xenobiology.md) and [robot heroes](future-player-robotics.md). In 2277, imported species are reference options and robots are NPCs. Use the [Fallout species and background rules](fallout-character-creation.md#playable-species) for defenses, natural attacks and individual restrictions.
+| d100 | Intelligence change |
+| ---: | --- |
+| 1–10 | Replace the score with a 1d6 roll. |
+| 11–20 | Subtract 1d4. |
+| 21–85 | Subtract 2. |
+| 86–100 | Add 1d4. |
+
+**Other settings.** Core [assumes human heroes](core-character-generation.md#behind-the-scenes--everybodys-human). Future offers [alien species](future-player-xenobiology.md) and [robot heroes](future-player-robotics.md). In 2277, imported species are reference options and robots are NPCs. Use the [Fallout species and background rules](fallout-character-creation.md#playable-species) for defenses, natural attacks and individual restrictions.
 
 Source: *Fallout d20 Rules*, PDF pp. 6–14. *d20 Modern Core Rulebook*, PDF pp. 19–20. *d20 Future*, PDF pp. 175–192 and 211–224. Campaign ruling FALLOUT-09.
 
 ## Generate six ability scores
 
-For individual ability effects and rerolls see [ability scores](core-ability-foundations.md).
+Use a method the GM allows. Assign one score to each [ability](core-ability-foundations.md#ability-modifiers), then apply species and background adjustments.
 
 | Method | How to generate scores |
 | --- | --- |
@@ -36,7 +43,7 @@ For individual ability effects and rerolls see [ability scores](core-ability-fou
 | Total cost | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 13 | 16 |
 | Modifier | −1 | −1 | +0 | +0 | +1 | +1 | +2 | +2 | +3 | +3 | +4 |
 
-For example, 16, 15, 14, 12, 10 and 8 cost 10 + 8 + 6 + 4 + 2 + 0 = **30 points**. Apply species and background changes afterward. Use the [full modifier table](core-character-generation.md) for scores outside this range.
+For example, 16, 15, 14, 12, 10 and 8 cost 10 + 8 + 6 + 4 + 2 + 0 = **30 points**. Use the [full modifier table](core-character-generation.md#table-1-1-ability-modifiers) for scores outside this range.
 
 Source: *d20 Modern Core Rulebook*, PDF pp. 15–16. *Fallout d20 Rules*, PDF pp. 6–7. 2277 character creation rules.
 
@@ -53,7 +60,7 @@ Source: *d20 Modern Core Rulebook*, PDF pp. 15–16. *Fallout d20 Rules*, PDF pp
 
 **Core and 2277.** Use the maximum of your applicable Hit Die, add your Constitution modifier and apply eligible bonuses such as Toughness. A Strong Hero with Constitution 16 and no other adjustments starts with **11 HP** (8 + 3). The **Fallout example** adds the whole Constitution score as well, yielding 27 HP. Use 11 in 2277.
 
-Choose your first [Strong Hero talent](core-class-rules-strong.md) or a [talent for your other basic class](core-basic-class-features.md) and record class benefits, including Simple Weapons Proficiency where permitted. Take the first row of your [Strong Hero progression](../rules-pilot.md#table-1-3-the-strong-hero) or [other basic class table](core-basic-class-tables.md) for attack, saves, Defense and Reputation. Start with 5 action points.
+Choose your first [Strong Hero talent](core-class-rules-strong.md) or a [talent for your other basic class](core-basic-class-features.md) and record class benefits, including Simple Weapons Proficiency where permitted. Take the first row of your [Strong Hero progression](../rules-pilot.md#table-1-3-the-strong-hero) or [other basic class table](core-basic-class-tables.md) for attack, saves, Defense and Reputation. Start with 5 [action points](guide-advancement.md#gain-and-spend-action-points). Use the [combat calculations](core-introduction-reviewed.md#character-creation-summary) to finish your attack, Defense and save totals.
 
 Source: *d20 Modern Core Rulebook*, PDF pp. 13–14 and 20–32. *Fallout d20 Rules*, PDF pp. 6–9. 2277 starting HP ruling.
 
@@ -87,8 +94,8 @@ Source: *d20 Modern Core Rulebook*, PDF pp. 19–20, 29 and 43–49. *Fallout d2
 
 **2277.** Take the [starting package](../fallout-ruleset.md#starting-packages) for your species or Human background free of charge, even when starting above level 1. Check local stock, record the weapon and loaded ammunition, then count spare reloads separately. The GM sets any additional resources.
 
-**Super Mutant example.** Fallout gives two loadouts. One includes a heavy weapon, three reloads and two canteens. The other gives a heavy weapon or energy rifle, one reload, one canteen and a stimpak. In 2277 choose a Large Pipe Automatic Rifle or Large Bolt-Action Hunting Rifle and take one spare reload, a canteen, a week of rations and one stimpak.
+**Super Mutant example.** Fallout offers two different loadouts. One includes a heavy weapon, three reloads, two canteens, food and current clothing. The other gives a heavy weapon or energy rifle, one reload, one canteen, a week of rations and a stimpak. In 2277 choose a PL 4 Large Pipe Automatic Rifle or Large Bolt-Action Hunting Rifle with a three-round internal magazine. Take one spare reload, a canteen, a week of rations and one stimpak.
 
-**[Core purchases](guide-trade.md#wealth-checks-and-selling).** If using Wealth, roll 2d4 and add applicable occupation, Windfall and Profession bonuses. For extra purchases check availability and use the local price, negotiated trade or a Wealth check as appropriate. Record currency separately. Use the [sheet reference](fallout-character-sheet-reference.md) to finish with carrying load, Defense, attack modifiers, saves, allegiances and faction permissions.
+**[Core purchases](guide-trade.md#wealth-checks-and-selling).** If using Wealth, roll 2d4 and add applicable occupation, Windfall and Profession bonuses. For extra purchases check availability and use the local price, negotiated trade or a Wealth check as appropriate. Record currency separately. Use the [sheet reference](fallout-character-sheet-reference.md) to record carrying load, [personal details and allegiances](core-character-resources.md) and faction permissions. Choose your starting items with the GM. Ownership leaves any proficiency requirements in force.
 
 Source: *d20 Modern Core Rulebook*, PDF pp. 36–39, 91–95 and 119–121. *Fallout d20 Rules*, PDF pp. 6–14 and 48. 2277 starting packages.

@@ -14,26 +14,17 @@ Important! There are two types of attacks in the game. A ranged attack uses a we
 
 ## The combat round
 
-Most of the time, game play is relaxed and casual. The GM sets the scene, and players take turns describing what their characters are doing. When the situation calls for it, the GM has the players make die rolls (skill checks or ability checks) to determine the results of their characters' actions. But when a scene involves combat or the imminent threat of combat, a structured sequence of combat rounds governs play.
+When combat begins or becomes imminent, switch to six-second rounds. Each player rolls initiative for their hero and the GM rolls for opponents. Act in descending order and keep that order each round.
 
-In a combat round, each character gets to do something. A round represents 6 seconds in the game world, regardless of how long it takes the players to complete the round.
-
-At the start of a battle, each player makes an initiative check for his character, and the GM makes initiative checks for the opponents. The character with the highest result acts first, followed by the other characters in order (from highest result to lowest result). This order of play is used in every round until the battle ends. When your turn in the order comes up, you perform all the actions you are entitled to in the current round.
-
-There are four types of actions: attack actions, move actions, full-round actions, and free actions. In a round, you can do one of the following things (but see Chapter Five for additional information).
-
-- Attack and move
-- Move and attack
-- Move and move again
-- Perform a full-round action
+Choose one attack and one move in either order, two moves or one full-round action. Free actions can accompany these choices. See [actions in combat](core-combat-actions.md) for exceptions.
 
 ## Attack Actions
 
-An attack action lets you do something. You can make an attack, use a skill or a feat (except those skills and feats that require a full-round action), or perform an equivalent action. You can perform an attack action and a move action, in either order, in a combat round.
+Make an attack, use a skill or feat that takes an attack action, or perform an equivalent action.
 
 ## Move Actions
 
-A move action lets you move your speed in a round or perform an equivalent action. Equivalent actions include climbing, drawing or loading a weapon, opening a door, and picking up an object. You can move and attack, in either order, in a round. Or you can perform two move actions in a round, using a second move action in place of an attack action.
+Move up to your speed or perform a comparable task such as climbing, drawing or loading a weapon, opening a door or picking up an object.
 
 ## Full-Round Actions
 
@@ -41,7 +32,7 @@ A full-round action consumes all your effort in a round. Attacking more than onc
 
 ## Free Actions
 
-Free actions consume almost no time or effort. Over the span of a round, the impact of these types of actions is so minor that they are considered to be free. Speaking to an ally or opponent, dropping an object, or turning on a computer are all examples of free actions. You can perform a free action in addition to performing other actions in a round, though the Gamemaster can place limits on how much you can reasonably do for free in a given round.
+Speaking to an ally or opponent, dropping an object or turning on a computer can be free actions. The GM limits how much you can reasonably do for free each round.
 
 ## Reactions
 
@@ -49,12 +40,8 @@ Some skill checks are instant reactions to specific events, such as making a Spo
 
 ## Action Points
 
-Every character starts play with action points. Action points provide a player with the means to alter d20 rolls in dramatic situations. After a die roll but before the GM reveals the results, you can decide to spend an action point. For a character, spending an action point adds 1d6 to the d20 roll, helping you get closer to or exceed the target number. An action point can be applied to a single die roll when making an attack roll, a skill check, an ability check, a level check, or a saving throw.
-
-In some cases (as noted in the rules), a character must spend an action point to perform a certain activity, An action point spent in this way does not provide an increase to a d20 roll.
+The introductory 1d6 boost applies at levels 1–7. Use the [action point rules](guide-advancement.md#gain-and-spend-action-points) for higher levels, eligible rolls and class features.
 
 ## Create a character
 
-Follow the [character creation steps](core-introduction-reviewed.md) to build your first hero.
-
----
+[Build your first hero](guide-characters.md) or [follow a sample encounter](core-introduction-reviewed.md#the-first-game-session).

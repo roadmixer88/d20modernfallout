@@ -37,13 +37,7 @@ Computer Use, Craft (writing), Decipher Script, Gather Information, Knowledge (a
 
 Source: PDF p. 90; printed p. 89.
 
-Choose a specific weapon, such as a Glock 17 pistol or a sword cane. You are especially good at using this weapon. You can choose unarmed strike or grapple for your weapon for purposes of this feat.
-
-**Prerequisites:** Proficient with weapon, base attack bonus +1.
-
-**Benefit:** You add +1 to all attack rolls you make using the selected weapon.
-
-**Special:** You can gain this feat multiple times. Each time you take the feat, you must select a different weapon.
+Record a specific selection such as Weapon Focus (Glock 17) or Weapon Focus (sword cane). Each selection must differ. See [Weapon Focus](converted/core-feats-part-2.md#weapon-focus) for prerequisites, the attack bonus and options for unarmed strikes or grapples.
 
 ## Table 4-9: Armor
 
@@ -67,30 +61,20 @@ Source: Core PDF pages 110–111 (printed 109–110).
 | Plate mail | Archaic | +8 | +3 | +1 | -6 | 20 | 50 lb. | 23 | — |
 | Forced entry unit | Tactical | +9 | +3 | +0 | -8 | 20 | 20 lb. | 19 | Lic (+1) |
 
-Source note: The pull-up pouch vest provides no equipment bonus and has no armor penalty or maximum Dexterity bonus when undeployed; deploying it is a move action (PDF p. 111 / printed p. 110).
+Check the [pull-up pouch vest’s deployment state](converted/core-general-equipment.md#armor-and-equipment-statistics) before using its bonuses and penalties.
 
 ## Strong Hero mechanics and talents
 
 Source: PDF pp. 21–22; printed pp. 20–21.
 
-Strength is the associated ability. Hit die: 1d8 per level, modified by Constitution; at 1st level, 8 + Constitution modifier. Action points: 5 + one-half character level, rounded down, at 1st level and each new level in this class. Skill points: (3 + Intelligence modifier) × 4 at 1st level; 3 + Intelligence modifier at each additional level. Starting feat: Simple Weapons Proficiency, in addition to the two feats all characters receive at 1st level.
-
-Class skills: Climb (Str), Craft (structural) (Int), Handle Animal (Cha), Jump (Str), Knowledge (current events, popular culture, streetwise, tactics) (Int), Profession (Wis), Read/Write Language (none), Repair (Int), Speak Language (none), and Swim (Str). The starting occupation can add class skills.
-
-At 1st, 3rd, 5th, 7th, and 9th level, select a talent from the trees, meeting prerequisites. No talent may be selected more than once unless expressly indicated. Beginning choices are extreme effort, ignore hardness, and melee smash.
-
-- **Extreme effort:** Before a Strength check or Strength-based skill check, spend a full-round action to gain +2 on the check. Improved extreme effort adds another +2 (total +4), prerequisite extreme effort. Advanced extreme effort adds another +2 (total +6), prerequisites extreme effort and improved extreme effort. Each requires a full-round action.
-- **Ignore hardness:** Ignore 1 point of an object's hardness when making a melee attack to break it. Improved ignore hardness ignores one more point (total 2), prerequisite ignore hardness. Advanced ignore hardness ignores one more (total 3), prerequisites ignore hardness and improved ignore hardness.
-- **Melee smash:** +1 melee damage. Improved melee smash adds +1 (total +2), prerequisite melee smash. Advanced melee smash adds +1 (total +3), prerequisites melee smash and improved melee smash.
-
-At 2nd, 4th, 6th, 8th, and 10th level, choose a bonus feat from Animal Affinity, Archaic Weapons Proficiency, Athletic, Blind-Fight, Brawl, Cleave, Combat Martial Arts, Combat Reflexes, Great Cleave, Improved Brawl, Improved Combat Martial Arts, Power Attack, and Weapon Focus. The hero must meet its prerequisites.
+Read the [Strong Hero class entry](converted/core-class-rules-strong.md#the-strong-hero) for starting skills, HP, action points and proficiency. At odd Strong levels, choose an eligible [talent](converted/core-class-rules-strong.md#talents). At even Strong levels, choose a [bonus feat](converted/core-class-rules-strong.md#bonus-feats) whose prerequisites you meet.
 
 ## Armor bonuses and exceptions
 
 Source: PDF pp. 110–111; printed pp. 109–110.
 
-Equipment bonus adds to Defense. Nonproficient bonus is the maximum equipment bonus usable by a wearer without the appropriate proficiency feat. Maximum Dex bonus caps the Dexterity bonus to Defense; reducing it to +0 does not count as losing the Dexterity bonus. Armor penalty applies to Balance, Climb, Escape Artist, Hide, Jump, Move Silently, and Tumble checks. Speed assumes a base speed of 30 feet. Purchase DC is the base price and excludes the black-market modifier. Restriction gives the restriction rating and black-market purchase DC modifier.
+Use the [armor procedure](converted/guide-armor.md#calculate-defense-in-armor) to apply proficiency, the Dexterity cap and skill penalties. Speed assumes a base speed of 30 feet. Purchase DC excludes the black-market modifier shown with the restriction rating.
 
-The undercover vest grants observers +2 on Spot checks to notice it; the concealable vest grants +4 (PDF p. 111 / printed p. 110). The pull-up pouch vest's undeployed exception is recorded above.
+For armor under clothing, use [concealable armor detection](converted/core-equipment-part-2.md) with the [vest-specific Spot modifiers](converted/core-general-equipment.md#armor-and-equipment-statistics).
 
-Spotting concealable armor under clothing requires Spot DC 30; do not use Table 4-3's concealed-object modifiers (PDF p. 96 / printed p. 95). The Armor Proficiency (light) feat says a proficient wearer adds the entire equipment bonus; its Normal entry says a nonproficient wearer takes the armor penalty on the listed skills and adds only a portion of the equipment bonus. Medium proficiency requires light proficiency (PDF p. 81 / printed p. 80). The armor table's general penalty description does not itself restrict the penalty to nonproficient wearers.
+Source: *d20 Modern Core Rulebook*, PDF pp. 81, 96 and 111.

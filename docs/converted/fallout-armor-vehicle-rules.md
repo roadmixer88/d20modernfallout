@@ -10,9 +10,7 @@ Source: PDF 72–74.
 
 Light armor and poorly made scratch armor are common. Medium armor and average scratch armor are scarcer. Powered and excellent armor are normally difficult to obtain. See [Core armor](core-general-equipment.md) for more options.
 
-Light armors list Leather Jacket 250, Leather Armor 700 and Leather Armor MkII 1,000. The medium entries give Combat Armor 7,000, Combat Armor MkII 9,000, Brotherhood Armor 12,000, Environmental Armor 6,000, Environmental Armor MkII 7,500, Metal Armor 1,500, Metal Armor MkII 2,000 and Tesla Armor 5,000. Environmental protection requires the helmet. The printed table notes give the two environmental suits 60% or 90% avoidance and +6 or +7 Fortitude against pathogens and radiation, with DR 3 and −5 Move Silently. Tesla Armor grants DR 10 against energy, electrical and laser attacks, otherwise DR 3, and has +10 Fortitude against electrical damage and −5 Move Silently.
-
-The powered list gives Power Armor 12,500, Hardened Power Armor 15,000, Power Armor MkII 20,000 and Advanced Power Armor MkII 25,000. Table 5-19 instead names the third row Advanced Power Armor. Proficient wearers gain Strength augmentation as specified by model. Nonproficient wearers lose the augmentation and take −4 Strength and Dexterity while wearing the suit. The helmet is required for radiation and airborne hazard filtration. The suit includes voice communications within five miles.
+Compare [light armor](fallout-player-equipment.md#table-5-17--light-armor), [medium armor](fallout-player-equipment.md#table-5-18--medium-armor) and [powered armor](fallout-player-equipment.md#table-5-19--powered-armor) by local price and proficiency. Use the [2277 model and helmet rulings](guide-armor.md#powered-armor-in-2277) when choosing an advanced suit.
 
 ## Armor modification
 
@@ -28,13 +26,7 @@ Source: PDF 75.
 
 Source: PDF 75–77.
 
-Use Armor Proficiency for the heaviest piece and consult Table 5-20 for covered areas. The printed table uses parenthetical figures on limbs without a separate legend. Preserve the cells as printed.
-
-| Material group | General penalty | Speed rule |
-| --- | --- | --- |
-| Light | −1 for a complete suit | No group speed cap stated |
-| Medium | −1 at two pieces, then another −1 per additional piece | At three pieces, maximum 25 ft. |
-| Heavy | −2 at two pieces, then another −2 per additional piece | At three or more, maximum 20 ft. |
+Choose the material for each area in [Table 5-20](fallout-player-equipment.md#table-5-20--scratch-built-armor). Fallout leaves the paired limb notation and mixed-material calculations open. Use the [2277 mixed-suit procedure](guide-armor.md#build-a-mixed-suit) for proficiency, penalties, speed caps and protection against firearms and energy weapons.
 
 Soft wood and hard wood can break after fire attacks on a d20 roll of 5 or less or 2 or less, respectively. Bone and thick bone use the same thresholds after critical hits. Rubber grants DR 2 against bludgeoning and thick rubber DR 4. Heavy metal adds −1 armor penalty. Polymer metal reduces a movement penalty by 5 ft., with a minimum 5-ft. penalty. Ceramic plate grants DR 4 against fire and adds −2 armor penalty. Soft plastic, soft metal, hard plastic and ordinary metal use the printed table without additional narrative effects.
 
@@ -44,12 +36,10 @@ Soft wood and hard wood can break after fire attacks on a d20 roll of 5 or less 
 | Average | 15 | About a month with less than 3 hours of care per week | −2 per piece above three | 5 ft. |
 | Excellent | 20 | About two months with less than 2 hours of care per week | −2 per piece above four | 0 ft. |
 
-Scratch-built armor is archaic, so it gives −2 Defense against firearms. The introduction on PDF 72 also includes energy weapons. The materials and quality adjustments do not specify a combined calculation for mixed sets.
+Apply the quality adjustment once to the whole suit. Check its upkeep separately from the risk of wooden and bone pieces breaking.
 
 ## Vehicles
 
 Source: PDF 78–79.
 
-Functioning fusion vehicles are generally easier to find than functioning gasoline vehicles. A modified fusion vehicle travels twice as far as an unmodified one and at least 1.5 times its gasoline counterpart. Makeshift gasoline vehicles typically use twice the fuel and reach about 75% of their original speed. See [vehicle statistics](fallout-player-equipment.md) for the APC, Buggy, Highwayman, Hummer, Scouter, Tank and Vertibird.
-
-The Buggy gives one-half cover. Highwayman, Hummer and Scouter give three-quarters cover. APC and Tank give full cover. Vertibird gives three-quarters cover to its crew and nine-tenths to passengers. The Buggy’s description says 45 mph while Table 5-21 gives 80 (8) under Top Speed. Scouter prose allows a passenger in the extra space, while the table records zero nominal passengers.
+Functioning fusion vehicles are generally easier to find than functioning gasoline vehicles. Check [fuel and the Buggy and Scouter rulings](guide-vehicles.md#choose-a-vehicle-and-fuel) before taking a vehicle out. See [vehicle statistics](fallout-player-equipment.md) for the APC, Buggy, Highwayman, Hummer, Scouter, Tank and Vertibird. For a Vertibird, distinguish crew from passengers when checking [occupant cover](guide-vehicles.md#fire-from-a-vehicle-or-target-an-occupant).

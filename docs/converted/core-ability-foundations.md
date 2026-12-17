@@ -4,11 +4,7 @@ Source: *d20 Modern Core Rulebook*, PDF pages 16–19 (printed pages 15–18).
 
 ## Choosing ability scores
 
-**Rerolling.** You can discard all six scores and reroll if the total of their modifiers is 0 or less, or if the highest score is 13 or less.
-
-**Planned Generation** starts all scores at 8 and allows 25 points using the [point costs](core-character-generation.md).
-
-**Standard Score Package** assigns 15, 14, 13, 12, 10 and 8, one per ability.
+Compare [reroll conditions, standard scores and point costs](guide-characters.md#generate-six-ability-scores). For a physical fighter you might give Strength your highest result, while a hero focused on investigation might favor Intelligence.
 
 ## Ability modifiers
 
@@ -25,7 +21,7 @@ Apply your [ability modifiers](core-character-generation.md) to the following ro
 
 ## Changing ability scores
 
-Add +1 to one ability at each of levels 4, 8, 12, 16 and 20. Temporary ability damage typically heals at 1 point per day for each affected ability. Aging modifies scores using Table 1-9.
+See [level benefits](guide-advancement.md#check-xp-and-level-benefits) for permanent increases. Temporary ability damage typically heals at 1 point per day for each affected ability. Apply [aging effects](core-vital-statistics.md#table-1-9-aging-effects) separately.
 
 > **Playing mental abilities**
 >
@@ -35,16 +31,6 @@ Changing an ability can change all the statistics that depend on it. In the exam
 
 ## Choosing a class
 
-Start as a Strong, Fast, Tough, Smart, Dedicated or Charismatic Hero. Heroes have action points and talents. You can [multiclass](core-advancement-multiclass.md) to gain new skills and abilities or specialize in an [advanced class](core-advanced-classes-part-1.md).
+Your [basic class](guide-characters.md#choose-a-class-and-calculate-starting-hp) determines your Hit Die and skill points. Its associated ability need not be your highest score. You can [multiclass](core-advancement-multiclass.md) or specialize in an [advanced class](core-advanced-classes-part-1.md).
 
-Add your ability modifier and applicable class bonus to the d20 roll. A 6th-level Fast Hero has a base attack bonus of +4. Only base attack counts toward additional attacks. For example, +12/+7/+2 gives three separate attacks.
-
-Add base attack bonuses across classes. Do the same for each base save bonus.
-
-Use the [advancement table](core-character-generation.md) for XP thresholds, class and cross-class skill caps, feats and ability increases. A half rank costs a skill point at the cross-class rate and does not itself improve a check.
-
-> **Human starting benefits**
->
-> The human starting feat and skill point benefits are built into the character generation rules.
-
-Your class’s associated ability does not have to be your highest score.
+A 6th-level Fast Hero adds a base attack bonus of +4 to the d20 roll along with the relevant ability modifier. Only the base bonus counts toward [additional attacks](core-advancement-multiclass.md#base-attack-bonus).

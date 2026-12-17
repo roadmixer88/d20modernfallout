@@ -324,7 +324,7 @@ At PL 6 or higher, survivors can use Chapter 4 radiation rules and create mutant
 
 ### The Wasteland barter
 
-Wealth represents trade goods. The GM may resolve exchanges with opposed Wealth checks. Both traders receive the items. The winner keeps their Wealth bonus and the loser reduces it by 1. The GM may call for opposed Diplomacy checks first. The winner receives +2 to the Wealth check.
+The Wasteland uses [opposed Wealth](guide-trade.md#barter-and-trade-units) to settle a swap. For example, if the traders finish with totals of 17 and 13, the second trader marks off 1 Wealth and both take their new goods.
 
 ## Nuclear Nomad
 

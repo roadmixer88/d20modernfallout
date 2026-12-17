@@ -4,18 +4,13 @@
 
 Start with the [Core skill rules](core-skills-part-1.md). Check [training requirements](core-skill-table.md) and your [origin restrictions](fallout-character-creation.md#complete-starting-restrictions-by-origin). A later unlock lets you buy ranks when eligible unless it explicitly grants them.
 
-Roll **1d20 + whole ranks + key ability modifier + other modifiers**. Keep any half rank for later. Meet or exceed a fixed DC. For an opposed check, the higher total wins.
+For the roll and rank calculation, use [skill basics](core-skills-part-1.md#skill-basics-and-acquiring-ranks). Before trying again, account for lost time, alarms, damage and spent materials. Check [conditions and timing](core-skills-part-1.md#check-conditions-and-timing) for retries, taking 10 or 20 and helping another character.
 
-| Situation | How to resolve it |
+| Exception | Which rule applies? |
 | --- | --- |
-| Tied opposed check | Core’s introduction says to reroll. Its skill chapter and 2277 use the higher key ability score first, then reroll if still tied. Specific tiebreakers take precedence. |
-| Natural 1 or 20 | Use the total. In 2277, Jinxed makes a natural 1 or 2 fail for the character and everyone within 30 feet on attacks, confirmations and skill checks. Under Apocalypse Reliability, a natural 1 on an attack or skill check using gear fails and breaks that gear. |
-| Take 10 | Use 10 when unthreatened and undistracted. Usually requires training, with GM discretion for routine tasks. |
-| Take 20 | Use 20 if you can keep trying without a failure penalty, threat or distraction. Spend 20 times the normal duration. |
-| Aid another | With GM permission, spend an attack action on a DC 10 check with the relevant skill. Success gives the lead character +2 circumstance. You cannot take 10 on the aid check. |
-| Retry | Resolve any lost time, alarm, damage or spent materials first. Check whether the skill permits another attempt. |
-
-**Exceptions in 2277.** [Barter](guide-trade.md#barter-and-trade-units) permits retries but neither taking 10 nor taking 20. A [Ruins Explorer](guide-advancement.md#which-explorer-should-i-take) can take 10 on ordinary Lore under normal conditions. Eligible psionic item checks require a roll. Lore never permits taking 20.
+| Tied opposed check | Core’s introduction calls for a reroll. In 2277 use the skill chapter’s higher key ability score first, then reroll if still tied. A specific tiebreaker takes precedence. |
+| Jinxed | In 2277, a natural 1 or 2 fails for the character and everyone within 30 feet on attacks, confirmations and skill checks. Only the separate [Apocalypse reliability rule](apocalypse-player-ruins-trade.md#reliability) breaks gear on a natural 1. |
+| Special checks | [Barter](guide-trade.md#barter-and-trade-units) and [Ruins Explorer Lore](guide-advancement.md#which-explorer-should-i-take) restrict when you can substitute a fixed result. |
 
 Source: *d20 Modern Core Rulebook*, PDF pp. 5–9, 43–49. *Fallout d20 Rules*, PDF pp. 15–16, 22. *D20 Future*, PDF p. 25. *d20 Apocalypse*, PDF pp. 23–24. [2277 skill rulings](../fallout-ruleset.md#encounter-checks-retries-and-time-pressure).
 
@@ -23,16 +18,9 @@ Source: *d20 Modern Core Rulebook*, PDF pp. 5–9, 43–49. *Fallout d20 Rules*,
 
 **Navigate** chooses a route. **Survival** keeps the party fed and safe. In 2277, apply the Tribal benefit against getting lost within home territory. Track food, water, [vehicle fuel](guide-vehicles.md#choose-a-vehicle-and-fuel) and elapsed time.
 
-| Task | Skill and DC | Result |
-| --- | --- | --- |
-| Plan a route without directions | Navigate 20 for hours, 22 for a day or two, 25 up to a week, 28 beyond a week | Find the best reasonable route. Failure doubles travel time. Failure by more than 5 means getting lost halfway after normal travel time. |
-| Recover from being lost | Navigate 20 | Finish in twice the usual time plus half a day for each failed recovery. |
-| Locate yourself from landmarks or stars | Navigate 15 with clear night sky | This is the Navigate task that permits taking 20. |
-| Hunt and forage | Survival 10 | Move up to half speed. Feed one additional person for every 2 above DC. |
-| Endure severe weather | Survival 15 | +2 circumstance to Fortitude at half speed or slower, +4 stationary. Include one more person per point above DC. |
-| Avoid getting lost or natural hazards | Survival 18 | Avoid the hazard. |
-
-**Future starship navigation.** Plotting a course takes a full-round action, uses the long-trip DCs and requires a working Class II sensor array or better. Established routes and destination-calibrated gates skip the check.
+- [Navigate](core-skills-part-3.md#navigate) uses trip duration to set the DC. Use the recovery check if a wrong turn leaves you lost.
+- [Survival](core-skills-part-3.md#survival) covers foraging, exposure to weather and natural hazards. Choose your pace before checking how many people benefit.
+- [Future starship navigation](future-player-opening.md#expanded-skills) uses the same long-trip DCs when a course check is required. Check the route and sensors first.
 
 Source: *d20 Modern Core Rulebook*, PDF pp. 69, 75. *D20 Future*, PDF pp. 10–12. *Fallout d20 Rules*, PDF pp. 11–13. [Campaign travel](../fallout-ruleset.md#travel-scouting-and-ruin-exploration).
 
@@ -40,33 +28,23 @@ Source: *d20 Modern Core Rulebook*, PDF pp. 69, 75. *D20 Future*, PDF pp. 10–1
 
 Use the GM’s established condition and placed finds first. For an unkeyed site, use [Apocalypse structure and mishap tables](apocalypse-player-ruins-trade.md) for its era. Entering safely and finding salvage are two separate checks.
 
-1. **Move safely.** At the end of the first round in which you move more than 10 ft. inside a damaged structure, check Survival. Repeat once per 1,000 square feet. Minor damage is DC 5, major 10, severe 20 and collapsed 30. Crawling or half speed grants +5. Faster than normal gives −5. Add the margin of failure to the d% mishap roll.
-2. **Search for salvage.** Roll Search once per 1,000 square feet. Spend 10 minutes or 3 hours 20 minutes if taking 20 is allowed. Apply both the prior scavenging modifier below and the damage modifier (undamaged or minor 0, major −5, severe −10, collapsed −15). Collect all results up to your total in the [building table](apocalypse-player-ruins-trade.md#scavenging-checks).
-3. **Update the site.** A typical building starts lightly scavenged. Searching more than half makes it moderately scavenged. Taking 20 over more than half makes it heavily scavenged. Mark searched areas and record recovered stock.
+1. [Move safely](apocalypse-player-ruins-trade.md#exploring-unsafe-structures). Use Survival for the risk of a mishap.
+2. [Search for salvage](apocalypse-player-ruins-trade.md#scavenging-checks). Apply both the condition and previous scavenging modifiers.
+3. Mark the area searched, record the finds and update the building’s scavenging status.
 
-| Prior search | Never | Very light | Light | Moderate | Heavy |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Modifier | +15 | +5 | 0 | −5 | −15 |
+**Example.** In a severely damaged, lightly scavenged office, Survival DC 20 governs movement. A Search total of 35 before site modifiers becomes 25 after −10 for damage and +0 for prior scavenging. Collect both the DC 20 electrical parts and DC 25 mechanical parts results.
 
 Source: *d20 Apocalypse*, PDF pp. 16–24, Tables 2-2 through 2-4. [2277 exploration](../fallout-ruleset.md#travel-scouting-and-ruin-exploration).
 
 ## Repair equipment or restore hit points
 
-For [ordinary repairs](core-skills-part-3.md#repair), the GM decides whether you must buy parts. Without suitable tools take −4. Ordinary repairs allow retries, taking 10 and taking 20 under the normal conditions.
+| Goal | Use this procedure |
+| --- | --- |
+| Fix a fault or jury-rig a temporary solution | [Core Repair](core-skills-part-3.md#repair) gives the parts cost, time and check for each difficulty. For example, a moderate repair needs DC 15. A temporary fix reduces that to 10, unless starting the device invokes the DC 15 minimum. |
+| Spend salvaged parts | [Apocalypse parts checks](apocalypse-player-equipment-travel.md#making-and-fixing-items) come before the repair or crafting attempt when that system is in use. |
+| Restore lost HP | [Future repairs](future-player-opening.md#expanded-skills) distinguish vehicles, mecha and starships from constructs and cybernetic attachments. Use Repair for a construct and Treat Injury for a living patient. |
+| Hire someone else | See [vehicle service costs](guide-vehicles.md#disable-and-repair-a-vehicle). |
 
-| Task | Parts purchase DC | Repair DC | Time | Result |
-| --- | ---: | ---: | --- | --- |
-| Core simple | 4 | 10 | 1 minute | Fix the problem |
-| Core moderate | 7 | 15 | 10 minutes | Fix the problem |
-| Core complex | 10 | 20 | 1 hour | Fix the problem |
-| Core advanced | 13 | 25 | 10 hours | Fix the problem |
-| Future vehicle, mecha or starship | Use facility rules | 20 | 1 hour | Restore 2d6 HP |
-| Future robot, other construct or cybernetic attachment | Use facility rules | 30 | 1 hour | Restore 1d10 HP |
-
-**Emergency jury-rig.** Even an untrained character can fix one problem for the encounter, sometimes in a full-round action. Reduce the parts purchase DC by 3 and Repair DC by 5. Starting a device or vehicle this way is at least DC 15. No taking 20.
-
-**Future repairs.** Work in a suitable facility and repeat by the hour as needed. Without a mechanical tool kit take −4. See [vehicle service costs](guide-vehicles.md#disable-and-repair-a-vehicle) for paid repairs. Treat Injury cannot repair a construct.
-
-**[Disable Device](core-skills-part-2.md#disable-device-intelligence).** Use Intelligence by default. In 2277 the GM can allow Dexterity when precision is decisive. Future requires a pin before a full-round DC 30 attempt against a robot or a wearer’s external cybernetic attachment. Repair can re-enable the target.
+**[Disable Device](core-skills-part-2.md#disable-device-intelligence).** Use Intelligence by default. In 2277 the GM can allow Dexterity when precision is decisive. For a robot or an external cybernetic attachment, use the pin and repair rules in [Future expanded skills](future-player-opening.md#expanded-skills).
 
 Source: *d20 Modern Core Rulebook*, PDF pp. 59–60, 71–72. [Future expanded skills](future-player-opening.md#expanded-skills), PDF pp. 10–12. [2277 skill choices](../fallout-ruleset.md#skills-languages-and-training).

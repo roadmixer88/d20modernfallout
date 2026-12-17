@@ -302,10 +302,13 @@ tbody tr:nth-child(even) { background: var(--stripe); }
   padding: 0;
 }
 .guides a { display: block; padding-block: .65rem; }
-.guide-links {
-  font-size: 1rem;
-  max-width: 80ch;
-  margin-bottom: 1rem;
+h2[data-book]::before {
+  content: attr(data-book);
+  display: block;
+  font: bold .85rem/1.4 var(--type);
+  color: var(--olive);
+  text-transform: uppercase;
+  letter-spacing: .06em;
 }
 .pager {
   display: flex;

@@ -31,27 +31,7 @@ The GM determines usable currency and exchange or barter values. Supply depends 
 
 ## Drugs and addiction
 
-For the 2277 campaign, see [chem effects and withdrawal](drugs.md). The following rules come from *Fallout d20 Rules* (pp. 51–53). [Compare the two sets of drug rules](fallout-rules-conflicts.md).
-
-Addiction requires another dose every 24 hours to avoid withdrawal until reuse. Breaking addiction takes a daily DC 30 Fortitude save for one week. In the drug’s presence, a cured addict uses Will DC 25 and a current addict Will DC 30 to refrain.
-
-| Drug | Price | Addiction chance | Game effect | PDF page |
-| --- | ---: | ---: | --- | ---: |
-| After Burner Gum | 350 | 30% | Strength +1 and Dexterity +1 for one hour. Then Strength −1 and Dexterity −1 for one hour. | 52 |
-| Buffout | 200 | 25% | Strength +2, Agility +2 as printed, and Constitution +3 for 24 hours. The Constitution increase raises HP. Then Strength −2, Dexterity −2 and Constitution −3 for 48 hours. Sleep does not shorten the penalty. | 52 |
-| Healing Powder | 100 | — | Restore 1d8−1 HP. Actions take −1 for one hour. | 52 |
-| Jet | 100 | 90% | Strength +1, Dexterity +1, and movement +10 feet per round for about five hours. Then Strength −1, Dexterity −1 and movement −10 feet per round for about one hour. | 52 |
-| Mentats | 280 | 20% | Intelligence +2, Spot, Listen and Search +2, and Charisma-related skills +1 for 24 hours. The after-effect is Intelligence −2, with the printed 12 hours awake or 8 hours of sleep language. | 52 |
-| Mutagenic Serum | — | — | Kills a mutant target in the game. | 52 |
-| Mutie | 2000 | — | Strength and Constitution +4, Charisma and Intelligence −4 for about 12 hours. At expiry, Endurance DC 15 or take 2d6 damage. | 52–53 |
-| Psycho | 400 | 30% | For six hours, Strength and Dexterity +3, DR 5 and Intelligence −3. Then Strength and Dexterity −3 for 12 hours or until eight hours of sleep. | 53 |
-| Rad Away | 1500 | 10% | Administration takes about one in-game hour. Treats radiation with no amount specified. Actions −2 for 2d6 hours afterward. The text links addiction with −5 Fortitude against radiation. | 53 |
-| Rad X | 300 | — | Each pill gives +2 Fortitude against radiation, to a maximum of +10. No duration is supplied. | 53 |
-| Stim Pack | 150 | — | Heal 1d8+1 HP. | 53 |
-| Super Stim Pack | 500 | — | Heal 2d8+1 HP. Lose 1d4−1 HP after an hour. | 53 |
-| Trauma Pack | 600 | — | Heal 3d8+1 HP. Lose 2d4−1 HP after an hour. | 53 |
-| Ultra Stim Pack | 1000 | — | Heal all sustained damage. After 1d6 hours, Fortitude DC 15. Lose the amount originally healed on failure, half on success. | 53 |
-| Voodoo | 400 | — | Dexterity +2, all rolls +2, and 1d8 temporary HP for half an hour. Then lose those temporary HP and take −2 Dexterity and −2 on all rolls for about an hour. | 53 |
+[Chem prices and doses](guide-health.md#chem-effects-by-dose)
 
 ## Weapons and ammunition
 

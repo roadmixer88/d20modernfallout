@@ -18,27 +18,20 @@ A devastation zone is mostly rubble. A destruction zone contains heavily damaged
 
 ## Radiation and total cover
 
-Under the published tabletop rule, each 10 points of hardness in total cover reduces radiation exposure by one degree. Determine exposure first and then use the [radiation sickness rules](future-player-environments.md), with Core precedence where shared figures conflict.
+Check what separates the party from the hazard. If it grants total cover, use its hardness to [reduce the exposure degree](guide-health.md#radiation-exposure).
 
 ## Flash radiation exposure
 
-For a surviving character exposed to the flash of an already established in-game event, use one round of source exposure. The devastation zone is severe, the destruction zone moderate and the damage zone light. Apply total cover where it qualifies.
+For survivors of a flash, use the [flash rule for their zone](guide-health.md#fallout-zones-and-creature-attacks) rather than the long-term area intensity.
 
 ## Fallout and fallout residue
 
-Use Chapter 2 for active fallout. The GM assigns residual irradiated areas, from light to severe. Use the era table for irradiation associated with the original blast zones.
+Use the Chapter 2 hazards for active fallout. For lingering contamination, the GM assigns an area intensity from light to severe.
 
 ### Table 1-2 — Blast Zone Radiation
 
-| Zone | Aftermath | Generation 0 | Dark Ages | New World |
-| --- | --- | --- | --- | --- |
-| Crater | severe | high | moderate | light |
-| Devastation zone | moderate | light | — | — |
-| Destruction zone | light | — | — | — |
-| Damage zone | — | — | — | — |
+For an original blast zone, look up the [zone and campaign era](guide-health.md#fallout-zones-and-creature-attacks) to find the residual intensity.
 
 ## Radiation in Play
 
-Irradiated areas can shape a route or create a choice between a detour and short exposure. Persistent exposure can erode character abilities and impede play. The setting guidance favors using radiation for consequential choices.
-
-Page 14’s attack-planning table is outside this player reference. Use predefined fictional zone boundaries for the rules above.
+Give the party a meaningful choice between a quick crossing and a safer detour. Use established zone boundaries so players can judge how long each route will leave them exposed.

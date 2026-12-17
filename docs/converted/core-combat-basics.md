@@ -10,7 +10,7 @@ Combatants start flat-footed. The GM determines awareness. When some combatants 
 
 ### Combat Statistics
 
-An attack is 1d20 + attack bonus against the target’s Defense. Natural 1 always misses, natural 20 always hits and threatens a critical. Ordinary nonproficiency applies −4. A melee attack uses base attack + Strength modifier + size modifier. A ranged attack uses base attack + Dexterity modifier + range penalty + size modifier.
+Use the attacker’s size for the attack roll and the defender’s size for Defense. Apply each modifier once in the [attack sequence](guide-combat.md#resolve-one-attack).
 
 ### Table 5-1 · Size Modifiers
 
@@ -28,7 +28,7 @@ Use creature size, which differs from the size categories for weapons and object
 | Diminutive | Rat | +4 |
 | Fine | Horsefly | +8 |
 
-A ranged attack at less than one increment receives no penalty. Each full increment imposes a cumulative −2. Thrown weapons reach five increments and projectile weapons reach ten.
+For a ranged attack, check the weapon’s [range increment and maximum distance](guide-combat.md#position-range-and-movement).
 
 **Damage.** Subtract damage from current HP. A hit deals at least 1 damage even after penalties. For melee and thrown weapon damage, add Strength as applicable. The off-hand weapon uses half the Strength bonus. A two-handed weapon uses one and a half times the bonus, except that a light weapon uses its ordinary Strength bonus.
 
@@ -36,23 +36,19 @@ A ranged attack at less than one increment receives no penalty. Each full increm
 
 Source: PDF pages 131–132.
 
-> **Combat Basics**
->
-> A round is about 6 seconds. On a normal turn, take an attack and move action in either order, two move actions, or a full-round action. Free actions can accompany these, subject to the GM. With no other literal movement, take a 5-foot step. Full attacking uses a full-round action. A charge moves in a straight line up to twice speed, then attacks at +2 with −2 Defense until the next turn.
->
-> Moving out of a threatened square or taking certain distracting actions can provoke. The 5-foot step and the initial square of a withdraw are exceptions. The standard limit is one attack of opportunity per round.
->
-> At 1 HP or more you can act normally. At 0 HP you’re disabled, at −1 through −9 you’re dying, and at −10 or less you’re dead. Stabilizing requires a DC 20 Fortitude check. A DC 15 Treat Injury check stops HP loss. A single nonlethal attack equaling or exceeding current Constitution triggers a DC 15 Fortitude save. Success dazes for 1 round, and failure renders the target unconscious for 1d4+1 rounds. Apply the detailed chapter sections when resolving these conditions.
+Before moving or attacking, check [which actions provoke](core-combat-actions.md#choosing-an-action). When damage takes a target to 0 HP or below, resolve [injury and death](core-combat-part-3.md#injury-and-death).
 
 **Multiplying damage.** Roll normal damage with static modifiers once per multiplier and sum the results. Extra damage dice are added once.
 
-**Critical hits.** A natural 20 hits and threatens. Expanded threat ranges still require a hit unless the roll was a natural 20. Confirm using a second attack roll with the same modifiers. Failure to confirm gives normal damage. The default damage multiplier is ×2.
+**Critical hits.** Check [confirmation and trait exceptions](guide-combat.md#resolve-one-attack) before multiplying. For example, a ×2 hit with 1d8+3 ordinary damage and 1d6 extra damage deals 2d8+6 plus 1d6.
 
 ## Defense and saving throws
 
 Source: PDF page 133.
 
-**Defense** is 10 + applicable Dexterity + class + equipment + size, with applicable other effects. A situation that denies Dexterity also denies dodge bonuses, which otherwise stack. Class Defense stays when flat-footed. **Touch Attacks** omit equipment and armor bonuses and retain other applicable contributions. A saving throw is 1d20 + base save + ability modifier with any other modifiers. Natural 1 always fails and natural 20 always succeeds.
+**Defense.** Dodge bonuses stack with each other. Apply the [touch and flat-footed adjustments](guide-combat.md#resolve-one-attack) as needed.
+
+**Saving throws.** Roll 1d20 + base save + ability modifier with any other modifiers. Natural 1 always fails and natural 20 always succeeds.
 
 ## Initiative and surprise
 

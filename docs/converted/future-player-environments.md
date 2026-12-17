@@ -4,40 +4,19 @@ Source: *d20 Future*, physical PDF pages 81–86 (printed 80–85).
 
 ## Radiation Sickness
 
-Use the Core disease procedure. Distinguish time spent in an irradiated area from exposure to a particular radioactive source. Add time exposed within a 24-hour period and round up to the next time column. Four exposures of three rounds total 12 rounds and use the 10-minute column. Use the resulting degree to look up the Fortitude DC, incubation, and Constitution damage.
-
-Apply the [Core web enhancement’s radiation rules](core-player-web-enhancement-radiation.md) where their overlapping entries differ. Future also gives an incubation schedule and a moderately radioactive source row, which the [Future Tech Core Containment rules](future-tech-player-starship-design.md#core-containment) uses for a breached core.
+[Radiation sickness](guide-health.md#radiation-sickness)
 
 ### Table 4-1 — Radiation Exposure
 
-| Exposure type | Situation | 1 round | 1 minute | 10 minutes | 1 hour | 1 day |
-| --- | --- | --- | --- | --- | --- | --- |
-| Area | Lightly irradiated | mild | mild | mild | mild | low |
-| Area | Moderately irradiated | mild | mild | low | low | moderate |
-| Area | Highly irradiated | low | low | moderate | moderate | high |
-| Area | Severely irradiated | moderate | moderate | high | high | severe |
-| Source | Lightly radioactive materials | mild | mild | low | low | low |
-| Source | Moderately radioactive materials | low | low | moderate | moderate | moderate |
-| Source | Highly radioactive materials | moderate | moderate | high | high | high |
-| Source | Severely radioactive materials | high | high | severe | severe | severe |
-
-The duration header reads “Time of Exposure (Minimum).” The accompanying worked example uses the round-up procedure in the text. The Core enhancement assigns different values for the first three area intensities at one day, highly radioactive sources at one day, and severely radioactive sources at one round.
+[Radiation exposure](guide-health.md#radiation-exposure)
 
 ### Table 4-2 — Radiation Sickness
 
-| Degree | Fortitude DC | Incubation | Initial and secondary Constitution damage |
-| --- | --- | --- | --- |
-| mild | 12 | 1 day | 1d4−2* |
-| low | 15 | 4d6 hours | 1d6−2* |
-| moderate | 18 | 3d6 hours | 1d6−1* |
-| high | 21 | 2d6 hours | 1d6 |
-| severe | 24 | 1d6 hours | 2d6 |
-
-* Minimum damage 0 Constitution. The source marks the first three rows.
+[Radiation sickness](guide-health.md#radiation-sickness)
 
 ## Treating Radiation Sickness
 
-Treat Injury’s treat disease option applies and requires a medical kit. Specific advanced medicine such as neutrad, and technologies such as nanites or cybernetic implants, can cure radiation sickness or counter its effects under their individual rules.
+Use [Treat Injury with a medical kit](guide-health.md#poison-and-disease). Neutrad, nanites or cybernetic implants may cure the sickness or counter its effects as specified in their entries.
 
 ## Normal Gravity
 

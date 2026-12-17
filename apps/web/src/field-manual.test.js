@@ -9,13 +9,17 @@ import { chapters, artSubjects } from '../../../scripts/manual-inventory.js'
 const source = fileURLToPath(new URL('../../../docs/converted/', import.meta.url))
 const output = mkdtempSync(join(tmpdir(), 'field-manual-'))
 const read = name => readFileSync(join(output, name), 'utf8')
+const redirects = new Map()
 const pages = new Map()
 const searchIndex = html => JSON.parse(html.match(/id="rule-index">(.+?)<\/script>/)[1])
 
 beforeAll(() => {
   buildCompendium(output)
   for (const name of readdirSync(output).filter(name => name.endsWith('.html'))) {
-    pages.set(name, read(name))
+    const html = read(name)
+    const redirect = html.match(/id="destinations">(.+?)<\/script>/)
+    if (redirect) redirects.set(name, JSON.parse(redirect[1]))
+    else pages.set(name, html)
   }
 }, 30000)
 afterAll(() => rmSync(output, { recursive: true, force: true }))
@@ -24,9 +28,11 @@ test('all converted rule extracts have a single entry in the book', () => {
   const files = chapters.flatMap(chapter => chapter.files)
   const extracts = readdirSync(source).filter(file => file.endsWith('.md') && file !== 'README.md')
   expect(files.filter(file => !file.startsWith('../')).sort()).toEqual(extracts.sort())
-  expect([...pages.keys()].filter(file => !file.startsWith('approved')).length).toBe(files.length + 1)
-  const index = pages.get('index.html').split('<main')[1]
-  for (const file of files) expect(index).toContain('href="' + basename(file, '.md') + '.html"')
+  const urls = files.map(file => basename(file, '.md') + '.html')
+  const guides = urls.filter(url => url.startsWith('guide-'))
+  expect([...redirects.keys()].sort()).toEqual(urls.filter(url => !guides.includes(url)).sort())
+  expect(searchIndex(pages.get('index.html')).map(([, url]) => url)).toEqual(guides)
+  for (const url of redirects.keys()) expect(read(url)).not.toContain('<main')
 })
 
 test('readers can find topics without navigating the original page layout', () => {
@@ -44,7 +50,7 @@ test('readers can find topics without navigating the original page layout', () =
     const layout = body.match(/\b(?:left|right)[ -]column|column break|across the gutter|illustration caption|Docling/i)
     expect(layout?.[0], name).toBeUndefined()
   }
-  const combat = pages.get('core-combat-basics.html')
+  const combat = pages.get('guide-combat.html')
   expect(combat).toContain('class="source-toggle"')
   expect(combat).toContain('<p class="source">Source: PDF pages 129–130.</p>')
   expect(combat).toContain('<p>Combatants start flat-footed.')
@@ -63,11 +69,19 @@ test('topic guides connect the original variants without publishing them in Fall
     expect(article).toContain('2277')
     expect(pages.get('approved.html')).not.toContain(file)
   }
-  for (const file of ['core-player-web-enhancement-radiation', 'fallout-player-combat', 'future-player-environments']) {
-    const article = pages.get(file + '.html').split('<main')[1]
-    expect(article).toContain('href="guide-health.html"')
+  for (const [file, id] of [
+    ['core-player-web-enhancement-radiation', 'radiation-exposure'],
+    ['fallout-player-combat', 'radiation'],
+    ['future-player-environments', 'radiation-sickness'],
+  ]) {
+    expect(redirects.get(file + '.html')[id]).toMatch(/^guide-health\.html#/)
   }
+  expect(redirects.get('fallout-player-combat.html')['']).toMatch(/^guide-combat\.html#/)
+  expect(redirects.get('fallout-player-combat.html').radiation).toBe('guide-health.html#radiation-exposure')
+  expect(redirects.get('fallout-player-perks-classes.html').barter).toBe('guide-trade.html#barter-and-trade-units')
   const radiation = pages.get('guide-health.html').split('<main')[1]
+  expect(radiation.match(/>Radiation exposure<\/h\d>/gi)).toHaveLength(1)
+  expect(radiation.match(/>Radiation sickness<\/h\d>/gi)).toHaveLength(1)
   expect(radiation).toContain('Where the radiation tables differ')
   expect(radiation).toContain('Light area, 1 day</td>\n<td>Mild</td>\n<td>Low</td>')
 })
@@ -98,9 +112,16 @@ test('section links and inter-book references resolve to unique targets', () => 
       }
     }
   }
+  for (const [name, targets] of redirects) {
+    expect(targets[''], name).toBeTruthy()
+    for (const href of Object.values(targets)) {
+      const [file, fragment] = href.split('#')
+      if (!ids.get(file)?.has(fragment)) broken.push([name, href])
+    }
+  }
   expect(broken).toEqual([])
-  const ruins = pages.get('apocalypse-player-ruins-trade.html')
-  expect(ruins).toContain('href="core-skills-part-3.html#survival">Survival</a> check')
+  const ruins = pages.get('guide-skills.html')
+  expect(ruins).toContain('href="guide-skills.html#survival">Survival</a> check')
   expect(ruins).toContain('<th scope="col">')
 })
 
@@ -122,7 +143,7 @@ test('Fallout only isolates approved entries, search, navigation and conditional
   }
   expect(pages.get('approved-advanced.html')).toContain('Faction membership required')
   expect(pages.get('approved-powers.html')).toContain('Progression unlock required')
-  expect(pages.get('core-skills-part-3.html')).toContain('data-alternate="approved-skills.html#core.skill.survival"')
+  expect(pages.get('guide-skills.html')).toContain('data-alternate="approved-skills.html#core.skill.survival"')
   for (const [name, html] of pages) {
     if (!name.startsWith('approved')) continue
     const links = html.split('<div class="layout">')[1].matchAll(/<a [^>]*href="([^"]+)"/g)
@@ -133,9 +154,9 @@ test('Fallout only isolates approved entries, search, navigation and conditional
 
 test('each subject has one distinct drawing placed on its assigned page', () => {
   const drawings = new Set()
-  for (const { file, id } of artSubjects) {
+  const html = [...pages].filter(([name]) => name.startsWith('guide-')).map(([, body]) => body).join('')
+  for (const { id } of artSubjects) {
     const path = 'art/' + id + '.svg'
-    const html = pages.get(basename(file, '.md') + '.html')
     expect(html.split('src="' + path + '"').length, path).toBe(2)
     const svg = read(path)
     expect(svg).toContain('<svg ')

@@ -13,17 +13,15 @@ Use Core for movement and damage in 2277. Check the vehicle’s actual fuel, mod
 
 **2277 vehicle profiles.** Use the Buggy’s listed 80 (8) squares per round instead of deriving speed from the 45 mph description. The Scouter has one driver and zero dedicated passenger seats, but can carry one passenger in place of cargo. For a Stripped Frame, add 200 lb. of available cargo capacity once. This resolves the discrepancy with the Apocalypse table’s 100 lb. adjustment. Occupants have one-quarter cover and hardness drops by 5 to a minimum of 5.
 
-See [Fallout vehicle profiles](fallout-player-equipment.md#table-5-21--vehicles), [fuel and cover](fallout-armor-vehicle-rules.md#vehicles), [Apocalypse mileage and modifications](apocalypse-player-equipment-travel.md) and [2277 availability](../fallout-ruleset.md#equipment-availability).
+See [Fallout vehicle profiles](fallout-player-equipment.md#table-5-21--vehicles), [fuel and cover](fallout-armor-vehicle-rules.md#vehicles), [Apocalypse mileage and modifications](apocalypse-player-equipment-travel.md#table-2-15--new-vehicles) and [2277 availability](../fallout-ruleset.md#vehicles-and-transport).
 
 Source: *Fallout d20 Rules*, PDF pp. 78–79, Table 5-21. *d20 Apocalypse*, PDF pp. 24–39, Tables 2-8, 2-16 and 2-18. Campaign decisions FALLOUT-18 and APOCALYPSE-10.
 
 ## Run a round of pursuit
 
-1. **Choose scale.** Use 5-foot squares when individual positions matter. Count vehicle movement from the rear and attack range from the weapon. For a long chase, use 50-foot squares. Vehicles sharing a chase square count as 20 feet apart for attacks. They do not automatically collide.
-2. **Assign roles.** Entering a vehicle and starting it usually take one move action each. Choose individual initiative or roll once per vehicle using its initiative modifier. A copilot can spend a move action aiding the driver.
-3. **Declare speed.** At the start of the driver’s action keep the previous category or change by one, subject to fuel and vehicle limits. Start at alley speed. Most vehicles reverse only at alley speed. The first top-speed figure is for character scale and the parenthesized one for chase scale.
-4. **Move.** Driving costs a move action. Select a distance within the band without exceeding top speed. Count every second diagonal as two squares. Vehicles cannot double move or run. Use the listed Maneuver modifier on relevant Drive or Pilot checks.
-5. **Turn or attempt a stunt.** After moving straight for the turn number, spend one square to turn 45 degrees. Simple maneuvers require no check. Attempt one stunt while moving and spend the attack action for a second stunt or keep it to attack.
+1. **Set the scene.** Assign driver, copilot, gunners and passengers. Choose [character or chase scale](core-maneuvers-vehicle-scale.md#multiple-grapplers-and-vehicle-scale) and [initiative](core-vehicle-combat.md#vehicle-initiative).
+2. **Declare speed.** Use the [speed change rules](core-vehicle-combat.md#vehicle-speed-and-declaring-speed) and any fuel limits. The first top-speed figure is for character scale and the parenthesized one for chase scale.
+3. **Spend movement.** Choose a distance within the band and below or at top speed. Use the turn number as the minimum straight movement before a turn. Check [maneuvers](core-vehicle-combat.md#turns-and-obstacles) and [stunts](core-vehicle-combat.md#stunts-jumps-and-sideswipes) for specific costs and checks.
 
 | Speed | Character squares / turn number | Chase squares / turn number | Defense | Onboard attacks and skill checks |
 | --- | --- | --- | ---: | ---: |
@@ -35,31 +33,31 @@ Source: *Fallout d20 Rules*, PDF pp. 78–79, Table 5-21. *d20 Apocalypse*, PDF 
 
 **Example.** A Buggy at highway speed can move 6–8 chase squares. It must move two squares before a normal turn. Its Defense increases by 2 and onboard attacks and Drive checks take −2.
 
-**Break pursuit.** Heavy traffic grants +8 to Hide when blending with other vehicles. Before a turn, win Bluff against the pursuer’s Sense Motive to impose −5 on a Drive check to follow. If the turn requires no check, the trick has no effect.
+To break pursuit, use [traffic and evasive turns](core-vehicle-combat.md#hide-and-seek).
 
 Source: *d20 Modern Core Rulebook*, PDF pp. 124–128 and 156–162, Table 5-13. *Fallout d20 Rules*, PDF pp. 78–79.
 
 ## Jump a gap
 
-Move straight for the turn number before jumping. Add the speed adjustment to the base Drive DC, then apply the ordinary onboard modifier to the roll. If movement runs out, finish at the start of the next turn. Failure causes a collision with the gap or the far side.
+Core puts exactly 8 feet in both the culvert and creek bands. **2277** uses the lower DC at that boundary. Use the [jump procedure](core-vehicle-combat.md#jump) to resolve a short approach, insufficient movement or a miss.
 
-| Gap width | Base Drive DC in 2277 |
-| --- | ---: |
-| 1–3 ft. | 15 |
-| 4–8 ft. | 20 |
-| Over 8 through 15 ft. | 25 |
-| 16–25 ft. | 35 |
-| 26–40 ft. | 45 |
+| Gap width | Example | Base Drive DC in 2277 |
+| --- | --- | ---: |
+| 1–3 ft. | Ditch | 15 |
+| 4–8 ft. | Culvert | 20 |
+| Over 8 through 15 ft. | Creek or small ravine | 25 |
+| 16–25 ft. | Narrow road or small pond | 35 |
+| 26–40 ft. | Wide road or small river | 45 |
 
-Adjust the DC by +10 at alley speed, +5 at street speed, +0 at highway speed or −5 at all-out speed. **Core** includes 8 feet in two bands. **2277** assigns exactly 8 feet to DC 20.
+Adjust the DC by +10 at alley speed, +5 at street speed, +0 at highway speed or −5 at all-out speed. Apply the normal onboard modifier to the roll.
 
 Source: *d20 Modern Core Rulebook*, PDF pp. 157 and 160. Campaign decision CORE-24.
 
 ## Fire from a vehicle or target an occupant
 
-Use the driver’s or gunner’s ranged attack modifier for a mounted weapon. Check its firing arc. A fixed mount covers one direction, a partial turret three adjacent arcs and a full turret all directions. A driver with 5 Drive ranks gets +2 synergy when firing a mounted weapon while driving. Driving usually leaves one attack action. Gunners can make full attacks. For specialized aircraft, lacking the matching Aircraft Operation feat costs −4 on Pilot checks and aircraft weapon attacks.
+For mounted weapons, check the [firing arc](core-vehicle-combat.md#mounted-fire-arcs) and [crew attack options](core-vehicle-combat.md#attack-options). On specialized aircraft, lacking the matching Aircraft Operation feat costs −4 on Pilot checks and aircraft weapon attacks.
 
-Against the vehicle, add speed Defense to its listed Defense. Against an occupant, add speed Defense and applicable [cover](guide-combat.md#cover-and-concealment) to the occupant’s own Defense. On a hit through an intact closed window, damage the glass first. Normal glass absorbs 3 hardness and 2 HP, so 9 damage leaves 4 for the occupant.
+Choose the [vehicle or a specific occupant](core-vehicle-combat.md#targeting-occupants-and-cover) as your target. Use the occupant’s [cover](guide-combat.md#cover-and-concealment) both for Defense against attacks and to find their share of damage in a collision. Resolve [closed windows](core-vehicle-combat.md#windows-and-windshields) separately.
 
 | Occupant cover | Fallout examples | Defense from cover | Share of collision damage before save |
 | --- | --- | ---: | ---: |
@@ -74,25 +72,15 @@ Source: *d20 Modern Core Rulebook*, PDF pp. 78, 146, 157–158 and 161–164. *F
 
 ## Resolve a collision or ram
 
-At character scale, ram by moving into the target square. At chase scale, declare a ram as a simple maneuver. The target driver in a chase can make a DC 15 Reflex save to halve damage to both vehicles.
+Is this an ordinary collision, a deliberate [ram](core-vehicle-combat.md#ram) or a [sideswipe](core-vehicle-combat.md#sideswipe)? The maneuver determines who can save and whether the save protects both vehicles.
 
-1. Use the **higher speed** for die type. Alley uses d2, street d4, highway d8 and all-out d12.
-2. Use the **smaller participant** for the number of dice. Below Tiny uses 0, Tiny 1, Small 2, Medium 4, Large 8, Huge 12, Gargantuan 16 and Colossal 20.
-3. Multiply by direction. A stationary object or perpendicular impact uses ×1. Against a moving vehicle use ×2 head-on, ×½ from behind or ×¼ for a sideswipe. The front and rear bands include 45-degree approaches. Reverse front and rear for a reversing vehicle.
-4. Apply the result to both participants. In an ordinary collision a moving target generally has Reflex DC 15 for half. Apply vehicle hardness. Use each occupant’s cover share separately and allow Reflex DC 15 to halve that occupant’s damage.
-5. Reduce both vehicles’ speeds by two categories. The responsible driver checks Drive DC 15 immediately and the other driver checks at the start of their next action. On failure spin, or roll the vehicle if the check failed by 10 or more.
-
-**Sideswipe exception.** Travel side by side in the same direction and spend one square at character scale, or share a chase square in the same direction at no movement cost. Roll Drive DC 15, adding 5 per category the target is smaller, subtracting 5 per category larger and subtracting 2 per speed category difference. Both vehicles take quarter collision damage even on failure. The target driver can halve both with Reflex DC 15. Only a successful sideswipe forces the target’s DC 15 Drive check for control at the start of their next action.
-
-See [Core collision and control procedures](core-vehicle-combat.md) and [2277 chase rulings](../fallout-ruleset.md#vehicle-chases-collisions-and-repairs).
+**Example.** A Large vehicle hits a Huge vehicle head-on at street speed while the other is moving at highway speed. Use the smaller size, Large, for eight dice and the faster speed, highway, for d8s. Head-on doubles the result. Roll 8d8 and double the total before saves and hardness. Resolve [vehicle damage and driver checks](core-vehicle-combat.md#collisions-and-ramming), then check [each occupant](core-vehicle-combat.md#damage-to-vehicle-occupants).
 
 Source: *d20 Modern Core Rulebook*, PDF pp. 159–162, Tables 5-14 and 5-15.
 
 ## Disable and repair a vehicle
 
-At 0 HP the vehicle stops functioning. If moving, it slows one category per round and can only make simple 45-degree turns. A disabling hit dealing at least half maximum HP triggers an explosion in 1d6 rounds. Inside, take 10d6 damage with Reflex DC 20 for half. Within 30 feet outside, take half the inside damage with Reflex DC 15 for half. At negative maximum HP the vehicle is destroyed beyond repair.
-
-**Hands-on repair.** In a suitable facility, make a DC 20 Repair check per hour to restore 2d6 HP on success. Apply −4 without a mechanical tool kit. **Paid service** generally restores all HP in one day per 10 HP of damage.
+After [applying damage](core-vehicle-combat.md#damaging-vehicles-and-repairing-damage), check whether the vehicle can be repaired. **Hands-on repair** requires a suitable facility. Roll Repair DC 20 per hour to restore 2d6 HP on success. Apply −4 without a mechanical tool kit. **Paid service** generally restores all HP in one day per 10 HP of damage.
 
 | HP of damage | 1–10 | 11–20 | 21–30 | 31+ |
 | --- | ---: | ---: | ---: | ---: |
@@ -104,11 +92,9 @@ Source: *d20 Modern Core Rulebook*, PDF pp. 124 and 164, Table 4-13. Campaign de
 
 ## When pedestrians, riders and mecha join the chase
 
-**Future Tech.** Choose the scale that fits the heroes’ actions. On a character map, use normal vehicle participation at alley or street speed. A high-speed pass at highway or all-out speed lets the pilot make one attack with speed penalties. Ground characters need a readied attack. For a vehicle crossing through traffic, characters in its path can dodge with Reflex DC 15 or take collision damage as stationary objects.
+**Future Tech.** If heroes are on foot, distinguish a [high-speed pass](future-tech-player-combat.md#vehicle-bombing-run) from a vehicle [driving through a crowd](future-tech-player-combat.md#playing-in-traffic). If the chase itself is the focus, [convert characters and mecha](future-tech-player-combat.md#characters-and-mecha-in-a-chase) to chase scale.
 
-On a chase map, characters and mecha use four times base speed as top speed. Running characters lose ordinary attacks while moving and use Dexterity for stunts or appropriate Balance or Tumble checks. Mecha use the operator’s Drive or Pilot, Dexterity modifier for Maneuver and superstructure hardness.
-
-**Boarding and exterior movement.** Future Tech requires a melee touch attack against the moving vehicle, then grapple opposed by Drive or Pilot to hang on. Entry through an opening comes later. Apocalypse governs moving on top at up to half speed. Roll Balance DC 10 for each move or attack action, then Reflex DC 15 on failure. Apply speed modifiers to both. A successful save leaves the rider prone, holding on and dropping held items. Failure means a fall. With the Apocalypse Shake Off stunt, Drive DC 15 reduces speed one category and forces exterior riders to make Balance DC 20 or fall.
+**Boarding and exterior movement.** Use [Future Tech forced boarding](future-tech-player-combat.md#forced-boarding--vehicle) to grab a moving vehicle. For movement on top, Apocalypse allows up to half speed. Roll Balance DC 10 for each move or attack action, then Reflex DC 15 on failure. Apply speed modifiers to both. A successful save leaves the rider prone, holding on and dropping held items. Failure means a fall. With the Apocalypse Shake Off stunt, Drive DC 15 reduces speed one category and forces exterior riders to make Balance DC 20 or fall. Failure turns the vehicle 45 degrees and requires Drive DC 15 to regain control.
 
 See [mixed-scale combat](future-tech-player-combat.md), [exterior riders](apocalypse-player-equipment-travel.md#movement-and-combat-on-a-vehicle) and [Core scale and roles](core-maneuvers-vehicle-scale.md).
 

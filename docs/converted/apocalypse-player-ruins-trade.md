@@ -199,11 +199,11 @@ Advanced covers disease Fortitude DC 23 or higher.
 
 ## Trade units, starting gear and Wealth
 
-Optional for a Fallout campaign. In the Apocalypse barter rules 1 TU is approximately one day of food, one handgun cartridge or one gallon of gas. Starting gear budget is twice 4d10 plus twice the Wealth bonus from occupation. Unspent starting TU are lost. Normal Wealth advancement, Wealth-granting features, Windfall and Profession do not apply where the barter variant has replaced Wealth.
+Use the [Apocalypse starting budget](guide-trade.md#barter-and-trade-units) only when the GM replaces Wealth. For example, a 4d10 result of 22 and an occupation bonus of +3 give 2 × (22 + 3) = 50 TU to spend. See the [equipment values](#table-2-5--equipment-trade-values) for individual costs.
 
 ## Bartering
 
-Give an indifferent merchant twice the TU you receive. A friendly merchant asks 1½ times the TU and a helpful merchant trades at parity. A merchant who needs the offered item may offer parity even if indifferent.
+When using [merchant attitudes](guide-trade.md#barter-and-trade-units), establish what the trader needs before comparing the two offers. Check [stock by trader](#equipment-availability-by-trader) for what can actually change hands.
 
 ## Additional gear
 
@@ -252,7 +252,7 @@ Include the value of gear already carried by opponents when determining the tota
 
 ## Reliability
 
-A natural 1 on an attempted attack or skill check using gear causes that attempt to fail and breaks the gear. See Making and Fixing Items for repair.
+Under the Apocalypse rule, a natural 1 on an attack or skill check using gear fails and breaks the gear. See [making and fixing items](apocalypse-player-equipment-travel.md#making-and-fixing-items) for repair.
 
 ### Table 2-5 — Equipment Trade Values
 

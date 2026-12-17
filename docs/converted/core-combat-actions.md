@@ -6,7 +6,7 @@ Source: *d20 Modern Core Rulebook*, physical PDF pages 135–138 (printed pages 
 
 Source: PDF page 135.
 
-**Awareness.** Sometimes only one side or a few combatants notice the other side. The aware combatants make initiative checks and each can take one attack or move action in the surprise round. Unaware combatants cannot act or use their Dexterity bonus to Defense while flat-footed.
+**Awareness.** An unaware combatant cannot act in the [surprise round](core-combat-basics.md#combat-sequence-and-attack-rolls) and loses the Dexterity bonus to Defense while flat-footed.
 
 A round is roughly six seconds. A round-based duration generally ends just before the same initiative count at which it began, after the stated number of rounds. You can take attack, move, full-round and free actions. A normal round permits an attack and a move in either order, two moves, or one full-round action, with GM-permitted free actions. Only a 5-foot step can accompany an otherwise stationary full-round action, and some full-round actions prohibit even that step.
 
@@ -88,7 +88,7 @@ Source: PDF page 137.
 
 Natural weapons can count as armed, and Combat Martial Arts can make an unarmed strike count as armed. The default Medium-size unarmed strike deals 1d3 + Strength modifier nonlethal damage. Declare a lethal strike first and take −4 on the attack unless another rule changes it.
 
-**Ranged Attacks** require line of sight and a target within the allowed range. Shooting or throwing at a foe engaged with an ally takes −4, unless the target has a part at least 10 feet from the nearest ally. Opposing adjacent creatures are normally engaged. Use the specific exception for unconscious or immobilized creatures. A longarm takes −4 against adjacent opponents.
+**Ranged Attacks** require line of sight and a target within the allowed range. Shooting or throwing at a foe engaged with an ally takes −4, unless the target has a part at least 10 feet from the nearest ally. Opposing adjacent creatures are normally engaged. Use the specific exception for unconscious or immobilized creatures. Check [longarm and range modifiers](guide-combat.md#position-range-and-movement) separately.
 
 ## Defense, movement and full-round actions
 
@@ -98,9 +98,9 @@ Source: PDF page 138.
 
 **Move actions.** Moving your speed prevents a 5-foot step. Climbing or swimming normally moves up to a quarter of speed, and crawling moves up to 5 feet. Drawing or stowing gear and opening a door are move actions. A character with BAB +1 can draw as part of movement.
 
-**Standing Up** from prone is a move action that provokes. This specific text conflicts with the table’s No entry for standing from prone, sitting, or kneeling.
+**Standing up.** The [2277 ruling on standing](guide-combat.md#position-range-and-movement) resolves the conflict between Table 5-2 and the specific action rule.
 
-**Start/Complete Full-Round Action** allows a move action at the end of one turn to begin the task. Complete it with the first action on the next turn. The **Full-Round Actions** heading leads across to **Charge** and **Full Attack** on the right.
+**Start/Complete Full-Round Action.** Use a move action at the end of one turn to begin the task. Complete it with the first action on your next turn.
 
 A charge normally moves at least 10 feet and at most twice speed in a straight line, stopping when within striking range. It allows a single melee attack at +2 and imposes −2 Defense until the next turn. When limited to one attack action, such as in a surprise round, charge movement is limited to one speed. No 5-foot step accompanies a full charge.
 

@@ -25,27 +25,25 @@ Source: [2277 implants](../fallout-ruleset.md#prosthetics-implants-and-enhanceme
 | Dermal Impact Armor | DR 2 against ballistic attacks and +2 Reflex against the listed explosive and flame weapons | Another DR 2 and +2 Reflex for those attacks, −1 Charisma |
 | Phoenix Armor Implants | DR 2 against lasers, plasma, electrical and other energy damage | Another DR 2 against energy, −1 Charisma |
 
-**Future cybernetic attachments** are for living recipients. The normal limit is 1 + Constitution modifier, minimum zero. Each excess attachment imposes a negative level until removed. Electricity attacks deal 50% more damage without an anti-shock implant. See [attachment limits and massive damage](future-player-cybernetics.md) for the consequences.
+**Future cybernetics.** Check the living recipient’s [attachment limit](future-player-cybernetics.md#cybernetic-attachments) and [vulnerabilities](future-player-cybernetics.md#cybernetic-vulnerabilities) before [surgery](future-player-cybernetics.md#building-repairing-installing-and-removing-cybernetics). For example, a +2 Constitution modifier permits three attachments. A fourth imposes a negative level until the excess is removed. Check the [Cybernetic Surgery feat](future-player-opening.md#feats-from-craft-cybernetics-to-mastercrafter) for installation time, penalties and risks.
 
-**Installation or removal.** With Cybernetic Surgery use Treat Injury DC 20 over 1d4 hours. Without the feat take −8, reduced to −4 with Surgery. Missing a surgery kit or facility imposes −4. Failure by 5–9 causes 1d4 temporary Constitution damage. Failure by 10 or more causes 1d4 Constitution drain. Fatigue lasts 24 hours, reduced by 2 hours per point over the DC, minimum 6 hours. Improper removal has its own permanent drain rule.
-
-**Repair is a separate job.** Future’s skill expansion restores 1d10 HP in one hour at Repair DC 30 with a suitable facility. Its cybernetics chapter gives a ten-hour DC 25 procedure for disabled or damaged attachments with −4 per missing electrical or mechanical kit. Check whether the problem is lost HP or a disabled or damaged condition. For an external attachment, [Disable Device](guide-skills.md#repair-equipment-or-restore-hit-points) can also be relevant.
+**Which Repair check?** For lost HP, use [Future’s skill expansion](guide-skills.md#repair-equipment-or-restore-hit-points), DC 30 for an hour. For a disabled or damaged attachment, the cybernetics procedure uses DC 25 over ten hours. An external attachment can also be targeted with Disable Device.
 
 Source: [Fallout services](fallout-player-equipment.md), PDF pp. 50–51. [Future skills and surgery](future-player-opening.md), PDF pp. 10–16, and *D20 Future*, PDF pp. 193–200.
 
 ## Operate or repair a robot
 
-**Fallout and 2277.** Robots are not a selectable player species. A robot encountered in play can still act independently. Hearing a floating robot requires DC 25. Spotting a buried Scurrybot requires DC 20. A Pacification Robot’s shock gun requires Fortitude DC 15 or causes paralysis for 2d6 rounds.
+**Fallout and 2277.** An independent robot can be an ally or a threat, but robots are unavailable as player species. See [detection and paralysis](fallout-bestiary-player-effects.md#detection-and-paralysis) for floating robots, buried Scurrybots and Pacification Robots.
 
-**Future robot heroes.** In settings that allow them, biodroids and bioreplicas have no Constitution, cannot take cybernetic attachments and need repair instead of natural healing. Each day requires eight hours of inactive recharge. Each missed day adds −1 on attacks, checks and saves until fully recharged. Repair DC 30 restores 1d10 HP per hour. At 0 HP the frame is destroyed. Check [brain survival](future-player-robotics.md#robot-resurrection).
+**Future campaigns.** A [robot hero](future-player-robotics.md#robot-heroes) needs recharge and repairs. Biodroids and bioreplicas lack Constitution and cannot receive a living character’s implants. When the frame reaches 0 HP, check [brain survival](future-player-robotics.md#robot-resurrection).
 
-**Future Tech.** Basic heroic frames start at +0 level adjustment. Evaluate extra capabilities together without counting traits already in the base frame. If using the [party Wealth ceiling](guide-trade.md#wealth-checks-and-selling), the result limits the design. See [frame and accessory guidelines](future-tech-player-robotics.md).
+**Future Tech** starts those basic frames at +0 level adjustment. Evaluate [added capabilities](future-tech-player-robotics.md#robot-level-adjustments) without charging twice for built-in traits. The optional [party Wealth ceiling](future-tech-player-robotics.md#the-wealth-check-ceiling) limits the design without spending Wealth.
 
 Source: *Fallout d20 Rules*, PDF pp. 14, 84–85, [robot encounters](fallout-bestiary-player-effects.md#detection-and-paralysis). *D20 Future*, PDF pp. 175–192. *d20 Future Tech*, PDF pp. 83–85.
 
 ## Run a mecha encounter
 
-Choose the model before initiative. Check [frames](future-tech-player-mecha-models.md) and [fitted systems](future-tech-player-mecha-equipment.md) before applying bonuses. Both use character combat. Use [mixed-scale combat](future-tech-player-combat.md) when units of different scales interact.
+Choose the model before initiative. Both models use character combat. Check the [frame](future-tech-player-mecha-models.md) and [fitted systems](future-tech-player-mecha-equipment.md) before applying bonuses. Use [mixed-scale combat](future-tech-player-combat.md) when units of different scales interact.
 
 | Question | Future standard mecha | Future Tech walking tank |
 | --- | --- | --- |
@@ -54,10 +52,8 @@ Choose the model before initiative. Check [frames](future-tech-player-mecha-mode
 | Which statistics matter? | Use the operator and fitted equipment under the normal rules | Add size and gear Strength bonuses to base Strength. Add the pilot’s Dexterity bonus to base Dexterity. Constitution equals final Strength. Mental scores come from the pilot. |
 | What happens to the Tempest example? | Use the correct model first | Base Dexterity 6 plus the pilot’s +1 gives 7 in 2277. The example lists 6. |
 
-**Crew.** A copilot can spend an attack action to fire a mounted ranged weapon in its facing direction. This spends an existing attack. The operator and copilot cannot each fire the same weapon under this rule. A copilot can instead use an attack action and Repair DC 25 for a temporary system repair lasting their Intelligence modifier in rounds, minimum one.
+**Crew and damage.** A [copilot](future-tech-player-mecha-combat.md#mecha-copilot-actions) spends an existing attack to fire a mounted weapon. The operator cannot fire the same weapon again under this rule. Distinguish a hit on [installed equipment](future-tech-player-mecha-combat.md#sundering-mecha-equipment) from a hit on an [empty or wrecked slot](future-tech-player-mecha-combat.md#damaging-equipment-slots). Only the latter passes part of the damage to the machine.
 
-**Damage.** Distinguish the equipment, mounting slot, machine and occupants. Under Future Tech, a mounted system stops at half HP and is destroyed at 0. Damage to equipment does not reduce machine HP. An empty slot or a slot with destroyed equipment has 10% of the mecha’s maximum HP. Half the damage that gets through hardness to that slot also goes to machine HP.
-
-**2277 corrections.** Start Advanced Diagnostics with a move action. Each uninterrupted hour restores 1d10 bonus HP up to the normal maximum. Moving or attacking interrupts the hour. When a metabot separates, divide accumulated damage evenly, distributing remainder points in the order declared at combination. Keep slot damage with its components.
+**2277 corrections.** Start [Advanced Diagnostics](future-player-mecha.md#advanced-diagnostics) with a move action. Restore 1d10 bonus HP per uninterrupted hour up to the normal maximum. Moving or attacking interrupts that hour. When [metabots separate](future-tech-player-mecha-models.md#metabots), damaged slots stay with their components. Split damage evenly and assign leftover points in the order declared at combination. For example, three components sharing 11 damage take 4, 4 and 3.
 
 Source: *D20 Future*, PDF pp. 153–174. *d20 Future Tech*, PDF pp. 63–82. [2277 piloted mecha](../fallout-ruleset.md#piloted-mecha-and-walking-tank-encounters), FUTURE-62, FUTURE-65 and FUTURE-83.

@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import MarkdownIt from 'markdown-it'
+import { topicSections } from './manual-topics.js'
 import { chapters, artSubjects } from './manual-inventory.js'
 import { manualArt, badgeArt } from './manual-art.js'
 import { campaignChapters, campaignLabels, campaignPage } from './manual-campaign.js'
@@ -29,6 +30,7 @@ function columnLabel(text) {
 
 // Keep variants distinguishable in search and navigation, with the topic first.
 function sourceName(file) {
+  if (file === '../fallout-ruleset.md') return '2277 campaign'
   if (file === '../rules-pilot.md') return 'Core'
   if (file === 'drugs.md') return 'Wasteland'
   if (file.startsWith('future-tech-')) return 'Future Tech'
@@ -110,9 +112,97 @@ function readPage(file, chapter, campaign) {
     if (!used.has(subject)) throw new Error(`Missing art destination in ${file}: ${subject.heading || subject.cell}`)
   }
   const guide = file.startsWith('guide-')
-  const origin = campaign || guide || file === '../fallout-ruleset.md' ? '' : sourceName(file)
+  const origin = campaign || guide ? '' : sourceName(file)
   const title = headings[0].text + (origin ? ' · ' + origin : '')
   return { file, chapter, tokens, headings, communities, url, title, origin, ids, guide }
+}
+
+// Move each complete block into one topic. Keep the original page and
+// fragment as the lookup key, even when another source uses the same title.
+function combineTopics(book, inputs) {
+  const guides = inputs.filter(page => page.guide)
+  const topics = new Map(guides.map(page => [page.url.slice(6, -5), page]))
+  const sources = inputs.filter(page => !page.guide)
+  for (const source of sources) {
+    source.targets = new Map()
+    source.includedIn = new Set()
+  }
+  for (const { source, topic, start, end, headings } of topicSections(sources)) {
+    const page = topics.get(topic)
+    if (!page) throw new Error('Missing topic guide: ' + topic)
+    const tokens = []
+    const era = source.file.startsWith('future-player-gear-pl') && headings[0].level === 3
+      ? source.headings.slice(0, source.headings.indexOf(headings[0])).findLast(h => h.level === 2)?.text
+      : null
+    const offset = (era ? 3 : 2) - Math.min(...headings.map(h => h.level))
+    for (const [index, heading] of headings.entries()) {
+      const { token, text } = heading
+      const next = headings[index + 1]
+      const block = source.tokens.slice(source.tokens.indexOf(token), next ? source.tokens.indexOf(next.token) : end)
+      // A category whose children all moved to other topics (for example
+      // equipment availability) now opens the guide's overview.
+      if (headings.length === 1 && block.length === 3 && !block[2].meta && heading.level > 1) {
+        source.targets.set(heading.id, page.url + '#' + page.headings[0].id)
+        continue
+      }
+      // A heading whose entire body is a single guide link is a bookmark
+      // for a merged rule. Keep its destination without another search hit.
+      const link = block.length === 6 && !block[2].meta && block[3].type === 'paragraph_open'
+        && block[4].content.match(/^\[[^\]]+\]\((guide-[\w-]+)\.md#([\w-]+)\)$/)
+      if (link) {
+        const target = topics.get(link[1].slice(6))
+        if (!target?.ids.has(link[2])) throw new Error('Missing consolidated rule: ' + block[4].content)
+        const href = target.url + '#' + link[2]
+        source.targets.set(heading.id, href)
+        if (heading.level === 1) source.targets.set('', href)
+        continue
+      }
+      tokens.push(...block)
+      for (const part of block) {
+        if (part.type === 'inline') part.originalPage = source
+      }
+      const level = index === 0 ? 2 : Math.min(6, heading.level + offset)
+      let id = heading.id
+      if (page.ids.has(id)) id = source.url.slice(0, -5) + '-' + id
+      if (page.ids.has(id)) throw new Error('Duplicate topic anchor: ' + id)
+      page.ids.add(id)
+      source.targets.set(heading.id, page.url + '#' + id)
+      if (heading.level === 1) source.targets.set('', page.url + '#' + id)
+      token.attrSet('id', id)
+      token.tag = block[2].tag = 'h' + level
+      const origin = era ? source.origin + ' · ' + era : source.origin
+      if (level === 2) token.attrSet('data-book', origin)
+      page.headings.push({ text, id, token, level, origin })
+    }
+    for (const [name, id] of source.communities) {
+      if (!tokens.some(token => token.type === 'tr_open' && token.attrGet('id') === id)) continue
+      page.ids.add(id)
+      page.communities.push([name, id])
+      source.targets.set(id, page.url + '#' + id)
+    }
+    // Carry an article-wide citation into each guide that receives part of
+    // the article. Leave section-specific citations alongside their rules.
+    if (tokens.length && start && source.tokens[3]?.attrGet('class') === 'source'
+        && !source.includedIn.has(topic)) {
+      tokens.splice(3, 0, ...source.tokens.slice(3, 6))
+    }
+    if (tokens.length) source.includedIn.add(topic)
+    page.tokens.push(...tokens)
+  }
+  return book.map(chapter => ({
+    ...chapter, pages: chapter.pages.filter(page => page.guide),
+  })).filter(chapter => chapter.pages.length)
+}
+
+// Static hosts cannot see a URL fragment. Resolve old bookmarks in the
+// browser, with a normal link for readers who disable JavaScript.
+function writeRedirect(output, source) {
+  const targets = JSON.stringify(Object.fromEntries(source.targets)).replaceAll('<', '\\u003c')
+  writeFileSync(join(output, source.url), `<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>${escape(source.title)}</title>
+<script type="application/json" id="destinations">${targets}</script>
+<script defer src="manual.js"></script>
+<p>${anchor(source.targets.get(''), 'Open ' + source.title)}</p></html>`)
 }
 
 function figure(subject, chapter, opener) {
@@ -133,27 +223,28 @@ function glossary(pages) {
   const terms = new Map()
   for (const page of pages) {
     for (const { text, level, id, kind } of page.headings) {
-      if (level === 1) continue
+      if (level === 1 || page.guide) continue
+      const destination = page.targets?.get(id) ?? page.url + '#' + id
       if (['class', 'feat', 'skill', 'perk', 'species', 'trait'].includes(kind)) {
-        terms.set(text, page.url + '#' + id)
+        terms.set(text, destination)
       }
       if (page.file === 'fallout-player-perks-classes.md' && text === 'Barter') {
-        terms.set(text, page.url + '#' + id)
+        terms.set(text, destination)
       }
       if (page.file.startsWith('core-skills-part-') && level === 2 && /^[A-Z][A-Za-z /]+(?: \(|$)/.test(text)) {
         const name = text.split(' (')[0]
-        if (!/[a-z] [a-z]/.test(name)) terms.set(name, page.url + '#' + id)
+        if (!/[a-z] [a-z]/.test(name)) terms.set(name, destination)
       }
       if ((page.file === 'core-feats-part-1.md' && level === 3) ||
           (page.file === 'core-feats-part-2.md' && level === 2 && text !== 'Source differences')) {
-        terms.set(text, page.url + '#' + id)
+        terms.set(text, destination)
       }
     }
     for (const subject of artSubjects) {
       if (subject.file !== page.file || !subject.heading) continue
       const target = page.headings.find(h => h.text === subject.heading)
       if (target && !subject.title.startsWith('Past ')) {
-        terms.set(subject.title, page.url + '#' + target.id)
+        terms.set(subject.title, page.targets?.get(target.id) ?? page.url + '#' + target.id)
       }
     }
   }
@@ -168,6 +259,7 @@ function resolveLink(href, page, byPath) {
   const [path, fragment] = href.split('#')
   const target = path ? byPath.get(resolve(sources, page.file, '..', path)) : page
   if (!target) return null
+  if (target.targets?.has(fragment ?? '')) return target.targets.get(fragment ?? '')
   if (!fragment) return target.url
   if (!target.ids.has(fragment)) throw new Error(`Unknown reference in ${page.file}: ${href}`)
   return (target === page ? '' : target.url) + '#' + fragment
@@ -189,7 +281,7 @@ function renderArticle(page, byPath, { terms, pattern }) {
     for (const child of token.children) {
       if (child.type === 'link_open') {
         insideLink = child
-        const href = resolveLink(child.attrGet('href'), page, byPath)
+        const href = resolveLink(child.attrGet('href'), token.originalPage ?? page, byPath)
         if (href) child.attrSet('href', href)
         else child.hidden = true
       }
@@ -228,11 +320,12 @@ function navigation(book, page) {
   const groups = book.map(chapter => {
     const links = chapter.pages.map(entry => {
       if (entry !== page) return anchor(entry.url, entry.title)
-      const sections = entry.headings.filter(h => h.level === 2 || h.level === 3)
-      const outline = sections.length ? list(sections.map(h => anchor('#' + h.id, h.text))) : ''
+      const sections = entry.headings.filter(h => h.level === 2 || (!entry.guide && h.level === 3))
+      const outline = sections.length ? list(sections.map(h =>
+        anchor('#' + h.id, h.origin ? h.text + ' · ' + h.origin : h.text))) : ''
       return `<a aria-current="page" href="#main">${escape(entry.title)}</a>${outline}`
     })
-    return `<details class="chapter"${chapter === page?.chapter ? ' open' : ''}>
+    return `<details class="chapter"${chapter.id === page?.chapter.id ? ' open' : ''}>
       <summary><span class="number">${chapter.number}</span><span>${escape(chapter.title)}</span></summary>
       ${list(links)}
     </details>`
@@ -273,21 +366,25 @@ function layout(book, page, content, home, alternate) {
 `
 }
 
+function lookup(label) {
+  return `<search class="lookup" hidden>
+      <label for="query">${label}</label>
+      <input type="search" id="query" placeholder="Search section titles" aria-controls="matches">
+      <span role="status"></span>
+      <ul id="matches"></ul>
+    </search>`
+}
+
 function indexContent(book, approved) {
   const guides = book.flatMap(chapter => chapter.pages.filter(page => page.guide))
   const index = book.flatMap(chapter => chapter.pages.map(page => [
-    chapter.title, page.url, page.headings.map((h, i) => [i ? h.text : page.title, h.id]).concat(page.communities),
+    chapter.title, page.url, page.headings.map((h, i) => [i ? h.text : page.title, h.id, h.origin]).concat(page.communities),
   ]))
   return `<p class="eyebrow">${approved ? '2277 campaign reference' : 'All sources'}</p>
     <h1>Rules compendium</h1>
     ${approved ? '<p class="scope-note">Character prerequisites, faction access and campaign unlocks still apply.</p>' :
-      '<p>Playing in 2277? Use <a href="fallout-ruleset.html">the campaign rules</a> when sources disagree. Turn on <strong>Fallout only</strong> to browse approved options.</p>'}
-    <search class="lookup" hidden>
-      <label for="query">Find a rule</label>
-      <input type="search" id="query" placeholder="Try Survival, Knight or Barter" aria-controls="matches">
-      <span role="status"></span>
-      <ul id="matches"></ul>
-    </search>
+      '<p>Playing in 2277? Use <a href="guide-campaign.html">the campaign rules</a> when sources disagree. Turn on <strong>Fallout only</strong> to browse approved options.</p>'}
+    ${lookup('Find a rule')}
     ${approved ? `<nav class="quick-links" aria-label="Common tasks">
       ${anchor('approved-creation.html', 'Create a character')}
       ${anchor('approved-skills.html', 'Check a skill')}
@@ -299,7 +396,7 @@ function indexContent(book, approved) {
       ${list(guides.map(page => anchor(page.url, page.title)))}
     </nav>`}
     <script type="application/json" id="rule-index">${JSON.stringify(index).replaceAll('<', '\\u003c')}</script>
-    ${book.map(chapter => `<section class="topic">
+    ${!approved ? '' : book.map(chapter => `<section class="topic">
       <h2 id="${chapter.id}">${chapter.number} / ${escape(chapter.title)}</h2>
       ${list(chapter.pages.filter(page => !page.guide).map(page => anchor(page.url, page.title)))}
     </section>`).join('')}`
@@ -312,38 +409,23 @@ function pager(previous, next, home) {
   </nav>`
 }
 
-function publish(output, book, approved) {
+function publish(output, book, approved, inputs = book.flatMap(chapter => chapter.pages)) {
   const home = approved ? 'approved.html' : 'index.html'
   const alternate = approved ? 'index.html' : 'approved.html'
   const pages = book.flatMap(chapter => chapter.pages)
-  const byPath = new Map(pages.map(page => [resolve(sources, page.file), page]))
-  const rules = glossary(pages)
-  // Reverse the guides' explicit citations so a reader arriving at an
-  // individual source can jump back to the comparison that uses it.
-  const references = new Map()
-  for (const guide of pages.filter(page => page.guide)) {
-    for (const token of guide.tokens) {
-      for (const link of token.children ?? []) {
-        if (link.type !== 'link_open') continue
-        const url = resolveLink(link.attrGet('href'), guide, byPath)?.split('#')[0]
-        if (!url || url === guide.url) continue
-        if (!references.has(url)) references.set(url, new Set())
-        references.get(url).add(guide)
-      }
-    }
-  }
+  const byPath = new Map(inputs.map(page => [resolve(sources, page.file), page]))
+  const rules = glossary(inputs)
   writeFileSync(join(output, home), layout(book, null, indexContent(book, approved), home, alternate))
   pages.forEach((page, i) => {
     const { number, title } = page.chapter
-    const guides = page.origin && references.get(page.url)
     const content = `<div class="reading-tools">
-      <a class="eyebrow" href="${home}#${page.chapter.id}">${number} / ${escape(title)}</a>
-      ${page.guide ? anchor(home + '#guides', 'All guides') : ''}
+      <a class="eyebrow" href="${home}#${page.guide ? 'guides' : page.chapter.id}">${number} / ${escape(title)}</a>
+
       ${page.origin ? `<span>${escape(page.origin)}</span>` : ''}
       <a href="${home}#query">Find a rule</a>
       <button type="button" class="source-toggle" hidden>Show sources</button>
     </div>` +
-      (guides ? `<nav class="guide-links" aria-label="Related guides">Compare rules · ${[...guides].map(g => anchor(g.url, g.title)).join(' · ')}</nav>` : '') +
+      (page.guide ? lookup('Find a section in this guide') : '') +
       renderArticle(page, byPath, rules) + pager(pages[i - 1], pages[i + 1], home)
     writeFileSync(join(output, page.url), layout(book, page, content, home, alternate))
   })
@@ -352,27 +434,27 @@ function publish(output, book, approved) {
 // Pair by subject area before comparing names. A spell and a psionic power
 // can share a name, as can a feat and a class (e.g. Negotiator).
 const counterparts = {
-  campaign: ['fallout-ruleset'],
+  campaign: ['guide-campaign', 'fallout-ruleset'],
   creation: ['guide-characters', 'guide-advancement', 'fallout-ruleset', 'core-character-generation', 'core-introduction-reviewed', 'core-character-resources', 'core-advancement-multiclass'],
   origins: ['fallout-character-creation'],
   occupations: ['core-occupations', 'future-starting-occupations-reviewed'],
   traits: ['fallout-player-traits'],
-  core: ['core-class-rules-strong', 'core-basic-class-features', 'core-basic-class-tables', 'core-techie',
+  core: ['guide-classes', 'core-class-rules-strong', 'core-basic-class-features', 'core-basic-class-tables', 'core-techie',
     'core-advanced-classes-part-1', 'core-advanced-classes-part-2', 'core-advanced-classes-part-3', 'core-advanced-classes-part-4'],
   prestige: ['fallout-player-perks-classes'],
   advanced: ['future-player-classes-part-1', 'future-player-classes-part-2', 'apocalypse-player-characters',
     'past-player-options', 'apocalypse-player-atomic-sunrise', 'apocalypse-player-plague-world'],
   talents: ['core-basic-class-features', 'fallout-player-perks-classes'],
   skills: ['guide-skills', 'core-skills-part-1', 'core-skills-part-2', 'core-skills-part-3', 'core-skill-table', 'fallout-player-perks-classes'],
-  feats: ['core-feats-part-1', 'core-feats-part-2', 'apocalypse-player-characters'],
+  feats: ['guide-feats', 'core-feats-part-1', 'core-feats-part-2', 'apocalypse-player-characters'],
   perks: ['fallout-player-perks-classes'],
   starting: ['fallout-ruleset'],
   access: ['guide-trade', 'guide-machines', 'guide-space', 'fallout-ruleset'],
-  gear: ['fallout-player-equipment', 'core-general-equipment'],
+  gear: ['guide-equipment', 'fallout-player-equipment', 'core-general-equipment'],
   protection: ['guide-armor', 'fallout-armor-vehicle-rules', 'past-armor', 'future-tech-armor'],
   chems: ['guide-health', 'drugs'],
   transport: ['guide-vehicles', 'core-equipment-capacity-vehicles', 'fallout-armor-vehicle-rules'],
-  arms: ['fallout-player-equipment', 'core-equipment-part-2', 'core-equipment-part-3'],
+  arms: ['guide-weapons', 'fallout-player-equipment', 'core-equipment-part-2', 'core-equipment-part-3'],
   encounters: ['guide-combat', 'fallout-ruleset', 'core-combat-basics', 'core-combat-actions', 'core-combat-part-3',
     'core-special-attacks-objects', 'core-player-hazards', 'core-vehicle-combat', 'apocalypse-player-ruins-trade'],
   tables: ['fallout-player-combat', 'core-basic-class-tables'],
@@ -386,9 +468,10 @@ function pairEditions(full, approved) {
     const records = new Map(filtered.headings.filter(h => h.kind).map(h => [h.text, h]))
     for (const key of counterparts[filtered.file.slice('approved-'.length, -3)]) {
       const page = sources.get(key + '.html')
-      filtered.alternate ??= page.url
+      filtered.alternate ??= page.targets?.get('') ?? page.url
       page.alternate ??= filtered.url
       for (const h of page.headings) {
+        if (h.origin) continue
         const art = artSubjects.find(a => a.file === page.file && a.heading === h.text)
         const name = art?.title === 'Past Explorer' ? 'Expedition Explorer'
           : art?.title === 'Explorer' ? 'Ruins Explorer'
@@ -396,14 +479,14 @@ function pairEditions(full, approved) {
         const match = records.get(name)
         if (!match || h.token.attrGet('data-alternate')) continue
         h.token.attrSet('data-alternate', filtered.url + '#' + match.id)
-        if (!match.token.attrGet('data-alternate')) match.token.attrSet('data-alternate', page.url + '#' + h.id)
+        if (!match.token.attrGet('data-alternate')) match.token.attrSet('data-alternate', page.targets?.get(h.id) ?? page.url + '#' + h.id)
       }
     }
   }
 }
 
 export function buildCompendium(output = destination) {
-  const full = chapters.map((entry, i) => {
+  const original = chapters.map((entry, i) => {
     const chapter = { ...entry, number: number(i) }
     chapter.pages = entry.files.map(file => readPage(file, chapter))
     return chapter
@@ -413,13 +496,16 @@ export function buildCompendium(output = destination) {
     chapter.pages = entry.pages.map((page, j) => readPage(page.file, chapter, campaignPage(page, chapter, j === 0)))
     return chapter
   })
-  pairEditions(full, approved)
+  const inputs = original.flatMap(chapter => chapter.pages)
+  const full = combineTopics(original, inputs)
+  pairEditions(original, approved)
   mkdirSync(join(output, 'art'), { recursive: true })
   writeFileSync(join(output, 'art/badge.svg'), badgeArt)
   for (const subject of artSubjects) {
     writeFileSync(join(output, 'art', subject.id + '.svg'), manualArt(subject))
   }
-  publish(output, full, false)
+  for (const source of inputs.filter(page => !page.guide)) writeRedirect(output, source)
+  publish(output, full, false, inputs)
   publish(output, approved, true)
 }
 
