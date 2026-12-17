@@ -199,7 +199,7 @@ export function stepProblem(index, draft, context) {
   switch (index) {
     case 0:
       if (!draft.name.trim()) return 'Enter a character name.'
-      if (draft.age && (!/^\d+$/.test(draft.age) || Number(draft.age) < 1)) return 'Enter a valid age.'
+      if (!/^\d+$/.test(draft.age) || Number(draft.age) < 1) return 'Enter a valid age.'
       if (draft.species === 'Human' && !draft.background) return 'Choose a Human background.'
       return ''
     case 1: {

@@ -379,9 +379,24 @@ function startWizard() {
   return { page, button, field, choose, stageSpecies, pickSpecies, pickClass, stageBackground, pickBackground, spendStartingChoices }
 }
 
+test('Continue keeps Identity & origin open until the player enters an age', () => {
+  const { page, button, choose, pickBackground } = startWizard()
+  choose('Character name', 'Cam')
+  pickBackground('Wastelander')
+  click(button('Continue'))
+  expect(page.querySelector('h2').textContent).toBe('Identity & origin')
+  expect(page.querySelector('[role=alert]').textContent).toContain('Enter a valid age.')
+
+  choose('Age in years', 25)
+  click(button('Continue'))
+  expect(page.querySelector('h2').textContent).toBe('Ability scores')
+  expect(page.querySelector('[role=alert]')).toBeNull()
+})
+
 test('Human backgrounds require an explicit selection and support comparison and cancellation', () => {
   const { page, button, choose, stageBackground, pickBackground } = startWizard()
   choose('Character name', 'Cam')
+  choose('Age in years', 25)
   click(button('Continue'))
   expect(page.querySelector('[role=alert]').textContent).toContain('Choose a Human background')
   const trigger = button('Choose background')
@@ -832,6 +847,7 @@ test('creates and restores a first-level character from the sheet', () => {
 
   click(button('Create character'))
   choose('Character name', 'Ash')
+  choose('Age in years', 25)
   pickSpecies('Deathclaw')
   click(button('Continue'))
   click([...page.querySelectorAll('[name="ability-method"]')][1])

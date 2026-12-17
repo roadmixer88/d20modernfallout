@@ -127,7 +127,7 @@ export function CharacterCreation({ onCancel, onCreate }) {
         <div className="creation-grid">
           {input('Character name', 'name', { required: true })}
           {input('Player name', 'player')}
-          {input('Age in years', 'age', { type: 'number', min: 1 })}
+          {input('Age in years', 'age', { type: 'number', min: 1, required: true })}
           {input('Origin or home settlement', 'origin')}
         </div>
         <SpeciesPicker draft={draft} context={context} update={update} />
