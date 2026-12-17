@@ -28,10 +28,15 @@ function ActiveArmor({ activeArmor, profile }) {
     ['Speed', speedFeet == null ? null : `${speedFeet} ft`],
   ]
   if (attackPenalty) activeRows.push(['Attack penalty', signedModifier(attackPenalty)])
+  if (activeArmor.fitting) activeRows.push(['Armor fit', activeArmor.fitting.type === 'resized' ? 'Resized' : 'Purpose-built'])
+  if (activeArmor.fitting?.stripped) {
+    activeRows.push(['Strength bonus', 'None'], ['Environmental protection', 'None'])
+  }
   if (dr != null) activeRows.push(['Damage reduction', dr])
   if (weightLb != null) activeRows.push(['Weight', `${weightLb} lb`])
   const overridden = new Set(activeRows.map(([label]) => label))
-  const details = (profile?.details ?? []).filter(([label]) => !overridden.has(label))
+  const details = (profile?.details ?? []).filter(([label]) => !overridden.has(label) &&
+    !(activeArmor.fitting?.stripped && /strength|environment|radiation|pathogen|special properties/i.test(label)))
   const type = activeArmor.type ?? activeArmor.category
   if (type && !details.some(([label]) => label === 'Type')) details.unshift(['Type', type])
   return <Disclosure id={`equipment-${legacyId ?? `inventory-${id}`}`} label={name}

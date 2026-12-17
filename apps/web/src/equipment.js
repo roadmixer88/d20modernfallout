@@ -3,6 +3,7 @@ import { startingSpecies } from '../../../packages/compendium/character-creation
 import { STARTING_GEAR_ITEMS } from '../../../packages/compendium/starting-equipment.js'
 import { armorCheckPenalty } from '../../../packages/rules/passive-combat.js'
 import { weaponRestriction } from '../../../packages/rules/weapon-restrictions.js'
+import { armorFitting } from '../../../packages/rules/armor-fitting.js'
 
 const campaign = inventoryProfiles().filter(item => ['armor', 'weapon'].includes(item.stockUnit))
 const startingWeapons = Object.values(STARTING_GEAR_ITEMS).filter(item => item.attackType)
@@ -58,9 +59,9 @@ export function equipmentLoadout(character, catalogItems = []) {
     const armorProfile = record?.stockUnit === 'armor' ? record
       : !item.customEquipment && recognizedArmor.find(profile => nameKey(profile.name) === nameKey(item.name))
     if (armorProfile) {
-      const blocked = ['Deathclaw', 'Super Mutant'].includes(species?.name) && !legacyArmor
-        ? 'Requires fitted armor.' : undefined
-      armor.push({ item, profile: armorProfile, legacyId: legacyArmor?.id, blocked,
+      const { blocked, fitting } = armorFitting(species?.name, armorProfile, item)
+      const profile = fitting?.stripped ? { ...armorProfile, strengthBonus: 0 } : armorProfile
+      armor.push({ item, profile, legacyId: legacyArmor?.id, blocked, fitting,
         equipped: !blocked && selected.armorId === item.id })
       continue
     }
@@ -78,17 +79,19 @@ export function equipmentLoadout(character, catalogItems = []) {
   return { weapons, armor, activeArmor: worn ? armorEffects(character, worn) : null }
 }
 
-function armorEffects(character, { item, profile, legacyId }) {
+function armorEffects(character, { item, profile, legacyId, fitting }) {
   const legacyArmor = character.armor?.find(armor => armor.id === legacyId)
   const proficient = Boolean(profile.proficiency && character.feats?.some(feat => nameKey(feat.name) === nameKey(profile.proficiency))
     || legacyArmor?.details?.some(([label, value]) => label === 'Proficient' && value === 'Yes'))
   const powered = profile.category === 'powered'
   const poweredPenalty = powered && !proficient ? -4 : 0
+  const basePenalty = poweredPenalty || (!proficient || powered ? profile.armorPenalty : 0)
   return {
     ...profile,
+    fitting,
     id: item.id, legacyId, name: item.name, proficient, powered,
     equipmentBonus: proficient ? profile.equipmentBonus : profile.nonproficientBonus,
-    armorPenalty: armorCheckPenalty(character, poweredPenalty || (!proficient || powered ? profile.armorPenalty : 0)),
+    armorPenalty: armorCheckPenalty(character, basePenalty - (fitting?.deathclaw ? 2 : 0)),
     attackPenalty: poweredPenalty,
     abilityScorePenalty: poweredPenalty,
     strengthScoreBonus: proficient ? profile.strengthBonus : 0,

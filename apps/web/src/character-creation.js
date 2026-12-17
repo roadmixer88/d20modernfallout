@@ -1,5 +1,6 @@
 import { creditStats, livingAnatomyRanks, passiveStatBonus, professionWealth } from '../../../packages/rules/passives.js'
 import { passiveDefenseRows } from '../../../packages/rules/defense.js'
+import { reviewAllegiances } from '../../../packages/rules/allegiances.js'
 import { startingTalents } from '../../../packages/rules/talent-preview.js'
 import { startingLanguages } from '../../../packages/rules/languages.js'
 import { startingOccupationOptions } from '../../../packages/rules/occupation-options.js'
@@ -7,7 +8,7 @@ import { basicClasses, startingOccupations, startingSpecies, startingBackgrounds
 import { startingSkillOptions } from '../../../packages/compendium/skills.js'
 import { startingTraitOptions } from '../../../packages/compendium/trait-options.js'
 import { ABILITY_KEYS, abilityNames, POINT_BUY_BUDGET, pointBuyTotal, deriveLevelOne, startingSkillTerms,
-  creationScores, invalidSkillPurchase, originModifiers, startingTraitSkillModifiers } from '../../../packages/rules/character-creation.js'
+  creationScores, invalidSkillPurchase, mutantIntelligenceResults, originModifiers, startingTraitSkillModifiers } from '../../../packages/rules/character-creation.js'
 import { signedModifier } from '../../../packages/rules/skill-check.js'
 import { parseStartingFeat, startingFeatOption, startingFeatProblem } from '../../../packages/rules/starting-feats.js'
 import { resolveStartingEquipment } from '../../../packages/rules/starting-equipment.js'
@@ -108,7 +109,7 @@ export function creationContext(draft) {
   const awards = { feats: feats.map(([name]) => ({ name })) }
   const profession = professionWealth(Number(draft.ranks['core.skill.profession'] ?? 0))
   const defenseBonus = passiveDefenseRows(awards).reduce((sum, [, amount]) => sum + amount, 0)
-  const stats = validScores && heroClass ? deriveLevelOne({
+  const stats = validScores && heroClass && !pendingIntelligence(draft) ? deriveLevelOne({
     scores: base, heroClass, species: {
       ...speciesStats,
       speed: (speciesStats.speed ?? 30) + (draft.talent === 'Increased Speed' ? 5 : 0),
@@ -147,7 +148,8 @@ export function creationContext(draft) {
   const startingGear = draft.startingGear && resolveStartingEquipment({
     ...draft.startingGear, species: draft.species, background: draft.background,
   })
-  return { awards, profession, defenseBonus, species, heroClass, occupations, occupation, occupationSkills, smartySkill, purchases, skillSpent, training, validScores, stats, scores, feats,
+  const pledge = reviewAllegiances(draft.allegiance, stats?.scores)
+  return { pledge, awards, profession, defenseBonus, species, heroClass, occupations, occupation, occupationSkills, smartySkill, purchases, skillSpent, training, validScores, stats, scores, feats,
     occupationOptions, activeOccupationSkills, activeOccupationFeat,
     talent, talentOptions, talentStatus, talentSkills, allowedTraits, extraFeat, featAllowed, unavailableRanks, goodNatured, goodNaturedFeats,
     traitOptions, activeTraits, techWizard, techWizardSkills, startingGear }
@@ -191,7 +193,7 @@ export function featWarnings(draft, next) {
 
 export function pendingIntelligence(draft) {
   return draft.species === 'Super Mutant' && (!/^\d+$/.test(draft.mutantIntelligence)
-    || Number(draft.mutantIntelligence) < 1 || Number(draft.mutantIntelligence) > 22)
+    || !mutantIntelligenceResults(draft[draft.method].INT).includes(Number(draft.mutantIntelligence)))
 }
 
 export function firstInvalidStep(destination, draft, context) {
@@ -222,7 +224,9 @@ export function stepProblems(index, draft, context) {
         else if (spent !== POINT_BUY_BUDGET) problems.abilities = budgetProblem('ability', spent, POINT_BUY_BUDGET)
       } else if (!validScores) problems.abilities = 'Enter all six rolled scores from 3 to 18.'
       if (pendingIntelligence(draft)) {
-        problems.mutantIntelligence = 'Enter Intelligence after applying the Super Mutant roll.'
+        const results = mutantIntelligenceResults(draft[draft.method].INT)
+        problems.mutantIntelligence = 'Enter Intelligence after applying the Super Mutant roll.' +
+          (results.length ? ' Possible scores are ' + results.join(', ') + '.' : '')
       }
       if (validScores && ABILITY_KEYS.some(key => !(key === 'INT' && problems.mutantIntelligence) && context.scores[key] < 1)) {
         problems.adjustedScores = 'Each adjusted ability score must be at least 1.'
@@ -301,6 +305,7 @@ export function startingChoiceProblems(draft, context) {
     problems.details = 'Your origin changed. Open Starting Gear to apply the current package or remove the previous package.'
   } else if (context.startingGear?.problems.length) problems.details = context.startingGear.problems.join(' ')
   if (draft.wealthRoll !== '' && !/^[2-8]$/.test(draft.wealthRoll)) problems.wealthRoll = 'Enter a 2d4 Wealth roll from 2 to 8.'
+  if (context.pledge.error) problems.allegiance = context.pledge.error
   return problems
 }
 
@@ -333,6 +338,8 @@ export function creationSkillModifiers(draft, context) {
 
 export function buildCharacter(draft, context) {
   const { stats, feats, occupation, purchases } = context
+  const pledge = reviewAllegiances(draft.allegiance, stats.scores)
+  if (pledge.error) throw new Error(pledge.error)
   const mod = signedModifier
   const inventory = restoreInventory([
     ...(context.startingGear?.inventory ?? []), ...lines(draft.gear).map(name => ({ name })),
@@ -381,7 +388,7 @@ export function buildCharacter(draft, context) {
       details: [['Source', 'Fallout starting trait']],
     })),
     fx: [], notes: draft.notes,
-    allegiances: lines(draft.allegiance),
+    allegiances: pledge.names,
     languages: context.training.languages,
   }
   character.skills = livingAnatomyRanks(character)

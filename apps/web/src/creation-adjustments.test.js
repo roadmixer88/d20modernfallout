@@ -30,8 +30,21 @@ test('Deathclaw INT 3 fails without Domesticated and reaches exactly 1 with it',
   expect(buildCharacter(trained, context).abilities.find(a => a.key === 'INT').score).toBe(1)
 })
 
+test.each([
+  [3, [1, 2, 3, 4, 5, 6, 7]],
+  [12, [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 13, 14, 15, 16]],
+  [18, [1, 2, 3, 4, 5, 6, 14, 15, 16, 17, 19, 20, 21, 22]],
+])('Super Mutant base INT %i allows only single-roll outcomes (Fallout PDF p. 14)', (INT, valid) => {
+  for (let result = 1; result <= 22; result++) {
+    const mutant = { ...draft, rolled: { ...rolled, INT }, species: 'Super Mutant', mutantIntelligence: String(result) }
+    const context = creationContext(mutant)
+    expect(stepProblem(1, mutant, context) === '').toBe(valid.includes(result))
+    expect(context.stats?.scores.INT).toBe(valid.includes(result) ? result : undefined)
+  }
+})
+
 test('Super Mutant INT replaces the base while Bruiser stays combat-only and Vat Skin applies once', () => {
-  const mutant = { ...draft, species: 'Super Mutant', mutantIntelligence: '18', traits: ['Bruiser', 'Vat Skin'] }
+  const mutant = { ...draft, rolled: { ...rolled, INT: 14 }, species: 'Super Mutant', mutantIntelligence: '18', traits: ['Bruiser', 'Vat Skin'] }
   const context = creationContext(mutant)
   expect(context.scores).toEqual({ STR: 15, DEX: 10, CON: 14, INT: 18, WIS: 12, CHA: 8 })
   expect(context.stats.scores).toEqual(context.scores)

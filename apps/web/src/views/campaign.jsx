@@ -1,15 +1,24 @@
 import React from 'react'
 import { Notebook } from './notebook.jsx'
 
-export function Campaign({ character, noteDrafts, onSaveNotebook }) {
+export function Campaign({ character, noteDrafts, onSaveNotebook, onAbandon }) {
   return (
     <section className="panel" aria-labelledby="section-heading">
       <h2 id="section-heading" tabIndex={-1}>Campaign &amp; notes</h2>
       <p>{character.campaign ?? 'Not recorded'}</p>
       <h3>Allegiances</h3>
-      <ul>{character.allegiances.length ? character.allegiances.map(name => (
-        <li key={name}>{name}</li>
-      )) : <li>None recorded.</li>}</ul>
+      {character.allegiances.length > 3 && <p role="alert">
+        This character has more than three allegiances. Review which to abandon with your GM.
+      </p>}
+      {character.allegiances.length ? <ol>{character.allegiances.map((name, index) => (
+        <li key={name}>{name}
+          {onAbandon && <details>
+            <summary aria-label={'Abandon ' + name}>Abandon allegiance</summary>
+            <p>You lose the benefits of this allegiance. You can make a new pledge at level-up.</p>
+            <button type="button" onClick={() => onAbandon(index)}>Abandon {name}</button>
+          </details>}
+        </li>
+      ))}</ol> : <p>None recorded. You can pledge an allegiance at level-up.</p>}
       <h3>Languages</h3>
       <ul>{character.languages.length ? character.languages.map(({ name, literate, spoken }) => (
         <li key={name}>{name} · {spoken === false ? 'Reads and writes only' : literate == null ? 'Literacy not recorded' : literate ? 'Reads and writes' : 'Speaks only'}</li>

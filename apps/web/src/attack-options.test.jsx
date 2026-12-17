@@ -10,7 +10,7 @@ import { conditionTotal } from '../../../packages/rules/conditions.js'
 import { rollWithTraits } from '../../../packages/rules/special-rolls.js'
 
 const hero = (...names) => ({ ...sampleCharacter, id: 'hero', feats: names.map(name => ({ name })) })
-const profile = { name: 'Test', id: 'one', attackType: 'Ranged', rateOfFire: 'S, A', rangeIncrementFeet: 20, damage: '2d6' }
+const profile = { name: 'Test', id: 'one', attackType: 'Ranged', weaponGroup: 'handgun', rateOfFire: 'S, A', rangeIncrementFeet: 20, damage: '2d6' }
 const activate = (actor, id) => activateAbility(actor, [], { id: 'core.' + id, targets: [] }, {})
 
 test('Power Attack and Combat Expertise cap independently at BAB on the sheet (Core pp. 82, 87)', () => {

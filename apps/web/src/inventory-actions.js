@@ -3,6 +3,7 @@ import { conditionTotal } from '../../../packages/rules/conditions.js'
 import { spendTemporaryHp } from '../../../packages/rules/damage.js'
 import { carriedWeight, combineDoses, linkEquipment, prepareInventoryRow } from './character-inventory.js'
 import { equipmentSelection } from './equipment.js'
+import { armorFitting } from '../../../packages/rules/armor-fitting.js'
 import { consumableProfile } from './consumables.js'
 
 export function inventoryActions({ character, equipment, catalog, consumables, recordRoll, persist }) {
@@ -106,7 +107,12 @@ export function inventoryActions({ character, equipment, catalog, consumables, r
     if (!existing) return { ok: false, message: 'Inventory item could not be found.' }
     const { row, message } = prepareInventoryRow(fields, existing)
     if (!row) return { ok: false, message }
-    return saveInventory(character.inventory.map(item => item.id === id ? row : item))
+    const inventory = character.inventory.map(item => item.id === id ? row : item)
+    const equipped = equipmentSelection(character, inventory)
+    const armor = equipment?.armor?.find(entry => entry.item.id === id)
+    if (armor && equipped.armorId === id && (armor.blocked ||
+        armorFitting(character.species, armor.profile, row).blocked)) equipped.armorId = null
+    return saveInventory(inventory, { equipped })
   }
 
   function removeInventory(id) {

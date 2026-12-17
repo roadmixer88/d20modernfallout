@@ -1875,7 +1875,7 @@
         ]
       },
       "printedPrerequisites": "Dex 16, Int 16, BAB +11",
-      "description": "With a handgun or longarm, range increments past 5 incur only a −1 attack penalty.",
+      "description": "With a handgun or longarm, keep normal range penalties through five increments and add −1 per additional increment (2277 ruling FALLOUT-43).",
       "effects": [
         {
           "op": "set",
@@ -1887,13 +1887,7 @@
         }
       ],
       "choices": [],
-      "maximumSelections": 1,
-      "manualResolution": [
-        {
-          "condition": "Apply this feat",
-          "reason": "Confirm whether −1 applies only to the extra increments or resets the entire range penalty."
-        }
-      ]
+      "maximumSelections": 1
     },
     {
       "id": "fallout.feat.silent-death",

@@ -169,8 +169,9 @@ export function CharacterCreation({ onCancel, onCreate }) {
               })} /></label>)}
         </div>
         {draft.species === 'Super Mutant' && <>
-          <p>Roll d100 once for Intelligence. On 1–10 use 1d6, on 11–20 subtract 1d4, on 21–85 subtract 2, and on 86–100 add 1d4.</p>
+          <p>Roll d100 once for Intelligence. On 1–10 use 1d6, on 11–20 subtract 1d4, on 21–85 subtract 2, and on 86–100 add 1d4. Apply traits afterward.</p>
           {input('Intelligence after species roll', 'mutantIntelligence', { type: 'number', min: 1, max: 22 })}
+          <p className="source">Fallout d20 Rules, PDF p. 14</p>
         </>}
         {context.validScores && draft.species !== 'Human' && <p>Adjusted scores · {
           ABILITY_KEYS.map(key => key === 'INT' && pendingIntelligence(draft) ? 'INT pending' : key + ' ' + context.scores[key]).join(' / ')
@@ -238,6 +239,7 @@ export function CharacterCreation({ onCancel, onCreate }) {
                 </li>)}</ul>
                 : !draft.gear.trim() && <p>None recorded</p>}
               {draft.gear.trim() && <p>Additional gear · {draft.gear.trim()}</p>}
+              {context.pledge.names?.length > 0 && <p>Allegiances · {context.pledge.names.join(' → ')}</p>}
               {stats && <p>Starting Wealth · {stats.wealth ?? 'None recorded'}</p>}
             </>],
           ].map(([label, content], index) => <section className="creation-review-group" key={label}>

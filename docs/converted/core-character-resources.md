@@ -14,7 +14,7 @@ Choose a name and gender. Decide how your hero looks and acts, where they came f
 
 ## Allegiances
 
-The GM decides whether to use allegiances. At creation a character can choose up to three and rank them by importance. Pledging an allegiance requires Intelligence and Wisdom of at least 3. A character can generally abandon one anytime and gain a new one only on attaining a level. If you act against an allegiance, the GM can remove it or replace it with one that better reflects your conduct. You lose the benefits of the old allegiance, but the GM may let you regain it through roleplaying.
+The GM decides whether to use allegiances. At creation a character can choose up to three and rank them by importance. Pledging an allegiance requires Intelligence and Wisdom of at least 3. You can abandon an allegiance at any time. In 2277, you may pledge one new allegiance each time you gain a level, up to three total. If you act against an allegiance, the GM can remove it or replace it with one that better reflects your conduct. You lose the benefits of the old allegiance, but the GM may let you regain it through roleplaying.
 
 You can pledge allegiance to people, groups, organizations, nations, belief systems or ethical and moral philosophies. Russell ranks his allegiances as good, lawful, then Department-7.
 

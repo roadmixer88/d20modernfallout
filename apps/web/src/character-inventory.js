@@ -1,4 +1,5 @@
 import { customEquipment } from './custom-equipment.js'
+import { armorFits } from '../../../packages/rules/armor-fitting.js'
 
 const stockTypes = new Set(['ingredient', 'SEC', 'MFC', 'ammunition', 'consumable'])
 
@@ -8,6 +9,20 @@ function wholeNumber(value) {
 }
 
 export function prepareInventoryRow(fields, existing) {
+  const result = prepareItem(fields, existing)
+  const { row } = result
+  if (!row) return result
+  const fit = Object.hasOwn(fields, 'armorFit') ? fields.armorFit : existing?.armorFit
+  delete row.armorFit
+  if (armorFits.includes(fit?.type) && ['Deathclaw', 'Super Mutant'].includes(fit.species) &&
+      ['light', 'medium', 'heavy', 'powered'].includes(fit.category) && row.quantity > 0 &&
+      (!existing || (row.name === existing.name && !fields.customEquipment))) {
+    row.armorFit = { species: fit.species, type: fit.type, category: fit.category, approved: fit.approved === true }
+  }
+  return result
+}
+
+function prepareItem(fields, existing) {
   if (fields.customEquipment || existing?.customEquipment) {
     let profile
     try {
@@ -105,6 +120,8 @@ export function canLinkEquipment(item, profile) {
 export function linkEquipment(item, profile) {
   if (!canLinkEquipment(item, profile)) return null
   const { customEquipment, ...row } = item
+  // A different catalog suit must establish its own fit and GM approval.
+  delete row.armorFit
   row.catalogId = profile.id
   if (profile.weightLb == null && customEquipment.weightLb != null) row.localWeight = true
   return applyCatalogProfile(row, profile)

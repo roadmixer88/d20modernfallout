@@ -1,4 +1,5 @@
 import { combatStrength } from './passive-combat.js'
+import { reviewAllegiances } from './allegiances.js'
 import { creditStats, livingAnatomyRanks, restorePassives } from './passives.js'
 import { previewLevel, professionGain, progressionState, recordExperience } from './advancement.js'
 import { abilityModifier } from './character-creation.js'
@@ -219,6 +220,13 @@ export function levelUp(character, catalog, draft) {
   const wealth = previousWealth == null ? null : previousWealth + featureWealth
   const wealthGain = wealth === null ? 0 : professionGain(wealth, draft.profession, training.skills)
   if (!Number.isSafeInteger(wealthGain) || wealthGain < 0) errors.push('Resolve the Profession check for Wealth.')
+  const abilities = raiseScore(promoted.abilities, increase, increase ? 1 : 0)
+  if (draft.allegiance !== undefined) {
+    const scores = Object.fromEntries(abilities.map(({ key, score }) => [key, score]))
+    const pledge = reviewAllegiances(draft.allegiance, scores, character.allegiances ?? [])
+    if (pledge.error) errors.push(pledge.error)
+    else promoted.allegiances = pledge.names
+  }
   const awards = levelAwards({ ...promoted, skills: training.skills }, state, option, draft)
   errors.push(...training.errors, ...awards.errors)
   const robust = awards.talents.slice(character.talents.length).some(t => t.name === 'Robust') ? levels : hp?.robust
@@ -233,7 +241,7 @@ export function levelUp(character, catalog, draft) {
   const { xp } = recordExperience(character, catalog, character.xp, false)
   const updated = {
     ...promoted, classes, classBonuses: option.projected, xp, level: next.level, effectiveLevel: effective + 1,
-    abilities: raiseScore(promoted.abilities, increase, increase ? 1 : 0),
+    abilities,
     actionPoints: character.actionPoints + actionPoints,
     rankCaps: { class: next.classSkillMaxRanks, crossClass: next.crossClassSkillMaxRanks },
     feats: awards.feats, talents: awards.talents, specialAbilities,

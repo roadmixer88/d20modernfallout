@@ -181,7 +181,10 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
       case 'progression':
         return { ...rolls, onSaveProgression: persist, rulesCatalog }
       case 'campaign':
-        return { character, noteDrafts, onSaveNotebook: saveNotebook }
+        return { character, noteDrafts, onSaveNotebook: saveNotebook,
+          onAbandon: index => setCreationStatus(persist({
+            ...character, allegiances: character.allegiances.filter((_, i) => i !== index),
+          })) }
       case 'rules':
         return { rulesCatalog }
     }

@@ -20,7 +20,9 @@ Source: PDF 75.
 
 **Defensive increase** adds +1 Defense for 25% of the original cost with a 5-ft. speed reduction. The +2 option costs 35%, also reduces speed by 5 ft., and adds −2 armor penalty.
 
-**Armor adjustment.** Super Mutant resizing costs 50% for light, 65% medium, or 75% heavy. Ready-made options cost twice the listed price. Resizing powered armor for a Super Mutant removes both strength augmentation and environmental protection. Powered armor built specifically for Super Mutants is rare. If the GM allows Deathclaw armor, it is light only, costs 50% for resizing or twice price ready-made, and imposes an additional −2 armor penalty.
+**Armor adjustment.** Super Mutant resizing costs 50% for light, 65% medium, or 75% heavy. Ready-made options cost twice the listed price. Resizing powered armor for a Super Mutant removes both strength augmentation and environmental protection. Powered armor built specifically for Super Mutants is rare. Deathclaws can wear only light armor if the GM permits it. Resizing costs 50% of the original price and ready-made armor costs twice the list price. Apply an additional −2 armor check penalty when worn.
+
+**2277.** The GM must approve each fitted Deathclaw suit individually. In Gear, record whether the suit was resized or made for the wearer, then confirm approval for that suit.
 
 ## Scratch-built armor
 

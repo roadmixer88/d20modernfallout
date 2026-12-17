@@ -105,6 +105,32 @@ function FreeFormItem({ onAdd }) {
   )
 }
 
+function ArmorFit({ entry, onEdit, onStatus }) {
+  const { item, fitting } = entry
+  const { species, type, category, deathclaw, approved, stripped } = fitting
+  function change(nextType, confirmed = false) {
+    const armorFit = nextType ? { species, category, type: nextType, approved: confirmed } : null
+    const result = onEdit(item.id, { armorFit })
+    onStatus(result.message || (result.ok ? 'Armor fit saved.' : 'Could not save armor fit.'))
+  }
+  return <div className="gear-form">
+    <label>Armor fit for {item.name}
+      <select value={type} disabled={!onEdit || item.quantity === 0} onChange={event => change(event.target.value)}>
+        <option value="">Unconfirmed</option>
+        <option value="resized">Resized for {species}</option>
+        <option value="purpose-built">Made for {species}</option>
+      </select>
+    </label>
+    {deathclaw && <>
+      <label><input type="checkbox" checked={approved} disabled={!onEdit || !type}
+        onChange={event => change(type, event.target.checked)} /> GM approved this suit</label>
+      <small>Fitted light armor adds a −2 armor check penalty.</small>
+    </>}
+    {stripped && <small>Resizing removes Strength augmentation and environmental protection, even with the helmet.</small>}
+    {item.quantity > 1 && <small>Fit applies to one worn suit only. Track differently fitted suits on separate rows.</small>}
+  </div>
+}
+
 function InventoryEditor({ item, record, onEdit, onRemove }) {
   const [feedback, setFeedback] = useState('')
   const [confirming, setConfirming] = useState(false)
@@ -280,6 +306,7 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
           </button>
         )}
         {entry?.blocked && <p>{entry.blocked}</p>}
+        {entry?.fitting && <ArmorFit entry={entry} onEdit={onEditInventory} onStatus={setEquipStatus} />}
         {stockType && <p>Stock type: {stockTypes[stockType]}</p>}
         {consumable?.effect && !record && <p>{consumable.effect}</p>}
         {!record && !item.catalogId && !consumable?.effect && <p>{note || 'Not recorded'}</p>}

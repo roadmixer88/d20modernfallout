@@ -98,7 +98,10 @@ export function namedOptions(hero, armor, item, type, dice, choices = {}) {
       beyond = distance > increment * (thrown ? 5 : 10)
       if (steps) attack.push(['Range penalty', -2 * steps])
       if (steps && item.weaponGroup === 'shotgun') damage.push(['Shotgun range', -steps])
-      if (steps > 5 && firearm && has('Sharpshooter')) attack.push(['Sharpshooter', steps - 5])
+      // FALLOUT-43 (Fallout PDF p. 19). Ammunition and rate alone do not establish weapon group.
+      if (steps > 5 && !thrown && (item.weaponGroup === 'handgun' || isLongarm(item)) && has('Sharpshooter')) {
+        attack.push(['Sharpshooter', steps - 5])
+      }
     }
   }
   if (ranged && choices.intoMelee) attack.push(has('Precise Shot') ? ['Precise Shot', 0] : ['Target in melee', -4])

@@ -30,6 +30,18 @@ function adjustment(record, target) {
     effect.op === 'add' && effect.target === target && !effect.scope ? sum + effect.value : sum, 0)
 }
 
+// Fallout d20 Rules PDF p. 14. A single roll can replace INT with 1d6,
+// subtract 1d4 or 2, or add 1d4. The fixed −2 is already in the d4 range.
+export function mutantIntelligenceResults(base) {
+  if (!Number.isInteger(base) || base < 3 || base > 18) return []
+  const results = new Set([1, 2, 3, 4, 5, 6])
+  for (let roll = 1; roll <= 4; roll++) {
+    if (base > roll) results.add(base - roll)
+    results.add(base + roll)
+  }
+  return [...results].sort((a, b) => a - b)
+}
+
 export function originModifiers(species, traits = [], mutantIntelligence = '') {
   const abilityChanges = records => Object.fromEntries(ABILITY_KEYS.map((key, index) => {
     const target = 'ability.' + abilityNames[index].toLowerCase() + '.score'

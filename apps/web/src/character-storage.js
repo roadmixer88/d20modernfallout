@@ -84,6 +84,7 @@ function validRows(saved) {
     && (saved.skillModifiers === undefined || validSkillModifiers(saved.skillModifiers))
     && (saved.rankCaps === undefined || validRankCaps(saved.rankCaps))
     && rows('favoriteSkills', name => typeof name === 'string')
+    && rows('allegiances', name => typeof name === 'string')
     && rows('inventory', item => item && prepareInventoryRow(item).row)
 }
 
@@ -280,6 +281,7 @@ function loadSample(storage, versions) {
     if (Array.isArray(saved?.conditions)) character.conditions = saved.conditions
     if (saved?.equipped && typeof saved.equipped === 'object') character.equipped = saved.equipped
     character.favoriteSkills = restoreFavorites(saved?.favoriteSkills)
+    if (saved?.allegiances) character.allegiances = saved.allegiances
     character.notebook = restoreNotebook(saved?.notebook)
     character.skillModifiers = saved.skillModifiers ?? {}
     for (const key of editableFields) {
@@ -338,6 +340,7 @@ export function saveCharacter(storage, character, others = [], blocked = {}, ver
       initiativeCount: character.initiativeCount,
       skillModifiers: character.skillModifiers,
       favoriteSkills: character.favoriteSkills,
+      allegiances: character.allegiances,
     })
     storage.setItem(storageKey, serialized)
     versions?.set(sampleVersion, serialized)

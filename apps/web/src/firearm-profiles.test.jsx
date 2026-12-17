@@ -44,6 +44,31 @@ test('Core pp. 96–98 and FALLOUT-14 apply to longarms only, including shotguns
   expect(options('mossberg-pump', { distance: 300 }).beyond).toBe(false)
 })
 
+test('FALLOUT-43 reduces only extra handgun and longarm increments, including shotguns', () => {
+  const hero = { ...actor, feats: [{ name: 'Sharpshooter' }] }
+  const attack = (gun, steps) => namedOptions(hero, null, gun, 'Ranged', gun.damage,
+    { distance: steps * gun.rangeIncrementFeet }).attack
+  for (const gun of [STARTING_GEAR_ITEMS['colt-6520'], STARTING_GEAR_ITEMS['pipe-automatic-rifle'], pump]) {
+    expect(attack(gun, 5)).toEqual([['Range penalty', -10]])
+    expect(attack(gun, 7)).toEqual([['Range penalty', -14], ['Sharpshooter', 2]])
+  }
+  for (const weaponGroup of ['heavy', undefined]) {
+    const gun = { name: 'Heavy machine gun', weaponGroup, rateOfFire: 'A', ammunition: '.50', rangeIncrementFeet: 100 }
+    expect(attack(gun, 7)).toEqual([['Range penalty', -14]])
+  }
+})
+
+test('Quick Attacks restores Sharpshooter eligibility for a legacy longarm without guessing from ammo', () => {
+  const attacks = [{ id: 'saved', name: pump.name, damage: '2d8' },
+    { id: 'other', name: 'Unclassified', attackType: 'Ranged', rangeIncrementFeet: 30, ammunition: '12-gauge', damage: '2d8' }]
+  const onRoll = vi.fn()
+  const root = render(<QuickAttacks character={{ ...actor, inventory: [], attacks, feats: [{ name: 'Sharpshooter' }] }} onRoll={onRoll} />)
+  changeValue([...root.querySelectorAll('label')].find(l => l.textContent.includes('Distance')).querySelector('input'), '210')
+  for (const { name } of attacks) click(root.querySelector(`[aria-label="Roll ${name} attack"]`))
+  expect(onRoll.mock.calls[0][0].rows).toContainEqual(['Sharpshooter', 2])
+  expect(onRoll.mock.calls[1][0].rows.flat()).not.toContain('Sharpshooter')
+})
+
 test('Quick Attacks applies distance, adjacency override, firing modes and maximum range', () => {
   const onRoll = vi.fn()
   const root = render(<QuickAttacks character={actor} onRoll={onRoll} />)

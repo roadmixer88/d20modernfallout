@@ -243,7 +243,12 @@ export function StartingChoices({ draft, context, update, problems = {} }) {
             aria-describedby={problems.wealthRoll ? 'creation-wealthRoll-error' : undefined}
             onChange={event => set('wealthRoll')(event.target.value)} />
         </label>
-        {notes('Allegiances (one per line)', 'allegiance')}
+        <label>Allegiances (one per line)
+          <textarea rows={3} id="creation-allegiance" value={draft.allegiance}
+            aria-describedby={problems.allegiance ? 'creation-allegiance-error' : undefined}
+            onChange={event => set('allegiance')(event.target.value)} />
+          <small>Optional. List up to three in priority order. Requires INT and WIS of at least 3.</small>
+        </label>
       </div>
       {notes('Notes and GM rulings', 'notes')}
     </ChoiceSection>

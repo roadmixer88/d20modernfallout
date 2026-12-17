@@ -119,6 +119,11 @@ export function LevelDraft({ character, catalog, state, option, increase, facts,
       </div>
       <p className="source">Enter the roll with modifiers. New Profession ranks count toward the Wealth increase. Core PDF p. 71.</p>
     </>}
+    <label>Allegiances after advancement
+      <textarea rows={3} value={fields.allegiance ?? character.allegiances?.join('\n') ?? ''}
+        onChange={event => update({ allegiance: event.target.value })} />
+      <small>List up to three, one per line in priority order. You can make one new pledge per level with INT and WIS of at least 3.</small>
+    </label>
     <div className="level-actions">
       <div aria-live="polite">{errors.length ? <>
         <strong>Before review</strong>
@@ -140,6 +145,7 @@ export function LevelDraft({ character, catalog, state, option, increase, facts,
           ...(increase ? [['Ability', increase + ' +1']] : []),
           ['Hit points', character.hp + ' → ' + updated.hp],
           ['Action points', character.actionPoints + ' → ' + updated.actionPoints],
+          ...(fields.allegiance !== undefined ? [['Allegiances', updated.allegiances.join(' → ') || 'None']] : []),
           ...slots.map(slot => [slot.title, [slot.selected?.name, fields[slot.key]?.option].filter(Boolean).join(' · ')]),
           ...grants.features.map(f => ['Class feature', [f.name, f.option].filter(Boolean).join(' · ')]),
           ...grants.feats.map(f => ['Granted feat', [f.name, f.option].filter(Boolean).join(' · ')]),
