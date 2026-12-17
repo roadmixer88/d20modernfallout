@@ -1,5 +1,6 @@
 import { generalFeats, permanentRestrictions } from '../compendium/feat-options.js'
 import { featLimit, featSpecialization, parseStartingFeat, prerequisiteChecks } from './starting-feats.js'
+import { activeSaveDrawbacks } from './passives.js'
 
 const byId = new Map(generalFeats.map(feat => [feat.id, feat]))
 const byName = new Map(generalFeats.map(feat => [feat.name, feat]))
@@ -51,12 +52,15 @@ export function previewFeats(character, state, option, increase) {
     purchases: (character.skills ?? []).map(({ name, ranks }) => ({ name, ranks, grantedRanks: 0 })),
   }
 
+  const drawbacks = activeSaveDrawbacks(character)
   function evaluate(reference, otherSlot) {
     const feat = byId.get(reference.id) ?? reference
     const { id, name, benefit } = feat
     const result = { id, name, benefit, source: citation({ ...feat, ruling: reference.ruling ?? feat.ruling }, hero.source) }
     const status = (status, reason) => ({ ...result, status, reason })
     const count = counts.get(id) ?? 0
+    const conflict = drawbacks.find(drawback => drawback.incompatible === name)
+    if (conflict) return status('blocked', 'Incompatible with ' + conflict.name + '.')
     if (feat.prerequisites == null) {
       if (count) return status('owned', 'Already on your sheet.')
       result.reviewKind = reference.reviewKind ?? 'implementation'

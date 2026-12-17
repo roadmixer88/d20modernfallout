@@ -1,7 +1,7 @@
 import { maximumHp, getAbilityCheck } from './ability-check.js'
 import { d20ConditionRows } from './conditions.js'
 import { checkModifier } from './dice.js'
-import { featCount, passiveStatRows, withoutPassiveDuplicates } from './passives.js'
+import { activeSaveDrawbacks, featCount, passiveStatRows, withoutPassiveDuplicates } from './passives.js'
 export { maximumHp, maximumHitPoints } from './ability-check.js'
 
 // Fallout PDF p. 17, campaign ruling. Include exactly one fifth of maximum HP.
@@ -43,6 +43,12 @@ export function savingThrow(character, name, { activeArmor, radiation = false } 
   // Apply context before stacking. FALLOUT-23 caps Rad-X within conditionEffects.
   const conditions = d20ConditionRows(character, targets, scope => againstRadiation && scope.against === 'radiation')
   const credits = passiveStatRows(character, name)
+  const drawback = activeSaveDrawbacks(character).find(item => item.save === name)
+  if (drawback) {
+    const penalty = [drawback.name, -2]
+    credits.push(penalty)
+    rows.push(...withoutPassiveDuplicates([penalty], rows))
+  }
   if (dieHard) credits.push(['Die Hard', 5])
   rows.push(...withoutPassiveDuplicates(conditions, credits))
   return { modifier: sum(rows), rows }

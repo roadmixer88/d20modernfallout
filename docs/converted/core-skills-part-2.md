@@ -261,7 +261,7 @@ Armor penalty applies. Opposed by Spot. At up to half speed there is no movement
 
 Source: PDF pages 65–66.
 
-Opposed by 1d20 + the target’s level or Hit Dice + its Will modifiers against fear. Fear-immune targets are ineligible. Success grants effects of friendly treatment only while the intimidator is present, for ten minutes. It does not change actual attitude or permit unlimited obedience or life-endangering demands. Failure by more than 5 may provoke an opposite response or misinformation. Circumstances can justify +2 or −2, and each relative size category gives +2 for being larger or −2 for smaller. Retrying is unavailable. Confident gives +2 to the check and to level checks to resist intimidation. Use a full-round action. Take 10 is allowed, take 20 is unavailable.
+Opposed by 1d20 + the target’s level or Hit Dice + its Will modifiers against fear. In 2277, use the full Will modifier, including the base save, Wisdom and applicable fear bonuses. Count Resolve and Confident once each. For example, a level 7 hero with Will +3 and Resolve +2 rolls 1d20 + 12. Fear-immune targets are ineligible. Success grants effects of friendly treatment only while the intimidator is present, for ten minutes. It does not change actual attitude or permit unlimited obedience or life-endangering demands. Failure by more than 5 may provoke an opposite response or misinformation. Circumstances can justify +2 or −2, and each relative size category gives +2 for being larger or −2 for smaller. Retrying is unavailable. Confident gives +2 to the check and to level checks to resist intimidation. Use a full-round action. Take 10 is allowed, take 20 is unavailable.
 
 ## Investigate (Intelligence)
 

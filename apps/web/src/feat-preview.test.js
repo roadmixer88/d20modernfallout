@@ -5,6 +5,7 @@ import { listCampaignRules } from '../../../packages/compendium/campaign-rules.j
 import { generalFeats } from '../../../packages/compendium/feat-options.js'
 import { progressionState } from '../../../packages/rules/advancement.js'
 import { previewFeats } from '../../../packages/rules/feat-preview.js'
+import { levelAwards } from '../../../packages/rules/level-awards.js'
 
 const character = { ...sampleCharacter, species: 'Human', background: 'Vault Dweller', feats: [] }
 function preview(classes, changes = {}, increase = '') {
@@ -14,6 +15,18 @@ function preview(classes, changes = {}, increase = '') {
   return previewFeats(sheet, state, state.options.find(o => o.hero.name === sheet.classes[0].name), increase)
 }
 const find = (list, name) => list.find(item => item.name === name)
+
+test.each([['Frailty', 'Great Fortitude'], ['Lethargy', 'Lightning Reflexes'], ['Mindslave', 'Iron Will']])(
+  '%s bars %s in the preview and a submitted level award', (name, feat) => {
+    const sheet = { ...character, level: 2, classes: [{ name: 'Strong', levels: 2 }], drawbacks: [{ name }] }
+    const state = progressionState(sheet, progressionCatalog(sheet))
+    const option = state.options.find(o => o.hero.name === 'Strong')
+    const choice = find(previewFeats(sheet, state, option).general, feat)
+    expect(choice.status).toBe('blocked')
+    const awards = levelAwards(sheet, state, option, { general: { id: choice.id } })
+    expect(awards.errors.join()).toContain('Incompatible with ' + name)
+    expect(find(preview({ Strong: 2 }).general, feat).status).toBe('available')
+  })
 
 test('the campaign and offline feat catalogs agree and every class has a distinct restricted list', () => {
   const rules = listCampaignRules()

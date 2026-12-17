@@ -10,6 +10,7 @@ import { OverviewRow } from '../components/overview-row.jsx'
 import { defenseTotal } from '../defense.js'
 import { QuickAttacks } from './quick-attacks.jsx'
 import { getAbilityCheck } from '../../../../packages/rules/ability-check.js'
+import { resistIntimidation } from '../../../../packages/rules/resist-intimidation.js'
 import { maximumHitPoints, saveAbilities, savingThrow } from '../../../../packages/rules/character-totals.js'
 import { abilityRollRows, conditionActive, conditionRows, d20ConditionRows, withdrawalSuppressed } from '../../../../packages/rules/conditions.js'
 import { checkModifier } from '../../../../packages/rules/dice.js'
@@ -30,6 +31,18 @@ function SavingThrow({ character, stat, onRoll, activeArmor }) {
       <RollButton onRoll={onRoll} label={`${name} versus radiation`} {...radiation} targets={['save.all', 'save.fortitude', 'save.radiation']}>
         Radiation {signedModifier(radiation.modifier)}
       </RollButton>} />
+}
+
+function ResistIntimidation({ character, activeArmor, onRoll }) {
+  const check = resistIntimidation(character, activeArmor)
+  const label = 'Resist intimidation'
+  if (check.immune) return <OverviewRow stat={[label, 'Immune to fear']} />
+  const { modifier, rows } = check
+  const details = rows.map(([name, value], i) => [name, signedModifier(value), i])
+  return <OverviewRow stat={[label, modifier === null ? null : signedModifier(modifier), details]}
+    actions={onRoll && <RollButton onRoll={onRoll} label={label} {...check} />}>
+    Roll your level plus your Will modifier against fear to oppose Intimidate. Fear-immune targets cannot be intimidated.
+  </OverviewRow>
 }
 
 const sumRows = rows => rows.reduce((sum, [, amount]) => sum + amount, 0)
@@ -266,6 +279,10 @@ export function Overview({ combatChoices, onCombatChange, situationalAbilities, 
         <div className="overview-rows">{saves.map(stat => (
           <SavingThrow key={stat[0]} character={character} stat={stat} onRoll={onRoll} activeArmor={activeArmor} />
         ))}</div>
+        <h3>Level checks</h3>
+        <div className="overview-rows">
+          <ResistIntimidation character={character} activeArmor={activeArmor} onRoll={onRoll} />
+        </div>
         {otherTotals.length > 0 && <>
           <h3>Other totals</h3>
           <div className="overview-rows">{otherTotals.map(stat => <OverviewRow key={stat[0]} stat={adjustedTotal(stat)} />)}</div>

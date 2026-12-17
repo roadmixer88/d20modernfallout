@@ -3,6 +3,7 @@ import { featCount } from './passives.js'
 import { classRollEffects } from './class-effects.js'
 import { getAbilityCheck } from './ability-check.js'
 import { combatStrengthCheck } from './passive-combat.js'
+import { objectSizes, weaponRestriction } from './weapon-restrictions.js'
 
 const owns = (hero, name) => featCount(hero, name) > 0
 const feature = (hero, name) => hero.specialAbilities?.some(item => item.name === name)
@@ -22,20 +23,32 @@ export function meleeTrades(hero, choices = {}) {
 
 // Core Table 4-8, PDF p. 110. Infiltrator changes only the damage size
 // (p. 172). Fight with Anything removes only the penalty (Apocalypse p. 59).
-export const objectSizes = ['Tiny', 'Small', 'Medium', 'Large', 'Huge', 'Gargantuan', 'Colossal']
+export { objectSizes }
 export function improvisedAttack(hero, species, size, thrown = false) {
   const index = objectSizes.indexOf(size)
   const actor = objectSizes.findIndex(label => label.toLowerCase() === (species?.size ?? 'medium').toLowerCase())
-  if (index < 0 || index > actor + 1 || species?.weaponsAllowed === false) return null
+  const attackType = thrown ? 'Ranged' : 'Melee'
+  if (index < 0 || index > actor + 1 || weaponRestriction(species, { size, attackType })) return null
   const dice = ['1d2', '1d3', '1d4', '1d6', '1d8', '2d6', '2d8']
   const damage = dice[Math.min(dice.length - 1, index + Number(levels(hero, 'Infiltrator') >= 7))]
   return { id: 'improvised-' + size + (thrown ? '-thrown' : ''), name: 'Improvised (' + size + ')',
-    size, improvised: true, damage, attackType: thrown ? 'Ranged' : 'Melee', thrown,
+    size, improvised: true, damage, attackType, thrown,
     damageAbility: 'STR', twoHanded: index > actor, rangeIncrementFeet: thrown ? [10, 10, 10, 15, 30, 60, 120][actor] : undefined,
     details: [['Damage', damage], ['Break chance', '50% on qualifying impact']], source: 'Core PDF p. 110' }
 }
 
-// Core PDF pp. 81–83, 87–90, 131–132, 167, 177, 184. Fallout PDF pp. 15, 19–20.
+export function isLongarm(item) {
+  return item.weaponGroup === 'longarm' || item.weaponGroup === 'shotgun'
+}
+
+// FALLOUT-14 uses adjacency. Distance gives the usual grid default, but
+// the player can override it for larger creatures and unusual positions.
+export function adjacentTarget(choices) {
+  const distance = choices.distance
+  return choices.adjacent ?? (distance != null && distance !== '' && distance >= 0 && distance <= 5)
+}
+
+// Core PDF pp. 81–83, 87–90, 96–98, 131–132, 167, 177, 184. Fallout PDF pp. 15, 19–20.
 export function namedOptions(hero, armor, item, type, dice, choices = {}) {
   const has = name => owns(hero, name)
   const melee = type === 'Melee'
@@ -73,6 +86,7 @@ export function namedOptions(hero, armor, item, type, dice, choices = {}) {
   const distance = choices.distance === '' ? NaN : Number(choices.distance)
   const thrown = item.thrown || item.category === 'thrown'
   const increment = Number(item.rangeIncrementFeet) * (has('Far Shot') ? thrown ? 2 : 1.5 : 1)
+  if (ranged && isLongarm(item) && adjacentTarget(choices)) attack.push(['Adjacent longarm attack', -4])
   let beyond = false
   if (ranged && distance >= 0) {
     if (distance <= 30 && has('Point Blank Shot')) {
@@ -83,6 +97,7 @@ export function namedOptions(hero, armor, item, type, dice, choices = {}) {
       const steps = Math.floor(distance / increment)
       beyond = distance > increment * (thrown ? 5 : 10)
       if (steps) attack.push(['Range penalty', -2 * steps])
+      if (steps && item.weaponGroup === 'shotgun') damage.push(['Shotgun range', -steps])
       if (steps > 5 && firearm && has('Sharpshooter')) attack.push(['Sharpshooter', steps - 5])
     }
   }

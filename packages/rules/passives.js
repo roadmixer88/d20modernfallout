@@ -1,6 +1,17 @@
 import { checkModifier } from './dice.js'
 import { signedModifier } from './skill-check.js'
 
+// D20 Future PDF pp. 206–207. These penalties disappear on drawback removal.
+const saveDrawbacks = [
+  { name: 'Frailty', save: 'Fortitude', incompatible: 'Great Fortitude' },
+  { name: 'Lethargy', save: 'Reflex', incompatible: 'Lightning Reflexes' },
+  { name: 'Mindslave', save: 'Will', incompatible: 'Iron Will' },
+]
+
+export function activeSaveDrawbacks(character) {
+  return saveDrawbacks.filter(({ name }) => character.drawbacks?.some(item => (item.name ?? item) === name))
+}
+
 // Creation merges identical picks into one record. Advancement appends a
 // record for each award. Never count commas in a specialization as sources.
 export function featCount(character, name) {

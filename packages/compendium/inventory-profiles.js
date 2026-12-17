@@ -185,6 +185,7 @@ function publishChem([key, overrides]) {
 const catalog = [
   ...longarms.rows.map(row => ({
     ...row,
+    weaponGroup: 'longarm',
     kind: 'firearm',
     stockUnit: 'weapon',
     proficiency: 'Personal Firearms Proficiency',

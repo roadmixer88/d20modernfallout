@@ -90,7 +90,8 @@ export function supplementActivations(character) {
       [], { duration: 'instant', check: { ...check, take10: true } }) // FUTURE-11
   }
   if (ruins.level >= 2) {
-    ruins.add('resolve', 'Resolve', 'Save against fear or intimidation.', [effect('save.all', ruins.half, 'morale')])
+    ruins.add('resolve', 'Resolve', 'Apply to a save against fear. Resist intimidation already includes this bonus.',
+      [effect('save.all', ruins.half, 'morale')])
     ruins.add('skilled-searcher', 'Skilled Searcher', 'Actively search for traps or secret doors.', [skill('search', ruins.half)])
   }
   if (ruins.level >= 4) {

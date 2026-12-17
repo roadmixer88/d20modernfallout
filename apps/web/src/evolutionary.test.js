@@ -4,11 +4,41 @@ import { listCampaignRules } from '../../../packages/compendium/campaign-rules.j
 import { resolveEvolutionary } from '../../../packages/rules/evolutionary.js'
 import { advancedFeatures } from '../../../packages/rules/advanced-features.js'
 import { sampleCharacter } from './sample.js'
+import { defenseTotal } from './defense.js'
+import { savingThrow } from '../../../packages/rules/character-totals.js'
 
 const character = { ...sampleCharacter, classes: [{ name: 'Evolutionary', levels: 4 }],
   mutations: [{ name: 'Elasticity' }, { name: 'Fangs' }], drawbacks: [], mutationPoints: 1 }
 const catalog = progressionCatalog(character, listCampaignRules())
 const hero = catalog.classes.find(c => c.name === 'Evolutionary')
+
+// Apocalypse p. 44. Existing natural armor and mutation increases are both ignored on touch.
+test.each([['Thick Hide', 3, 2], ['Very Thick Hide', 6, 4]])('%s increases Defense only while held', (name, cost, bonus) => {
+  const purchase = resolve({ mutationPurchase: name + ' · ' + cost + ' MP' }, { mutationPoints: 2 })
+  expect(purchase.errors).toEqual([])
+  const stat = ['Defense', 13, [['Base', 10], ['Natural armor', 3]]]
+  const sheet = { ...character, ...purchase.updated }
+  expect(defenseTotal(sheet, stat)[1]).toBe(13 + bonus)
+  expect(defenseTotal(sheet, stat, null, { touch: true })[1]).toBe(10)
+  const manual = { kind: 'custom', name, effects: [{ op: 'add', target: 'defense.total', value: bonus }] }
+  expect(defenseTotal({ ...sheet, conditions: [manual] }, stat)[1]).toBe(13 + bonus)
+  const removal = resolve({
+    'apocalypse.rule.evolutionary-development': 'Re-Evolution',
+    removeMutation1: '3. ' + name + ' · ' + cost + ' MP',
+  }, sheet, 7)
+  expect(removal.errors).toEqual([])
+  expect(defenseTotal({ ...sheet, ...removal.updated }, stat)[1]).toBe(13)
+})
+
+// Future pp. 206–207.
+test.each([['Frailty', 'Fortitude'], ['Lethargy', 'Reflex'], ['Mindslave', 'Will']])('%s reduces only %s', (name, save) => {
+  const sheet = { ...character, drawbacks: [{ name }] }
+  for (const label of ['Fortitude', 'Reflex', 'Will']) {
+    expect(savingThrow(sheet, label).modifier).toBe(savingThrow(character, label).modifier - (label === save ? 2 : 0))
+  }
+  const manual = { kind: 'custom', name, effects: [{ op: 'add', target: 'save.' + save.toLowerCase(), value: -2 }] }
+  expect(savingThrow({ ...sheet, conditions: [manual] }, save).modifier).toBe(savingThrow(character, save).modifier - 2)
+})
 function resolve(features = {}, changes = {}, levels = 5) {
   const sheet = { ...character, ...changes }
   const draft = { features }

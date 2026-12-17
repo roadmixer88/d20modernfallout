@@ -1,5 +1,5 @@
 import React from 'react'
-import { meleeTrades, objectSizes, improvisedAttack } from '../../../../packages/rules/attack-options.js'
+import { adjacentTarget, isLongarm, meleeTrades, objectSizes, improvisedAttack } from '../../../../packages/rules/attack-options.js'
 import { featCount } from '../../../../packages/rules/passives.js'
 import { diceFormula } from '../../../../packages/rules/dice.js'
 import { unarmedConfirmation, unarmedHit } from '../../../../packages/rules/unarmed.js'
@@ -11,14 +11,19 @@ export function AttackOptions({ character, onCombatChange, attacks, species }) {
   const ranged = attacks.some(item => item.attackType === 'Ranged')
   const melee = attacks.some(item => item.attackType === 'Melee')
   const sunder = featCount(character, 'Sunder') > 0
-  const set = (key, value) => onCombatChange({ ...choices, [key]: value, last: null })
+  const longarm = attacks.some(isLongarm)
+  const set = (key, value) => onCombatChange({ ...choices, [key]: value, last: null,
+    ...(key === 'distance' && { adjacent: undefined }) })
   const number = (label, key, value, max) => <label>{label}
     <input type="number" min="0" max={max} value={value} onChange={e => set(key, e.target.value)} />
   </label>
-  const sizes = objectSizes.filter(size => improvisedAttack(character, species, size))
+  const thrown = !!choices.size && !!choices.thrown
+  const sizes = objectSizes.filter(size => improvisedAttack(character, species, size, thrown))
+  const canThrow = !!improvisedAttack(character, species, choices.size, true)
   if (!onCombatChange) return null
   const summary = [power && 'Power Attack ' + power, expertise && 'Expertise ' + expertise,
     ranged && choices.distance !== '' && choices.distance != null && choices.distance + ' ft',
+    longarm && adjacentTarget(choices) && 'Adjacent',
     choices.intoMelee && 'Into melee', choices.nonlethal && 'Nonlethal', choices.object && 'Sunder',
     choices.speed, choices.size && 'Improvised · ' + choices.size, choices.mode].filter(Boolean)
   return <details className="attack-options">
@@ -32,16 +37,19 @@ export function AttackOptions({ character, onCombatChange, attacks, species }) {
         <option value="">Off</option><option value="object">Object</option><option value="held">Held or carried object</option>
       </select></label>}
       {ranged && number('Distance (ft)', 'distance', choices.distance ?? '')}
+      {longarm && <label><input type="checkbox" checked={adjacentTarget(choices)}
+        onChange={e => set('adjacent', e.target.checked)} /> Adjacent target (−4 with longarms)</label>}
       {ranged && <label><input type="checkbox" checked={!!choices.intoMelee}
         onChange={e => set('intoMelee', e.target.checked)} /> Target in melee</label>}
       <label>Vehicle speed for attacks<select value={choices.speed ?? ''} onChange={e => set('speed', e.target.value)}>
         <option value="">No penalty</option><option>Street</option><option>Highway</option><option>All-out</option>
       </select></label>
-      {!!sizes.length && <label>Improvised attack<select value={choices.size ?? ''} onChange={e => set('size', e.target.value)}>
+      {!!sizes.length && <label>Improvised attack<select value={sizes.includes(choices.size) ? choices.size : ''}
+        onChange={e => onCombatChange({ ...choices, size: e.target.value, thrown, last: null })}>
         <option value="">Off</option>{sizes.map(size => <option key={size}>{size}</option>)}
       </select></label>}
-      {choices.size && <label><input type="checkbox" checked={!!choices.thrown}
-        onChange={e => set('thrown', e.target.checked)} /> Thrown</label>}
+      {!!sizes.length && choices.size && <label><input type="checkbox" checked={thrown} disabled={!canThrow && !thrown}
+        onChange={e => set('thrown', e.target.checked)} /> Thrown{!canThrow && !thrown && ' (requires a larger weapon)'}</label>}
       {number('Target Defense (optional)', 'target', choices.target ?? '')}
       <button type="button" onClick={() => onCombatChange({})}>Clear combat choices</button>
     </div>
@@ -119,7 +127,7 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
       cleave: last?.hit !== false && last?.attack ? { rollKey, attack: last.attack } : null })
   }
   return <>
-    {renderAttack ? renderAttack(strike) : <RollButton onRoll={options.beyond ? undefined : strike} label={name + ' attack'} {...attack}>
+    {renderAttack ? renderAttack(options.beyond ? undefined : strike) : <RollButton onRoll={options.beyond ? undefined : strike} label={name + ' attack'} {...attack}>
       {showTotals ? 'Attack ' + attackTotal : 'Attack'}
     </RollButton>}
     <RollButton onRoll={deal} label={name + ' damage'} dice={dice ?? null}

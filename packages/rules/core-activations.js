@@ -218,7 +218,7 @@ function advancedActivations({ character, levels, mod, add, talent }) {
     (infiltrator >= 8 ? ' On success, compare the danger to your level.' : ''),
     [skill('spot', 4, 'circumstance')], once)
   const daredevil = levels('Daredevil')
-  if (daredevil) add('fearless', 'Fearless', 173, 'Apply to a Will save against fear.',
+  if (daredevil) add('fearless', 'Fearless', 173, 'Apply to a Will save against fear. Resist intimidation already includes this bonus.',
     [effect('save.will', 4, 'morale')], once)
   if (daredevil >= 5) {
     const stats = ['Strength', 'Dexterity', 'Constitution']

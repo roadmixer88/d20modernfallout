@@ -7,7 +7,8 @@ import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { combatStrengthCheck, meleeSmash } from '../../../../packages/rules/passive-combat.js'
 import { grappleBonuses, unarmedProfile } from '../../../../packages/rules/unarmed.js'
 import { meleeTrades, namedOptions, improvisedAttack } from '../../../../packages/rules/attack-options.js'
-import { equipmentLoadout } from '../equipment.js'
+import { weaponRestriction } from '../../../../packages/rules/weapon-restrictions.js'
+import { equipmentLoadout, withWeaponStats } from '../equipment.js'
 import { NamedActions } from './attack-options.jsx'
 import { PairedAttacks } from './paired-attacks.jsx'
 import { DefenseContext } from './defense-context.jsx'
@@ -64,8 +65,7 @@ export function attackCheck(character, species, activeArmor, type, recorded, rec
 }
 
 function inventoryAttacks(weapons, species) {
-  if (species?.weaponsAllowed === false) return []
-  return weapons.map(({ item, profile, legacyId }) => {
+  return weapons.filter(entry => !entry.blocked).map(({ item, profile, legacyId }) => {
     const { attackType = 'Ranged', damage, damageType, proficiency, critical, size } = profile
     const weaponSize = sizes.indexOf(size?.toLowerCase())
     const characterSize = sizes.indexOf(species?.size ?? 'medium')
@@ -178,6 +178,8 @@ export function weaponRolls(profile, character, onRoll, onChange, showTotals = f
 export function namedAttacks(character, species, weapons, includeUnequipped = false) {
   const linkedIds = new Set(weapons.flatMap(({ item, profile }) => [item.equipment, profile.id]).filter(Boolean))
   const standalone = character.attacks.filter(attack => !linkedIds.has(attack.id) && !attack.inventoryId && !attack.catalogId)
+    .map(withWeaponStats)
+    .filter(weapon => !weaponRestriction(species, weapon))
   const selected = includeUnequipped ? weapons : weapons.filter(entry => entry.equipped)
   const choices = character.combatChoices
   const improvised = improvisedAttack(character, species, choices?.size, choices?.thrown)

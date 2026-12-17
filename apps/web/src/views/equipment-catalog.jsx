@@ -21,6 +21,7 @@ function equipmentFields(item) {
     ['Reflex DC', item.reflexDC],
     ['Pack quantity', item.packQuantity],
     ['Critical', item.critical],
+    ['Weapon group', item.weaponGroup],
     ['Range increment', item.rangeIncrementFeet && `${item.rangeIncrementFeet} ft`],
     ['Rate of fire', item.rateOfFire],
     ['Magazine', item.magazineCapacity && `${item.magazineCapacity}-round ${item.magazineType ?? ''}`],

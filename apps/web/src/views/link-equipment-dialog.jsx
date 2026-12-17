@@ -7,7 +7,7 @@ import './link-equipment-dialog.css'
 const fields = {
   name: 'Name', weightLb: 'Weight (lb)', proficiency: 'Proficiency feat',
   attackType: 'Attack type', damage: 'Damage', damageType: 'Damage type', critical: 'Critical threat',
-  size: 'Size', rangeIncrementFeet: 'Range increment (ft)', magazineCapacity: 'Magazine capacity',
+  size: 'Size', weaponGroup: 'Weapon group', rangeIncrementFeet: 'Range increment (ft)', magazineCapacity: 'Magazine capacity',
   ammunition: 'Ammunition', magazineType: 'Magazine type', rateOfFire: 'Rate of fire', action: 'Action',
   category: 'Armor category', type: 'Armor type', equipmentBonus: 'Defense bonus',
   nonproficientBonus: 'Nonproficient Defense bonus', dr: 'Damage reduction', maxDexBonus: 'Maximum Dexterity bonus',

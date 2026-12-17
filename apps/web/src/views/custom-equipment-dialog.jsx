@@ -41,6 +41,14 @@ function EquipmentFields({ kind, profile }) {
       {attack === 'firearm' && <fieldset>
         <legend>Ranged attack</legend>
         <div className="gear-fields">
+          <label>Weapon group
+            <select name="weaponGroup" defaultValue={profile.weaponGroup ?? ''}>
+              <option value="">Other or unspecified</option>
+              <option value="handgun">Handgun</option>
+              <option value="longarm">Longarm</option>
+              <option value="shotgun">Shotgun (longarm)</option>
+            </select>
+          </label>
           {field('rateOfFire', 'Rate of fire')}
           {field('action', 'Action')}
           {field('ammunition', 'Ammunition')}

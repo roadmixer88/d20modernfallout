@@ -95,10 +95,6 @@ function supplyProfiles() {
 }
 
 // Keep the same names, proficiencies and source choices used at character creation.
-const starterAliases = {
-  'Browning High Power': 'Browning HP', 'S&W M29 revolver': 'S&W M29', 'Casull revolver': 'Casull',
-}
-
 function starterProfiles() {
   const profiles = []
   const rangedTable = select(ranged.records, 'id', 'core.table.ranged-weapons')
@@ -115,10 +111,6 @@ function starterProfiles() {
       }))
       continue
     }
-    const listedName = starterAliases[item.name] ?? item.name
-    const row = item.source.file === fallout.sourcePdf
-      ? select([1, 2, 5, 6].flatMap(number => table(number).rows), 'weapon', listedName)
-      : rangedTable.rows.find(entry => listedName.startsWith(entry.weaponAsListed.split(' (')[0]))
     const stock = {
       'pipe-rifle': 'Local trade or salvage', 'm1-garand': 'Military surplus, faction issue or caches',
       'thompson-m1928': 'Military surplus, faction issue or caches', 'colt-6520': 'Selected civilian or vault stock',
@@ -128,8 +120,6 @@ function starterProfiles() {
     const { capacity, weight, ...stats } = item
     profiles.push(profile(item.name, 'firearm', item.progressLevel, stock, item.source, {
       ...stats, stockUnit: 'weapon', magazineCapacity: capacity, weightLb: parseFloat(weight),
-      size: row.size, rangeIncrementFeet: row.rangeFeet ?? row.rangeIncrementFeet,
-      rateOfFire: row.rate ?? row.rateOfFire, price: row.price,
       special: item.progressLevel === 6 ? 'Ignore 3 DR.' : undefined,
     }))
   }
@@ -139,6 +129,7 @@ function starterProfiles() {
     source: { ...pump.source, pdfPages: [...pump.source.pdfPages, 101] }, special: 'CORE-16 · Uses the Mossberg game profile.' })
   profiles.push(profile('Beretta M3P', 'firearm', undefined, 'Subject to local stock', source(ranged, rangedTable), {
     stockUnit: 'weapon', attackType: 'Ranged', proficiency: pump.proficiency, ammunition: '12-gauge',
+    weaponGroup: 'shotgun',
     rateOfFire: 'S', damage: semi.damage, damageType: semi.damageType, critical: semi.critical, size: semi.size,
     weightLb: semi.loadedWeightLb, magazineCapacity: semi.magazineCapacity, magazineType: semi.magazineType,
     rangeIncrementFeet: semi.rangeIncrementFeet, special: 'CORE-16 · Semiautomatic.',

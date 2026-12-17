@@ -207,7 +207,7 @@ Use this list for the adjudication session after conversion. PDF page numbers ar
 | FUTURE-91 | Does Neutrad Dependency grant 5 or 6 mutation points? | **Resolved.** Neutrad Dependency grants 6 mutation points. Keep the drawback's effects as written. *D20 Future*, PDF p. 207. [Reviewed rules](converted/future-player-mutations.md) |
 | FUTURE-92 | Does Ability Decay grant 3 or 4 mutation points? | **Resolved.** Ability Decay grants 4 MP per selection. The corrected example gains 7 MP from its three drawbacks, spends 6 MP on Enlarged Form, and has 1 MP left. *D20 Future*, PDF p. 204. [Reviewed rules](converted/future-player-mutations.md) |
 | FUTURE-93 | Does Explorer’s Evasion qualify as Evasion for prerequisites? | **Resolved.** Count Ruins Explorer’s level 8 feature as Evasion for prerequisites, including Fast Hero talent prerequisites. This does not spend or grant a Fast Hero talent slot. *D20 Future*, PDF pp. 24–26. [Reviewed rules](converted/future-player-classes-part-1.md#explorer) |
-| FUTURE-94 | Does Resolve apply to the level check to resist Intimidate? | **Resolved.** Yes. Apply the Explorer’s morale bonus to that defensive level check as well as saves against fear. *D20 Future*, PDF p. 25. |
+| FUTURE-94 | Does Resolve apply to the level check to resist Intimidate? | **Resolved.** Yes. Apply the Explorer’s morale bonus to that defensive level check as well as saves against fear. Roll 1d20 + level or Hit Dice + the full Will modifier against fear, including the base save and Wisdom. Count Resolve and Confident once each. *d20 Modern Core Rulebook*, PDF pp. 65–66 and 82. *D20 Future*, PDF p. 25. |
 
 ## Apocalypse
 

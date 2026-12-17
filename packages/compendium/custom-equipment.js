@@ -63,6 +63,10 @@ export function customEquipment(input, expectedUnit) {
   } else {
     if (!diceFormula(profile.damage)) throw new Error('Enter damage dice such as 1d6 or 2d4+1.')
     profile.attackType = profile.kind === 'melee' ? 'Melee' : 'Ranged'
+    if (profile.kind === 'firearm' && input.weaponGroup != null && input.weaponGroup !== '') {
+      if (!['handgun', 'longarm', 'shotgun'].includes(input.weaponGroup)) throw new Error('Invalid weapon group.')
+      profile.weaponGroup = input.weaponGroup
+    }
   }
   if (new TextEncoder().encode(envelope(profile)).length > 65536) throw new Error('Shorten the item to fit a 64 KB file.')
   return profile

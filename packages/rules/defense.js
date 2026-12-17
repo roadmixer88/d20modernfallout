@@ -6,11 +6,17 @@ import { signedModifier } from './skill-check.js'
 import { featCount } from './passives.js'
 import { meleeTrades } from './attack-options.js'
 
+// Apocalypse PDF p. 44. These mutations increase existing natural armor.
+const hideBonuses = new Map([['Thick Hide', 2], ['Very Thick Hide', 4]])
+
 // Fallout d20 Rules PDF pp. 17, 20. These bonuses are independent of armor.
 export function passiveDefenseRows(character) {
   const rows = []
   if (featCount(character, 'Dodger')) rows.push(['Dodger', 2])
   if (featCount(character, 'Tough Hide')) rows.push(['Tough Hide', 7])
+  for (const [name, bonus] of hideBonuses) {
+    if (character.mutations?.some(item => (item.name ?? item) === name)) rows.push([name, bonus])
+  }
   return rows
 }
 
@@ -132,7 +138,7 @@ export function resolveDefense(character, stat, activeArmor, classes, origin, co
     if (delta) rows.push([losesDex ? 'Smart Defense denied' : 'Smart Defense adjustment', delta])
   }
   if (context?.touch) {
-    const armor = rows.reduce((sum, [name, value]) => sum + (/^(Equipment bonus|Natural armor)/.test(name)
+    const armor = rows.reduce((sum, [name, value]) => sum + (/^(Equipment bonus|Natural armor)/.test(name) || hideBonuses.has(name)
       ? checkModifier(value) ?? 0 : 0), 0)
     if (armor) rows.push(['Touch attack ignores armor', -armor])
   }

@@ -16,6 +16,19 @@ const hero = { ...sampleCharacter, talents: [], conditions: [],
 const stat = hero.play.find(([name]) => name === 'Defense')
 const defense = (context, sheet = hero, armor) => defenseTotal(sheet, stat, armor, context)[1]
 
+test('saved mutations and drawbacks affect Overview without rewriting recorded values', () => {
+  saveCharacter(localStorage, { ...hero, created: true, id: 'mutation-fixture',
+    mutations: [{ name: 'Thick Hide' }], drawbacks: [{ name: 'Frailty' }] })
+  const root = render(<CharacterSheet loadCatalog={async () => []} />)
+  const panel = root.querySelector('.defense-context').closest('details')
+  expect(panel.textContent).toContain('Thick Hide')
+  click(root.querySelector('[aria-label="Roll Fortitude"]'))
+  expect(root.querySelector('.roll-history').textContent).toContain('Frailty')
+  const saved = loadCharacter(localStorage)
+  expect(saved.play.find(([name]) => name === 'Defense')).toEqual(stat)
+  expect(saved.saves.find(([name]) => name === 'Fortitude')[1]).toBe('+4')
+})
+
 test('Overview and Combat share incoming attack choices without changing stored Defense', () => {
   saveCharacter(localStorage, { ...hero, created: true, id: 'defense-fixture' })
   const root = render(<CharacterSheet loadCatalog={async () => []} />)

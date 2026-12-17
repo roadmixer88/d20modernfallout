@@ -22,6 +22,8 @@ function coreWeapon(listedName, name, ammunition) {
   return {
     name, capacity: row.magazineCapacity, ammunition, magazineType: row.magazineType,
     progressLevel: 4, weight: row.loadedWeightLb + ' lb', source: source(core, coreWeapons),
+    weaponGroup: /shotgun/i.test(row.weaponAsListed) ? 'shotgun' : row.group.toLowerCase(),
+    rangeIncrementFeet: row.rangeIncrementFeet, rateOfFire: row.rateOfFire, size: row.size,
     damage: row.damage, damageType: row.damageType, critical: row.critical,
     attackType: 'Ranged', proficiency: 'Personal Firearms Proficiency',
   }
@@ -35,6 +37,8 @@ function falloutWeapon(listedName, name, progressLevel) {
     name, progressLevel, capacity: Number(count), ammunition: caliber ?? feed,
     magazineType: { box: 'box', int: 'internal', cyl: 'cylinder', SEC: 'cell', MFC: 'cell' }[feed],
     weight: row.weightLb + ' lb', source: source(fallout, record),
+    weaponGroup: ['fallout.table.5-2', 'fallout.table.5-6'].includes(record.id) ? 'longarm' : 'handgun',
+    rangeIncrementFeet: row.rangeFeet, rateOfFire: row.rate, size: row.size, price: row.price,
     damage: row.damage, damageType: row.damageType, critical: row.critical,
     attackType: 'Ranged', proficiency: progressLevel === 6
       ? 'Exotic Weapon Proficiency (Energy Weapons)' : 'Personal Firearms Proficiency',
@@ -47,6 +51,7 @@ function campaignLongarm(slug, name) {
     name, capacity: row.magazineCapacity, ammunition: row.ammunition, magazineType: row.magazineType,
     progressLevel: row.progressLevel, weight: row.weightLb + ' lb', catalogId: row.id,
     source: source(fallout, longarms),
+    weaponGroup: 'longarm', rangeIncrementFeet: row.rangeIncrementFeet, rateOfFire: row.rateOfFire, size: row.size,
     damage: row.damage, damageType: row.damageType, critical: row.critical,
     attackType: 'Ranged', proficiency: 'Personal Firearms Proficiency',
   }

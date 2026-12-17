@@ -2,10 +2,29 @@ import { inventoryProfiles } from '../../../packages/compendium/inventory-profil
 import { startingSpecies } from '../../../packages/compendium/character-creation.js'
 import { STARTING_GEAR_ITEMS } from '../../../packages/compendium/starting-equipment.js'
 import { armorCheckPenalty } from '../../../packages/rules/passive-combat.js'
+import { weaponRestriction } from '../../../packages/rules/weapon-restrictions.js'
 
 const campaign = inventoryProfiles().filter(item => ['armor', 'weapon'].includes(item.stockUnit))
 const startingWeapons = Object.values(STARTING_GEAR_ITEMS).filter(item => item.attackType)
 const nameKey = name => name?.trim().toLowerCase()
+
+// Fill gaps in old saves without replacing their attack modifiers, damage or identity.
+export function withWeaponStats(attack) {
+  return mergeWeaponStats(attack, startingWeapons.find(w => nameKey(w.name) === nameKey(attack.name)))
+}
+
+function mergeWeaponStats(attack, source) {
+  if (!source) return attack
+  const updated = { ...attack }
+  for (const field of ['attackType', 'size', 'rangeIncrementFeet', 'rateOfFire', 'weaponGroup']) {
+    if (source[field] != null && updated[field] == null) {
+      const label = field === 'size' ? 'Size' : field === 'attackType' ? 'Range' : null
+      const saved = label && attack.details?.find(([key]) => key === label)?.[1]
+      updated[field] = saved || source[field]
+    }
+  }
+  return updated
+}
 
 function isLinked(item, profile) {
   return Boolean((item.equipment && item.equipment === profile.id) || (item.id && item.id === profile.inventoryId))
@@ -46,11 +65,12 @@ export function equipmentLoadout(character, catalogItems = []) {
       continue
     }
     const legacy = character.attacks?.find(attack => isLinked(item, attack))
-    const starter = startingWeapons.find(weapon => (weapon.catalogId && weapon.catalogId === item.catalogId)
-      || nameKey(weapon.name) === nameKey(item.name))
-    const profile = legacy ?? (record?.stockUnit === 'weapon' ? { attackType: 'Ranged', ...record } : starter)
+    const source = record?.stockUnit === 'weapon' ? { attackType: 'Ranged', ...record }
+      : startingWeapons.find(weapon => (weapon.catalogId && weapon.catalogId === item.catalogId)
+        || nameKey(weapon.name) === nameKey(item.name))
+    const profile = legacy ? (source ? mergeWeaponStats(legacy, source) : withWeaponStats(legacy)) : source
     if (!profile) continue
-    const blocked = species?.weaponsAllowed === false ? 'This species cannot use weapons.' : undefined
+    const blocked = weaponRestriction(species, profile)
     weapons.push({ item, profile, legacyId: legacy?.id, blocked, equipped: !blocked && selected.weaponIds.includes(item.id) })
   }
 

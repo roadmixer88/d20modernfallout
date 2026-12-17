@@ -88,7 +88,7 @@ test('places quick rolls between play stats and ability controls and carries the
 test('includes temporary scores in ability and saving throw rolls', () => {
   const onRoll = vi.fn()
   const sheet = render(<Overview character={{ ...sampleCharacter, temporary: { STR: 16, CON: 8 } }} onRoll={onRoll} />)
-  expect(sheet.querySelectorAll('.overview-row .roll-button')).toHaveLength(10)
+  expect(sheet.querySelectorAll('.overview-row .roll-button')).toHaveLength(11)
   click(sheet.querySelector('[aria-label="Roll Strength"]'))
   click(sheet.querySelector('[aria-label="Roll Fortitude"]'))
   expect(onRoll).toHaveBeenNthCalledWith(1, expect.objectContaining({
