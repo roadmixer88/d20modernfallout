@@ -21,7 +21,7 @@ export function maximumHpChange(before, after) {
 export const saveAbilities = Object.freeze({ Fortitude: 'CON', Reflex: 'DEX', Will: 'WIS' })
 const sum = rows => rows.reduce((total, [, amount]) => total + amount, 0)
 
-export function savingThrow(character, name, { activeArmor, radiation = false } = {}) {
+export function savingThrow(character, name, { activeArmor, radiation = false, against } = {}) {
   const [, recorded, details] = character.saves?.find(([label]) => label === name) ?? []
   const base = checkModifier(recorded)
   if (base === null || !Object.hasOwn(saveAbilities, name)) return { modifier: null, rows: [] }
@@ -38,11 +38,24 @@ export function savingThrow(character, name, { activeArmor, radiation = false } 
   const dieHard = dieHardActive(character)
   if (dieHard && !rows.some(([label]) => label === 'Die Hard')) rows.push(['Die Hard', 5])
   const targets = ['save.' + name.toLowerCase(), 'save.all']
-  const againstRadiation = radiation && name === 'Fortitude'
-  if (againstRadiation) targets.push('save.fortitude.bonusFromRadX', 'save.radiation')
+  const hazard = name === 'Fortitude' && (radiation ? 'radiation' : against)
+  if (hazard) targets.push('save.' + hazard)
+  if (hazard === 'radiation') targets.push('save.fortitude.bonusFromRadX')
   // Apply context before stacking. FALLOUT-23 caps Rad-X within conditionEffects.
-  const conditions = d20ConditionRows(character, targets, scope => againstRadiation && scope.against === 'radiation')
+  const conditions = d20ConditionRows(character, targets, scope => hazard && scope.against === hazard)
   const credits = passiveStatRows(character, name)
+  // Fallout pp. 15, 73–75. Count each source once on older sheets with manual entries.
+  if (hazard) {
+    const trait = label => character.specialAbilities?.some(item => (item.name ?? item) === label)
+    const protection = []
+    if (hazard === 'radiation' && trait('Glowing One')) protection.push(['Glowing One', 2])
+    if (['radiation', 'poison'].includes(hazard) && trait('Fast Metabolism')) protection.push(['Fast Metabolism', -4])
+    if (['radiation', 'airborne'].includes(hazard) && activeArmor?.matchingHelmet && !activeArmor.fitting?.stripped) {
+      protection.push(['Matching helmet', 5])
+    }
+    credits.push(...protection)
+    rows.push(...withoutPassiveDuplicates(protection, rows))
+  }
   const drawback = activeSaveDrawbacks(character).find(item => item.save === name)
   if (drawback) {
     const penalty = [drawback.name, -2]

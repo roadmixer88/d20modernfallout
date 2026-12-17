@@ -4,6 +4,8 @@ import { expect, test, vi } from 'vitest'
 import { sampleCharacter } from './sample.js'
 import { changeValue, click, render } from './test-dom.js'
 import { QuickAttacks } from './views/quick-attacks.jsx'
+import { CharacterSheet } from './pages/test-sheet.jsx'
+import { saveCharacter, loadCharacter } from './character-storage.js'
 import { improvisedAttack, meleeTrades, namedOptions } from '../../../packages/rules/attack-options.js'
 import { activateAbility, advanceAbilities, consumeRoll } from '../../../packages/rules/activations.js'
 import { conditionTotal } from '../../../packages/rules/conditions.js'
@@ -12,6 +14,42 @@ import { rollWithTraits } from '../../../packages/rules/special-rolls.js'
 const hero = (...names) => ({ ...sampleCharacter, id: 'hero', feats: names.map(name => ({ name })) })
 const profile = { name: 'Test', id: 'one', attackType: 'Ranged', weaponGroup: 'handgun', rateOfFire: 'S, A', rangeIncrementFeet: 20, damage: '2d6' }
 const activate = (actor, id) => activateAbility(actor, [], { id: 'core.' + id, targets: [] }, {})
+
+test('Fast Shot targets only eligible opponents within reach (Fallout p. 15, Core pp. 88, 140)', () => {
+  const actor = { ...hero('Sunder'), specialAbilities: [{ name: 'Fast Shot' }] }
+  const options = (object, item = profile, reach) =>
+    namedOptions(actor, null, item, item.attackType, '2d6', { object, distance: 10 }, reach)
+  expect(options('held')).toMatchObject({ heldBlocked: true, sunder: false, attack: [] })
+  expect(options('carried')).toMatchObject({ heldBlocked: false, sunder: true, attack: [['Sunder', 4]] })
+  expect(options('held', { name: 'Club', attackType: 'Melee' })).toMatchObject({ fastShot: false, sunder: true })
+  expect(options('held', { name: 'Bow', attackType: 'Ranged', kind: 'bow', ammunition: 'Arrow' })).toMatchObject({ fastShot: false, sunder: true })
+  expect(options('').fastShotBlock).toContain('5 ft')
+  expect(options('', profile, 10).fastShotBlock).toBeUndefined()
+})
+
+test('Fast Shot grants one firearm roll across weapons, separate from ordinary opportunities', () => {
+  let actor = { ...hero('Sunder', 'Combat Reflexes'), created: true, specialAbilities: [{ name: 'Fast Shot' }],
+    attacks: [profile, { ...profile, id: 'two', name: 'Second' }], inventory: [], temporary: { DEX: 14 } }
+  for (let i = 0; i < 3; i++) actor = activate(actor, 'opportunity').updated
+  expect(activate(actor, 'opportunity').error).toContain('opportunity')
+  saveCharacter(localStorage, actor)
+  const sheet = render(<CharacterSheet />)
+  const byLabel = label => sheet.querySelector('[aria-label="' + label + '"]')
+  const field = text => [...sheet.querySelectorAll('.attack-options label')].find(l => l.textContent.startsWith(text)).querySelector('input,select')
+  changeValue(field('Distance'), '5')
+  changeValue(field('Sunder'), 'held')
+  expect(byLabel('Roll Test attack')).toBeNull()
+  expect(byLabel('Roll Test damage')).toBeNull()
+  changeValue(field('Sunder'), 'carried')
+  expect(byLabel('Roll Test attack')).toBeTruthy()
+  changeValue(field('Sunder'), '')
+  click(byLabel('Fast Shot · Test'))
+  expect(loadCharacter(localStorage).abilityUses).toMatchObject({ 'round:fast-shot': 1, 'round:opportunity': 3 })
+  expect(byLabel('Fast Shot · Second').disabled).toBe(true)
+  click([...sheet.querySelectorAll('button')].find(b => b.textContent === 'Next round'))
+  changeValue(field('Distance'), '5')
+  expect(byLabel('Fast Shot · Second').disabled).toBe(false)
+})
 
 test('Power Attack and Combat Expertise cap independently at BAB on the sheet (Core pp. 82, 87)', () => {
   const actor = hero('Power Attack', 'Combat Expertise')

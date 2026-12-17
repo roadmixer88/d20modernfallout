@@ -1,5 +1,5 @@
 import { checkModifier } from './dice.js'
-import { featCount } from './passives.js'
+import { featCount, hasMutation } from './passives.js'
 
 // Core Rulebook PDF pp. 78–90 and Fallout d20 Rules PDF pp. 18–20.
 // Only unconditional check bonuses belong here. They never increase ranks.
@@ -36,6 +36,14 @@ register('Ranger', ['Knowledge (earth and life sciences)'])
 register('Survivalist', ['Survival'])
 register('Thief', ['Disable Device', 'Move Silently'])
 
+// Future PDF pp. 205–206. Check bonuses disappear when the mutation is exchanged.
+const mutationSkills = new Map([
+  ['Escape Artist', ['Elasticity', 10]],
+  ['Climb', ['Extra Arms', 4]],
+  ['Search', ['Gazing Eye', 2]],
+  ['Spot', ['Gazing Eye', 2]],
+])
+
 // Creation stores e.g. Creative (Perform String instruments, Perform Stand up).
 // Level awards use a separate option field and the skill table spells it "stringed".
 function normalize(value) {
@@ -63,11 +71,13 @@ function recordedBonus(character, skill, source) {
 
 export function passiveSkillEffects(character, skill) {
   const effects = []
-  const add = (source, full) => {
+  const add = (source, full, type = 'untyped') => {
     const amount = full - recordedBonus(character, skill, source)
-    if (amount > 0) effects.push({ source, amount, type: 'untyped' })
+    if (amount > 0) effects.push({ source, amount, type })
   }
   const { name } = skill
+  const mutation = mutationSkills.get(name)
+  if (mutation && hasMutation(character, mutation[0])) add(...mutation, 'mutation')
   for (const [feat, amount] of skillFeats.get(name) ?? []) {
     if (featCount(character, feat)) add(feat, amount)
   }

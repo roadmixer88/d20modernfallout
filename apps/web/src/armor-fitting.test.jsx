@@ -4,6 +4,7 @@ import { expect, test } from 'vitest'
 import { sampleCharacter } from './sample.js'
 import { CharacterSheet } from './pages/test-sheet.jsx'
 import { equipmentLoadout } from './equipment.js'
+import { savingThrow } from '../../../packages/rules/character-totals.js'
 import { loadCharacter, saveCharacter } from './character-storage.js'
 import { changeValue, click, render } from './test-dom.js'
 import { linkEquipment, prepareInventoryRow, restoreInventory } from './character-inventory.js'
@@ -43,8 +44,61 @@ test('resized and purpose-built powered armor remain distinct after reloading a 
   expect(row.textContent).toContain('environmental protection')
   changeValue(row.querySelector('select'), 'purpose-built')
   expect(active()).toMatchObject({ strengthScoreBonus: 4, fitting: { stripped: false } })
+  click(row.querySelector('input[type=checkbox]'))
+  expect(active().matchingHelmet).toBe(true)
+  changeValue(row.querySelector('select'), 'resized')
+  expect(active().matchingHelmet).toBe(false)
+  expect(row.textContent).not.toContain('Wear matching helmet')
+  changeValue(row.querySelector('select'), 'purpose-built')
+  expect(active().matchingHelmet).toBe(false)
   changeValue(row.querySelector('select'), '')
   expect(active()).toBeNull()
+})
+
+test('matching helmets follow individual suits through Gear and Overview (Fallout pp. 73–75)', async () => {
+  const other = { id: 'second', name: 'Advanced Power Armor MkII', quantity: 1 }
+  const sheet = await openGear({ ...mutant, species: 'Human', inventory: [powered, other], feats: [] })
+  const active = () => equipmentLoadout(loadCharacter(localStorage)).activeArmor
+  const tab = async name => act(async () => [...sheet.querySelectorAll('.tabs button')].find(b => b.textContent === name).click())
+  const button = label => sheet.querySelector('[aria-label="' + label + '"]')
+  const toggle = () => click(sheet.querySelector('#gear-row-suit input[type=checkbox]'))
+  expect(active().matchingHelmet).toBe(false)
+  toggle()
+  expect(active().matchingHelmet).toBe(true)
+  await tab('Overview')
+  expect(button('Roll Fortitude versus radiation').textContent).toContain('+9')
+  expect(button('Roll Fortitude versus airborne pathogens').textContent).toContain('+9')
+  click(button('Roll Fortitude versus airborne pathogens'))
+  expect(sheet.querySelector('.roll-label').textContent).toContain('Fortitude versus airborne pathogens')
+  expect(button('Roll Fortitude versus poison')).toBeNull()
+  await tab('Gear')
+  click(button('Equip Advanced Power Armor MkII'))
+  expect(active().matchingHelmet).toBe(false)
+  click(button('Equip Power Armor'))
+  expect(active().matchingHelmet).toBe(true)
+  toggle()
+  expect(active().matchingHelmet).toBe(false)
+  await tab('Overview')
+  expect(button('Roll Fortitude versus radiation')).toBeNull()
+})
+
+test.each([
+  [[], 4, 4], [['Glowing One'], 6, 4], [['Fast Metabolism'], 0, 0],
+  [['Glowing One', 'Fast Metabolism'], 2, 0],
+])('hazard saves isolate traits, helmet and Rad-X (Fallout pp. 15, 52–53, 75) %j', (traits, radiation, poison) => {
+  const hero = { ...sampleCharacter, specialAbilities: traits.map(name => ({ name })) }
+  const save = (against, activeArmor) => savingThrow(hero, 'Fortitude', { against, activeArmor }).modifier
+  expect(save('radiation')).toBe(radiation)
+  expect(save('poison')).toBe(poison)
+  const helmet = { matchingHelmet: true }
+  expect(save(undefined, helmet)).toBe(4)
+  expect(save('airborne', helmet)).toBe(9)
+  expect(save('poison', helmet)).toBe(poison)
+  hero.conditions = [{ name: 'Rad-X', effects: [{ op: 'add', target: 'save.fortitude.bonusFromRadX', value: 2 }] }]
+  expect(save('radiation', helmet)).toBe(radiation + 7)
+  expect(save('radiation', { ...helmet, fitting: { stripped: true } })).toBe(radiation + 2)
+  expect(save('airborne', helmet)).toBe(9)
+  expect(save('disease', helmet)).toBe(4)
 })
 
 test('Deathclaw approval is specific to one light suit and can be withdrawn', async () => {

@@ -103,6 +103,7 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
 
   function sheetRoll(spec) {
     const { targets = [] } = spec
+    if (spec.fastShot && character.abilityUses?.['round:fast-shot']) return
     if (combatActionBlock(character) && targets.some(target => target.startsWith('attack.') || target === 'damage.roll')) return
     if (targets.includes('damage.roll')) {
       const extras = spec.extraDice ? [{ extra: spec.extraDice, name: spec.extraName ?? 'Streetfighting' }] : []
@@ -120,6 +121,7 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
     const result = recordRoll({ ...spec, interactive: true })
     if (result != null) {
       let updated = consumeRoll(character, targets)
+      if (spec.fastShot) updated = { ...updated, abilityUses: { ...updated.abilityUses, 'round:fast-shot': 1 } }
       if (spec.scourge) updated = { ...updated, abilityUses: { ...updated.abilityUses, 'round:scourge': 1 } }
       if (spec.cleave) updated = { ...updated, abilityUses: { ...updated.abilityUses, 'round:cleave': 1 } }
       if (spec.extraDice && (!spec.extraName || spec.extraName === 'Streetfighting')) {

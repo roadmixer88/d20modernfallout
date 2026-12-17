@@ -80,7 +80,7 @@ h3 { margin: 1.4rem 0 .6rem; }
 .overview-row-summary[aria-expanded="true"] { background: var(--paper); }
 .overview-row-indicator { color: var(--accent); }
 .overview-row-actions { display: flex; justify-content: end; padding-inline-start: .35rem; }
-.overview-row-secondary { grid-column: 1 / -1; display: flex; justify-content: end; padding-block: .15rem .35rem; }
+.overview-row-secondary { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .35rem; justify-content: end; padding-block: .15rem .35rem; }
 .overview-row-detail { grid-column: 1 / -1; padding: .6rem .75rem; background: var(--paper); overflow-wrap: anywhere; }
 .overview-row-detail .breakdown:last-child { margin: 0; }
 .overview-row-detail .breakdown div { grid-template-columns: minmax(0, 1fr) fit-content(42%); }

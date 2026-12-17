@@ -6,6 +6,9 @@ import { advancedFeatures } from '../../../packages/rules/advanced-features.js'
 import { sampleCharacter } from './sample.js'
 import { defenseTotal } from './defense.js'
 import { savingThrow } from '../../../packages/rules/character-totals.js'
+import { massiveDamageThreshold, applyDamage } from '../../../packages/rules/damage.js'
+import { characterSkills } from '../../../packages/compendium/skills.js'
+import { skillTotals } from './skill-totals.js'
 
 const character = { ...sampleCharacter, classes: [{ name: 'Evolutionary', levels: 4 }],
   mutations: [{ name: 'Elasticity' }, { name: 'Fangs' }], drawbacks: [], mutationPoints: 1 }
@@ -22,8 +25,8 @@ test('Enlarged Form explains defensive size benefits on purchase (Future PDF p. 
   expect(benefit).toContain('improved grab or swallow whole can affect you')
 })
 
-// Apocalypse p. 44. Existing natural armor and mutation increases are both ignored on touch.
-test.each([['Thick Hide', 3, 2], ['Very Thick Hide', 6, 4]])('%s increases Defense only while held', (name, cost, bonus) => {
+// Apocalypse p. 44, Future pp. 205–206. Touch ignores both existing armor and increases.
+test.each([['Thick Hide', 3, 2], ['Very Thick Hide', 6, 4], ['Scaly Armor', 3, 2], ['Exoskeleton', 5, 3]])('%s increases Defense only while held', (name, cost, bonus) => {
   const purchase = resolve({ mutationPurchase: name + ' · ' + cost + ' MP' }, { mutationPoints: 2 })
   expect(purchase.errors).toEqual([])
   const stat = ['Defense', 13, [['Base', 10], ['Natural armor', 3]]]
@@ -38,6 +41,44 @@ test.each([['Thick Hide', 3, 2], ['Very Thick Hide', 6, 4]])('%s increases Defen
   }, sheet, 7)
   expect(removal.errors).toEqual([])
   expect(defenseTotal({ ...sheet, ...removal.updated }, stat)[1]).toBe(13)
+})
+
+test('Skeletal Reinforcement and Brittle Bones shift the inclusive threshold (Future pp. 205–208)', () => {
+  const purchase = resolve({ mutationPurchase: 'Skeletal Reinforcement · 5 MP' })
+  expect(purchase.errors).toEqual([])
+  const sheet = { ...character, ...purchase.updated, hp: 16 }
+  expect(massiveDamageThreshold(sheet).threshold).toBe(15)
+  expect(applyDamage(sheet, null, 12, true, { combat: true }).conditions).toEqual([])
+  expect(massiveDamageThreshold({ ...sheet, feats: [{ name: 'Improved Damage Threshold' }] }).threshold).toBe(18)
+  const brittle = { ...character, hp: 16, drawbacks: ['Brittle Bones'] }
+  expect(massiveDamageThreshold(brittle).threshold).toBe(9)
+  expect(applyDamage(brittle, null, 9, true, { combat: true }).conditions[0].kind).toBe('massive-damage')
+})
+
+test.each([
+  ['Exoskeleton', 'Scaly Armor · 3 MP'], ['Scaly Armor', 'Exoskeleton · 5 MP'],
+  ['Thin Fur Coat', 'Scaly Armor · 3 MP'], ['Thick Fur Coat', 'Exoskeleton · 5 MP'],
+  ['Chitin', 'Scaly Armor · 3 MP'], ['Scaly Skin', 'Exoskeleton · 5 MP'],
+])('%s blocks %s (Future pp. 205–206)', (held, mutationPurchase) => {
+  const purchase = resolve({ mutationPurchase }, { mutations: [{ name: held }] })
+  expect(purchase.errors.join(' ')).toContain('incompatible')
+})
+
+test.each([
+  ['Elasticity', 4, 'Escape Artist', 10], ['Extra Arms', 6, 'Climb', 4],
+  ['Gazing Eye', 4, 'Search', 2], ['Gazing Eye', 4, 'Spot', 2],
+])('%s gives one mutation bonus to %s MP purchase skill %s (Future pp. 205–206)', (name, cost, skillName, amount) => {
+  const base = { ...character, mutations: [] }
+  const purchase = resolve({ mutationPurchase: name + ' · ' + cost + ' MP' }, { mutations: [], mutationPoints: cost })
+  expect(purchase.errors).toEqual([])
+  const sheet = { ...base, ...purchase.updated }
+  const skill = characterSkills(sheet).find(row => row.name === skillName)
+  const total = actor => Number(skillTotals(actor, skill).check.total)
+  expect(total(sheet)).toBe(total(base) + amount)
+  const manual = { [skill.id]: [{ source: name, amount }] }
+  expect(total({ ...sheet, skillModifiers: manual })).toBe(total(sheet))
+  const effect = { op: 'add', target: 'skill.check', value: amount + 1, bonusType: 'mutation' }
+  expect(total({ ...sheet, conditions: [{ name: 'Other mutation', effects: [effect] }] })).toBe(total(base) + amount + 1)
 })
 
 // Future pp. 206–207.

@@ -33,6 +33,16 @@ test('Brawl replaces the nonlethal die and martial arts removes the lethal penal
   }
 })
 
+test.each([['Extra Arms', 4, undefined, 8], ['Other', 2, 'mutation', 8], ['Other', 5, 'mutation', 9]])(
+  'Extra Arms and %s +%i on Grapple in Combat (Future pp. 205–206)', (name, value, bonusType, total) => {
+  const conditions = [{ kind: 'custom', name, effects: [{ op: 'add', target: 'attack.grapple.roll', value, bonusType }] }]
+  const actor = { ...hero(), mutations: ['Extra Arms'], combat: [['Grapple', '+4']], conditions }
+  const onRoll = vi.fn()
+  const root = render(<Combat character={actor} onRoll={onRoll} />)
+  click(root.querySelector('[aria-label="Roll Grapple attack"]'))
+  expect(onRoll.mock.calls[0][0].modifier).toBe(total)
+})
+
 test('named bonuses apply once to grapple and unarmed attacks on Combat (Core pp. 90, 166)', () => {
   const actor = hero('Weapon Focus (Unarmed strike)', 'Brawl')
   actor.combat = [...actor.combat, ['Grapple', '+4']]

@@ -1,10 +1,22 @@
 import { classRollEffects } from './class-effects.js'
 import { conditionEffects } from './conditions.js'
-import { featCount } from './passives.js'
+import { featCount, hasMutation } from './passives.js'
 import { checkModifier } from './dice.js'
 
-export function grappleBonuses(character) {
-  return classRollEffects(character, 'Grapple').attack
+export function grappleBonuses(character, targets = ['attack.roll', 'attack.grapple.roll']) {
+  const bonuses = classRollEffects(character, 'Grapple').attack
+  // Future PDF pp. 205–206. Earlier sheets may have a manual Grapple bonus.
+  const extraArms = hasMutation(character, 'Extra Arms')
+  const effects = conditionEffects(character, ['roll.all', 'roll.d20', ...targets])
+  let mutation = extraArms ? ['Extra Arms', 4] : null
+  for (const { source, value, bonusType } of effects) {
+    if (extraArms && source?.trim().toLowerCase() === 'extra arms' && value === 4) continue
+    if (bonusType === 'mutation' && value > 0) {
+      if (!mutation || value > mutation[1]) mutation = [source, value]
+    } else bonuses.push([source, value])
+  }
+  if (mutation) bonuses.push(mutation)
+  return bonuses
 }
 
 function addRows(roll, rows) {

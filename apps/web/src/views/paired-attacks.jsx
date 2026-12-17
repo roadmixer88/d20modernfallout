@@ -66,7 +66,8 @@ export function PairedAttacks({ character, profiles, activeArmor, onRoll, contex
     <div className="paired-attacks">
       {pick('primary', 'Primary hand', primary)}
       {pick('off', 'Off hand', off)}
-      {off && items.filter(item => !item.known && (item === primary || item === off)).map(item =>
+      {items.filter(item => !item.known && (item === primary || item === off) &&
+        (off || item.options?.chooseHands || item.use)).map(item =>
         <label key={item.key}>{item.weapon.name} use
           <select value={item.use ?? ''} onChange={event => change('use-' + item.key, event.target.value)}>
             <option value="">Choose…</option><option value="light">Light</option>

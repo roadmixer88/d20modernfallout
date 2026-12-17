@@ -2,6 +2,11 @@
 // never a property of the shared equipment catalog or a legacy armor link.
 export const armorFits = ['resized', 'purpose-built']
 
+// Fallout Table 5-19, pp. 73–75 (FALLOUT-17). Other powered suits use their own rules.
+export function supportsPowerHelmet(profile) {
+  return profile?.category === 'powered' && profile.id?.startsWith('fallout.armor.')
+}
+
 export function armorFitting(species, profile, item) {
   const deathclaw = species === 'Deathclaw'
   if (!deathclaw && species !== 'Super Mutant') return {}

@@ -3,12 +3,12 @@ import { baseDefenseRows } from './character-creation.js'
 import { conditionEffects, conditionActive } from './conditions.js'
 import { checkModifier } from './dice.js'
 import { signedModifier } from './skill-check.js'
-import { featCount } from './passives.js'
+import { featCount, hasMutation } from './passives.js'
 import { meleeTrades } from './attack-options.js'
 import { isDefending, masterDefenderBonus } from './total-defense.js'
 
-// Apocalypse PDF p. 44. These mutations increase existing natural armor.
-const hideBonuses = new Map([['Thick Hide', 2], ['Very Thick Hide', 4]])
+// Apocalypse PDF p. 44 and Future pp. 205–206. Ignore all of these on touch.
+const hideBonuses = new Map([['Thick Hide', 2], ['Very Thick Hide', 4], ['Scaly Armor', 2], ['Exoskeleton', 3]])
 
 // Fallout d20 Rules PDF pp. 17, 20. These bonuses are independent of armor.
 export function passiveDefenseRows(character) {
@@ -16,7 +16,7 @@ export function passiveDefenseRows(character) {
   if (featCount(character, 'Dodger')) rows.push(['Dodger', 2])
   if (featCount(character, 'Tough Hide')) rows.push(['Tough Hide', 7])
   for (const [name, bonus] of hideBonuses) {
-    if (character.mutations?.some(item => (item.name ?? item) === name)) rows.push([name, bonus])
+    if (hasMutation(character, name)) rows.push([name, bonus])
   }
   return rows
 }

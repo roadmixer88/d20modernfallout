@@ -53,8 +53,10 @@ export function coreActivations(character) {
     'On an opposed Strength or Dexterity check to attempt or resist a trip or grapple.',
     [effect('ability.STR.check', 2), effect('ability.DEX.check', 2)], once)
   const opportunity = Math.max(1, 1 + (feat('Combat Reflexes') ? mod('DEX') ?? 0 : 0))
-  if (feat('Combat Reflexes') || talent('Opportunist') || feat('Agile Riposte') || feat('Improved Combat Throw')) {
-    add('opportunity', 'Attack of opportunity', 82, 'Count a regular opportunity before rolling. Only one per opponent per round.',
+  const fastShot = character.specialAbilities?.some(row => row.name === 'Fast Shot')
+  if (fastShot || feat('Combat Reflexes') || talent('Opportunist') || feat('Agile Riposte') || feat('Improved Combat Throw')) {
+    add('opportunity', 'Attack of opportunity', 82, 'Count a regular melee opportunity before rolling. Only one per opponent per round.' +
+      (fastShot ? ' Use Fast Shot on the firearm itself for the extra opportunity (Fallout p. 15).' : ''),
       [], { duration: 'instant', opportunity })
   }
   if (feat('Agile Riposte')) add('agile-riposte', 'Agile Riposte', 78,

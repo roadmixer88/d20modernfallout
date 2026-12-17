@@ -6,14 +6,14 @@ Choose zero, one or two traits from the GM’s available options. Robots are una
 
 | Trait | Player rule | PDF page |
 | --- | --- | ---: |
-| Fast Metabolism | Recover 1.5× natural HP and take −4 on the stated Constitution saves against radiation and poison. | 15 |
+| Fast Metabolism | Recover 1.5× natural HP. In 2277, the stated Constitution saves mean Fortitude saves against radiation and poison. Take −4 on those saves only. | 15 |
 | Small Frame | Dexterity +1 and carrying capacity ×0.8. | 15 |
 | Kamikaze | Initiative +2 and Defense −2. | 15 |
 | Bruiser | Strength +1 for combat. Act last in a combat round. | 15 |
-| One Hander | +1 to hit with one-handed weapons and −1 with weapons requiring two hands. | 15 |
+| One Hander | +1 to hit with light and one-handed weapons, −1 with two-handed weapons. In 2277, all longarms and shotguns take −1 regardless of wielder size. Unarmed strikes and natural attacks are unaffected. | 15 |
 | Finesse | Expand threat range by one natural result. When rolling critical damage, roll twice the needed dice and use the lowest rolls. | 15 |
 | Heavy Handed | +2 melee damage. Check a critical one extra time. | 15 |
-| Fast Shot | Gain one extra attack of opportunity when using a firearm. A firearm attack cannot target an item or weapon held by the target. | 15 |
+| Fast Shot | Once per round, gain one extra firearm attack of opportunity. In 2277 the provoking foe must be within normal melee reach. Apply normal ranged modifiers. Ordinary opportunities remain melee-only. A firearm attack cannot target an item or weapon held by the target. | 15 |
 | Jinxed | The character and everyone within 30 feet botch attack and skill rolls on natural 1 or 2. | 15 |
 | Good Natured | May trade Simple Weapons Proficiency for Builder, Creative, Deceptive, Educated, Gearhead, Medical Expert, or Trustworthy. | 15 |
 | Chemical Reliant | Double addiction rate and halve duration of ill effects. | 15 |

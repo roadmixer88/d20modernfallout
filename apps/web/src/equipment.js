@@ -3,7 +3,7 @@ import { startingSpecies } from '../../../packages/compendium/character-creation
 import { STARTING_GEAR_ITEMS } from '../../../packages/compendium/starting-equipment.js'
 import { armorCheckPenalty } from '../../../packages/rules/passive-combat.js'
 import { weaponRestriction } from '../../../packages/rules/weapon-restrictions.js'
-import { armorFitting } from '../../../packages/rules/armor-fitting.js'
+import { armorFitting, supportsPowerHelmet } from '../../../packages/rules/armor-fitting.js'
 
 const campaign = inventoryProfiles().filter(item => ['armor', 'weapon'].includes(item.stockUnit))
 const startingWeapons = Object.values(STARTING_GEAR_ITEMS).filter(item => item.attackType)
@@ -89,6 +89,7 @@ function armorEffects(character, { item, profile, legacyId, fitting }) {
   return {
     ...profile,
     fitting,
+    matchingHelmet: supportsPowerHelmet(profile) && !fitting?.stripped && item.matchingHelmet === true,
     id: item.id, legacyId, name: item.name, proficient, powered,
     equipmentBonus: proficient ? profile.equipmentBonus : profile.nonproficientBonus,
     armorPenalty: armorCheckPenalty(character, basePenalty - (fitting?.deathclaw ? 2 : 0)),

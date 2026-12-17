@@ -11,7 +11,9 @@ export const traitCorrections = {
   'Glowing One': ['FALLOUT-07', 'Ghoul only. Gain +2 against radiation. Others within 10 feet count time near you toward their normal 24-hour mild radiation exposure tally.'],
   'Vat Skin': ['FALLOUT-07', 'Super Mutant only. Gain +5 Defense and −2 Charisma. Each other creature starting its turn within 30 feet makes a DC 10 Constitution check or takes −2 on all rolls until its next turn.'],
   Rabid: ['FALLOUT-08', 'Deathclaw only. Each kill can grant another attack at your highest modifier against a foe already in reach. Choose only one bonus attack from Rabid, Cleave or Great Cleave per hit. Chemicals including chemical healing have no effect.'],
-  'Fast Metabolism': [null, 'Multiply natural healing by 1.5. Take −4 on Constitution saves against poison and radiation.'],
+  'Fast Metabolism': ['FALLOUT-46', 'Multiply natural healing by 1.5. Take −4 on Fortitude saves against poison and radiation.'],
+  'Fast Shot': ['FALLOUT-47', 'Once per round, take one extra firearm attack of opportunity against a provoking foe within normal melee reach. Apply normal ranged modifiers. Ordinary opportunities stay melee-only. A firearm cannot target an item or weapon held by the target.'],
+  'One Hander': ['FALLOUT-48', 'Gain +1 to hit with light and one-handed weapons. Take −1 with two-handed weapons, including every longarm and shotgun regardless of size. Unarmed strikes and natural attacks are unaffected.'],
   Kamikaze: [null, '+2 initiative and −2 Defense.'],
   'Small Frame': [null, '+1 Dexterity. Reduce carrying capacity by 20%.'],
 }

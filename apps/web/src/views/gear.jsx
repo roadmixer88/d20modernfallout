@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react'
 import { useCatalog } from '../catalog.js'
 import { combatActionBlock, isDefending } from '../../../../packages/rules/total-defense.js'
+import { supportsPowerHelmet } from '../../../../packages/rules/armor-fitting.js'
 import { injuryStatus } from '../../../../packages/rules/injury-recovery.js'
 import { Disclosure } from '../components/disclosure.jsx'
 import { Total } from '../components/totals.jsx'
@@ -312,6 +313,16 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
         )}
         {entry?.blocked && <p>{entry.blocked}</p>}
         {entry?.fitting && <ArmorFit entry={entry} onEdit={onEditInventory} onStatus={setEquipStatus} />}
+        {supportsPowerHelmet(entry?.profile) && !entry.fitting?.stripped && <div className="gear-form">
+          <label><input type="checkbox" checked={item.matchingHelmet === true}
+            disabled={!onEditInventory || !quantity || !!entry.blocked || equipBlocked}
+            onChange={event => {
+              const result = onEditInventory(id, { matchingHelmet: event.target.checked })
+              setEquipStatus(result.message || (result.ok ? 'Helmet status saved.' : 'Could not save helmet status.'))
+            }} /> Wear matching helmet with {name}</label>
+          <small>While equipped, add +5 to Fortitude against radiation and airborne pathogens. Use the hazard saves in Overview.</small>
+          {quantity > 1 && <small>Track suits with different helmets on separate rows.</small>}
+        </div>}
         {stockType && <p>Stock type: {stockTypes[stockType]}</p>}
         {consumable?.effect && !record && <p>{consumable.effect}</p>}
         {!record && !item.catalogId && !consumable?.effect && <p>{note || 'Not recorded'}</p>}

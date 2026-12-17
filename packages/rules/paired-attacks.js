@@ -2,6 +2,7 @@ import { checkModifier } from './dice.js'
 import { combatStrengthCheck } from './passive-combat.js'
 import { featCount } from './passives.js'
 import { conditionActive } from './conditions.js'
+import { isLongarm } from './attack-options.js'
 
 // Core PDF pp. 41, 138–139. Count attacks from the combined BAB once.
 export function primaryAttacks(character) {
@@ -32,6 +33,20 @@ export function handUse(weapon, heroSize = 'medium') {
   const hero = sizes.indexOf(heroSize.toLowerCase())
   if (index < 0 || hero < 0) return null
   return index < hero ? 'light' : index === hero ? 'one' : 'two'
+}
+
+// Fallout PDF p. 15. A light weapon needs only one hand. Unarmed strikes
+// count as light for pairing, but have no weapon hand requirement.
+export function oneHanderModifier(character, weapon, heroSize) {
+  if (!character.specialAbilities?.some(trait => (trait.name ?? trait) === 'One Hander') ||
+      weapon.id === 'unarmed' || weapon.id?.startsWith('natural-')) return 0
+  // Core pp. 99–100. In 2277, penalty-free longarm use requires both hands regardless of relative size.
+  if (isLongarm(weapon)) return -1
+  const key = weapon.inventoryId ?? weapon.id
+  const use = handUse(weapon, heroSize) ?? character.combatChoices?.pair?.['use-' + key]
+  if (use === 'one' || use === 'light') return 1
+  if (use === 'two' || use === 'double') return -1
+  return null
 }
 
 function adjusted(roll, changes) {

@@ -8,6 +8,7 @@ import { combatStrengthCheck, meleeSmash } from '../../../../packages/rules/pass
 import { grappleBonuses, unarmedProfile } from '../../../../packages/rules/unarmed.js'
 import { meleeTrades, namedOptions, improvisedAttack } from '../../../../packages/rules/attack-options.js'
 import { weaponRestriction } from '../../../../packages/rules/weapon-restrictions.js'
+import { oneHanderModifier } from '../../../../packages/rules/paired-attacks.js'
 import { equipmentLoadout, withWeaponStats } from '../equipment.js'
 import { NamedActions } from './attack-options.jsx'
 import { PairedAttacks } from './paired-attacks.jsx'
@@ -48,14 +49,13 @@ export function attackCheck(character, species, activeArmor, type, recorded, rec
   const targets = ['stat.base-attack', 'attack.roll']
   if (type) targets.push(typeTarget('attack', type))
   if (attackId) targets.push(namedTarget('attack', attackId))
-  const conditions = d20ConditionRows(character, targets)
+  const conditions = type === 'Grapple' ? grappleBonuses(character, targets) : d20ConditionRows(character, targets)
   // Core PDF pp. 83, 157. Drive-By Attack exempts the attack roll.
   const speed = character.combatChoices?.speed
   if (['Street', 'Highway', 'All-out'].includes(speed)) {
     const exempt = character.feats?.some(row => row.name === 'Drive-By Attack')
     conditions.push(exempt ? ['Drive-By Attack', 0] : ['Vehicle speed', { Street: -1, Highway: -2, 'All-out': -4 }[speed]])
   }
-  if (type === 'Grapple') conditions.push(...grappleBonuses(character))
   if (type === 'Melee') {
     const { power, expertise } = meleeTrades(character, character.combatChoices)
     if (power) conditions.push(['Power Attack', -power])
@@ -152,7 +152,12 @@ export function weaponProfile(character, species, activeArmor, weapon) {
   const damageRoll = damageCheck(character, activeArmor, weapon, type, damage)
   const choices = character.combatChoices
   const effects = namedOptions(character, activeArmor, weapon, type, damage,
-    { ...choices, ability: choices?.abilities?.[weapon.id] })
+    { ...choices, ability: choices?.abilities?.[weapon.id] }, species?.reachFeet)
+  const hands = oneHanderModifier(character, weapon, species?.size)
+  if (hands && !attack.rows.some(([name, amount]) => name === 'One Hander' && checkModifier(amount) === hands)) {
+    effects.attack.push(['One Hander', hands])
+  }
+  if (hands === null) effects.chooseHands = true
   const size = weapon.size ?? weapon.details?.find(([key]) => key === 'Size')?.[1]
   const rank = sizes.indexOf(size?.toLowerCase())
   effects.light = rank >= 0 && rank < sizes.indexOf(species?.size ?? 'medium')
@@ -171,7 +176,10 @@ export function weaponRolls(profile, character, onRoll, onChange, showTotals = f
   const { attack, damage, damageRoll, options } = profile
   const attackTotal = signedModifier(attack.modifier)
   const damageTotal = damageFormula(damage, damageRoll.modifier) + (options.extraDice ? ' + ' + options.extraDice : '')
-  const actions = onRoll && <NamedActions {...{ profile, character, onRoll, onChange, showTotals, attackTotal, damageTotal }} />
+  const actions = onRoll && <>
+    {options.chooseHands && <small>One Hander pending. Select this weapon in Full attack and choose its use.</small>}
+    <NamedActions {...{ profile, character, onRoll, onChange, showTotals, attackTotal, damageTotal }} />
+  </>
   const critical = profile.weapon.summary?.split(' · ').find(part => part.includes('critical'))
   return { actions, summary: [`${attackTotal} attack`, `Damage ${damageTotal}`, critical].filter(Boolean).join(' · ') }
 }
@@ -217,7 +225,7 @@ export function Strike({ character, species, activeArmor, onRoll, onCombatChange
     type: 'Melee', options: { ...strike, automatic: strike.automatic ? 'Automatic' : null, heavy: strike.confirmations === 2,
       melee: true, light: true, substitutions: [], modes: [] }, attack: strike.attack, damageRoll: strike.damage, damage: '1d' + strike.sides }
   return <>
-    {onRoll && <PairedAttacks {...{ character, activeArmor, onRoll, onCombatChange }} profiles={[...profiles.filter(p => !p.options.beyond), unarmed]}
+    {onRoll && <PairedAttacks {...{ character, activeArmor, onRoll, onCombatChange }} profiles={[...profiles.filter(p => !p.options.beyond && !p.options.heldBlocked), unarmed]}
       context={context.pair} onChange={pair => onCombatChange({ ...context, pair, last: null })} />}
     <DefenseContext character={character} activeArmor={activeArmor} expertise={meleeTrades(character, context).expertise}
       context={context.defense} onChange={onCombatChange && (defense => onCombatChange({ ...context, defense }))} />

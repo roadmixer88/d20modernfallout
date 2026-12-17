@@ -11,6 +11,7 @@ export function AttackOptions({ character, onCombatChange, attacks, species }) {
   const ranged = attacks.some(item => item.attackType === 'Ranged')
   const melee = attacks.some(item => item.attackType === 'Melee')
   const sunder = featCount(character, 'Sunder') > 0
+  const fastShot = character.specialAbilities?.some(row => row.name === 'Fast Shot')
   const longarm = attacks.some(isLongarm)
   const set = (key, value) => onCombatChange({ ...choices, [key]: value, last: null,
     ...(key === 'distance' && { adjacent: undefined }) })
@@ -24,7 +25,7 @@ export function AttackOptions({ character, onCombatChange, attacks, species }) {
   const summary = [power && 'Power Attack ' + power, expertise && 'Expertise ' + expertise,
     ranged && choices.distance !== '' && choices.distance != null && choices.distance + ' ft',
     longarm && adjacentTarget(choices) && 'Adjacent',
-    choices.intoMelee && 'Into melee', choices.nonlethal && 'Nonlethal', choices.object && 'Sunder',
+    choices.intoMelee && 'Into melee', choices.nonlethal && 'Nonlethal', choices.object && (sunder ? 'Sunder' : 'Held object'),
     choices.speed, choices.size && 'Improvised · ' + choices.size, choices.mode].filter(Boolean)
   return <details className="attack-options">
     <summary>Attack options{summary.length > 0 && ' · ' + summary.join(' · ')}</summary>
@@ -33,8 +34,11 @@ export function AttackOptions({ character, onCombatChange, attacks, species }) {
       {!!maxExpertise && number('Combat Expertise (max ' + maxExpertise + ')', 'expertise', expertise, maxExpertise)}
       {melee && <label><input type="checkbox" checked={!!choices.nonlethal}
         onChange={e => set('nonlethal', e.target.checked)} /> Nonlethal melee weapon attack</label>}
-      {sunder && <label>Sunder<select value={choices.object ?? ''} onChange={e => set('object', e.target.value)}>
-        <option value="">Off</option><option value="object">Object</option><option value="held">Held or carried object</option>
+      {(sunder || fastShot) && <label>{sunder ? 'Sunder' : 'Object target'}<select value={choices.object ?? ''} onChange={e => set('object', e.target.value)}>
+        <option value="">Off</option>
+        {sunder && <option value="object">Other object</option>}
+        {sunder && <option value="carried">Carried but not held</option>}
+        <option value="held">Held object or weapon</option>
       </select></label>}
       {ranged && number('Distance (ft)', 'distance', choices.distance ?? '')}
       {longarm && <label><input type="checkbox" checked={adjacentTarget(choices)}
@@ -84,6 +88,7 @@ export function FollowUp({ character, attack, onStrike, ranged, onRoll }) {
 
 export function NamedActions({ renderAttack, profile, character, onRoll, showTotals, onChange, attackTotal, damageTotal }) {
   const { weapon, attack, damageRoll, damage, options } = profile
+  if (options.heldBlocked) return <small>Fast Shot prevents firing at a held object or weapon.</small>
   const { id, name } = weapon
   const state = character.combatChoices ?? {}
   const update = patch => onChange({ ...state, ...patch })
@@ -107,7 +112,7 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
   const street = options.melee && options.light && featCount(character, 'Streetfighting') > 0
   const spent = !!character.abilityUses?.['round:streetfighting']
   const useStreet = street && state.street === id && !spent
-  const strike = spec => onRoll({ ...spec, onNatural: (die, failed) => {
+  const strike = (spec, fastShot = false) => onRoll({ ...spec, ...(fastShot && { fastShot }), onNatural: (die, failed) => {
     const hit = !failed && unarmedHit(die, spec.modifier, spec.cleave != null ? '' : state.target)
     update({ cleave: null, ...(spec.cleave != null && { target: '' }), last: { id: rollKey, attack: spec, hit, threat: hit !== false && die >= options.threat, checks: 0 } })
   } })
@@ -136,6 +141,13 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
     </RollButton>
     {state.cleave?.rollKey === rollKey && <FollowUp character={character} attack={state.cleave.attack} onStrike={strike} ranged={options.ranged} onRoll={onRoll} />}
     {options.beyond && <small>Beyond range</small>}
+    {options.fastShot && !renderAttack && !options.beyond && <>
+      <button type="button" disabled={!!options.fastShotBlock || attack.modifier == null}
+        aria-label={'Fast Shot · ' + name} onClick={() => strike({ ...attack, label: 'Fast Shot · ' + name, dice: '1d20' }, true)}>
+        Fast Shot
+      </button>
+      <small>{options.fastShotBlock ?? 'Extra opportunity against a provoking opponent in melee reach.'}</small>
+    </>}
     {threat && <small>{confirmed ? (options.automatic || 'Confirmed') + ' · critical on hit'
       : last.failed ? 'Not confirmed' : 'Critical threat on hit'}</small>}
     {threat && !confirmed && !last.failed && last.checks < checks &&

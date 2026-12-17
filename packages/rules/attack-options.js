@@ -49,7 +49,7 @@ export function adjacentTarget(choices) {
 }
 
 // Core PDF pp. 81–83, 87–90, 96–98, 131–132, 167, 177, 184. Fallout PDF pp. 15, 19–20.
-export function namedOptions(hero, armor, item, type, dice, choices = {}) {
+export function namedOptions(hero, armor, item, type, dice, choices = {}, reach = 5) {
   const has = name => owns(hero, name)
   const melee = type === 'Melee'
   const ranged = type === 'Ranged'
@@ -122,8 +122,19 @@ export function namedOptions(hero, armor, item, type, dice, choices = {}) {
   }
   if (melee && choices.nonlethal) attack.push(levels(hero, 'Investigator') >= 4 ?
     ['Nonlethal Force', 0] : ['Nonlethal attack', -4])
-  const sunder = has('Sunder') && ['held', 'object'].includes(choices.object)
-  if (sunder && choices.object === 'held') attack.push(['Sunder', 4])
+  // Fallout PDF p. 15. Fast Shot bars a firearm shot at a held item,
+  // even without Sunder. A carried item need not be in the target's hands.
+  const gun = ranged && (item.kind === 'firearm' || isLongarm(item) || item.weaponGroup === 'handgun' ||
+    (!item.kind && firearm))
+  const fastShot = gun && !!feature(hero, 'Fast Shot')
+  const heldBlocked = fastShot && choices.object === 'held'
+  // Core p. 140 and Fallout p. 15. Keep the extra shot separate from the
+  // ordinary melee pool. Distance also drives the weapon's normal penalties.
+  const fastShotBlock = hero.abilityUses?.['round:fast-shot'] ? 'Fast Shot used this round.' :
+    choices.object ? 'Fast Shot requires a provoking opponent.' :
+    !(distance >= 0 && distance <= reach) ? 'Set distance within melee reach (' + reach + ' ft).' : undefined
+  const sunder = !heldBlocked && has('Sunder') && ['held', 'carried', 'object'].includes(choices.object)
+  if (sunder && choices.object !== 'object') attack.push(['Sunder', 4])
   return { attack, damage, dice, substitutions, automatic, threat, heavy, finesse, focused, modes, mode, extraDice,
-    beyond, increment, sunder, melee, ranged, increased: melee && levels(hero, 'Glowing One') >= 5 }
+    beyond, increment, sunder, heldBlocked, fastShot, fastShotBlock, melee, ranged, increased: melee && levels(hero, 'Glowing One') >= 5 }
 }

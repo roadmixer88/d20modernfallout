@@ -5,6 +5,9 @@ const conflicts = [
   ['Acidic Saliva', 'Venomous Bite'], ['Tail', 'Prehensile Tail'],
   ['Pheromone Attraction', 'Pheromone Repulsion'], ['Skeletal Reinforcement', 'Brittle Bones'],
   ['Ultra Immune System', 'Weak Immune System'],
+  ['Scaly Armor', 'Exoskeleton'], ['Scaly Armor', 'Chitin'], ['Exoskeleton', 'Scaly Skin'],
+  ...['Thin Fur Coat', 'Thick Fur Coat'].flatMap(coat =>
+    [['Scaly Armor', coat], ['Exoskeleton', coat]]),
   ...['Thick Hide', 'Very Thick Hide'].flatMap(hide =>
     ['Thin Skin', 'Thick Hide', 'Very Thick Hide', 'Extremely Thick Hide', 'Scaly Armor']
       .filter(name => name !== hide).map(name => [hide, name])),

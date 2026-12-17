@@ -19,6 +19,10 @@ export function prepareInventoryRow(fields, existing) {
       (!existing || (row.name === existing.name && !fields.customEquipment))) {
     row.armorFit = { species: fit.species, type: fit.type, category: fit.category, approved: fit.approved === true }
   }
+  const helmet = Object.hasOwn(fields, 'matchingHelmet') ? fields.matchingHelmet : existing?.matchingHelmet
+  delete row.matchingHelmet
+  if (helmet === true && row.quantity > 0 && !row.customEquipment && row.armorFit?.type !== 'resized' &&
+      (!existing || row.name === existing.name)) row.matchingHelmet = true
   return result
 }
 
@@ -122,6 +126,7 @@ export function linkEquipment(item, profile) {
   const { customEquipment, ...row } = item
   // A different catalog suit must establish its own fit and GM approval.
   delete row.armorFit
+  delete row.matchingHelmet
   row.catalogId = profile.id
   if (profile.weightLb == null && customEquipment.weightLb != null) row.localWeight = true
   return applyCatalogProfile(row, profile)

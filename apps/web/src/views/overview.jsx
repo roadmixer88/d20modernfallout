@@ -26,13 +26,19 @@ function SavingThrow({ character, stat, onRoll, activeArmor }) {
   const displayedStat = modifier !== null
     ? [name, signedModifier(modifier), rows.map(([label, amount], index) => [label, signedModifier(amount), index])]
     : stat
-  const radiation = name === 'Fortitude' && savingThrow(character, name, { activeArmor, radiation: true })
+  const hazards = onRoll && name === 'Fortitude' ? [
+    ['radiation', 'Radiation'], ['poison', 'Poison'], ['airborne', 'Airborne pathogens'],
+  ].flatMap(([against, label]) => {
+    const save = savingThrow(character, name, { activeArmor, against })
+    if (save.modifier === modifier && save.rows.length === rows.length) return []
+    return [<RollButton key={against} onRoll={onRoll} label={`Fortitude versus ${label.toLowerCase()}`}
+      {...save} targets={['save.all', 'save.fortitude', 'save.' + against]}>
+      {label} {signedModifier(save.modifier)}
+    </RollButton>]
+  }) : []
   return <OverviewRow stat={displayedStat}
     actions={onRoll && <RollButton onRoll={onRoll} label={name} targets={['save.all', 'save.' + name.toLowerCase()]} modifier={modifier} rows={rows} />}
-    secondaryActions={onRoll && radiation && (radiation.modifier !== modifier || radiation.rows.length !== rows.length) &&
-      <RollButton onRoll={onRoll} label={`${name} versus radiation`} {...radiation} targets={['save.all', 'save.fortitude', 'save.radiation']}>
-        Radiation {signedModifier(radiation.modifier)}
-      </RollButton>} />
+    secondaryActions={hazards.length ? hazards : null} />
 }
 
 function ResistIntimidation({ character, activeArmor, onRoll }) {

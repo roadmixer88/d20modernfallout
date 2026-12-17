@@ -1,5 +1,5 @@
 import { conditionActive, conditionRows } from './conditions.js'
-import { featCount } from './passives.js'
+import { featCount, hasMutation } from './passives.js'
 import { toughReduction } from './passive-combat.js'
 import { getAbilityCheck } from './ability-check.js'
 
@@ -43,6 +43,9 @@ export function massiveDamageThreshold(character) {
   const rows = [['Constitution', effectiveScore]]
   const feats = featCount(character, 'Improved Damage Threshold')
   if (feats) rows.push(['Improved Damage Threshold', feats * 3])
+  // Future PDF pp. 205–208. These change the threshold, never Constitution.
+  if (hasMutation(character, 'Skeletal Reinforcement')) rows.push(['Skeletal Reinforcement', 3])
+  if (character.drawbacks?.some(item => (item.name ?? item) === 'Brittle Bones')) rows.push(['Brittle Bones', -3])
   const tier = [3, 2, 1].find(n => hasTalent(character, 'Tough SOB ' + n))
   if (tier) rows.push(['Tough SOB ' + tier, [0, 1, 3, 6][tier]])
   if (hasLevel(character, 'Daredevil', 10)) rows.push(['Daredevil', 3])

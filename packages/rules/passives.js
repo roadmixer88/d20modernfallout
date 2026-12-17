@@ -1,6 +1,9 @@
 import { checkModifier } from './dice.js'
 import { signedModifier } from './skill-check.js'
 
+export const hasMutation = (character, name) =>
+  character.mutations?.some(item => (item.name ?? item) === name) ?? false
+
 // D20 Future PDF pp. 206–207. These penalties disappear on drawback removal.
 const saveDrawbacks = [
   { name: 'Frailty', save: 'Fortitude', incompatible: 'Great Fortitude' },
