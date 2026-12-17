@@ -1,14 +1,17 @@
-const destinations = document.getElementById('destinations')
-if (destinations) {
-  const targets = JSON.parse(destinations.textContent)
+const redirects = document.getElementById('destinations') || document.getElementById('bookmarks')
+const targets = redirects && JSON.parse(redirects.textContent)
+function followBookmark() {
+  if (!targets) return
   let fragment = location.hash.slice(1)
   try { fragment = decodeURIComponent(fragment) } catch { /* Use the raw fragment. */ }
-  const target = new URL(Object.hasOwn(targets, fragment) ? targets[fragment] : targets[''], location.href)
+  const href = Object.hasOwn(targets, fragment) ? targets[fragment] : targets['']
+  if (!href) return
+  const target = new URL(href, location.href)
   target.search = location.search
   location.replace(target.href)
-} else {
-  startManual()
 }
+if (document.getElementById('destinations')) followBookmark()
+else startManual()
 
 function startManual() {
   // Browsing still works with native details and anchors if scripts are disabled.
@@ -71,6 +74,7 @@ function startManual() {
   }
 
   function highlightSection() {
+    followBookmark()
     updateScope()
     contents.querySelector('[aria-current="location"]')?.removeAttribute('aria-current')
     const current = [...contents.querySelectorAll('ul ul a')].find(a => a.hash === location.hash)

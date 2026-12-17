@@ -144,7 +144,7 @@ Source: PDF 343.
 
 Enchantment [Mind-Affecting]. mage 4. Components V,S,M. Action attack. Range medium. Target or area creatures in 15-foot radius. Duration 1 round/level. Save Will negates. Resistance yes.
 
-Use the behavior table. Re-roll each turn except after wandering. An attacked confused creature attacks its attackers on its next turn. Arcane component three nutshells.
+Roll on the [Confusion behavior table](#confusion-behavior). Re-roll each turn except after wandering. An attacked confused creature attacks its attackers on its next turn. Arcane component three nutshells.
 
 ## Create Water
 
@@ -158,47 +158,37 @@ Can fill appropriate containers or distribute over up to three times the contain
 
 Source: PDF 343.
 
-Conjuration (Healing). acolyte 4. Components inherited. Action inherited. Range inherited. Target or area inherited. Duration inherited. Save inherited. Resistance inherited.
-
-As Cure Light Wounds with 4d8 + caster level, maximum +10.
+Acolyte 4. Restore 4d8 + caster level HP (maximum bonus +10). Use the [Cure Light Wounds](#cure-light-wounds) rules for undead, saves and resistance.
 
 ## Cure Light Wounds
 
 Source: PDF 343.
 
-Conjuration (Healing). acolyte 1. Components V,S. Action attack. Range touch. Target or area creature. Duration instant. Save Will half (harmless; see text). Resistance yes (harmless).
-
-Heals living targets 1d8 + caster level, maximum +5. Harms undead instead, Will half.
+Acolyte 1. Restore 1d8 + caster level HP (maximum bonus +5). A [Cure touch](guide-magic.md#healing-and-harming-with-touch) allows Will half and spell resistance (both harmless). Undead take damage instead and can save for half.
 
 ## Cure Minor Wounds
 
 Source: PDF 343.
 
-Conjuration (Healing). acolyte 0. Components inherited. Action inherited. Range inherited. Target or area inherited. Duration inherited. Save inherited. Resistance inherited.
-
-As Cure Light Wounds with 1 HP.
+Acolyte 0. Restore 1 HP. Use the [Cure Light Wounds](#cure-light-wounds) rules for undead, saves and resistance.
 
 ## Cure Moderate Wounds
 
 Source: PDF 343.
 
-Conjuration (Healing). acolyte 2. Components inherited. Action inherited. Range inherited. Target or area inherited. Duration inherited. Save inherited. Resistance inherited.
-
-As Cure Light Wounds with 2d8 + caster level, maximum +10.
+Acolyte 2. Restore 2d8 + caster level HP (maximum bonus +10). Use the [Cure Light Wounds](#cure-light-wounds) rules for undead, saves and resistance.
 
 ## Cure Serious Wounds
 
 Source: PDF 343.
 
-Conjuration (Healing). acolyte 3. Components inherited. Action inherited. Range inherited. Target or area inherited. Duration inherited. Save inherited. Resistance inherited.
-
-As Cure Light Wounds with 3d8 + caster level, maximum +10.
+Acolyte 3. Restore 3d8 + caster level HP (maximum bonus +10). Use the [Cure Light Wounds](#cure-light-wounds) rules for undead, saves and resistance.
 
 ## Darkvision
 
 Source: PDF 343.
 
-Transmutation. mage 2. Components V,S,M. Action attack. Range touch. Target or area creature. Duration 1 hour/level. Save both Will negates (harmless) and None printed. Resistance yes (harmless).
+Transmutation. mage 2. Components V,S,M. Action attack. Range touch. Target or area creature. Duration 1 hour/level. Save Will negates (harmless). Core also lists no save, but the reference ruling uses Will (CORE-46). Resistance yes (harmless).
 
 Grants 60-foot black-and-white vision in total but not magical darkness. Dried carrot.
 
@@ -224,7 +214,7 @@ Source: PDF 344.
 
 Universal. mage 0, acolyte 0. Components V,S. Action attack. Range 60 feet. Target or area quarter-circle. Duration concentration up to 1 minute/level (D). Save none. Resistance no.
 
-First round presence, second count and strongest aura, third strength and locations. Turn to scan new area each round. Stone 1 foot, metal 1 inch, thin lead or wood/dirt 3 feet blocks it.
+On the first round detect the presence of magic. On the second, count the auras and identify the strongest. On the third, determine each aura’s [strength](#detect-magical-aura-strength) and location. Check [lingering auras](#length-magical-aura-lingers) after an effect ends. Turn to scan new area each round. Stone 1 foot, metal 1 inch, thin lead or wood/dirt 3 feet blocks it.
 
 ## Dimension Door
 
@@ -276,6 +266,8 @@ Transmutation. mage 2, acolyte 2. Components V,S,M/DF. Action attack. Range touc
 
 ## Restored tables
 
+[Spell effects at the table](guide-magic.md#spell-effects-at-the-table)
+
 ### Confusion Behavior
 
 Source: PDF page 343.
@@ -310,10 +302,9 @@ Source: PDF page 344.
 | strong | 1d6 hours |
 | overwhelming | 1d6 days |
 
-For magical detection, use the strongest category when several apply. Dense or powerful emanations can obscure weaker auras. Where no spell chain field is restated, consult the base spell.
+For magical detection, use the strongest category when several apply. Dense or powerful emanations can obscure weaker auras.
 
 ## Questions for adjudication
 
-- **Darkvision** lists both Will negates (harmless) and None in its saving throw header on PDF 343. Confirm the intended default.
 - **Aid** shorthand gives 1d8 temporary HP, while the detailed description adds +1/level capped at +10 (PDF 339). Use the detailed value.
 - **Change Self** omits a save from its header but gives a Will save on interaction in the body, PDF 342. Use the interaction save.

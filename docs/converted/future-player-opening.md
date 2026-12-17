@@ -92,13 +92,11 @@ For each **Plus** feat, select two listed talents from different trees and meet 
 
 ## Feats from Tough Plus to Zero-G Training
 
-See [Tough Plus, Ultra Immune System, Urban Tracking, Xenomedic and Zero-G Training](d20-future-pdf-page-016.md) for benefits, prerequisites and tracking DCs.
+Choose [Tough Plus](d20-future-pdf-page-016.md#tough-plus) for talents or [Ultra Immune System](d20-future-pdf-page-016.md#ultra-immune-system) for resistance. For specialized tasks, see [Urban Tracking](d20-future-pdf-page-016.md#urban-tracking), [Xenomedic](d20-future-pdf-page-016.md#xenomedic) and [Zero-G Training](d20-future-pdf-page-016.md#zero-g-training).
 
 ## Advanced classes
 
-Human feat and skill point allowances are built into Future’s advanced classes. Chapter Thirteen’s nonhuman player species lack the extra human starting feat and skill points. Use the parenthetical class skill point amounts for those characters.
-
-Core advanced classes can be used with GM approval. Core and *Urban Arcana* advanced classes may also apply in campaigns featuring magic. See [Ambassador through Explorer](future-player-classes-part-1.md) and [Field Officer through Xenophile](future-player-classes-part-2.md) for Future options.
+[Advanced classes](guide-classes.md#advanced-classes-in-future)
 
 ## Adjudication notes
 

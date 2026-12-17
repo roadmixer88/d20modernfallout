@@ -32,9 +32,7 @@ Source: PDF page 16, printed page 15.
 
 ## Table 1-2. Experience and Level-Dependent Benefits
 
-Source: PDF page 19, printed page 18.
-
-Use the [XP and benefits table](guide-advancement.md#check-xp-and-level-benefits) for all 20 levels. The first two general feats come at level 1, so the award at level 3 is your third. Your first ability increase comes at level 4.
+[XP and level benefits](guide-advancement.md#check-xp-and-level-benefits)
 
 ### Behind the Scenes — Everybody’s Human
 

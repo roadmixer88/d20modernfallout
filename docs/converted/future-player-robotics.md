@@ -232,37 +232,39 @@ PL 7. Purchase DC 10 plus 0.25 times frame base DC. Nonlethal only. +1 equipment
 
 Removable armor uses normal proficiency, Dexterity cap and penalties. Only one integrated armor may be fitted. Integrated armor with proper installation has no armor check penalty. Improper installation gives −10 to Balance, Climb, Escape Artist, Hide, Jump, Move Silently and Tumble. An armor speed penalty that reduces speed to zero prevents movement. Install using Craft (mechanical) DC 20. Hours by size: Colossal 24, Gargantuan 12, Huge 6, Large 3, Medium 2, Small 1, Tiny or smaller half an hour. Removing takes half the time and Repair DC 20. Liquid-state robots cannot wear armor.
 
+For integrated armor, multiply the frame weight by the listed fraction and round down. Add half the frame’s base purchase DC to the listed cost. The Defense bonus is an equipment bonus.
+
 ## Integrated Alumisteel Armor
 
-PL 5. Defense equipment bonus +5. Weight 0.25 times frame weight, rounded down. Speed modifier -5 feet. Purchase DC 10 + half base frame DC. Bioreplica excluded; all liquid-state frames excluded. Restriction none.
+PL 5 · Defense +5 · Weight ×0.25 · Speed -5 ft. · Base cost DC 10 · Unrestricted. Bioreplica excluded.
 
 ## Integrated Duraplastic Armor
 
-PL 5. Defense equipment bonus +3. Weight 0.125 times frame weight, rounded down. Speed modifier +0 feet. Purchase DC 5 + half base frame DC. Bioreplica Medium or smaller excluded; all liquid-state frames excluded. Restriction none.
+PL 5 · Defense +3 · Weight ×0.125 · No speed penalty · Base cost DC 5 · Unrestricted. Bioreplica Medium or smaller excluded.
 
 ## Integrated Duralloy Armor
 
-PL 6. Defense equipment bonus +8. Weight 0.5 times frame weight, rounded down. Speed modifier -10 feet. Purchase DC 10 + half base frame DC. Bioreplica excluded; all liquid-state frames excluded. Restriction none.
+PL 6 · Defense +8 · Weight ×0.5 · Speed -10 ft. · Base cost DC 10 · Unrestricted. Bioreplica excluded.
 
 ## Integrated Resilium Armor
 
-PL 6. Defense equipment bonus +6. Weight 0.125 times frame weight, rounded down. Speed modifier +0 feet. Purchase DC 5 + half base frame DC. Bioreplica Medium or smaller excluded; all liquid-state frames excluded. Restriction none.
+PL 6 · Defense +6 · Weight ×0.125 · No speed penalty · Base cost DC 5 · Unrestricted. Bioreplica Medium or smaller excluded.
 
 ## Integrated Crystal Carbon Armor
 
-PL 7. Defense equipment bonus +8. Weight 0.125 times frame weight, rounded down. Speed modifier +0 feet. Purchase DC 15 + half base frame DC. Bioreplica Medium or smaller excluded; all liquid-state frames excluded. Restriction Licensed (+1).
+PL 7 · Defense +8 · Weight ×0.125 · No speed penalty · Base cost DC 15 · Licensed (+1). Bioreplica Medium or smaller excluded.
 
 ## Integrated Neovulcanium Armor
 
-PL 7. Defense equipment bonus +7. Weight 0.25 times frame weight, rounded down. Speed modifier -5 feet. Purchase DC 10 + half base frame DC. Bioreplica excluded; all liquid-state frames excluded. Restriction none.
+PL 7 · Defense +7 · Weight ×0.25 · Speed -5 ft. · Base cost DC 10 · Unrestricted. Bioreplica excluded.
 
 ## Integrated Megatanium Armor
 
-PL 8. Defense equipment bonus +10. Weight 0.25 times frame weight, rounded down. Speed modifier -5 feet. Purchase DC 10 + half base frame DC. Bioreplica excluded; all liquid-state frames excluded. Restriction Licensed (+1).
+PL 8 · Defense +10 · Weight ×0.25 · Speed -5 ft. · Base cost DC 10 · Licensed (+1). Bioreplica excluded.
 
 ## Integrated Reactive Armor
 
-PL 8. Defense equipment bonus +8. Weight 0.25 times frame weight, rounded down. Speed modifier -5 feet. Purchase DC 5 + half base frame DC. Biodroid and bioreplica excluded; all liquid-state frames excluded. Restriction none.
+PL 8 · Defense +8 · Weight ×0.25 · Speed -5 ft. · Base cost DC 5 · Unrestricted. Biodroid and bioreplica excluded.
 
 ## Sensor requirements
 

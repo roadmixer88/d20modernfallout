@@ -46,7 +46,7 @@ Core and Fallout agree on every shared entry. In 2277, use those values and add 
 
 See [creature attacks](fallout-bestiary-player-effects.md) for the other effects of a hit and [protective equipment](guide-armor.md#pick-protection-for-the-threat) for suit effects.
 
-For residual radiation from an original blast, use the [campaign era](apocalypse-player-campaign-foundations.md#postapocalypse-eras) to choose an **area intensity**. A dash means no irradiation from this table. The GM can assign other local hazards.
+Mark the zone boundaries so players can weigh a short crossing against a safer detour. For an active [fallout cloud](apocalypse-player-hazards-mutations.md#fallout-cloud), use its duration and area. The GM assigns lingering contamination an intensity from light to severe. For residual radiation from an original blast, use the [campaign era](apocalypse-player-campaign-foundations.md#postapocalypse-eras) to choose an **area intensity**. A dash means no irradiation from this table. The GM can assign other local hazards.
 
 | Zone | Aftermath | Generation 0 | Dark Ages | New World |
 | --- | --- | --- | --- | --- |
@@ -94,9 +94,11 @@ Source: *Even More Modern*, Core PDF pp. 395–396. *D20 Future*, PDF pp. 81–8
 | Treat Injury with a medical kit | DC 15, attack action. Add caregiver ranks to the secondary save on success. | DC 15, 10 minutes. Add caregiver ranks to a save against disease effects after initial contamination on success. |
 | Recovery | Follow the poison profile for lasting effects. | Two consecutive successful daily saves end ordinary disease. |
 
-Specific profiles take precedence. In the [Core disease table](core-player-hazards.md), a starred secondary effect requires another save to avoid permanently draining one point of the marked ability instead of damaging it. Track drain separately from temporary damage.
+Specific profiles take precedence. In the [Core disease table](core-player-hazards.md#table-7-11-diseases), a starred secondary effect requires another save to avoid permanently draining one point of the marked ability instead of damaging it. Track drain separately from temporary damage.
 
-**Fallout attacks.** A lesser rad scorpion sting has DC 18 and deals 1d6 Strength damage at each failed save. A greater one uses DC 26 and 1d8. A rat bite can instead cause filth fever, DC 12, with 1d3 days of incubation and 1d3 temporary damage each to Dexterity and Constitution. See [creature attacks](fallout-bestiary-player-effects.md).
+### Rat bites and rad scorpion venom
+
+**Fallout attacks.** A lesser rad scorpion sting has DC 18 and deals 1d6 Strength damage at each failed save. A greater one uses DC 26 and 1d8. A rat bite can instead cause filth fever, DC 12, with 1d3 days of incubation and 1d3 temporary damage each to Dexterity and Constitution. See [creature attacks](fallout-bestiary-player-effects.md) for grabs, tramples and other physical effects.
 
 Source: *d20 Modern Core Rulebook*, PDF pp. 75–76 and 215–216, Treat Injury, Poison and Table 7-11. *Fallout d20 Rules*, PDF pp. 85 and 88.
 
@@ -109,13 +111,17 @@ Use the profile selected for the encounter. For example, the two smallpox profil
 | Core | 15 | 2d4 days | Initially 1 Str and 1 Con, then 1d2 Str and 1d2 Con on failed daily saves |
 | Apocalypse | 20 | 2d8 days | 1d3 Con damage per day for 4d4 days, then survivors recover. Carrier duration 2d6 days. |
 
-[Apocalypse superviruses](apocalypse-player-hazards-mutations.md#virulence) can make a hero a carrier even on a successful initial save. For a profile with a carrier duration, apply that duration after incubation if the save succeeded by five or fewer. Recovery grants immunity to the original form.
+Apocalypse [superviruses](apocalypse-player-hazards-mutations.md#superviruses-in-play) can make a hero a carrier even on a successful initial save. For a profile with a carrier duration, apply that duration after incubation if the save succeeded by five or fewer. Unless the profile specifies another recovery rule, two consecutive successful daily saves end the disease. Recovery grants immunity to the original form.
 
-**2277 Lassa Fever** uses DC 25, 2d10 days of incubation and no carrier duration. The hero is nauseated and loses 1d3 Strength to drain per failed daily save. At Strength 0 the hero cannot move and is effectively comatose. Each further failed daily save drains 1d3 Constitution.
+### Lassa Fever in 2277
+
+This profile uses DC 25, 2d10 days of incubation and no carrier duration. The hero is nauseated and loses 1d3 Strength to drain per failed daily save. At Strength 0 the hero cannot move and is effectively comatose. Each further failed daily save drains 1d3 Constitution. The campaign specifies the amount of Constitution drain.
 
 Source: *d20 Modern Core Rulebook*, PDF p. 216, Table 7-11. *d20 Apocalypse*, PDF pp. 53–55, Virulence and supervirus profiles. Campaign ruling APOCALYPSE-09.
 
 ## Chem addiction and withdrawal
+
+In 2277, resolve differences [one chem at a time](#chem-variants-by-source). In other campaigns, use Core where it covers the rule. Otherwise, agree on a formulation and recovery schedule before use. Neither supplement automatically takes priority.
 
 **2277.** Track each named chem separately, including combinations. Roll addiction once per eligible dose. Start the reuse clock with the dose that causes addiction. A new dose of that chem resets the clock. Missing the deadline triggers withdrawal for the listed duration, or until reuse or recovery if no duration is given. Track crashes separately even for nonaddictive chems.
 
@@ -128,7 +134,7 @@ Source: *d20 Modern Core Rulebook*, PDF p. 216, Table 7-11. *d20 Apocalypse*, PD
 
 **Drugs in the Wasteland** lists medical care, Fixer and Addictol as alternatives to quitting cold turkey. Its general rule keeps withdrawal in effect until the next dose. In 2277, use the specific duration first.
 
-**Recovery in 2277.** A failed save keeps progress. Reuse resets it. Before that day’s save, Treat Injury DC 20 lowers the Fortitude DC to 25 on success. Fixer suppresses withdrawal penalties for 24 hours without pausing withdrawal or altering addiction or recovery progress. Addictol immediately ends one chosen addiction and its withdrawal.
+**Recovery in 2277.** A failed save keeps progress. Reuse resets it. Before that day’s save, Treat Injury DC 20 lowers the Fortitude DC to 25 on success. For temporary relief or an immediate cure, see [Fixer and Addictol](drugs.md#new-and-completed-chem-entries).
 
 Source: *Fallout d20 Rules*, PDF pp. 52–53. *Drugs in the Wasteland*, PDF pp. 1–2. Campaign rulings FALLOUT-01, FALLOUT-02 and DRUGS-01 through DRUGS-04.
 
@@ -170,7 +176,7 @@ Source: *Fallout d20 Rules*, PDF pp. 52–53. *Drugs in the Wasteland*, PDF pp. 
 
 ## Field treatment and healing
 
-**Stabilize first.** An unaided dying hero rolls Fortitude DC 20 each round, losing 1 HP on failure. With a medical kit, a caregiver can stabilize the hero as an attack action with Treat Injury DC 15. Stabilization stops the loss without restoring HP. Reviving takes a separate DC 15 attack action with a first aid or medical kit. Stabilize an unconscious patient at −1 HP or lower before reviving them.
+**Stabilize first.** Check [HP thresholds and massive damage](core-combat-part-3.md#injury-and-death). An unaided dying hero rolls Fortitude DC 20 each round, losing 1 HP on failure. With a medical kit, a caregiver can stabilize the hero as an attack action with Treat Injury DC 15. Stabilization stops the loss without restoring HP or consciousness. See [waking and recovery](core-combat-part-3.md#stable-characters-and-recovery) for the hourly and daily checks. Reviving takes a separate DC 15 attack action with a first aid or medical kit. Stabilize an unconscious patient at −1 HP or lower before reviving them.
 
 | Care | Recovery up to normal maximum |
 | --- | --- |
@@ -179,7 +185,7 @@ Source: *Fallout d20 Rules*, PDF pp. 52–53. *Drugs in the Wasteland*, PDF pp. 
 | Complete bed rest for 24 hours | Twice character level in HP and 2 points of temporary ability damage |
 | Long-term care, medical kit, daily DC 15 and complete rest | 3 HP per character level or 3 points of temporary ability damage. Allow 30 minutes per patient, up to the caregiver’s ranks in patients. |
 
-At 5th level, 2277 uses **10 HP** for complete bed rest. The Core example gives 7, but its twice-level rule gives 10. See [Treat Injury](core-skills-part-3.md#treat-injury) and [field treatment and evacuation](../fallout-ruleset.md#field-treatment-stabilization-and-evacuation).
+Rest, medical care and magic cannot raise HP above the normal maximum. At 5th level, 2277 uses **10 HP** for complete bed rest. The Core example gives 7, but its twice-level rule gives 10. See [Treat Injury](core-skills-part-3.md#treat-injury) and [field treatment and evacuation](../fallout-ruleset.md#field-treatment-stabilization-and-evacuation).
 
 ### Healing items
 

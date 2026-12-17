@@ -118,11 +118,7 @@ Positive energy heals living allies or harms undead for 1d8 + caster level.
 
 Source: PDF 352–353.
 
-Necromancy. Acolyte 5. Components V, S. Attack action. Range close.
-
-**Target or area.** One creature per level, each within 30 feet of every other. **Duration.** Instantaneous. **Save.** Will half (harmless). **Spell resistance.** Yes (harmless).
-
-Negative energy damages living targets or heals undead for 1d8 + caster level. The printed harmless qualifiers are retained.
+Necromancy. Acolyte 5. Use the casting time, components, range, targets and duration of [Mass Cure Light Wounds](#mass-cure-light-wounds). Negative energy damages living targets or heals undead for 1d8 + caster level. Core lists the same harmless qualifiers for Will half and spell resistance, even when the spell deals damage.
 
 ## Message
 

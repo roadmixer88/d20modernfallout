@@ -2,8 +2,6 @@
 
 Source: *d20 Modern Core Rulebook*, physical PDF pages 172–178 (printed pages 171–177).
 
-All three classes gain 6 + half total character level, rounded down, in action points each time they advance a level in the class. Constitution modifier applies to hit points.
-
 ## Daredevil
 
 Source: PDF pages 172–174.

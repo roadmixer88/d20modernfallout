@@ -14,23 +14,23 @@ For options chosen at character creation, see [Fallout traits](fallout-player-tr
 | 17 | Better Criticals | BAB +6, Dex 13, unavailable to mutants | Add 1d6 damage on confirmed critical hits. Do not multiply it. |
 | 17 | Bonsai | Ghoul, Knowledge (earth and life sciences) 5 ranks, Craft (chemical) 4 ranks | The tree produces 1d4 fruits every 7 in-game days, starting 7 days after taking Bonsai. Roll once per tree per harvest. The interval is an approved campaign ruling. |
 | 17 | Bracing | BAB +6, Con 13 | Count as one size larger for firing guns from a standing position. |
-| 17 | Brutish Hulk | Deathclaw, Str 16, Con 9 | Double the usual HP gained when leveling. |
+| 17 | Brutish Hulk | Deathclaw, Str 16, Con 9 | Fallout doubles HP gained on leveling. In 2277 double only the Hit Die roll on later levels, add Constitution once, apply the minimum of 1, then add other bonuses once. |
 | 17 | Cancerous Growth | Ghoul, Str below 14 | +2 HP from natural healing and regenerate broken limbs. |
 | 17 | Crazy Bomber | Craft (chemical) 6 ranks, Int 13 | If the in-game Craft check to make an explosive fails by at least 5, it does not detonate and components are retained. |
 | 17 | Death Sense | Int 10 | +5 Listen and Spot to notice a creature using Move Silently or Hide. |
 | 17 | Demolition Expert | Craft (chemical) 7 ranks, Dex 13 | An explosive made by the character activates on time and adds 1d6 game damage. |
-| 17 | Die Hard | Treat Injury 4 ranks, Con 13 | +5 on saves below 20% HP until healed past 20%. |
+| 17 | Die Hard | Treat Injury 4 ranks, Con 13 | Fallout gives +5 on saves below 20% HP until healed past 20%. In 2277 include exactly 20%, even when healing. |
 | 17 | Dodger | Dex 15 | +2 Defense. |
 | 17 | Drunken Master | Brawl, BAB +3, alcohol, unavailable to robots | +2 on unarmed attacks under the influence of alcohol. |
 | 18 | Faster Healing | Con 15 | Up to three selections. Each grants +2 HP from natural healing. |
-| 18 | Flexible | Dex 15 | Stand up and move the stated distance as one move action. The printed numeral reads “100,” without a clear unit. |
+| 18 | Flexible | Dex 15 | Stand and move as one move action. Fallout gives “100” without a clear unit. In 2277 move up to 10 feet, subject to normal speed and attacks of opportunity. |
 | 18 | Flower Child | Con 15 | Half normal addiction chance and half normal duration of aftereffects. |
 | 18 | Ghost | Move Silently 6 ranks | +2 Move Silently in poor light or after sunset. |
 | 18 | Harmless | Sleight of Hand 5 ranks | +2 Sleight of Hand to pick a pocket. |
 | 18 | Healer | Treat Injury 4 ranks, Int 16, Dex 15 | Restore 1d8 HP when restoring HP. Surgery restores 1d12 HP per patient character level. |
 | 18 | Heave Ho! | — | Up to three selections. Each increases thrown weapon distance by 5 feet. |
 | 18 | Hide of Scars | Con 15 | Gain an extra DR 5 against damage other than fire. |
-| 18 | Hit the Deck | Dex 15 | Take only the source’s stated fraction of damage on a Reflex save against an area attack. The fraction is typographically unclear. |
+| 18 | Hit the Deck | Dex 15 | Fallout’s damage fraction is unclear. In 2277 a successful Reflex save that normally halves area damage reduces it to one-quarter of the original, rounded down. |
 | 18 | Lead Foot | Drive 6 ranks | When declaring speed, may increase by up to two categories. |
 | 18 | Light Step | Dex 15, Disable Device 6 ranks | A trap disarm failure by more than 5 has only a 50% chance to set off the trap. |
 | 18 | Living Anatomy | Treat Injury 4 ranks, Surgery | Gain 1 free Treat Injury rank and +2 damage against living targets. |
@@ -67,7 +67,9 @@ For options chosen at character creation, see [Fallout traits](fallout-player-tr
 | 20 | Talon of Fear | Deathclaw, BAB +11, Str 13 | Unarmed attacks poison the target with a GM-selected in-game poison. |
 | 20 | Thief | — | +2 Disable Device and Move Silently. |
 | 20 | Tough Hide | — | +7 Defense and +3 additional DR. |
-| 20 | Way of the Fruit | Cha 16, Knowledge (earth and life sciences) 9 ranks | Eating an entire fruit activates one unknown random effect from the 12 numbered outcomes. |
+| 20 | Way of the Fruit | Cha 16, Knowledge (earth and life sciences) 9 ranks | Eat the whole fruit for one random effect. Fallout lists twelve outcomes without naming a die. In 2277 roll 1d12 once. |
+
+Source: *Fallout d20 Rules*, PDF pp. 17–21. Campaign rulings FALLOUT-25, 26, 38 and 39.
 
 ### Way of the Fruit outcomes
 
@@ -107,7 +109,7 @@ Later tiers require the preceding talent. Hellfire and Brimstone requires member
 
 ## Prestige classes
 
-You can also choose the Core classes Soldier, Martial Artist, Gunslinger, Bodyguard, and Field Medic. Each listed prestige class gives 6 + half total character level, rounded down, action points on gaining a level. Add Constitution to the Hit Die and Intelligence to skill points per level. Bonus feats require their ordinary prerequisites.
+You can also choose the Core classes Soldier, Martial Artist, Gunslinger, Bodyguard, and Field Medic. Use the [prestige class award](guide-classes.md#action-points-by-class) at each level. Add Constitution to the Hit Die and Intelligence to skill points per level. Bonus feats require their ordinary prerequisites.
 
 ### Knight
 
@@ -271,7 +273,7 @@ Source: PDF 28.
 - **1 · Weapon Focus.** Choose a proficient weapon, unarmed strike or grapple and add +1 attack with it.
 - **2 · Garner Trust.** Add class level to Diplomacy or Gather Information.
 - **4 · Coordinate Efforts.** Take 10 when directing vault workers.
-- **5 · Weapon Focus.** The progression table repeats Weapon Focus. The prose describes the selection at level 1 only.
+- **5 · Weapon Focus.** The table repeats Weapon Focus where the prose lists only level 1. In 2277 choose a different eligible option for the second bonus.
 - **7 · Aura of Authority.** Spend an action point to stun one opponent for 1d6 rounds.
 - **8 · Command.** Gain two 1st-level or one 2nd-level Vault Security Officer follower.
 - **10 · Aura of Authority.** Aura of Authority can stun up to 1d4 opponents.
@@ -340,7 +342,7 @@ Source: PDF 30–31.
 
 - **1 · Ignore Radiation.** Ignore damage from high radiation exposure. Buildup remains possible.
 - **2 · Increased Healing.** Natural healing in radiation becomes 3 HP.
-- **4 · Ignore Radiation.** Severe-exposure sentence is contradictory in context. Preserve pending ruling.
+- **4 · Ignore Radiation.** Fallout p. 30 describes taking severe radiation damage despite increasing immunity. In 2277 ignore that damage too. Continue tracking exposure and buildup.
 - **5 · Increased Damage.** Unarmed and melee damage ×1.5.
 - **7 · Increased Healing.** Natural radiation healing rises to 4 HP, while healing chemicals restore about ¾ normal HP.
 - **8 · Gain DR.** Gain DR 4.
@@ -519,7 +521,7 @@ Source: PDF 36–37.
 - **5 · Skill Mastery.** Pick 3 + Int modifier class skills and take 10 despite stress or distraction.
 - **7 · Bless Machine.** Bless Machine can distribute +4 across one to four machines.
 - **8 · Creation.** Creation provides up to 2,000 value of technological items, +25% for a relevant tool kit. Prose says 5th level in one sentence, while the feature heading and table put it at 8th.
-- **10 · Creation.** Creation increases to 5,000.
+- **10 · Creation.** The value ceiling rises to 5,000. The same 25% tool kit increase applies in 2277.
 
 ### Raider Ringleader
 
@@ -551,9 +553,9 @@ Source: PDF 37–38.
 - **1 · Violence Through Fear.** Intimidate one opponent for half Intimidate ranks to attacks against it, once per combat.
 - **2 · Protection Through Fear.** Intimidate one opponent for half Intimidate ranks to Defense against it, once per combat.
 - **4 · Gain Command.** Gain a 1st-level raider underling.
-- **5 · Rule Through Fear.** The progression lists Rule Through Fear here, but the rules text starts it at 8th.
+- **5 · Rule Through Fear.** The table grants this at level 5. The prose starts at level 8. In 2277 use an attack action to give allies who can hear you +1 morale on attacks, damage and saving throws for half your class level in rounds, rounded down.
 - **7 · Gain Command.** Command any combination of three underling levels.
-- **8 · Rule Through Fear.** Attack action grants allies +2 morale for half class level turns. Which rolls receive this bonus is not stated.
+- **8 · Rule Through Fear.** Fallout gives +2 morale for half your class level in turns without specifying the rolls. In 2277 raise the level 5 bonus to +2.
 - **10 · Hellspawn.** After a critical or massive-damage attack, make another attack roll with the same modifiers against the original target’s Defense. On success, its allies take −2 morale on attacks, damage and saves for rounds equal to Intimidate ranks.
 
 ### Shaman
@@ -586,7 +588,7 @@ Source: PDF 38–39.
 - **1 · Natural Knowledge.** Identify plants and whether water is safe to drink.
 - **2 · Herbal Expert.** +2 circumstance to herbal Craft (pharmaceutical) and Treat Injury.
 - **4 · Inspire.** Full-round action gives one person +2 morale to saves and skill checks for half class level rounds.
-- **5 · Herbal Master.** Herbal Master appears in the printed progression without a described feature.
+- **5 · Herbal Master.** Fallout lists the feature without an effect. In 2277 use the [Healing Powder benefit](guide-health.md#healing-items).
 - **7 · Inspire.** Inspire can affect two people.
 - **8 · Spirit Healing.** Twice daily heal HP equal to Knowledge (theology and philosophy) ranks. May also cure poison up to four times daily.
 - **10 · Miracle.** Spend an action point to add 3d6 to a skill roll once per week.
@@ -764,7 +766,7 @@ Source: PDF 45.
 
 #### Class features
 
-- **1 · Intelligence Boost.** +1d4+1 Intelligence. Gain Read/Write Language and Speak Language access, called feats in the passage.
+- **1 · Intelligence Boost.** +1d4+1 Intelligence. Fallout calls Read/Write Language and Speak Language feats. In 2277 gain native literacy and unlock both as separate [language skills](guide-skills.md#speaking-and-literacy).
 - **2 · Melee Focus.** +2 on melee attacks.
 - **4 · Tactical Aid.** Attack action gives one other ally within sight and voice competence to attacks or dodge to Defense equal to class level, for floor(level ÷ 2) rounds.
 - **5 · Improved Critical.** Expand melee threat range by one natural result.
@@ -808,16 +810,12 @@ Part of the Modify Item opening sentence appears absent or overwritten in PDF 25
 | 8 | Group Snare | 4 | 15 | 15 | 15 | 3 | — |
 | 8 | Group Damage | 4 | 15 | 15 | 15 | 3 | 1d6 per creature |
 
-The level-8 prose says 2d6. The single-target damage row says 3d6.
+Fallout p. 41 gives 2d6 in the level 8 description. In 2277 use the table’s 3d6 against one target or 1d6 per creature for a group trap.
 
 ## Questions for adjudication
 
-- **Feats.** Flexible’s movement specification and Hit the Deck’s damage fraction on PDF 18 are unclear. Confirm the exact 20% HP threshold for Die Hard, whether Brutish Hulk doubles Constitution’s contribution to HP, and how Sharpshooter’s post-five-increment penalty applies. Way of the Fruit numbers twelve outcomes without explicitly naming the die.
-- **Scribe.** The opening sentence of Modify Item is incomplete. See the upgrade tables and consequences on PDF pages 25–26.
-- **Vault Security Officer.** PDF 28’s table repeats Weapon Focus at level 5. Its prose describes only the level-1 selection.
-- **Glowing One.** PDF 30 says there is damage from severe exposure at level 4 within a feature that otherwise increases radiation immunity. Confirm the intended protection.
-- **Master Tech.** PDF 37’s feature says 8th/10th at the opening, then says 5th in one sentence. Table 3-12 prints 8th/10th.
-- **Raider Ringleader.** PDF 37’s table places Rule Through Fear at levels 5 and 8. PDF 38 only describes level 8 and gives a morale bonus without identifying the affected rolls.
-- **Shaman.** Table 3-14 on PDF 39 prints Herbal Master at level 5 without accompanying prose.
-- **Hunter/Warrior.** PDF 41’s prose gives 2d6 for the level-8 trap. Its single-target damage row gives 3d6.
-- **Enclave Enhanced Deathclaw.** PDF 45 calls Read/Write Language and Speak Language feats. Core treats them as skills.
+**Sharpshooter.** Agree with the GM on how the −1 penalty applies beyond five range increments. Fallout p. 19 leaves its application unclear.
+
+**Scribe.** The opening of Modify Item is incomplete. Use the [upgrade tables](#scribe-modify-item) and the [campaign procedure](guide-armor.md#modify-or-replace-armor).
+
+Source: *Fallout d20 Rules*, PDF pp. 19, 25–26, 28, 30, 37–39, 41 and 45. Campaign rulings FALLOUT-27 through FALLOUT-34.

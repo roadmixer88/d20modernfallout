@@ -1,10 +1,10 @@
 # Campaigns, factions and running the game
 
-Start with [how to play](core-introduction-basics.md) for dice, checks and the roles of the players and GM. For a new group, choose a setting before [building characters](guide-characters.md).
+Choose a setting together before [building characters](guide-characters.md). The setting determines which classes and technologies are available and how people react to the heroes. For a first session, start with [dice and checks](core-introduction-basics.md#rolling-dice), then follow [a worked encounter](core-introduction-reviewed.md#the-first-game-session) from the first Listen check through initiative and damage.
 
 ## Playing in 2277
 
-Use [faction access](../fallout-ruleset.md#campaign-technology-and-faction-access) to decide what a community can supply. Check [campaign precedence](../fallout-ruleset.md#rules-precedence-and-encounter-exceptions) when a general rule and a setting option disagree. Each topic includes its own 2277 rulings alongside the original choices.
+Decide [who the heroes answer to](core-character-resources.md#allegiances) and [who recognizes them](core-character-resources.md#reputation). Check [community and faction access](../fallout-ruleset.md#campaign-technology-and-faction-access) before offering equipment. If a general rule conflicts with a setting option, follow [campaign precedence](../fallout-ruleset.md#rules-precedence-and-encounter-exceptions).
 
 ## Choosing another setting
 

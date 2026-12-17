@@ -2,7 +2,7 @@
 
 Source: *d20 Modern Core Rulebook*, PDF pages 111–114 (printed pages 110–113).
 
-See the [armor table](../rules-pilot.md) for armor statistics.
+See the [armor table](../rules-pilot.md#table-4-9-armor) for armor statistics.
 
 ## Armor and equipment statistics
 

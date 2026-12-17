@@ -4,7 +4,7 @@ Source: *d20 Modern Core Rulebook*, physical PDF pages 178–180 (printed pages 
 
 ## Requirements and class information
 
-Computer Use 6 ranks, Disable Device 6 ranks, and 6 ranks in Craft (electronic) or Craft (mechanical). Hit Die 1d6 plus Constitution. A new level grants 6 + half character level, rounded down, action points. Skill points per level are 7 + Intelligence modifier. Class skills are Computer Use, Craft (electronic and mechanical), Demolitions, Disable Device, Drive, Knowledge (behavioral sciences, earth and life sciences, physical sciences, popular culture, technology), Navigate, Profession, Read/Write Language, Repair, Research, Speak Language and Spot.
+Computer Use 6 ranks, Disable Device 6 ranks, and 6 ranks in Craft (electronic) or Craft (mechanical). Hit Die 1d6 plus Constitution. Skill points per level are 7 + Intelligence modifier. Class skills are Computer Use, Craft (electronic and mechanical), Demolitions, Disable Device, Drive, Knowledge (behavioral sciences, earth and life sciences, physical sciences, popular culture, technology), Navigate, Profession, Read/Write Language, Repair, Research, Speak Language and Spot.
 
 ## Class features
 

@@ -176,6 +176,10 @@ async function check(browser, viewport) {
   await query.fill('radiation sickness')
   await page.locator('#matches a').first().click()
   await page.waitForURL('**/guide-health.html#radiation-sickness')
+  await page.goto(manual + 'guide-combat.html#suppressing-or-covering-fire')
+  await page.waitForURL('**/guide-combat.html#burst-fire-autofire-and-suppression')
+  await page.goto(manual + 'guide-characters.html#the-first-game-session')
+  await page.waitForURL('**/guide-campaign.html#the-first-game-session')
   assert.deepEqual(errors, [])
   await context.close()
 }

@@ -8,7 +8,7 @@ Compare [reroll conditions, standard scores and point costs](guide-characters.md
 
 ## Ability modifiers
 
-Apply your [ability modifiers](core-character-generation.md) to the following rolls and statistics.
+Apply your [ability modifiers](core-character-generation.md#table-1-1-ability-modifiers) to the following rolls and statistics.
 
 - **Strength** contributes to melee attack rolls, melee damage, most thrown-weapon damage, Climb, Jump, Swim and Strength checks. Grenade damage does not use the Strength modifier.
 - **Dexterity** contributes to ranged attacks, Defense when the character can react, Reflex saves and Dexterity-based skills.

@@ -1,8 +1,10 @@
 # Implants, robots and piloted mecha
 
+Choose the subject first. For a living character, start with [implants](#fit-an-implant) or [biotechnology](#genetics-and-nanotechnology). For a machine, decide whether it acts [independently](#operate-or-repair-a-robot) or [under a pilot’s control](#run-a-mecha-encounter).
+
 ## Choose the right rules for the machine
 
-A living patient with an implant, an autonomous robot and a pilot in a walker use different injury and repair rules. In 2277, finding technology does not automatically give you permission to use it, a compatible controller or a workshop.
+In 2277, check the Progress Level (PL) of the complete system, including upgrades. Then check permissions, compatible controls and access to a workshop.
 
 | PL | Implants | Robots | Piloted machines |
 | --- | --- | --- | --- |
@@ -12,9 +14,13 @@ A living patient with an implant, an autonomous robot and a pilot in a walker us
 | 7 | Named prototypes only | Named prototypes only | Tempest and other named prototypes |
 | 8+ | Reference only | Reference only | Reference only |
 
-Judge the complete system, including upgrades. A wandering robot of PL 6 or less may turn up even in a lower-tech settlement. Resolve its disposition and command permissions before treating it as equipment.
+A wandering robot of PL 6 or less may turn up even in a lower-tech settlement. Resolve its disposition and command permissions before treating it as equipment.
 
 Source: [2277 implants](../fallout-ruleset.md#prosthetics-implants-and-enhancement-services), [robots](../fallout-ruleset.md#robots-drones-and-components) and [mecha](../fallout-ruleset.md#piloted-mecha-walking-tanks-and-support-equipment). *Fallout d20 Rules*, PDF pp. 50–51, 84–85. *D20 Future*, PDF pp. 153–200. *d20 Future Tech*, PDF pp. 63–92.
+
+## Genetics and nanotechnology
+
+For a change to a living character, distinguish [gene therapy](future-player-scientific-engineering.md#gene-therapy-templates) from a [mutation](guide-mutations.md). For a nanocolony, check whether it affects the [surrounding area](future-player-scientific-engineering.md#ambient-nanocolonies) or resides [inside a host](future-player-scientific-engineering.md#internal-nanocolonies). For the creation of a separate organism, see [cloning](future-player-scientific-engineering.md#cloning).
 
 ## Fit an implant
 
@@ -29,7 +35,7 @@ Source: [2277 implants](../fallout-ruleset.md#prosthetics-implants-and-enhanceme
 
 **Which Repair check?** For lost HP, use [Future’s skill expansion](guide-skills.md#repair-equipment-or-restore-hit-points), DC 30 for an hour. For a disabled or damaged attachment, the cybernetics procedure uses DC 25 over ten hours. An external attachment can also be targeted with Disable Device.
 
-Source: [Fallout services](fallout-player-equipment.md), PDF pp. 50–51. [Future skills and surgery](future-player-opening.md), PDF pp. 10–16, and *D20 Future*, PDF pp. 193–200.
+Source: [Fallout services](fallout-player-equipment.md), PDF pp. 50–51. [Future skills and surgery](future-player-opening.md#expanded-skills), PDF pp. 10–16, and *D20 Future*, PDF pp. 193–200.
 
 ## Operate or repair a robot
 
@@ -50,10 +56,10 @@ Choose the model before initiative. Both models use character combat. Check the 
 | Which model applies in 2277? | Default for [piloted mecha](future-player-mecha.md) | Only a unit designated as a [walking tank](future-tech-player-mecha-combat.md#mecha-as-walking-tanks) |
 | What takes damage? | Track bonus HP separately from the operator | Add size and equipment bonus HP to the machine’s own base HP |
 | Which statistics matter? | Use the operator and fitted equipment under the normal rules | Add size and gear Strength bonuses to base Strength. Add the pilot’s Dexterity bonus to base Dexterity. Constitution equals final Strength. Mental scores come from the pilot. |
-| What happens to the Tempest example? | Use the correct model first | Base Dexterity 6 plus the pilot’s +1 gives 7 in 2277. The example lists 6. |
+| What happens to the Tempest example? | The walking tank calculation applies only to that variant | Base Dexterity 6 plus the pilot’s +1 gives 7 in 2277. The example lists 6. |
 
 **Crew and damage.** A [copilot](future-tech-player-mecha-combat.md#mecha-copilot-actions) spends an existing attack to fire a mounted weapon. The operator cannot fire the same weapon again under this rule. Distinguish a hit on [installed equipment](future-tech-player-mecha-combat.md#sundering-mecha-equipment) from a hit on an [empty or wrecked slot](future-tech-player-mecha-combat.md#damaging-equipment-slots). Only the latter passes part of the damage to the machine.
 
-**2277 corrections.** Start [Advanced Diagnostics](future-player-mecha.md#advanced-diagnostics) with a move action. Restore 1d10 bonus HP per uninterrupted hour up to the normal maximum. Moving or attacking interrupts that hour. When [metabots separate](future-tech-player-mecha-models.md#metabots), damaged slots stay with their components. Split damage evenly and assign leftover points in the order declared at combination. For example, three components sharing 11 damage take 4, 4 and 3.
+**2277 corrections.** Activate [Advanced Diagnostics](future-player-mecha.md#advanced-diagnostics) with a move action. Restore 1d10 bonus HP per uninterrupted hour up to the normal maximum. Moving or attacking interrupts that hour. When [metabots separate](future-tech-player-mecha-models.md#metabots), damaged slots stay with their components. Split damage evenly and assign leftover points in the order declared at combination. For example, three components sharing 11 damage take 4, 4 and 3.
 
 Source: *D20 Future*, PDF pp. 153–174. *d20 Future Tech*, PDF pp. 63–82. [2277 piloted mecha](../fallout-ruleset.md#piloted-mecha-and-walking-tank-encounters), FUTURE-62, FUTURE-65 and FUTURE-83.

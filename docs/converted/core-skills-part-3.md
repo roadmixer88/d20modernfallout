@@ -154,9 +154,7 @@ At every new level, check against current Wealth. On success raise Wealth by 1 p
 
 ## Read/Write Language
 
-Source: PDF page 71.
-
-The hero can automatically read and write the native language without ranks. An additional language costs one rank, each rank choosing a different language. No checks. Speaking and literacy are separate. The GM can restrict available languages.
+[Language ranks and literacy](guide-skills.md#speaking-and-literacy)
 
 ## Repair
 
@@ -240,7 +238,7 @@ An attack action. Unattended small objects and minor tricks are DC 10. Under clo
 
 Source: PDF page 74.
 
-The hero can automatically speak and understand the native language without ranks. An additional language costs one rank, each rank choosing a different language. No checks. Speaking and literacy are separate. The GM can restrict available languages.
+Use the [language rank rules](guide-skills.md#speaking-and-literacy) for fluency. The groups below help you choose a language.
 
 ### Language groups
 

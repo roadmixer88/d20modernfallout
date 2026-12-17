@@ -2,13 +2,14 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import MarkdownIt from 'markdown-it'
-import { topicSections } from './manual-topics.js'
+import { topicSections, orderGuide } from './manual-topics.js'
 import { chapters, artSubjects } from './manual-inventory.js'
 import { manualArt, badgeArt } from './manual-art.js'
 import { campaignChapters, campaignLabels, campaignPage } from './manual-campaign.js'
 
 const sources = fileURLToPath(new URL('../docs/converted/', import.meta.url))
 const destination = fileURLToPath(new URL('../apps/web/public/compendium/', import.meta.url))
+const bookmarks = JSON.parse(readFileSync(new URL('./manual-bookmarks.json', import.meta.url), 'utf8'))
 const md = new MarkdownIt() // Raw HTML disabled, including in unreviewed source notes.
 const escape = md.utils.escapeHtml
 const number = i => String(i + 1).padStart(2, '0')
@@ -163,7 +164,8 @@ function combineTopics(book, inputs) {
       }
       const level = index === 0 ? 2 : Math.min(6, heading.level + offset)
       let id = heading.id
-      if (page.ids.has(id)) id = source.url.slice(0, -5) + '-' + id
+      // The original #vehicles bookmark belongs to the merged Fallout section.
+      if (page.ids.has(id) || Object.hasOwn(bookmarks[page.url] ?? {}, id)) id = source.url.slice(0, -5) + '-' + id
       if (page.ids.has(id)) throw new Error('Duplicate topic anchor: ' + id)
       page.ids.add(id)
       source.targets.set(heading.id, page.url + '#' + id)
@@ -188,6 +190,15 @@ function combineTopics(book, inputs) {
     }
     if (tokens.length) source.includedIn.add(topic)
     page.tokens.push(...tokens)
+  }
+  for (const guide of guides) {
+    orderGuide(guide)
+    for (const [id, url] of Object.entries(bookmarks[guide.url] ?? {})) {
+      const [file, target] = url.split('#')
+      if (guide.ids.has(id) || !guides.find(g => g.url === file)?.ids.has(target)) {
+        throw new Error('Invalid previous guide bookmark: ' + guide.url + '#' + id + ' → ' + url)
+      }
+    }
   }
   return book.map(chapter => ({
     ...chapter, pages: chapter.pages.filter(page => page.guide),
@@ -425,6 +436,7 @@ function publish(output, book, approved, inputs = book.flatMap(chapter => chapte
       <a href="${home}#query">Find a rule</a>
       <button type="button" class="source-toggle" hidden>Show sources</button>
     </div>` +
+      (bookmarks[page.url] ? `<script type="application/json" id="bookmarks">${JSON.stringify(bookmarks[page.url]).replaceAll('<', '\\u003c')}</script>` : '') +
       (page.guide ? lookup('Find a section in this guide') : '') +
       renderArticle(page, byPath, rules) + pager(pages[i - 1], pages[i + 1], home)
     writeFileSync(join(output, page.url), layout(book, page, content, home, alternate))

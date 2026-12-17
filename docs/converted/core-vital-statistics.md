@@ -49,9 +49,7 @@ Choose a plausible height and weight, use the averages or roll. Add the height r
 
 ## Action Point Dice Rolled
 
-Source: PDF page 37, printed page 36.
-
-Use your character level to find the [action point dice and spending rules](guide-advancement.md#gain-and-spend-action-points).
+[Action point dice](guide-advancement.md#gain-and-spend-action-points)
 
 ## Wealth Bonus and Financial Condition
 

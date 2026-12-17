@@ -10,7 +10,7 @@ At PL 6 or higher, heroes are the Colonial Authority’s clones and use the clon
 
 Source: Physical PDF pages 39–40.
 
-Hit die 1d10 plus Constitution modifier. Each new class level grants 6 + half the character level (rounded down) action points. Skill points per level are 5 + Intelligence modifier (4 + Intelligence modifier for nonhumans).
+Hit die 1d10 plus Constitution modifier. Skill points per level are 5 + Intelligence modifier (4 + Intelligence modifier for nonhumans).
 
 **Requirements.** base attack bonus 4, Knowledge (tactics) 3 ranks, Personal Firearms Proficiency, Advanced Firearms Proficiency.
 
@@ -50,7 +50,7 @@ Heroes are Nexus troubleshooters and use the dimensional travel rules in Chapter
 
 Source: Physical PDF pages 42–43.
 
-Hit die 1d8 plus Constitution modifier. Each new class level grants 6 + half the character level (rounded down) action points. Skill points per level are 5 + Intelligence modifier (4 + Intelligence modifier for nonhumans).
+Hit die 1d8 plus Constitution modifier. Skill points per level are 5 + Intelligence modifier (4 + Intelligence modifier for nonhumans).
 
 **Requirements.** Knowledge (current events) 8 ranks, Knowledge (history) 8 ranks, survival 6 ranks, Guide.
 
@@ -98,7 +98,7 @@ A hero may make a Wisdom check as a free action once per round to detect the Voi
 
 Source: Physical PDF pages 44–46.
 
-Hit die 1d8 plus Constitution modifier. Each new class level grants 6 + half the character level (rounded down) action points. Skill points per level are 7 + Intelligence modifier (6 + Intelligence modifier for nonhumans).
+Hit die 1d8 plus Constitution modifier. Skill points per level are 7 + Intelligence modifier (6 + Intelligence modifier for nonhumans).
 
 **Requirements.** base attack bonus 2, Knowledge (theology and philosophy) 6 ranks, Iron Will, the Church of the Stars as primary allegiance.
 
@@ -176,7 +176,7 @@ At PL 7 or higher, travel uses Chapter 7 starship rules and Chapter 6 interstell
 
 Source: Physical PDF pages 51–52.
 
-Hit die 1d8 plus Constitution modifier. Each new class level grants 6 + half the character level (rounded down) action points. Skill points per level are 5 + Intelligence modifier (4 + Intelligence modifier for nonhumans).
+Hit die 1d8 plus Constitution modifier. Skill points per level are 5 + Intelligence modifier (4 + Intelligence modifier for nonhumans).
 
 **Requirements.** investigate 6 ranks, Knowledge (civics) 6 ranks, sense motive 6 ranks, Iron Will, allegiance to the Galactic Concord.
 
@@ -292,7 +292,7 @@ PL 7 escort based on the standard PL 6 escort with the Ranger-class template. Th
 
 Source: Physical PDF pages 53–56.
 
-Hit die 1d8 plus Constitution modifier. Each new class level grants 6 + half the character level (rounded down) action points. Skill points per level are 5 + Intelligence modifier (4 + Intelligence modifier for nonhumans).
+Hit die 1d8 plus Constitution modifier. Skill points per level are 5 + Intelligence modifier (4 + Intelligence modifier for nonhumans).
 
 **Requirements.** base attack bonus 2, Knowledge (civics) 6 ranks, Knowledge (tactics) 6 ranks, Armor Proficiency Light, Personal Firearms Proficiency, no conviction for a capital crime.
 
@@ -330,7 +330,7 @@ The Wasteland uses [opposed Wealth](guide-trade.md#barter-and-trade-units) to se
 
 Source: Physical PDF pages 57–58.
 
-Hit die 1d10 plus Constitution modifier. Each new class level grants 6 + half the character level (rounded down) action points. Skill points per level are 7 + Intelligence modifier (6 + Intelligence modifier for nonhumans).
+Hit die 1d10 plus Constitution modifier. Skill points per level are 7 + Intelligence modifier (6 + Intelligence modifier for nonhumans).
 
 **Requirements.** base attack bonus 2, base Fortitude save 2, survival 6 ranks.
 

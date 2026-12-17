@@ -1,10 +1,18 @@
 # Starship design and combat
 
+For a voyage, decide [how to travel](#plan-the-voyage) and what the [ship can carry](#choose-a-hull-and-crew). If ships meet in battle, start with [initiative and actions](#resolve-a-starship-round).
+
+## Plan the voyage
+
+Use [realistic travel](future-player-traveler-science.md#realistic-travel) and [time dilation](future-player-traveler-science.md#time-dilation) for conventional flights. If the setting allows faster travel, compare [jump drives](future-player-traveler-science.md#jump-network-and-jump-drive) and [fantastic travel times](future-player-traveler-science.md#fantastic-travel). Check [meteoroids](future-player-traveler-science.md#meteoroids), [gravity](future-player-environments.md#normal-gravity) and [atmospheric reentry](future-player-traveler-science.md#atmospheric-reentry) where they affect the route.
+
 ## Choose a hull and crew
 
 **2277 access.** PL 5 shuttles need fuel and launch support. PL 6 spacecraft and orbital facilities are named campaign assets. PL 7 systems require a specific prototype. PL 8+ systems remain reference only. Agree on a craft’s [availability](../fallout-ruleset.md#spacecraft-and-orbital-infrastructure) before designing it.
 
-Start from a [Future ship profile](future-player-starship-profiles.md) or a [Future Tech ship or station](future-tech-player-starships-templates.md). If no existing hull fits, use [Future Tech design](future-tech-player-starship-design.md) to choose size, superstructure, armor and power core. Record [engines](future-tech-player-starship-engines.md), [installed systems](future-player-starship-systems.md), crew positions and who controls each weapon. Use the installed loadout when a sample attack summary differs. One exception is the Battle Cruiser. Include point defense as shown in its attack block.
+Choose a [Future ship profile](future-player-starship-profiles.md) or a [Future Tech ship or station](future-tech-player-starships-templates.md). For a custom hull, follow the [Future Tech design sequence](future-tech-player-starship-design.md#design-sequence) and check [construction time and cost](future-player-starship-combat.md#hull-construction-and-statistics).
+
+Record [engines](future-tech-player-starship-engines.md), [installed systems](future-player-starship-systems.md), [crew positions](future-player-starship-systems.md#hero-crew-role--commander) and who controls each weapon. Use the installed loadout when a sample attack summary differs. See the [Battle Cruiser](future-player-starship-profiles.md#battle-cruiser-pl-7) for its point-defense exception.
 
 Source: *D20 Future*, PDF pp. 109–146. *d20 Future Tech*, PDF pp. 33–54. FUTURE-73 through FUTURE-75. [Campaign spacecraft](../fallout-ruleset.md#spacecraft-and-orbital-encounters).
 
@@ -12,7 +20,7 @@ Source: *D20 Future*, PDF pp. 109–146. *d20 Future Tech*, PDF pp. 33–54. FUT
 
 Use [ship scale](future-player-starship-combat.md#fighting-space-and-ship-types) to place the ships, then [check awareness and initiative](future-player-starship-combat.md#combat-sequence-initiative-and-surprise) for each ship. Crewmates act together on their ship’s turn.
 
-**Can we move twice and still fire?** Yes. The tactical speed description suggests giving up the attack, but the [Starship Actions rule](future-player-starship-combat.md#speed-action-economy-and-shifts) allows two moves and one attack in any order, or one full-round action instead. For example, move into range, fire, then move away.
+**In 2277, a ship can move into range, fire and move away on the same turn.** Use [Starship Actions](future-player-starship-combat.md#speed-action-economy-and-shifts) when the tactical speed description suggests giving up the attack.
 
 Check [attacks and Defense](future-player-starship-combat.md#attacks-and-defense) before applying any Future Tech maneuvers or crew bonuses.
 

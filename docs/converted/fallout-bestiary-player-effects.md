@@ -6,27 +6,9 @@ Source: *Fallout d20 Rules*, PDF pages 80–90.
 
 A successful wolf or gray wolf bite can lead to a trip without a separate touch attack or an attack of opportunity. If this trip fails, the defender cannot counter-trip. Apply the Core trip rules to the opposed check.
 
-Use the table to determine [radiation exposure](fallout-player-combat.md) after a bite. A fire gecko uses an area fire attack instead.
+For bites and Irradiate, use the [creature exposure table](guide-health.md#fallout-zones-and-creature-attacks). A fire gecko uses an area fire attack instead.
 
-| Incoming bite | Radiation exposure | Physical PDF page |
-| --- | --- | ---: |
-| Centaur | Moderate | 80 |
-| Floater | Moderate | 81 |
-| Gecko | Low | 82 |
-| Golden gecko | Moderate | 82 |
-| Rad rat | Low | 86 |
-| Mole rat | Low | 86 |
-| Pig rat | Moderate | 86 |
-
-When an attack inflicts Irradiate, roll 1d10 for exposure severity and apply the campaign radiation rules.
-
-| d10 | Exposure severity |
-| ---: | --- |
-| 1–2 | Mild |
-| 3–4 | Low |
-| 5–6 | Moderate |
-| 7–8 | High |
-| 9–10 | Severe |
+Source: *Fallout d20 Rules*, PDF pp. 80–82 and 86.
 
 ## Detection and paralysis
 
@@ -38,16 +20,13 @@ When an attack inflicts Irradiate, roll 1d10 for exposure severity and apply the
 
 ## Disease, poison and trample
 
-A rat bite can cause filth fever. Make a DC 12 Fortitude save. After 1d3 days of incubation, the disease deals 1d3 temporary Dexterity and 1d3 temporary Constitution damage. Follow the [Core disease rules](core-player-hazards.md).
+Use the [rat bite and rad scorpion rules](guide-health.md#rat-bites-and-rad-scorpion-venom) for filth fever and venom.
 
 Giant and huge cockroaches trample Medium or smaller opponents for 2d8+3 damage. Make an attack of opportunity or forgo it and attempt a DC 19 Reflex save for half damage. Both can spit for 2d6 damage within 20 feet. No additional poison save or ability damage is specified for spit.
 
 ### Rad scorpion venom
 
-| Sting | Fortitude DC | Initial Strength damage | Secondary Strength damage |
-| --- | ---: | --- | --- |
-| Lesser rad scorpion | 18 | 1d6 | 1d6 |
-| Greater rad scorpion | 26 | 1d8 | 1d8 |
+[Rad scorpion venom](guide-health.md#rat-bites-and-rad-scorpion-venom)
 
 ## Effects during a hold
 

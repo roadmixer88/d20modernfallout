@@ -4,11 +4,11 @@ Source: *d20 Future*, physical PDF pages 201–210 (printed 200–209).
 
 ### Campaign use of mutations
 
-The GM decides whether the campaign permits mutations and the fictional origins the setting uses. A player may select them at creation or later as the campaign allows. Ordinary radiation sickness has no built-in mutation roll. The source’s random mutation and drawback tables also support GM-controlled characters; player characters normally choose using Mutation Points.
+The GM decides which mutations exist, how they arise and when characters may acquire them. Players normally choose mutations with MP at creation or during play. The GM can use the random tables for other characters. Check the [campaign costs and corrections](guide-mutations.md#spend-mutation-points) before using a result in 2277.
 
 ### Real-World Mutations
 
-The transformations in this chapter are fictional tabletop effects. Real-life radiation exposure causes harm rather than granting superpowers.
+Treat these transformations as setting-specific effects. In play, [radiation sickness](guide-health.md#radiation-sickness) has no automatic mutation roll.
 
 ### Mutation Points
 
@@ -75,8 +75,6 @@ Mutation bonuses stack with other bonus types, but two mutation bonuses do not s
 | 97–98 | Wings | Major | 6 |
 | 99–100 | X-Ray Vision | Major | 6 |
 
-Elasticity’s descriptive entry gives MP 4; the table prints 5.
-
 ### Table 12-2 — Drawbacks
 
 | D100 | Drawback | Value mp |
@@ -102,7 +100,7 @@ Elasticity’s descriptive entry gives MP 4; the table prints 5.
 | 91–95 | Ultraviolet Allergy | 3 |
 | 96–100 | Weak Immune System | 1 |
 
-¹ Can be selected multiple times; effects stack. The printed Ability Decay example uses 3 MP. The corrected example uses the 4 MP listed in the table and description. Neutrad Dependency’s descriptive entry gives 6 rather than the table’s 5.
+¹ Can be selected multiple times; effects stack.
 
 ### Hiding Physical Deformities
 
@@ -234,7 +232,7 @@ Major, 5 MP. Blindsight 60 feet.
 
 ### Elasticity
 
-Major, 4 MP. Mutation +10 Escape Artist. Move at one-quarter speed through a gap as wide and tall as one-tenth your height in inches. Description MP 4; table MP 5.
+Major, 4 MP. Mutation +10 Escape Artist. Move at one-quarter speed through a gap as wide and tall as one-tenth your height in inches.
 
 ### Energy Absorption
 
@@ -358,7 +356,7 @@ Drawback, 2 MP gained. −2 all Will saves. Incompatible with Iron Will.
 
 ### Neutrad Dependency
 
-Drawback, 6 MP gained. PL 6+. Every 24 hours without Neutrad make Fortitude DC 15 or take 1 Strength and 1 Constitution damage. A dose restores deprivation damage in 1d6 rounds; natural healing does not. Description MP 6, table MP 5.
+Drawback, 6 MP gained. PL 6+. Every 24 hours without Neutrad make Fortitude DC 15 or take 1 Strength and 1 Constitution damage. A dose restores deprivation damage in 1d6 rounds; natural healing does not.
 
 ### Pheromone Repulsion
 

@@ -112,15 +112,15 @@ Target cannot act but is not stunned.
 
 Source: PDF 366–367.
 
-Telepath 0, Battle Mind 0. wisdom. Display visual, audible. Action attack. Range 60 ft.. Target or area quarter-circle. Duration concentration up to 1 minute/level (D). Save none. Resistance no. Power points 1.
+Telepath 0, Battle Mind 0. wisdom. Display visual, audible. Action attack. Range 60 ft. Target or area quarter-circle. Duration concentration up to 1 minute/level (D). Save none. Resistance no. Power points 1.
 
-First round presence, second count and strongest aura, third location and strength. Psicraft per aura DC 15 + power level or 15 + half manifester level for a nonpower effect. Blocked by 1 foot stone, 1 inch common metal, thin lead or 3 feet wood/dirt.
+On the first round detect the presence of psionics. On the second, count the auras and determine the strength of the strongest. On the third, locate each aura and check its [strength](#detect-psionics-tables). Psicraft per aura DC 15 + power level or 15 + half manifester level for a nonpower effect. Blocked by 1 foot stone, 1 inch common metal, thin lead or 3 feet wood/dirt.
 
 ## Detect Thoughts
 
 Source: PDF 367.
 
-Telepath 2. charisma. Display visual, mental. Action attack. Range 60 ft.. Target or area quarter-circle. Duration concentration up to 1 minute/level (D). Save Will negates as described. Resistance no. Power points 3.
+Telepath 2. charisma. Display visual, mental. Action attack. Range 60 ft. Target or area quarter-circle. Duration concentration up to 1 minute/level (D). Save Will negates as described. Resistance no. Power points 3.
 
 First round conscious thoughts from Int 1+, second number and strengths, third surface thoughts. Successful Will save prevents reading until remanifestation. Same listed barriers as Detect Psionics.
 
@@ -184,7 +184,7 @@ Ranged touch for 1d3 fire. Does not ignite.
 
 Source: PDF 368.
 
-Battle Mind 1. intelligence. Display visual. Action attack. Range 60 ft.. Target or area bolt. Duration instant. Save none. Resistance yes. Power points 1.
+Battle Mind 1. intelligence. Display visual. Action attack. Range 60 ft. Target or area bolt. Duration instant. Save none. Resistance yes. Power points 1.
 
 Ranged touch for 1d6+1 fire. Target may catch fire.
 
@@ -200,7 +200,7 @@ Battle Mind 4. intelligence. Display visual. Action attack. Range long. Target o
 
 Source: PDF 368.
 
-Telepath 4. charisma. Display material (inherited). Action attack (inherited). Range close (inherited). Target or area as lesser mindlink, willing or unwilling. Duration 10 minutes/level (inherited). Save Will negates. Resistance yes. Power points 7.
+Telepath 4. charisma. Display material. Action attack. Range close. Target or area as lesser mindlink, willing or unwilling. Duration 10 minutes/level. Save Will negates. Resistance yes. Power points 7.
 
 As Lesser Mindlink, except that unwilling targets may be linked and choose whether to communicate.
 
@@ -224,9 +224,7 @@ Telepathic strike deals 3d6 damage.
 
 Source: PDF 368–369.
 
-Battle Mind 1. strength. Display visual, material. Action attack. Range personal. Target or area self. Duration 4 rounds + 1 round/level. Save —. Resistance —. Power points 1.
-
-Creates 1d4 bludgeoning melee weapon. Dissipates if no hand touches it.
+Battle Mind 1, Strength. Spend 1 PP to create a melee weapon that deals 1d4 bludgeoning damage. All other effects follow [Greater Bioweapon](#greater-bioweapon), including the need to keep a hand on the weapon.
 
 ## Lesser Body Adjustment
 
@@ -240,7 +238,7 @@ Choose heal 1d8 HP, +1 next Fortitude against poison or disease, or heal 1 tempo
 
 Source: PDF 369.
 
-Battle Mind 1. constitution. Display audible (inherited). Action attack (inherited). Range medium (inherited). Target or area one creature. Duration instant. Save Fortitude half. Resistance yes. Power points 1.
+Battle Mind 1. constitution. Display audible. Action attack. Range medium. Target or area one creature. Duration instant. Save Fortitude half. Resistance yes. Power points 1.
 
 As Concussion, with 1d6 damage.
 
@@ -248,7 +246,7 @@ As Concussion, with 1d6 damage.
 
 Source: PDF 369.
 
-Telepath 3. charisma. Display mental (inherited). Action attack (inherited). Range medium (inherited). Target or area one creature Medium or smaller. Duration 1 day/level. Save Will negates. Resistance yes. Power points 5.
+Telepath 3. charisma. Display mental. Action attack. Range medium. Target or area one creature Medium or smaller. Duration 1 day/level. Save Will negates. Resistance yes. Power points 5.
 
 As Domination, but shared language mandatory.
 
@@ -280,7 +278,7 @@ Battle Mind 3. intelligence. Display visual. Action attack. Range medium. Target
 
 Source: PDF 370.
 
-Telepath 3. charisma. Display visual. Action attack. Range 60 ft.. Target or area one living creature. Duration instant. Save Will negates. Resistance no. Power points 5.
+Telepath 3. charisma. Display visual. Action attack. Range 60 ft. Target or area one living creature. Duration instant. Save Will negates. Resistance no. Power points 5.
 
 Stuns for 3d4 rounds.
 
@@ -296,7 +294,7 @@ Battle Mind 3. intelligence. Display visual. Action attack. Range close. Target 
 
 Source: PDF 370.
 
-Battle Mind 3. intelligence. Display visual. Action attack. Range 30 ft.. Target or area one living creature. Duration instant. Save Reflex half. Resistance yes. Power points 5.
+Battle Mind 3. intelligence. Display visual. Action attack. Range 30 ft. Target or area one living creature. Duration instant. Save Reflex half. Resistance yes. Power points 5.
 
 2d6 damage.
 
@@ -304,7 +302,7 @@ Battle Mind 3. intelligence. Display visual. Action attack. Range 30 ft.. Target
 
 Source: PDF 370.
 
-Telepath 3. charisma. Display material (inherited). Action attack (inherited). Range close (inherited). Target or area one creature/level, initially all within 30 feet of each other. Duration 10 minutes/level (inherited). Save none. Resistance no. Power points 5.
+Telepath 3. charisma. Display material. Action attack. Range close. Target or area one creature/level, initially all within 30 feet of each other. Duration 10 minutes/level. Save none. Resistance no. Power points 5.
 
 As Lesser Mindlink with expanded recipient count.
 
@@ -458,7 +456,4 @@ When several categories apply, report the strongest aura. Detection distinguishe
 
 ## Questions for adjudication
 
-- Sensitivity to Psychic Impressions is Telepath 2 but costs 2 points in its own header (PDF 371). The general level-2 cost is 3 points (PDF 362).
-- The class-list shorthand says Power Resistance 12 (PDF 364), while the detailed description specifies 12 + Telepath level (PDF 371). Use the detailed value.
-- Inflict Pain gives concentration up to five rounds and states 3d6 damage (PDF 368). Clarify whether damage occurs once or repeats each maintained round.
-- Aura Sight appears as an example of a Telepath 4 ability check (PDF 362) but has no listed rule or description here. Clarify whether it is an example only or an available campaign option.
+[Psionic exceptions in 2277](guide-mutations.md#psionic-exceptions-in-2277)

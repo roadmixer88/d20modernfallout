@@ -2,9 +2,10 @@
 
 ## Resolve a skill check
 
-Start with the [Core skill rules](core-skills-part-1.md). Check [training requirements](core-skill-table.md) and your [origin restrictions](fallout-character-creation.md#complete-starting-restrictions-by-origin). A later unlock lets you buy ranks when eligible unless it explicitly grants them.
-
-For the roll and rank calculation, use [skill basics](core-skills-part-1.md#skill-basics-and-acquiring-ranks). Before trying again, account for lost time, alarms, damage and spent materials. Check [conditions and timing](core-skills-part-1.md#check-conditions-and-timing) for retries, taking 10 or 20 and helping another character.
+1. **Check access.** Look up [training requirements](core-skill-table.md) and [origin restrictions](fallout-character-creation.md#complete-starting-restrictions-by-origin). An unlock lets you buy ranks when eligible unless it explicitly grants them.
+2. **Roll 1d20 + whole ranks + key ability modifier + other modifiers.** For an allowed untrained check, omit ranks. A natural 1 or 20 has no automatic effect under Core.
+3. **Compare totals.** Meet or beat a fixed DC, or beat your opponent’s result. Use the exceptions below for ties and special cases.
+4. **Account for consequences.** Track time, alarms, damage and materials before retrying. Check [conditions and timing](core-skills-part-1.md#check-conditions-and-timing) for retries, taking 10 or 20 and helping another character.
 
 | Exception | Which rule applies? |
 | --- | --- |
@@ -16,7 +17,7 @@ Source: *d20 Modern Core Rulebook*, PDF pp. 5–9, 43–49. *Fallout d20 Rules*,
 
 ## Travel and survival
 
-**Navigate** chooses a route. **Survival** keeps the party fed and safe. In 2277, apply the Tribal benefit against getting lost within home territory. Track food, water, [vehicle fuel](guide-vehicles.md#choose-a-vehicle-and-fuel) and elapsed time.
+In 2277, apply the Tribal benefit against getting lost within home territory. Track food, water, [vehicle fuel](guide-vehicles.md#choose-a-vehicle-and-fuel) and elapsed time.
 
 - [Navigate](core-skills-part-3.md#navigate) uses trip duration to set the DC. Use the recovery check if a wrong turn leaves you lost.
 - [Survival](core-skills-part-3.md#survival) covers foraging, exposure to weather and natural hazards. Choose your pace before checking how many people benefit.
@@ -48,3 +49,11 @@ Source: *d20 Apocalypse*, PDF pp. 16–24, Tables 2-2 through 2-4. [2277 explora
 **[Disable Device](core-skills-part-2.md#disable-device-intelligence).** Use Intelligence by default. In 2277 the GM can allow Dexterity when precision is decisive. For a robot or an external cybernetic attachment, use the pin and repair rules in [Future expanded skills](future-player-opening.md#expanded-skills).
 
 Source: *d20 Modern Core Rulebook*, PDF pp. 59–60, 71–72. [Future expanded skills](future-player-opening.md#expanded-skills), PDF pp. 10–12. [2277 skill choices](../fallout-ruleset.md#skills-languages-and-training).
+
+## Speaking and literacy
+
+Core treats [Speak Language](core-skills-part-3.md#speak-language) and Read/Write Language as separate skills. You speak, understand, read and write your native language for free. Each rank in either skill adds a different language for that skill. No roll is needed. The GM determines the available languages.
+
+In 2277, first check [origin and training rules](../fallout-ruleset.md#skills-languages-and-training). A [Deathclaw](fallout-character-creation.md#deathclaw), for example, speaks its own language but starts illiterate.
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 71 and 74. *Fallout d20 Rules*, PDF pp. 6–14.

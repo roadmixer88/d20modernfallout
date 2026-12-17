@@ -8,7 +8,7 @@ Use the [general equipment table](core-general-equipment.md) for purchase DC, we
 
 Source: PDF page 115.
 
-A character normally owns everyday clothing appropriate to their lifestyle. Special formal outfits can cost more than the standard table entry. An appropriate uniform can support a disguise. Coats and other bulky outerwear can qualify for the loose-clothing adjustment when relevant.
+You already own everyday clothing appropriate to your lifestyle. Buy unusual clothing separately. Special formal outfits can cost more than the standard table entry. The right uniform can support a Disguise check. Coats and other bulky outerwear can qualify for the loose-clothing adjustment when [concealing an item](core-equipment-part-2.md#table-4-3-concealing-weapons-and-objects).
 
 | Item | In-game effect |
 | --- | --- |
@@ -17,8 +17,6 @@ A character normally owns everyday clothing appropriate to their lifestyle. Spec
 | Parka | +2 equipment on Fortitude saves against cold weather. |
 | Photojournalist’s vest | Counts as loose or bulky clothing for Small or smaller weapons and as specially modified clothing for Tiny or smaller objects. Use the two applicable modifiers from Table 4-3. |
 | Tool belt | Holds about 10 pounds. Open pockets can spill contents if tipped. |
-
-> **Do Clothes Matter? (PDF 115).** Everyday clothing is assumed. Unusual clothing is purchased as equipment. It matters chiefly when dressing to support a Disguise check and when using Sleight of Hand to conceal an item. Consult the Disguise description and Table 4-3 for modifiers for appropriate costumes, tight clothing, and clothing designed for concealment.
 
 ## Computers and consumer electronics
 

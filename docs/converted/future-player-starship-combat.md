@@ -137,8 +137,6 @@ Use tactical speed for encounters and cruising speed for travel. A ship entering
 
 Move up to tactical speed per move action. A ship may take a 500-foot shift if it has not otherwise moved this turn. Some full-round actions prohibit a shift.
 
-**Adjudication.** The tactical speed paragraph suggests swapping an attack for a second move, while the starship actions section expressly grants two moves and one attack.
-
 ### Table 7-7 — Starship Actions
 
 | Action type | Action | Attack of opportunity |

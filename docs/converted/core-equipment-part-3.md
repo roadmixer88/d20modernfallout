@@ -6,7 +6,7 @@ Source: *d20 Modern Core Rulebook*, physical PDF pages 102–110 (printed pages 
 
 Source: PDF pages 102–104.
 
-The M16A2 and Steyr AUG consume three ammunition units for the Burst Fire option with the feat, and without the feat the option yields an ordinary attack while still consuming three. M-60 and M2HB use Exotic Firearms Proficiency (heavy machine guns).
+For weapons that use three rounds per burst, see [Burst Fire exceptions](core-equipment-part-2.md#weapon-specific-rules). M-60 and M2HB use Exotic Firearms Proficiency (heavy machine guns).
 
 - **M72A3 LAW.** Use the rocket-launcher proficiency. Ready it as a move action. Minimum range is 30 feet. The 10d6 burst covers a 10-foot radius, with Reflex DC 18 for half. Ignore up to 10 hardness on the directly struck object, vehicle or building only.
 - **M79.** Use the grenade-launcher proficiency. Resolve as a ranged attack against a 5-foot square using the launcher’s range and the selected compatible game ammunition. Hand grenades use separate rules.
@@ -19,15 +19,15 @@ The M16A2 and Steyr AUG consume three ammunition units for the Burst Fire option
 - **Taser.** An attack deals 1d4 electricity and calls for Fortitude DC 15 to avoid paralysis for 1d6 rounds. Reloading is a full-round action and provokes an attack of opportunity.
 - **Whip.** Maximum 15 feet and no range penalties. Trip with a ranged touch attack without provoking. Drop the whip to avoid being tripped back. Gain +2 on the opposed attack roll to disarm or to avoid being disarmed during your attempt.
 
-> **The Right Feat for the Right Job (PDF 102).** The quick-reference lists Advanced Firearms Proficiency, Archaic Weapons Proficiency, Burst Fire, Dead Aim, Double Tap, Exotic Firearms Proficiency, Far Shot, Personal Firearms Proficiency, Point Blank Shot, Precise Shot, Quick Draw, Quick Reload, Shot on the Run, Skip Shot, Strafe, and Two-Weapon Fighting. Use the detailed chapter entries for prerequisites and exceptions. The sidebar lists Far Shot alone under Dead Aim, while the detailed feat entry additionally requires Wisdom 13.
->
-> - **Advanced Firearms Proficiency:** Covers automatic use. Personal Firearms Proficiency is prerequisite. **Archaic Weapons Proficiency:** Covers archaic weapons including bows. **Personal Firearms Proficiency:** Covers handguns and longarms.
-> - **Burst Fire:** Automatic attack against one target. Requires both firearm proficiencies and Wisdom 13. **Dead Aim:** Full-round aim grants +2 on the next ranged attack. **Double Tap:** Two rounds for one attack at −2, adding one damage die. Requires Point Blank Shot and Dexterity 13.
-> - **Exotic Firearms Proficiency:** Each selection covers one listed exotic firearm category. Requires Personal and Advanced Firearms Proficiency. **Far Shot:** Range increments multiply by 1.5, or by 2 for thrown weapons.
-> - **Point Blank Shot:** +1 attack and damage within 30 feet. **Precise Shot:** Removes the −4 for firing into melee. Requires Point Blank Shot.
-> - **Quick Draw:** Draw as a free action. **Quick Reload:** Reduces reload actions by one step. Both list base attack bonus +1.
-> - **Shot on the Run:** Move before and after a ranged attack. Requires Point Blank Shot, Dexterity 13, Dodge and Mobility. **Skip Shot:** Ignore cover with −2 attack and one fewer damage die. Requires Point Blank Shot and Precise Shot.
-> - **Strafe:** 5-by-20-foot autofire area in place of 10-by-10. **Two-Weapon Fighting:** The sidebar lists a 2-point reduction to two-ranged-weapon penalties and Dexterity 13.
+**Ranged feats.** Use the [full feat entries](guide-feats.md) for prerequisites and exceptions. The Core summary on PDF p. 102 lists only Far Shot for Dead Aim. The detailed entry also requires Wisdom 13.
+
+- **Advanced Firearms Proficiency:** Covers automatic use. Personal Firearms Proficiency is prerequisite. **Archaic Weapons Proficiency:** Covers archaic weapons including bows. **Personal Firearms Proficiency:** Covers handguns and longarms.
+- **Burst Fire:** Automatic attack against one target. Requires both firearm proficiencies and Wisdom 13. **Dead Aim:** Full-round aim grants +2 on the next ranged attack. **Double Tap:** Two rounds for one attack at −2, adding one damage die. Requires Point Blank Shot and Dexterity 13.
+- **Exotic Firearms Proficiency:** Each selection covers one listed exotic firearm category. Requires Personal and Advanced Firearms Proficiency. **Far Shot:** Range increments multiply by 1.5, or by 2 for thrown weapons.
+- **Point Blank Shot:** +1 attack and damage within 30 feet. **Precise Shot:** Removes the −4 for firing into melee. Requires Point Blank Shot.
+- **Quick Draw:** Draw as a free action. **Quick Reload:** Reduces reload actions by one step. Both list base attack bonus +1.
+- **Shot on the Run:** Move before and after a ranged attack. Requires Point Blank Shot, Dexterity 13, Dodge and Mobility. **Skip Shot:** Ignore cover with −2 attack and one fewer damage die. Requires Point Blank Shot and Precise Shot.
+- **Strafe:** 5-by-20-foot autofire area in place of 10-by-10. **Two-Weapon Fighting:** The Core summary lists a 2-point reduction to two-ranged-weapon penalties and Dexterity 13.
 
 ## Table 4-5. Ammunition
 
@@ -173,4 +173,4 @@ Improvised weapons take a −4 attack penalty that proficiency does not offset. 
 | Gargantuan | Desk, dumpster, file cabinet, large sofa, soda machine | 2d6 |
 | Colossal | Junked vehicle, stoplight, telephone pole | 2d8 |
 
-See [armor rules and Table 4-9](../rules-pilot.md) for armor types, proficiency, Dexterity caps and penalties. The armor-imposed Dexterity bonus cap can reach 0 without making the character flat-footed. Armor speed is listed for a base 30 feet.
+See [armor rules and Table 4-9](../rules-pilot.md#table-4-9-armor) for armor types, proficiency, Dexterity caps and penalties. The armor-imposed Dexterity bonus cap can reach 0 without making the character flat-footed. Armor speed is listed for a base 30 feet.

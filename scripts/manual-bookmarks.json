@@ -1,0 +1,150 @@
+{
+  "guide-advancement.html": {
+    "action-point-dice-rolled": "guide-advancement.html#gain-and-spend-action-points",
+    "action-points": "guide-advancement.html#gain-and-spend-action-points",
+    "adding-a-second-class": "guide-advancement.html#update-your-character-sheet",
+    "advancement-checklist": "guide-advancement.html#update-your-character-sheet",
+    "advancing-a-level": "guide-advancement.html#check-xp-and-level-benefits",
+    "advancing-a-level-1": "guide-advancement.html#update-your-character-sheet",
+    "gaining-experience-and-levels": "guide-advancement.html#check-xp-and-level-benefits",
+    "source-notes": "guide-advancement.html#check-xp-and-level-benefits"
+  },
+  "guide-armor.html": {
+    "armor-by-progress-level": "guide-armor.html#future-tech-armor-and-shields",
+    "selected-item-effects": "guide-armor.html#future-tech-armor-and-shields",
+    "table-1-11--progress-level-7-armor-and-armor-descriptions": "guide-armor.html#table-1-11-progress-level-7-armor",
+    "table-1-15--progress-level-8-armor-and-tactical-assault-armor": "guide-armor.html#table-1-15-progress-level-8-armor",
+    "table-1-18--progress-level-9-armor-and-blackhole-singularity-shield": "guide-armor.html#table-1-18-progress-level-9-armor",
+    "techno-organic-makeup-1": "guide-equipment.html#techno-organic-makeup"
+  },
+  "guide-characters.html": {
+    "general-advice": "guide-campaign.html#general-advice",
+    "generating-ability-scores": "guide-characters.html#generate-six-ability-scores",
+    "playing-the-game": "guide-campaign.html#playing-the-game",
+    "random-generation": "guide-characters.html#generate-six-ability-scores",
+    "setup": "guide-campaign.html#setup",
+    "table-1-2-experience-and-level-dependent-benefits": "guide-advancement.html#check-xp-and-level-benefits",
+    "the-first-game-session": "guide-campaign.html#the-first-game-session"
+  },
+  "guide-classes.html": {
+    "advanced-classes": "guide-classes.html#advanced-classes-in-future",
+    "hit-die": "guide-characters.html#choose-a-class-and-calculate-starting-hp"
+  },
+  "guide-combat.html": {
+    "action-points": "guide-advancement.html#gain-and-spend-action-points",
+    "attack-actions": "guide-combat.html#choose-actions-for-your-turn",
+    "attacking-with-two-weapons": "guide-combat.html#two-weapon-attacks",
+    "attacks-and-damage": "guide-combat.html#resolve-one-attack",
+    "awareness-and-action-types": "guide-combat.html#choose-actions-for-your-turn",
+    "combat-modifiers-and-radiation": "guide-combat.html#position-range-and-movement",
+    "combat-rounds-and-action-points": "guide-combat.html#start-a-combat-round",
+    "combat-sequence-and-attack-rolls-1": "guide-combat.html#start-a-combat-round",
+    "combat-statistics": "guide-combat.html#resolve-one-attack",
+    "combat-summary": "guide-combat.html#position-range-and-movement",
+    "combat-summary--cover": "guide-combat.html#cover-and-concealment",
+    "create-a-character": "guide-characters.html#choose-your-species-and-starting-level",
+    "fallout-player-combat-combat-modifiers": "guide-combat.html#position-range-and-movement",
+    "free-actions": "guide-combat.html#choose-actions-for-your-turn",
+    "full-round-actions": "guide-combat.html#choose-actions-for-your-turn",
+    "initiative-and-surprise": "guide-combat.html#start-a-combat-round",
+    "move-actions": "guide-combat.html#choose-actions-for-your-turn",
+    "reactions": "guide-combat.html#choose-actions-for-your-turn",
+    "source-differences": "guide-combat.html#two-weapon-attacks",
+    "suppressing-or-covering-fire": "guide-combat.html#burst-fire-autofire-and-suppression",
+    "table-4-1--defense-modifiers": "guide-combat.html#pinned-and-helpless-defenders",
+    "table-4-2--attack-roll-modifiers": "guide-combat.html#position-range-and-movement",
+    "table-4-3--cover": "guide-combat.html#cover-and-concealment",
+    "table-4-4--concealment": "guide-combat.html#cover-and-concealment",
+    "the-combat-round": "guide-combat.html#start-a-combat-round"
+  },
+  "guide-equipment.html": {
+    "atomic-encoder": "guide-equipment.html#skill-and-feat-software",
+    "atomic-medium": "guide-equipment.html#skill-and-feat-software",
+    "atomic-medium-purchase-dc": "guide-equipment.html#skill-and-feat-software",
+    "hydromolecular-encoder": "guide-equipment.html#skill-and-feat-software",
+    "hydromolecular-medium": "guide-equipment.html#skill-and-feat-software",
+    "hydromolecular-medium-purchase-dc": "guide-equipment.html#skill-and-feat-software",
+    "psychoactive-armor": "guide-armor.html#table-1-18-progress-level-9-armor",
+    "psychoreactive-trigger": "guide-weapons.html#psychoreactive-trigger",
+    "pyrokinetic-grenade": "guide-weapons.html#pyrokinetic-grenade",
+    "table-1-17--progress-level-9-ranged-weapons": "guide-weapons.html#table-1-17--progress-level-9-ranged-weapons",
+    "telekinetic-shield": "guide-armor.html#table-1-11-progress-level-7-armor"
+  },
+  "guide-feats.html": {
+    "choosing-an-advanced-class": "guide-classes.html#advanced-classes-in-future",
+    "feats-and-prerequisites": "guide-feats.html#choose-an-option",
+    "human-and-nonhuman-heroes": "guide-classes.html#advanced-classes-in-future"
+  },
+  "guide-health.html": {
+    "addiction-and-recovery": "guide-health.html#chem-addiction-and-withdrawal",
+    "addiction-and-withdrawal": "guide-health.html#chem-addiction-and-withdrawal",
+    "conflicting-wasteland-drug-rules": "guide-health.html#chem-variants-by-source",
+    "fallout-and-fallout-residue": "guide-health.html#fallout-zones-and-creature-attacks",
+    "flash-radiation-exposure": "guide-health.html#fallout-zones-and-creature-attacks",
+    "healing-and-natural-healing": "guide-health.html#field-treatment-and-healing",
+    "lassa-fever-game-profile": "guide-health.html#lassa-fever-in-2277",
+    "rad-scorpion-venom": "guide-health.html#rat-bites-and-rad-scorpion-venom",
+    "radiation-and-total-cover": "guide-health.html#radiation-exposure",
+    "radiation-in-play": "guide-health.html#fallout-zones-and-creature-attacks",
+    "source-ambiguities-and-campaign-rulings": "guide-health.html#chem-variants-by-source",
+    "table-1-2--blast-zone-radiation": "guide-health.html#fallout-zones-and-creature-attacks",
+    "virulence": "guide-health.html#ordinary-disease-or-apocalypse-supervirus"
+  },
+  "guide-machines.html": {
+    "advanced-mecha-operation": "guide-feats.html#advanced-mecha-operation",
+    "essential-mecha-feats": "guide-feats.html#essential-mecha-feats",
+    "evasive-action": "guide-classes.html#evasive-action",
+    "hair-trigger": "guide-feats.html#hair-trigger",
+    "luv-my-mecha": "guide-classes.html#luv-my-mecha",
+    "mecha-and-core-feats": "guide-feats.html#mecha-and-core-feats",
+    "mecha-crush": "guide-feats.html#mecha-crush",
+    "mecha-crush-damage": "guide-feats.html#mecha-crush-damage",
+    "mecha-feats": "guide-feats.html#mecha-feats",
+    "mecha-feint": "guide-classes.html#mecha-feint",
+    "mecha-fling": "guide-feats.html#mecha-fling",
+    "mecha-jockey": "guide-classes.html#mecha-jockey",
+    "mecha-jockey-advanced-class": "guide-classes.html#mecha-jockey-advanced-class",
+    "mecha-jockey-bonus-feats": "guide-classes.html#mecha-jockey-bonus-feats",
+    "mecha-jockey-weapon-proficiency": "guide-classes.html#mecha-jockey-weapon-proficiency",
+    "mecha-operation": "guide-feats.html#mecha-operation",
+    "mecha-sweep": "guide-feats.html#mecha-sweep",
+    "mecha-sweep-damage": "guide-feats.html#mecha-sweep-damage",
+    "mecha-trample": "guide-feats.html#mecha-trample",
+    "mecha-weapon-boost": "guide-feats.html#mecha-weapon-boost",
+    "mecha-weapon-proficiency": "guide-feats.html#mecha-weapon-proficiency",
+    "stun-mecha": "guide-feats.html#stun-mecha",
+    "table-9-7--the-mecha-jockey": "guide-classes.html#table-9-7--the-mecha-jockey",
+    "thruster-blast": "guide-feats.html#thruster-blast"
+  },
+  "guide-magic.html": {
+    "core-player-fx-items-questions-for-adjudication": "guide-magic.html#resolve-an-item-effect",
+    "restored-tables": "guide-magic.html#spell-effects-at-the-table"
+  },
+  "guide-mutations.html": {
+    "questions-for-adjudication": "guide-mutations.html#psionic-exceptions-in-2277"
+  },
+  "guide-skills.html": {
+    "readwrite-language": "guide-skills.html#speaking-and-literacy"
+  },
+  "guide-trade.html": {
+    "buying-equipment": "guide-trade.html#choose-one-transaction",
+    "licenses-and-the-black-market": "guide-trade.html#licenses-and-faction-requisitions",
+    "requisitions-sales-and-concealment": "guide-trade.html#licenses-and-faction-requisitions"
+  },
+  "guide-vehicles.html": {
+    "damage-to-vehicle-occupants": "guide-vehicles.html#fire-from-a-vehicle-or-target-an-occupant",
+    "damaging-vehicles-and-repairing-damage": "guide-vehicles.html#disable-and-repair-a-vehicle",
+    "fuel-use": "guide-vehicles.html#choose-a-vehicle-and-fuel",
+    "jump": "guide-vehicles.html#jump-a-gap",
+    "movement-and-combat-on-a-vehicle": "guide-vehicles.html#when-pedestrians-riders-and-mecha-join-the-chase",
+    "new-stunt-shake-off": "guide-vehicles.html#when-pedestrians-riders-and-mecha-join-the-chase",
+    "shaking-off-intruders": "guide-vehicles.html#when-pedestrians-riders-and-mecha-join-the-chase",
+    "source-notes": "guide-vehicles.html#run-a-round-of-pursuit",
+    "targeting-occupants-and-cover": "guide-vehicles.html#fire-from-a-vehicle-or-target-an-occupant",
+    "vehicles": "guide-vehicles.html#choose-a-vehicle-and-fuel"
+  },
+  "guide-weapons.html": {
+    "fusion-age-equipment": "guide-equipment.html#fusion-age-equipment",
+    "techno-organic-makeup": "guide-equipment.html#techno-organic-makeup"
+  }
+}

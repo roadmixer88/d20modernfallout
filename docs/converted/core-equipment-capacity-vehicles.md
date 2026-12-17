@@ -129,10 +129,6 @@ Source: PDF page 124, printed page 123.
 
 | Category | Service | Base purchase DC | Add ranks |
 | --- | --- | --- | --- |
-| Auto repair | 1 to 10 HP damage | 15 | — |
-| Auto repair | 11 to 20 HP damage | 18 | — |
-| Auto repair | 21 to 30 HP damage | 21 | — |
-| Auto repair | 30+ HP damage | 24 | — |
 | Auto repair | Towing | 8 | — |
 | Bail bonds | Property crime | 13 | — |
 | Bail bonds | Assault crime | 16 | — |
@@ -147,11 +143,13 @@ Source: PDF page 124, printed page 123.
 | Medical services | Surgery | 15 | Doctor’s Treat Injury ranks |
 | Medical services | Treat poison or disease | 10 | Doctor’s Treat Injury ranks |
 
-The damage brackets “21 to 30” and “30+” overlap as printed. The source does not resolve which DC to use at exactly 30 HP.
+For damage brackets, repair time and the disabled vehicle surcharge, see [vehicle repairs](guide-vehicles.md#disable-and-repair-a-vehicle).
 
-**Auto repair.** Add +3 to repair a disabled vehicle. Repairs generally take 1 day per 10 HP damage and restore all HP. **Bail bonds.** The table prices the fee for the loan. The court can increase DC by up to 5 based on its view of the suspect. The suspect’s DC 15 Diplomacy success reduces DC by 2. Property crimes involve damage without a serious attack or injury, assault crimes involve an intended capture or serious attack, and death crimes involve a death. **Medical services.** Costs apply even if treatment fails and represent uncovered expenses. Long-term care and restoration are priced per day, surgery per procedure, and poison or disease per treatment.
+**Bail bonds.** The table prices the fee for the loan. The court can increase DC by up to 5 based on its view of the suspect. The suspect’s DC 15 Diplomacy success reduces DC by 2. Property crimes involve damage without a serious attack or injury, assault crimes involve an intended capture or serious attack, and death crimes involve a death.
 
-**Printed cross-references.** The Bail Bonds and Medical Services prose refers to Table 4-12, but the figures are in Table 4-13. The Vehicle overview refers to Table 4-13, but the vehicles are in Table 4-14.
+**Medical services.** Costs apply even if treatment fails and represent uncovered expenses. Long-term care and restoration are priced per day, surgery per procedure, and poison or disease per treatment.
+
+Source: Core directs readers to Table 4-12 for bail bonds and medical services and Table 4-13 for vehicles. Use Table 4-13 for services and Table 4-14 for vehicles.
 
 ## Vehicles
 

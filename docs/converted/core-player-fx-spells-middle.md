@@ -94,7 +94,7 @@ Enhance attack and damage by +1, increasing to +2 at caster level 8. The enhance
 
 Source: PDF page 348.
 
-Necromancy • Mage 3 • Components V, S, M • Casting Attack action • Range Medium (100 ft. + 10 ft. per caster level) • Target Up to three undead, pairwise separation at most 30 ft. • Duration 1 round per caster level • Save Intelligent undead get a save (type not printed) • Spell resistance Yes
+Necromancy • Mage 3 • Components V, S, M • Casting Attack action • Range Medium (100 ft. + 10 ft. per caster level) • Target Up to three undead, pairwise separation at most 30 ft. • Duration 1 round per caster level • Save Will negates for intelligent undead (Core leaves the save type open, CORE-49 specifies Will) • Spell resistance Yes
 
 Nonintelligent undead get no save. An affected target is immobilized, similarly to Hold Person, until the duration expires or it is attacked or damaged. The material is powdered garlic.
 
@@ -142,41 +142,31 @@ Deals 3d6 bludgeoning and 2d6 cold damage. In the area, apply −4 to Listen and
 
 Source: PDF page 349.
 
-Necromancy • Acolyte 4 • Components V, S • Casting Attack action • Range Touch • Target Creature touched • Duration Instantaneous • Save Will half • Spell resistance Yes
-
-Touch deals 4d8 negative energy damage plus 1 per caster level, maximum +10. The same amount instead heals undead. The entry inherits the remaining statistics from Inflict Light Wounds.
+Acolyte 4. Deal 4d8 + caster level damage (maximum bonus +10). Will half. Otherwise use [Inflict Light Wounds](#inflict-light-wounds).
 
 ## Inflict Light Wounds
 
 Source: PDF page 349.
 
-Necromancy • Acolyte 1 • Components V, S • Casting Attack action • Range Touch • Target Creature touched • Duration Instantaneous • Save Will half • Spell resistance Yes
-
-Touch deals 1d8 negative energy damage plus 1 per caster level, maximum +5. The same amount instead heals undead.
+Acolyte 1. Deal 1d8 + caster level damage (maximum bonus +5). Will half. An [Inflict touch](guide-magic.md#healing-and-harming-with-touch) heals undead for the same amount.
 
 ## Inflict Minor Wounds
 
 Source: PDF page 349.
 
-Necromancy • Acolyte 0 • Components V, S • Casting Attack action • Range Touch • Target Creature touched • Duration Instantaneous • Save Will negates • Spell resistance Yes
-
-Touch deals 1 point of negative energy damage. The same amount instead heals undead. The entry inherits the remaining statistics from Inflict Light Wounds.
+Acolyte 0. Deal 1 point of damage. Will negates. Otherwise use [Inflict Light Wounds](#inflict-light-wounds).
 
 ## Inflict Moderate Wounds
 
 Source: PDF page 349.
 
-Necromancy • Acolyte 2 • Components V, S • Casting Attack action • Range Touch • Target Creature touched • Duration Instantaneous • Save Will half • Spell resistance Yes
-
-Touch deals 2d8 negative energy damage plus 1 per caster level, maximum +10. The same amount instead heals undead. The entry inherits the remaining statistics from Inflict Light Wounds.
+Acolyte 2. Deal 2d8 + caster level damage (maximum bonus +10). Will half. Otherwise use [Inflict Light Wounds](#inflict-light-wounds).
 
 ## Inflict Serious Wounds
 
 Source: PDF page 349.
 
-Necromancy • Acolyte 3 • Components V, S • Casting Attack action • Range Touch • Target Creature touched • Duration Instantaneous • Save Will half • Spell resistance Yes
-
-Touch deals 3d8 negative energy damage plus 1 per caster level, maximum +10. The same amount instead heals undead. The entry inherits the remaining statistics from Inflict Light Wounds.
+Acolyte 3. Deal 3d8 + caster level damage (maximum bonus +10). Will half. Otherwise use [Inflict Light Wounds](#inflict-light-wounds).
 
 ## Insect Plague
 
@@ -225,5 +215,3 @@ Source: PDF pages 350–351.
 Transmutation • Mage 2 • Components V • Casting Attack action • Range Medium (100 ft. + 10 ft. per caster level) • Target One door, box, or chest up to 10 sq. ft. per caster level • Duration Instantaneous (see text) • Save None • Spell resistance No
 
 Opens stuck, barred, locked, magically held or sealed, secret, and trick-opening closures. Loosens welds, shackles, or chains serving as a closure. It cannot raise a portcullis or affect ropes or vines. Each casting reverses up to two protections. A bounded area applies, such as 30 sq. ft. at caster level 3. A triple-secured closure therefore needs two castings.
-
-**Adjudication.** Halt Undead names which undead can save but does not identify the intelligent undead’s save ability. The text only compares the effect of immobilization to Hold Person.

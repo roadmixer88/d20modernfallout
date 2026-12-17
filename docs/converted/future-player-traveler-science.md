@@ -71,6 +71,8 @@ Multiply time aboard by the dilation factor for elapsed time outside. Divide ela
 | 182466 | 7.1 | 98.1 | 5.1 |
 | 185981 | 7.239 | 99.99 | 60.2 |
 
+**At 99.99% of light speed**, the table records Future’s original values. For travel calculations, convert 185,981 miles per second using 93,000,000 miles per AU to get about 7.199 AU per hour. For time dilation, use the stated percentage to get a factor of about 70.7 (FUTURE-70 and FUTURE-71).
+
 ## Jump gate and jump holes
 
 A PL 7 jump gate reduces effective travel distance by 1,000 and avoids time dilation. Fixed gates are one-way to one destination. DC 35 Navigate to align a gate. Failure by 5 or more destroys it. Gate purchase DC 75, Licensed (+1). Typical passage purchase DC is the distance in miles divided by 1,000,000.

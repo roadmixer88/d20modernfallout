@@ -2,9 +2,7 @@
 
 Source: D20 Modern - Core Rulebook.pdf, PDF pages 22–32.
 
-See [Strong Hero](core-class-rules-strong.md) and [class progression tables](core-basic-class-tables.md) for level bonuses and other class options.
-
-Each class grants 5 + half total character level, rounded down, in action points at first level and each time the hero gains a level in that class. The class grants Simple Weapons Proficiency in addition to the two general feats a new character receives. Select a talent at class levels 1, 3, 5, 7, and 9, or a bonus feat from the class list at levels 2, 4, 6, 8, and 10. Check prerequisites and select each talent only once unless its description permits repeat selection.
+Use the [basic class table](guide-classes.md#find-a-class) to match each talent list with its progression. A talent can be selected only once unless it expressly allows repeats.
 
 ## Fast Hero
 

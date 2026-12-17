@@ -222,7 +222,7 @@ Major, 6 MP cost. Gain +4 natural armor Defense. Incompatible with thin skin, th
 
 ## Virulence
 
-Use these fictional game conditions after the GM establishes exposure. Make the listed Fortitude save and apply the printed dice and conditions after incubation. Recover after two consecutive successful daily saves and gain immunity to the original form. The chapter supplies a carrier rule for marked conditions. When the initial save succeeds by five or fewer, apply the listed carrier duration after incubation.
+[Virulence](guide-health.md#ordinary-disease-or-apocalypse-supervirus)
 
 ## Superviruses in Play
 
@@ -242,7 +242,7 @@ Fortitude DC 19. Incubation 1d4 days. Carrier duration none. Shaken and 1d6 Cons
 
 ## Lassa Fever game profile
 
-Fortitude DC 25. Incubation 2d10 days. Carrier duration none. Nauseated, with 1d3 Strength drain per failed daily save. At Strength 0, the creature cannot move and is effectively in a coma. After Strength reaches 0, each subsequent failed daily save drains 1d3 Constitution instead. The Constitution drain amount is an approved campaign rule.
+[Lassa Fever game profile](guide-health.md#lassa-fever-in-2277)
 
 ## Miry Virus
 

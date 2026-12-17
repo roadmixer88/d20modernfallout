@@ -52,7 +52,7 @@ test('readers can find topics without navigating the original page layout', () =
   }
   const combat = pages.get('guide-combat.html')
   expect(combat).toContain('class="source-toggle"')
-  expect(combat).toContain('<p class="source">Source: PDF pages 129–130.</p>')
+  expect(combat).toContain('<p class="source">Source: <em>d20 Modern Core Rulebook</em>, PDF pages 129–130.</p>')
   expect(combat).toContain('<p>Combatants start flat-footed.')
 })
 
@@ -84,6 +84,19 @@ test('topic guides connect the original variants without publishing them in Fall
   expect(radiation.match(/>Radiation sickness<\/h\d>/gi)).toHaveLength(1)
   expect(radiation).toContain('Where the radiation tables differ')
   expect(radiation).toContain('Light area, 1 day</td>\n<td>Mild</td>\n<td>Low</td>')
+})
+
+test('merged rules appear once, retain source differences and preserve guide bookmarks', () => {
+  const combat = pages.get('guide-combat.html')
+  expect(combat).toContain('Pinned and helpless defenders')
+  expect(combat).toContain('Randomize the grappler struck')
+  expect(combat).toContain('Treat Dexterity as 0 (−5)')
+  expect(combat).not.toContain('>Suppressing or covering fire</h')
+  const health = pages.get('guide-health.html')
+  expect(health.match(/>Lassa Fever[^<]*<\/h\d>/g)).toHaveLength(1)
+  const previous = JSON.parse(combat.match(/id="bookmarks">(.+?)<\/script>/)[1])
+  expect(previous['suppressing-or-covering-fire']).toBe('guide-combat.html#burst-fire-autofire-and-suppression')
+  expect(redirects.get('future-player-mecha.html')['mecha-jockey-advanced-class']).toMatch(/^guide-classes\.html#/)
 })
 
 test('section links and inter-book references resolve to unique targets', () => {

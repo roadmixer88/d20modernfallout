@@ -2,11 +2,13 @@
 
 Source: *d20 Future*, physical PDF 120–132.
 
-All weapon attacks are ranged unless otherwise specified.
+All weapon attacks are ranged unless otherwise specified. Every hull uses thrusters, one armor type and up to two external communications systems. Up to two grappling systems can be installed, each taking one weapon slot. The subtype limits below apply separately to defenses and weapons.
+
+Only mediumweight, heavy and superheavy ships can carry mines. Each minelayer takes a weapon slot and each mine uses 100 tons of cargo capacity.
 
 ## Ultralight subtype rules
 
-Use thrusters, plus another engine at PL 6 or above, and one armor type. Allow at most one defense and one weapon per 3 Hit Dice, two sensors, two external comm systems and two grappling systems. Each grappling system uses a weapon slot. No mines.
+Add one engine at PL 6 or higher. Allow one defense and one weapon per 3 Hit Dice and up to two sensors.
 
 ### Orbital Shuttle (PL 5)
 
@@ -358,7 +360,7 @@ Ultralight.
 
 ## Light subtype rules
 
-Thrusters plus one engine and one armor type. Allow at most one defense and one weapon per 10 Hit Dice, two sensors and two external comms. Up to two grappling systems, each consuming a weapon slot. No mines.
+Add one engine. Allow one defense and one weapon per 10 Hit Dice and up to two sensors.
 
 ### Corvette (PL 6)
 
@@ -446,7 +448,7 @@ Light.
 - **Weapons** — Four fire-linked heavy neutron guns (6,000 ft.), two fire-linked nuclear launchers (8 each), needle driver (4,000 ft.)
 - **Grappling systems** — Grapplers
 
-**Adjudication.** Attack lines label several ranged weapons as melee and one alternative has four nuclear missiles despite the two fire-linked launchers in the parts list.
+Treat all attacks as ranged and use two fire-linked nuclear launchers (FUTURE-73). One attack option lists four missiles and some ranged attacks are labeled melee.
 
 ### Frigate (PL 6)
 
@@ -536,7 +538,7 @@ Light.
 
 ## Mediumweight subtype rules
 
-Thrusters plus one engine and one armor type. Allow at most one defense and one weapon per 25 Hit Dice, three sensors and two external comms. One minelayer is one weapon and each mine consumes 100 tons cargo capacity. Up to two grappling systems, each consuming a weapon slot.
+Add one engine. Allow one defense and one weapon per 25 Hit Dice and up to three sensors.
 
 ### Bulk Freighter (PL 6)
 
@@ -667,7 +669,7 @@ Mediumweight.
 - **Weapons** — Battery of four fusion beams (3,000 ft.), battery of three CHE launchers (24 each), minelayer (36 fusion mines, magnetic fields and stealth screens, 5d10×10)
 - **Grappling systems** — Grapplers
 
-**Adjudication.** First attack configuration describes a battery of three fusion beams; second and design specs say four.
+Use four fusion beams in either attack configuration (FUTURE-74). Only the first configuration lists three.
 
 ### Strike Cruiser (PL 7)
 
@@ -714,7 +716,7 @@ Mediumweight.
 
 ## Heavy subtype rules
 
-Thrusters plus one engine and one armor type. Allow at most one defense and one weapon per 50 Hit Dice, three sensors and two external comms. Each mine consumes 100 tons cargo, and the minelayer is one weapon. Up to two grappling systems, each consuming one weapon slot.
+Add one engine. Allow one defense and one weapon per 50 Hit Dice and up to three sensors.
 
 ### Battleship (PL 6)
 
@@ -759,7 +761,7 @@ Heavy.
 - **Weapons** — Battery of four heavy neutron guns (6,000 ft.), two fire-linked nuclear launchers (16 each), needle driver (4,000 ft.)
 - **Grappling systems** — Grapplers
 
-**Adjudication.** Attack lists a battery of three heavy neutron guns; design specs say four.
+Use the four installed heavy neutron guns for the battery (FUTURE-74). The attack lists three.
 
 ### Fleet Carrier (PL 6)
 
@@ -849,7 +851,7 @@ Heavy.
 - **Weapons** — Battery of three heavy lasers (4,000 ft.), battery of three gauss guns (4,000 ft.)
 - **Grappling systems** — Grapplers
 
-**Adjudication.** The alternate attack swaps gauss and laser damage dice.
+Keep heavy lasers at 8d8 and gauss guns at 8d12 regardless of firing order (FUTURE-73). The alternate attack swaps the dice.
 
 ### Tanker (PL 6)
 
@@ -937,7 +939,7 @@ Heavy.
 - **Weapons** — Four fire-linked heavy particle beams (5,000 ft.), three-plasma-launcher battery (16 each), minelayer (50 gravitic mines, displacers, magnetic and particle fields, 10d10×10)
 - **Grappling systems** — Tractor beam
 
-**Adjudication.** Point defense is in the attack of opportunity line and absent from the installed defense list.
+Include point defense in the loadout (FUTURE-75). The ship lists it for attacks of opportunity but omits it from the installed defenses.
 
 ### Liner (PL 7)
 
@@ -984,7 +986,7 @@ Heavy.
 
 ## Superheavy subtype rules
 
-Thrusters plus up to two other engines and one armor type. Allow at most one defense and one weapon per 150 Hit Dice, three sensors and two external comms. Each mine consumes 100 tons cargo, and a minelayer uses one weapon slot. Up to two grappling systems, each consuming a weapon slot.
+Add up to two other engines. Allow one defense and one weapon per 150 Hit Dice and up to three sensors.
 
 ### Colony Ship (PL 7)
 

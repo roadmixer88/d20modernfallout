@@ -2,7 +2,7 @@
 
 Source: D20 Modern - Core Rulebook.pdf, physical pages 20–22 and printed pages 19–21.
 
-See [other basic classes](core-basic-class-features.md) for the Fast Hero and the remaining classes.
+[Basic classes and progression tables](guide-classes.md#find-a-class)
 
 ## How to read a basic class
 
@@ -10,21 +10,11 @@ Source: Core PDF page 20.
 
 ### Hit Die
 
-| Die type | Basic class |
-| --- | --- |
-| 1d6 | Smart, Dedicated, Charismatic |
-| 1d8 | Strong, Fast |
-| 1d10 | Tough |
-
-At each new level, add the class hit die roll and Constitution modifier to hit points, with a minimum gain of 1. At first character level, use the maximum face of the die in place of rolling. The printed example gives Smart Hero Brandon Cross 7 HP at first level from the 1d6 maximum of 6 plus Constitution modifier +1.
+[Hit Dice and starting HP](guide-characters.md#choose-a-class-and-calculate-starting-hp)
 
 ### Action Points and Class Skills
 
-The action point entry gives the gain per level. Each class also provides a class skill list and a skill point base. Add the Intelligence modifier, with a minimum of 1 before applying the first-level multiplier. At first character level, multiply the result by four.
-
-A class skill costs one skill point per rank and has a cap of total character level +3. A cross-class skill grants half a rank per skill point and has half the class skill cap. At first character level those caps are 4 and 2 respectively. See the multiclass rules for the interaction between current class and skills purchased through prior classes.
-
-**Printed discrepancy.** The general example on Core PDF page 20 describes a Dedicated Hero with a base of 7 skill points, Intelligence modifier +1, and therefore 8 points per level or 32 at first level. The Dedicated class entry on PDF page 29, printed page 28, explicitly gives a base of 5. The specific entry yields 6 points per level or 24 at first level for Intelligence modifier +1. The example’s cap of 4 ranks per class skill at first level is consistent with the general cap.
+Check [action points by class](guide-classes.md#action-points-by-class). For skill points, use the class base and [starting multiplier](guide-characters.md#spend-skill-points), then apply [multiclass costs and limits](core-skills-part-1.md#skill-basics-and-acquiring-ranks).
 
 ### Starting Feats
 
@@ -45,7 +35,7 @@ The Starting Feats entry lists the feats attained at 1st level in the class. The
 
 ### Class Features
 
-Basic classes award a talent at each odd class level and a bonus feat at each even class level. Talents are extraordinary abilities. Check each talent or feat’s prerequisites before selection. The class bonus feats are additional to general character-level feats.
+Talents are extraordinary abilities. For prerequisites, repeat choices and bonus feats, see [talents, feats and perks](guide-advancement.md#talents-feats-and-perks).
 
 ### Class and Character Level
 
@@ -59,7 +49,7 @@ Strong Heroes emphasize physical strength and power in melee or in activities th
 
 **Hit die.** 1d8 plus Constitution modifier, with 8 replacing the roll at first character level.
 
-**Action points.** Gain 5 + half total character level, rounded down, at first level and on each new Strong class level.
+**Action points.** [Basic class award](guide-classes.md#action-points-by-class).
 
 **Class skills.** Climb (Str), Craft (structural) (Int), Handle Animal (Cha), Jump (Str), Knowledge (current events, popular culture, streetwise, tactics) (Int), Profession (Wis), Read/Write Language (none), Repair (Int), Speak Language (none), and Swim (Str). Starting occupations can add class skills. Gain (3 + Intelligence modifier) × 4 skill points at first character level and 3 + Intelligence modifier on later Strong levels, subject to the general minimum.
 

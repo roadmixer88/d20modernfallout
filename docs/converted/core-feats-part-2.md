@@ -14,7 +14,7 @@ Gain +2 on Bluff and Disguise checks.
 
 Source: PDF page 83.
 
-Gain +1 dodge Defense against melee attacks. Dodge bonuses stack and are lost with the Dexterity bonus to Defense.
+Gain +1 Defense against melee attacks. Apply the [dodge bonus rules](#dodge).
 
 ## Dodge
 
@@ -270,7 +270,7 @@ Source: PDF page 87.
 
 **Prerequisites.** Dex 13, Dodge.
 
-Gain +4 dodge Defense against attacks of opportunity provoked by leaving a threatened square. Dodge bonuses stack and are lost with the Dexterity bonus to Defense.
+Gain +4 dodge Defense against attacks of opportunity provoked by leaving a threatened square. Apply the [dodge bonus rules](#dodge).
 
 ## Nimble
 

@@ -6,9 +6,9 @@ Source: *d20 Modern Core Rulebook*, PDF pages 43–56 (printed 42–55).
 
 Source: PDF pages 43–45, printed pages 42–44.
 
-A skill check is 1d20 + whole skill ranks + key ability modifier + miscellaneous modifiers. Keep half ranks on the character sheet, but they contribute only when two halves form a whole rank. Untrained checks omit ranks and still include relevant modifiers. A natural 20 or 1 gives no automatic outcome on a skill check. A check against a fixed DC must meet or exceed it. In an opposed check, higher result wins. Break ties using the higher key ability score, then roll again if the scores match.
+Spend skill points when you gain the level. Keep half ranks on the sheet. Two halves add one to your [skill check](guide-skills.md#resolve-a-skill-check).
 
-Skill points are spent at the level received. A point buys 1 rank in a class skill or ½ rank in a cross-class skill. The maximum is total character level + 3 for a class skill, and half that for a cross-class skill without rounding. Multiclass purchase costs follow the class in which the new level was gained. A skill belonging to any of the character’s classes uses the higher cap, regardless of its purchase cost. First-level caps are 4 and 2. At a higher level, award at least 1 skill point even with an Intelligence penalty. The GM can limit whether training is available.
+The class you advance sets the price. One point buys 1 rank in a class skill or ½ rank in a cross-class skill. The GM can limit training. If any of your classes lists the skill, the cap is character level + 3. Otherwise halve that cap without rounding. At first level the caps are 4 and 2.
 
 ### Table 2-1. Skill points per level
 
@@ -21,7 +21,9 @@ Skill points are spent at the level received. A point buys 1 rank in a class ski
 | Dedicated | (5 + Int modifier) × 4 | 5 + Int modifier |
 | Charismatic | (7 + Int modifier) × 4 | 7 + Int modifier |
 
-> **Character Skills (PDF 44).** Purchased ranks reflect training beyond everyday familiarity. Routine tasks often need no check, and ordinary DCs rarely exceed 10 or 15. Characters may perform many mundane tasks beyond the skills they invest in.
+Apply a minimum of 1 skill point per level before multiplying for the first character level. See [Dedicated Hero](guide-characters.md#spend-skill-points) for the discrepancy in Core.
+
+Routine tasks often need no check, even without training. Ordinary DCs rarely exceed 10 or 15.
 
 ### Table 2-2. Difficulty Class examples
 

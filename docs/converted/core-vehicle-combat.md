@@ -110,9 +110,7 @@ Drive DC 15 to use the 45-degree maneuver after moving at least half of the turn
 
 ### Jump
 
-Move straight for the turn number before attempting a gap. If remaining movement is insufficient, finish at the start of the next turn. Use the gap-width DC plus the speed-category modifier. Failure causes a collision with the gap or its far side. Treat depth 1–3 feet as a Medium-size object, 4–10 feet as Huge, and 11 or more feet as Colossal. The shallow far side may be avoidable as a hazard. Deep gaps may have walls too steep to leave. Water halves ground collision damage, but deep water or a soft bottom can immobilize the vehicle.
-
-Use the [gap widths and speed adjustments](guide-vehicles.md#jump-a-gap) for the Drive DC, including the 2277 ruling for an eight-foot jump.
+[Jump](guide-vehicles.md#jump-a-gap)
 
 ### Sideswipe
 
@@ -172,7 +170,7 @@ Choose damage dice by highest speed and the number of dice by smallest object or
 
 ### Damage to Vehicle Occupants
 
-Multiply vehicle collision damage by each occupant’s [cover share](guide-vehicles.md#fire-from-a-vehicle-or-target-an-occupant). Each occupant rolls Reflex DC 15 to halve their own damage.
+[Damage to Vehicle Occupants](guide-vehicles.md#fire-from-a-vehicle-or-target-an-occupant)
 
 ## Losing control and evasion
 
@@ -268,11 +266,11 @@ Source: PDF page 164.
 
 ### Targeting Occupants and Cover
 
-Attacks against a vehicle use its Defense adjusted by speed. Attacks against a specific occupant use that occupant’s Defense plus applicable speed and cover bonuses. Objects or other vehicles between attacker and target can provide cover even when firing from a vehicle.
+[Targeting Occupants and Cover](guide-vehicles.md#fire-from-a-vehicle-or-target-an-occupant)
 
 ### Damaging Vehicles and Repairing Damage
 
-Subtract hardness from damage. A vehicle at 0 HP is disabled and ceases functioning. If moving, it loses a speed category each round until stopped and can attempt only the simple 45-degree turn. Destruction occurs when the vehicle has lost twice its full normal HP, equivalent to current HP at negative maximum. A destroyed vehicle cannot be repaired. Treat vehicles as objects against energy attacks. A disabling hit dealing at least half maximum HP triggers an explosion after 1d6 rounds, dealing 10d6 inside (Reflex DC 20 half) and half that damage within 30 feet outside (Reflex DC 15 half). For a repairable vehicle, choose [hourly repairs or paid service](guide-vehicles.md#disable-and-repair-a-vehicle).
+[Damaging Vehicles and Repairing Damage](guide-vehicles.md#disable-and-repair-a-vehicle)
 
 ### Taking out the Tires
 
@@ -284,4 +282,4 @@ Typical windows have hardness 3 and 2 HP. Damage counts toward vehicle HP. Speed
 
 ## Source notes
 
-Core leaves the stationary check modifier unspecified. The [2277 jump ruling](guide-vehicles.md#jump-a-gap) resolves the overlapping distance bands.
+[Source notes](guide-vehicles.md#run-a-round-of-pursuit)

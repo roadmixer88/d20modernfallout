@@ -14,7 +14,7 @@ Base attack bonus +2, Treat Injury 6 ranks, Spot 6 ranks, and Surgery.
 
 ### Class Information
 
-Hit die 1d8 plus Constitution modifier per level. At each new class level gain 6 + half total character level (rounded down) action points and 5 + Intelligence modifier skill points.
+Hit die 1d8 plus Constitution modifier per level. Gain 5 + Intelligence modifier skill points.
 
 ### Class Skills
 
@@ -71,7 +71,7 @@ Base attack bonus +2, Investigate 6 ranks, Listen 6 ranks, and Sense Motive 6 ra
 
 ### Class Information
 
-Hit die 1d6 plus Constitution modifier per level. At each new class level gain 6 + half total character level (rounded down) action points and 5 + Intelligence modifier skill points.
+Hit die 1d6 plus Constitution modifier per level. Gain 5 + Intelligence modifier skill points.
 
 ### Class Skills
 

@@ -4,11 +4,7 @@ Source: *d20 Modern Core Rulebook*, PDF pages 77–83.
 
 ## Feats and prerequisites
 
-Source: PDF pages 77–78.
-
-A feat adds or improves a capability and has no ranks. Choose two feats at character creation, then one at character levels 3, 6, 9, 12, 15 and 18. Multiclass characters count total character level. Occupations and class bonus lists can grant extra feats. Numerical prerequisites are minimum values. A character can choose a feat at the same level they meet its prerequisites and loses use of a feat while any prerequisite is missing.
-
-Descriptions list prerequisites, benefits, normal rules and special provisions where relevant.
+[Choosing feats and checking prerequisites](guide-feats.md#choose-an-option)
 
 ## Acrobatic through Aircraft Operation
 
@@ -178,19 +174,19 @@ Use archaic weapons such as swords, bows and axes without the usual −4 nonprof
 
 Source: PDF pages 80–81.
 
-Requires light and medium armor proficiency. Use the full equipment bonus of heavy armor. A nonproficient wearer uses only the nonproficient equipment bonus and takes the armor penalty on Balance, Climb, Escape Artist, Hide, Jump, Move Silently and Tumble checks.
+Requires Light and Medium. Gain [proficiency](guide-feats.md#armor-proficiency) with heavy armor.
 
 ### Armor Proficiency (light)
 
 Source: PDF page 81.
 
-Use the full equipment bonus of light armor. A nonproficient wearer uses only the nonproficient equipment bonus and takes the armor penalty on Balance, Climb, Escape Artist, Hide, Jump, Move Silently and Tumble checks.
+Gain [proficiency](guide-feats.md#armor-proficiency) with light armor. This unlocks Medium.
 
 ### Armor Proficiency (medium)
 
 Source: PDF page 81.
 
-Requires light armor proficiency. Use the full equipment bonus of medium armor. A nonproficient wearer uses only the nonproficient equipment bonus and takes the armor penalty on Balance, Climb, Escape Artist, Hide, Jump, Move Silently and Tumble checks.
+Requires Light. Gain [proficiency](guide-feats.md#armor-proficiency) with medium armor.
 
 ### Athletic
 

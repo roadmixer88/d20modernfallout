@@ -1,5 +1,7 @@
 # Armor, protection and upgrades
 
+Choose a suit by its [protection](#pick-protection-for-the-threat), then check how it affects your Defense and movement. Compare [Core](../rules-pilot.md#table-4-9-armor) and [historical armor](past-armor.md) by purchase DC, [Fallout suits](fallout-player-equipment.md#table-5-17--light-armor) by local price and [Apocalypse gear](apocalypse-player-equipment-travel.md#table-2-13--armor) by Trade Units. For advanced designs, check [Future Tech armor and shields](#future-tech-armor-and-shields) and [gadget compatibility](future-player-gear-gadgets.md#universal-armor-gadgets) before [buying](guide-trade.md).
+
 ## Calculate Defense in armor
 
 1. **Check proficiency.** Light has no prerequisite. Medium requires light. Heavy requires light and medium. Future’s Powered proficiency also requires light and medium and is a separate category. Use the suit’s full equipment bonus when proficient and its nonproficient bonus otherwise.
@@ -30,7 +32,7 @@ Source: *d20 Apocalypse*, PDF pp. 24–39, Table 2-13 and suit entries. *Fallout
 
 All four [Fallout powered suits](fallout-player-equipment.md#table-5-19--powered-armor) are PL 6 in 2277. Compare the tradeoffs in Table 5-19. Hardened Power Armor gives the best DR but the slowest movement. Advanced Power Armor Mk II gives the highest Defense. Check the nonproficiency penalties before equipping either.
 
-**Which version applies?** The Fallout description calls the third suit Power Armor Mk II. Use **Advanced Power Armor** for the 20,000 model and **Advanced Power Armor Mk II** for the 25,000 model. Despite the description of indefinite filtration, use the table’s +5 Fortitude against airborne pathogens and radiation only with the matching helmet. This gives no immunity. Future’s [Space Combat Suit and Boost Armor](future-player-gear-pl7-8.md) use their own statistics.
+**Which version applies?** The Fallout description calls the third suit Power Armor Mk II. Use **Advanced Power Armor** for the 20,000 model and **Advanced Power Armor Mk II** for the 25,000 model. Despite the description of indefinite filtration, use the table’s +5 Fortitude against airborne pathogens and radiation only with the matching helmet. This gives no immunity. Future’s [Space Combat Suit](future-player-gear-pl7-8.md#space-combat-suit) and [Boost Armor](future-player-gear-pl7-8.md#boost-armor) use their own statistics.
 
 Source: *Fallout d20 Rules*, PDF pp. 73–75. *D20 Future*, PDF pp. 73–80. FALLOUT-17 and FUTURE-43.
 
@@ -59,6 +61,59 @@ Source: *Fallout d20 Rules*, PDF pp. 72, 75–77. FALLOUT-16.
 - **Scribe level 2.** Choose one [Modify Item upgrade](fallout-player-perks-classes.md#scribe-modify-item). Use its work time, Craft DC and fraction of unmodified value. The GM chooses the Craft specialty. Apply benefits and drawbacks on success. Only one such upgrade can be active on an item.
 - **Future gadgets.** Integrated Weapon requires buying the weapon separately. In 2277 there is no extra integration surcharge. Ultralight Composition improves the armor penalty by 1 and speed limit by 5 ft. up to normal speed. Future gives no weight figure. The campaign reduces only the armor’s own weight by 25%. Use the higher PL of host and upgrades for [workshop access](../fallout-ruleset.md#equipment-modifications-and-gadget-services).
 
-**Compare stock.** [Core armor](../rules-pilot.md#table-4-9-armor) and [historical armor](past-armor.md) use purchase DCs. [Fallout suits](fallout-player-equipment.md#table-5-17--light-armor) use local prices. [Apocalypse gear](apocalypse-player-equipment-travel.md#table-2-13--armor) uses TU. [Future gadgets](future-player-gear-gadgets.md#universal-armor-gadgets) and [Future Tech shields and armor](future-tech-armor.md) depend on the market and era. Use the [trade procedure](guide-trade.md) for the chosen economy.
-
 Source: *Fallout d20 Rules*, PDF pp. 25–26, 75. *D20 Future*, PDF pp. 59–64. *d20 Past*, PDF p. 28. *d20 Future Tech*, PDF p. 16. FALLOUT-27, FUTURE-29 and FUTURE-30.
+
+## Future Tech armor and shields
+
+### Table 1-5: Progress Level 6 Armor
+
+Source: *d20 Future Tech*, PDF page 16, printed page 15.
+
+| Armor | Group | Type | Equipment bonus | Nonproficient bonus | Max Dex bonus | Armor penalty | Speed (30 ft./20 ft.) | Weight (lb.) | Purchase DC | Restriction | Footnote |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Stun shield | — | Shield | +2 | +1 | — | -2 | 30 ft./20 ft. | 15 | 9 | Res (+2) | — |
+
+**Stun shield.** An unarmed melee attacker who strikes the shield must pass a DC 13 Fortitude save or be stunned for 1d4 rounds.
+
+### Table 1-11: Progress Level 7 Armor
+
+Source: *d20 Future Tech*, PDF page 22, printed page 21.
+
+| Armor | Group | Type | Equipment bonus | Nonproficient bonus | Max Dex bonus | Armor penalty | Speed (30 ft./20 ft.) | Weight (lb.) | Purchase DC | Restriction | Footnote |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| PAT Series | General Armor | Tactical | +7 | +4 | +0 | -4 | 15 ft. | 65 | 19 | Mil (+3) | 1 |
+| Grav shield | General Armor | Concealable | — | — | — | — | 30 ft. | 15 | 22 | Res (+2) | — |
+| Telekinetic shield | Psitech Armor | Special | +2 | +2 | +6 | — | 30 ft. | 4 | 21 | — | 1 |
+
+**PAT Series 1.** Gain +2 Strength and a +1 equipment bonus on attacks and Computer Use checks. The suit includes a modem, digital camera and portable satellite telephone.
+
+**Grav shield.** Gain DR 5/—.
+
+**Telekinetic shield.** Activate this wrist disc as a free action for +2 deflection to Defense against ballistic weapons and physical melee attacks. The table lists an equipment bonus, while the description calls it deflection.
+
+Source: *d20 Future Tech*, PDF pp. 22–23, including Gravity Age Psitech (footnote 1).
+
+### Table 1-15: Progress Level 8 Armor
+
+Source: *d20 Future Tech*, PDF page 24, printed page 23.
+
+| Armor | Group | Type | Equipment bonus | Nonproficient bonus | Max Dex bonus | Armor penalty | Speed (30 ft./20 ft.) | Weight (lb.) | Purchase DC | Restriction | Footnote |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Tactical assault | — | Tactical | +9 | +4 | +1 | -6 | 30 ft. | 55 | 25 | Mil (+3) | — |
+
+**Tactical assault armor.** Gain +4 Strength, +10 feet base land speed, a +1 equipment bonus on attack rolls and a +2 equipment bonus on Survival and Computer Use checks. The armor includes a hologram recorder, modem and portable satellite telephone.
+
+### Table 1-18: Progress Level 9 Armor
+
+Source: *d20 Future Tech*, PDF page 27, printed page 26.
+
+| Armor | Group | Type | Equipment bonus | Nonproficient bonus | Max Dex bonus | Armor penalty | Speed (30 ft./20 ft.) | Weight (lb.) | Purchase DC | Restriction | Footnote |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Psychoactive armor | Psitech Armor | Concealable | +8 | +6 | +6 | -1 | 30 ft./20 ft. | 5 | 20 | — | 1 |
+| Blackhole singularity shield | Shield | Concealable | +2 | +6 | +6 | -0 | 30 ft./20 ft. | 15 | 26 | Res (+2) | — |
+
+**Psychoactive armor.** Handle the spheres for 3 rounds to attune them. When attacked, gain +8 dodge to Defense. The table lists +8 as equipment and points to the PL 9 Psitech description for the effect.
+
+**Blackhole singularity shield.** Prime the shield as a move action. Until your next turn, you can negate damage from an incoming weapon by winning an opposed attack roll. Recharge for 10 rounds after use. The shield’s nonproficient bonus (+6) exceeds its equipment bonus (+2) in Table 1-18.
+
+Source: *d20 Future Tech*, PDF pp. 27–29.

@@ -2,7 +2,7 @@
 
 Source: *d20 Modern Core Rulebook*, PDF pages 139–148 (printed 138–147).
 
-See [Actions in combat](core-combat-actions.md) for the actions available on your turn.
+To leave a threatened square, compare a normal move with a withdrawal. To cover the most ground in a straight line, check the running limits below.
 
 ## Two-weapon fighting and movement
 
@@ -10,7 +10,7 @@ Source: PDF page 139.
 
 ### Attacking with Two Weapons
 
-The second weapon grants an extra attack. For a double weapon, treat the extra attack as coming from a light off-hand weapon. Light weapons reduce both ordinary penalties by 2. Two-Weapon Fighting reduces the ordinary primary penalty by 2 and off-hand penalty by 6. The [combined penalty table](guide-combat.md#two-weapon-attacks) already includes these reductions.
+[Attacking with Two Weapons](guide-combat.md#two-weapon-attacks)
 
 ### Run
 
@@ -68,7 +68,7 @@ Apply all conditions that can coexist. If they cannot coexist, use the most seve
 | Nauseated | One move action per turn. No attacks or tasks needing attention or concentration. |
 | Panicked | Flee as fast as possible or cower if escape is impossible. Defend normally but cannot attack. |
 | Paralyzed | Fall and cannot move. Effective Strength and Dexterity equal 0. Count as helpless. |
-| Pinned | Immobile but not helpless in a grapple. −4 Defense against melee and lose Dexterity Defense bonus. Consult Table 5-4 for effective Dexterity. |
+| Pinned | Immobile but not helpless in a grapple. −4 Defense against melee and lose Dexterity Defense bonus. See [pinned defenders](guide-combat.md#pinned-and-helpless-defenders) for the ranged exceptions. |
 | Prone | −4 melee attacks and unable to use bows or thrown ranged weapons. +4 Defense against ranged and −4 against melee. |
 | Shaken | −2 attack rolls, saves and skill checks. |
 | Stable | No longer dying, but still unconscious. |
@@ -93,11 +93,13 @@ A normally lethal melee weapon can deal nonlethal damage at −4 on the attack. 
 
 ### Disabled at 0 Hit Points
 
-Take either a single move or single attack action, without full-round actions. A nonstrenuous move costs no HP. An attack or any other strenuous action the GM identifies costs 1 HP after completion. Healing above 0 HP restores normal activity. A recovering character can remain disabled below 0 HP.
+Take either a single move or single attack action, without full-round actions. The Disabled sidebar implies a cost for any action. Under the detailed rule, a nonstrenuous move costs no HP. An attack or any other strenuous action the GM identifies costs 1 HP after completion. Healing above 0 HP restores normal activity. A recovering character can remain disabled below 0 HP.
 
 ### Dying and Dead
 
-A dying character immediately becomes unconscious, may not act and loses 1 HP per round until death or stabilization. Death occurs at −10 HP or Constitution 0.
+A dying character falls unconscious and cannot act. Resolve [stabilization](guide-health.md#field-treatment-and-healing) each round. Core’s introduction describes a hero out of HP as dying. Use the detailed thresholds above in 2277. At exactly 0 HP the hero is disabled.
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 10 and 142.
 
 ## Recovery and movement speed
 
@@ -105,25 +107,15 @@ Source: PDF page 143.
 
 ### Stable Characters and Recovery
 
-Each round an unaided dying character rolls Fortitude DC 20. Failure costs 1 HP and another save next turn. Success stabilizes, stops this loss, and leaves the character unconscious. One hour later an unattended stable character makes Fortitude DC 20 to wake and become disabled at the existing negative HP total. Failure leaves them unconscious. An unaided conscious stable character below 0 HP makes Fortitude DC 20 daily to start natural healing. Failure costs 1 HP. Once natural recovery starts, this extra risk ends. Treat Injury DC 15 stabilizes. A tended character attempts Fortitude DC 20 to wake one hour after stabilization and repeats hourly until conscious. The tended character can heal naturally while unconscious and returns to normal activity at 1 HP.
+One hour after stabilization, an unattended stable character makes Fortitude DC 20 to wake and become disabled at the existing negative HP total. Failure leaves them unconscious. An unaided conscious stable character below 0 HP makes Fortitude DC 20 daily to start natural healing. Failure costs 1 HP. Once natural recovery starts, this extra risk ends. A tended character attempts Fortitude DC 20 to wake one hour after stabilization and repeats hourly until conscious. The tended character can heal naturally while unconscious and returns to normal activity at 1 HP.
 
 ### Healing and Natural Healing
 
-Healing from rest, treatment, or campaign-dependent magic cannot raise HP above the normal total. Eight hours of sleep restores HP equal to character level and one ability point. Complete 24-hour bed rest restores twice character level in HP and two ability points. The printed 5th-level bed-rest example says 7 HP, conflicting with its stated twice-level rule.
+[Healing and Natural Healing](guide-health.md#field-treatment-and-healing)
 
 ### Temporary Hit Points and Constitution Increases
 
 Record your prior HP when gaining temporary HP. On expiration, reduce current HP to that prior number only if the current number is higher. Lost temporary HP cannot be restored by healing. Constitution increases instead raise normal healable HP, and your full normal HP falls accordingly when the increase ends.
-
-**Standard Scale**
-
-| scale | meaning |
-| --- | --- |
-| One inch or one square | 5 feet |
-| Next to or adjacent | 1 inch / 5 feet, or adjacent square |
-| 30 mm figure | Human-sized creature |
-| Human-sized creature space | One five-foot square |
-| One round | 6 seconds |
 
 ## Moving through occupied squares
 
@@ -135,17 +127,27 @@ Human base speed is 30 feet before armor or encumbrance. Move up to speed per mo
 
 ### Using a Grid
 
+**Standard Scale**
+
+| scale | meaning |
+| --- | --- |
+| One inch or one square | 5 feet |
+| Next to or adjacent | 1 inch / 5 feet, or adjacent square |
+| 30 mm figure | Human-sized creature |
+| Human-sized creature space | One five-foot square |
+| One round | 6 seconds |
+
 Move orthogonally or diagonally to neighboring squares. Alternate 5 and 10 feet of cost on diagonals, also when calculating range. Two diagonals count as 15 feet. A charge needs the most direct unobstructed path, even if the path does not align with the grid.
 
 ### Moving on the Grid
 
-Russell can charge along an unobstructed path at an angle to the grid. Moondog must go around an obstacle. The equal number of squares does not make his path a valid charge.
+**Example.** Russell and Moondog are the same number of squares from an opponent. Russell can charge diagonally across open ground. Moondog would have to detour around an obstacle, so he cannot charge.
 
 ## Flanking and combat modifiers
 
-Source: PDF page 145.
-
 ### Flanking
+
+Source: *d20 Modern Core Rulebook*, PDF p. 145. *Fallout d20 Rules*, PDF p. 91.
 
 A threatening ally directly opposite the attacker gives +2 to melee attack rolls against the intervening defender. Ranged attacks get no flanking bonus. Creatures smaller than Small or larger than Medium-size follow additional space and reach rules on printed page 225.
 
@@ -196,7 +198,7 @@ A game action against a helpless target using a full round. It automatically hit
 
 ### Combat Situations
 
-Brandon may attack one exposed mercenary normally. A second has half cover (+4 Defense) from a wall. Brandon takes −4 when firing into either shown melee, and Yoriko gives half cover to the nearer mercenary. Moondog and Russell get +2 melee for flanking. Yoriko would provoke from an adjacent mercenary if she made a ranged attack.
+Brandon may attack one exposed mercenary normally. A second has half cover (+4 Defense) from a wall. Brandon takes −4 when firing into either melee, and Yoriko gives half cover to the nearer mercenary. Moondog and Russell get +2 melee for flanking. Yoriko would provoke from an adjacent mercenary if she made a ranged attack.
 
 ## Knockouts and initiative options
 
@@ -216,4 +218,4 @@ Declare an attack or move action and its trigger. Readying itself does not provo
 
 ## Source differences
 
-Table 5-3 gives Two-Weapon Fighting different reductions for primary and off-hand penalties. Use the dedicated table once, without applying the general feat reduction again. The Disabled sidebar implies damage after any action, while the detailed rule limits this to strenuous actions. The complete-bed-rest example conflicts with the stated twice-level rule. Use twice the character’s level. The pinned entry in Table 5-4 requires effective Dexterity 0 when computing Defense.
+[Two-weapon penalties](guide-combat.md#two-weapon-attacks)

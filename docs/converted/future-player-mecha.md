@@ -94,7 +94,7 @@ Craft (mechanical) DC 20. Installation per slot: Large 10 minutes, Huge 30 minut
 
 ### Build a mecha flight system
 
-60 hours plus Craft (mechanical) DC 30 and Wealth against component purchase DC. Without mechanical toolkit take −4 on the skill check.
+Allow 60 hours. Make a DC 30 Craft (mechanical) check and a Wealth check against the component’s purchase DC. Without a mechanical toolkit, take −4 on the skill check.
 
 ### Afterburner System
 
@@ -124,31 +124,45 @@ The operator cockpit is included in base price and occupies two slots. On a Larg
 
 ### Using and building mecha sensors
 
-Passive sensing continuously surveys surroundings in all directions. An active scan needs a move action and Computer Use DC 15 and gives specified details for one nonliving target. Build a sensor system in 60 hours with Craft (electronic) DC 30 and Wealth against component DC. A character without the appropriate toolkit takes −4. Craft (electrical) in *d20 Future* corresponds here to Core Craft (electronic).
+Passive sensors monitor all directions continuously. For a one-round active scan of one nonliving target, spend a move action and make a DC 15 Computer Use check. Each Class I–VI sensor occupies one slot and provides an equipment bonus to both Navigate and Spot. Each higher class reveals all the information from the previous class, plus the details listed below.
+
+Building a sensor takes 60 hours, a DC 30 Craft (electronic) check and a Wealth check against the component’s purchase DC. Without an appropriate toolkit, take −4 on the skill check. Future calls this specialty Craft (electrical).
 
 ### Class I Sensor System
 
-PL 6. Slots 1. Purchase DC 18. Navigate and Spot +2 equipment. Radius 1 mile(s). Passive sensing is persistent. Active scan reveals size, locomotion, and current direction or trajectory for one round. Unrestricted.
+PL 6 · Purchase DC 18 · Unrestricted · +2 Navigate and Spot · 1-mile radius.
+
+Identify size, means of locomotion and current direction or trajectory.
 
 ### Class II Sensor System
 
-PL 6. Slots 1. Purchase DC 21. Navigate and Spot +2 equipment. Radius 1 mile(s). Passive sensing is persistent. Active scan reveals size, locomotion, and current direction or trajectory, occupants, structure and armor, and functioning or disabled weapons for one round. Unrestricted.
+PL 6 · Purchase DC 21 · Unrestricted · +2 Navigate and Spot · 1-mile radius.
+
+Also identify occupants, structure, armor and which weapons work or are disabled.
 
 ### Class III Sensor System
 
-PL 6. Slots 1. Purchase DC 25. Navigate and Spot +2 equipment. Darkvision 90 feet. Radius 1 mile(s). Passive sensing is persistent. Active scan reveals size, locomotion, and current direction or trajectory, occupants, structure and armor, and functioning or disabled weapons for one round. Licensed (+1).
+PL 6 · Purchase DC 25 · Licensed (+1) · +2 Navigate and Spot · 1-mile radius · Darkvision 90 feet.
+
+Same scan as Class II, with darkvision available to the operator.
 
 ### Class IV Sensor System
 
-PL 7. Slots 1. Purchase DC 27. Navigate and Spot +4 equipment. Darkvision 120 feet. Radius 10 mile(s). Passive sensing is persistent. Active scan reveals size, locomotion, and current direction or trajectory, occupants, structure and armor, and functioning or disabled weapons, damage taken for one round. Licensed (+1).
+PL 7 · Purchase DC 27 · Licensed (+1) · +4 Navigate and Spot · 10-mile radius · Darkvision 120 feet.
+
+Also measure damage taken.
 
 ### Class V Sensor System
 
-PL 7. Slots 1. Purchase DC 30. Navigate and Spot +6 equipment. Darkvision 180 feet. Radius 10 mile(s). Passive sensing is persistent. Active scan reveals size, locomotion, and current direction or trajectory, occupants, structure and armor, functional and disabled weapons, defenses and sensors, and damage taken for one round. Licensed (+1).
+PL 7 · Purchase DC 30 · Licensed (+1) · +6 Navigate and Spot · 10-mile radius · Darkvision 180 feet.
+
+Also check which defenses and sensors work or are disabled.
 
 ### Class VI Sensor System
 
-PL 8. Slots 1. Purchase DC 32. Navigate and Spot +8 equipment. Darkvision 180 feet. Radius 100 mile(s). Passive sensing is persistent. Active scan reveals size, locomotion, and current direction or trajectory, occupants, structure and armor, functional and disabled weapons, defenses and sensors, damage taken and remaining hit points for one round. Licensed (+1).
+PL 8 · Purchase DC 32 · Licensed (+1) · +8 Navigate and Spot · 100-mile radius · Darkvision 180 feet.
+
+Also determine remaining hit points.
 
 ### Enigma Sensor Suite
 
@@ -162,7 +176,7 @@ PL 6. Slots 1 helmet or visor. Purchase DC See description. Move action to activ
 
 ### Build a mecha defense system
 
-60 hours plus Craft (mechanical) DC 30 and Wealth against component purchase DC. Without mechanical toolkit take −4 on the skill check.
+Use the same time, checks and toolkit requirements as for a [flight system](#build-a-mecha-flight-system).
 
 ### Bulwark Tactical Shield
 

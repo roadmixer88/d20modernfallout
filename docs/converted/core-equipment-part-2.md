@@ -4,9 +4,9 @@ Source: *d20 Modern Core Rulebook*, physical PDF pages 96–101 (printed pages 9
 
 ## Concealment
 
-Source: PDF page 96, printed page 95.
+Source: PDF pages 95–96.
 
-Concealing an object can use Sleight of Hand untrained, but the untrained character must take 10.
+Use Sleight of Hand to conceal an object. If untrained, you must take 10. Drawing a concealed weapon usually takes an attack action.
 
 ### Table 4-3. Concealing weapons and objects
 
@@ -94,10 +94,10 @@ A Medium-size or smaller weapon is usable one- or two-handed in general. A Large
 ² Special damage. Consult the weapon description.  
 ³ Consult the weapon description for special rules.
 
-Handguns and longarms use Personal Firearms Proficiency. Each heavy category uses the appropriate Exotic Firearms Proficiency. Other weapons give the feat type in parentheses. Later item descriptions cover the special damage or rules marked by footnotes 2 and 3.
+Handguns and longarms use Personal Firearms Proficiency. Each heavy category uses the appropriate Exotic Firearms Proficiency. Other weapons give the feat type in parentheses. Follow the [weapon descriptions](core-equipment-part-3.md#ranged-weapons) for special damage and exceptions.
 
 ## Weapon-specific rules
 
-Source: PDF pages 98–101, printed pages 97–100.
+Source: PDF pages 98–104.
 
-The Beretta 93R, HK MP5 and HK MP5K use three ammunition units instead of five on the game’s Burst Fire attack when the feat applies. Without the feat, use a normal attack and still consume three. With its alternate listed magazine, the HK MP5K becomes Large and has a capacity of 30. It does not gain the MP5 mastercraft bonus. The HK PSG1 comes with a standard scope. The game lists the MAC Ingram M10 as accepting a suppressor. The TEC-9 rate column reads “S or A.” The description treats these as mutually exclusive game states and uses Repair DC 15 to change the default S state permanently to A. The Benelli M1 has prose on PDF page 101 but no row in Table 4-4. The Beretta M3P table lists S while the prose mentions single shots as well. The table retains the printed S.
+The Beretta 93R, HK MP5, HK MP5K, M16A2 and Steyr AUG use three ammunition units instead of five on the game’s Burst Fire attack when the feat applies. Without the feat, use a normal attack and still consume three. With its alternate listed magazine, the HK MP5K becomes Large and has a capacity of 30. It does not gain the MP5 mastercraft bonus. The HK PSG1 comes with a standard scope. The game lists the MAC Ingram M10 as accepting a suppressor. The TEC-9 rate column reads “S or A.” The description treats these as mutually exclusive game states and uses Repair DC 15 to change the default S state permanently to A. The Benelli M1 has prose on PDF page 101 but no row in Table 4-4. The Beretta M3P table lists S while the prose mentions single shots as well. The table retains the printed S.

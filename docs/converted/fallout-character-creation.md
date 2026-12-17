@@ -56,18 +56,20 @@ Source: *Fallout d20 Rules*, PDF pp. 13–14. [Campaign starting equipment](../d
 
 Choose one background for a Human character. Check its starting benefits and restrictions before spending skill points or selecting feats.
 
-| Background | Starting benefits | Notable skill or feat rules |
+| Background | Starting benefit | Gear and restrictions |
 | --- | --- | --- |
-| Paramilitary | Personal Firearms Proficiency. Fatigues, armor, knife, sidearm, longarm, three reloads per weapon, water and food for a week. | Knowledge (arcane lore) barred, Pilot and Ride initially barred. The standard five vehicle/Wealth feat exclusions apply. |
-| Wastelander | 3 ranks in Survival. Clothes, knife, one conventional firearm with two reloads, water and food. | Computer Use, Drive, Arcane Lore, Pilot and Swim initially barred. Arcane Lore remains barred. The standard five feat exclusions apply. Emergency Services occupation excluded. |
-| Vault Dweller | 3 ranks in Computer Use. Vault suit, Pipboy, ranged weapon with three reloads, two flares, two stimpaks, water and food. | Several Survival-adjacent and vehicle skills are initially barred. Arcane Lore remains barred. The specific feat list includes Windfall among choices that can be learned later. |
-| Reaver | 3 ranks in one Intelligence skill. Clothes with electronics, two stimpaks, water, food and one weapon. | Handle Animal is always cross-class. Animal Affinity gives half its usual bonus. Weapon is 45% likely to be energy, then 75% pistol or 25% rifle. Energy option gives two reloads and the conventional option gives three. |
-| Beastlord | 3 ranks in Handle Animal and the animal companion option. Clothing, water or milk, food and a weapon. | Technology-related skills are always cross-class. Animal Affinity has twice its usual bonus. Only Religious and Rural occupations allowed. A weapon has a 40% chance of being a firearm with two reloads. |
+| [Paramilitary](#paramilitary) | Personal Firearms Proficiency | Faction issue with a sidearm and a longarm. |
+| [Wastelander](#wastelander) | 3 Survival ranks | Choose a local firearm. |
+| [Vault Dweller](#vault-dweller) | 3 Computer Use ranks | Vault stock. Windfall can be learned later. |
+| [Reaver](#reaver) | 3 ranks in one Intelligence skill | Handle Animal is always cross-class. Animal Affinity gives half its usual bonus. |
+| [Beastlord](#beastlord) | 3 Handle Animal ranks and an optional animal companion | Technology skills are always cross-class. Animal Affinity gives twice its usual bonus. |
 | Tribal | 3 ranks in Survival in place of Handle Animal, and the character knows the lands around their home well enough to avoid getting lost there. Start with clothing, a skin of water or milk, and a week of scavenged food. | No animal companion. If eligible local stock is available, roll a 40% chance to choose a stocked conventional revolver, Pipe Rifle, Medium Bolt-Action Hunting Rifle, Winchester 94, or conventional shotgun with two spare reloads. Otherwise choose a club, spear, or hand axe. |
 
-Beastlords may teach three tricks or tasks per companion Intelligence point. The total companion Hit Dice cannot exceed twice the character's level. Companions can be dismissed to obtain others and must be treated as companions. See [starting restrictions by origin](#complete-starting-restrictions-by-origin) for individual options. The four vehicle feat exclusions referred to above are Aircraft Operation, Drive-By Attack, Surface Vehicle Operation and Vehicle Expert. Windfall is the fifth and is permanently barred where the specific text says so.
+Beastlords may teach three tricks or tasks per companion Intelligence point. The total companion Hit Dice cannot exceed twice the character's level. Companions can be dismissed to obtain others and must be treated as companions. See [starting restrictions by origin](#complete-starting-restrictions-by-origin) for individual options.
 
 ## Complete starting restrictions by origin
+
+**Vehicle feats** below means Aircraft Operation, Drive-By Attack, Surface Vehicle Operation and Vehicle Expert. Windfall is permanently barred only where specified.
 
 ### Deathclaw
 
@@ -89,7 +91,7 @@ Beastlords may teach three tricks or tasks per companion Intelligence point. The
 
 **Initially barred skills.** Drive, Pilot.
 
-**Initially barred feats.** Aircraft Operation, Drive By Attack, Surface Vehicle Operation, Vehicle Expert, Windfall.
+**Initially barred feats.** Vehicle feats and Windfall.
 
 **Explicit lasting feat exclusions.** Windfall.
 
@@ -97,11 +99,11 @@ Beastlords may teach three tricks or tasks per companion Intelligence point. The
 
 ### Paramilitary
 
-**Fallout campaign issue.** Start with Leather Armor. Choose a stocked Browning High Power, conventional revolver, or Colt 6520. Roll for the longarm category and choose from the eligible weapons the faction stocks: 70% Medium Bolt-Action Hunting Rifle, M1 Garand, or conventional pump shotgun; 30% Thompson M1928 or AK112 as a selected PL 5 option. The package grants Personal Firearms Proficiency, fatigues, a utility knife, three spare reloads per weapon, a canteen, and one week of food.
+**Fallout campaign issue.** Start with Leather Armor. Choose a stocked Browning High Power, conventional revolver, or Colt 6520. Roll for the longarm category and choose from the eligible weapons the faction stocks: 70% Medium Bolt-Action Hunting Rifle, M1 Garand, or conventional pump shotgun; 30% Thompson M1928 or AK112 as a selected PL 5 option. The package includes fatigues, a utility knife, three spare reloads per weapon, a canteen, and one week of food.
 
 **Initially barred skills.** Knowledge (arcane lore), Pilot, Ride.
 
-**Initially barred feats.** Aircraft Operation, Drive By Attack, Surface Vehicle Operation, Vehicle Expert, Windfall.
+**Initially barred feats.** Vehicle feats and Windfall.
 
 **Explicit lasting skill exclusions.** Knowledge (arcane lore).
 
@@ -111,11 +113,11 @@ Beastlords may teach three tricks or tasks per companion Intelligence point. The
 
 ### Wastelander
 
-**Fallout campaign equipment.** Choose one eligible firearm from local stock without an issue roll: Browning High Power, conventional revolver, Pipe Rifle, Medium Bolt-Action Hunting Rifle, Winchester 94, conventional pump shotgun, or sawed-off shotgun. The Colt 6520 is a selected PL 5 option where stocked. The package includes two spare reloads for the chosen firearm.
+**Fallout campaign equipment.** Choose one eligible firearm from local stock without an issue roll: Browning High Power, conventional revolver, Pipe Rifle, Medium Bolt-Action Hunting Rifle, Winchester 94, conventional pump shotgun, or sawed-off shotgun. The Colt 6520 is a selected PL 5 option where stocked. Take two spare reloads, clothes, a knife, water and food.
 
 **Initially barred skills.** Computer Use, Drive, Knowledge (arcane lore), Pilot, Swim.
 
-**Initially barred feats.** Aircraft Operation, Drive By Attack, Surface Vehicle Operation, Vehicle Expert, Windfall.
+**Initially barred feats.** Vehicle feats and Windfall.
 
 **Explicit lasting skill exclusions.** Knowledge (arcane lore).
 
@@ -125,11 +127,11 @@ Beastlords may teach three tricks or tasks per companion Intelligence point. The
 
 ### Vault Dweller
 
-**Fallout campaign issue.** Choose one eligible nonautomatic firearm directly from vault stock: Browning High Power, conventional revolver, Medium Bolt-Action Hunting Rifle, M1 Garand, or conventional pump shotgun. The Colt 6520 is a selected PL 5 option where stocked. The chosen weapon comes with three spare reloads. The issued Pip-Boy is a PL 6 vault-stock exception.
+**Fallout campaign issue.** Choose one eligible nonautomatic firearm directly from vault stock: Browning High Power, conventional revolver, Medium Bolt-Action Hunting Rifle, M1 Garand, or conventional pump shotgun. The Colt 6520 is a selected PL 5 option where stocked. The chosen weapon comes with three spare reloads. Take a vault suit, two flares, two stimpaks, water, food and a Pip-Boy. The Pip-Boy is a PL 6 vault-stock exception.
 
 **Initially barred skills.** Demolitions, Drive, Handle Animal, Knowledge (arcane lore), Knowledge (current events), Knowledge (streetwise), Pilot, Ride, Swim.
 
-**Initially barred feats.** Aircraft Operation, Animal Affinity, Archaic Weapons Proficiency, Drive By Attack, Renown, Surface Vehicle Operation, Track, Vehicle Expert, Windfall.
+**Initially barred feats.** Vehicle feats, Animal Affinity, Archaic Weapons Proficiency, Renown, Track and Windfall.
 
 **Explicit lasting skill exclusions.** Knowledge (arcane lore).
 
@@ -139,19 +141,19 @@ Beastlords may teach three tricks or tasks per companion Intelligence point. The
 
 **Initially barred skills.** Drive, Handle Animal, Knowledge (arcane lore), Pilot, Ride, Swim.
 
-**Initially barred feats.** Aircraft Operation, Animal Affinity, Archaic Weapons Proficiency, Drive By Attack, Surface Vehicle Operation, Vehicle Expert.
+**Initially barred feats.** Vehicle feats, Animal Affinity and Archaic Weapons Proficiency.
 
 **Explicit lasting skill exclusions.** Knowledge (arcane lore).
 
 **Barred occupations.** Athlete, Celebrity, Dilettante, Investigative.
 
-**Fallout campaign equipment.** Choose from the approved Wastelander firearm pool with three spare reloads unless an energy weapon is rolled. An established PL 6 source (faction stock, vault stock, or rare salvage) is required before making the 45% energy-weapon roll. On an energy result, roll 75% for a Wattz 1000 pistol or 25% for a standard Wattz 2000 rifle. Either energy weapon comes with two spare reloads. Functioning PL 6 clothing electronics require an established PL 6 source.
+**Fallout campaign equipment.** Take clothes with electronics, two stimpaks, water and food. Choose from the [Wastelander firearm pool](#wastelander) with three spare reloads unless an energy weapon is rolled. An established PL 6 source (faction stock, vault stock, or rare salvage) is required before making the 45% energy-weapon roll. On an energy result, roll 75% for a Wattz 1000 pistol or 25% for a standard Wattz 2000 rifle. Either energy weapon comes with two spare reloads. Functioning PL 6 clothing electronics require an established PL 6 source.
 
 ### Beastlord
 
 **Initially barred skills.** Computer Use, Craft (all), Decipher Script, Demolitions, Drive, Forgery, Knowledge (behavioral sciences), Knowledge (business), Knowledge (civics), Knowledge (current events), Knowledge (physical sciences), Knowledge (popular culture), Knowledge (streetwise), Knowledge (technology), Pilot.
 
-**Initially barred feats.** Aircraft Operation, Drive By Attack, Surface Vehicle Operation, Vehicle Expert, Windfall, Gearhead.
+**Initially barred feats.** Vehicle feats, Windfall and Gearhead.
 
 **Explicit lasting feat exclusions.** Windfall.
 

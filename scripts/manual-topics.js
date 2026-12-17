@@ -9,8 +9,8 @@ const routes = {
   skills: 'core-skill-table core-skills-part-1 core-skills-part-2 core-skills-part-3 core-player-web-enhancement-craft apocalypse-player-ruins-trade',
   feats: 'core-feats-part-1 core-feats-part-2 fallout-player-traits fallout-player-perks-classes d20-future-pdf-page-016',
   trade: 'core-equipment-purchasing',
-  equipment: 'future-player-progress-levels core-general-equipment core-equipment-descriptions fallout-player-equipment past-player-equipment-travel apocalypse-player-equipment-travel future-player-gear-gadgets future-tech-player-opening future-tech-player-systems',
-  weapons: 'core-equipment-part-2 core-equipment-part-3 core-web-equipment future-player-gear-pl5-6 future-player-gear-pl7-8 future-tech-player-fusion-equipment future-tech-player-advanced-gear',
+  equipment: 'future-player-progress-levels core-general-equipment core-equipment-descriptions fallout-player-equipment past-player-equipment-travel apocalypse-player-equipment-travel future-player-gear-gadgets future-tech-player-opening future-tech-player-systems future-tech-player-fusion-equipment',
+  weapons: 'core-equipment-part-2 core-equipment-part-3 core-web-equipment future-player-gear-pl5-6 future-player-gear-pl7-8 future-tech-player-advanced-gear',
   armor: 'fallout-armor-vehicle-rules past-armor future-tech-armor',
   combat: 'core-pdf-page-010 core-combat-basics core-combat-actions core-combat-part-3 core-special-attacks-objects core-maneuvers-vehicle-scale fallout-player-combat',
   vehicles: 'core-equipment-capacity-vehicles core-vehicle-combat future-player-vehicles future-tech-player-combat',
@@ -45,10 +45,12 @@ const boundaries = {
     'Field treatment, stabilization, and evacuation': 'health', 'Encounter checks, retries, and time pressure': 'skills',
     'Encounter setup and scene transitions': 'combat', 'Rules precedence and encounter exceptions': 'campaign',
   },
+  'core-introduction-reviewed': { 'Playing the game': 'campaign', 'Character creation summary': 'characters' },
   'core-character-resources': { 'Action points': 'advancement', Allegiances: 'campaign', Wealth: 'trade' },
   'core-vital-statistics': { 'Action Point Dice Rolled': 'advancement', 'Wealth Bonus and Financial Condition': 'trade', 'Reputation Check Modifiers': 'campaign' },
   'core-advancement-multiclass': { 'Using Wealth': 'trade', 'Gaining Experience and Levels': 'advancement' },
   'core-player-friends-and-foes': { 'Moreau characters': 'characters', 'Lycanthropy as an Affliction': 'health' },
+  'future-player-mecha': { 'Mecha feats': 'feats', 'Mecha Jockey advanced class': 'classes' },
   'future-player-xenobiology': { 'Xenobiological hazards': 'health', 'Heroic alien species': 'characters' },
   'rules-pilot': {
     Academic: 'characters', 'Weapon Focus': 'feats', 'Table 4-9: Armor': 'armor',
@@ -110,12 +112,14 @@ const boundaries = {
     'Weapon gadgets': 'weapons', 'Armor gadgets': 'armor', 'Equipment gadgets': 'equipment',
     'Table 1-1 · Progress Level 6 Ranged Weapons': 'weapons',
   },
-  'future-tech-player-fusion-equipment': { 'Table 1-6: PL 6 Equipment': 'equipment' },
+  'future-tech-player-fusion-equipment': { 'Table 1-4: PL 6 Explosives and Splash Weapons': 'weapons', 'Table 1-6: PL 6 Equipment': 'equipment' },
   'future-tech-player-advanced-gear': {
     'Table 1-11 — Progress Level 7 Armor and armor descriptions': 'armor', Autolitter: 'equipment',
     'Progress Level 8 — Energy Age': 'weapons', 'Table 1-15 — Progress Level 8 Armor and tactical assault armor': 'armor',
     'Table 1-16 — Progress Level 8 Equipment': 'equipment', 'Progress Level 9': 'weapons',
     'Table 1-18 — Progress Level 9 Armor and blackhole singularity shield': 'armor', Autoport: 'equipment',
+    'Pyrokinetic grenade': 'weapons', Psicomm: 'equipment', 'Table 1-17 — Progress Level 9 Ranged Weapons': 'weapons',
+    'Psychoactive armor': 'armor', 'Psychosurgery kit': 'equipment',
     'Equipment packages': 'characters',
   },
   'future-player-environments': { 'Normal Gravity': 'space' },
@@ -147,4 +151,137 @@ export function topicSections(sources) {
   }
   if (pending.size) throw new Error('Unassigned articles: ' + [...pending.keys()].join(', '))
   return sections
+}
+
+// Filenames and IDs retain the old article titles. Readers see the topic
+// that remains after the other sections have moved to their own guides.
+const sectionTitles = {
+  'action-points-allegiances-reputation-and-wealth': 'Personal details and starting resources',
+  'strong-hero-academic-weapon-focus-and-armor': 'Strong Hero progression',
+  'perks-talents-barter-and-prestige-classes': 'Fallout perks and talent trees',
+  'maneuvers-grappling-and-vehicle-scale': 'Overrun, trip, disarm and grapple',
+  'injury-movement-and-initiative': 'Running, withdrawing and threatened squares',
+  'recovery-and-movement-speed': 'Regaining consciousness and tracking temporary HP',
+  'hazards-mutations-and-illness': 'Environmental hazards after the apocalypse',
+  'environments': 'Medical technology',
+  'ruins-scavenging-and-trade': 'Searching ruins and recovering supplies',
+  'weapons-ammunition-and-armor': 'Ranged, explosive, melee and improvised weapons',
+  'additional-equipment-and-vehicles': 'Additional weapon profiles',
+  'armor-and-vehicle-rules': 'Fitting and modifying Fallout armor',
+  'using-spells-and-psionic-powers': 'Preparing and casting spells',
+  'spell-and-power-class-lists': 'Spell lists by class',
+  'appendix--new-fx': 'Shaman spells and other historical magic',
+  'pulp-heroes-and-new-fx': 'Pulp heroes',
+  'progress-levels-79-and-equipment-packages': 'Advanced weapons at PL 7–9',
+  'gadget-effects-and-fusion-age-weapons': 'Thermal targeting and manifestation time',
+  'feats-from-tough-plus-to-zero-g-training': 'Choosing a specialist feat',
+  'adjudication-notes': 'Matching Future prerequisites to Core skills',
+  'skills-and-feats': 'Occupations in a Future campaign',
+  'historical-technology-occupations-and-explorer': 'Historical technology and occupations',
+}
+
+// Place related reference material directly after its procedure. Work with
+// complete sections after assigning IDs so the reading order never changes URLs.
+const readingOrder = {
+  campaign: [
+    'playing-in-2277 how-to-play-and-make-checks playing-the-game',
+    'allegiances-reputation-and-faction-standing allegiances reputation reputation-check-modifiers',
+    'social-encounters-negotiation-and-faction-reactions changing-attitudes-and-encounter-terrain favors-and-contacts',
+  ],
+  characters: [
+    'character-options character-creation-and-playable-species',
+    'starting-occupations skills-and-feats future-starting-occupations-reviewed-starting-occupations academic',
+    'starting-equipment equipment-packages',
+  ],
+  advancement: ['gain-and-spend-action-points talents-and-action-point-features'],
+  classes: [
+    'advanced-and-prestige-classes basic-class-progression class-rules-and-the-strong-hero strong-hero-academic-weapon-focus-and-armor strong-hero-mechanics-and-talents basic-class-features-and-talents soldier-martial-artist-gunslinger-and-infiltrator daredevil-bodyguard-and-field-scientist field-medic-and-investigator core-techie-techie personality-and-negotiator prestige-classes questions-for-adjudication',
+    'nuclear-nomad ambassador-through-explorer field-officer-through-xenophile mecha-jockey-advanced-class',
+  ],
+  skills: [
+    'encounter-checks-retries-and-time-pressure circumstance-adjustments',
+    'travel-scouting-and-ruin-exploration ruins-scavenging-and-trade',
+  ],
+  feats: [
+    'feats-perks-and-starting-traits choosing-feats-and-checking-prerequisites feats-from-deceptive-through-windfall weapon-focus traits perks-talents-barter-and-prestige-classes',
+    'feats-from-tough-plus-to-zero-g-training feats-from-tough-plus-through-zero-g-training',
+  ],
+  combat: [
+    'encounter-procedures encounter-setup-and-scene-transitions readied-actions-interruptions-and-defensive-turns allied-support-orders-and-communication visibility-special-senses-and-detection barriers-destructible-objects-and-equipment-objectives withdrawal-pursuit-surrender-and-reinforcements',
+  ],
+  health: [
+    'radiation-sickness environments',
+    'poison-and-disease poison-disease-and-radiation-exposure disease-ability-loss-acid-and-electricity superviruses-in-play brain-blast ebola-game-profile the-rot miry-virus smallpox-game-profile super-flu secondary-infections',
+    'chem-effects-by-dose wasteland-chems-and-addiction-treatment drugs-in-the-wasteland',
+    'field-treatment-and-healing injury-and-death tracking-hit-points character-conditions recovery-and-movement-speed injury-recovery-and-persistent-character-effects field-treatment-stabilization-and-evacuation table-2-9--medicines medicine-benefit',
+  ],
+  machines: [
+    'genetics-and-nanotechnology scientific-engineering',
+    'fit-an-implant prosthetics-implants-and-enhancement-services cybernetics',
+    'operate-or-repair-a-robot robots-drones-and-components robotics robot-heroes-and-equipment',
+  ],
+  magic: [
+    'spell-effects-at-the-table using-spells-and-psionic-powers spell-and-power-class-lists',
+    'additional-spells appendix--new-fx resolve-an-item-effect',
+  ],
+  mutations: [
+    'spend-mutation-points mutations-and-psionic-progression mutations more-realistic-mutations',
+    'very-thick-hide track-uses-separately-from-power-points manifest-a-power psionic-exceptions-in-2277 psionic-effects-and-countermeasures psionic-manifestation telepath-powers-by-level battle-mind-powers-by-level',
+  ],
+  trade: [
+    'barter-and-trade-units trade-units-starting-gear-and-wealth bartering the-wasteland-barter',
+    'wealth-loss-and-recovery wealth-bonus-and-financial-condition wealth using-wealth prices-wealth-benchmarks-and-rewards',
+  ],
+  armor: ['table-5-20--scratch-built-armor armor-and-vehicle-rules', 'armor historical-armor'],
+  equipment: ['general-equipment-descriptions additional-general-equipment--surveillance-gear additional-general-equipment--professional-equipment additional-general-equipment--weapon-accessory'],
+  vehicles: ['table-5-22--vehicle-weapons carrying-capacity-lifestyle-services-and-vehicles core-equipment-capacity-vehicles-vehicles future-player-vehicles-vehicles table-2-15--new-vehicles table-2-16--vehicles-and-fuel table-2-8--fuel'],
+  weapons: ['grenades-traps-and-breaching-equipment concealment-and-ranged-weapons weapons-ammunition-and-armor additional-equipment-and-vehicles'],
+  space: [
+    'stellar-hazards traveler-science',
+    'starship-models-and-class-templates starship-design starship-engines starship-defenses-sensors-and-weapons starships-stations-and-templates',
+  ],
+}
+
+export function orderGuide(page) {
+  const order = readingOrder[page.url.slice(6, -5)]
+  if (!order) return
+  const sections = new Map()
+  let section
+  for (const heading of page.headings) {
+    if (heading.level <= 2) {
+      section = { headings: [], tokens: [] }
+      sections.set(heading.id, section)
+    }
+    section.headings.push(heading)
+  }
+  for (const token of page.tokens) {
+    if (token.type === 'heading_open' && ['h1', 'h2'].includes(token.tag)) section = sections.get(token.attrGet('id'))
+    section.tokens.push(token)
+  }
+  const ids = [...sections.keys()]
+  for (const row of order) {
+    const [after, ...moved] = row.split(' ')
+    for (const id of [after, ...moved]) {
+      if (!sections.has(id)) throw new Error(page.file + ' missing section ' + id)
+    }
+    for (const id of moved) ids.splice(ids.indexOf(id), 1)
+    ids.splice(ids.indexOf(after) + 1, 0, ...moved)
+  }
+  for (const [id, { headings, tokens }] of sections) {
+    const heading = headings[0]
+    if (heading.origin && Object.hasOwn(sectionTitles, id)) {
+      heading.text = sectionTitles[id]
+      tokens[1].content = heading.text
+      tokens[1].children = [{ type: 'text', content: heading.text }]
+    }
+    // An article title followed only by its source note has no independent
+    // rule. Keep its anchor, citation and any artwork beside the next rule.
+    if (heading.origin && tokens.length === 6 && tokens[3].attrGet('class') === 'source') {
+      tokens[0].tag = tokens[2].tag = 'span'
+      tokens[1].children = []
+      headings.shift()
+    }
+  }
+  page.headings = ids.flatMap(id => sections.get(id).headings)
+  page.tokens = ids.flatMap(id => sections.get(id).tokens)
 }

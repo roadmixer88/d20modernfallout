@@ -4,19 +4,9 @@ Source: *d20 Future Tech*, physical PDF pages 5–15, printed pages 4–14.
 
 The GM sets the available Progress Level for each field of technology. A setting can advance faster in some fields than others. Gear flaws reduce purchase DC at the expense of performance. See [Progress Level 6 armor](future-tech-armor.md) for armor options.
 
-| Progress Level | Era |
-| --- | --- |
-| 1 | Bronze/Iron Age |
-| 2 | Middle Ages |
-| 3 | Age of Reason |
-| 4 | Industrial Age |
-| 5 | Information Age |
-| 6 | Fusion Age |
-| 7 | Gravity Age |
-| 8 | Energy Age |
-| 9 and higher | Beyond the Energy Age |
-
 ## Universal gadgets and flaws
+
+Use the [Progress Level table](future-player-progress-levels.md) for era names. Future Tech calls PL 9 and higher “Beyond the Energy Age.”
 
 ### Weapon gadgets
 

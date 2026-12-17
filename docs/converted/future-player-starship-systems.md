@@ -80,15 +80,15 @@ Hardness 50. Tactical speed adjustment -500 feet. Adds 25.0% of base ship weight
 
 ## Defense system fabrication and installation
 
-Building requires 60 hours, Craft (electronic) DC 30, Craft (mechanical), and a Wealth check. Take −4 without the appropriate tools. Installing requires 30 hours and Craft (mechanical) DC 30.
+Building requires 60 hours, Craft (electronic) DC 30, Craft (mechanical) DC 30 and a Wealth check. Take −4 without the appropriate tools. Installing requires 30 hours and Craft (mechanical) DC 30.
 
-**Adjudication.** The Craft (mechanical) build check appears without an explicit DC.
+Future omits the DC for the mechanical build check. FUTURE-77 uses the same DC as the electronic check.
 
 ### Autopilot System (PL 5)
 
-While engaged, equipment Defense bonus Huge +1, Gargantuan +2, Colossal +4 (as printed here). Purchase DC 5 + one-quarter of base purchase DC. Restriction none listed.
+While engaged, equipment Defense bonus Huge +1, Gargantuan +2, Colossal +4. Purchase DC 5 + one-quarter of base purchase DC. Restriction none listed.
 
-Table 7-1 gives Colossal +3 for the standard autopilot.
+For Colossal ships, use the system bonus above. Table 7-1 gives +3 instead (FUTURE-76).
 
 ### Damage Control System (PL 5)
 
@@ -362,7 +362,7 @@ Target a 1,000-foot-square area at Defense 10. If hit, each ship’s pilot rolls
 
 ³ The ship is dazed 1 round in addition to damage. Crew and passengers are exempt.
 
-⁴ Ignores hardness. The weapon table lists the null mine at PL 9, but its description calls it PL 8. The heavy maser paragraph says +5 purchase DC for the modified 'pulse maser' while the generic modified weapon rule says +3.
+⁴ Ignores hardness. Use PL 9 for the null mine as in the weapon table. Its description says PL 8 (FUTURE-78). The Heavy Maser Cannon entry calls the modified weapon a “pulse maser”. Apply its +5 purchase DC to that modification and the general +3 to other eligible weapons (FUTURE-79).
 
 Use the weapon records with the damage, attack mode, launch and range rules above. The source’s weapon descriptions provide the additional effects listed with the table.
 

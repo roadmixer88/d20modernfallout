@@ -346,7 +346,7 @@ Source: PDF page 215.
 | Gargantuan | Piano | 8d6 | 30 | 40 |
 | Colossal | Vehicle | 10d6 | 35 | 50 |
 
-**Poison.** Save against the selected game poison’s Fortitude DC to avoid initial effects. Typically make another Fortitude save one minute later for secondary effects even if the initial save succeeded. The referenced poison catalogue is [Table 2-5 in the Core skills](core-skills-part-1.md). The game also uses a 5% accidental exposure chance when a character readies poison, and a Reflex DC 15 check to avoid accidental exposure after a natural 1 on an attack roll with a poisoned weapon.
+**Poison.** Follow the [initial and secondary save procedure](guide-health.md#poison-and-disease). For individual effects see [the Core poison table](core-skills-part-1.md#table-2-5-poisons). The game also uses a 5% accidental exposure chance when a character readies poison, and a Reflex DC 15 check to avoid accidental exposure after a natural 1 on an attack roll with a poisoned weapon.
 
 **Adjudication.** The smoke rule clearly applies damage when the second consecutive choking round is reached. It does not say whether a longer continuous sequence deals damage every subsequent round or once per pair of rounds. The falling-object cap is given as 20d6 in the sentence about extra dice. Decide how the cap interacts with initial damage for large objects.
 
@@ -354,7 +354,7 @@ Source: PDF page 215.
 
 Source: PDF page 216.
 
-A PC makes a Fortitude save on exposure. Failure leads to initial damage after incubation. Make a further save daily thereafter. Each failure applies secondary damage. Two consecutive successes end the disease. The starred secondary entries require a further save to avoid permanently draining 1 point of the marked ability instead of damaging it.
+Use the [disease procedure](guide-health.md#poison-and-disease) for incubation, daily checks and the starred effects in the table.
 
 ### Table 7-11. Diseases
 

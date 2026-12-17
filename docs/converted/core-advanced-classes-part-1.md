@@ -17,7 +17,7 @@ Advanced classes specialize a hero beyond the six basic classes. The GM determin
 
 ¹ The listed basic class usually provides the quickest route, but any character may qualify by meeting the actual prerequisites.
 
-**Shared advancement.** The following classes grant 6 + half total character level rounded down in action points per new class level. Apply Constitution modifier to the printed Hit Die and Intelligence modifier to the printed skill point base, subject to the general minimums. Each class awards a bonus feat at class levels 3, 6 and 9 from its own list. Apply the feat’s prerequisites.
+**Shared advancement.** All twelve paths use the [advanced class award](guide-classes.md#action-points-by-class). Apply Constitution modifier to the printed Hit Die and Intelligence modifier to the printed skill point base, subject to the general minimums. Each class awards a bonus feat at class levels 3, 6 and 9 from its own list. Apply the feat’s prerequisites.
 
 ## Soldier
 

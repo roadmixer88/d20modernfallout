@@ -2,8 +2,6 @@
 
 Source: D20 Modern - Core Rulebook.pdf, PDF pages 184–188 and printed pages 183–187.
 
-**Shared advancement.** Each class gains 6 + half total character level, rounded down, in action points per class level. Apply Constitution to hit points and Intelligence to skill points, with the general minimums. Class bonus feats are gained at class levels 3, 6 and 9 and require their listed prerequisites.
-
 ## Personality
 
 Source: PDF pages 184–186.

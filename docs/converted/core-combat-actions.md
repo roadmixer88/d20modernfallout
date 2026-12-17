@@ -4,11 +4,7 @@ Source: *d20 Modern Core Rulebook*, physical PDF pages 135–138 (printed pages 
 
 ## Awareness and action types
 
-Source: PDF page 135.
-
-**Awareness.** An unaware combatant cannot act in the [surprise round](core-combat-basics.md#combat-sequence-and-attack-rolls) and loses the Dexterity bonus to Defense while flat-footed.
-
-A round is roughly six seconds. A round-based duration generally ends just before the same initiative count at which it began, after the stated number of rounds. You can take attack, move, full-round and free actions. A normal round permits an attack and a move in either order, two moves, or one full-round action, with GM-permitted free actions. Only a 5-foot step can accompany an otherwise stationary full-round action, and some full-round actions prohibit even that step.
+[Awareness and action types](guide-combat.md#choose-actions-for-your-turn)
 
 ## Choosing an action
 

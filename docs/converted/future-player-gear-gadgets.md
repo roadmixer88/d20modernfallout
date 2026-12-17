@@ -2,7 +2,7 @@
 
 Source: *D20 Future*, physical PDF pages 59–64 (printed pages 58–63).
 
-For weapons, armor and equipment, see [Progress Levels 5 and 6](future-player-gear-pl5-6.md) or [Progress Levels 7 and 8](future-player-gear-pl7-8.md).
+Choose a [weapon](guide-weapons.md), [suit of armor](guide-armor.md) or [device](guide-equipment.md#choose-equipment-for-the-job) before selecting upgrades.
 
 ## Gear purchasing and availability
 
@@ -12,11 +12,7 @@ The listed Progress Level identifies the era in which the item normally appears,
 
 The entries represent base models. The same function may look different across settings or Progress Levels. For example, a sonic grenade could shrink from tennis-ball size to marble size as the technology advances.
 
-> **Cost by Progress Level**
->
-> If the GM establishes an otherwise out-of-era technology as normally available in the campaign, keep the listed purchase DC. The local economy treats it as ordinary equipment.
->
-> For an individual purchase of gear that is normally out of era in that market, see the [rules for purchasing items of lower or higher Progress Level](future-player-progress-levels.md) on physical page 6.
+For routine and exceptional purchases outside the usual era, use the [Future market adjustment](guide-trade.md#special-purchases).
 
 ## The gadget system
 
@@ -28,7 +24,7 @@ Example. Integrated Equipment puts a heads-up display in a flight suit and helme
 
 ### Alternate Weapon
 
-*Physical PDF 60.*
+Source: *D20 Future*, PDF 60.
 
 Choose a second weapon and decide at purchase whether it can be removed. The added weapon can be used at any time. Each selection adds one weapon. Combining similar ranged weapon types is a design guideline.
 
@@ -36,7 +32,7 @@ Purchase DC modifier +4. Restrictions. Buy the second weapon separately before m
 
 ### Autofire Module
 
-*Physical PDF 60.*
+Source: *D20 Future*, PDF 60.
 
 Adds an autofire setting to a ranged weapon.
 
@@ -44,7 +40,7 @@ Purchase DC modifier +2. Restrictions. Ranged weapon without autofire.
 
 ### Autoloader Module
 
-*Physical PDF 60.*
+Source: *D20 Future*, PDF 60.
 
 Automatically reloads as a free action when the current box magazine or power pack is exhausted. The module is keyed to its original weapon and cannot be transferred.
 
@@ -52,7 +48,7 @@ Purchase DC modifier +3. Restrictions. Ranged weapon using box magazines or powe
 
 ### Booby Trapped
 
-*Physical PDF 60–61.*
+Source: *D20 Future*, PDF 60–61.
 
 Set an authorized person or group, then choose a single trap. An unauthorized character triggers it on picking up or attempting to use the weapon. An authorized user can reset it. The GM may approve a trap from another source.
 
@@ -65,7 +61,7 @@ Purchase DC modifier +6. Restrictions. None.
 
 ### Collapsible
 
-*Physical PDF 61.*
+Source: *D20 Future*, PDF 61.
 
 Disassemble or reassemble the weapon as a separate full-round action. The weapon must be fully assembled to work. Identifying the collapsed weapon requires a DC 17 Knowledge (technology) check.
 
@@ -73,7 +69,7 @@ Purchase DC modifier +2. Restrictions. None.
 
 ### Compact
 
-*Physical PDF 61.*
+Source: *D20 Future*, PDF 61.
 
 Reduce the weapon’s size by one category, to a minimum of Diminutive.
 
@@ -81,7 +77,7 @@ Purchase DC modifier +2. Restrictions. Ranged weapon.
 
 ### Expanded Magazine
 
-*Physical PDF 61.*
+Source: *D20 Future*, PDF 61.
 
 Doubles the weapon’s normal magazine capacity. Select it only once per weapon.
 
@@ -89,7 +85,7 @@ Purchase DC modifier +2. Restrictions. Ranged weapon.
 
 ### Genetic Tags
 
-*Physical PDF 61.*
+Source: *D20 Future*, PDF 61.
 
 Each fired round carries a unique tag associated with the person assigned to the weapon. Forensic analysis can identify that person.
 
@@ -97,7 +93,7 @@ Purchase DC modifier +2. Restrictions. Ranged ballistic weapon.
 
 ### Integrated Equipment
 
-*Physical PDF 61.*
+Source: *D20 Future*, PDF 61.
 
 Integrate one piece of nonweapon gear. It remains available at any time. At purchase decide whether it can be physically removed. Each selection adds one item.
 
@@ -105,7 +101,7 @@ Purchase DC modifier +1. Restrictions. Buy the equipment separately before modif
 
 ### Miniaturized
 
-*Physical PDF 61.*
+Source: *D20 Future*, PDF 61.
 
 Reduce size by two categories, to a minimum of Diminutive. It must use compatible ammunition with the universal equipment Miniaturized gadget.
 
@@ -113,7 +109,7 @@ Purchase DC modifier +5. Restrictions. Ranged weapon.
 
 ### Scope, Rangefinding Laser
 
-*Physical PDF 61.*
+Source: *D20 Future*, PDF 61.
 
 Multiply the range increment by 1.5. Relay target range to a second weapon with the same scope through a computer link. The second attacker gains a +1 equipment bonus on their first attack roll against that target.
 
@@ -121,7 +117,7 @@ Purchase DC modifier +1. Restrictions. Ranged weapon.
 
 ### Sensor Baffling
 
-*Physical PDF 61.*
+Source: *D20 Future*, PDF 61.
 
 Gain a +4 bonus on checks to conceal this weapon from sensors or detection devices.
 
@@ -129,7 +125,7 @@ Purchase DC modifier +2. Restrictions. None.
 
 ### Spring-Loaded
 
-*Physical PDF 62.*
+Source: *D20 Future*, PDF 62.
 
 The bearer gains the benefits of Quick Draw with this weapon, including when it is hidden on the bearer’s person.
 
@@ -137,7 +133,7 @@ Purchase DC modifier +2. Restrictions. Weapon of Small size or smaller.
 
 ### Stun Module
 
-*Physical PDF 62.*
+Source: *D20 Future*, PDF 62.
 
 This alternate firing mode can be toggled as a free action to apply nonlethal force. On a hit while set to stun, the target must make a Fortitude save or be stunned for 1d4 rounds.
 
@@ -151,15 +147,11 @@ Purchase DC modifier +2, +4 or +6, by Fortitude DC. Restrictions. Energy weapon.
 
 ### Techno-Organic Makeup
 
-*Physical PDF 62.*
-
-Regains 1 hit point each hour while damaged. The item becomes susceptible to diseases and poisons specifically designed to target techno-organic materials.
-
-Purchase DC modifier +2. Restrictions. None.
+[Techno-Organic Makeup](guide-equipment.md#techno-organic-makeup)
 
 ### Variable Ammunition
 
-*Physical PDF 62.*
+Source: *D20 Future*, PDF 62.
 
 Each selection adds capacity for one additional magazine of a different ammunition type. Switch between loaded types as a free action. For example, one selection allows separate standard and shrapnel magazines.
 
@@ -167,7 +159,7 @@ Purchase DC modifier +4. Restrictions. Ranged ballistic weapon.
 
 ### Variable Charge
 
-*Physical PDF 62.*
+Source: *D20 Future*, PDF 62.
 
 Spend an attack action to prime the weapon. Each round primed adds one die of its usual type to the next shot, up to three rounds. The weapon must be fired on the fourth round if priming has reached the limit. Otherwise it explodes, dealing its usual damage plus four dice to the user and destroying the weapon.
 
@@ -175,7 +167,7 @@ Purchase DC modifier +6. Restrictions. Ranged energy weapon.
 
 ### Voice Recognition System
 
-*Physical PDF 62.*
+Source: *D20 Future*, PDF 62.
 
 The owner or designated group must give the command word before the weapon can fire or activate. The gadget can require a voice command to reset a weapon with the Booby Trapped gadget.
 
@@ -185,7 +177,7 @@ Purchase DC modifier +1. Restrictions. None.
 
 ### Environment Seal
 
-*Physical PDF 62.*
+Source: *D20 Future*, PDF 62.
 
 The sealed armor supplies breathable air and safe pressure for up to eight hours in environments including deep water and space.
 
@@ -193,7 +185,7 @@ Purchase DC modifier +4. Restrictions. Medium, heavy or powered armor.
 
 ### Integrated Equipment
 
-*Physical PDF 62.*
+Source: *D20 Future*, PDF 62.
 
 Add one piece of nonweapon gear with each selection. It remains available at any time. At purchase decide whether it can be physically removed.
 
@@ -201,7 +193,7 @@ Purchase DC modifier +2. Restrictions. Buy the equipment separately before modif
 
 ### Integrated Weapon
 
-*Physical PDF 63.*
+Source: *D20 Future*, PDF 63.
 
 Add one weapon per selection. It remains available at any time. At purchase decide whether it can be physically removed. The printed modifier directs the reader to the text, which gives no numerical gadget modifier.
 
@@ -209,7 +201,7 @@ Purchase DC modifier see text. Restrictions. Buy the weapon separately before mo
 
 ### Storage Compartment
 
-*Physical PDF 63.*
+Source: *D20 Future*, PDF 63.
 
 A built-in compartment holds two items of Small size or smaller. Each selection adds another compartment.
 
@@ -217,15 +209,11 @@ Purchase DC modifier +1. Restrictions. None.
 
 ### Techno-Organic Makeup
 
-*Physical PDF 63.*
-
-Regains 1 hit point each hour while damaged. The item becomes susceptible to diseases and poisons specifically designed to target techno-organic materials.
-
-Purchase DC modifier +4. Restrictions. None.
+[Techno-Organic Makeup](guide-equipment.md#techno-organic-makeup)
 
 ### Ultralight Composition
 
-*Physical PDF 63.*
+Source: *D20 Future*, PDF 63.
 
 Reduce an existing armor check penalty by 1 and raise the armor’s movement speed limit by 5 feet, up to the wearer’s normal speed. The armor also weighs less, with no numerical weight reduction supplied. For example, a −2 armor check penalty and 20-foot speed limit become −1 and 25 feet.
 
@@ -235,7 +223,7 @@ Purchase DC modifier +4. Restrictions. None.
 
 ### Compact
 
-*Physical PDF 63.*
+Source: *D20 Future*, PDF 63.
 
 Reduce equipment size by one category, to a minimum of Diminutive.
 
@@ -243,7 +231,7 @@ Purchase DC modifier +1. Restrictions. None.
 
 ### Miniaturized
 
-*Physical PDF 63.*
+Source: *D20 Future*, PDF 63.
 
 Reduce equipment size by two categories, to a minimum of Diminutive. The description uses “weapon” in its final sentence, although the entry is under Universal Equipment Gadgets and the weapon gadget references this entry for ammunition.
 
@@ -251,7 +239,7 @@ Purchase DC modifier +3. Restrictions. None.
 
 ### Multiple Use Item
 
-*Physical PDF 63.*
+Source: *D20 Future*, PDF 63.
 
 Combine the functions of two items. The second item can be used at any time. Decide at purchase whether it can be separated. Each selection adds another item. The source’s references to a base weapon and armor occur in an entry otherwise describing general equipment.
 
@@ -259,7 +247,7 @@ Purchase DC modifier +1. Restrictions. Buy the second item separately before mod
 
 ### Paint-On LCD
 
-*Physical PDF 63.*
+Source: *D20 Future*, PDF 63.
 
 The item becomes a display for computer or communications equipment. The same cost applies to weapons and armor, whose added capability is the display.
 
@@ -267,7 +255,7 @@ Purchase DC modifier +4. Restrictions. None.
 
 ### Satellite Datalink
 
-*Physical PDF 63–64.*
+Source: *D20 Future*, PDF 63–64.
 
 Lets the item communicate with remote computers over a global or galactic satellite network where available.
 
@@ -275,7 +263,7 @@ Purchase DC modifier +1. Restrictions. Gear with computerized communications equ
 
 ### Storage Compartment
 
-*Physical PDF 64.*
+Source: *D20 Future*, PDF 64.
 
 A built-in compartment holds two items of Small size or smaller. Each selection adds another compartment.
 

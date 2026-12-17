@@ -18,20 +18,20 @@ A devastation zone is mostly rubble. A destruction zone contains heavily damaged
 
 ## Radiation and total cover
 
-Check what separates the party from the hazard. If it grants total cover, use its hardness to [reduce the exposure degree](guide-health.md#radiation-exposure).
+[Exposure](guide-health.md#radiation-exposure)
 
 ## Flash radiation exposure
 
-For survivors of a flash, use the [flash rule for their zone](guide-health.md#fallout-zones-and-creature-attacks) rather than the long-term area intensity.
+[Exposure](guide-health.md#fallout-zones-and-creature-attacks)
 
 ## Fallout and fallout residue
 
-Use the Chapter 2 hazards for active fallout. For lingering contamination, the GM assigns an area intensity from light to severe.
+[Exposure](guide-health.md#fallout-zones-and-creature-attacks)
 
 ### Table 1-2 — Blast Zone Radiation
 
-For an original blast zone, look up the [zone and campaign era](guide-health.md#fallout-zones-and-creature-attacks) to find the residual intensity.
+[Exposure](guide-health.md#fallout-zones-and-creature-attacks)
 
 ## Radiation in Play
 
-Give the party a meaningful choice between a quick crossing and a safer detour. Use established zone boundaries so players can judge how long each route will leave them exposed.
+[Exposure](guide-health.md#fallout-zones-and-creature-attacks)

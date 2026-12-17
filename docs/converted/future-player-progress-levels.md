@@ -17,13 +17,7 @@ Use *d20 Modern* for character creation, advancement and combat. A campaign can 
 | 8 | Energy Age | Miniaturized induction, force screens and advanced energy weapons |
 | 9+ | PL 9 and higher | Technology beyond reliable prediction, potentially including time or space manipulation |
 
-> **Purchasing Items of Lower or Higher Progress Level, PDF 6**
->
-> If the GM allows the optional price adjustments, reduce purchase DC by 2 per level below the current market’s level. Valuable antiques are an exception. Add 5 to the purchase DC for the next higher level. Items more than one level higher generally require express GM permission. Example in a PL 7 market: PL 5 incurs −4 DC and PL 8 incurs +5 DC.
-
-> **Low Progress Levels in the Future, PDF 7**
->
-> The Modern baseline is ordinarily PL 5. Future settings generally have PL 6 or higher, but characters can encounter lower technologies through travel or other campaign circumstances.
+The Modern baseline is ordinarily PL 5. Future settings generally have PL 6 or higher, but travel can bring characters into lower-tech markets. Check [out-of-era prices](guide-trade.md#special-purchases) before shopping.
 
 > **Gravity Induction, PDF 8**
 >

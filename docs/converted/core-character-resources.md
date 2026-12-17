@@ -2,7 +2,7 @@
 
 Source: *d20 Modern Core Rulebook*, PDF pages 36–39 (printed 35–38).
 
-See [vital statistics and resource tables](core-vital-statistics.md) for age, height, weight, action dice, Reputation modifiers and Wealth bands.
+Use [age, height and weight](core-vital-statistics.md) for physical details. Track [action points](guide-advancement.md#gain-and-spend-action-points), [Reputation](#reputation) and [Wealth](#wealth) separately.
 
 ## Personal details
 
@@ -10,7 +10,7 @@ Choose a name and gender. Decide how your hero looks and acts, where they came f
 
 ## Action points
 
-For awards and spending, use [action points by class and level](guide-advancement.md#gain-and-spend-action-points). At level 15, for example, rolls of 1, 2 and 4 give a +4 bonus.
+[Action point awards and dice](guide-advancement.md#gain-and-spend-action-points)
 
 ## Allegiances
 
@@ -22,7 +22,7 @@ You can pledge allegiance to people, groups, organizations, nations, belief syst
 
 ## Reputation
 
-**Fame and Infamy** depend on the observer’s attitude and circumstances. An observer who recognizes the hero may react favorably or unfavorably. In **Using the Reputation Bonus**, the GM rolls against DC 25 when reputation matters. Use 1d20 + the hero’s Reputation bonus + the observer’s Intelligence modifier, or a relevant Knowledge skill modifier as appropriate. Apply the situation modifier from the [Reputation modifiers table](core-vital-statistics.md). Recognition automatically fails if the observer could not know the hero.
+**Fame and Infamy** depend on the observer’s attitude and circumstances. An observer who recognizes the hero may react favorably or unfavorably. When recognition matters, the GM makes a DC 25 check. Use 1d20 + the hero’s Reputation bonus + the observer’s Intelligence modifier, or a relevant Knowledge skill modifier as appropriate. Apply the situation modifier from the [Reputation modifiers table](core-vital-statistics.md#reputation-check-modifiers). Recognition automatically fails if the observer could not know the hero.
 
 Recognition grants +4 or imposes −4 on Bluff, Diplomacy, Gather Information, Intimidate and Perform for the encounter. The Moondog examples illustrate a +4 Intimidate bonus and a −4 Bluff penalty.
 

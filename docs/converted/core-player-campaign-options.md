@@ -14,7 +14,7 @@ Check the campaign and class requirements before selecting a class.
 
 Source: PDF pages 291–293.
 
-Hit Die 1d8. Skill points per level are 3 + Intelligence modifier. Gain 6 + half the new total character level, rounded down, action points with each class level.
+Hit Die 1d8. Skill points per level are 3 + Intelligence modifier.
 
 **Class skills.** balance, climb, concentration, gather-information, intimidate, jump, knowledge.current-events, knowledge.popular-culture, knowledge.streetwise, listen, profession, read-write-language.*, sense-motive, speak-language.*, spot, tumble.
 
@@ -107,7 +107,7 @@ Source: PDF page 293 · Printed page 292.
 
 Source: PDF pages 293–296.
 
-Hit Die 1d6. Skill points per level are 5 + Intelligence modifier. Gain 6 + half the new total character level, rounded down, action points with each class level.
+Hit Die 1d6. Skill points per level are 5 + Intelligence modifier.
 
 **Class skills.** craft.visual-art, craft.writing, decipher-script, drive, escape-artist, forgery, investigate, knowledge.arcane-lore, knowledge.history, knowledge.theology-and-philosophy, profession, read-write-language.*, research, sleight-of-hand, speak-language.*, use-magic-device.
 
@@ -176,7 +176,7 @@ Source: PDF page 295 · Printed page 294.
 
 Source: PDF pages 306–308.
 
-Hit Die 1d6. Skill points per level are 5 + Intelligence modifier. Gain 6 + half the new total character level, rounded down, action points with each class level.
+Hit Die 1d6. Skill points per level are 5 + Intelligence modifier.
 
 **Class skills.** autohypnosis, bluff, concentration, diplomacy, gather-information, knowledge.behavioral-sciences, knowledge.current-events, knowledge.popular-culture, knowledge.theology-and-philosophy, profession, psicraft, read-write-language.*, sense-motive, speak-language.*.
 
@@ -276,7 +276,7 @@ Source: PDF page 308 · Printed page 307.
 
 Source: PDF pages 308–311.
 
-Hit Die 1d8. Skill points per level are 3 + Intelligence modifier. Gain 6 + half the new total character level, rounded down, action points with each class level.
+Hit Die 1d8. Skill points per level are 3 + Intelligence modifier.
 
 **Class skills.** autohypnosis, balance, climb, concentration, drive, jump, knowledge.current-events, knowledge.streetwise, profession, read-write-language.*, speak-language.*, spot, swim.
 
@@ -324,7 +324,7 @@ Source: PDF page 310 · Printed page 309.
 
 Source: PDF pages 319–323.
 
-Hit Die 1d6. Skill points per level are 7 + Intelligence modifier. Gain 6 + half the new total character level, rounded down, action points with each class level.
+Hit Die 1d6. Skill points per level are 7 + Intelligence modifier.
 
 **Class skills.** computer-use, concentration, craft.chemical, craft.pharmaceutical, craft.writing, decipher-script, investigate, knowledge.arcane-lore, knowledge.art, knowledge.current-events, knowledge.earth-and-life-sciences, knowledge.physical-sciences, knowledge.popular-culture, knowledge.technology, profession, read-write-language.*, research, speak-language.*, spellcraft.
 
@@ -446,7 +446,7 @@ Source: PDF page 322 · Printed page 321.
 
 Source: PDF pages 323–326.
 
-Hit Die 1d8. Skill points per level are 5 + Intelligence modifier. Gain 6 + half the new total character level, rounded down, action points with each class level.
+Hit Die 1d8. Skill points per level are 5 + Intelligence modifier.
 
 **Class skills.** concentration, craft.structural, craft.visual-art, craft.writing, diplomacy, knowledge.behavioral-sciences, knowledge.earth-and-life-sciences, knowledge.theology-and-philosophy, listen, profession, read-write-language.*, sense-motive, speak-language.*, spellcraft, treat-injury.
 

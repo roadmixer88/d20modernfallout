@@ -259,4 +259,4 @@ Source: PDF 25, printed 24.
 - PDF 18’s Open Arms uses half Ambassador class level without specifying rounding.
 - PDF 21 says Craft (electrical) for Engineer entry. The class skill list and other feature text say Craft (electronic).
 - PDF 23 allows reconfiguring a weapon more than once and choosing a different benefit each time. It does not specify whether the attack penalty accumulates.
-- PDF 25 first permits taking 10 on Explorer Lore, then says taking 10 or 20 is barred in the paragraph discussing magic and psionic items. Clarify the scope of the second restriction.
+- PDF 25 first permits taking 10 on Explorer Lore, then says taking 10 or 20 is barred in the paragraph discussing magic and psionic items. See [Explorer paths](guide-advancement.md#which-explorer-should-i-take) for the 2277 ruling.

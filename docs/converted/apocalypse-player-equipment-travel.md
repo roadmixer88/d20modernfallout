@@ -25,7 +25,7 @@ Canned goods feed one for a day and last indefinitely. The can has hardness 2 an
 
 ## Fuel use
 
-A compatible vehicle running on ethanol takes two rounds to increase speed by one category. Subtract 5 miles per gallon from its usual mileage. Gasoline uses ordinary vehicle performance.
+[Fuel use](guide-vehicles.md#choose-a-vehicle-and-fuel)
 
 ### Table 2-9 — Medicines
 
@@ -355,7 +355,7 @@ Either ram plate gives hardness 15 against frontal collisions, if an improvement
 
 ## Stripped frame
 
-Description increases cargo by 200 lb., but the table’s −100 lb. load implies a 100 lb. increase. Mileage +5. Generates 1d4 mechanical parts. Occupants gain only one-quarter cover and hardness falls by 5 to minimum 5. Incompatible with body/window armor and unavailable to motorcycles, aircraft, watercraft, dune buggies, or Honda TRX400FW.
+Apply the [cargo, cover and hardness changes](guide-vehicles.md#choose-a-vehicle-and-fuel). Gain +5 mileage and 1d4 mechanical parts. Incompatible with body or window armor. Motorcycles, aircraft, watercraft, dune buggies and the Honda TRX400FW cannot take this modification.
 
 ## Suspension upgrades
 
@@ -398,15 +398,15 @@ Use Jump DC by distance, modified by fastest vehicle’s speed and relative dire
 
 ## Movement and combat on a vehicle
 
-Move at up to half speed on top of a moving vehicle. Each move or attack action requires Balance DC 10 with the speed modifier. Failure allows Reflex DC 15 with the same modifier. A successful save leaves you prone holding the vehicle and dropping held items. On failure you fall.
+[Movement and combat on a vehicle](guide-vehicles.md#when-pedestrians-riders-and-mecha-join-the-chase)
 
 ## New Stunt: Shake Off
 
-Drive DC 15. Reduce speed by one category; exterior riders roll Balance DC 20 or fall. Failure turns the vehicle 45 degrees and requires Drive DC 15 to regain control.
+[New Stunt: Shake Off](guide-vehicles.md#when-pedestrians-riders-and-mecha-join-the-chase)
 
 ## Shaking off intruders
 
-Exterior riders, including passengers in an open bed, must make a Balance check when the driver attempts a stunt. A failed check causes a fall.
+[Shaking off intruders](guide-vehicles.md#when-pedestrians-riders-and-mecha-join-the-chase)
 
 ### Table 2-20 — Shaking off Intruders
 

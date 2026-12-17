@@ -82,11 +82,9 @@ Slots 2. Free action. Range Personal. Target Self. Duration persistent. Save non
 
 ### Mass Shields (PL 7)
 
-Gain +4 deflection Defense against ballistic, slashing, bludgeoning and piercing attacks.
+Use the same installation, activation, duration, target, save, cost and licensing as [Energy Shields](#energy-shields-pl-7). The +4 deflection bonus to Defense applies instead to ballistic, slashing, bludgeoning and piercing attacks.
 
-Slots 2. Free action. Range Personal. Target Self. Duration persistent. Save none. Purchase DC 10 + one-quarter of mecha base purchase DC. Restriction Licensed (+1).
-
-**Adjudication.** The heading names Mass Shields, while the last sentence attributes the bonus to Particle Shields.
+Future Tech also attributes the bonus to Particle Shields. The 2277 ruling assigns the bonus to Mass Shields (FUTURE-66, PDF p. 74).
 
 ### Blackhole Singularity Shield (PL 8)
 
@@ -102,7 +100,7 @@ Autofire only. Expend the entire magazine and reload after each attack. Purchase
 
 Slots 2, back or shoulders, plus 1 per magazine. Attack action. Range 200-foot increment. Target Autofire area. Duration instantaneous. Save As autofire. Purchase DC 28. Restriction Military (+3).
 
-**Adjudication.** The entry gives autofire targeting and saves but omits the rockets’ damage.
+**2277 damage.** Use 8d6. Future Tech gives the targeting and saves but omits damage (FUTURE-67, PDF pp. 74–78).
 
 ### Buzzsaw Grapple Defense System (PL 5)
 
@@ -126,17 +124,15 @@ Slots 2, hand, arm or shoulders, plus 1 per six-pack. Attack action. Range 200-f
 
 A ranged touch hit attaches the tether and deals 8d6 electricity damage. A critical doubles only the initial damage. Leave it attached to deal 8d6 each round or detach it. The target can break the tether (hardness 10, 20 HP) or use a depolarizing charge.
 
-Slots 1, including hand, arm or shoulders. Attack action. Range 30 feet, ranged touch as printed. Target One target within 150 feet. Duration instantaneous. Save none. Purchase DC None. Restriction none.
-
-**Adjudication.** The range line says 30 feet and the target line gives 150 feet. Its entry has no purchase DC or restriction before Venom starts.
+Slots 1, including hand, arm or shoulders. Attack action. Range 30-foot increments, maximum 150 feet. Choose one target within range. Duration instantaneous. Save none. In 2277, purchase DC 18, unrestricted.
 
 ### Venom Corrosive Spray (PL 5)
 
 Deals 8d6 acid damage.
 
-Slots 1. Attack action. Range Touch. Target One target within reach. Duration instantaneous. Save Reflex half, DC unspecified. Purchase DC None. Restriction none.
+Slots 1. Attack action. Range Touch. Target One target within reach. Duration instantaneous. Save Reflex half, DC unspecified. In 2277, purchase DC 16, Licensed (+1).
 
-**Adjudication.** Two adjacent purchase/restriction pairs appear under Venom (DC 16 Licensed and DC 18 unrestricted). Confirm which belongs to Venom and which to Shock Tether.
+Future Tech gives both prices under Venom. The campaign assigns the unrestricted price to Shock Tether and uses its listed 30 feet as the range increment and 150 feet as the limit (FUTURE-68, PDF p. 75).
 
 ### A–17 Axel Driller Missile (PL 6)
 
@@ -144,7 +140,7 @@ Deal damage two rounds after impact. Ignore half the mecha’s hardness and all 
 
 Slots 1, hand, arm or shoulders, plus 1 per four-pack. Attack action. Range 200-foot increment. Target One target within 2,000 feet. Duration instantaneous. Save none. Purchase DC 26. Restriction Military (+3).
 
-**Adjudication.** The entry describes delayed damage but gives no damage dice.
+**2277 damage.** Use 10d6 for the delayed hit. Future Tech omits the dice (FUTURE-67, PDF pp. 74–78).
 
 ### Flashlock Grenade Launcher (PL 6)
 
@@ -158,7 +154,7 @@ Ignores chaff and flares. Mastercraft grants +1 on attacks. Purchase includes fo
 
 Slots 2, hand, arm or shoulders, plus 1 per four-pack. Attack action. Range 300-foot increment. Target One target within 3,000 feet. Duration instantaneous. Save Reflex DC 17 half. Purchase DC 26. Restriction Military (+3).
 
-**Adjudication.** The entry gives Reflex half but no damage dice.
+**2277 damage.** Use 12d6. Future Tech gives the save but omits the dice (FUTURE-67, PDF pp. 74–78).
 
 ### IC–6 Subduer Ion Cannon (PL 6)
 
@@ -180,11 +176,11 @@ Slots 1 each, hand or arm. Attack action. Range 80-foot increment. Target One ta
 
 ### Radiation Beam (PL 6)
 
-On hit deal 5d6 and expose occupants of the mecha to one round of moderately radioactive material. The weapon lists Fortitude DC 18 against radiation.
+On hit deal 5d6 and expose occupants of the mecha to one round of moderately radioactive material.
 
 Slots 2, including shoulder, hand or arm. Attack action. Range 100-foot increment. Target One target within 1,000 feet. Duration instantaneous. Save Fortitude DC 18 against radiation. Purchase DC 22. Restriction Military (+3).
 
-**Adjudication.** The weapon gives Fortitude DC 18 even though a one-round moderately radioactive source gives low exposure and DC 15 in Future’s general table.
+**In 2277**, use the weapon’s DC instead of DC 15 from Future’s general table. Keep the [low exposure incubation and damage](guide-health.md#radiation-sickness) separate from the hit (FUTURE-69, Future Tech p. 76 and Future p. 82).
 
 ### Sapper Tag (PL 6)
 
@@ -246,7 +242,7 @@ Treat as a normal laser weapon and ignore half the target’s hardness when appl
 
 Slots 1, hand, arm or shoulder. Attack action. Range 150-foot increment. Target One target within 1,500 feet. Duration instantaneous. Save none. Purchase DC 24. Restriction Restricted (+2).
 
-**Adjudication.** The entry says to treat it as a normal laser weapon but gives no base damage or specific equivalent.
+**Campaign damage.** Use 8d6. Future Tech gives no damage or specific equivalent (FUTURE-67, PDF pp. 74–78).
 
 ### V–14 Antimatter Cannon (PL 8)
 

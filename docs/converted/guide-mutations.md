@@ -1,5 +1,7 @@
 # Mutations and psionic powers
 
+Start with the source of the ability. A mutation can change a character permanently or grant a limited number of uses of a power. When a mutation grants a power, record both its [Mutation Point cost](#spend-mutation-points) and its [daily uses](#track-uses-separately-from-power-points).
+
 ## Decide what the character can acquire
 
 **In 2277**, start with the character’s species and [starting traits](fallout-player-traits.md). Those choices do not cost Mutation Points (MP) unless an option says so. Ordinary [radiation exposure](guide-health.md#radiation-exposure) can cause sickness. It does not automatically grant a mutation.
@@ -48,7 +50,7 @@ Source: *D20 Future*, PDF pp. 201–207, Tables 12-1 and 12-2. *d20 Apocalypse*,
 
 The [Apocalypse talents](apocalypse-player-hazards-mutations.md#psionic-talent-major) use half character level as manifester level. Spend MP to acquire the mutation, then track uses each day.
 
-A level 2 Telepath with Wild Talent has five free class uses across known 0-level powers and three separate uses of the feat’s power. See [Core psionic classes](core-player-campaign-options.md) and [power lists](core-player-fx-class-lists.md). In 2277, Wild Talent alone does not unlock Telepath or Battle Mind. Aura Sight and magic FX are reference only.
+A level 2 Telepath with Wild Talent has five free class uses across known 0-level powers and three separate uses of the feat’s power. See [Core psionic classes](core-player-campaign-options.md#telepath) and [Telepath](core-player-fx-class-lists.md#telepath-powers-by-level) and [Battle Mind](core-player-fx-class-lists.md#battle-mind-powers-by-level) power lists. In 2277, Wild Talent alone does not unlock Telepath or Battle Mind. For magic FX, see the [spell reference](guide-magic.md).
 
 Source: *d20 Modern Core Rulebook*, PDF pp. 300–314 and 361–363. *d20 Apocalypse*, PDF pp. 41–44. CORE-34.
 
@@ -56,8 +58,15 @@ Source: *d20 Modern Core Rulebook*, PDF pp. 300–314 and 361–363. *d20 Apocal
 
 Use the [power description](core-player-fx-powers.md) for its action, targets, duration and defenses. Follow [class manifestation rules](core-player-fx-procedures.md#psionic-manifestation) for key abilities, costs, concentration and recovery. A target can have both a saving throw and power resistance.
 
-**2277 exceptions.** [Sensitivity to Psychic Impressions](core-player-fx-powers.md#sensitivity-to-psychic-impressions) costs 2 PP despite being level 2. [Inflict Pain](core-player-fx-powers.md#inflict-pain) deals 3d6 once per manifestation, subject to its save and resistance. Concentrating does not repeat the damage.
+## Psionic exceptions in 2277
 
-For [2277 countermeasures](../fallout-ruleset.md#psionic-effects-and-countermeasures), Power Resistance grants 12 + the manifesting Telepath’s class level. Against a psionic grenade, roll Reflex DC 18 against temporary loss of powers and Will DC 15 against ability damage independently.
+| Power | Where Core differs | How to resolve it |
+| --- | --- | --- |
+| [Sensitivity to Psychic Impressions](core-player-fx-powers.md#sensitivity-to-psychic-impressions) | A level 2 power normally costs 3 PP. The power itself lists 2. | Spend 2 PP. |
+| [Inflict Pain](core-player-fx-powers.md#inflict-pain) | The duration allows up to five rounds of concentration without specifying whether damage repeats. | Apply 3d6 once per manifestation, subject to the save and resistance. |
+| [Power Resistance](core-player-fx-powers.md#power-resistance) | The class list gives 12. The full power adds the Telepath’s level. | Use 12 + the manifesting Telepath’s class level. |
+| Aura Sight | Core uses it in a Telepath 4 ability check example without giving it a power entry. | Reference only. |
 
-Source: *d20 Modern Core Rulebook*, PDF pp. 361–373. [Campaign effects and countermeasures](../fallout-ruleset.md#psionic-effects-and-countermeasures).
+Against a psionic grenade, roll Reflex DC 18 against temporary loss of powers and Will DC 15 against ability damage independently. See [2277 countermeasures](../fallout-ruleset.md#psionic-effects-and-countermeasures).
+
+Source: *d20 Modern Core Rulebook*, PDF pp. 362, 364, 368 and 371–372. [Campaign effects and countermeasures](../fallout-ruleset.md#psionic-effects-and-countermeasures).

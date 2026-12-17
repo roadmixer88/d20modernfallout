@@ -2,13 +2,13 @@
 
 Source: *Fallout d20 Rules*, physical PDF pages 72–79 (Chapter 5 printed 25–32).
 
-The manufactured armor, scratch material, vehicle and vehicle weapon tables are in the [equipment tables](fallout-player-equipment.md).
+Use [manufactured suits](fallout-player-equipment.md#table-5-17--light-armor) as a starting point or [assemble armor from salvaged materials](guide-armor.md#build-a-mixed-suit).
 
 ## Armor in the Wastes
 
 Source: PDF 72–74.
 
-Light armor and poorly made scratch armor are common. Medium armor and average scratch armor are scarcer. Powered and excellent armor are normally difficult to obtain. See [Core armor](core-general-equipment.md) for more options.
+Light armor and poorly made scratch armor are common. Medium armor and average scratch armor are scarcer. Powered and excellent armor are normally difficult to obtain. See [Core armor](../rules-pilot.md#table-4-9-armor) for more options.
 
 Compare [light armor](fallout-player-equipment.md#table-5-17--light-armor), [medium armor](fallout-player-equipment.md#table-5-18--medium-armor) and [powered armor](fallout-player-equipment.md#table-5-19--powered-armor) by local price and proficiency. Use the [2277 model and helmet rulings](guide-armor.md#powered-armor-in-2277) when choosing an advanced suit.
 
@@ -40,6 +40,4 @@ Apply the quality adjustment once to the whole suit. Check its upkeep separately
 
 ## Vehicles
 
-Source: PDF 78–79.
-
-Functioning fusion vehicles are generally easier to find than functioning gasoline vehicles. Check [fuel and the Buggy and Scouter rulings](guide-vehicles.md#choose-a-vehicle-and-fuel) before taking a vehicle out. See [vehicle statistics](fallout-player-equipment.md) for the APC, Buggy, Highwayman, Hummer, Scouter, Tank and Vertibird. For a Vertibird, distinguish crew from passengers when checking [occupant cover](guide-vehicles.md#fire-from-a-vehicle-or-target-an-occupant).
+[Vehicles](guide-vehicles.md#choose-a-vehicle-and-fuel)

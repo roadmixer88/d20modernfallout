@@ -25,7 +25,7 @@ Default to a command word when no activation method is stated or implied. Speaki
 | pair of boots, shoes, or sandals | 1 |
 | tattoos | 6 |
 
-Item saving throw bonuses equal 2 + one-half of caster or manifester level. Against an item effect, use the specific DC or the generic 10 + 1.5 × effect level.
+Item saving throw bonuses equal 2 + one-half of caster or manifester level. For a save against an item effect, use the [item DC rules](guide-magic.md#resolve-an-item-effect).
 
 ## Armor and weapons
 
@@ -57,7 +57,7 @@ Source: PDF page 376.
 | --- | --- | --- |
 | Potion (PDF 376) | 17 + caster level + spell level | Single-use and drinker only. Level 3 maximum. Provoking attack action. Vial Defense 12, hardness 1, HP 1, break DC 12. |
 | Ring (PDF 377) | 25 + caster level | Nonprovoking attack action when active use required. Defense 13, hardness 10, HP 2, break DC 25. |
-| Scroll (PDF 377–378) | 15 + caster level + spell level | Single-use, provoking attack action. See and read text, decipher with Spellcraft DC 15 + spell level or read magic, match arcane/divine and meet stated Intelligence threshold. If below required caster level, check against scroll caster level + 1 or waste the scroll. Defense 9, hardness 0, HP 1, break DC 8. |
+| Scroll (PDF 377–378) | 15 + caster level + spell level | Single-use, provoking attack action. See and read text, match the scroll’s arcane or divine type and [check deciphering and ability requirements](guide-magic.md#resolve-an-item-effect). If below required caster level, check against scroll caster level + 1 or waste the scroll. Defense 9, hardness 0, HP 1, break DC 8. |
 | Staff (PDF 378) | 24 + caster/manifester level + total levels stored | Match type, 50 charges when full, nonprovoking attack action. Reduce DC by 2 for 25 charges. Defense 7, hardness 5, HP 10, break DC 24. |
 | Tattoo (PDF 378–379) | 15 + caster/manifester level + spell/power level | Bearer only, touch and command, nonprovoking attack action. One use. Permanent until activated or dispelled. |
 | Wand (PDF 379) | 24 + caster level + spell level | Match type. One spell up to 4th level, 50 nonrenewable charges, nonprovoking attack action. Reduce DC by 2 for 25 charges. Defense 7, hardness 5, HP 5, break DC 16. |
@@ -131,7 +131,4 @@ Variant arrays follow +1, +2 and +3 in order. A dash means no printed weight.
 
 ## Questions for adjudication
 
-- Scrolls use Spellcraft DC 15 + spell level and a stated Intelligence threshold on PDF 377. General writing uses DC 20 + spell level on PDF 336, and Acolyte spellcasting uses Wisdom. Clarify the two checks and the divine scroll ability requirement.
-- The general formula on PDF 375 can produce half-integer save DCs. Confirm rounding when no explicit DC is listed.
-- The Staff of Illumination prints Reflex DC 15 for searing light on PDF 378, but the spell itself allows no save on PDF 356. Confirm the item’s intended exception. The staff’s Will DC 17 for true seeing agrees with the base spell’s Will save type on PDF 359 and shows a rounded-down DC in this example.
-- Illusory Concealable Vest says enchantment bonus, whereas the armor rules use enhancement bonus on PDF 375.
+[Resolve an item effect](guide-magic.md#resolve-an-item-effect)
