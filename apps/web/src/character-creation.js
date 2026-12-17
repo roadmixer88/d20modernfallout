@@ -194,40 +194,63 @@ export function pendingIntelligence(draft) {
     || Number(draft.mutantIntelligence) < 1 || Number(draft.mutantIntelligence) > 22)
 }
 
+export function firstInvalidStep(destination, draft, context) {
+  // Later choices can change earlier eligibility, so check the whole prefix.
+  for (let index = 0; index < destination; index++) {
+    if (stepProblem(index, draft, context)) return index
+  }
+  return -1
+}
+
 export function stepProblem(index, draft, context) {
+  return Object.values(stepProblems(index, draft, context))[0] ?? ''
+}
+
+export function stepProblems(index, draft, context) {
   const { validScores, heroClass, occupations, occupation, activeOccupationSkills, activeOccupationFeat } = context
+  const problems = {}
   switch (index) {
     case 0:
-      if (!draft.name.trim()) return 'Enter a character name.'
-      if (!/^\d+$/.test(draft.age) || Number(draft.age) < 1) return 'Enter a valid age.'
-      if (draft.species === 'Human' && !draft.background) return 'Choose a Human background.'
-      return ''
+      if (!draft.name.trim()) problems.name = 'Enter a character name.'
+      if (!/^\d+$/.test(draft.age) || Number(draft.age) < 1) problems.age = 'Enter a valid age.'
+      if (draft.species === 'Human' && !draft.background) problems.background = 'Choose a Human background.'
+      break
     case 1: {
       if (draft.method === 'buy') {
         const spent = pointBuyTotal(draft.buy)
-        if (spent === null) return 'Choose scores from 8 to 18.'
-        if (spent !== POINT_BUY_BUDGET) return budgetProblem('ability', spent, POINT_BUY_BUDGET)
-      } else if (!validScores) return 'Enter all six rolled scores from 3 to 18.'
+        if (spent === null) problems.abilities = 'Choose scores from 8 to 18.'
+        else if (spent !== POINT_BUY_BUDGET) problems.abilities = budgetProblem('ability', spent, POINT_BUY_BUDGET)
+      } else if (!validScores) problems.abilities = 'Enter all six rolled scores from 3 to 18.'
       if (pendingIntelligence(draft)) {
-        return 'Enter Intelligence after applying the Super Mutant roll.'
+        problems.mutantIntelligence = 'Enter Intelligence after applying the Super Mutant roll.'
       }
-      if (Object.values(context.scores).some(score => score < 1)) return 'Each adjusted ability score must be at least 1.'
-      return ''
+      if (validScores && ABILITY_KEYS.some(key => !(key === 'INT' && problems.mutantIntelligence) && context.scores[key] < 1)) {
+        problems.adjustedScores = 'Each adjusted ability score must be at least 1.'
+      }
+      break
     }
     case 2:
-      return heroClass ? '' : 'Choose a basic class.'
+      if (!heroClass) problems.class = 'Choose a basic class.'
+      break
     case 3:
-      if (!occupations.length) return draft.species === 'Deathclaw' ? '' : 'Enter an eligible age or review your origin and ability scores.'
-      if (!occupation) return 'Choose an eligible starting occupation.'
+      if (!occupations.length) {
+        if (draft.species !== 'Deathclaw') problems.occupation = 'Enter an eligible age or review your origin and ability scores.'
+        break
+      }
+      if (!occupation) {
+        problems.occupation = 'Choose an eligible starting occupation.'
+        break
+      }
       if (activeOccupationSkills.length !== occupation.skillCount
         || draft.occupationSkills.filter(name => activeOccupationSkills.includes(name)).length !== occupation.skillCount) {
-        return 'Choose ' + occupation.skillCount + ' distinct eligible occupation ' + (occupation.skillCount === 1 ? 'skill.' : 'skills.')
+        problems.occupationSkills = 'Choose ' + occupation.skillCount + ' distinct eligible occupation ' + (occupation.skillCount === 1 ? 'skill.' : 'skills.')
       }
-      if (occupation.featCount && !activeOccupationFeat) return 'Choose an eligible occupation feat.'
-      return ''
-    case 4: return Object.values(startingChoiceProblems(draft, context)).find(Boolean) ?? ''
-    default: return ''
+      if (occupation.featCount && !activeOccupationFeat) problems.occupationFeat = 'Choose an eligible occupation feat.'
+      break
+    case 4:
+      return Object.fromEntries(Object.entries(startingChoiceProblems(draft, context)).filter(([, message]) => message))
   }
+  return problems
 }
 
 function startingTalentProblem(draft, context) {
@@ -276,8 +299,8 @@ export function startingChoiceProblems(draft, context) {
   }
   if (draft.startingGear && context.startingGear.packageName !== draft.startingGear.packageName) {
     problems.details = 'Your origin changed. Open Starting Gear to apply the current package or remove the previous package.'
-  } else if (context.startingGear?.problems.length) problems.details = context.startingGear.problems[0]
-  else if (draft.wealthRoll !== '' && !/^[2-8]$/.test(draft.wealthRoll)) problems.details = 'Enter a 2d4 Wealth roll from 2 to 8.'
+  } else if (context.startingGear?.problems.length) problems.details = context.startingGear.problems.join(' ')
+  if (draft.wealthRoll !== '' && !/^[2-8]$/.test(draft.wealthRoll)) problems.wealthRoll = 'Enter a 2d4 Wealth roll from 2 to 8.'
   return problems
 }
 

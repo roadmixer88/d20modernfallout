@@ -239,7 +239,8 @@ export function StartingChoices({ draft, context, update, problems = {} }) {
       <div className="creation-grid">
         {notes('Additional GM-approved gear (one item per line)', 'gear')}
         <label>Starting Wealth 2d4 roll (optional)
-          <input type="number" min={2} max={8} value={draft.wealthRoll}
+          <input id="creation-wealthRoll" type="number" min={2} max={8} value={draft.wealthRoll}
+            aria-describedby={problems.wealthRoll ? 'creation-wealthRoll-error' : undefined}
             onChange={event => set('wealthRoll')(event.target.value)} />
         </label>
         {notes('Allegiances (one per line)', 'allegiance')}

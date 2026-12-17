@@ -3,7 +3,12 @@
   display: flex; flex-wrap: wrap; gap: .35rem .75rem; list-style: none;
   padding: 0; margin: 1.2rem 0; color: var(--muted);
 }
-.creation-steps li { border-bottom: 2px solid transparent; padding: .35rem .1rem; }
+.creation-steps :is(button, span) {
+  display: flex; align-items: center; min-height: 2.75rem; padding: .35rem .1rem;
+  border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent;
+}
+.creation-steps button { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+.creation-steps button:hover { color: var(--pencil); text-decoration-thickness: 2px; }
 .creation-steps [aria-current="step"] { border-color: var(--accent); color: var(--accent); font-weight: 700; }
 .creation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .65rem 1rem; }
 .creation label :is(select, textarea, input:not([type="radio"], [type="checkbox"])) { display: block; width: 100%; margin-top: .3rem; }

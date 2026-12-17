@@ -6,7 +6,7 @@ import { SheetBrand } from '../components/sheet-brand.jsx'
 import { BackgroundPicker, backgroundSummary } from './background-picker.jsx'
 import { speciesStats } from '../species-change.js'
 import { ABILITY_KEYS, POINT_BUY_BUDGET, POINT_BUY_COSTS, pointBuyTotal } from '../../../../packages/rules/character-creation.js'
-import { abilityNames, buildCharacter, creationContext, initialDraft, occupationFeatOptions, pendingIntelligence, startingChoiceProblems, stepProblem, steps } from '../character-creation.js'
+import { abilityNames, buildCharacter, creationContext, firstInvalidStep, initialDraft, occupationFeatOptions, pendingIntelligence, stepProblems, steps } from '../character-creation.js'
 import { StartingChoices } from './starting-choices.jsx'
 import { OccupationPicker, OccupationReview } from './occupation-picker.jsx'
 import { ClassPicker, ClassReview } from './class-picker.jsx'
@@ -35,7 +35,7 @@ function OccupationFeats({ draft, context, onChange }) {
   </>
 }
 
-const stepTarget = index => ['identity', 'abilities', 'class', 'occupation'][index]
+const reviewStep = steps.length - 1
 
 export function CharacterCreation({ onCancel, onCreate }) {
   const [draft, setDraft] = useState(initialDraft)
@@ -46,19 +46,15 @@ export function CharacterCreation({ onCancel, onCreate }) {
   const errorSummary = useRef(null)
   const context = creationContext(draft)
   const { heroClass, occupation, purchases, skillSpent, species } = context
-  const stats = step === 5 && speciesStats(draft, context)
+  const stats = step === reviewStep && speciesStats(draft, context)
   const spent = pointBuyTotal(draft.buy)
   const remaining = POINT_BUY_BUDGET - spent
 
-  const errors = attempt?.step === step
-    ? step === 4 ? startingChoiceProblems(draft, context)
-      : { [stepTarget(step)]: stepProblem(step, draft, context) }
-    : {}
-  const errorEntries = Object.entries(errors).filter(([, message]) => message)
-  const reviewProblems = step === 5 ? steps.slice(0, 5).map((_, index) => stepProblem(index, draft, { ...context, stats })) : []
+  const errors = attempt ? stepProblems(step, draft, context) : {}
+  const errorEntries = Object.entries(errors)
 
   useLayoutEffect(() => {
-    if (attempt?.step === step && errorSummary.current) errorSummary.current.focus()
+    if (attempt && errorSummary.current) errorSummary.current.focus()
     else heading.current?.focus()
   }, [step, attempt])
 
@@ -68,35 +64,32 @@ export function CharacterCreation({ onCancel, onCreate }) {
 
   const set = key => value => update({ [key]: value })
 
-  function goTo(index) {
-    setAttempt(null)
-    setStep(index)
-  }
-
-  function editReview(index) {
-    setReviewEdit(true)
-    goTo(index)
+  function navigate(destination, editing = false) {
+    const blocked = destination > step ? firstInvalidStep(destination, draft, context) : -1
+    const next = blocked === -1 ? destination : blocked
+    setReviewEdit(editing && next !== reviewStep)
+    setAttempt(blocked === -1 ? null : { destination })
+    setStep(next)
   }
 
   function advance(event) {
     event.preventDefault()
-    const count = step === steps.length - 1 ? step : step + 1
-    const invalid = steps.slice(0, count).findIndex((_, index) => stepProblem(index, draft, context))
-    if (invalid !== -1) {
-      setStep(invalid)
-      setAttempt({ step: invalid })
-    } else if (step === steps.length - 1) {
-      onCreate(buildCharacter(draft, context))
-    } else if (reviewEdit) {
-      setReviewEdit(false)
-      goTo(steps.length - 1)
-    } else {
-      goTo(step + 1)
+    if (step !== reviewStep) return navigate(reviewEdit ? reviewStep : step + 1, reviewEdit)
+    const blocked = firstInvalidStep(reviewStep, draft, context)
+    if (blocked === -1) return onCreate(buildCharacter(draft, context))
+    setStep(blocked)
+    setAttempt({ destination: reviewStep })
+  }
+
+  function target(key) {
+    return {
+      id: 'creation-' + key,
+      'aria-describedby': errors[key] ? 'creation-' + key + '-error' : undefined,
     }
   }
 
   function input(label, key, props = {}) {
-    return <label>{label}<input {...props} value={draft[key]} onChange={event => set(key)(event.target.value)} /></label>
+    return <label>{label}<input {...target(key)} {...props} value={draft[key]} onChange={event => set(key)(event.target.value)} /></label>
   }
 
   function notes(label, key) {
@@ -106,15 +99,19 @@ export function CharacterCreation({ onCancel, onCreate }) {
   return <main className="sheet creation">
     <SheetBrand />
     <h1>Create a character</h1>
-    <ol className="creation-steps" aria-label="Creation steps">
-      {steps.map((label, index) => <li key={label} aria-current={step === index ? 'step' : undefined}>
-        {index + 1}. {label}
-      </li>)}
-    </ol>
+    <nav aria-label="Creation steps">
+      <ol className="creation-steps">
+        {steps.map((label, index) => <li key={label}>
+          {step === index
+            ? <span aria-current="step">{index + 1}. {label}</span>
+            : <button type="button" onClick={() => navigate(index)}>{index + 1}. {label}</button>}
+        </li>)}
+      </ol>
+    </nav>
     <form className="panel" noValidate onSubmit={advance}>
       <h2 ref={heading} tabIndex={-1}>{steps[step]}</h2>
       {errorEntries.length > 0 && <div className="creation-error-summary" ref={errorSummary} tabIndex={-1} role="alert">
-        <h3>Resolve these issues to continue</h3>
+        <h3>Complete {steps[step]} before going to {steps[attempt.destination]}</h3>
         <ul>{errorEntries.map(([target, message]) => <li key={target}>
           <a id={'creation-' + target + '-error'} href={'#creation-' + target} onClick={event => {
             event.preventDefault()
@@ -123,7 +120,7 @@ export function CharacterCreation({ onCancel, onCreate }) {
         </li>)}</ul>
       </div>}
 
-      {step === 0 && <section id="creation-identity" tabIndex={-1} aria-describedby={errors.identity ? "creation-identity-error" : undefined}>
+      {step === 0 && <section id="creation-identity">
         <div className="creation-grid">
           {input('Character name', 'name', { required: true })}
           {input('Player name', 'player')}
@@ -131,14 +128,16 @@ export function CharacterCreation({ onCancel, onCreate }) {
           {input('Origin or home settlement', 'origin')}
         </div>
         <SpeciesPicker draft={draft} context={context} update={update} />
-        {draft.species === 'Human' && <BackgroundPicker draft={draft} context={context} update={update} />}
+        {draft.species === 'Human' && <div {...target('background')} tabIndex={-1}>
+          <BackgroundPicker draft={draft} context={context} update={update} />
+        </div>}
         <label className="creation-check"><input type="checkbox" checked={draft.groundTransport}
           onChange={event => set('groundTransport')(event.target.checked)} />
           My origin includes ground transport experience</label>
         {notes('Appearance', 'appearance')}
         <Source record={(draft.species === 'Human' && startingBackgrounds.find(item => item.name === draft.background)) || species} />
       </section>}
-      {step === 1 && <section id="creation-abilities" tabIndex={-1} aria-describedby={errors.abilities ? "creation-abilities-error" : undefined}>
+      {step === 1 && <section {...target('abilities')} tabIndex={-1}>
         <fieldset className="creation-method">
           <legend>Generate ability scores</legend>
           {['buy', 'rolled'].map(method => <label key={method}>
@@ -153,7 +152,7 @@ export function CharacterCreation({ onCancel, onCreate }) {
             {' · '}{spent} spent · {POINT_BUY_BUDGET} total
           </p>
           : <p>Enter the six scores you rolled before applying species adjustments.</p>}
-        <div className="creation-grid">
+        <div className="creation-grid" {...target('adjustedScores')} tabIndex={-1}>
           {ABILITY_KEYS.map((key, index) => draft.method === 'buy'
             ? <label key={key}>{abilityNames[index]}
               <select value={draft.buy[key]} onChange={event => update({
@@ -179,19 +178,23 @@ export function CharacterCreation({ onCancel, onCreate }) {
         <p className="source">d20 Modern Core Rulebook, PDF p. 16 · Campaign ruling FALLOUT-10</p>
       </section>}
 
-      {step === 2 && <section id="creation-class" tabIndex={-1} aria-describedby={errors.class ? "creation-class-error" : undefined}>
+      {step === 2 && <section {...target('class')} tabIndex={-1}>
         <ClassPicker draft={draft} context={context} update={update} />
         <Source record={heroClass} />
       </section>}
-      {step === 3 && <section id="creation-occupation" tabIndex={-1} aria-describedby={errors.occupation ? "creation-occupation-error" : undefined}>
+      {step === 3 && <section {...target('occupation')} tabIndex={-1}>
         {draft.species === 'Deathclaw'
         ? <p>Deathclaws start without an occupation.</p>
         : <>
           <OccupationPicker draft={draft} context={context} onChange={set('occupation')} />
           {!draft.age && <p>Enter your character’s age in Identity &amp; origin to check age requirements.</p>}
           {occupation && <>
-            <OccupationFeats draft={draft} context={context} onChange={set('occupationFeat')} />
-            {!!occupation.skillCount && <OccupationSkills draft={draft} context={context} onChange={set('occupationSkills')} />}
+            {(!!occupation.featCount || draft.occupationFeat) && <div {...target('occupationFeat')} tabIndex={-1}>
+              <OccupationFeats draft={draft} context={context} onChange={set('occupationFeat')} />
+            </div>}
+            {!!occupation.skillCount && <div {...target('occupationSkills')} tabIndex={-1}>
+              <OccupationSkills draft={draft} context={context} onChange={set('occupationSkills')} />
+            </div>}
             <Source record={occupation} />
           </>}
         </>}
@@ -199,7 +202,7 @@ export function CharacterCreation({ onCancel, onCreate }) {
 
       {step === 4 && <StartingChoices draft={draft} context={context} update={update} problems={errors} />}
 
-      {step === 5 && <>
+      {step === reviewStep && <>
         <div className="creation-review">
           {[
             ['Identity & origin', <>
@@ -240,9 +243,8 @@ export function CharacterCreation({ onCancel, onCreate }) {
           ].map(([label, content], index) => <section className="creation-review-group" key={label}>
             <div className="creation-review-title">
               <h3>{label}</h3>
-              <button className="text-button" type="button" onClick={() => editReview(index)}>Edit {label.toLowerCase()}</button>
+              <button className="text-button" type="button" onClick={() => navigate(index, true)}>Edit {label.toLowerCase()}</button>
             </div>
-            {reviewProblems[index] && <p className="creation-error">{reviewProblems[index]}</p>}
             {content}
           </section>)}
         </div>
@@ -251,8 +253,8 @@ export function CharacterCreation({ onCancel, onCreate }) {
 
       <div className="creation-actions">
         <button type="button" onClick={onCancel}>Cancel creation</button>
-        {step > 0 && <button type="button" onClick={() => goTo(step - 1)}>Back</button>}
-        <button className="creation-primary" type="submit">{step === steps.length - 1 ? 'Create character' : reviewEdit ? 'Return to review' : 'Continue'}</button>
+        {step > 0 && <button type="button" onClick={() => navigate(step - 1)}>Back</button>}
+        <button className="creation-primary" type="submit">{step === reviewStep ? 'Create character' : reviewEdit ? 'Return to review' : 'Continue'}</button>
       </div>
     </form>
   </main>
