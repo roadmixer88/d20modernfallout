@@ -62,7 +62,7 @@ export function PairedAttacks({ character, profiles, activeArmor, onRoll, contex
       </option>)}
     </select>
   </label>
-  return <Disclosure label="Full attack" summary={off ? 'Two hands' : result.hands[0].attacks.length + ' primary'}>
+  return <Disclosure label="Full attack" summary={off ? 'Two hands' : result.error ? 'Choose use' : result.hands[0].attacks.length + ' primary'}>
     <div className="paired-attacks">
       {pick('primary', 'Primary hand', primary)}
       {pick('off', 'Off hand', off)}

@@ -4,12 +4,31 @@ import { afterEach, expect, test, vi } from 'vitest'
 import { listCampaignEquipment } from '../../../../packages/compendium/campaign-equipment.js'
 import { changeValue, click, render } from '../test-dom.js'
 import { CharacterSheet } from './test-sheet.jsx'
+import { sampleCharacter } from '../sample.js'
+import { saveCharacter, loadCharacter } from '../character-storage.js'
 
 const catalog = listCampaignEquipment()
 const storageKey = 'd20-modern-fallout-rowan-v1'
 const saved = () => JSON.parse(localStorage.getItem(storageKey))
 const loadCatalog = async () => catalog
 afterEach(() => vi.restoreAllMocks())
+
+test('Gear and Overview show the same Flower Child risk and withdrawal as the dose roll', async () => {
+  const jet = catalog.find(item => item.name === 'Jet')
+  saveCharacter(localStorage, { ...sampleCharacter, created: true, id: 'flower', feats: [{ name: 'Flower Child' }],
+    inventory: [{ id: 'jet', name: 'Jet', catalogId: jet.id, stockUnit: jet.stockUnit, quantity: 1 }] })
+  const sheet = render(<CharacterSheet loadCatalog={loadCatalog} />)
+  const go = section => act(async () => changeValue(sheet.querySelector('#section'), section))
+  await go('gear')
+  expect(sheet.textContent).toContain('Personal addiction chance · 45%')
+  vi.spyOn(Math, 'random').mockReturnValue(.44)
+  click(sheet.querySelector('[aria-label="Use Jet"]'))
+  expect(sheet.querySelector('.roll-label').textContent).toContain('45%')
+  await go('overview')
+  click(sheet.querySelector('[aria-label^="Start withdrawal for Jet"]'))
+  expect(loadCharacter(localStorage).conditions.find(c => c.kind === 'withdrawal').durationMinutes).toBe(30)
+  expect(sheet.querySelector('.conditions').textContent).toContain('30 min')
+})
 
 async function session(names = [], hp = 18, quantity = 1) {
   const inventory = names.map(name => {

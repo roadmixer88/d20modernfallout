@@ -97,6 +97,9 @@ function withExtraAttack(character, hands, armor) {
 }
 
 export function fullAttack(character, primary, off, armor) {
+  if (primary.options?.chooseHands || off?.options?.chooseHands) {
+    return { error: 'Choose how you hold the weapon to apply One Hander.' }
+  }
   const count = primaryAttacks(character)
   if (!off) return withExtraAttack(character, [hand(primary, 'Primary', count)], armor)
   if (!primary.use || !off.use) return { error: 'Confirm how each item is held to calculate the penalties.' }

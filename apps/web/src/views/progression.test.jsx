@@ -64,6 +64,34 @@ test('records capped XP, stages and applies a level once, then restores the shee
   expect(sheet.querySelector('.level-draft')).toBeNull()
 })
 
+test('Mutate stages the exchange and saves the selected trait only after review', () => {
+  const save = vi.fn(() => 'Saved.')
+  const character = { ...sampleCharacter, level: 8, effectiveLevel: 8, xp: 36000, talents: [],
+    classes: [{ name: 'Strong', levels: 8 }], specialAbilities: [{ name: 'Jinxed' }] }
+  const sheet = render(<Progression character={character} onSaveProgression={save} />)
+  const button = label => [...sheet.querySelectorAll('button')].find(b => b.textContent === label)
+  choose(sheet, 'core.class.strong-hero')
+  for (const name of ['Melee Smash', 'Mutate']) click(sheet.querySelector('.level-award input[aria-label="' + name + '"]'))
+  const [hp, profession] = sheet.querySelectorAll('.level-draft input[type=number]')
+  changeValue(hp, '4')
+  changeValue(profession, '5')
+  click(button('Allocate skills'))
+  changeValue(sheet.querySelector('select[aria-label="Jump purchased ranks"]'), '5')
+  click(button('Apply ranks'))
+  const [remove, add] = sheet.querySelectorAll('.level-draft fieldset select')
+  changeValue(remove, 'Jinxed')
+  changeValue(add, 'Tech Wizard')
+  expect(button('Review level 9').disabled).toBe(true)
+  changeValue(sheet.querySelectorAll('.level-draft fieldset select')[2], 'Computer Use')
+  expect(button('Review level 9').disabled, sheet.querySelector('.level-actions').textContent).toBe(false)
+  click(button('Review level 9'))
+  expect(sheet.querySelector('dialog').textContent).toContain('Jinxed → Tech Wizard')
+  expect(save).not.toHaveBeenCalled()
+  click(button('Apply level 9'))
+  expect(save.mock.calls[0][0].specialAbilities[0]).toMatchObject({ name: 'Tech Wizard', option: 'Computer Use' })
+  expect(character.specialAbilities[0].name).toBe('Jinxed')
+})
+
 test('uses new Profession ranks even on a failed Wealth check', () => {
   expect(professionGain(5, 4, [{ name: 'Profession', ranks: 6 }])).toBe(2)
   expect(professionGain(5, 10, [])).toBe(2)

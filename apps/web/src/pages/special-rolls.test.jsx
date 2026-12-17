@@ -11,6 +11,75 @@ const actor = { ...sampleCharacter, id: 'hero', created: true, actionPoints: 2 }
 const button = (root, name) => [...root.querySelectorAll('button')].find(b => b.textContent === name)
 const roll = root => click(root.querySelector('[aria-label="Roll Dexterity"]'))
 
+// Core PDF pp. 37, 131–132, Fallout p. 15. Always test the retained die for exceptions.
+test.each([
+  [10, 15, false, 'Miss', 'Hit'],
+  [1, 6, false, 'Miss', 'Miss'],
+  [2, 7, true, 'Miss', 'Miss'],
+  [20, 99, false, 'Threat', 'Threat'],
+])('an AP updates unarmed resolution on natural %i against Defense %i', (die, defense, jinxed, before, after) => {
+  saveCharacter(localStorage, { ...actor, specialAbilities: jinxed ? [{ name: 'Jinxed' }] : [] })
+  const root = sheet()
+  const strike = root.querySelector('.unarmed-strike')
+  changeValue(strike.querySelector('input[type=number]'), String(defense))
+  const random = vi.spyOn(Math, 'random').mockReturnValueOnce((die - .5) / 20).mockReturnValue(.99)
+  try {
+    click(strike.querySelector('[aria-label="Roll Unarmed attack"]'))
+    expect(strike.querySelector('[role=status]').textContent).toContain(before)
+    click(button(root, 'Spend 1 AP'))
+    expect(root.querySelector('.roll-result strong').textContent).toBe(String(die + 4 + 6))
+    expect(strike.querySelector('[role=status]').textContent).toContain(after)
+  } finally { random.mockRestore() }
+})
+
+test.each([false, true])('AP updates only the unarmed result after editing another target (prior weapon roll %s)', prior => {
+  saveCharacter(localStorage, actor)
+  const root = sheet()
+  if (prior) click(root.querySelector('[aria-label="Roll Club attack"]'))
+  const strike = root.querySelector('.unarmed-strike')
+  changeValue(strike.querySelector('input[type=number]'), '15')
+  const target = [...root.querySelectorAll('.attack-options label')].find(l => l.textContent.includes('Target Defense'))
+  const random = vi.spyOn(Math, 'random').mockReturnValueOnce(.46).mockReturnValue(.99)
+  try {
+    click(strike.querySelector('[aria-label="Roll Unarmed attack"]'))
+    changeValue(target.querySelector('input'), '22')
+    click(button(root, 'Spend 1 AP'))
+    expect(strike.querySelector('[role=status]').textContent).toContain('Hit')
+    expect(target.querySelector('input').value).toBe('22')
+  } finally { random.mockRestore() }
+})
+
+test('modifying attack history does not restore a cleared target', () => {
+  saveCharacter(localStorage, actor)
+  const root = sheet()
+  const strike = root.querySelector('.unarmed-strike')
+  const defense = strike.querySelector('input[type=number]')
+  changeValue(defense, '15')
+  click(strike.querySelector('[aria-label="Roll Unarmed attack"]'))
+  changeValue(defense, '25')
+  click(button(root, 'Spend 1 AP'))
+  expect(defense.value).toBe('25')
+  expect(strike.querySelector('[role=status]')).toBeNull()
+})
+
+test('Action Trust can confirm a Club critical without another confirmation roll (Future p. 27)', () => {
+  saveCharacter(localStorage, { ...actor, id: 'officer', name: 'Sky', classes: [{ name: 'Field Officer', levels: 10 }] })
+  saveCharacter(localStorage, actor)
+  const root = sheet()
+  const target = [...root.querySelectorAll('.attack-options label')].find(l => l.textContent.includes('Target Defense'))
+  changeValue(target.querySelector('input'), '15')
+  const random = vi.spyOn(Math, 'random').mockReturnValueOnce(.99).mockReturnValueOnce(.46).mockReturnValue(0)
+  try {
+    click(root.querySelector('[aria-label="Roll Club attack"]'))
+    click(button(root, 'Confirm Club'))
+    expect(root.textContent).toContain('Not confirmed')
+    click(button(root, 'Action Trust · Sky'))
+    expect(root.textContent).toContain('Confirmed · critical on hit')
+    expect(root.querySelector('.roll-result strong').textContent).toBe('16')
+    expect(random).toHaveBeenCalledTimes(4)
+  } finally { random.mockRestore() }
+})
+
 test('turn choices follow the active sheet while roll history stays with each character', () => {
   saveCharacter(localStorage, { ...actor, id: 'other' })
   saveCharacter(localStorage, actor)

@@ -70,7 +70,7 @@ export function LevelDraft({ character, catalog, state, option, increase, facts,
   const trigger = useRef(null)
   const draft = { ...fields, increase, facts, classId: option.hero.id }
   const update = changes => setFields(previous => ({ ...previous, ...changes }))
-  const { errors, character: updated, hpGain, budget, student, training, slots, wealth, wealthGain, grants }
+  const { errors, character: updated, hpGain, budget, student, training, slots, wealth, wealthGain, grants, exchange }
     = levelUp(character, catalog, draft)
   const level = state.next.level
   const hitDie = result.hp?.hitDie
@@ -81,7 +81,7 @@ export function LevelDraft({ character, catalog, state, option, increase, facts,
   return <section className="level-draft" aria-label="Level choices">
     <h3 id="level-choices" tabIndex={-1}>Level {level} choices · {option.hero.name} {option.levels}</h3>
     <FeatureChoices grants={grants} values={fields.features} set={features => update({ features })} onRoll={onRoll} />
-    {slots.filter(slot => slot.key !== 'general').map(award)}
+    {slots.filter(slot => !['general', 'traitFeat'].includes(slot.key)).map(award)}
     <div className="level-fields">
       <label>Hit Die result
         <input type="number" min="1" max={hitDie?.split('d')[1]} value={fields.hpRoll ?? ''}
@@ -110,6 +110,23 @@ export function LevelDraft({ character, catalog, state, option, increase, facts,
         update({ languages, purchases: { ...fields.purchases, ...Object.fromEntries(purchases.map(row => [row.id, row.points])) } })
       }} />}
     {slots.filter(slot => slot.key === 'general').map(award)}
+    {exchange && <fieldset>
+      <legend>Mutate</legend>
+      <FeatureChoices grants={{ features: [], choices: exchange.choices }} values={fields.exchange}
+        set={values => update({ exchange: { ...values, confirmed: false, complication: false }, traitFeat: undefined })} />
+      {exchange.benefit && <p>{exchange.benefit}</p>}
+      {slots.filter(slot => slot.key === 'traitFeat').map(award)}
+      {exchange.complication && <label className="level-verify">
+        <input type="checkbox" checked={!!fields.exchange?.complication}
+          onChange={e => update({ exchange: { ...fields.exchange, complication: e.target.checked } })} />
+        The GM and I agreed on a future complication.
+      </label>}
+      {exchange.verify && <label className="level-verify">
+        <input type="checkbox" checked={!!fields.exchange?.confirmed}
+          onChange={e => update({ exchange: { ...fields.exchange, confirmed: e.target.checked } })} />
+        The GM confirmed that I still meet all remaining prerequisites.
+      </label>}
+    </fieldset>}
     {wealth != null && <>
       <div className="level-fields">
         <label>Profession check total
@@ -147,6 +164,10 @@ export function LevelDraft({ character, catalog, state, option, increase, facts,
           ['Action points', character.actionPoints + ' → ' + updated.actionPoints],
           ...(fields.allegiance !== undefined ? [['Allegiances', updated.allegiances.join(' → ') || 'None']] : []),
           ...slots.map(slot => [slot.title, [slot.selected?.name, fields[slot.key]?.option].filter(Boolean).join(' · ')]),
+          ...(exchange ? [['Trait', exchange.from + ' → ' + exchange.to],
+            ...(exchange.to === 'Tech Wizard' ? [['Skill', exchange.replacement.option]] : []),
+            ...[exchange.lost, exchange.traded].filter(Boolean).map(f => ['Remove feat', f.name]),
+            ...exchange.grants.map(f => ['Granted feat', f.name])] : []),
           ...grants.features.map(f => ['Class feature', [f.name, f.option].filter(Boolean).join(' · ')]),
           ...grants.feats.map(f => ['Granted feat', [f.name, f.option].filter(Boolean).join(' · ')]),
           ...grants.talents.map(t => ['Granted talent', t.name]),

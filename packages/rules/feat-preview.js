@@ -1,6 +1,7 @@
 import { generalFeats, permanentRestrictions } from '../compendium/feat-options.js'
 import { featLimit, featSpecialization, parseStartingFeat, prerequisiteChecks } from './starting-feats.js'
 import { activeSaveDrawbacks } from './passives.js'
+import { heldTraits } from './mutate.js'
 
 const byId = new Map(generalFeats.map(feat => [feat.id, feat]))
 const byName = new Map(generalFeats.map(feat => [feat.name, feat]))
@@ -59,6 +60,9 @@ export function previewFeats(character, state, option, increase) {
     const result = { id, name, benefit, source: citation({ ...feat, ruling: reference.ruling ?? feat.ruling }, hero.source) }
     const status = (status, reason) => ({ ...result, status, reason })
     const count = counts.get(id) ?? 0
+    if (id === 'fallout.feat.mutate' && !heldTraits(character).length) {
+      return status('blocked', 'Requires a starting trait to replace.')
+    }
     const conflict = drawbacks.find(drawback => drawback.incompatible === name)
     if (conflict) return status('blocked', 'Incompatible with ' + conflict.name + '.')
     if (feat.prerequisites == null) {

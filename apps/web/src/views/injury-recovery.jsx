@@ -30,6 +30,7 @@ export function InjuryRecovery({ character, activeArmor, onRoll, latestRoll, onR
 
   return <section aria-label="Injury and recovery">
     <h3>{titles[phase]}</h3>
+    {phase === 'dead' && <p>Ending an effect cannot restore life. For a GM correction, check Constitution and save Current HP.</p>}
     {(conscious || ['disabled', 'awake', 'healing'].includes(phase)) &&
       <p>One move or attack action per round. Attacks and other strenuous actions cost 1 HP after completion.</p>}
     {phase === 'dying' && <>

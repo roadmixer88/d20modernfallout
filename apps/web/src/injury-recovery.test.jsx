@@ -1,11 +1,13 @@
 // @vitest-environment jsdom
 import React from 'react'
 import { afterEach, expect, test, vi } from 'vitest'
-import { reconcileInjury } from '../../../packages/rules/injury-recovery.js'
-import { loadCharacter, saveCharacter } from './character-storage.js'
+import { injuryStatus, reconcileInjury } from '../../../packages/rules/injury-recovery.js'
+import { endDose, maximumHp, startWithdrawal } from '../../../packages/rules/chem-effects.js'
+import { inventoryProfiles } from '../../../packages/compendium/inventory-profiles.js'
+import { loadCharacter, saveCharacter, savedCharacters } from './character-storage.js'
 import { CharacterSheet } from './pages/test-sheet.jsx'
 import { sampleCharacter } from './sample.js'
-import { click, render } from './test-dom.js'
+import { changeValue, click, render } from './test-dom.js'
 
 afterEach(() => vi.restoreAllMocks())
 
@@ -26,6 +28,52 @@ function patient(hp, created = true, overrides = {}) {
 }
 
 const conscious = { talents: [{ name: 'Remain Conscious' }] }
+
+test('a successful Minor Medical Miracle can still save a dead ally (Core p. 182)', () => {
+  const ally = { ...sampleCharacter, created: true, id: 'ally', name: 'Kit', hp: -13 }
+  saveCharacter(localStorage, ally)
+  saveCharacter(localStorage, { ...ally, id: 'doc', name: 'Ash', hp: 22, level: 7,
+    classes: [{ name: 'Field Medic', levels: 7 }],
+    skillModifiers: { 'core.skill.treat-injury': [{ source: 'Training', amount: 12 }] } })
+  const sheet = render(<CharacterSheet />)
+  click(sheet.querySelector('.situational summary'))
+  changeValue(sheet.querySelector('[aria-label="Situational ability"]'), 'core.minor-medical-miracle')
+  click(sheet.querySelector('.ability-form input[type=radio]'))
+  vi.spyOn(Math, 'random').mockReturnValue(.99)
+  click(sheet.querySelector('.ability-form button'))
+  expect(savedCharacters(localStorage).find(row => row.id === 'ally').hp).toBe(0)
+})
+
+test.each([[-7, -13], [10, 10]])('Buffout withdrawal expiry preserves death at %i starting HP (Core p. 142, Fallout p. 52)', (hp, after) => {
+  const buffout = inventoryProfiles().find(item => item.name === 'Buffout')
+  const state = startWithdrawal({ ...sampleCharacter, hp }, buffout, undefined, { manual: true })
+  expect(state.hp).toBe(hp - 6)
+  const withdrawal = state.conditions.find(row => row.kind === 'withdrawal')
+  const expired = endDose({ ...sampleCharacter, ...state }, withdrawal)
+  expect(expired.hp).toBe(after)
+  const { sheet } = patient(state.hp, true, state)
+  click(sheet.querySelector('[aria-label="Dismiss Buffout withdrawal"]'))
+  const saved = loadCharacter(localStorage)
+  expect(saved.hp).toBe(after)
+  expect(maximumHp(saved)).toBe(maximumHp(sampleCharacter))
+  expect(saved.conditions.map(row => row.kind)).toEqual(['addiction'])
+  expect(injuryStatus(saved)?.phase === 'dead').toBe(hp < 0)
+})
+
+test('Constitution death survives expiry and reload until a direct GM HP correction', () => {
+  const condition = { name: 'Drain', kind: 'consumable', id: 'drain',
+    effects: [{ op: 'add', target: 'ability.constitution.score', value: -12 }] }
+  const { sheet, panel } = patient(4, true, { conditions: [condition] })
+  expect(panel.textContent).toContain('Dead')
+  click(sheet.querySelector('[aria-label="Dismiss Drain"]'))
+  const saved = loadCharacter(localStorage)
+  expect(saved.conditions).toEqual([])
+  expect(injuryStatus(saved).phase).toBe('dead')
+  const field = sheet.querySelector('#edit-hp')
+  changeValue(field, '8')
+  click(field.form.querySelector('button[type=submit]'))
+  expect(injuryStatus(loadCharacter(localStorage))).toBeNull()
+})
 test('Remain Conscious keeps stabilization saves and skips waking on success (Core pp. 26, 142, CORE-63)', () => {
   const { sheet, panel, check } = patient(-2, true, conscious)
   expect(sheet.querySelector('[aria-label="Roll Club attack"]')).toBeTruthy()

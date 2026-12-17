@@ -1,22 +1,30 @@
 import { maximumHp, maximumHpChange, savingThrow } from './character-totals.js'
 export { maximumHp } from './character-totals.js'
 import { applyDamage } from './damage.js'
-import { injuryStatus } from './injury-recovery.js'
+import { injuryStatus, preserveDeath } from './injury-recovery.js'
 import { conditionTotal, manualRollModifiers } from './conditions.js'
+import { featCount } from './passives.js'
 
 // Drugs in the Wasteland pp. 1–2, FALLOUT-01/06 and DRUGS-01–04.
 // Each event is resolved explicitly by the player at its in-game deadline.
 const reliant = character => character.specialAbilities?.some(trait => trait.name === 'Chemical Reliant')
 const resistant = character => character.specialAbilities?.some(trait => trait.name === 'Chemical Resistance')
 const durationFactor = character => resistant(character) ? 0.5 : 1
-const adverse = (character, minutes) => minutes * durationFactor(character) * (reliant(character) ? 0.5 : 1)
+// Fallout pp. 15, 18, FALLOUT-49. Multiply before applying the percentile cap.
+const flowerFactor = character => featCount(character, 'Flower Child') ? 0.5 : 1
+const aftereffectFactor = character => durationFactor(character) * flowerFactor(character) * (reliant(character) ? 0.5 : 1)
+
+export function addictionChance(character, base) {
+  const chance = base * flowerFactor(character) * (resistant(character) ? 0.5 : 1) * (reliant(character) ? 2 : 1)
+  return Math.min(100, Math.floor(chance))
+}
 const id = () => globalThis.crypto.randomUUID()
 const phases = ['withdrawal', 'addiction', 'recovery']
 
 export function changeConditions(character, conditions, hp = character.hp) {
   // Constitution changes grant or remove normal HP once, including on expiry.
   const currentDelta = conditionTotal({ conditions }, 'stat.current-hp') - conditionTotal(character, 'stat.current-hp')
-  return { conditions, hp: hp + currentDelta + maximumHpChange(character, { ...character, conditions }) }
+  return preserveDeath(character, { conditions, hp: hp + currentDelta + maximumHpChange(character, { ...character, conditions }) })
 }
 
 function effectRoll(character, roll, target, label, dice, minimum = 0) {
@@ -62,9 +70,13 @@ export function startWithdrawal(character, profile, roll, { manual = false } = {
     durationMinutes = effectRoll(character, roll, 'roll.duration', 'RadAway withdrawal hours', '2d6', 1) * 60
     durationText = undefined
   }
-  if (durationMinutes) durationMinutes = adverse(character, durationMinutes)
-  if (durationText && adverse(character, 1) !== 1) {
-    durationText = adverse(character, 12) + ' hours awake or ' + adverse(character, 8) + ' hours asleep'
+  const factor = aftereffectFactor(character)
+  if (durationMinutes) durationMinutes *= factor
+  if (durationText && factor !== 1) {
+    durationText = durationText.replace(/\d+ hours/g, hours => {
+      const count = parseInt(hours, 10) * factor
+      return count + (count === 1 ? ' hour' : ' hours')
+    })
   }
   const withdrawal = { id: id(), name: profile.name + ' withdrawal', kind: 'withdrawal', sourceId: profile.id,
     effects: profile.withdrawalEffects, durationMinutes, durationText,
@@ -92,12 +104,12 @@ function activeDose(character, profile) {
     description: profile.conditionText ?? profile.effect, durationMinutes: profile.durationMinutes,
     effects: profile.activeEffects ?? [] }
   if (profile.crash) {
-    const durationMinutes = adverse(character, profile.crash.durationMinutes)
+    const durationMinutes = profile.crash.durationMinutes * aftereffectFactor(character)
     dose.crash = { ...profile.crash, durationMinutes,
       description: profile.crash.description.replace('1 hour', durationMinutes + ' minutes') }
   }
   if (['drugs.drug.healing-powder', 'drugs.drug.stimpack'].includes(profile.id)) {
-    dose.durationMinutes = adverse(character, dose.durationMinutes)
+    dose.durationMinutes *= aftereffectFactor(character)
   } else if (dose.durationMinutes && profile.kind === 'chem') {
     dose.durationMinutes *= durationFactor(character)
   }
@@ -139,7 +151,7 @@ export function takeDose(character, profile, roll, recoveryId, herbal) {
       description: 'This patient can receive another treatment after 24 hours.' })
   }
   if (profile.addictionChancePercent) {
-    const chance = Math.min(100, profile.addictionChancePercent * (reliant(character) ? 2 : 1) * (resistant(character) ? 0.5 : 1))
+    const chance = addictionChance(character, profile.addictionChancePercent)
     const result = effectRoll(character, roll, 'roll.addiction', profile.name + ' addiction ≤ ' + chance + '%', '1d100', 1)
     const existing = conditions.some(c => c.sourceId === profile.id && ['addiction', 'withdrawal'].includes(c.kind))
     if (existing || result <= chance) {

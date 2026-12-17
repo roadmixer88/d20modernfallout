@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { reconcileCombatState } from '../../../packages/rules/total-defense.js'
+import { preserveDeath } from '../../../packages/rules/injury-recovery.js'
 import { refreshCatalogGear } from './character-inventory.js'
 import {
   loadSheet, refreshStoredGear, removeSavedCharacter, saveCharacter, selectSavedCharacter, unsafeSave,
@@ -19,7 +20,13 @@ export function useRoster(storage) {
   const [creationStatus, setCreationStatus] = useState(blocked.sample || blocked.roster ? unsafeSave : '')
   const character = roster.find(member => member.id === activeId) ?? sample
 
-  function persist(updated, others = []) {
+  function persist(updated, others = [], { editHP = false } = {}) {
+    // Direct HP corrections are explicit. Medical miracles are resolved
+    // separately on the caregiver's sheet and delivered through others.
+    if (character.id === updated.id) {
+      if (!editHP) updated = preserveDeath(character, updated)
+      else if (updated.injuryRecovery?.phase === 'dead') updated = { ...updated, injuryRecovery: undefined }
+    }
     updated = reconcileCombatState(character, updated)
     others = others.map(ally => reconcileCombatState(roster.find(member => member.id === ally.id), ally))
     // Retry a failed transfer as one unit, even if only one participant edits next.

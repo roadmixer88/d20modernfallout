@@ -139,6 +139,8 @@ In 2277, resolve differences [one chem at a time](#chem-variants-by-source). In 
 
 **Recovery in 2277.** A failed save keeps progress. Reuse resets it. Before that day’s save, Treat Injury DC 20 lowers the Fortitude DC to 25 on success. For temporary relief or an immediate cure, see [Fixer and Addictol](drugs.md#new-and-completed-chem-entries).
 
+**Combining chemical traits.** Flower Child halves addiction risk and the duration of timed aftereffects, including withdrawal and crashes. It leaves benefits and reuse deadlines unchanged. Multiply its effects with Chemical Resistance or Chemical Reliant before capping the risk at 100% and rounding down to a whole percentage. With Flower Child alone, Jet has a 45% addiction chance and 30 minutes of withdrawal. With Chemical Resistance too, those become 22% and 15 minutes (Fallout pp. 15, 18, FALLOUT-49).
+
 Source: *Fallout d20 Rules*, PDF pp. 52–53. *Drugs in the Wasteland*, PDF pp. 1–2. Campaign rulings FALLOUT-01, FALLOUT-02 and DRUGS-01 through DRUGS-04.
 
 ## Chem effects by dose

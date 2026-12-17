@@ -384,7 +384,7 @@ export function buildCharacter(draft, context) {
       ...(context.talent?.tier ? [['Benefit', context.talent.description]] : []),
     ] }],
     specialAbilities: context.activeTraits.map(({ name, option }) => ({
-      name, option,
+      name, option: name === 'Fear the Reaper' ? feats.filter(([, source]) => source === 'Starting feat').at(-1)?.[0] : option,
       details: [['Source', 'Fallout starting trait']],
     })),
     fx: [], notes: draft.notes,

@@ -5,7 +5,7 @@ import { STARTING_GEAR_ITEMS } from '../../../packages/compendium/starting-equip
 import { oneHanderModifier } from '../../../packages/rules/paired-attacks.js'
 import { sampleCharacter } from './sample.js'
 import { CharacterSheet } from './pages/test-sheet.jsx'
-import { saveCharacter } from './character-storage.js'
+import { loadCharacter, saveCharacter } from './character-storage.js'
 import { click, changeValue, render } from './test-dom.js'
 import { weaponProfile } from './views/attack-profiles.jsx'
 
@@ -34,17 +34,42 @@ test('One Hander considers light and explicitly two-handed weapons, excluding na
   expect(oneHanderModifier(actor, { id: 'old' })).toBeNull()
 })
 
-test('Overview, Combat and full attacks share One Hander even with a legacy weapon lacking size', () => {
+test.each([['one', '+5'], ['two', '+3']])('Overview, Combat and full attacks share One Hander use %s for legacy weapons', (use, bonus) => {
   const weapon = { id: 'legacy', name: 'Legacy gun', attackType: 'Ranged', damage: '2d6', summary: '+4 attack' }
   saveCharacter(localStorage, { ...actor, attacks: [weapon], inventory: [] })
   const root = render(<CharacterSheet />)
   const attack = () => root.querySelector('[aria-label="Roll Legacy gun attack"]')
   expect(root.textContent).toContain('One Hander pending')
-  changeValue(root.querySelector('.paired-attacks select:last-of-type option[value="two"]').parentElement, 'two')
-  expect(attack().textContent).toContain('+3')
-  click(root.querySelector('[aria-label="Roll Primary · Legacy gun attack 1"]'))
+  expect(attack().disabled).toBe(true)
+  expect(root.querySelector('[aria-label="Roll Primary · Legacy gun attack 1"]')).toBeNull()
+  changeValue(root.querySelector('.paired-attacks option[value="two"]').parentElement, use)
+  expect(attack().textContent).toContain(bonus)
+  const primary = root.querySelector('[aria-label="Roll Primary · Legacy gun attack 1"]')
+  expect(primary.textContent).toContain(bonus)
+  click(primary)
   expect(root.querySelector('.roll-entry').textContent).toContain('One Hander')
   changeValue(root.querySelector('#section'), 'combat')
   click(attack())
+  expect(root.querySelector('.roll-entry').textContent).toContain(use === 'one' ? 'One Hander+1' : 'One Hander−1')
+})
+
+test.each([['one', '+5'], ['two', '+3']])('Fast Shot waits for One Hander use %s before spending the opportunity', (use, bonus) => {
+  const weapon = { id: 'old', name: 'Legacy firearm', kind: 'firearm', attackType: 'Ranged', damage: '2d6', summary: '+4 attack' }
+  saveCharacter(localStorage, { ...actor, specialAbilities: [...actor.specialAbilities, { name: 'Fast Shot' }],
+    attacks: [weapon], inventory: [] })
+  const root = render(<CharacterSheet />)
+  const distance = [...root.querySelectorAll('.attack-options label')].find(l => l.textContent.startsWith('Distance'))
+  changeValue(distance.querySelector('input'), '5')
+  const shot = () => root.querySelector('[aria-label="Fast Shot · Legacy firearm"]')
+  const used = () => loadCharacter(localStorage).abilityUses?.['round:fast-shot']
+  expect(shot().disabled).toBe(true)
+  click(shot())
+  expect(used()).toBeFalsy()
+  const hands = root.querySelector('.paired-attacks option[value="two"]').parentElement
+  changeValue(hands, use)
+  expect(root.querySelector('[aria-label="Roll Legacy firearm attack"]').textContent).toContain(bonus)
+  expect(shot().disabled).toBe(false)
+  click(shot())
+  expect(used()).toBe(1)
   expect(root.querySelector('.roll-entry').textContent).toContain('One Hander')
 })

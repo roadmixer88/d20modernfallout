@@ -1,6 +1,7 @@
 import { combatStrength } from './passive-combat.js'
 import { reviewAllegiances } from './allegiances.js'
-import { creditStats, livingAnatomyRanks, restorePassives } from './passives.js'
+import { creditStats, livingAnatomyRanks, passiveStatRows, restorePassives } from './passives.js'
+import { applyExchange, exchangeSkillModifiers } from './mutate.js'
 import { previewLevel, professionGain, progressionState, recordExperience } from './advancement.js'
 import { abilityModifier } from './character-creation.js'
 import { maximumHitPoints, maximumHpChange } from './character-totals.js'
@@ -77,14 +78,13 @@ function smartDefense(character) {
   return Math.max(0, checkModifier(character.abilities.find(a => a.key === 'INT').mod))
 }
 
-function applyTotals(character, updated, state, option, training, hpGain, wealthGain, featureWealth) {
+function applyTotals(character, updated, state, option, training, hpGain, wealthGain, featureWealth, exchange, feats) {
   const delta = key => option.projected[key] - state.current[key]
   const ability = key => checkModifier(updated.abilities.find(a => a.key === key).mod) -
     checkModifier(character.abilities.find(a => a.key === key).mod)
   const dex = ability('DEX')
   const strength = combatStrength(updated) - combatStrength(character)
   const talents = updated.talents.slice(character.talents.length)
-  const feats = updated.feats.slice(character.feats.length)
   const count = name => feats.filter(f => f.name === name).length
   const speed = talents.some(t => /Increased Speed$/.test(t.name)) ? 5 : 0
   // Core PDF pp. 166, 177–178. Fallout PDF pp. 44–45.
@@ -104,13 +104,22 @@ function applyTotals(character, updated, state, option, training, hpGain, wealth
     Grapple: { 'Base Attack Bonus': delta('attack'), Strength: strength },
     Ranged: { 'Base Attack Bonus': delta('attack'), Dexterity: dex },
   }
+  if (exchange) {
+    changes.Defense.Mutate = exchange.defense
+    changes.Initiative.Mutate = exchange.initiative - (exchange.lost?.name === 'Improved Initiative' ? 4 : 0)
+    for (const [stat] of character.saves) {
+      for (const [name, amount] of passiveStatRows({ feats: [{ name: exchange.lost?.name }] }, stat)) {
+        changes[stat][name] = -amount
+      }
+    }
+  }
   const adjust = stat => adjusted(stat, changes[stat[0]])
   updated.play = character.play.map(stat => stat[0] === 'Speed' && speed
     ? ['Speed', String(stat[1]).replace(/^\d+/, feet => Number(feet) + speed)] : adjust(stat))
   updated.saves = creditStats(character.saves.map(adjust), { feats })
   updated.combat = character.combat.map(adjust)
   updated.hp = character.hp + maximumHpChange(character, updated)
-  updated.skills = training.skills.map(skill => {
+  updated.skills = updated.skills.map(skill => {
     if (checkModifier(skill.abilityMod) === null || !skill.ability) return skill
     const change = ability(skill.ability)
     return { ...skill, abilityMod: signed(checkModifier(skill.abilityMod) + change),
@@ -118,6 +127,7 @@ function applyTotals(character, updated, state, option, training, hpGain, wealth
   })
   updated.skills = livingAnatomyRanks(updated)
   updated.skillModifiers = skillBonuses(character, option, training.rows, talents, count('Windfall'))
+  if (exchange) exchangeSkillModifiers(updated.skillModifiers, training.rows, exchange)
 }
 
 function raiseScore(abilities, key, amount) {
@@ -227,12 +237,25 @@ export function levelUp(character, catalog, draft) {
     if (pledge.error) errors.push(pledge.error)
     else promoted.allegiances = pledge.names
   }
-  const awards = levelAwards({ ...promoted, skills: training.skills }, state, option, draft)
+  const awards = levelAwards({ ...promoted, skills: training.skills }, state, option, draft, training.rows)
+  const { exchange } = awards
+  const awarded = { ...promoted, skills: training.skills, abilities, feats: awards.feats, talents: awards.talents }
+  const final = exchange?.replacement ? applyExchange(awarded, exchange) : awarded
+  if (exchange?.replacement) {
+    if (final.abilities.some(a => a.score < 1)) errors.push('Each adjusted ability score must be at least 1.')
+    if (draft.allegiance !== undefined && !errors.length) {
+      const scores = Object.fromEntries(final.abilities.map(({ key, score }) => [key, score]))
+      const pledge = reviewAllegiances(draft.allegiance, scores, character.allegiances ?? [])
+      if (pledge.error) errors.push(pledge.error)
+    }
+  }
   errors.push(...training.errors, ...awards.errors)
   const robust = awards.talents.slice(character.talents.length).some(t => t.name === 'Robust') ? levels : hp?.robust
-  const toughness = awards.feats.slice(character.feats.length).filter(f => f.name === 'Toughness').length
+  const feats = awards.feats.slice(character.feats.length)
+  const toughness = feats.filter(f => f.name === 'Toughness').length -
+    Number(exchange?.lost?.name === 'Toughness')
   const hpGain = validRoll ? Math.max(1, roll * (hp.dieMultiplier ?? 1) + hp.con) + hp.retroactive + robust + 3 * toughness : null
-  const review = { errors, hpGain, budget: skillPoints, student, training, slots: awards.slots, wealth, wealthGain, grants }
+  const review = { errors, hpGain, budget: skillPoints, student, training, slots: awards.slots, wealth, wealthGain, grants, exchange }
   if (errors.length) return { ...review, character: null }
 
   const classes = character.classes.map((item, i) =>
@@ -240,17 +263,15 @@ export function levelUp(character, catalog, draft) {
   if (!option.continuing) classes.push({ id: hero.id, name: hero.name, levels })
   const { xp } = recordExperience(character, catalog, character.xp, false)
   const updated = {
-    ...promoted, classes, classBonuses: option.projected, xp, level: next.level, effectiveLevel: effective + 1,
-    abilities,
+    ...final, classes, classBonuses: option.projected, xp, level: next.level, effectiveLevel: effective + 1,
     actionPoints: character.actionPoints + actionPoints,
     rankCaps: { class: next.classSkillMaxRanks, crossClass: next.crossClassSkillMaxRanks },
-    feats: awards.feats, talents: awards.talents, specialAbilities,
     advancementHistory: [...(character.advancementHistory ?? []), {
       level: next.level, className: hero.name, classLevel: levels, increase,
       hpRoll: roll, hpGain, actionPoints, skillPoints, wealthGain, xp,
       ...(!hero.basic && { features: grants.features.map(f => f.name), facts: draft.facts }),
     }],
   }
-  applyTotals(character, updated, state, option, training, hpGain, wealthGain, featureWealth)
+  applyTotals(character, updated, state, option, training, hpGain, wealthGain, featureWealth, exchange, feats)
   return { ...review, character: updated }
 }

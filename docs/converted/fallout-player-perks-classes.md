@@ -24,7 +24,7 @@ For options chosen at character creation, see [Fallout traits](fallout-player-tr
 | 17 | Drunken Master | Brawl, BAB +3, alcohol, unavailable to robots | +2 on unarmed attacks under the influence of alcohol. |
 | 18 | Faster Healing | Con 15 | Up to three selections. Each grants +2 HP from natural healing. |
 | 18 | Flexible | Dex 15 | Stand and move as one move action. Fallout gives “100” without a clear unit. In 2277 move up to 10 feet, subject to normal speed and attacks of opportunity. |
-| 18 | Flower Child | Con 15 | Half normal addiction chance and half normal duration of aftereffects. |
+| 18 | Flower Child | Con 15 | Halve the addiction chance and duration of timed aftereffects. See [combining chemical traits](guide-health.md#chem-addiction-and-withdrawal). |
 | 18 | Ghost | Move Silently 6 ranks | +2 Move Silently in poor light or after sunset. |
 | 18 | Harmless | Sleight of Hand 5 ranks | +2 Sleight of Hand to pick a pocket. |
 | 18 | Healer | Treat Injury 4 ranks, Int 16, Dex 15 | Restore 1d8 HP when restoring HP. Surgery restores 1d12 HP per patient character level. |
@@ -39,7 +39,7 @@ For options chosen at character creation, see [Fallout traits](fallout-player-tr
 | 18 | Master Trader | Barter 7 ranks, Cha 16 | Improve the exchange by an additional 5% in the hero’s favor. |
 | 18 | Medic! | — | +2 Treat Injury. |
 | 19 | More Criticals | BAB +6, unavailable to Super Mutants | Up to three selections. Each adds +1 to critical confirmation. |
-| 19 | Mutate | Character level 9 | Replace one selected trait, removing its benefits and penalties and applying the new trait. |
+| 19 | Mutate | Character level 9 | Exchange one owned [starting trait](fallout-player-traits.md) for a different eligible trait. Remove the old benefits, penalties and grants before applying the new ones. Preserve required prerequisites and confirm uncertain dependencies with the GM. |
 | 19 | Negotiator | — | +2 Barter. |
 | 19 | Night Vision | — | In total darkness, treat the surrounding 5-foot radius as candlelit. |
 | 19 | Pickpocket | Sleight of Hand 9 ranks, Dex 16 | The target takes −5 on Spot against the pickpocket attempt. |

@@ -157,7 +157,10 @@ export function weaponProfile(character, species, activeArmor, weapon) {
   if (hands && !attack.rows.some(([name, amount]) => name === 'One Hander' && checkModifier(amount) === hands)) {
     effects.attack.push(['One Hander', hands])
   }
-  if (hands === null) effects.chooseHands = true
+  if (hands === null) {
+    effects.chooseHands = true
+    attack.modifier = null
+  }
   const size = weapon.size ?? weapon.details?.find(([key]) => key === 'Size')?.[1]
   const rank = sizes.indexOf(size?.toLowerCase())
   effects.light = rank >= 0 && rank < sizes.indexOf(species?.size ?? 'medium')
@@ -174,14 +177,15 @@ export function weaponProfile(character, species, activeArmor, weapon) {
 
 export function weaponRolls(profile, character, onRoll, onChange, showTotals = false) {
   const { attack, damage, damageRoll, options } = profile
-  const attackTotal = signedModifier(attack.modifier)
+  const attackTotal = options.chooseHands ? 'pending' : signedModifier(attack.modifier)
   const damageTotal = damageFormula(damage, damageRoll.modifier) + (options.extraDice ? ' + ' + options.extraDice : '')
   const actions = onRoll && <>
     {options.chooseHands && <small>One Hander pending. Select this weapon in Full attack and choose its use.</small>}
     <NamedActions {...{ profile, character, onRoll, onChange, showTotals, attackTotal, damageTotal }} />
   </>
   const critical = profile.weapon.summary?.split(' · ').find(part => part.includes('critical'))
-  return { actions, summary: [`${attackTotal} attack`, `Damage ${damageTotal}`, critical].filter(Boolean).join(' · ') }
+  const attackSummary = options.chooseHands ? 'Attack pending' : `${attackTotal} attack`
+  return { actions, summary: [attackSummary, `Damage ${damageTotal}`, critical].filter(Boolean).join(' · ') }
 }
 
 export function namedAttacks(character, species, weapons, includeUnequipped = false) {

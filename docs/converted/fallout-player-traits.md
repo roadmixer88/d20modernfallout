@@ -21,7 +21,7 @@ Choose zero, one or two traits from the GM’s available options. Robots are una
 | Night Person | +1 circumstance on attack and skill rolls at night. −1 during daytime. | 15 |
 | Glowing One | Ghoul only. +2 against radiation. Others around the character are continuously exposed to mild radiation. | 15 |
 | Tech Wizard | +2 to one of Computer Use, Craft (chemical), Craft (electronic), Craft (mechanical), or Disable Device. DC 15 Intelligence check to distinguish details beyond 30 feet. | 16 |
-| Fear the Reaper | Ghoul only. Gain one additional starting perk. The GM and player agree on a future complication. | 16 |
+| Fear the Reaper | Ghoul only. Gain one additional starting perk. When gaining this trait through Mutate, choose from the starting perk list using current prerequisites. The GM and player agree on a future complication. | 16 |
 | Vat Skin | Super Mutant only. +5 Defense and −2 Charisma. Each round, everyone within 30 feet makes a Constitution check. Failure imposes −2 on all rolls until the next check. | 16 |
 | Ham Fisted | Gain Brawl. Take −4 on Computer Use, all Craft specialties, and Disable Device. | 16 |
 | Domesticated | Deathclaw only. +1 Intelligence and −4 unarmed damage. | 16 |

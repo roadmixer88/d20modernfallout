@@ -2,6 +2,7 @@ import { basicClasses } from '../compendium/character-creation.js'
 import { levelSkillOptions } from '../compendium/skills.js'
 import { abilityModifier } from './character-creation.js'
 import { previewFeats } from './feat-preview.js'
+import { applyExchange, checkDependencies, mutate } from './mutate.js'
 import { previewTalents } from './talent-preview.js'
 import { featSpecialization, parseStartingFeat, startingFeatDetails } from './starting-feats.js'
 
@@ -107,7 +108,7 @@ function record({ selected, value, title }, state, option) {
   return { id, name, option: value, details }
 }
 
-export function levelAwards(character, state, option, draft = {}) {
+export function levelAwards(character, state, option, draft = {}, rows = []) {
   const feats = [...(character.feats ?? [])]
   const talents = [...(character.talents ?? [])]
   const sheet = { ...character, feats, talents }
@@ -128,12 +129,32 @@ export function levelAwards(character, state, option, draft = {}) {
     slots.push(other && !other.error
       ? featSlot(slot.key, { ...sheet, feats: [...feats, record(other, state, option)] }) : slot)
   }
-  const errors = slots.map(slot => slot.error).filter(Boolean)
+  const mutation = slots.find(s => !s.error && s.selected.id === 'fallout.feat.mutate')
+  const exchange = mutation && mutate(sheet, rows, draft.exchange)
+  if (exchange?.replacement) {
+    mutation.value = exchange.from + ' → ' + exchange.to
+    feats.push(...exchange.grants)
+    const before = { ...sheet, feats: [...feats, ...slots.filter(s => !s.error && s.key !== 'talent')
+      .map(s => record(s, state, option))] }
+    const after = applyExchange(before, exchange)
+    if (exchange.allowed) {
+      const general = featList('general', after, { ...state, next: { ...state.next, featNumbers: [1] } }, option, draft.increase)
+      const options = general.filter(f => exchange.allowed.some(item => item.id === f.id))
+      const extra = awardSlot('traitFeat', exchange.to + ' feat', options, after, option, draft)
+      slots.push(extra)
+      if (!extra.error) {
+        exchange.replacement.option = extra.selected.name + (extra.value ? ' (' + extra.value + ')' : '')
+        after.feats.push(record(extra, state, option))
+      }
+    }
+    checkDependencies(before, after, exchange, state, option, draft)
+  }
+  const errors = [...slots.map(slot => slot.error).filter(Boolean), ...(exchange?.errors ?? [])]
   if (!errors.length) {
     for (const slot of slots) {
       const entries = slot.key === 'talent' ? talents : feats
       entries.push(record(slot, state, option))
     }
   }
-  return { errors, feats, talents, slots }
+  return { errors, feats, talents, slots, exchange }
 }

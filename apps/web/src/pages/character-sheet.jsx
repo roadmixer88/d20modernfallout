@@ -89,7 +89,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     if (key === 'temporary-CON') updated.hp += maximumHpChange(character, updated)
     return {
       ok: true,
-      message: persist(updated),
+      message: persist(updated, [], { editHP: key === 'hp' }),
       value: key.startsWith('temporary-') ? updated.temporary[key.slice('temporary-'.length)] : updated[key],
     }
   }

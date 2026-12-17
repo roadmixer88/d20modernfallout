@@ -8,6 +8,38 @@ import { getAbilityCheck } from '../../../packages/rules/ability-check.js'
 const profiles = inventoryProfiles()
 const profile = name => profiles.find(item => item.name === name)
 
+const flower = { ...sampleCharacter, feats: [{ name: 'Flower Child' }] }
+
+test.each([
+  [[], 45, 300, 30],
+  [['Chemical Resistance'], 22, 150, 15],
+  [['Chemical Reliant'], 90, 300, 15],
+  [['Chemical Resistance', 'Chemical Reliant'], 45, 150, 7.5],
+])('Flower Child multiplies Jet factors before rounding with %j (Fallout pp. 15, 18)', (traits, risk, active, adverse) => {
+  const hero = { ...flower, specialAbilities: traits.map(name => ({ name })) }
+  const jet = profile('Jet')
+  const result = takeDose(hero, jet, () => risk)
+  expect(result.conditions).toMatchObject([{ kind: 'addiction', reuseIntervalHours: 24 }, { durationMinutes: active }])
+  expect(takeDose(hero, jet, () => risk + 1).conditions.some(c => c.kind === 'addiction')).toBe(false)
+  expect(startWithdrawal({ ...hero, ...result }, jet).conditions.at(-1).durationMinutes).toBe(adverse)
+})
+
+test('Flower Child shortens aftereffects, preserving active doses, recovery conditions and delayed loss', () => {
+  for (const name of ['Voodoo', 'Voodoo Plus']) {
+    const dose = takeDose(flower, profile(name), () => 4).conditions.at(-1)
+    expect(dose.durationMinutes).toBe(profile(name).durationMinutes)
+    expect(dose.crash.durationMinutes).toBe(30)
+  }
+  const withdrawal = name => startWithdrawal(flower, profile(name), () => 5, { manual: true }).conditions.at(-1)
+  expect(withdrawal('Mentats').durationText).toBe('6 hours awake or 4 hours asleep')
+  expect(withdrawal('RadAway').durationMinutes).toBe(150)
+  expect(withdrawal('Med-X').durationMinutes).toBeUndefined()
+  const patient = { ...flower, hp: 1 }
+  expect(takeDose(patient, profile('Super Stimpack'), () => 4).conditions.at(-1).durationMinutes).toBe(60)
+  expect(takeDose(patient, profile('Healing Powder'), () => 4).conditions.at(-1).durationMinutes).toBe(30)
+  expect(takeDose(patient, profile('Stimpak'), () => 4).conditions.at(-1).durationMinutes).toBe(5)
+})
+
 test('Ordinary doses cannot reverse death, including Constitution 0 (Core pp. 142, 182)', () => {
   const roll = vi.fn(() => 3)
   for (const patient of [{ hp: -10 }, { hp: -11, conditions: [{ kind: 'failed-miracle' }] }, { hp: 1, temporary: { CON: 0 } }]) {

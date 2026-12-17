@@ -77,12 +77,12 @@ export function unarmedConfirmation(character, attack) {
   return addRows(attack, extra && !applied ? [['More Criticals', extra]] : [])
 }
 
-// Core PDF pp. 131–132. An expanded threat still has to hit Defense.
-export function unarmedHit(die, modifier, defense) {
+// Core pp. 37, 131–132. AP and Action Trust change the total, never the natural die.
+export function unarmedHit(die, modifier, defense, total = die + modifier) {
   if (die === 1) return false
   if (die === 20) return true
   const target = checkModifier(defense)
-  return target === null ? null : die + modifier >= target
+  return target === null ? null : total >= target
 }
 
 export function unarmedDamage(profile, critical, street = false) {

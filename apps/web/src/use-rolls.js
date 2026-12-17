@@ -19,7 +19,9 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
   const setNearbyJinx = value => setNearby(previous => ({ ...previous, [character.id]: value }))
   const [turn, setTurn] = useState({})
   const combatChoices = turn.id === character.id ? turn.choices : undefined
-  const onCombatChange = choices => setTurn({ id: character.id, choices })
+  function onCombatChange(choices) {
+    setTurn({ id: character.id, choices })
+  }
 
   function resetTurn() {
     latestCheck.current = null
@@ -56,9 +58,22 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
   function modifyRoll(id) {
     const result = applySpecialRoll(character, roster, history[0], id)
     if (result.error) return result.error
-    if (id === 'cheat-fate' && latestCheck.current?.id === result.entry.id) {
+    if (latestCheck.current?.id === result.entry.id) {
       const natural = result.entry.roll.dice[0]
-      latestCheck.current.onNatural(natural, jinxedFailure(result.entry.exposed, natural), result.entry.result)
+      // Retain the original roll inputs, but patch only the result that still
+      // belongs to this attack. A target change clears its own last result.
+      const unarmed = combatChoices?.unarmed
+      latestCheck.current.onNatural(natural, jinxedFailure(result.entry.exposed, natural), result.entry.result, {
+        weapon: ({ last }) => {
+          if (combatChoices?.last) onCombatChange({ ...combatChoices, last })
+        },
+        unarmed: ({ last, choices }) => {
+          if (!unarmed?.last) return
+          onCombatChange({ ...combatChoices, unarmed: { ...unarmed, last, choices: {
+            ...unarmed.choices, confirmed: choices.confirmed, knockout: choices.knockout,
+          } } })
+        },
+      })
     }
     if (result.entry.targets?.includes('initiative.check')) result.updated = { ...result.updated, initiativeCount: result.entry.result }
     replaceLatest(result.entry)
@@ -148,7 +163,7 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
       result: minimum == null ? roll.total : Math.max(minimum, roll.total),
     }
     onNatural?.(roll.dice[0], jinxedFailure(exposed, roll.dice[0]), entry.result)
-    latestCheck.current = interactive && onNatural && exposed ? { id: entry.id, onNatural } : null
+    latestCheck.current = interactive && onNatural ? { id: entry.id, onNatural } : null
     if (strengthDamage && character.classes?.some(c => c.name === 'Dreadnought' && c.levels >= 5)) {
       entry.knockdown = true
     }

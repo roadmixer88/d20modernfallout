@@ -2,6 +2,8 @@ import { startingFeats, startingSpecies, startingBackgrounds } from './character
 
 // Shared by campaign publication and the offline level preview.
 export const featCorrections = {
+  'Flower Child': ['FALLOUT-49', 'Halve addiction risk and timed aftereffect durations. Multiply with chemical traits before capping at 100% and rounding the chance down.'],
+  Mutate: ['FALLOUT-51', 'Replace one owned starting trait with another eligible trait. Reverse the old benefits and penalties, apply the new ones and preserve prerequisites.'],
   'Brutish Hulk': ['FALLOUT-38', 'On future level gains, double the Hit Die result, then add Constitution and other HP bonuses once.'],
   'Die Hard': ['FALLOUT-39', 'Gain +5 on all saving throws while at or below 20% of maximum HP.'],
   Flexible: ['FALLOUT-25', 'Stand and move up to 10 feet as one move action, subject to speed and attacks of opportunity.'],

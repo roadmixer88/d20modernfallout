@@ -12,7 +12,7 @@ const checks = {
 export function injuryStatus(character) {
   const { hp, injuryRecovery: state } = character
   const con = getAbilityCheck(character, 'CON').effectiveScore
-  if (hp <= -10 || (con != null && con <= 0)) return { phase: 'dead' }
+  if (state?.phase === 'dead' || hp <= -10 || (con != null && con <= 0)) return { phase: 'dead' }
   if (!Number.isSafeInteger(hp) || hp > 0) return null
   if (hp === 0 && state?.phase !== 'stable') return { phase: 'disabled' }
   const phase = ['stable', 'awake', 'healing'].includes(state?.phase) ? state.phase : 'dying'
@@ -31,10 +31,18 @@ export function injuryActionBlock(character) {
   if (status?.phase === 'stable' || (status?.phase === 'dying' && !status.conscious)) return 'An unconscious character cannot act.'
 }
 
+// Core pp. 142–143, 182. Expiring effects can restore the maximum but
+// cannot restore life. Constitution death can occur even at positive HP.
+export function preserveDeath(previous, update) {
+  if (injuryStatus(previous)?.phase !== 'dead') return update
+  const hp = Math.min(previous.hp, update.hp)
+  return { ...update, hp, injuryRecovery: hp <= -10 ? undefined : { phase: 'dead' } }
+}
+
 // An injury workflow ends at positive HP. A new hit cannot inherit a
 // previous stabilization. A failed daily check explicitly retains wakefulness.
 export function reconcileInjury(previous, next) {
-  if (!next.injuryRecovery) return next
+  if (!next.injuryRecovery || next.injuryRecovery.phase === 'dead') return next
   if (next.hp > 0 || next.hp <= -10) {
     return { ...next, injuryRecovery: undefined }
   }
