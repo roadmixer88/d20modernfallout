@@ -1,5 +1,6 @@
 import { getAbilityCheck } from './ability-check.js'
 import { rollDice } from './dice.js'
+import { combatActionBlock } from './total-defense.js'
 
 const roundKey = 'round:action-point'
 const fateKey = 'day:future.swindler.cheat-fate'
@@ -31,6 +32,8 @@ export function trustRecipients(character, roster) {
 }
 
 export function transferPoints(character, roster, recipientId, amount) {
+  const error = combatActionBlock(character)
+  if (error) return { error }
   const officer = trustRecipients(character, roster).find(row => row.id === recipientId)
   if (!officer) return { error: 'Choose a consenting level 10 Field Officer.' }
   if (!Number.isSafeInteger(amount) || !(amount > 0 && amount <= character.actionPoints) ||
@@ -99,7 +102,7 @@ export function specialRollOptions(character, roster, entry) {
         id: 'trust:' + officer.id, name: 'Action Trust · ' + officer.name + (duplicate ? ' #' + (index + 1) : ''),
         description: 'With sight and hearing, spend 1 of this officer’s AP to add both dice of 2d6.',
         source: 'D20 Future PDF p. 27',
-        disabled: (entry.assistedBy?.includes(officer.id) && 'This officer already assisted this roll.') ||
+        disabled: combatActionBlock(officer) || (entry.assistedBy?.includes(officer.id) && 'This officer already assisted this roll.') ||
           spendBlock(officer) || (uses(officer, trustKey) ? 'This officer already used Action Trust this round.' : undefined),
       })
     })

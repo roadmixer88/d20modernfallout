@@ -8,6 +8,17 @@ import { getAbilityCheck } from '../../../packages/rules/ability-check.js'
 const profiles = inventoryProfiles()
 const profile = name => profiles.find(item => item.name === name)
 
+test('Ordinary doses cannot reverse death, including Constitution 0 (Core pp. 142, 182)', () => {
+  const roll = vi.fn(() => 3)
+  for (const patient of [{ hp: -10 }, { hp: -11, conditions: [{ kind: 'failed-miracle' }] }, { hp: 1, temporary: { CON: 0 } }]) {
+    for (const name of ['Stimpak', 'Healing Powder', 'Ultra Stimpack', 'Super Stimpack', 'Trauma Pack', 'Buffout', 'RadAway']) {
+      expect(takeDose({ ...sampleCharacter, ...patient }, profile(name), roll).error).toMatch(/dead/)
+    }
+  }
+  expect(roll).not.toHaveBeenCalled()
+  expect(takeDose({ ...sampleCharacter, hp: -9 }, profile('Stimpak'), roll).hp).toBe(-6)
+})
+
 test('Jet withdrawal ends on reuse or expiry and cannot restart within the same interval (FALLOUT-45)', () => {
   const jet = profile('Jet')
   expect(startWithdrawal(sampleCharacter, jet).error).toMatch(/existing addiction/)

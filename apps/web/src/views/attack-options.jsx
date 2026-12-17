@@ -107,14 +107,14 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
   const street = options.melee && options.light && featCount(character, 'Streetfighting') > 0
   const spent = !!character.abilityUses?.['round:streetfighting']
   const useStreet = street && state.street === id && !spent
-  const strike = spec => onRoll({ ...spec, onNatural: die => {
-    const hit = unarmedHit(die, spec.modifier, spec.cleave != null ? '' : state.target)
+  const strike = spec => onRoll({ ...spec, onNatural: (die, failed) => {
+    const hit = !failed && unarmedHit(die, spec.modifier, spec.cleave != null ? '' : state.target)
     update({ cleave: null, ...(spec.cleave != null && { target: '' }), last: { id: rollKey, attack: spec, hit, threat: hit !== false && die >= options.threat, checks: 0 } })
   } })
   function confirm() {
     const roll = unarmedConfirmation(character, last.attack)
-    onRoll({ ...roll, cleave: false, scourge: false, label: name + ' critical confirmation', dice: '1d20', onNatural: die => {
-      const hit = unarmedHit(die, roll.modifier, state.target)
+    onRoll({ ...roll, cleave: false, scourge: false, label: name + ' critical confirmation', dice: '1d20', onNatural: (die, failed) => {
+      const hit = !failed && unarmedHit(die, roll.modifier, state.target)
       const passed = last.checks + 1
       update({ last: { ...last, checks: passed, failed: hit === false,
         confirmed: passed === checks && hit === true && !last.unknown, unknown: hit == null || last.unknown } })

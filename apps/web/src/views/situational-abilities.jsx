@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
-import { isDefending, totalDefenseBonus, totalDefenseId } from '../../../../packages/rules/total-defense.js'
+import { hasJinx } from '../../../../packages/rules/jinxed.js'
+import { combatActionBlock, totalDefenseBonus, totalDefenseId } from '../../../../packages/rules/total-defense.js'
 import { actionPointLimit, trustRecipients } from '../../../../packages/rules/special-rolls.js'
 import { spentThisRound, recoveryKinds, targetCount, activeAbilities, availableAbilities, blocked, targetAllowed, used } from '../../../../packages/rules/activations.js'
 import { activationChoices } from '../ability-activation.js'
@@ -123,7 +124,7 @@ function TransferPoints({ officers, character, act }) {
   </details>
 }
 
-export function SituationalAbilities({ hasTurn, character, roster, equipment, onAction }) {
+export function SituationalAbilities({ hasTurn, character, roster, equipment, onAction, nearbyJinx, onNearbyJinx }) {
   const [selected, select] = useState('')
   const [message, report] = useState('')
   const abilities = availableAbilities(character)
@@ -132,18 +133,23 @@ export function SituationalAbilities({ hasTurn, character, roster, equipment, on
   if (hasTurn && !periods.includes('round')) periods.push('round')
   const officers = trustRecipients(character, roster)
   if (character.conditions?.some(row => recoveryKinds.includes(row.kind)) && !periods.includes('day')) periods.push('day')
-  const defending = isDefending(character)
+  const actionBlock = combatActionBlock(character)
   const labels = new Map(conditionTargets(character, equipment).map(item => [item.target, item.label]))
   const ability = abilities.find(item => item.id === selected) ??
     abilities.find(item => item.id !== 'core.surgery' || item.carriedKit || !item.check.bonus) ?? abilities[0]
   const act = event => report(onAction(event))
   return <div className="situational">
-    {defending ? <p>Movement only until your next turn. Moving can still provoke attacks of opportunity.</p> :
+    {onNearbyJinx && !hasJinx(character) && <label>
+      <input type="checkbox" checked={nearbyJinx} onChange={event => onNearbyJinx(event.target.checked)} />
+      Within 30 ft of someone with Jinxed
+    </label>}
+    {hasJinx(character, nearbyJinx) && <small>Jinxed · Natural 1 or 2 fails attacks, confirmations and skill checks.</small>}
+    {actionBlock ? <p>{actionBlock}</p> :
       <button type="button" onClick={() => act({ type: 'total-defense' })}
-        title="Spend your attack action for one round. You may move but take no other actions.">
+        title={character.hp <= 0 ? 'Spend your one disabled action.' : 'Spend your attack action for one round. You may move but take no other actions.'}>
         Total Defense · +{totalDefenseBonus(character)} dodge
       </button>}
-    {ability && !defending && <details>
+    {ability && !actionBlock && <details>
       <summary><span>Situational abilities</span> ({abilities.length})</summary>
       <select aria-label="Situational ability" value={ability.id}
         onChange={event => { select(event.target.value); report('') }}>
@@ -151,7 +157,7 @@ export function SituationalAbilities({ hasTurn, character, roster, equipment, on
       </select>
       <AbilityForm key={ability.id + ':' + targetCount(character, ability)} {...{ character, roster, equipment, ability, labels, act }} />
     </details>}
-    {!defending && officers.length > 0 && <TransferPoints {...{ officers, character, act }} />}
+    {!actionBlock && officers.length > 0 && <TransferPoints {...{ officers, character, act }} />}
     {character.initiativeCount != null && <p>Current initiative <strong>{character.initiativeCount}</strong></p>}
     {spentThisRound(character) > 0 && <p>{spentThisRound(character)} of {actionPointLimit(character)} AP spent this round</p>}
     {active.map(row => <div className="ability-active" key={row.id}>
@@ -159,7 +165,7 @@ export function SituationalAbilities({ hasTurn, character, roster, equipment, on
         <p>{effects(row, labels) || row.choice || row.description}</p>
         {row.fatigue && <small>Fatigue follows when this ends.</small>}
       </div>
-      {!defending && row.readyRounds && <button type="button" onClick={() => act({ type: 'start', id: row.id })}>
+      {!actionBlock && row.readyRounds && <button type="button" onClick={() => act({ type: 'start', id: row.id })}>
         Use item · {row.readyRounds} rounds
       </button>}
       {!row.delayedHit && row.sourceId !== totalDefenseId && <button type="button" aria-label={'End ' + row.name} onClick={() => act({ type: 'end', id: row.id })}>End</button>}

@@ -45,7 +45,7 @@ function skillDetails(skill, context, character, invalid) {
   }
   if (skill.alwaysCrossClass) details.push(['Restriction', 'Always cross-class'])
   const abilityMod = context.stats?.modifiers[skill.ability]
-  if (!invalid && abilityMod != null && (ranks > 0 || !skill.trainedOnly || skill.untrainedUse)) {
+  if (!invalid && abilityMod != null && (ranks >= 1 || !skill.trainedOnly || skill.untrainedUse)) {
     const check = skillCheck({ ...skill, abilityMod, ranks }, character.skillModifiers[skill.id], [],
       passiveSkillEffects(character, skill))
     const parts = check.rollRows.map(([label, amount]) => label + ' ' + signedModifier(amount))

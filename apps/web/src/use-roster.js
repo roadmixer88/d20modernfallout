@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { reconcileInjury } from '../../../packages/rules/injury-recovery.js'
+import { reconcileCombatState } from '../../../packages/rules/total-defense.js'
 import { refreshCatalogGear } from './character-inventory.js'
 import {
   loadSheet, refreshStoredGear, removeSavedCharacter, saveCharacter, selectSavedCharacter, unsafeSave,
@@ -20,8 +20,8 @@ export function useRoster(storage) {
   const character = roster.find(member => member.id === activeId) ?? sample
 
   function persist(updated, others = []) {
-    updated = reconcileInjury(character, updated)
-    others = others.map(ally => reconcileInjury(roster.find(member => member.id === ally.id), ally))
+    updated = reconcileCombatState(character, updated)
+    others = others.map(ally => reconcileCombatState(roster.find(member => member.id === ally.id), ally))
     // Retry a failed transfer as one unit, even if only one participant edits next.
     const changes = [updated, ...others]
     const ids = new Set(changes.flatMap(({ id }) => pending.get(id) ?? [id]))

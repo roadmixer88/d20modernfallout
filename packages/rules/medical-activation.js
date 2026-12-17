@@ -1,5 +1,6 @@
 import { maximumHp, maximumHpChange, savingThrow } from './character-totals.js'
-import { activeTemporaryPools, spendTemporaryHp } from './damage.js'
+import { applyNetDamage } from './damage.js'
+import { injuryStatus } from './injury-recovery.js'
 
 // Core PDF pp. 24, 26, 75–76, 141–143, 182. Validate before rolling
 // or charging AP. The player declares timing and access to the kit.
@@ -12,7 +13,7 @@ export function medicalBlocked(actor, ability, [patient]) {
     if (ability.saveDC === 20 && maximumHp(patient) == null) return 'Record the patient’s maximum HP first.'
     return
   }
-  if (patient.hp <= -10) return 'This character needs a medical miracle.'
+  if (injuryStatus(patient)?.phase === 'dead') return 'Ordinary healing cannot restore a dead character.'
   if (ability.medical === 'defensive-roll') {
     if (actor.hp < 0) return 'You must be able to react to the hit.'
     return
@@ -33,19 +34,14 @@ export function passedSave(total, modifier, dc) {
 function defensiveRoll(sheet, damage, total, modifier) {
   const success = passedSave(total, modifier, damage)
   const taken = success ? Math.floor(damage / 2) : damage
-  let remaining = taken
   // The player entered damage after reduction. Do not subtract armor again.
-  let conditions = (sheet.conditions ?? []).filter(row => row.kind !== 'ability' || row.duration !== 'damage')
-  for (const pool of activeTemporaryPools(sheet)) {
-    if (!remaining) break
-    const spent = Math.min(remaining, pool.temporaryHp)
-    conditions = spendTemporaryHp(conditions, pool.id, spent)
-    remaining -= spent
-  }
+  const { hp, conditions } = applyNetDamage(sheet, taken, true)
+  const remaining = sheet.hp - hp
   return {
-    sheet: { ...sheet, hp: sheet.hp - remaining, conditions },
+    sheet: { ...sheet, hp, conditions },
     message: 'Reflex DC ' + damage + (success ? ' succeeded. ' : ' failed. ') +
-      (taken - remaining) + ' temporary HP and ' + remaining + ' HP lost.',
+      (taken - remaining) + ' temporary HP and ' + remaining + ' HP lost.' +
+      (conditions.some(c => c.kind === 'massive-damage') ? ' Resolve massive damage in Combat.' : ''),
   }
 }
 
@@ -66,9 +62,9 @@ function stamina(sheet, key) {
   return result
 }
 
-function surgery(sheet, ability, roll, total) {
+function surgery(sheet, ability, roll, total, failedByJinx) {
   const hours = roll({ dice: '1d4', label: 'Surgery · hours', modifier: Math.max(0, -sheet.hp) })
-  if (total < ability.check.dc) return { sheet, message: 'Surgery failed after ' + hours + ' h.' }
+  if (failedByJinx || total < ability.check.dc) return { sheet, message: 'Surgery failed after ' + hours + ' h.' }
   const healing = roll({ dice: sheet.level + 'd' + (ability.healingDie ?? 6), modifier: ability.healingBonus, label: 'Surgery · healing' })
   const fatigue = Math.max(6, 24 - 2 * (total - ability.check.dc))
   const conditions = [...(sheet.conditions ?? []), {
@@ -84,10 +80,10 @@ function surgery(sheet, ability, roll, total) {
   return result
 }
 
-function miracle(sheet, ability, roll, total, resolveCheck) {
+function miracle(sheet, ability, roll, total, resolveCheck, failedByJinx) {
   const { saveDC } = ability
   let message = 'Treat Injury failed. '
-  if (total >= ability.check.dc) {
+  if (!failedByJinx && total >= ability.check.dc) {
     const spec = resolveCheck(sheet, { save: 'Fortitude' })
     const result = roll({ ...spec, dice: '1d20', label: sheet.name + ' · Fortitude DC ' + saveDC })
     const conditions = (sheet.conditions ?? []).filter(row => !(row.kind === 'ability' && row.duration === 'roll' &&
@@ -106,11 +102,11 @@ function miracle(sheet, ability, roll, total, resolveCheck) {
   return { sheet: { ...sheet, conditions: [...(sheet.conditions ?? []), failed] }, message: message + failed.description }
 }
 
-export function resolveMedical(actor, sheet, ability, request, roll, total, resolveCheck) {
+export function resolveMedical(actor, sheet, ability, request, roll, total, resolveCheck, failedByJinx) {
   switch (ability.medical) {
     case 'defensive-roll': return defensiveRoll(sheet, Number(request.input), total, resolveCheck(actor, ability.check).modifier)
     case 'stamina': return stamina(sheet, ability.restore)
-    case 'surgery': return surgery(sheet, ability, roll, total)
-    case 'miracle': return miracle(sheet, ability, roll, total, resolveCheck)
+    case 'surgery': return surgery(sheet, ability, roll, total, failedByJinx)
+    case 'miracle': return miracle(sheet, ability, roll, total, resolveCheck, failedByJinx)
   }
 }

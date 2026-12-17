@@ -10,6 +10,32 @@ import { sampleCharacter } from './sample.js'
 import { click, render } from './test-dom.js'
 
 const hero = { ...sampleCharacter, created: true, id: 'hero' }
+
+test.each([
+  { hp: -10 }, { hp: -5 }, { hp: -4, injuryRecovery: { phase: 'stable', tended: true } },
+  { hp: 10, temporary: { CON: 0 } },
+])('dead and unconscious heroes cannot start actions (Core pp. 132, 142–143) %j', injury => {
+  const actor = { ...hero, ...injury }
+  expect(startTotalDefense(actor).error).toContain('cannot act')
+  expect(blocked(actor, {}, [actor])).toContain('cannot act')
+  saveCharacter(localStorage, actor)
+  const root = render(<CharacterSheet />)
+  function checkActions() {
+    expect(root.querySelector('.situational').textContent).toContain('cannot act')
+    expect(root.querySelector('[aria-label="Roll Club attack"]')).toBeNull()
+    expect(root.querySelector('[aria-label="Situational ability"]')).toBeNull()
+  }
+  checkActions()
+  click([...root.querySelectorAll('.tabs button')].find(b => b.textContent === 'Combat'))
+  checkActions()
+  expect(root.querySelector('[name="damage"]')).toBeTruthy()
+})
+
+test('conscious disabled heroes retain their attack action (Core pp. 138, 142–143)', () => {
+  for (const actor of [{ ...hero, hp: 0 }, { ...hero, hp: -2, injuryRecovery: { phase: 'awake' } }]) {
+    expect(isDefending(startTotalDefense(actor).updated)).toBe(true)
+  }
+})
 const defense = (sheet, context) => defenseTotal(sheet, sheet.play.find(([name]) => name === 'Defense'), null, context)[1]
 
 test.each([[4.5, 4], [5, 6]])('Total Defense with %s Tumble ranks (Core PDF pp. 76, 136, 138)', (ranks, bonus) => {

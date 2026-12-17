@@ -7,7 +7,7 @@ export function InjuryRecovery({ character, activeArmor, onRoll, latestRoll, onR
   const [message, setMessage] = useState('')
   const status = injuryStatus(character)
   if (!status) return null
-  const { phase, tended, check, target } = status
+  const { phase, tended, check, target, conscious } = status
   const pending = check && !latestRoll?.resolved && latestRoll?.targets?.includes(target)
   const titles = {
     dead: 'Dead', disabled: 'Disabled', dying: 'Dying', stable: 'Stable and unconscious',
@@ -30,12 +30,13 @@ export function InjuryRecovery({ character, activeArmor, onRoll, latestRoll, onR
 
   return <section aria-label="Injury and recovery">
     <h3>{titles[phase]}</h3>
-    {['disabled', 'awake', 'healing'].includes(phase) &&
+    {(conscious || ['disabled', 'awake', 'healing'].includes(phase)) &&
       <p>One move or attack action per round. Attacks and other strenuous actions cost 1 HP after completion.</p>}
     {phase === 'dying' && <>
       <p>Save each round until stable. Failure costs 1 HP. If Medifreeze applies, wait one hour before resuming checks.</p>
-      {character.talents?.some(t => (t.name ?? t) === 'Remain Conscious') &&
-        <p>Remain Conscious lets you act as disabled or choose unconsciousness.</p>}
+      {conscious && <p>Remain Conscious · You stay awake if stabilized.
+        {onRecovery && <button type="button" disabled={!!pending} onClick={() => resolve('fall-unconscious')}>Fall unconscious</button>}
+      </p>}
       {onRecovery && <button type="button" onClick={() => resolve('stabilize')}>
         Record stabilization · Treat Injury DC 15 succeeded with medical kit
       </button>}
@@ -56,6 +57,6 @@ export function InjuryRecovery({ character, activeArmor, onRoll, latestRoll, onR
       <button type="button" onClick={() => resolve('save')}>Apply recovery result</button>
     </> : <button type="button" onClick={roll}>{check} · Fortitude DC 20</button>)}
     <p role="status">{message}</p>
-    <small>Core PDF pp. 132, 142–143 · CORE-60</small>
+    <small>Core PDF pp. 26, 132, 142–143 · CORE-60, CORE-63</small>
   </section>
 }

@@ -6,7 +6,7 @@ import { equipmentLoadout, equipmentSelection } from '../equipment.js'
 import { AttackOptions } from './attack-options.jsx'
 import { attackCheck, namedAttacks, Strike, weaponProfile, weaponRolls } from './attack-profiles.jsx'
 import './quick-attacks.css'
-import { isDefending } from '../../../../packages/rules/total-defense.js'
+import { combatActionBlock } from '../../../../packages/rules/total-defense.js'
 
 export function QuickAttacks({ character, equipment, onRoll, onNavigate, combatChoices, onCombatChange }) {
   const [local, setLocal] = useState({})
@@ -15,7 +15,7 @@ export function QuickAttacks({ character, equipment, onRoll, onNavigate, combatC
   const [expanded, setExpanded] = useState(false)
   const species = startingSpecies.find(species => species.name === character.species)
   const { weapons, activeArmor, catalog } = equipment ?? equipmentLoadout(character)
-  if (isDefending(character)) {
+  if (combatActionBlock(character)) {
     return <Strike {...{ character, species, activeArmor, onCombatChange }} profiles={[]} />
   }
   const attacks = namedAttacks(character, species, weapons)

@@ -3,6 +3,7 @@ import {
   actionPointLimit, applySpecialRoll, rollWithTraits, specialRollOptions, transferPoints, trustRecipients,
 } from '../../../packages/rules/special-rolls.js'
 import { sampleCharacter } from './sample.js'
+import { startTotalDefense } from '../../../packages/rules/total-defense.js'
 
 const hero = { ...sampleCharacter, id: 'hero', actionPoints: 5 }
 const officer = { ...hero, id: 'officer', name: 'Sky', classes: [{ name: 'Field Officer', levels: 10 }] }
@@ -47,6 +48,15 @@ test('Core p. 37 · restrict spends to unresolved eligible d20 checks', () => {
     expect(specialRollOptions(hero, [], e)).toEqual([])
     expect(boost(hero, e).error).toBeTruthy()
   }
+})
+
+test('Action Trust checks the acting officer even on an ally’s sheet (Future p. 27, Core pp. 138, 142)', () => {
+  for (const actor of [{ ...officer, hp: -3 }, startTotalDefense(officer).updated]) {
+    expect(specialRollOptions(hero, [actor], entry()).find(o => o.id === 'trust:officer').disabled).toBeTruthy()
+    expect(applySpecialRoll(hero, [actor], entry(), 'trust:officer').error).toBeTruthy()
+    expect(actor.actionPoints).toBe(5)
+  }
+  expect(transferPoints(hero, [startTotalDefense(officer).updated], 'officer', 1).others[0].actionPoints).toBe(6)
 })
 
 test('Future p. 27 · Action Trust spends the officer’s AP and adds both dice, transfer is separate', () => {

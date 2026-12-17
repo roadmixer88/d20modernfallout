@@ -1,6 +1,7 @@
 import { maximumHp, maximumHpChange, savingThrow } from './character-totals.js'
 export { maximumHp } from './character-totals.js'
 import { applyDamage } from './damage.js'
+import { injuryStatus } from './injury-recovery.js'
 import { conditionTotal, manualRollModifiers } from './conditions.js'
 
 // Drugs in the Wasteland pp. 1–2, FALLOUT-01/06 and DRUGS-01–04.
@@ -117,6 +118,8 @@ function activeDose(character, profile) {
 }
 
 export function takeDose(character, profile, roll, recoveryId, herbal) {
+  // Core pp. 142, 182. Even a temporary Constitution boost can raise HP.
+  if (injuryStatus(character)?.phase === 'dead') return { error: 'A dose cannot restore a dead character.' }
   let conditions = character.conditions ?? []
   if (profile.conditionAction === 'tracking-only') return { hp: character.hp, conditions }
   if (profile.conditionAction === 'recover') {

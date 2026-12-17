@@ -124,8 +124,10 @@ export function characterSkills(character) {
     if (isPermanentlyBarred(origins, skill.id)) return []
     const entry = saved.get(skill.id) ?? saved.get(slug(skill.name))
     const ranks = entry?.ranks ?? 0
-    const permitted = jack && ranks <= 0 && skill.trainedOnly
-    if (!permitted && ranks <= 0 && skill.trainedOnly && !skill.untrainedUse) return []
+    // Core PDF pp. 45–49. A half rank is progress toward training.
+    const needsTraining = ranks < 1 && skill.trainedOnly
+    const permitted = jack && needsTraining
+    if (needsTraining && !permitted && !skill.untrainedUse) return []
     const vehicleUse = (skill.id === 'core.skill.drive' || skill.id === 'core.skill.pilot')
       && origins.some(origin => origin.id === 'fallout.trait.species-super-mutant')
     return [{

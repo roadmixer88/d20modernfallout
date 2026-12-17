@@ -13,18 +13,20 @@ function choose(slug) {
   return root.querySelector('.ability-form')
 }
 
-test('Defensive Roll applies HP and AP once and rejects a non-threatening hit in Overview', () => {
+test.each([[10, 11, 5, false], [22, 24, 10, true]])('Defensive Roll at %i HP rejects non-threatening hits and checks massive damage in Overview', (hp, damage, after, massive) => {
   saveCharacter(localStorage, { ...sampleCharacter, created: true, id: 'fast', talents: [{ name: 'Defensive Roll' }],
-    actionPoints: 2, hp: 10 })
+    actionPoints: 2, hp })
   const form = choose('defensive-roll')
   const input = form.querySelector('input[type=number]')
   changeValue(input, '9')
   expect(form.querySelector('button').disabled).toBe(true)
-  changeValue(input, '11')
+  changeValue(input, String(damage))
   const random = vi.spyOn(Math, 'random').mockReturnValue(.99)
   try {
     click(form.querySelector('button'))
-    expect(loadCharacter(localStorage)).toMatchObject({ hp: 5, actionPoints: 1 })
+    const saved = loadCharacter(localStorage)
+    expect(saved).toMatchObject({ hp: after, actionPoints: 1 })
+    expect(saved.conditions.some(row => row.kind === 'massive-damage')).toBe(massive)
   } finally { random.mockRestore() }
 })
 

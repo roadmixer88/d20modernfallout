@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react'
 import { useCatalog } from '../catalog.js'
-import { isDefending } from '../../../../packages/rules/total-defense.js'
+import { combatActionBlock, isDefending } from '../../../../packages/rules/total-defense.js'
+import { injuryStatus } from '../../../../packages/rules/injury-recovery.js'
 import { Disclosure } from '../components/disclosure.jsx'
 import { Total } from '../components/totals.jsx'
 import { EquipmentCatalog, EquipmentDetails } from './equipment-catalog.jsx'
@@ -216,6 +217,8 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
   const profiles = consumables ?? consumableProfiles(catalog.items)
   const current = character.conditions ?? []
   const defending = isDefending(character)
+  const equipBlocked = Boolean(combatActionBlock(character))
+  const dead = injuryStatus(character)?.phase === 'dead'
   const withdrawals = current.filter(c => c.kind === 'withdrawal')
   const treatments = [...withdrawals, ...current.filter(c => c.kind === 'addiction'
     && !withdrawals.some(w => w.sourceId === c.sourceId))]
@@ -286,7 +289,7 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
     const target = entry?.legacyId ?? item.equipment ?? `inventory-${id}`
     const action = entry?.equipped ? 'Unequip' : 'Equip'
     const equipAction = entry && onToggleEquipment && (
-      <button type="button" aria-label={`${action} ${name}`} disabled={defending || quantity === 0 || Boolean(entry.blocked)}
+      <button type="button" aria-label={`${action} ${name}`} disabled={equipBlocked || quantity === 0 || Boolean(entry.blocked)}
         onClick={() => {
           const result = onToggleEquipment(id, kind)
           setEquipStatus(result.message || (result.ok ? `${name} ${entry.equipped ? 'unequipped' : 'equipped'}.` : 'Equipment could not be changed.'))
@@ -296,7 +299,7 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
     )
     const treatment = consumable?.conditionAction === 'recover'
     const useAction = consumable && !treatment && onUseConsumable && (
-      <button type="button" aria-label={`Use ${name}`} disabled={defending || quantity === 0} onClick={() => useItem(item)}>
+      <button type="button" aria-label={`Use ${name}`} disabled={dead || defending || quantity === 0} onClick={() => useItem(item)}>
         Use
       </button>
     )
@@ -325,7 +328,7 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
         </div>}
         {consumable?.id === 'drugs.drug.healing-powder' && onUseConsumable && <>
           <p>After a successful Treat Injury check by a Herbal Master, restore 1d8 HP without the penalty. Once per patient per 24 hours.</p>
-          <button type="button" disabled={defending || !quantity || current.some(c => c.kind === 'herbal')}
+          <button type="button" disabled={dead || defending || !quantity || current.some(c => c.kind === 'herbal')}
             onClick={() => useItem(item, undefined, true)}>Use with Herbal Master</button>
         </>}
         {treatment && onUseConsumable && (
@@ -339,7 +342,7 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
                 {treatments.map(condition => <option key={condition.id} value={condition.id}>{condition.name}</option>)}
               </select>
             </label>
-            <button type="submit" disabled={defending || quantity === 0}>Use {name}</button>
+            <button type="submit" disabled={dead || defending || quantity === 0}>Use {name}</button>
           </form> : <p>Track an addiction or withdrawal before using {name}.</p>
         )}
         {onEditInventory && <InventoryEditor item={item} record={record} onEdit={onEditInventory} onRemove={removeItem} />}
@@ -353,6 +356,7 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
         <h2 id="section-heading" tabIndex={-1}>Gear</h2>
         {onNavigate && onAddInventory && <button type="button" onClick={() => onNavigate('catalog')}>Browse equipment catalog</button>}
       </div>
+      {dead && <p>Consumables are unavailable while dead. Ordinary healing cannot restore this character.</p>}
       {defending && <p>Only movement is allowed during Total Defense. Advance to the next round before equipping or using gear.</p>}
       <div className="gear-weight" aria-live="polite">
         <Total stat={character.carriedWeight} />

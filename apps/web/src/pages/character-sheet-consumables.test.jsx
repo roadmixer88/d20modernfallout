@@ -104,6 +104,18 @@ test('Chamelion affects Hide only and Berry Mentats distinguishes ordinary and l
   expect(sheet.querySelector('[aria-label="Roll Spot (living creature within 30 ft)"]')).toBeNull()
 })
 
+test('Gear preserves doses and HP after death (Core pp. 142, 182)', async () => {
+  const names = ['Stimpak', 'Ultra Stimpack', 'Healing Powder', 'Super Stimpack', 'Trauma Pack', 'Buffout']
+  const { sheet, use } = await session(names, -10)
+  const before = saved()
+  expect(sheet.textContent).toContain('Ordinary healing cannot restore this character')
+  for (const name of names) {
+    expect(sheet.querySelector(`[aria-label="Use ${name}"]`).disabled).toBe(true)
+    use(name)
+  }
+  expect(saved()).toEqual(before)
+})
+
 test('Stimpak caps healing and adds thirst, while Med-X describes physical damage reduction without changing Defense', async () => {
   const { go, stat, use, conditions, dismiss } = await session(['Stimpak', 'Med-X'], 23)
   const random = vi.spyOn(Math, 'random').mockReturnValue(0.99)

@@ -77,7 +77,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
   }
 
   const { history, combatChoices, onCombatChange, resetTurn, removeHistory, modifyRoll, handleAbility,
-    saveAbility, sheetRoll, recordRoll, resolveRoll, customRoll } = useRolls({
+    saveAbility, sheetRoll, recordRoll, resolveRoll, customRoll, nearbyJinx, setNearbyJinx } = useRolls({
     character, roster, equipment, catalog, persist, setCreationStatus,
   })
 
@@ -156,6 +156,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     const skills = { favoriteSkills: character.favoriteSkills ?? [], onToggleFavorite: toggleFavorite,
       activeArmor: equipment.activeArmor }
     const situationalAbilities = <SituationalAbilities hasTurn={!!Object.keys(combatChoices ?? {}).length}
+      nearbyJinx={nearbyJinx} onNearbyJinx={setNearbyJinx}
       character={character} roster={roster} equipment={equipment} onAction={handleAbility} />
 
     switch (location.section) {

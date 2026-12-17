@@ -36,8 +36,8 @@ export function Unarmed({ character, attack, damage, onRoll, streetSpent, unarme
     const saved = repeat?.cleave != null
     const selected = saved ? repeat : { ...profile.attack, dice: '1d20', label: 'Unarmed attack' }
     onRoll({ ...selected,
-      onNatural: die => {
-        const hit = unarmedHit(die, selected.modifier, saved ? '' : defense)
+      onNatural: (die, failed) => {
+        const hit = !failed && unarmedHit(die, selected.modifier, saved ? '' : defense)
         update({ cleave: null, defense: saved ? '' : defense, choices: { ...choices, confirmed: false, knockout: choices.knockout && hit !== false },
           last: { attack: selected, hit, threat: hit !== false && die >= threat, checks: 0, success: true } })
       } })
@@ -45,9 +45,9 @@ export function Unarmed({ character, attack, damage, onRoll, streetSpent, unarme
   function confirm() {
     const roll = unarmedConfirmation(character, last.attack)
     onRoll({ ...roll, dice: '1d20', label: 'Unarmed critical confirmation',
-      onNatural: die => {
+      onNatural: (die, failed) => {
         const checks = last.checks + 1
-        const hit = unarmedHit(die, roll.modifier, defense)
+        const hit = !failed && unarmedHit(die, roll.modifier, defense)
         const success = hit === false ? false : last.success && hit
         update({ last: { ...last, checks, success }, choices: { ...choices, confirmed: success && checks === confirmations } })
       } })

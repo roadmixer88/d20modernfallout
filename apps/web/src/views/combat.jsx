@@ -10,7 +10,7 @@ import { equipmentLoadout } from '../equipment.js'
 import { AttackOptions } from './attack-options.jsx'
 import { attackCheck, namedAttacks, sourceLabel, Strike, weaponProfile, weaponRolls } from './attack-profiles.jsx'
 import { Damage } from './damage.jsx'
-import { isDefending } from '../../../../packages/rules/total-defense.js'
+import { combatActionBlock } from '../../../../packages/rules/total-defense.js'
 
 function liveCombatStat(stat, attack) {
   return attack.modifier !== checkModifier(stat[1])
@@ -49,7 +49,7 @@ function ActiveArmor({ activeArmor, profile }) {
 export function Combat({ situationalAbilities, character, onRoll: sheetRoll, loadCatalog, equipment, onDamageChange,
   latestRoll, onDelayDamage, onResolveRoll, combatChoices, onCombatChange }) {
   const savedCharacter = character
-  const onRoll = isDefending(character) ? undefined : sheetRoll
+  const onRoll = combatActionBlock(character) ? undefined : sheetRoll
   const [local, setLocal] = useState({})
   character = { ...character, combatChoices: onCombatChange ? combatChoices : local }
   onCombatChange ??= setLocal

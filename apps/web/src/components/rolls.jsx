@@ -1,4 +1,5 @@
 import React, { memo, useId, useState } from 'react'
+import { jinxedFailure } from '../../../../packages/rules/jinxed.js'
 import { specialRollOptions } from '../../../../packages/rules/special-rolls.js'
 import { checkModifier, diceFormula } from '../../../../packages/rules/dice.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
@@ -30,8 +31,12 @@ function RollActions({ entry, character, roster, onModify, message }) {
   </div>
 }
 
+function rollLabel(entry) {
+  return jinxedFailure(entry.exposed, entry.roll.dice[0]) ? 'Jinxed · automatic failure · ' + entry.label : entry.label
+}
+
 const RollEntry = memo(function RollEntry({ entry, children }) {
-  const { label, roll, rows, minimum } = entry
+  const { roll, rows, minimum } = entry
   const description = useId()
   const breakdown = [
     [`${roll.count}d${roll.sides}`, roll.dice.join(' + '), 'dice'],
@@ -46,7 +51,7 @@ const RollEntry = memo(function RollEntry({ entry, children }) {
       <details>
         <summary aria-describedby={description}>
           <span className="roll-result">Result <strong>{entry.result}</strong></span>
-          <span className="roll-label">{label}</span>
+          <span className="roll-label">{rollLabel(entry)}</span>
         </summary>
       </details>
       <div className="roll-breakdown" id={description}>
@@ -157,11 +162,11 @@ export function RollHistory({ character = {}, entries, onRoll, roster = [], onMo
           </RollPages>
         ) : <p className="roll-empty">No rolls yet.</p>)}
       </div>
-      {!expanded && latest && <p className="roll-latest" aria-hidden="true" title={latest.label}>
-        <span>{latest.label}</span> <strong>{latest.result}</strong>
+      {!expanded && latest && <p className="roll-latest" aria-hidden="true" title={rollLabel(latest)}>
+        <span>{rollLabel(latest)}</span> <strong>{latest.result}</strong>
       </p>}
       <p className="sr-only" role="status">
-        {latest && `Roll ${entries.length}, result ${latest.result}, ${latest.label}.`}
+        {latest && `Roll ${entries.length}, result ${latest.result}, ${rollLabel(latest)}.`}
         {hasOptions && ' Expand roll history for available actions.'}
       </p>
     </aside>

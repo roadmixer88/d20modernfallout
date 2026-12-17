@@ -1,25 +1,33 @@
 import { useRef, useState } from 'react'
 import { rollDice } from '../../../packages/rules/dice.js'
+import { hasJinx, jinxedFailure } from '../../../packages/rules/jinxed.js'
 import { applySpecialRoll, rollWithTraits, transferPoints } from '../../../packages/rules/special-rolls.js'
 import { activateAbility, rollTargetCount, advanceAbilities, consumeRoll, activeAbilities } from '../../../packages/rules/activations.js'
 import { activationCheck, activationChoices } from './ability-activation.js'
 import { carriedWeight } from './character-inventory.js'
 import { equipmentLoadout } from './equipment.js'
-import { isDefending, startTotalDefense } from '../../../packages/rules/total-defense.js'
+import { combatActionBlock, startTotalDefense } from '../../../packages/rules/total-defense.js'
 
 export function useRolls({ character, roster, equipment, catalog, persist, setCreationStatus }) {
   const [rolls, setRolls] = useState(() => new Map())
   const rollId = useRef(0)
+  // Keep only the current interaction, never a callback in roll history.
+  const latestCheck = useRef(null)
   const history = rolls.get(character.id) ?? []
+  const [nearby, setNearby] = useState({})
+  const nearbyJinx = nearby[character.id] === true
+  const setNearbyJinx = value => setNearby(previous => ({ ...previous, [character.id]: value }))
   const [turn, setTurn] = useState({})
   const combatChoices = turn.id === character.id ? turn.choices : undefined
   const onCombatChange = choices => setTurn({ id: character.id, choices })
 
   function resetTurn() {
+    latestCheck.current = null
     setTurn({})
   }
 
   function removeHistory() {
+    setNearbyJinx(false)
     resetTurn()
     setRolls(previous => {
       const next = new Map(previous)
@@ -48,6 +56,10 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
   function modifyRoll(id) {
     const result = applySpecialRoll(character, roster, history[0], id)
     if (result.error) return result.error
+    if (id === 'cheat-fate' && latestCheck.current?.id === result.entry.id) {
+      const natural = result.entry.roll.dice[0]
+      latestCheck.current.onNatural(natural, jinxedFailure(result.entry.exposed, natural), result.entry.result)
+    }
     if (result.entry.targets?.includes('initiative.check')) result.updated = { ...result.updated, initiativeCount: result.entry.result }
     replaceLatest(result.entry)
     return saveAbility(result)
@@ -62,13 +74,11 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
       }
       return saveAbility(result)
     }
-    if (isDefending(character) && ['transfer', 'count', 'start'].includes(event.type)) {
-      return 'Only movement is allowed during Total Defense.'
-    }
     if (event.type === 'transfer') return saveAbility(transferPoints(character, roster, event.recipient, event.amount))
     if (event.type === 'count') return saveAbility(rollTargetCount(character, event.id, recordRoll))
     const result = event.type === 'activate'
       ? activateAbility(character, roster, event, {
+        nearbyJinx,
         roll: recordRoll,
         choices: (ability, target) => activationChoices(target, target === character ? equipment : undefined, ability),
         resolveCheck: (actor, check) => activationCheck(actor, check,
@@ -78,6 +88,7 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
     const advancesTurn = ['round', 'combat', 'day', 'week'].includes(event.type)
     if (!result.error && (advancesTurn || event.id === 'core.sudden-action')) resolveRoll()
     if (!result.error && advancesTurn) resetTurn()
+    if (!result.error && ['combat', 'day', 'week'].includes(event.type)) setNearbyJinx(false)
     return saveAbility(result)
   }
 
@@ -92,7 +103,7 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
 
   function sheetRoll(spec) {
     const { targets = [] } = spec
-    if (isDefending(character) && targets.some(target => /^(attack|damage)\./.test(target))) return
+    if (combatActionBlock(character) && targets.some(target => target.startsWith('attack.') || target === 'damage.roll')) return
     if (targets.includes('damage.roll')) {
       const extras = spec.extraDice ? [{ extra: spec.extraDice, name: spec.extraName ?? 'Streetfighting' }] : []
       for (const row of activeAbilities(character)) {
@@ -127,11 +138,15 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
     const outcome = rollWithTraits(character, { dice, modifier, rows, targets, critical, multiplier, copies })
     const roll = outcome?.roll
     if (!roll) return
-    onNatural?.(roll.dice[0])
+    const exposed = hasJinx(character, nearbyJinx) && roll.count === 1 && roll.sides === 20 &&
+      targets?.some(target => target === 'skill.check' || target === 'attack.roll')
     const entry = {
       id: ++rollId.current, label, roll, rows: outcome.rows, minimum, targets, critical, multiplier, copies, resolved: !interactive,
+      exposed,
       result: minimum == null ? roll.total : Math.max(minimum, roll.total),
     }
+    onNatural?.(roll.dice[0], jinxedFailure(exposed, roll.dice[0]), entry.result)
+    latestCheck.current = interactive && onNatural && exposed ? { id: entry.id, onNatural } : null
     if (strengthDamage && character.classes?.some(c => c.name === 'Dreadnought' && c.levels >= 5)) {
       entry.knockdown = true
     }
@@ -144,7 +159,7 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
   }
 
   return {
-    history, combatChoices, onCombatChange, resetTurn, removeHistory,
+    history, combatChoices, onCombatChange, resetTurn, removeHistory, nearbyJinx, setNearbyJinx,
     modifyRoll, handleAbility, saveAbility, sheetRoll, recordRoll, resolveRoll, customRoll,
   }
 }

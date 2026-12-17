@@ -39,6 +39,16 @@ function apply(actor, slug, results, ally, input) {
   return { ...result, rolls }
 }
 
+test.each([[22, false], [24, true], [26, true]])('Defensive Roll checks massive damage after halving %i damage (Core pp. 24, 142, 174)', (input, massive) => {
+  const actor = { ...hero('Defensive Roll'), hp: 21, conditions: [
+    { id: 'pool', temporaryHp: 1 }, { kind: 'ability', duration: 'damage', effects: [{ target: 'stat.damage-reduction', value: 5 }] },
+  ] }
+  const { updated } = apply(actor, 'defensive-roll', [24], null, input)
+  expect(updated.hp).toBe(22 - input / 2)
+  expect(updated.conditions.some(c => c.duration === 'damage')).toBe(false)
+  expect(updated.conditions.filter(c => c.kind === 'massive-damage')).toHaveLength(massive ? 1 : 0)
+})
+
 test('Defensive Roll rejects non-threatening damage and applies the Reflex result through temporary HP (Core pp. 24, 133)', () => {
   const actor = { ...hero('Defensive Roll'), hp: 7, conditions: [{ id: 'pool', temporaryHp: 2 }] }
   expect(apply(actor, 'defensive-roll', [], null, 8)).toMatchObject({ rolls: [], error: expect.any(String) })

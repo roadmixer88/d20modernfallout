@@ -9,8 +9,8 @@ import { click, render } from './test-dom.js'
 
 afterEach(() => vi.restoreAllMocks())
 
-function patient(hp, created = true) {
-  saveCharacter(localStorage, { ...sampleCharacter, id: 'patient', hp, created })
+function patient(hp, created = true, overrides = {}) {
+  saveCharacter(localStorage, { ...sampleCharacter, id: 'patient', hp, created, ...overrides })
   const sheet = render(<CharacterSheet />)
   const panel = sheet.querySelector('[aria-label="Injury and recovery"]')
   const press = name => click([...panel.querySelectorAll('button')].find(b => b.textContent.startsWith(name)))
@@ -22,8 +22,32 @@ function patient(hp, created = true) {
     press('Apply recovery result')
     expect(panel.textContent).not.toContain('Apply recovery result')
   }
-  return { panel, press, check }
+  return { panel, press, check, sheet }
 }
+
+const conscious = { talents: [{ name: 'Remain Conscious' }] }
+test('Remain Conscious keeps stabilization saves and skips waking on success (Core pp. 26, 142, CORE-63)', () => {
+  const { sheet, panel, check } = patient(-2, true, conscious)
+  expect(sheet.querySelector('[aria-label="Roll Club attack"]')).toBeTruthy()
+  check('Stabilization', false)
+  expect(loadCharacter(localStorage).hp).toBe(-3)
+  expect(panel.textContent).toContain('Remain Conscious')
+  check('Stabilization', true)
+  expect(panel.textContent).toContain('Daily natural healing')
+  expect(panel.textContent).not.toContain('Hourly wake-up')
+})
+
+test('choosing unconsciousness persists through a failed stabilization check and care', () => {
+  const { sheet, panel, press, check } = patient(-2, true, conscious)
+  press('Fall unconscious')
+  check('Stabilization', false)
+  expect(loadCharacter(localStorage).injuryRecovery.unconscious).toBe(true)
+  expect(sheet.querySelector('[aria-label="Roll Club attack"]')).toBeNull()
+  press('Record stabilization')
+  expect(panel.textContent).toContain('Hourly wake-up')
+  check('Hourly', true)
+  expect(sheet.querySelector('[aria-label="Roll Club attack"]')).toBeTruthy()
+})
 
 // Core PDF pp. 132, 142–143, CORE-60.
 test('unaided recovery separates round, hourly and daily Fortitude checks', () => {

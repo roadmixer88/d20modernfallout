@@ -46,7 +46,7 @@ test('current Constitution, repeated feats, final Tough SOB tier and Daredevil s
   expect(saveSucceeded({ roll: { dice: [20] }, result: 10 }, 15)).toBe(true)
 })
 
-test('Combat uses sheet rolls before applying Reflex damage and subsequent massive damage (Core pp. 133, 142)', async () => {
+test.each([false, true])('Combat resolves Reflex and massive damage with Total Defense active = %s (Core pp. 133, 138, 142)', async defending => {
   const key = 'd20-modern-fallout-rowan-v1'
   localStorage.setItem(key, JSON.stringify({ hp: 18, inventory: [] }))
   const sheet = render(<CharacterSheet loadCatalog={async () => []} />)
@@ -55,6 +55,7 @@ test('Combat uses sheet rolls before applying Reflex damage and subsequent massi
   const button = label => [...sheet.querySelectorAll('button')].find(b => b.textContent === label)
   const random = vi.spyOn(Math, 'random').mockReturnValue(0)
   try {
+    if (defending) click([...sheet.querySelectorAll('button')].find(b => b.textContent.includes('Total Defense')))
     changeValue(field('damage'), '27')
     changeValue(field('damageSave'), 'area')
     changeValue(field('reflexDC'), '35')
@@ -66,8 +67,11 @@ test('Combat uses sheet rolls before applying Reflex damage and subsequent massi
     expect(JSON.parse(localStorage.getItem(key)).hp).toBe(5)
     click(button('Roll Fortitude'))
     expect(sheet.textContent).toContain('Fortitude 5 vs DC 15 · Failure')
+    if (defending) expect(sheet.textContent).toContain('Only movement is allowed')
     click(button('Apply Fortitude result'))
     expect(JSON.parse(localStorage.getItem(key)).hp).toBe(-1)
+    expect(sheet.textContent).toContain('An unconscious character cannot act')
+    expect(JSON.parse(localStorage.getItem(key)).conditions?.some(c => c.sourceId === 'core.total-defense')).toBeFalsy()
     expect(button('Roll Fortitude')).toBeUndefined()
   } finally {
     random.mockRestore()

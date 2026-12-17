@@ -159,14 +159,13 @@ export function spendTemporaryHp(conditions, id, amount) {
 export function applyDamage(character, activeArmor, amount, physical, { combat = false } = {}) {
   if (!Number.isSafeInteger(amount) || amount <= 0) return { hp: character.hp, conditions: character.conditions ?? [] }
   const damage = Math.max(0, amount - damageReduction(character, activeArmor, physical))
-  const result = applyNetDamage(character, damage)
-  // Internal HP losses do not represent a hit. Temporary HP absorbs damage
-  // taken, whereas DR prevents it before the threshold check.
-  if (combat && physical && massiveDamageSave(character, damage, result.hp)) result.conditions.push(massiveCheck(damage))
-  return result
+  return applyNetDamage(character, damage, combat && physical)
 }
 
-function applyNetDamage(character, remaining) {
+// Core pp. 24, 142, 174. Compare damage after DR and Defensive Roll,
+// before temporary HP. Delayed hits check remaining HP when settled.
+export function applyNetDamage(character, damage, combatHit = false) {
+  let remaining = damage
   let { hp, conditions = [] } = character
   for (const pool of activeTemporaryPools(character)) {
     if (!remaining) break
@@ -175,7 +174,9 @@ function applyNetDamage(character, remaining) {
     remaining -= spent
   }
   conditions = conditions.filter(row => row.kind !== 'ability' || row.duration !== 'damage')
-  return { hp: hp - remaining, conditions }
+  hp -= remaining
+  if (combatHit && massiveDamageSave(character, damage, hp)) conditions.push(massiveCheck(damage))
+  return { hp, conditions }
 }
 
 // Preserve a pending massive damage check across navigation and reload.

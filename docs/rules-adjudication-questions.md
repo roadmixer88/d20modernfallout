@@ -68,6 +68,7 @@ Use this list for the adjudication session after conversion. PDF page numbers ar
 | CORE-60 | How often do stable characters save to regain consciousness? | **Resolved.** Both tended and unattended characters make a DC 20 Fortitude save every hour after stabilization until conscious. The daily check to begin natural healing applies separately to a conscious, unaided character below 0 HP. *d20 Modern Core Rulebook*, PDF pp. 132 and 143. |
 | CORE-61 | How many allegiances can a hero pledge at once? | **Resolved.** Up to three at creation and one new allegiance each time the hero gains a level, with a maximum of three total. An allegiance can be abandoned at any time. *d20 Modern Core Rulebook*, PDF p. 38. [Allegiances](converted/core-character-resources.md#allegiances) |
 | CORE-62 | Can a character attempt Surgery without a kit or the feat? | **Resolved.** Apply −4 for each missing requirement, for −8 when both are absent. A borrowed or clinic kit counts. *d20 Modern Core Rulebook*, PDF pp. 75–76. |
+| CORE-63 | Does Remain Conscious waive stabilization checks? | **Resolved.** Keep the DC 20 Fortitude check each round until stabilized. While conscious the hero may act as disabled and skips wake-up checks after stabilization. Choosing unconsciousness restores the normal wake-up procedure. *d20 Modern Core Rulebook*, PDF pp. 26, 142–143. |
 
 ## Fallout and other supplements
 

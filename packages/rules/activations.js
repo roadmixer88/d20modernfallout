@@ -1,4 +1,5 @@
 import { coreActivations } from './core-activations.js'
+import { hasJinx, jinxedFailure } from './jinxed.js'
 import { falloutActivations, rollFruit } from './fallout-activations.js'
 import { actionPointLimit } from './special-rolls.js'
 import { medicalBlocked, resolveMedical, passedSave } from './medical-activation.js'
@@ -6,7 +7,8 @@ import { supplementActivations, matchingCondition } from './supplement-activatio
 import { changeConditions } from './chem-effects.js'
 import { maximumHp } from './character-totals.js'
 import { settleDelayedHit } from './damage.js'
-import { isDefending, totalDefenseId } from './total-defense.js'
+import { combatActionBlock, totalDefenseId } from './total-defense.js'
+import { injuryStatus } from './injury-recovery.js'
 
 export const activeAbilities = sheet => (sheet.conditions ?? []).filter(row => row.kind === 'ability')
 const groupOf = ability => ability.group ?? ability.id
@@ -51,6 +53,8 @@ function itemFor(actor, ability) {
 // The count belongs to this attempt, even across browser reloads.
 export const targetCount = (actor, ability) => actor.abilityUses?.['round:targets:' + ability.id]
 export function rollTargetCount(actor, id, roll) {
+  const error = combatActionBlock(actor)
+  if (error) return { error }
   const ability = availableAbilities(actor).find(item => item.id === id)
   if (!ability?.targetDice || ability.disabled || targetCount(actor, ability)) return { error: 'Target roll unavailable.' }
   const count = roll({ dice: ability.targetDice, label: ability.name + ' · recipients' })
@@ -59,7 +63,8 @@ export function rollTargetCount(actor, id, roll) {
 }
 
 export function blocked(actor, ability, targets) {
-  if (isDefending(actor)) return 'Only movement is allowed during Total Defense.'
+  const actionBlock = combatActionBlock(actor)
+  if (actionBlock) return actionBlock
   if (ability.disabled) return ability.disabled
   if (ability.opportunity && (actor.abilityUses?.['round:opportunity'] ?? 0) >= ability.opportunity) {
     return 'No attacks of opportunity left this round.'
@@ -80,7 +85,7 @@ export function blocked(actor, ability, targets) {
   }
   for (const target of targets) {
     if (ability.removeCondition && !matchingCondition(target, ability)) return 'No matching active condition.'
-    if ((ability.heal != null || ability.healDice) && target.hp < -9) return 'Ordinary healing cannot restore this patient.'
+    if ((ability.heal != null || ability.healDice) && injuryStatus(target)?.phase === 'dead') return 'Ordinary healing cannot restore this patient.'
     if (!ability.fruit && activeAbilities(target).some(c => c.group === groupOf(ability))) return target.name + ' already has an active effect from this ability.'
     if (ability.patientLimit && target.conditions?.some(c => c.kind === (ability.patientLimit === 'medical' ? 'medical' : 'herbal'))) return 'Wait 24 in-game hours between treatments.'
     if ((ability.heal != null || ability.healDice) && (maximumHp(target) == null || target.hp >= maximumHp(target))) {
@@ -95,7 +100,7 @@ function applyConditions(sheet, conditions) {
 
 // Resolve the check once, pay once, then apply the same result to each recipient.
 // Source data is always rebuilt from the actor, never accepted from a save dialog.
-export function activateAbility(actor, roster, request, { roll, resolveCheck, choices }) {
+export function activateAbility(actor, roster, request, { roll, resolveCheck, choices, nearbyJinx }) {
   let ability = availableAbilities(actor).find(item => item.id === request.id)
   if (!ability) return { error: 'This ability is not on the active sheet.' }
   const eligible = [actor, ...roster.filter(row => row.id !== actor.id)]
@@ -137,7 +142,7 @@ export function activateAbility(actor, roster, request, { roll, resolveCheck, ch
     updated.initiativeCount += request.input
     messages.push('Initiative is now ' + updated.initiativeCount + '.')
   }
-  let magnitude, total
+  let magnitude, total, failedByJinx
   if (check) {
     const spec = resolveCheck(actor, check)
     if (!spec || spec.modifier == null) return { error: 'The required check is unavailable.' }
@@ -146,9 +151,17 @@ export function activateAbility(actor, roster, request, { roll, resolveCheck, ch
       spec.rows = [...(spec.rows ?? []), ['Missing surgery kit', -4]]
     }
     const dc = check.dc == null ? null : check.dc + targets.length * (check.perTarget ?? 0)
-    total = check.take10 || ability.take10 ? 10 + spec.modifier : roll({ ...spec, dice: '1d20', label: name + (dc == null ? '' : ' · DC ' + dc) })
+    const take10 = check.take10 || ability.take10
+    let natural
+    total = take10 ? 10 + spec.modifier : roll({ ...spec, dice: '1d20', label: name + (dc == null ? '' : ' · DC ' + dc),
+      onNatural: die => { natural = die } })
+    failedByJinx = check.skill && !take10 && jinxedFailure(hasJinx(actor, nearbyJinx), natural ?? total - spec.modifier)
     updated = consumeRoll(updated, spec.targets)
     messages.push('Check ' + total + (dc == null ? '.' : ' vs DC ' + dc + '.'))
+    if (failedByJinx) {
+      messages.push('Jinxed · automatic failure.')
+      if (!ability.medical) return { updated, others: [], message: messages.join(' ') }
+    }
     if (!ability.medical && dc != null) {
       const passed = check.save ? passedSave(total, spec.modifier, dc) : total >= dc
       if (!passed) return { updated, others: [], message: messages.join(' ') + ' Check failed.' }
@@ -172,7 +185,7 @@ export function activateAbility(actor, roster, request, { roll, resolveCheck, ch
   for (const target of targets) {
     let sheet = target === actor ? updated : target
     if (ability.medical) {
-      const result = resolveMedical(actor, sheet, ability, request, roll, total, resolveCheck)
+      const result = resolveMedical(actor, sheet, ability, request, roll, total, resolveCheck, failedByJinx)
       messages.push(result.message)
       if (target === actor) updated = result.sheet
       else others.push(result.sheet)
@@ -233,6 +246,10 @@ export function consumeRoll(sheet, targets) {
 // the other characters' rounds remain independent. Core PDF p. 141, Future p. 21.
 export function advanceAbilities(sheet, event, roll) {
   const { type, id, prevent } = event
+  if (type === 'start') {
+    const error = combatActionBlock(sheet)
+    if (error) return { error }
+  }
   if (type === 'end' && sheet.conditions?.some(row => row.id === id && row.sourceId === totalDefenseId)) {
     return { error: 'Total Defense lasts until the next round.' }
   }

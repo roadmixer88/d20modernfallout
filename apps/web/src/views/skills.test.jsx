@@ -59,6 +59,29 @@ test('uses temporary scores and manual modifiers while honoring untrained restri
   expect(sheet.querySelector('[aria-label="Roll Sleight of Hand"]')).toBeNull()
 })
 
+test.each([Skills, QuickSkills])('half ranks keep untrained restrictions and exceptions in %s (Core pp. 45–49, 71, 73, 76)', View => {
+  const favoriteSkills = ['Tumble', 'Repair', 'Sleight of Hand']
+  const onRoll = vi.fn()
+  const show = (ranks, feats = []) => render(<View favoriteSkills={favoriteSkills} onRoll={onRoll}
+    character={{ ...sampleCharacter, feats, skills: favoriteSkills.map(name => ({ name, ranks })) }} />)
+  const sheet = show(0.5)
+  const roll = name => sheet.querySelector('[aria-label="Roll ' + name + '"]')
+  expect(roll('Tumble')).toBeNull()
+  expect(roll('Repair')).toBeNull()
+  expect(roll('Repair (jury-rig)')).toBeTruthy()
+  expect(roll('Sleight of Hand')).toBeNull()
+  expect(sheet.textContent).toContain('Concealing an item on the body by taking 10 only')
+  show(0.5, [{ name: 'Jack of All Trades' }])
+  expect(roll('Sleight of Hand')).toBeTruthy()
+  click(roll('Tumble'))
+  expect(onRoll.mock.lastCall[0].modifier).toBe('+2')
+  show(1)
+  click(roll('Tumble'))
+  expect(onRoll.mock.lastCall[0].modifier).toBe('+3')
+  expect(roll('Repair')).toBeTruthy()
+  expect(roll('Sleight of Hand')).toBeTruthy()
+})
+
 test('adds ordinary armor penalties to affected skills and only to fast mounting or dismounting for Ride', () => {
   const onRoll = vi.fn()
   const sheet = render(<Skills character={sampleCharacter} onRoll={onRoll}

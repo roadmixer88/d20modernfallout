@@ -1,7 +1,24 @@
+import { injuryActionBlock, reconcileInjury } from './injury-recovery.js'
+
 // CORE-58. Core PDF pp. 76, 136, 138 and Fallout PDF p. 91.
 export const totalDefenseId = 'core.total-defense'
 export const isDefending = sheet => sheet.conditions?.some(row =>
   row.kind === 'ability' && row.sourceId === totalDefenseId) ?? false
+
+export function combatActionBlock(sheet) {
+  const injury = injuryActionBlock(sheet)
+  if (injury) return injury
+  if (isDefending(sheet)) return sheet.hp <= 0
+    ? 'Total Defense uses your one disabled action this round.'
+    : 'Only movement is allowed during Total Defense. Moving can still provoke attacks of opportunity.'
+}
+
+// Core p. 142. A helpless hero cannot keep actively defending.
+export function reconcileCombatState(previous, next) {
+  const sheet = reconcileInjury(previous, next)
+  if (!isDefending(sheet) || !injuryActionBlock(sheet)) return sheet
+  return { ...sheet, conditions: sheet.conditions.filter(row => row.sourceId !== totalDefenseId) }
+}
 
 export function totalDefenseBonus(sheet) {
   const tumble = sheet.skills?.find(skill => skill.id === 'core.skill.tumble' || skill.name === 'Tumble')
@@ -14,6 +31,8 @@ export function masterDefenderBonus(level) {
 }
 
 export function startTotalDefense(sheet) {
+  const error = injuryActionBlock(sheet)
+  if (error) return { error }
   if (isDefending(sheet)) return { error: 'Total Defense is already active.' }
   const condition = {
     kind: 'ability', id: crypto.randomUUID(), sourceId: totalDefenseId, name: 'Total Defense',

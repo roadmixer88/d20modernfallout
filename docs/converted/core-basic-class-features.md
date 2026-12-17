@@ -88,7 +88,7 @@ Tough Heroes emphasize stamina, Fortitude, and the ability to withstand physical
 
 ### Unbreakable Talent Tree
 
-**Remain Conscious.** From −1 HP until death at −10 HP or recovery to at least 1 HP, the hero may act as disabled, taking one attack or move action each round. The hero may choose to fall unconscious.
+**Remain Conscious.** From −1 HP until death at −10 HP or recovery to at least 1 HP, the hero may act as disabled, taking one attack or move action each round. The hero may choose to fall unconscious. In 2277, keep making the DC 20 Fortitude save each round until stabilized. If you stayed conscious, skip the [hourly wake-up checks](core-combat-part-3.md#stable-characters-and-recovery). Normal healing rules still apply (CORE-63).
 
 **Robust.** Gain HP equal to the current Tough class level on selection, and +1 HP at each later Tough level.
 

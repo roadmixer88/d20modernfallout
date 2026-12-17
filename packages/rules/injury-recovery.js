@@ -18,15 +18,29 @@ export function injuryStatus(character) {
   const phase = ['stable', 'awake', 'healing'].includes(state?.phase) ? state.phase : 'dying'
   const tended = phase !== 'dying' && state?.tended === true
   const check = phase === 'awake' && tended ? undefined : checks[phase]
-  return { phase, tended, check, target: 'injury.' + phase + '.' + hp }
+  // Core p. 26, CORE-63. Remaining awake does not stabilize the hero.
+  const conscious = phase === 'dying' && !state?.unconscious &&
+    character.talents?.some(t => t.id === 'core.talent.remain-conscious' || (t.name ?? t) === 'Remain Conscious')
+  return { phase, tended, check, conscious, target: 'injury.' + phase + '.' + hp }
+}
+
+// Core PDF pp. 132, 142–143. Required saves and care from others remain available.
+export function injuryActionBlock(character) {
+  const status = injuryStatus(character)
+  if (status?.phase === 'dead') return 'A dead character cannot act.'
+  if (status?.phase === 'stable' || (status?.phase === 'dying' && !status.conscious)) return 'An unconscious character cannot act.'
 }
 
 // An injury workflow ends at positive HP. A new hit cannot inherit a
 // previous stabilization. A failed daily check explicitly retains wakefulness.
 export function reconcileInjury(previous, next) {
   if (!next.injuryRecovery) return next
-  if (next.hp > 0 || next.hp <= -10 || (next.hp < previous?.hp && next.injuryRecovery === previous.injuryRecovery)) {
+  if (next.hp > 0 || next.hp <= -10) {
     return { ...next, injuryRecovery: undefined }
+  }
+  if (next.hp < previous?.hp && next.injuryRecovery === previous.injuryRecovery) {
+    const unconscious = next.injuryRecovery.unconscious || next.injuryRecovery.phase === 'stable'
+    return { ...next, injuryRecovery: unconscious ? { phase: 'dying', unconscious: true } : undefined }
   }
   return next
 }
@@ -37,6 +51,9 @@ export function resolveInjury(character, action, entry) {
   let { phase, tended, check } = status
   let hp = character.hp
   let message
+  if (action === 'fall-unconscious' && status.conscious) {
+    return { updated: { ...character, injuryRecovery: { phase, unconscious: true } }, message: 'Unconscious.' }
+  }
   if (action === 'stabilize' && phase === 'dying') {
     phase = 'stable'
     tended = true
@@ -54,5 +71,8 @@ export function resolveInjury(character, action, entry) {
     if (success) phase = { dying: 'stable', stable: 'awake', awake: 'healing' }[phase]
     message = check + (success ? ' succeeded.' : ' failed.') + (loss ? ' Lost 1 HP.' : '')
   } else return { error: 'Review the current injury before continuing.' }
-  return { updated: { ...character, hp, injuryRecovery: { phase, tended } }, message }
+  if (phase === 'stable' && status.conscious) phase = 'awake'
+  const injuryRecovery = { phase, tended }
+  if (phase === 'dying' && character.injuryRecovery?.unconscious) injuryRecovery.unconscious = true
+  return { updated: { ...character, hp, injuryRecovery }, message }
 }

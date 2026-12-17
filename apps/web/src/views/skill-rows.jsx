@@ -13,7 +13,7 @@ import './skills.css'
 export function SkillRow({ skill, totals, armorRules, favorite, onToggleFavorite, onRoll, children, compact, removalFocus }) {
   const targets = ['skill.check', 'skill.' + skill.id.split('.').at(-1) + '.check']
   const { adjustments, check, fastMount, livingSpot } = totals
-  const untrained = skill.ranks <= 0
+  const untrained = skill.ranks < 1
   const restriction = untrained && skill.untrainedUse
   const rollLabel = untrained && skill.untrainedTask === 'jury-rig' ? `${skill.name} (jury-rig)` : skill.name
   return (
@@ -93,7 +93,7 @@ export function quickRows(character, activeArmor, search, favorites) {
   // Favorites can include restricted skills. Ranked suggestions must be rollable.
   const matches = []
   for (const skill of candidates) {
-    if (!available.length && skill.ranks <= 0 && skill.untrainedMustTake10) continue
+    if (!available.length && skill.ranks < 1 && skill.untrainedMustTake10) continue
     const armorRules = armorSkillRules(skill, activeArmor)
     const totals = skillTotals(character, skill, activeArmor, armorRules)
     if (!available.length && checkModifier(totals.check.total) === null) continue

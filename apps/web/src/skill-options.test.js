@@ -32,6 +32,15 @@ test('allocation details separate costs, whole ranks, modifiers and occupation o
   expect(preview().row('Climb').assigned).toBe(true)
 })
 
+test('a half rank is saved without previewing a trained Tumble check (Core pp. 45–49, 76)', () => {
+  const { row, context, draft } = preview({ ranks: { 'core.skill.tumble': 0.5 } })
+  expect(row('Tumble')).toMatchObject({ assigned: true, invalid: false })
+  expect(Object.fromEntries(row('Tumble').details)['Check before equipment']).toBeUndefined()
+  expect(buildCharacter(draft, context).skills.find(skill => skill.name === 'Tumble').ranks).toBe(0.5)
+  const trained = preview({ ranks: { 'core.skill.tumble': 1 } }).row('Tumble')
+  expect(Object.fromEntries(trained.details)['Check before equipment']).toContain('Ranks +1')
+})
+
 // Fallout d20 Rules PDF pp. 11–13. Keep all three granted Survival ranks
 // even when the class only permits two ordinary cross-class ranks.
 test('grants consume purchase capacity and never spend points or cause a false error', () => {

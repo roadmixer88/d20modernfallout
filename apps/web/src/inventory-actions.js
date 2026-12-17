@@ -4,7 +4,7 @@ import { spendTemporaryHp } from '../../../packages/rules/damage.js'
 import { carriedWeight, combineDoses, linkEquipment, prepareInventoryRow } from './character-inventory.js'
 import { equipmentSelection } from './equipment.js'
 import { armorFitting } from '../../../packages/rules/armor-fitting.js'
-import { isDefending } from '../../../packages/rules/total-defense.js'
+import { combatActionBlock, isDefending } from '../../../packages/rules/total-defense.js'
 import { consumableProfile } from './consumables.js'
 
 export function inventoryActions({ character, equipment, catalog, consumables, recordRoll, persist }) {
@@ -84,7 +84,8 @@ export function inventoryActions({ character, equipment, catalog, consumables, r
   }
 
   function toggleEquipment(id, kind) {
-    if (isDefending(character)) return { ok: false, message: 'Only movement is allowed during Total Defense.' }
+    const messageBlocked = combatActionBlock(character)
+    if (messageBlocked) return { ok: false, message: messageBlocked }
     const entry = equipment[kind]?.find(entry => entry.item.id === id)
     if (!entry || entry.blocked || entry.item.quantity === 0) return { ok: false, message: 'This item cannot be equipped.' }
     const equipped = equipmentSelection(character)
