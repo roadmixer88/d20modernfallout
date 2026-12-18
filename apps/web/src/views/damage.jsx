@@ -1,9 +1,10 @@
 import React, { useState } from 'react'
+import { Nonlethal } from './nonlethal.jsx'
 import { applyDamage, damageReduction, delayDamage, delayRounds, massiveDamageThreshold, radiationDamage,
   reflexDamage, saveSucceeded, setRadiationDamage, temporaryHitPoints } from '../../../../packages/rules/damage.js'
 import { saveTargets, savingThrow } from '../../../../packages/rules/character-totals.js'
 
-export function Damage({ character, activeArmor, onDamageChange, onDelayDamage, onRoll, latestRoll, onResolveRoll }) {
+export function Damage({ character, activeArmor, onDamageChange, onDelayDamage, onRoll, history, latestRoll, onResolveRoll }) {
   const [type, setType] = useState('physical')
   const [mode, setMode] = useState('none')
   const [pending, setPending] = useState(null)
@@ -140,6 +141,7 @@ export function Damage({ character, activeArmor, onDamageChange, onDelayDamage, 
           : onRoll && <button type="button" onClick={() => rollSave('Fortitude', 15)}>Roll Fortitude</button>}
         <button type="button" onClick={() => finishMassive(true)}>Resolve manually</button>
       </div>}
+      <Nonlethal key={character.id} {...{ character, activeArmor, onRoll, history, latestRoll, onResolveRoll }} />
       <h3>Radiation damage</h3>
       <form className="gear-form" onSubmit={saveRadiation}>
         <div className="gear-fields">

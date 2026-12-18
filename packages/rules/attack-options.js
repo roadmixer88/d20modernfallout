@@ -49,11 +49,22 @@ export function adjacentTarget(choices) {
   return choices.adjacent ?? (distance != null && distance !== '' && distance >= 0 && distance <= 5)
 }
 
+// Core pp. 145–148, Fallout p. 46, FALLOUT-14. These are outgoing
+// melee modifiers, separate from the position of an incoming target.
+export function meleePosition(choices = {}) {
+  const rows = []
+  if (choices.prone) rows.push(['Attacking prone', -4])
+  if (choices.higherGround) rows.push(['Higher ground', 1])
+  return rows
+}
+
 // Core PDF pp. 81–83, 87–90, 96–98, 131–132, 167, 177, 184. Fallout PDF pp. 15, 19–20.
 export function namedOptions(hero, armor, item, type, dice, choices = {}, reach = 5) {
   const has = name => owns(hero, name)
   const melee = type === 'Melee'
   const ranged = type === 'Ranged'
+  const thrown = item.thrown || item.category === 'thrown'
+  const proneBlocked = ranged && choices.prone && (thrown || /^(?:(?:compound |short |long )?bow|longbow|shortbow|sling|throwing knife)$/i.test(item.name))
   const { attack, damage } = classRollEffects(hero, item.name)
   if (item.improvised && levels(hero, 'Infiltrator') < 2 && !has('Fight with Anything')) attack.push(['Improvised', -4])
   const focused = attack.some(([name]) => name === 'Greater Weapon Focus')
@@ -92,7 +103,6 @@ export function namedOptions(hero, armor, item, type, dice, choices = {}, reach 
   if (mode === 'Skip Shot') dice = dice.replace(/^\d+/, String(formula.count - 1))
   const extraDice = bonusDice && formula ? bonusDice + 'd' + formula.sides : undefined
   const distance = choices.distance === '' ? NaN : Number(choices.distance)
-  const thrown = item.thrown || item.category === 'thrown'
   const increment = Number(item.rangeIncrementFeet) * (has('Far Shot') ? thrown ? 2 : 1.5 : 1)
   if (ranged && isLongarm(item) && adjacentTarget(choices)) attack.push(['Adjacent longarm attack', -4])
   let beyond = melee && item.reachFeet != null && distance > item.reachFeet
@@ -142,7 +152,7 @@ export function namedOptions(hero, armor, item, type, dice, choices = {}, reach 
   const sunder = !heldBlocked && has('Sunder') && ['held', 'carried', 'object'].includes(choices.object)
   if (sunder && choices.object !== 'object') attack.push(['Sunder', 4])
   return { attack, damage, dice, substitutions, automatic, threat, heavy, finesse, focused, modes, mode, extraDice, shot,
-    beyond, increment, sunder, heldBlocked, fastShot, fastShotBlock, melee, ranged, increased: melee && levels(hero, 'Glowing One') >= 5 }
+    beyond, increment, sunder, heldBlocked, proneBlocked, fastShot, fastShotBlock, melee, ranged, increased: melee && levels(hero, 'Glowing One') >= 5 }
 }
 
 // Fallout PDF p. 16, FALLOUT-08. The player confirms a kill and the next

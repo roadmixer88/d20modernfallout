@@ -1,6 +1,6 @@
 # Resume the d20 Modern Fallout rules review
 
-Copy the prompt below into a new Codex conversation. Commit `96d8264` contains milestones 25–33. Continue from the branch tip and preserve any uncommitted review work.
+Copy the prompt below into a new Codex conversation. Commit `0f2c394` contains milestones 34–43. Continue from the branch tip and preserve any uncommitted review work.
 
 ```text
 Continue development of the d20 Modern Fallout character sheet,
@@ -44,19 +44,19 @@ Read these files before beginning:
 
 CURRENT VERIFIED BASELINE
 
-Milestones 1–33 are committed through 96d8264.
+Milestones 1–43 are committed through 0f2c394.
 Check Git status for the review and commit state of later work.
 
 - 17 guides, 12,500 passages and 258 rulings through FUTURE-102
-- 206 named scenarios
-- 1,182 tests across 162 test files
-- Startup JavaScript 245,424 gzip bytes, budget 252,885
+- 221 named scenarios
+- 1,206 tests across 170 test files
+- Startup JavaScript 245,984 gzip bytes, budget 252,885
 
 The original 566 unverified passages consolidated into 560.
 Those 560 now have 160 partial, 17 GM and 383 reference only decisions.
-The first 307 inherited reviews add 295 partial and twelve reference
-only. All 455 partial passages have scenario links.
-Use reports/inherited-passages.csv for the remaining 11,633.
+The first 477 inherited reviews add 460 partial and seventeen reference
+only. All 620 partial passages have scenario links.
+Use reports/inherited-passages.csv for the remaining 11,463.
 Regenerate local reports with npm run verify if needed.
 
 RECENTLY COMPLETED WORK
@@ -110,16 +110,25 @@ RECENTLY COMPLETED WORK
 42–43. Faction technology lookup and descriptive Wealth benchmarks.
     Switching communities clears the previous authorization.
 
+44–46. Initiative order and surprise, attack confirmation and posture.
+    Counts and original modifiers survive reload. Temporary entries
+    reset on navigation. Bruisers act last (Core 134–135, Fallout 15).
+47–49. Cover and concealment, pinned and helpless defenders,
+    standing costs and unlisted item valuation (Core 136, 138,
+    145–147, 205). GM assigns cover and estimates dollar prices.
+50–52. Damage and follow-up evidence, turn actions and provocation,
+    and nonlethal hits (Core 135–142). Apply the CORE-20 exception.
+    Finish nonlethal saves before leaving Combat. Track rounds manually.
+
 The backlog records evidence, remaining manual work and limits.
 Do not reopen settled decisions without a genuine conflict.
 
-NEXT TASK — MILESTONE 44
+NEXT TASK — MILESTONE 53
 
-Review combat#start-a-combat-round/1–4 and combat#resolve-one-attack/1–7.
-Check surprise and flat-footed Defense, initiative ordering and ties,
-Bruiser, new arrivals, round durations, attacks and critical confirmation.
-Then review position, range, cover and concealment. Return later to
-trade#table-7-1-purchase-dcs and verify unlisted item valuation.
+Review combat#readied-actions-interruptions-and-defensive-turns/1–7.
+Check ready triggers and expiry, delay, Bruiser order, opportunity
+attacks, Tumble and shared AP limits. Continue with withdrawal,
+reinforcements and special maneuvers. Preserve manual GM timing.
 
 REMAINING ROADMAP
 
@@ -171,7 +180,7 @@ REGRESSION AND REVIEW REQUIREMENTS
 
 IMPORTANT PERFORMANCE CONSTRAINT
 
-7,461 gzip bytes remain in the existing startup budget.
+6,901 gzip bytes remain in the existing startup budget.
 Address performance proactively through appropriate lazy loading,
 data projection or other maintainable optimizations. Do not silently
 increase the budget or weaken existing checks.
@@ -192,5 +201,5 @@ Do not merge into main, publish or deploy.
 Leave each completed milestone ready for my review and commit
 instruction.
 
-Begin with milestone 44.
+Begin with milestone 53.
 ```

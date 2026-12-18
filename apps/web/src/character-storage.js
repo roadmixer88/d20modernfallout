@@ -312,7 +312,10 @@ function loadSample(storage, versions) {
       for (const key of progressionFields) if (key in progress) character[key] = progress[key]
     }
     inventory = saved?.inventory
-    if (Number.isSafeInteger(saved?.initiativeCount)) character.initiativeCount = saved.initiativeCount
+    if (Number.isSafeInteger(saved?.initiativeCount)) {
+      character.initiativeCount = saved.initiativeCount
+      if (Number.isSafeInteger(saved.initiativeModifier)) character.initiativeModifier = saved.initiativeModifier
+    }
     for (const key of ['workshop', 'salvaged', 'salvageCheck', 'salvageMessage', 'senseMutation']) {
       if (saved?.[key] !== undefined) character[key] = saved[key]
     }
@@ -398,6 +401,7 @@ export function saveCharacter(storage, character, others = [], blocked = {}, ver
       cyberneticAttachments: character.cyberneticAttachments,
       abilityUses: character.abilityUses,
       initiativeCount: character.initiativeCount,
+      initiativeModifier: character.initiativeModifier,
       skillModifiers: character.skillModifiers,
       favoriteSkills: character.favoriteSkills,
       allegiances: character.allegiances,

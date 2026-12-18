@@ -22,7 +22,7 @@ export const adjudications = {
   'CORE-17': ['partial', 'Check both Dead Aim requirements during creation and promotion preview', 'packages/compendium/feat-options.js', 'apps/web/src/core-adjudications.test.jsx'],
   'CORE-18': ['manual', 'Look up known-number interception and detonator setup DCs', '', ''],
   'CORE-19': ['manual', 'Price vehicle repairs by the inclusive damage bands', '', ''],
-  'CORE-20': ['manual', 'Account for movement and opportunity attacks when standing', '', ''],
+  'CORE-20': ['partial', 'Show the standing cost and when standing provokes', 'apps/web/src/views/defense-context.jsx', 'apps/web/src/defender-review.test.jsx'],
   'CORE-21': ['partial', 'Apply pair penalties and iterative attack reductions separately', 'packages/rules/paired-attacks.js', 'apps/web/src/paired-attacks.test.jsx'],
   'CORE-22': ['partial', 'Track strenuous activity and record capped rest HP after confirming elapsed time', 'packages/rules/rest-preview.js', 'apps/web/src/rest-preview.test.jsx'],
   'CORE-23': ['manual', 'Compare grapple size categories before starting a hold', '', ''],
@@ -71,7 +71,7 @@ export const adjudications = {
   // FALLOUT
   'FALLOUT-01': ['partial', 'Resolve individual reuse intervals and withdrawal events in Gear and Overview', 'packages/rules/chem-effects.js', 'apps/web/src/pages/character-sheet-consumables.test.jsx'],
   'FALLOUT-02': ['partial', 'Exercise both Mentats profiles through dose expiry and check both addiction cutoffs', 'packages/compendium/inventory-profiles.js', 'apps/web/src/pages/character-sheet-consumables.test.jsx'],
-  'FALLOUT-03': ['manual', 'Place Bruisers last and order ties at the table', '', ''],
+  'FALLOUT-03': ['partial', 'Place Bruisers last and identify unresolved ties', 'packages/rules/initiative-order.js', 'apps/web/src/initiative-order.test.jsx'],
   'FALLOUT-04': ['partial', 'Resolve critical threat changes and extra confirmation checks', 'packages/rules/unarmed.js', 'apps/web/src/unarmed.test.jsx'],
   'FALLOUT-05': ['partial', 'Check retained natural dice on exposed attacks and skills', 'packages/rules/jinxed.js', 'apps/web/src/jinxed.test.jsx'],
   'FALLOUT-06': ['partial', 'Cap addiction risk and separate timed penalties from benefits', 'packages/rules/chem-effects.js', 'apps/web/src/chem-effects.test.js'],

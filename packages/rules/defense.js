@@ -50,6 +50,7 @@ const positions = {
   'Grappling someone else': [0, 0, true],
   Immobilized: [0, 0, true],
   Pinned: [-4, 0, true],
+  Helpless: [0, 0, true],
 }
 export const defensePositions = Object.keys(positions)
 
@@ -76,6 +77,9 @@ export function defenseSituation(character, context = {}) {
       if (expertise) adjustments.push(['Combat Expertise', expertise])
     }
   }
+  if (context.position === 'Helpless' && context.ranged && context.fullRoundDistance) {
+    attack.push(['Full-round nonadjacent ranged attack', 5])
+  }
   if (!context.ranged && context.flanked) attack.push([unflankable ? 'Uncanny Dodge 2 prevents flanking' : 'Flanking', unflankable ? 0 : 2])
   if (context.ranged && context.engaged) {
     if (!context.precise) attack.push(['Firing into melee', -4])
@@ -90,6 +94,12 @@ export function defenseSituation(character, context = {}) {
 
 export function resolveDefense(character, stat, activeArmor, classes, origin, context) {
   const [label, recorded, details] = stat
+  // Core PDF pp. 145–147. Helpless replaces ordinary Defense, including
+  // class and armor. Pinned still uses the ordinary total with Dexterity 0.
+  if (context?.position === 'Helpless') {
+    const size = origin.defenseSize ?? origin.sizeModifier ?? 0
+    return [label, 5 + size, [['Helpless', 5], ['Size', signedModifier(size)]]]
+  }
   const total = checkModifier(recorded)
   if (total === null) return stat
 

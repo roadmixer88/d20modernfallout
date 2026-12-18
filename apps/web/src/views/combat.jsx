@@ -9,6 +9,9 @@ import { startingSpecies } from '../../../../packages/compendium/character-creat
 import { checkModifier } from '../../../../packages/rules/dice.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { equipmentLoadout } from '../equipment.js'
+import { Cover } from './cover.jsx'
+import { ActionReference } from './action-reference.jsx'
+import { InitiativeOrder } from './initiative-order.jsx'
 import { AttackOptions } from './attack-options.jsx'
 import { KnockoutBlow } from './knockout-blow.jsx'
 import { AidAnother } from './aid-another.jsx'
@@ -54,7 +57,7 @@ function ActiveArmor({ activeArmor, profile }) {
   </Disclosure>
 }
 
-export function Combat({ situationalAbilities, character, roster, history, onRoll: sheetRoll, loadCatalog, equipment, onDamageChange,
+export function Combat({ recordRoll, situationalAbilities, character, roster, history, onRoll: sheetRoll, loadCatalog, equipment, onDamageChange,
   latestRoll, onDelayDamage, onResolveRoll, combatChoices, onCombatChange }) {
   const savedCharacter = character
   const onRoll = combatActionBlock(character) ? undefined : sheetRoll
@@ -72,6 +75,9 @@ export function Combat({ situationalAbilities, character, roster, history, onRol
     <section className="panel" aria-labelledby="section-heading">
       <h2 id="section-heading" tabIndex={-1}>Combat</h2>
       {situationalAbilities}
+      {sheetRoll && <InitiativeOrder character={character} roster={roster} activeArmor={activeArmor} onRoll={sheetRoll} />}
+      <ActionReference />
+      {recordRoll && <Cover key={'cover-' + character.id} character={character} recordRoll={recordRoll} />}
       {onRoll && <AttackOptions {...{ character, onCombatChange, attacks, species }} />}
       {sheetRoll && <details className="special-attacks" key={character.id}>
         <summary>Special attacks</summary>
@@ -100,7 +106,7 @@ export function Combat({ situationalAbilities, character, roster, history, onRol
       <Strike {...{ character, species, activeArmor, onRoll, onCombatChange, profiles }} />
       <h3 id="armor" tabIndex={-1}>Armor and protective items</h3>
       {activeArmor ? <ActiveArmor activeArmor={activeArmor} profile={armorProfile} /> : <p>No armor equipped.</p>}
-      {onDamageChange && <Damage onDelayDamage={onDelayDamage} latestRoll={latestRoll} onResolveRoll={onResolveRoll} onRoll={sheetRoll} character={savedCharacter} activeArmor={activeArmor} onDamageChange={onDamageChange} />}
+      {onDamageChange && <Damage history={history} onDelayDamage={onDelayDamage} latestRoll={latestRoll} onResolveRoll={onResolveRoll} onRoll={sheetRoll} character={savedCharacter} activeArmor={activeArmor} onDamageChange={onDamageChange} />}
     </section>
   )
 }

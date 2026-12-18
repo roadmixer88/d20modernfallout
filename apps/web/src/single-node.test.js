@@ -3,9 +3,20 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { request } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { afterAll, beforeAll, expect, test } from 'vitest'
+import { afterAll, beforeAll, expect, test, vi } from 'vitest'
 import { createAppServer, localHttpsOptions } from '../../api/server.js'
 import { customFile } from '../../../packages/compendium/equipment-catalog.js'
+
+// Simulate Windows cloud placeholders where Dirent misreports file type.
+// The existing startup and GET tests must still serve the regular files.
+vi.mock('node:fs', async importOriginal => {
+  const fs = await importOriginal()
+  return { ...fs, readdirSync(directory, options) {
+    const entries = fs.readdirSync(directory, options)
+    if (!options?.withFileTypes || !String(directory).includes('sheet-host-')) return entries
+    return entries.map(entry => ({ name: entry.name, isFile: () => false, isSymbolicLink: () => true }))
+  } }
+})
 
 const root = mkdtempSync(join(tmpdir(), 'sheet-host-'))
 const dist = join(root, 'current')
@@ -31,6 +42,7 @@ beforeAll(async () => {
   writeFileSync(join(previousDist, 'assets/skills-ABcd1234.js'), 'previous')
   writeFileSync(join(previousDist, 'compendium/obsolete.html'), 'removed')
   writeFileSync(join(dist, 'private.json'), '{}')
+  mkdirSync(join(dist, 'compendium/not-a-page.html'))
   server = createAppServer({ dist, previousDist })
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')
@@ -112,7 +124,7 @@ test('old tabs can still load immutable chunks while unversioned content stays c
     expect(response.headers.get('content-type')).toContain(type)
     expect(await response.text()).toBe(content)
   }
-  for (const path of ['/compendium/obsolete.html', '/assets/missing.js', '/unknown', '/private.json',
+  for (const path of ['/compendium/obsolete.html', '/compendium/not-a-page.html', '/assets/missing.js', '/unknown', '/private.json',
     '/compendium/%', '/assets/..%2Fprivate.json', '/compendium/..%5Cprivate.json']) {
     expect((await fetch(origin + path)).status, path).toBe(404)
   }

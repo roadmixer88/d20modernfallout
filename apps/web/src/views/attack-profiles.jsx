@@ -11,7 +11,7 @@ import { checkModifier, diceFormula } from '../../../../packages/rules/dice.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { combatStrengthCheck, meleeSmash } from '../../../../packages/rules/passive-combat.js'
 import { grappleBonuses, mutationAttacks, mutationBonuses, mutationBoosts, unarmedProfile } from '../../../../packages/rules/unarmed.js'
-import { meleeTrades, namedOptions, improvisedAttack } from '../../../../packages/rules/attack-options.js'
+import { meleePosition, meleeTrades, namedOptions, improvisedAttack } from '../../../../packages/rules/attack-options.js'
 import { weaponRestriction } from '../../../../packages/rules/weapon-restrictions.js'
 import { oneHanderModifier, shieldHandBlock } from '../../../../packages/rules/paired-attacks.js'
 import { equipmentLoadout, withWeaponStats } from '../equipment.js'
@@ -62,6 +62,7 @@ export function attackCheck(character, species, activeArmor, type, recorded, rec
   if (load.penalty) conditions.push(['Encumbrance', load.penalty])
   if (type === 'Melee') {
     const { power, expertise } = meleeTrades(character, character.combatChoices)
+    conditions.push(...meleePosition(character.combatChoices))
     if (power) conditions.push(['Power Attack', -power])
     if (expertise) conditions.push(['Combat Expertise', -expertise])
   }
@@ -160,6 +161,7 @@ export function weaponProfile(character, species, activeArmor, weapon) {
   const effects = namedOptions(character, activeArmor, weapon, type, damage,
     { ...choices, ability: choices?.abilities?.[weapon.id] }, species?.reachFeet)
   const hands = oneHanderModifier(character, weapon, species?.size)
+  if (effects.proneBlocked) attack.modifier = damageRoll.modifier = null
   if (weapon.apocalypse?.model === 'Tire shredder') effects.attack.push(['Tire shredder', 2])
   if (weapon.repeatableNatural || weapon.id === 'natural-bite') {
     const bite = weapon.name === 'Fangs' || weapon.id === 'natural-bite'
@@ -260,7 +262,7 @@ export function Strike({ character, species, activeArmor, onRoll, onCombatChange
     type: 'Melee', options: { ...strike, pinchDC: nervePinchDC(character, activeArmor), automatic: strike.automatic ? 'Automatic' : null, heavy: strike.confirmations === 2,
       melee: true, light: true, substitutions: [], modes: [] }, attack: strike.attack, damageRoll: strike.damage, damage: '1d' + strike.sides }
   return <>
-    {onRoll && !actsAsDisabled(character) && !pendingAttack(character) && <PairedAttacks {...{ character, activeArmor, onRoll, onCombatChange }} profiles={[...profiles.filter(p => !p.options.beyond && !p.options.heldBlocked), unarmed]}
+    {onRoll && !actsAsDisabled(character) && !pendingAttack(character) && <PairedAttacks {...{ character, activeArmor, onRoll, onCombatChange }} profiles={[...profiles.filter(p => !p.options.beyond && !p.options.heldBlocked && !p.options.proneBlocked), unarmed]}
       context={context.pair} onChange={pair => onCombatChange({ ...context, pair, last: null })} />}
     <DefenseContext character={character} activeArmor={activeArmor} expertise={meleeTrades(character, context).expertise}
       context={context.defense} onChange={onCombatChange && (defense => onCombatChange({ ...context, defense }))} />

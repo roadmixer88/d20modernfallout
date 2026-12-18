@@ -20,7 +20,51 @@ const alternatives = 'trade#other-barter-systems/'
 const method = 'trade#choose-one-transaction/'
 const resources = 'trade#starting-resources-personal-purchases-and-requisitions/'
 const recovery = 'trade#wealth-loss-and-recovery/'
+const start = 'combat#start-a-combat-round/'
+const timing = 'combat#initiative-actions-and-movement/'
+const modifiers = 'combat#attack-rolls-defense-cover-and-concealment/'
+const position = 'combat#position-range-and-movement/'
+const damage = 'combat#damage-critical-hits-and-follow-up-attacks/'
+const turn = 'combat#choose-actions-for-your-turn/'
 const checks = [
+  [[damage + 1], 'Confirm type, active protection and each damage instance (Fallout 18, 52, Core 177).',
+    'damage', 'load', '490a-D1'],
+  [[damage + 2], 'Confirm threat and distinguish multiplied dice from extras (Core 131–132, Fallout 15–19).',
+    'unarmed', 'attack-resolution', 'attack-resolution critical-dice'],
+  [[damage + 3], 'Check one mitigated hit and resolve Fortitude separately from HP. Track rounds manually (Core 142, 148, 182–184).',
+    'nonlethal', 'nonlethal', 'nonlethal-hit knockout-conversion 490a-H4'],
+  [[damage + 4], 'Check the attack sequence and selected hands. Confirm available actions (Core 86, 139).',
+    'paired-attacks', 'paired-attacks', 'paired-table pair-continuity'],
+  [[damage + 5], 'Player confirms the qualifying drop or kill before selecting one follow-up (Core 82, Fallout 16).',
+    'attack-options', 'attack-options', 'FALLOUT-08 cleave-drop'],
+  [[damage + 6], 'Choose the correct triggering strike and eligible area effect (Core 169, Fallout 18).',
+    'damage', 'views/damage', 'area-quarter iron-fist'],
+  [[modifiers + 5, 'combat#attacks-of-opportunity/1'], 'Confirm reach, triggers and exceptions before using the round allowance (Core 78, 82, 140).',
+    'attack-options', 'attack-options', 'opportunity-budget action-cost'],
+  [[start + 1], 'Select flat-footed until the first opportunity to act. Check exceptions (Core 133–135).',
+    'defense', 'defense-context', 'opening-defense'],
+  [[start + 2, start + 3, start + 4, timing + 1, timing + 5, timing + 6],
+    'Order rolled counts and mark surprise. GM decides awareness, timing, rerolls and changes to order (Core 134–135, Fallout 15).',
+    'initiative-order', 'initiative-order', 'initiative-order opening-defense'],
+  [group('combat#resolve-one-attack', 7).concat(modifiers + 1, modifiers + 2),
+    'Roll and confirm against supplied Defense. Check conditions, miss chance and damage separately (Core 129–139, 145–148, Fallout 15–18).',
+    'unarmed', 'attack-resolution', 'attack-resolution opening-defense'],
+  [[1, 2, 3, 4, 5, 6, 9, 10].map(i => position + i).concat(timing + 4),
+    'Choose posture, weapon and distance. Confirm map, legal movement and unusual weapons (Core 79–80, 96–101, 141, 145–148, Fallout 46–47, 91).',
+    'attack-options', 'position-review', 'attack-position'],
+  [[timing + 3, position + 7], 'Show standing costs. Resolve provocation and movement at the table (Core 136, 138, Fallout 18).',
+    'defense', 'defender-review', 'defender-posture attack-position'],
+  [[position + 8], 'Check movement separately during Total Defense (Core 138, Fallout 91).',
+    'total-defense', 'total-defense', 'CORE-58'],
+  [group('combat#cover-and-concealment', 9).concat(modifiers + 3, modifiers + 4, modifiers + 6),
+    'GM sets degrees, direction, location and any creature waiver. Resolve saves and damage separately (Core 81, 145–147, Fallout 46–47, 91).',
+    'cover', 'cover', 'cover-check'],
+  [group('combat#pinned-and-helpless-defenders', 3).concat('combat#helpless-defenders-and-regular-attacks/1'),
+    'Choose state and attack type. GM handles random targets and full-round eligibility (Core 145–147, Fallout 46–47).',
+    'defense', 'defender-review', 'defender-posture'],
+  [group('trade#table-7-1-purchase-dcs', 49).concat('trade#prices-wealth-benchmarks-and-rewards/1'),
+    'Look up the first ceiling for a GM estimate. Confirm beyond-table costs and awards separately (Core 205).',
+    'valuation', 'valuation', 'unlisted-price wealth-reference adventure-reward'],
   [group('campaign#campaign-technology-and-faction-access', 18).slice(1),
     'Display the approved primary PL and infrastructure. Confirm actual stock and permission for every request, including imports (2277 campaign, Future 6–8).',
     'requisitions', 'trade-reference', 'faction-reference faction-issue'],
@@ -162,9 +206,16 @@ const checks = [
     'future-grenades', 'future-grenades', scenario + ' throw-range throw-action']),
 ]
 
+const actionRows = group('combat#table-5-2--actions-in-combat', 56)
+  .concat(group('combat#choose-actions-for-your-turn', 6), timing + 2)
+
 export const additionalEvidence = Object.fromEntries(checks.flatMap(([ids, , , , scenarios]) =>
-  ids.map(id => [id, scenarios])))
+  ids.map(id => [id, scenarios])).concat(actionRows.map(id => [id, 'action-cost'])))
 export default [
+  [actionRows, 'partial', 'Look up cost and provocation, applying CORE-20. GM checks triggers, movement and special exceptions. No action deduction (Core 135–140).',
+    'apps/web/src/views/action-reference.jsx', 'apps/web/src/action-reference.test.jsx'],
+  [[damage + 7, turn + 7], 'reference only', 'Navigation to combat procedures, action points and examples.', '', ''],
+  [[timing + 7, modifiers + 7, position + 11], 'reference only', 'Navigation to Core and Fallout combat references.', '', ''],
   ...checks.map(([ids, reason, module, test]) => [ids, 'partial', reason,
     'packages/rules/' + module + '.js', 'apps/web/src/' + test + '.test.jsx']),
   [['campaign#campaign-technology-and-faction-access/19'], 'reference only', 'Source pointer to the Future Progress Level framework.', '', ''],

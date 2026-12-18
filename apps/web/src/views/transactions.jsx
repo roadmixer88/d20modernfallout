@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { availableWealth, adjustWealth, localPrice, purchase, reward, sale, wealthBonus, wealthCheck, wealthReference } from '../../../../packages/rules/wealth.js'
 import { Requisitions } from './requisitions.jsx'
 import { Market } from './market.jsx'
+import { valuation } from '../../../../packages/rules/valuation.js'
 
 const number = value => value === '' ? NaN : Number(value)
 
@@ -21,18 +22,37 @@ export function Transactions({ character, onRoll, recordRoll, onSaveTrade }) {
           <option value="license">License or black market</option>
           <option value="issue">Faction requisition</option>
           <option value="market">Special purchases</option>
+          <option value="valuation">Unlisted item value</option>
           <option value="hand">On-hand object</option>
           <option value="award">Adventure reward</option>
         </select>
       </label>
     </div>
     {method === 'local' && <LocalPrice />}
+    {method === 'valuation' && <Valuation />}
     {['buy', 'sell', 'award'].includes(method) && <WealthTrade key={method} {...{ character, wealth, method, recordRoll, onSaveTrade }} />}
     {['issue', 'license'].includes(method) && <Requisitions key={method} {...{ character, method, recordRoll, onRoll }} />}
     {method === 'hand' && <OnHand character={character} recordRoll={recordRoll} />}
     {method === 'market' && <Market {...{ character, recordRoll }} />}
     <small>Add or remove the item separately in Gear. Record loan terms in Campaign &amp; notes.</small>
   </details>
+}
+
+function Valuation() {
+  const [value, setValue] = useState('')
+  const result = valuation(value)
+  return <>
+    <div className="gear-fields">
+      <label>Estimated cost in Core dollars
+        <input inputMode="decimal" value={value} onChange={e => setValue(e.target.value.trim())} />
+      </label>
+    </div>
+    <p role="status">{!result ? 'Enter a nonnegative dollar amount without commas.' :
+      result.aboveTable ? 'Above the Core table. Ask the GM to set the purchase DC.' :
+        'Table cost $' + result.price.toLocaleString('en-US') + ' · Purchase DC ' + result.dc}</p>
+    <small>GM estimate for unlisted equipment only. Caps and Trade Units have separate local values.
+      Confirm the DC before using Buy with Wealth.</small>
+  </>
 }
 
 function LocalPrice() {

@@ -172,7 +172,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
           roster, latestRoll: history[0], resolveRoll,
           query, filter, onSearch: setQuery, onFilter: setFilter, onSaveSkillModifiers: saveSkillModifiers }
       case 'combat':
-        return { ...rolls, ...combat, roster, history, situationalAbilities, loadCatalog, latestRoll: history[0],
+        return { ...rolls, ...combat, recordRoll, roster, history, situationalAbilities, loadCatalog, latestRoll: history[0],
           onDamageChange: inventory.onDamageChange, onDelayDamage: saveAbility, onResolveRoll: resolveRoll }
       case 'gear':
         return { ...rolls, recordRoll, onSaveTrade: persist, onNavigate: navigate, loadCatalog, equipment: loadout, consumables,

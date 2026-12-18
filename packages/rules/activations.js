@@ -328,7 +328,10 @@ export function advanceAbilities(sheet, event, roll) {
     })
   }
   const updated = applyConditions({ ...sheet, abilityUses: uses, actionPoints }, conditions)
-  if (periods?.includes('combat')) delete updated.initiativeCount
+  if (periods?.includes('combat')) {
+    delete updated.initiativeCount
+    delete updated.initiativeModifier
+  }
   if (delayedHit) return settleDelayedHit(updated, delayedHit)
   return { updated }
 }

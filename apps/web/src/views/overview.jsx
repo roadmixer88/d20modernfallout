@@ -15,12 +15,12 @@ import { QuickAttacks } from './quick-attacks.jsx'
 import { getAbilityCheck } from '../../../../packages/rules/ability-check.js'
 import { resistIntimidation } from '../../../../packages/rules/resist-intimidation.js'
 import { maximumHitPoints, saveAbilities, saveTargets, savingThrow } from '../../../../packages/rules/character-totals.js'
-import { abilityRollRows, conditionActive, conditionRows, d20ConditionRows, withdrawalSuppressed } from '../../../../packages/rules/conditions.js'
+import { abilityRollRows, conditionActive, conditionRows, withdrawalSuppressed } from '../../../../packages/rules/conditions.js'
 import { checkModifier } from '../../../../packages/rules/dice.js'
 import { featCount, hasMutation, passiveStatRows, withoutPassiveDuplicates } from '../../../../packages/rules/passives.js'
 import { RadiationExposure, ConvertDrain } from './feat-actions.jsx'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
-import { startingTraits } from '../../../../packages/compendium/character-creation.js'
+import { initiativeTotal } from '../initiative.js'
 import { carrying, loadSpeed } from '../../../../packages/rules/carrying.js'
 
 function SavingThrow({ character, stat, onRoll, activeArmor }) {
@@ -69,32 +69,6 @@ function ResistIntimidation({ character, activeArmor, onRoll }) {
 }
 
 const sumRows = rows => rows.reduce((sum, [, amount]) => sum + amount, 0)
-
-function initiativeTotal(character, [label, value, details], activeArmor) {
-  const recorded = checkModifier(value)
-  if (recorded === null) return [label, value, details ?? [['Recorded initiative', value]]]
-
-  const ability = getAbilityCheck(character, 'DEX', activeArmor)
-  const baseline = details ? [...details] : []
-  if (!details) {
-    if (ability.base !== null) baseline.push(['Dexterity', signedModifier(ability.base)])
-    if (character.feats?.some(({ name }) => name === 'Improved Initiative')) baseline.push(['Improved Initiative', '+4'])
-    for (const { name } of character.specialAbilities ?? []) {
-      const trait = startingTraits.find(trait => trait.name === name)
-      const amount = trait?.effects
-        .filter(effect => effect.op === 'add' && effect.target === 'initiative' && !effect.scope)
-        .reduce((sum, effect) => sum + effect.value, 0)
-      if (amount) baseline.push([name, signedModifier(amount)])
-    }
-  }
-  const remaining = recorded - baseline.reduce((sum, [, amount]) => sum + (checkModifier(amount) ?? 0), 0)
-  if (remaining || !baseline.length) baseline.push(['Other recorded initiative modifiers', signedModifier(remaining)])
-
-  const changes = [...ability.rows.slice(1), ...d20ConditionRows(character, ['initiative.check'])]
-  return [label, signedModifier(recorded + sumRows(changes)), [
-    ...baseline, ...changes.map(([name, amount], index) => [name, signedModifier(amount), `initiative-${index}`]),
-  ]]
-}
 
 function playTotal(character, stat, activeArmor) {
   const [label, value] = stat

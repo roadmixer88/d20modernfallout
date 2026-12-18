@@ -24,7 +24,7 @@ export function ThrownExplosive({ character, species, activeArmor, onRoll, onCom
   const entry = pending && history.find(row => row.targets === pending.targets)
   const plan = throwPlan(character, Number(base), distance === '' ? NaN : Number(distance))
   const attack = attackCheck(character, species, activeArmor, 'Ranged')
-  const blocked = weaponRestriction(species, { attackType: 'Ranged', size }) ||
+  const blocked = (choices.prone && 'Cannot throw while prone.') || weaponRestriction(species, { attackType: 'Ranged', size }) ||
     combatActionBlock(character) || (pendingAttack(character) && 'Finish the current disabled attack first.') ||
     (carrying(character, activeArmor).overloaded && 'Overloaded. Store or drop gear before throwing.')
   function land(sides, near = false) {

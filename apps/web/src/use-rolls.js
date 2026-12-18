@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { carrying } from '../../../packages/rules/carrying.js'
 import { mutationBoosts } from '../../../packages/rules/unarmed.js'
 import { actsAsDisabled, finishDisabledAction, pendingAttack, reserveAttack } from '../../../packages/rules/injury-recovery.js'
-import { rollDice } from '../../../packages/rules/dice.js'
+import { checkModifier, rollDice } from '../../../packages/rules/dice.js'
 import { hasJinx, jinxedFailure } from '../../../packages/rules/jinxed.js'
 import { applySpecialRoll, rollWithTraits, transferPoints } from '../../../packages/rules/special-rolls.js'
 import { activateAbility, rollTargetCount, advanceAbilities, consumeRoll, activeAbilities } from '../../../packages/rules/activations.js'
@@ -189,7 +189,7 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
       if (spec.extraDice && (!spec.extraName || spec.extraName === 'Streetfighting')) {
         updated = { ...updated, abilityUses: { ...updated.abilityUses, 'round:streetfighting': 1 } }
       }
-      if (targets.includes('initiative.check')) updated = { ...updated, initiativeCount: result }
+      if (targets.includes('initiative.check')) updated = { ...updated, initiativeCount: result, initiativeModifier: checkModifier(spec.modifier) }
       if (updated !== character) {
         const status = persist(updated.inventory === character.inventory ? updated
           : { ...updated, carriedWeight: carriedWeight(updated.inventory) })

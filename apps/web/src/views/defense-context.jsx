@@ -37,6 +37,8 @@ export function DefenseContext({ character, activeArmor, expertise = 0, context,
           {defensePositions.map(position => <option key={position}>{position}</option>)}
         </select>
       </label>
+      {values.position === 'Helpless' && values.ranged &&
+        toggle('fullRoundDistance', 'Nonadjacent attacker uses a full round')}
       {toggle('touch', 'Touch attack')}
       {toggle('flatFooted', 'Flat-footed')}
       {toggle('hidden', 'Hidden attacker')}
@@ -51,6 +53,11 @@ export function DefenseContext({ character, activeArmor, expertise = 0, context,
         <input type="number" step="1" value={values.strength ?? ''} onChange={event => set('strength', event.target.value)} />
       </label>}
     </div>
+    {['Prone', 'Sitting or kneeling'].includes(values.position) && <p>
+      Standing takes a move action and {values.position === 'Prone' ? 'provokes an attack of opportunity.' : 'does not provoke.'}
+      {has('Flexible') && ' Flexible allows standing and moving up to 10 feet in that action, subject to speed and normal provocation.'}
+    </p>}
+    {values.position === 'Helpless' && <p>Helpless Defense is 5 plus size. Confirm helplessness separately from surprise.</p>}
     {losesDex && <p>Dexterity and dodge bonuses are unavailable.</p>}
     {retained && <p>Uncanny Dodge retains Dexterity and dodge bonuses.</p>}
     {fortune && has('Dodge') && <p>Fortune’s Favor replaces Dodge while active.</p>}

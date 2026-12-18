@@ -268,7 +268,29 @@ Gear → Purchases and requisitions separates local currency totals from abstrac
 
 This pass adds 120 individual reviews. Across both cohorts **867 reviewed** include 455 partial, 17 GM and 395 reference only. **11,633 inherited** remain. Headless Edge exercised the eight Gear methods at widths 360 and 1,280 without horizontal overflow. A DC 11 purchase from Wealth 3 persisted at 2 after reload. These were simulated checks. Human touch testing and production migration remain open.
 
-**Next pass · milestone 44.** Review combat#start-a-combat-round/1–4 and combat#resolve-one-attack/1–7. Check surprise, flat-footed Defense, initiative ties and Bruiser before moving to position, range, cover and concealment.
+### Milestones 44–46 · Initiative, attacks and position
+
+**initiative-order** and **opening-defense** check mixed awareness, late entries, tied results, Bruisers last and flat-footed exceptions (Core PDF pp. 24, 133–135, Fallout p. 15, FALLOUT-03). Each hero saves the rolled modifier with the count. Compare missing legacy modifiers manually. Temporary participants reset on leaving Combat or switching heroes. Clear them between encounters. The GM sets awareness, turn changes, durations and when flat-footed ends.
+
+**attack-resolution** and **attack-position** check natural rolls, Jinxed, critical threats, confirmation, ammunition, touch Defense, higher ground, posture, longarm adjacency and range (Core pp. 79–80, 96–101, 129–141, 145–148, Fallout pp. 15–18, 46–47, 91, FALLOUT-04/05/14/15). Review caught thrown improvised weapons and explosives bypassing prone restrictions. The correction blocks new throws and preserves pending landings. Confirm unusual weapon profiles, line of attack and movement manually.
+
+### Milestones 47–49 · Cover, defenders and prices
+
+**cover-check** combines independent degrees, location confirmation, an intervening creature and one eligible melee Blind-Fight retry (Core pp. 81, 145–147, Fallout pp. 46–47, 91). Supply the base Defense and final attack result. The GM confirms degrees, location and any waiver. Apply saves and damage separately. **defender-posture** distinguishes pinned and helpless Defense and shows standing costs including Flexible (Core pp. 136, 138, 145–147, Fallout p. 18, CORE-20). Resolve random grapple targets manually.
+
+**unlisted-price** checks all 49 purchase costs and one cent over each ceiling (Core p. 205). A GM estimates the dollar value and handles above-table costs. No Wealth or inventory change occurs.
+
+### Milestones 50–52 · Damage, turn actions and nonlethal hits
+
+- **490a-D1**, **critical-dice**, **paired-table**, **cleave-drop**, **FALLOUT-08**, **area-quarter** and **iron-fist** cover mitigation, critical dice, paired attacks, follow-ups and feature timing (Core pp. 82, 86, 131–132, 139, 169, 177, Fallout pp. 15–19, 52). Confirm each drop or kill and eligible effect.
+- **action-cost** checks all 49 Table 5-2 entries and the campaign standing exception. **opportunity-budget** checks shared uses. Confirm threatened squares, movement, exceptions and available actions at the table (Core pp. 24, 78, 82, 135–140, CORE-20).
+- **nonlethal-hit** checks one mitigated hit against current Constitution, Fortitude DC 15, action point adjustment and duration without deducting HP (Core p. 142). The save retains the original threshold across other rolls and Constitution changes. Finish before navigating away and track the resulting condition manually.
+
+This pass adds 170 reviews. Across both cohorts **1,037 reviewed** include 620 partial, 17 GM and 400 reference only. **11,463 inherited** remain. Simulated Edge checks at 360, 768 and 1,280 pixels exercised initiative, standing, cover, nonlethal damage and Gear valuation without horizontal overflow. Reload preserved the rolled count and modifier. Human touch testing remains open.
+
+During verification, OneDrive reported regular synced files as links in directory listings. The static host now checks individual file metadata without following symbolic links. The single-node suite simulates those listings and excludes directories with page names. The API remains read-only.
+
+**Next pass · milestone 53.** Start with combat#readied-actions-interruptions-and-defensive-turns/1–7. Check delay, expiry, interruption, the Bruiser exception, Tumble and shared round limits. Continue to withdrawal and special maneuvers.
 
 ### Regression coverage for partial passages
 

@@ -20,11 +20,19 @@ Use one tab per character when possible. The sheet checks the latest saved recor
 
 Copy any changes you want to keep before reloading or closing that tab. Reload to see the latest saved version and reapply your changes there. Browser storage cannot lock simultaneous writes across tabs.
 
+## Combat at the table
+
+- Open **Initiative and surprise** to roll for the current hero. Each hero keeps their count and original modifier until **End combat**. Roll for saved heroes first, then add temporary opponents and mark awareness. Clear temporary participants between encounters. Leaving Combat or changing heroes resets these entries. Set flat-footed Defense separately until the first opportunity to act.
+- **Turn actions and provocation** shows action costs and the campaign exception for standing from prone. Check threatened squares with the GM. Set the attacker's posture separately from the defender's position.
+- **Cover and concealment** uses the target's Defense before cover and the final attack result. Resolve location, saves and damage separately.
+- In **Nonlethal damage**, enter one hit after reductions. Finish the save and any duration roll before leaving Combat. Track the resulting condition manually. The check leaves HP unchanged.
+
 ## Purchases and requisitions
 
 Open **Gear → Purchases and requisitions**. Confirm stock, permissions and the payment method with the GM.
 
 - **Fixed local price** multiplies the agreed price by quantity. Record the currency payment separately. For negotiation, use **Skills → Barter**.
+- **Unlisted item value** looks up the first Core Table 7-1 cost at or above the GM’s dollar estimate. Values beyond the table require a GM decision.
 - **Buy with Wealth** and **Sell for Wealth** preview a transaction. Confirm the result with **Apply Wealth change** to update the current hero’s recorded balance. Temporary modifiers affect eligibility and checks. Record any helper cost on that hero’s sheet. A license fee and the licensed purchase are separate transactions. A black market purchase uses the adjusted item DC instead.
 - **Faction requisition** requires authorization and stock. Selecting a community shows its technology and clears the previous request. After any roll adjustments, enter the final check total for delivery timing.
 - **Special purchases** estimates custom and market adjustments. **On-hand object** checks for an existing mundane item during play. **Adventure reward** divides a GM-approved award and applies only this hero’s share.

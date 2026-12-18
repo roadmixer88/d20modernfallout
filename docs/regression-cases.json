@@ -1,4 +1,7 @@
 {
+  "apps/web/src/action-reference.test.jsx": [
+    "Action reference · every printed action, campaign standing exception and conditional triggers"
+  ],
   "apps/web/src/action-spending.test.jsx": [
     "Action spending · Daredevil 4 allows a feature and a boosted check in one round (Core pp. 37, 174)",
     "Action spending · Second Wind shares the round limit and never adds a roll boost (CORE-04)",
@@ -83,6 +86,14 @@
     "Smart Weapon and Weapon Finesse substitute once and never affect damage (Core pp. 90, 177)",
     "improvised damage follows size and class without changing hand use (Core pp. 110, 172)",
     "range, modes and named features apply only to eligible rolls (Core pp. 81–84, 87, 167, Fallout pp. 19–20)"
+  ],
+  "apps/web/src/attack-resolution.test.jsx": [
+    "Attack resolution · Tonfa meets Defense, Heavy Handed confirms twice and Finesse keeps the low dice",
+    "Attack resolution · [\"Jinxed\"] natural 2 against Defense 1 results in Not confirmed",
+    "Attack resolution · [] natural 1 against Defense 1 results in Not confirmed",
+    "Attack resolution · [] natural 2 against Defense 1 results in Confirmed · critical on hit",
+    "Attack resolution · expanded range must hit, natural 20 threatens and natural 1 cannot confirm",
+    "Attack resolution · touch and lost Dexterity remove different Defense components"
   ],
   "apps/web/src/background-change.test.js": [
     "Reaver requests a pending skill and reuses a previous eligible choice",
@@ -326,6 +337,11 @@
     "CORE-26 Investigator 3 uses INT and waives only the melee nonlethal penalty from level 4 (Core pp. 59–60, 182–184)",
     "CORE-26 Investigator 4 uses INT and waives only the melee nonlethal penalty from level 4 (Core pp. 59–60, 182–184)"
   ],
+  "apps/web/src/cover.test.jsx": [
+    "Cover review · an intervening creature is struck only when its Defense is exceeded",
+    "Cover review · independent degrees, blocked attacks and guessed squares",
+    "Cover review · wall and haze, one melee reroll and nine-tenths area protection in Combat"
+  ],
   "apps/web/src/creation-adjustments.test.js": [
     "Deathclaw INT 3 fails without Domesticated and reaches exactly 1 with it",
     "Small Frame and Kamikaze agree across preview, saved character and Defense breakdown",
@@ -354,6 +370,11 @@
     "Cybernetic surgery resolves fatigue and a single injury tier (Future pp. 13, 16, 193–194)",
     "Cybernetic surgery rolls time, check and a single patient injury with updated roll totals",
     "Cybernetic surgery stacks kit and training penalties, including stored equipment (Future p. 13)"
+  ],
+  "apps/web/src/defender-review.test.jsx": [
+    "Defender review · Flexible combines standing and limited movement (Fallout PDF p. 18)",
+    "Defender review · pinned retains class Defense while helpless replaces it (Core PDF pp. 145–147)",
+    "Defender review · standing provokes only from prone (Core PDF pp. 136, 138)"
   ],
   "apps/web/src/defense-context.test.jsx": [
     "Fortune’s Favor replaces only Dodge, retaining other dodge bonuses (Future p. 31, FUTURE-19)",
@@ -573,6 +594,11 @@
     "Hunter traps · setup and resolution persist independently across reload (Fallout p. 41)",
     "Hunter traps · setup and resolution survive sample advancement and incapacitation"
   ],
+  "apps/web/src/initiative-order.test.jsx": [
+    "Initiative review · Bruisers last, modifier ties, legacy and late arrivals",
+    "Initiative review · preserve the original modifier through reload and clear it at combat end",
+    "Initiative review · surprise only with mixed awareness and temporary opponents"
+  ],
   "apps/web/src/injury-recovery.test.jsx": [
     "Buffout withdrawal expiry preserves death at -7 starting HP (Core p. 142, Fallout p. 52)",
     "Buffout withdrawal expiry preserves death at 10 starting HP (Core p. 142, Fallout p. 52)",
@@ -689,6 +715,10 @@
     "mutation damage at large size",
     "mutation damage at medium size",
     "mutation damage at small size"
+  ],
+  "apps/web/src/nonlethal.test.jsx": [
+    "Nonlethal review · Constitution threshold, AP and no HP loss, spend false",
+    "Nonlethal review · Constitution threshold, AP and no HP loss, spend true"
   ],
   "apps/web/src/notebook.test.js": [
     "created saves preserve old notes until replaced and respect an empty notebook",
@@ -999,6 +1029,12 @@
     "PL7 firearms · issue, load and fire Rail gun then return only unspent ammunition after reload",
     "PL7 firearms · no cross-loading, refills while disabled or shots past empty",
     "PL7 firearms · preserve only a unique matching depleted source on restore"
+  ],
+  "apps/web/src/position-review.test.jsx": [
+    "Position review · adjacent longarms, Far Shot, falloff and maximum range (Core 79–80, 96–101)",
+    "Position review · attacker prone and higher ground adjust melee only across Overview and Combat",
+    "Position review · defender posture, lost Dexterity and flanking are separate from attacker choices",
+    "Position review · prone blocks bows but preserves crossbows and shooting into melee penalties"
   ],
   "apps/web/src/prototype-armor.test.jsx": [
     "Prototype armor · Space combat suit uses Powered proficiency false after reloading (FUTURE-43, FALLOUT-35)",
@@ -1374,6 +1410,10 @@
     "update previews changes and keeps a renamed item linked to an existing equipped row",
     "update rejects unknown or built-in targets, duplicate names, type switches and invalid options",
     "validates Gear exports without changing files and distinguishes missing from zero weight"
+  ],
+  "apps/web/src/valuation.test.jsx": [
+    "Valuation · Core 205 covers all 49 ceilings and each gap above them",
+    "Valuation · Gear estimates an unlisted purchase without spending Wealth or adding stock"
   ],
   "apps/web/src/views/campaign.test.jsx": [
     "shows allegiances, literacy status and editable notes"

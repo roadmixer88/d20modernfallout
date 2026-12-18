@@ -33,6 +33,7 @@ export function AttackOptions({ character, onCombatChange, attacks, species }) {
   const summary = [power && 'Power Attack ' + power, expertise && 'Expertise ' + expertise,
     usesDistance && choices.distance !== '' && choices.distance != null && choices.distance + ' ft',
     longarm && adjacentTarget(choices) && 'Adjacent',
+    choices.prone && 'Attacking prone', choices.higherGround && 'Higher ground',
     choices.intoMelee && 'Into melee', choices.nonlethal && 'Nonlethal', choices.object && (sunder ? 'Sunder' : 'Held object'),
     choices.speed, choices.size && 'Improvised · ' + choices.size, choices.mode].filter(Boolean)
   return <details className="attack-options">
@@ -61,6 +62,10 @@ export function AttackOptions({ character, onCombatChange, attacks, species }) {
       {!!sizes.length && choices.size && <label><input type="checkbox" checked={thrown} disabled={!canThrow && !thrown}
         onChange={e => set('thrown', e.target.checked)} /> Thrown{!canThrow && !thrown && ' (requires a larger weapon)'}</label>}
       {number('Target Defense (optional)', 'target', choices.target ?? '')}
+      <label><input type="checkbox" checked={!!choices.prone}
+        onChange={e => set('prone', e.target.checked)} /> Attacking prone (−4 melee, no ranged bonus)</label>
+      <label><input type="checkbox" checked={!!choices.higherGround}
+        onChange={e => set('higherGround', e.target.checked)} /> Higher ground (+1 melee)</label>
       {plasma && number('Armor included in Defense (plasma-coated only)', 'targetArmor', choices.targetArmor ?? '')}
       <button type="button" onClick={() => onCombatChange({})}>Clear combat choices</button>
     </div>
@@ -102,6 +107,7 @@ export function FollowUp({ character, attack, highest, onStrike, ranged, onRoll 
 export function NamedActions({ renderAttack, profile, character, onRoll, showTotals, onChange, attackTotal, damageTotal }) {
   const { weapon, attack, damageRoll, damage, options } = profile
   if (options.heldBlocked) return <small>Fast Shot prevents firing at a held object or weapon.</small>
+  if (options.proneBlocked) return <small>Cannot use {weapon.name} while prone.</small>
   const { id, name } = weapon
   const state = character.combatChoices ?? {}
   const update = patch => onChange({ ...state, ...patch })

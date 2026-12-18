@@ -22,12 +22,15 @@ export function loadSite(dist, previousDist) {
   function collect(root, folder, pattern, cache = 'no-cache') {
     const directory = resolve(root, folder)
     if (!lstatSync(directory).isDirectory()) throw new Error('Expected a build directory: ' + directory)
-    for (const entry of readdirSync(directory, { withFileTypes: true })) {
-      if (!entry.isFile() || !pattern.test(entry.name)) continue
-      const path = '/' + folder + entry.name
-      if (files.has(path)) continue
-      const body = readFileSync(join(directory, entry.name))
-      files.set(path, representation(body, types[extname(entry.name)], cache))
+    // OneDrive can report regular synced files as links in directory
+    // listings. lstat checks the file itself without following symlinks.
+    for (const name of readdirSync(directory)) {
+      if (!pattern.test(name)) continue
+      const path = '/' + folder + name
+      const file = join(directory, name)
+      if (files.has(path) || !lstatSync(file).isFile()) continue
+      const body = readFileSync(file)
+      files.set(path, representation(body, types[extname(name)], cache))
     }
   }
   const asset = /^[\w-]+-[\w-]{8}\.(js|css)$/
