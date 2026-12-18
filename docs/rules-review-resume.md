@@ -1,6 +1,6 @@
 # Resume the d20 Modern Fallout rules review
 
-Copy the prompt below into a new Codex conversation. Commit `c3dc042` contains milestones 13–18. Continue from the branch tip and preserve any uncommitted review work.
+Copy the prompt below into a new Codex conversation. Commit `92a77fe` contains milestones 19–24. Continue from the branch tip and preserve any uncommitted review work.
 
 ```text
 Continue development of the d20 Modern Fallout character sheet,
@@ -44,19 +44,19 @@ Read these files before beginning:
 
 CURRENT VERIFIED BASELINE
 
-Milestones 1–18 are committed through c3dc042.
+Milestones 1–24 are committed through 92a77fe.
 Check Git status for the review and commit state of later work.
 
 - 17 guides, 12,500 passages and 258 rulings through FUTURE-102
-- 182 named scenarios
-- 1,128 tests across 150 test files
-- Startup JavaScript 245,082 gzip bytes, budget 252,885
+- 194 named scenarios
+- 1,159 tests across 157 test files
+- Startup JavaScript 245,294 gzip bytes, budget 252,885
 
 The original 566 unverified passages consolidated into 560.
 Those 560 now have 160 partial, 17 GM and 383 reference only decisions.
-The first 135 inherited reviews add 129 partial and six reference
-only. All 289 partial passages have scenario links.
-Use reports/inherited-passages.csv for the remaining 11,805.
+The first 187 inherited reviews add 178 partial and nine reference
+only. All 338 partial passages have scenario links.
+Use reports/inherited-passages.csv for the remaining 11,753.
 Regenerate local reports with npm run verify if needed.
 
 RECENTLY COMPLETED WORK
@@ -91,15 +91,25 @@ RECENTLY COMPLETED WORK
 24. Residual zones, flash and creature presets (Apocalypse 14–15,
     Fallout 15–16, 80–82, 86, 90, Future Tech 76).
 
+25–27. RadAway, confirmed caregiver ranks, immunity, daily outcomes,
+    Core disease profiles, rat bites and scorpion venom (Core 75–76,
+    215–216, Fallout 85, 88, Drugs 2).
+28–30. Paired attacks, chem intervals, suppression and ammunition
+    through hero switches, turn changes and reload.
+31. Publication review and preservation of malformed saves. Read
+    docs/rules-publication-review.md for remaining release risks.
+32–33. Skills → Barter estimates Fallout prices, merchant attitudes
+    or opposed Wealth (Fallout 22, Apocalypse 23, Future 57).
+
 The backlog records evidence, remaining manual work and limits.
 Do not reopen settled decisions without a genuine conflict.
 
-NEXT TASK — MILESTONE 25
+NEXT TASK — MILESTONE 34
 
-Review health#radiation-sickness/8 and health#poison-and-disease/1,
-/5–6. Verify treatment, immunity, recovery and named exceptions.
-Check RadAway, Treat Injury and campaign access to advanced care.
-Keep reminders and manual deadlines distinct from automatic saves.
+Start with campaign#campaign-technology-and-faction-access/1 and
+trade#choose-one-transaction/1–2, /4–5. Verify starting packages,
+permissions, local prices, requisitions and abstract Wealth. Keep
+GM stock decisions and the optional replacement economy explicit.
 
 REMAINING ROADMAP
 
@@ -112,9 +122,8 @@ REMAINING ROADMAP
 3. Add individual evidence in scripts/review-inherited.js. Keep
    the original 560 separate. An inherited heading or passing
    neighboring scenario is insufficient evidence.
-4. Conduct a dedicated publication-readiness review covering
-   character integrity, combat, resources, campaign compliance,
-   usability, deployment and regression confidence.
+4. Follow up the publication review on save recovery, keyboard and
+   touch usability, campaign access and regression confidence.
 
 IMPLEMENTATION REQUIREMENTS
 
@@ -152,7 +161,7 @@ REGRESSION AND REVIEW REQUIREMENTS
 
 IMPORTANT PERFORMANCE CONSTRAINT
 
-7,803 gzip bytes remain in the existing startup budget.
+7,591 gzip bytes remain in the existing startup budget.
 Address performance proactively through appropriate lazy loading,
 data projection or other maintainable optimizations. Do not silently
 increase the budget or weaken existing checks.
@@ -173,5 +182,5 @@ Do not merge into main, publish or deploy.
 Leave each completed milestone ready for my review and commit
 instruction.
 
-Begin with milestone 25.
+Begin with milestone 34.
 ```

@@ -3,6 +3,7 @@ import { skillAbilityChecks } from '../../../../packages/compendium/skills.js'
 import { SkillModifiers } from './skill-modifiers.jsx'
 import { VehicleSpeed } from './vehicle-speed.jsx'
 import { Trailblazing } from './trailblazing.jsx'
+import { Barter } from './barter.jsx'
 import { UrbanTracking } from './urban-tracking.jsx'
 import { HunterTraps } from './HunterTraps.jsx'
 import { SenseMutation } from './sense-mutation.jsx'
@@ -60,6 +61,7 @@ export function Skills({ roster, latestRoll, resolveRoll, recordRoll, onSaveWork
         {matches.map(row => <SkillRow key={row.skill.id} {...row} onRoll={onRoll}
           removalFocus={filter === 'favorites' ? searchInput : null}
           onToggleFavorite={onToggleFavorite}>
+          {row.skill.name === 'Barter' && <Barter key={character.id} />}
           {onSaveSkillModifiers && <SkillModifiers skill={row.skill} entries={row.totals.entries}
             onSave={updated => onSaveSkillModifiers(row.skill.id, updated)} />}
         </SkillRow>)}

@@ -97,6 +97,11 @@
     "Tribal inherits restrictions but replaces the Beastlord grant and companion (FALLOUT-12)",
     "the six available backgrounds match the grants in the creation wizard"
   ],
+  "apps/web/src/barter.test.jsx": [
+    "Barter preview · both directions across all five Fallout bands and exact fractional prices",
+    "Barter preview · roll on Skills, compare final totals and clear between heroes",
+    "Trade alternatives · choose one attitude or opposed Wealth without applying Fallout discounts"
+  ],
   "apps/web/src/brain-buster.test.jsx": [
     "Brain buster · Gear saves the primary die and Full attack rolls each end with light off-hand penalties",
     "Brain buster · profile recognizes both ends and rejects name-only imitations (Apocalypse p. 25)"
@@ -224,6 +229,9 @@
     "two Ultra doses remember actual healing independently, including odd amounts and failed saves",
     "zero is a recorded save and natural rolls are checked before comparing to the DC"
   ],
+  "apps/web/src/chem-intervals.test.jsx": [
+    "Chem intervals · Buffout cutoff, named deadlines and withdrawal isolation through reload"
+  ],
   "apps/web/src/class-effects.test.js": [
     "Field Scientist grants Smart Defense at entry",
     "Guided by Ancestors adds a Cool Under Pressure choice without changing sheet Wisdom",
@@ -244,6 +252,11 @@
     "both unmet and still-attainable starting prerequisites appear in the impact list",
     "same-class application leaves talent and specialization intact and all rows omit talent effects",
     "species Hit Dice and origin restrictions apply even without a class choice"
+  ],
+  "apps/web/src/combat-resources.test.jsx": [
+    "Combat resources · Automatic suppression persists through hero switches and reload until next round",
+    "Combat resources · Semiautomatic suppression persists through hero switches and reload until next round",
+    "Combat resources · a missed area attack and burst leave one shot across encounters"
   ],
   "apps/web/src/compendium-analysis.test.js": [
     "source analysis pilot classifies the complete source and both campaign collections independently",
@@ -533,6 +546,16 @@
     "Gravity weapons · rod splits nonlethal critical damage from Knockout Blow",
     "Gravity weapons · rod splits the final critical total, giving odd damage to bludgeoning",
     "Gravity weapons · standard firing only even with feats, no invented ammunition (FUTURE-102)"
+  ],
+  "apps/web/src/hazard-followup.test.jsx": [
+    "Hazard follow-up · a failure breaks a prior success even before the next roll",
+    "Hazard follow-up · all seven Core profiles keep their own DC, delay and effects",
+    "Hazard follow-up · convert marked drain once for {\"feats\":[{\"name\":\"Ultra Immune System\"}]}",
+    "Hazard follow-up · convert marked drain once for {\"mutations\":[\"Ultra Immune System\"]}",
+    "Hazard follow-up · filth fever incubation, consecutive successes and marked secondary damage",
+    "Hazard follow-up · inhaled disease combines scoped saves once and only at exposure",
+    "Hazard follow-up · poison immunity, secondary save after success and separate scorpion profiles",
+    "Hazard follow-up · radiation treatment adds ranks for one save and keeps advanced access manual"
   ],
   "apps/web/src/hazard-timers.test.jsx": [
     "Hazard timers · manually recorded disease follow-up survives a round and reload",
@@ -986,6 +1009,10 @@
     "Historical Quick Reload in Gear and Combat preserves manual loads across reload (Past p. 19)",
     "Historical Quick Reload shows ordinary costs without the feat in Gear (Past p. 19)"
   ],
+  "apps/web/src/radaway-recovery.test.jsx": [
+    "RadAway recovery · one dose clears only radiation damage, addiction roll 10",
+    "RadAway recovery · one dose clears only radiation damage, addiction roll 11"
+  ],
   "apps/web/src/radiation-workflow.test.jsx": [
     "Fallout presets · choose an era, switch to a one-round flash and roll a fresh creature attack",
     "Radiation workflow · attacks bypass cover, separate beam damage and compare existing sickness",
@@ -1132,6 +1159,11 @@
     "Special ammunition · nanoround purchase, material and delayed duration (FUTURE-23)",
     "Special ammunition · needle weapon limits, jam and burst (Future Tech pp. 20–21)"
   ],
+  "apps/web/src/special-continuity.test.jsx": [
+    "Special continuity · both hands and the second strike follow CORE-21",
+    "Special continuity · longarms and shotguns still require both hands on larger heroes (FALLOUT-54)",
+    "Special continuity · switching heroes resets hands but keeps attack spending through reload until the next round"
+  ],
   "apps/web/src/special-rolls.test.js": [
     "Action Trust checks the acting officer even on an ally’s sheet (Future p. 27, Core pp. 138, 142)",
     "Apocalypse p. 43 · Dual Brains keeps the best d20 for Will only, preserving the breakdown",
@@ -1197,6 +1229,19 @@
     "all twenty starting traits share campaign descriptions, citations and restrictions",
     "duplicate and excess selections fail validation and never grant duplicate or hidden effects",
     "only active, complete Good Natured exchanges reach Review and the character"
+  ],
+  "apps/web/src/storage-integrity.test.js": [
+    "Storage integrity · legacy strings and cleared temporary scores in d20-modern-fallout-created-v1",
+    "Storage integrity · legacy strings and cleared temporary scores in d20-modern-fallout-rowan-v1",
+    "Storage integrity · mixed roster preserves unreadable ally {\"drawbacks\":\"bad\"}",
+    "Storage integrity · mixed roster preserves unreadable ally {\"drawbacks\":[{}]}",
+    "Storage integrity · mixed roster preserves unreadable ally {\"hp\":1.5}",
+    "Storage integrity · mixed roster preserves unreadable ally {\"mutations\":[null]}",
+    "Storage integrity · preserve unreadable sample {\"actionPoints\":1.5}",
+    "Storage integrity · preserve unreadable sample {\"hp\":\"bad\"}",
+    "Storage integrity · preserve unreadable sample {\"progression\":{\"mutations\":[null]}}",
+    "Storage integrity · preserve unreadable sample {\"temporary\":[]}",
+    "Storage integrity · preserve unreadable sample {\"temporary\":{\"STR\":1.5}}"
   ],
   "apps/web/src/supplement-activations.test.js": [
     "Apocalypse PDF pp. 62–63 · Mishap Sense stacks with Trap Sense only for the matching roll",

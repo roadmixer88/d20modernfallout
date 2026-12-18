@@ -20,8 +20,14 @@ process.argv.push('--results')
 await import('./rules-coverage.js')
 const baseline = 'docs/regression-cases.json'
 const cases = caseInventory(JSON.parse(readFileSync('reports/vitest.json', 'utf8')).testResults)
-if (process.argv.includes('--update-tests')) writeFileSync(baseline, JSON.stringify(cases, null, 2) + '\n')
 const previous = JSON.parse(readFileSync(baseline, 'utf8'))
 const missing = missingCases(previous, cases)
-if (missing.length) throw Error('Missing regression tests. Restore them or review intentional replacements with npm run coverage:baseline.\n' + missing.join('\n'))
-if (missingCases(cases, previous).length) throw Error('Pin new tests with npm run coverage:baseline and review the diff.')
+const added = missingCases(cases, previous)
+if (process.argv.includes('--update-tests')) {
+  if (missing.length) console.warn('Review removed or renamed regression cases before accepting this update.\n' + missing.join('\n'))
+  console.log(added.length + ' added, ' + missing.length + ' removed from the regression inventory.')
+  writeFileSync(baseline, JSON.stringify(cases, null, 2) + '\n')
+} else {
+  if (missing.length) throw Error('Missing regression tests. Restore them or review intentional replacements with npm run coverage:baseline.\n' + missing.join('\n'))
+  if (added.length) throw Error('Pin new tests with npm run coverage:baseline and review the diff.')
+}

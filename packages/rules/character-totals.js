@@ -23,14 +23,15 @@ export const saveAbilities = Object.freeze({ Fortitude: 'CON', Reflex: 'DEX', Wi
 const sum = rows => rows.reduce((total, [, amount]) => total + amount, 0)
 
 // Use the same scoped targets for calculation and consuming a prepared save.
-export function saveTargets(name, against) {
+export function saveTargets(name, against, inhaled = false) {
   const targets = ['save.' + name.toLowerCase(), 'save.all']
   if (against) targets.push('save.' + against)
+  if (against === 'disease' && inhaled) targets.push('save.airborne')
   if (against === 'fear' && name === 'Will') targets.push('save.will.fear')
   return targets
 }
 
-export function savingThrow(character, name, { activeArmor, radiation = false, against } = {}) {
+export function savingThrow(character, name, { activeArmor, radiation = false, against, inhaled = false } = {}) {
   const [, recorded, details] = character.saves?.find(([label]) => label === name) ?? []
   const base = checkModifier(recorded)
   if (base === null || !Object.hasOwn(saveAbilities, name)) return { modifier: null, rows: [] }
@@ -48,11 +49,12 @@ export function savingThrow(character, name, { activeArmor, radiation = false, a
   if (dieHard && !rows.some(([label]) => label === 'Die Hard')) rows.push(['Die Hard', 5])
   let hazard = name === 'Fortitude' && (radiation ? 'radiation' : against)
   if (against === 'fear' || (name === 'Reflex' && against === 'exterior')) hazard = against
-  const targets = saveTargets(name, hazard)
+  const airborneDisease = hazard === 'disease' && inhaled
+  const targets = saveTargets(name, hazard, airborneDisease)
   if (hazard === 'exterior') rows.push(...vehicleAdjustments(character))
   if (hazard === 'radiation') targets.push('save.fortitude.bonusFromRadX')
   // Apply context before stacking. FALLOUT-23 caps Rad-X within conditionEffects.
-  const conditions = d20ConditionRows(character, targets, scope => hazard && scope.against === hazard)
+  const conditions = d20ConditionRows(character, targets, scope => hazard && (scope.against === hazard || (airborneDisease && scope.against === 'airborne')))
   const credits = passiveStatRows(character, name)
   // Fallout pp. 15, 73–75. Count each source once on older sheets with manual entries.
   if (hazard) {
@@ -64,7 +66,7 @@ export function savingThrow(character, name, { activeArmor, radiation = false, a
     }
     if (hazard === 'radiation' && trait('Glowing One')) protection.push(['Glowing One', 2])
     if (['radiation', 'poison'].includes(hazard) && trait('Fast Metabolism')) protection.push(['Fast Metabolism', -4])
-    if (['radiation', 'airborne'].includes(hazard) && activeArmor?.matchingHelmet && !activeArmor.fitting?.stripped) {
+    if ((airborneDisease || ['radiation', 'airborne'].includes(hazard)) && activeArmor?.matchingHelmet && !activeArmor.fitting?.stripped) {
       protection.push(['Matching helmet', activeArmor.helmetBonus ?? 5])
     }
     if (hazard === 'electrical' && activeArmor?.electricalBonus) protection.push(['Tesla Armor', activeArmor.electricalBonus])

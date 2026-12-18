@@ -20,11 +20,19 @@ Use one tab per character when possible. The sheet checks the latest saved recor
 
 Copy any changes you want to keep before reloading or closing that tab. Reload to see the latest saved version and reapply your changes there. Browser storage cannot lock simultaneous writes across tabs.
 
+## Trade estimates
+
+In **Skills**, expand **Barter**. The Fallout check takes 20 minutes. Roll once per side, resolve any adjustments and enter both final totals with the asking price. The preview keeps fractional prices exact. Confirm special percentage benefits and settlement with the GM.
+
+If the GM selects merchant attitudes or opposed Wealth, change the method for this exchange. Enter Wealth totals before the optional Diplomacy bonus. The preview never changes gear, money or Wealth. Record an accepted exchange once.
+
 ## Campaign notebook
 
 Under **Campaign & notes**, open **Radiation exposure** to preview a hazard. Add up visits over 24 hours and enter the total rounds and qualifying cover hardness. For a flash, select the zone. For residual fallout, choose both the era and zone. For attacks, use the named trigger or known exposure degree.
 
 Roll Fortitude and confirm the outcome before rolling incubation or damage. The preview resets when you leave the section. Choose **+ New note** to save the exposure time, next save and damage due. Update the total Constitution damage once in **Combat**. The sheet leaves elapsed time and recovery to the table.
+
+Use **Poison, disease and radiation follow-up** for ordinary exposure and subsequent saves. Confirm immunity and any applicable airborne exposure. On a successful Treat Injury check for this save, enter the caregiver’s ranks once. Leave the field at zero if an active condition already grants those ranks. Confirm the final result after any roll adjustments. A failure clears the previous daily success, so recheck that box if correcting a mistaken failure. Track the deadline, damage and any exceptions in a saved note. No clock advances automatically.
 
 Open **Campaign & notes** to search the active character's plain-text notes by title or content. Filter by category or choose **Pin note** and **Save** to keep an entry at the top. Within each group the most recently saved notes appear first. Existing notes appear as **Campaign notes**.
 
@@ -136,7 +144,7 @@ Open [the sheet](http://127.0.0.1:3001/), [the Field Manual](http://127.0.0.1:30
 2. For a discrepancy, record the PDF page and approved interpretation. Reproduce it with a failing test at the normal sheet entry point. Include the boundary, a counterexample and a save/reload case when state persists. Exercise every affected path, including preview and actual roll.
 3. Share the calculation in `packages/rules`. Link the case in [rules-scenarios.js](scripts/rules-scenarios.js) using a stable title fragment. Review heading routes in [rules-workflows.js](scripts/rules-workflows.js) and decision mappings in [rules-adjudications.js](scripts/rules-adjudications.js). Keep uncertain behavior visible in the [backlog](docs/rules-backlog.md).
 4. After reviewing changes to guides or mappings, use `npm run coverage:update` and inspect the matrix and inventory diff. Changes to the [class table baseline](apps/web/src/campaign-progression-baseline.js) require checking the relevant source rows independently. These projections exercise arithmetic across species, including combinations that may be ineligible at creation.
-5. Run `npm run coverage:baseline` for intentional test additions, renames or replacements. Review every removal in `docs/regression-cases.json`. Run `npm run verify` before merging. It rejects source drift, missing mappings for rulings, missing suites, skipped tests and changes to the inventory of test names. It never refreshes the baseline.
+5. Run `npm run coverage:baseline` for intentional test additions, renames or replacements. The command reports additions and removals against the previous inventory. Review every removal in `docs/regression-cases.json`. Run `npm run verify` before merging. It rejects source drift, missing mappings for rulings, missing suites, skipped tests and changes to the inventory of test names. It never refreshes the baseline.
 
 The local `reports/rules-coverage.csv` links passages, rulings and named scenarios. The smaller `reports/reviewed-passages.csv` isolates individual passage decisions in `scripts/review-*.js`. These override heading classifications. The original 560 decisions and subsequent additions in `scripts/review-inherited.js` share the same verification checks. Use `reports/inherited-passages.csv` for the remaining queue without adjudications, tests or individual decisions. Verification flags missing, duplicate and unclassified passages. When editing or reordering reviewed text, check each changed ID and digest in `docs/rules-inventory.json` against its current text.
 

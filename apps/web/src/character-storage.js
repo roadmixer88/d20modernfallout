@@ -78,10 +78,20 @@ function validSalvage(row) {
     Number.isSafeInteger(row.total) && Number.isSafeInteger(row.minutes) && row.minutes > 0
 }
 
+function validResources(saved) {
+  const whole = value => Number.isSafeInteger(value) ||
+    typeof value === 'string' && value.trim() !== '' && Number.isSafeInteger(Number(value))
+  return ['hp', 'actionPoints'].every(key => saved[key] === undefined || whole(saved[key])) &&
+    (saved.temporary === undefined || saved.temporary !== null && typeof saved.temporary === 'object' &&
+      !Array.isArray(saved.temporary) && Object.values(saved.temporary).every(score => score === null || whole(score)))
+}
+
 function validRows(saved) {
   const rows = (key, valid) => saved[key] === undefined || Array.isArray(saved[key]) && saved[key].every(valid)
   const details = value => value == null || Array.isArray(value) && value.every(Array.isArray)
-  return namedLists.every(key => rows(key, item => typeof item?.name === 'string' && item.name.trim() && details(item.details)))
+  const namedTrait = item => typeof item === 'string' ? item.trim() : typeof item?.name === 'string' && item.name.trim()
+  return validResources(saved) && rows('mutations', namedTrait) && rows('drawbacks', namedTrait)
+    && namedLists.every(key => rows(key, item => typeof item?.name === 'string' && item.name.trim() && details(item.details)))
     && tableLists.every(key => rows(key, row => Array.isArray(row) && typeof row[0] === 'string' && details(row[2])))
     && rows('abilities', ability => typeof ability.key === 'string')
     && rows('conditions', condition => condition && typeof condition === 'object' &&
@@ -256,6 +266,12 @@ export function refreshStoredGear(storage, profiles, blocked = {}, versions) {
 
 function restoreCreatedCharacter(created) {
   normalizeOrigin(created)
+  for (const key of ['hp', 'actionPoints']) {
+    if (typeof created[key] === 'string') created[key] = Number(created[key])
+  }
+  for (const [key, value] of Object.entries(created.temporary ?? {})) {
+    if (typeof value === 'string') created.temporary[key] = Number(value)
+  }
   const inventory = restoreInventory(created.inventory, [])
   return clearFatalAttack({ ...restorePassives(created), inventory, carriedWeight: carriedWeight(inventory),
     notebook: restoreNotebook(created.notebook),
@@ -314,7 +330,7 @@ function loadSample(storage, versions) {
     }
     for (const { key } of character.abilities) {
       const score = saved?.temporary?.[key]
-      if (typeof score === 'number') applyCharacterEdit(character, `temporary-${key}`, String(score))
+      if (score != null) applyCharacterEdit(character, `temporary-${key}`, String(score))
     }
   } catch {
     blocked.sample = true
@@ -350,7 +366,7 @@ export function saveCharacter(storage, character, others = [], blocked = {}, ver
       for (const member of changes) versions?.set(member.id, JSON.stringify(member))
       return 'Saved.'
     }
-    if (blocked.sample) return unsafeSave
+    if (blocked.sample || !validResources(character)) return unsafeSave
     const saved = readSample(storage)
     if (changed(versions, sampleVersion, saved)) return conflict
     const fields = Object.fromEntries(editableFields.map(field => [field, character[field]]))

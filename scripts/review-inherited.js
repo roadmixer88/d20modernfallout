@@ -13,7 +13,39 @@ const points = 'advancement#gain-and-spend-action-points/'
 const hazards = 'health#poison-disease-and-radiation-exposure/'
 const sickness = 'health#radiation-sickness/'
 const zones = 'health#fallout-zones-and-creature-attacks/'
+const illness = 'health#poison-and-disease/'
+const addiction = 'health#chem-addiction-and-withdrawal/'
+const ammo = 'combat#ranged-weapons-firing-modes-and-ammunition/'
+const alternatives = 'trade#other-barter-systems/'
 const checks = [
+  [group('trade#barter-and-trade-units', 7).concat('trade#choose-one-transaction/3'), 'Roll in Skills. Enter final totals and local value. Confirm ties, special percentage benefits, fractions and settlement separately (Core 45, Fallout 22, 48).',
+    'barter', 'barter', 'barter-preview'],
+  [[alternatives + 1, alternatives + 3, 'trade#bartering/1', 'trade#choose-one-transaction/6'], 'Choose a single method. Confirm stock, attitude, parity and local TU values. Using TU alone does not switch economies (Apocalypse 22–24).',
+    'barter', 'barter', 'barter-preview trade-alternatives'],
+  [[alternatives + 4, 'trade#the-wasteland-barter/1'], 'Enter both totals before the optional Diplomacy bonus. Resolve ties and record transfers and Wealth manually (Future 57).',
+    'barter', 'barter', 'trade-alternatives'],
+  [[sickness + 8, 'health#treating-radiation-sickness/1'], 'Confirm treatment check, access and elapsed time. Apply ranks once. Distinguish damage removal from a cure (Core 76, Future 70–71, 82, Drugs 2).',
+    'hazard-followup', 'hazard-followup', 'hazard-care radaway-use hazard-timers'],
+  [['health#chem-effects-by-dose/10', 'health#chem-variants-by-source/7'], 'Apply 2277 RadAway and track withdrawal separately. Confirm timing and any alternative formulation manually (Fallout 52–53, Drugs 2).',
+    'chem-effects', 'radaway-recovery', 'radaway-use radaway-withdrawal'],
+  [[illness + 1, illness + 5, illness + 6], 'Confirm immunity, outcomes and specific profile exceptions. Apply listed damage and additional saves separately (Core 215–216).',
+    'hazard-followup', 'hazard-followup', 'hazard-outcomes hazard-timers'],
+  [group('health#table-7-11-diseases', 8), 'Preview DC, incubation and both effects. Declare exposure route, mark daily outcomes and resolve drain separately (Core 216, Future 16, 210).',
+    'hazard-followup', 'hazard-followup', 'hazard-outcomes helmet'],
+  [['health#rat-bites-and-rad-scorpion-venom/1'], 'Choose the creature profile, confirm timing and record temporary damage by ability (Fallout 85, 88).',
+    'hazard-followup', 'hazard-followup', 'hazard-outcomes'],
+  [group('combat#two-weapon-attacks', 6), 'Confirm target, full-round availability and completion. Separate paired and iterative penalties and check hand restrictions (CORE-21, FALLOUT-54).',
+    'paired-attacks', 'special-continuity', 'pair-continuity'],
+  [[addiction + 2, addiction + 3, addiction + 4], 'Confirm elapsed intervals per chem and advance manually. Separate crashes from withdrawal (Fallout 52–53, Drugs 1–2).',
+    'chem-effects', 'chem-intervals', 'chem-intervals FALLOUT-45 daily-recovery chem-crash'],
+  [[addiction + 5, addiction + 6, addiction + 8, addiction + 9], 'Use campaign checks and targeted relief. Confirm presence, daily timing and treatment success (Drugs 1–2).',
+    'chem-effects', 'pages/character-sheet-consumables', 'daily-recovery withdrawal-relief'],
+  [[addiction + 7, 'health#chem-effects-by-dose/4'], 'Check Buffout risk and withdrawal interval. Confirm elapsed time and availability (Fallout 52–53, Drugs 1–2).',
+    'chem-effects', 'chem-intervals', 'chem-intervals daily-recovery'],
+  [[addiction + 10], 'Check combined Jet modifiers before rounding. Select eligible traits separately (Fallout 15, 18).',
+    'chem-effects', 'pages/character-sheet-consumables', 'chem chem-factors'],
+  [[ammo + 2, ammo + 3, ammo + 6], 'Track known loads and suppression limits. Confirm targets, saves and unknown ammunition (CORE-65, Fallout 46–47).',
+    'firearms', 'combat-resources', 'combat-resources fire-modes'],
   [group('health#fallout-zones-and-creature-attacks', 7).slice(1), 'Declare era, zone and cover. Confirm local contamination and active clouds separately (Apocalypse 14–15).',
     'radiation', 'radiation-workflow', 'fallout-presets fallout-sheet radiation-rules'],
   [[zones + 8, zones + 9, zones + 10, zones + 11], 'Confirm proximity or attack trigger. Resolve other effects separately (Fallout 15–16, 80–82, 86, 90).',
@@ -35,7 +67,7 @@ const checks = [
   [[sickness + 7], 'Apply equipped protection and check damage immunity. Track buildup separately (Fallout 30, 73–75).',
     'radiation', 'radiation-workflow', 'radiation-rules radiation-workflow helmet rad-x-doses'],
   [group('health#poison-and-disease', 4).slice(1).concat(hazards + 1, hazards + 2, hazards + 5), 'Enter follow-up reminders and caregiver modifiers manually. Confirm profile, treatment and daily outcomes (Core 75–76, 215–216).',
-    'character-totals', 'hazard-timers', 'hazard-timers'],
+    'character-totals', 'hazard-timers', 'hazard-timers hazard-care hazard-outcomes'],
   [[fire + 1], 'Spend loaded rounds once. Track unknown loads and confirm targets (CORE-65).',
     'firearms', 'fire-modes', 'fire-modes pl7-firearms seeker-shot'],
   [[fire + 2, fire + 3], 'Confirm firing mode, burst setting and affected targets. Resolve individual saves (Core pp. 80–82, 149–150).',
@@ -99,6 +131,9 @@ export const additionalEvidence = Object.fromEntries(checks.flatMap(([ids, , , ,
 export default [
   ...checks.map(([ids, reason, module, test]) => [ids, 'partial', reason,
     'packages/rules/' + module + '.js', 'apps/web/src/' + test + '.test.jsx']),
+  [[alternatives + 5], 'reference only', 'Navigation to economy, stock and opposed Wealth variants.', '', ''],
+  [[addiction + 1], 'reference only', 'Source selection for other campaigns and navigation to individual formulations.', '', ''],
+  [[ammo + 7], 'reference only', 'Navigation to combat actions, firearm settings and ammunition.', '', ''],
   [[zones + 1], 'reference only', 'Navigation to creature effects and protective equipment.', '', ''],
   [[fire + 8], 'reference only', 'Navigation to firing prerequisites and ammunition rules.', '', ''],
   [[ranged + 7, melee + 2], 'reference only', 'Footnotes refer to separate descriptions (Future Tech pp. 20–21).', '', ''],

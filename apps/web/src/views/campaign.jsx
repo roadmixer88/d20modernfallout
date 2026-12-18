@@ -1,4 +1,5 @@
 import React from 'react'
+import { HazardFollowup } from './hazard-followup.jsx'
 import { Radiation } from './radiation.jsx'
 import { Notebook } from './notebook.jsx'
 import { Reputation } from './reputation.jsx'
@@ -36,6 +37,7 @@ export function Campaign({ character, activeArmor, onRoll, recordRoll, noteDraft
         <li key={name}>{name} · {spoken === false ? 'Reads and writes only' : literate == null ? 'Literacy not recorded' : literate ? 'Reads and writes' : 'Speaks only'}</li>
       )) : <li>None recorded.</li>}</ul>
       <Radiation key={'radiation-' + character.id} character={character} activeArmor={activeArmor} onRoll={onRoll} recordRoll={recordRoll} />
+      <HazardFollowup key={'hazards-' + character.id} character={character} activeArmor={activeArmor} onRoll={onRoll} />
       <Notebook character={character} drafts={noteDrafts} onSave={onSaveNotebook} />
     </section>
   )

@@ -216,7 +216,37 @@ Campaign & notes → Radiation exposure uses the 2277 table, rounding total roun
 
 These six milestones add 54 individual reviews. The combined **695 reviewed** include 289 partial, 17 GM and 389 reference only. **11,805 inherited** remain.
 
-**Next pass · milestone 25.** Review health#radiation-sickness/8 and health#poison-and-disease/1, /5–6. Check treatment eligibility, ordinary recovery, named profile exceptions and manual reminders. Then return to combat and publication readiness.
+### Milestone 25 · Treatment and RadAway
+
+**hazard-care** applies confirmed Treat Injury ranks to one eligible follow-up roll. Enter zero if already represented by a condition. **radaway-use** and **radaway-withdrawal** check the 10% boundary, one injector spent, retained mutations and unrelated conditions, radiation damage removal and delayed withdrawal. Track exposure and sickness separately. Confirm access to advanced equipment, including PL 6 Neutrad from a faction, vault or rare salvage. Confirm the 1d4-hour cure at the table (Core 75–76, Future 70–71, 82, Fallout 52–53, Drugs 2, DRUGS-01).
+
+### Milestones 26–27 · Ordinary hazards and profiles
+
+In Campaign & notes, **hazard-outcomes** covers declared poison immunity, the secondary save after success, seven Core disease profiles, filth fever and both rad scorpion variants. A failed daily save resets progress. Two successive daily successes end ordinary disease. Inhaled exposure combines disease modifiers and matching helmet protection once. Subsequent daily checks omit the exposure bonus. On marked damage, resolve the separate drain check and account for Ultra Immune System. Record ability changes and deadlines manually. Specific profiles such as Apocalypse superviruses take precedence (Core 215–216, Fallout 73–75, 85, 88, Future 16, 210, FALLOUT-17).
+
+### Milestone 28 · Paired attacks
+
+**pair-continuity** covers the six paired attack rows, double weapons, separate iterative penalties, hand requirements and One Hander. Switching heroes clears the hand selection. AP spending survives a reload and resets on the next round. Confirm the action, targets and completion (Core 37, 86, 99–100, 139, Fallout 15, 63, CORE-21, FALLOUT-54).
+
+### Milestone 29 · Chem intervals
+
+**chem-intervals** checks Buffout at 20 and 21, weekly versus daily reuse, withdrawal duration and independent removal through reload. **chem-crash** checks each Voodoo Plus dose and **chem-factors** checks Flower Child combined with other traits before rounding. Confirm time, presence and treatment outcomes (Fallout 15, 18, 52–53, Drugs 1–2, FALLOUT-01/45/49, DRUGS-01/02/03).
+
+### Milestone 30 · Firearm resources
+
+**combat-resources** checks automatic and semiautomatic suppression, two heroes with matching item IDs, turn locks and ammunition after missed autofire and burst attacks. Targets, saves and untracked loads stay manual (Core 78–82, 96–101, 135–138, 149, Fallout 46–47, CORE-65).
+
+### Milestone 31 · Publication readiness and character integrity
+
+The [publication review](rules-publication-review.md) records the scope and remaining gaps. **storage-integrity** covers malformed rosters, sample resource totals, legacy strings and cleared temporary scores. A readable ally can open without replacing unreadable data. Baseline updates now list removed test names before writing.
+
+### Milestones 32–33 · Trade estimates
+
+Skills → Barter uses one selected method. **barter-preview** checks all five margin bands in both directions, the 400 example, fractional quotes and hero switches. Core 45 resolves tied checks by ability score, then reroll. Fallout 22 gives no zero-margin adjustment. Confirm that adjustment, special percentage benefits and settlement with the GM. **trade-alternatives** checks merchant attitudes, approved parity, optional opposed Diplomacy and the 17 vs 13 Wealth example. Enter totals before Diplomacy. Confirm trader stock and record transfers manually. TU alone do not replace Wealth (Fallout 22, 48, Apocalypse 22–24, Future 57, APOCALYPSE-11, FUTURE-21).
+
+Milestones 25–33 add 52 individual reviews. Across all cohorts, **747 reviewed** include 338 partial, 17 GM and 392 reference only. **11,753 inherited** remain.
+
+**Next pass · milestone 34.** Review campaign equipment permissions and trade#choose-one-transaction/1–2, /4–5. Check starting packages, local purchases, requisitions and abstract Wealth independently. Keep the optional replacement economy separate.
 
 ### Regression coverage for partial passages
 
