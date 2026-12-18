@@ -51,10 +51,11 @@ function RankControls({ skill, remaining, change }) {
 function matches(skill, query, filter) {
   if (filter === 'attention') return skill.invalid || skill.needsRanks
   if (filter === 'assigned' && !skill.assigned) return false
-  if (filter === 'class' && skill.cost !== 1) return false
-  if (filter === 'cross' && skill.cost !== 2) return false
-  if (query === 'class') return skill.cost === 1
-  if (query === 'cross') return skill.cost === 2
+  const crossClass = skill.classContext === 'Cross-class'
+  if (filter === 'class' && crossClass) return false
+  if (filter === 'cross' && !crossClass) return false
+  if (query === 'class') return !crossClass
+  if (query === 'cross') return crossClass
   return [skill.name, ...skill.searchTerms].some(term => term.toLowerCase().includes(query))
 }
 

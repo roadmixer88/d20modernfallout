@@ -120,7 +120,7 @@ test('Enclave purchases spoken and written languages independently (FALLOUT-34, 
     languages: [{ name: 'Deathclaw', literate: false }] }
   const options = progressionCatalog(base, listCampaignRules())
   const draft = { classId: 'fallout.class.enclave-enhanced-deathclaw', hpRoll: 3, profession: 2,
-    purchases: { 'core.skill.climb': 4, 'core.skill.speak-language': 2, 'core.skill.read-write-language': 2 },
+    purchases: { 'core.skill.climb': 4, 'core.skill.jump': 2, 'core.skill.speak-language': 1, 'core.skill.read-write-language': 1 },
     features: { intelligenceRoll: '3', 'core.skill.speak-language-0': 'English' } }
   const pending = levelUp(base, options, draft)
   expect(pending.character).toBeNull()

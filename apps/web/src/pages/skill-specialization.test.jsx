@@ -58,7 +58,7 @@ test('Smarty Pants previews changes to both purchases without overwriting them',
     ranks: { 'core.skill.climb': 4, 'core.skill.balance': 1 } })
   click(radio('Balance'))
   expect(footer.textContent).toContain('Class skill (Smarty Pants)')
-  expect(footer.textContent).toContain('6 → 9')
+  expect(footer.textContent).not.toContain('Skill points spent')
   expect(footer.textContent).toContain('Climb · Adjust 4 purchased ranks')
   expect(update).not.toHaveBeenCalled()
   click(apply)

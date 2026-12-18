@@ -53,7 +53,7 @@ The Feats checklist supplies labels and examples of indented presentation for th
 
 See [rules verification](rules-verification.md) for page citations, a worked multiclass example, and the register of local rules references. Apply these findings to the UI drafts.
 
-- **Skills.** Label the paired rank caps Class and Cross-class and support fractional ranks. Keep the cap from held classes distinct from the cost of investing during advancement. Show class-skill context, trained-only status, and applicable penalties independently. The printed skill markers above describe the paper sheet. Verify current status from the rules entries.
+- **Skills.** Label the paired rank caps Class and Cross-class and show whole ranks even when the cap is fractional. Keep the cap from held classes distinct from the cost of investing during advancement. Show class-skill context, trained-only status, and applicable penalties independently. The printed skill markers above describe the paper sheet. Verify current status from the rules entries.
 - **Defense and armor.** Keep the printed Defense armor-penalty label in the source inventory. In the UI, show applicable Defense contributors and put armor check penalties with the checks they affect.
 - **Advancement.** Open repeatable class entries from the character-level summary. The paper sheet supplies one Class line.
 - **Languages.** Show speaking and literacy separately on each language row and link to the relevant acquisition details.

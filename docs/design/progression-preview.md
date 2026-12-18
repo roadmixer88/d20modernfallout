@@ -47,7 +47,7 @@ Linguist requires one purchased Speak Language rank or three purchased Read/Writ
 
 In **Starting choices**, open **Allocate skills** or **Edit ranks**. Search by skill, specialty or ability. Use **Show** to narrow the list to class, cross-class, assigned or affected skills. The search shortcuts `class` and `cross` also work. Expand skills to inspect training, armor penalties, sources and check modifiers before equipment.
 
-Each + or − spends or refunds one point on a valid allocation. One point buys a class rank or half a cross-class rank. The selector sets purchased ranks directly. Granted ranks cost nothing and stay intact even if they exceed the normal cap. For example, a Strong Hero with Wastelander Survival can retain 3 granted ranks and buy no more. Occupation competence affects the check separately. See *d20 Modern Core Rulebook*, PDF pp. 33–35 and 43–47, and *Fallout d20 Rules*, PDF pp. 11–13.
+Each + or − spends or refunds one point on a valid allocation. One point buys one rank in either a class or a cross-class skill under the [campaign rule](../fallout-ruleset.md#skills-languages-and-training). The selector sets purchased ranks directly. Granted ranks cost nothing and stay intact even if they exceed the normal cap. For example, a Strong Hero with Wastelander Survival can retain 3 granted ranks and buy no more. Occupation competence affects the check separately. See *d20 Modern Core Rulebook*, PDF pp. 33–35 and 43–47, and *Fallout d20 Rules*, PDF pp. 11–13.
 
 **Needs attention** shows corrections and pending feat rank requirements. Resolve unavailable purchases by removing them or reverting the earlier choice. **Apply ranks** keeps partial allocations in the draft. Continue and saving require valid purchases and exact spending. Cancel or Escape in the dialog discards only its staged edits. **Cancel creation** on any wizard step immediately discards the entire draft and returns to Overview with the original character active.
 
@@ -85,9 +85,9 @@ On **Starting choices**, select a skill for Savant, Skill Emphasis or Smarty Pan
 
 Open **Choose occupation** on the Occupation step. Search the 24 campaign occupations by name, eligible skill or eligible feat. Expand several entries to compare requirements, class skill overlap, bonus feats and sources. Enter age and ground transport experience in Identity & origin. Deathclaws skip occupation selection.
 
-When changing occupations, check the preview before applying. Skills and feats that no longer qualify become inactive. Inactive choices can be removed or restored by switching back. If too many skills remain eligible, deselect the excess. Purchased ranks stay in the draft and are checked against the new costs and caps. Review shows the active bonuses, occupation feat and skill selections. See *D20 Modern Core Rulebook*, PDF pp. 33–35, *D20 Future*, PDF pp. 9–10 and *Fallout d20 Rules*, PDF pp. 6–14.
+When changing occupations, check the preview before applying. Skills and feats that no longer qualify become inactive. Inactive choices can be removed or restored by switching back. If too many skills remain eligible, deselect the excess. Purchased ranks stay in the draft and are checked against the new caps. Review shows the active bonuses, occupation feat and skill selections. See *D20 Modern Core Rulebook*, PDF pp. 33–35, *D20 Future*, PDF pp. 9–10 and *Fallout d20 Rules*, PDF pp. 6–14.
 
-Use the inline occupation skill list to search by name or ability. Select permanent class skills up to the occupation limit. Class overlap grants +1 competence. The list shows how selecting or removing a skill changes the cost of existing purchases. Selected names stay visible during a search.
+Use the inline occupation skill list to search by name or ability. Select permanent class skills up to the occupation limit. Class overlap grants +1 competence. Selecting or removing a skill can change its rank cap. Existing ranks keep the same price. Selected names stay visible during a search.
 
 Run `npm test -- occupation-options.test.js character-creation.test.jsx` to verify the catalog, comparison and saved character.
 

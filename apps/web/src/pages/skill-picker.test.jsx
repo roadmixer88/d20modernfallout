@@ -30,11 +30,17 @@ function edit(changes = {}) {
 }
 
 test('filters preserve grants and competence bonuses, and a disappearing assigned row restores focus', () => {
-  const { find, filter, search, update, trigger, dialog } = edit({ ranks: { 'core.skill.balance': 0.5 } })
+  const { find, filter, search, update, trigger, dialog } = edit({ ranks: { 'core.skill.balance': 1 } })
   changeValue(search, 'dex')
   expect(find('Balance purchased ranks')).toBeTruthy()
   expect(find('Climb purchased ranks')).toBeNull()
   changeValue(search, '')
+  changeValue(filter, 'cross')
+  expect(find('Balance purchased ranks').value).toBe('1')
+  expect(find('Climb purchased ranks')).toBeNull()
+  changeValue(filter, 'class')
+  expect(find('Balance purchased ranks')).toBeNull()
+  expect(find('Climb purchased ranks')).toBeTruthy()
   changeValue(filter, 'assigned')
   expect(find('Climb purchased ranks').value).toBe('0')
   expect(find('Spend one point on Survival').disabled).toBe(true)
@@ -68,10 +74,10 @@ test('hidden invalid and unavailable ranks can be located and repaired without l
 
 test('an inherited overspend permits refunds but blocks new purchases until points are available', () => {
   const { find, dialog } = edit({ ranks: { 'core.skill.balance': 2, 'core.skill.climb': 4,
-    'core.skill.demolitions': 4, 'core.skill.jump': 4, 'core.skill.hide': 0.5 } })
+    'core.skill.demolitions': 4, 'core.skill.jump': 4, 'core.skill.hide': 1, 'core.skill.tumble': 2 } })
   expect(dialog.textContent).toContain('1 over budget')
   expect(find('Spend one point on Hide').disabled).toBe(true)
-  expect(find('Hide purchased ranks').querySelector('option[value="1"]').disabled).toBe(true)
+  expect(find('Hide purchased ranks').querySelector('option[value="2"]').disabled).toBe(true)
   click(find('Refund one point from Balance'))
   expect(find('Spend one point on Hide').disabled).toBe(true)
   click(find('Refund one point from Balance'))

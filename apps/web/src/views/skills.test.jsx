@@ -131,9 +131,9 @@ test('applies Chamelion to Hide and keeps Berry Mentats Spot scoped to eligible 
   expect(onRoll).toHaveBeenLastCalledWith(expect.objectContaining({ modifier: '+2' }))
 })
 
-test('preserves fractional ranks and combines text search with training and armor flags', () => {
+test('shows whole ranks and combines text search with training and armor flags', () => {
   const sheet = render(<Skills character={sampleCharacter} query="  SURVIVAL " />)
-  expect(sheet.querySelector('summary strong').textContent).toBe('1.5 ranks · +1')
+  expect(sheet.querySelector('summary strong').textContent).toBe('2 ranks · +2')
   expect(sheet.querySelector('[role="status"]').textContent).toBe('1 skill found.')
   render(<Skills character={sampleCharacter} filter="trained" />)
   expect([...sheet.querySelectorAll('summary span')].map(node => node.textContent)).toContain('Tumble')

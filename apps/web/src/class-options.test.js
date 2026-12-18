@@ -64,9 +64,9 @@ test('a class switch reports affected purchases, occupation overlap and class-de
   expect(lines).toContain('Extreme Effort')
   expect(lines).toContain('Lose +1 occupation bonus · Climb')
   expect(lines).toContain('Gain +1 occupation bonus · Demolitions')
-  expect(lines).toContain('Rank cost 1 → 2, cap 4 → 2 · Jump')
+  expect(lines).toContain('Rank cap 4 → 2 · Jump')
   expect(lines).toContain('Combat Martial Arts')
-  expect(lines).toContain('8 of 44')
+  expect(lines).toContain('4 of 44')
   const proposed = { ...sheet, ...patch }
   const next = creationContext(proposed)
   expect(stepProblem(2, proposed, next)).toBe('')

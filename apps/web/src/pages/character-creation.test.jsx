@@ -305,7 +305,7 @@ test('compares all six classes, searches their features and stages a class chang
   expect(document.activeElement).toBe(opener)
 })
 
-test('occupation skill comparisons retain hidden picks, enforce limits and preview repriced ranks', () => {
+test('occupation skill comparisons retain hidden picks, enforce limits and preview cap changes', () => {
   function Example() {
     const [draft, setDraft] = useState({ ...initialDraft, className: 'Strong', background: 'Wastelander',
       age: '25', occupation: 'Military', occupationSkills: ['Climb'], ranks: { 'core.skill.demolitions': 4 } })
@@ -319,9 +319,9 @@ test('occupation skill comparisons retain hidden picks, enforce limits and previ
   changeValue(search, 'demolitions')
   expect(skill('Climb')).toBeNull()
   expect(page.textContent).toContain('Remove · Climb')
-  expect(page.textContent).toContain('8 → 4 points')
+  expect(page.textContent).not.toContain('Review purchased ranks')
   click(skill('Demolitions'))
-  expect(page.textContent).toContain('4 → 8 points')
+  expect(page.textContent).toContain('1 point per rank')
   expect(page.textContent).toContain('Review purchased ranks')
   changeValue(search, '')
   expect(skill('Climb').checked).toBe(true)
@@ -764,7 +764,7 @@ test('creates and restores a first-level character from the sheet', () => {
   expect(ranks('Climb').value).toBe('4')
   expect(ranks('Repair').value).toBe('3')
   click(page.querySelector('[aria-label="Spend one point on Balance"]'))
-  expect(ranks('Balance').value).toBe('0.5')
+  expect(ranks('Balance').value).toBe('1')
   expect(page.querySelector('[aria-label="Spend one point on Repair"]').disabled).toBe(true)
   click(button('Apply ranks'))
   choose('Additional GM-approved gear (one item per line)', 'Canteen')
@@ -874,7 +874,7 @@ test('creates and restores a first-level character from the sheet', () => {
   const comparison = stageOccupation('Blue Collar')
   expect(comparison.textContent).toContain('Military → Blue Collar')
   expect(comparison.textContent).toContain('Retained skills · Climb')
-  expect(comparison.textContent).toContain('Check cost and cap for Demolitions')
+  expect(comparison.textContent).toContain('Check rank cap for Demolitions')
   click(button('Apply occupation'))
   expect(page.textContent).toContain('Remove inactive skill · Demolitions')
   expect(page.textContent).toContain('Brawl is inactive')
@@ -924,7 +924,7 @@ test('creates and restores a first-level character from the sheet', () => {
     expect.objectContaining({ quantity: 6, stockType: 'ammunition' }),
   ]))
   expect(saved.skills).toEqual(expect.arrayContaining([expect.objectContaining({ name: 'Climb', ranks: 4 })]))
-  expect(saved.skills.find(skill => skill.name === 'Balance')).toMatchObject({ ranks: 0.5, purchasedRanks: 0.5, grantedRanks: 0 })
+  expect(saved.skills.find(skill => skill.name === 'Balance')).toMatchObject({ ranks: 1, purchasedRanks: 1, grantedRanks: 0 })
 
   click(button('Create character'))
   choose('Character name', 'Ash')

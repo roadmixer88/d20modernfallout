@@ -66,10 +66,10 @@ export function skillOptions(draft, context) {
     skillModifiers: creationSkillModifiers(draft, context),
   }
   const options = context.purchases.map(skill => {
-    const { ability, id, ranks, grantedRanks, occupationBonus, cost } = skill
+    const { ability, id, ranks, grantedRanks, occupationBonus } = skill
     const checks = bySkill.get(id) ?? []
     const invalid = invalidSkillPurchase(skill)
-    const summary = [ability, skill.classContext, cost === 1 ? '1 rank per point' : '0.5 rank per point']
+    const summary = [ability, skill.classContext, '1 rank per point']
     if (livingAnatomyGrant(character, skill)) summary.push('1 granted by Living Anatomy')
     if (grantedRanks) summary.push(grantedRanks + ' granted by ' + draft.background)
     if (occupationBonus) summary.push('+' + occupationBonus + ' ' + context.occupation.name + ' competence')

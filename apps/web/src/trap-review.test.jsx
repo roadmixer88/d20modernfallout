@@ -6,7 +6,7 @@ import { sampleCharacter } from './sample.js'
 import { saveCharacter } from './character-storage.js'
 import { changeValue, click, render } from './test-dom.js'
 
-test.each([0.5, 3])('Trap review · GM precision option preserves training and default INT at %s ranks', ranks => {
+test.each([0, 3])('Trap review · GM precision option preserves training and default INT at %s ranks', ranks => {
   saveCharacter(localStorage, { ...sampleCharacter, created: true, id: 'specialist',
     feats: [], temporary: { DEX: 18 }, skills: [{ name: 'Disable Device', ranks, total: '+7', abilityMod: '+2' }] })
   const root = render(<CharacterSheet />)

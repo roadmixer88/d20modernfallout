@@ -46,7 +46,7 @@ export const sampleCharacter = {
   ],
   skills: [
     { name: 'Search', ranks: 4, total: '+6', ability: 'INT', abilityMod: '+2', classContext: 'Class skill (Smart)' },
-    { name: 'Survival', ranks: 1.5, total: '+1', ability: 'WIS', abilityMod: '+0', classContext: 'Cross-class' },
+    { name: 'Survival', ranks: 2, total: '+2', ability: 'WIS', abilityMod: '+0', classContext: 'Cross-class' },
     { name: 'Tumble', ranks: 1, total: '+3', ability: 'DEX', abilityMod: '+2', classContext: 'Cross-class', trainedOnly: true, armorPenalty: true },
     { name: 'Knowledge (technology)', ranks: 2, total: '+4', ability: 'INT', abilityMod: '+2', classContext: 'Class skill (Smart)' },
   ],

@@ -50,8 +50,8 @@ function skillWarnings(current, next) {
     if (old.occupationBonus !== skill.occupationBonus) {
       add(skill.occupationBonus ? 'Gain +1 occupation bonus' : 'Lose +1 occupation bonus', skill.name)
     }
-    if (skill.ranks && (old.cost !== skill.cost || old.cap !== skill.cap)) {
-      add('Rank cost ' + old.cost + ' → ' + skill.cost + ', cap ' + old.cap + ' → ' + skill.cap, skill.name)
+    if (skill.ranks && old.cap !== skill.cap) {
+      add('Rank cap ' + old.cap + ' → ' + skill.cap, skill.name)
     }
   }
   const warnings = Array.from(changes, ([change, names]) => change + ' · ' + names.join(', ') + '.')

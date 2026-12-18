@@ -17,9 +17,6 @@ function occupationSkillOptions(context) {
     const next = { ...purchase, ...(selected ? base : chosen) }
     const summary = [skill.ability, chosen.occupationBonus
       ? 'Already a class skill · +1 competence' : 'Permanent class skill · 1 point per rank']
-    if (ranks && purchase.cost !== next.cost) {
-      summary.push((selected ? 'Remove' : 'Select') + ' · ' + ranks * purchase.cost + ' → ' + ranks * next.cost + ' points')
-    }
     if (invalidSkillPurchase(next)) summary.push('Review purchased ranks')
     return {
       ...skill, status: 'available', summary: summary.join(' · '),

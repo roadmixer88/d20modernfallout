@@ -16,27 +16,27 @@ function preview(changes = {}) {
 }
 
 // Core Rulebook PDF pp. 33–35 and 43–45. Occupation overlap adds competence,
-// and a half rank buys progress without adding to the current check modifier.
+// and campaign purchases cost one point for either classification.
 test('allocation details separate costs, whole ranks, modifiers and occupation overlap', () => {
-  const { row, context, draft } = preview({ ranks: { 'core.skill.balance': 0.5, 'core.skill.climb': 4 } })
+  const { row, context, draft } = preview({ ranks: { 'core.skill.balance': 1, 'core.skill.climb': 4 } })
   expect(context.skillSpent).toBe(5)
-  expect(row('Balance')).toMatchObject({ cost: 2, limit: 2, assigned: true, invalid: false, searchTerms: ['DEX', 'Dexterity'] })
-  expect(Object.fromEntries(row('Balance').details)['Check before equipment']).toContain('+1 · Ranks +0')
+  expect(row('Balance')).toMatchObject({ cost: 1, classContext: 'Cross-class', limit: 2, assigned: true, invalid: false, searchTerms: ['DEX', 'Dexterity'] })
+  expect(Object.fromEntries(row('Balance').details)['Check before equipment']).toContain('+2 · Ranks +1')
   expect(row('Climb')).toMatchObject({ cost: 1, limit: 4, occupationBonus: 1, grantedRanks: 0 })
   const climb = Object.fromEntries(row('Climb').details)
   expect(climb['Check before equipment']).toBe('+6 · Ranks +4 · STR modifier +1 · Occupation competence bonus +1')
   expect(climb['Permanent class skill']).toBe('Military · Strong Hero')
   expect(row('Climb').source).toContain('Core Rulebook')
   expect(row('Demolitions')).toMatchObject({ cost: 1, occupationBonus: 0, assigned: false })
-  expect(buildCharacter(draft, context).skills.find(skill => skill.name === 'Balance').ranks).toBe(0.5)
+  expect(buildCharacter(draft, context).skills.find(skill => skill.name === 'Balance').ranks).toBe(1)
   expect(preview().row('Climb').assigned).toBe(true)
 })
 
-test('a half rank is saved without previewing a trained Tumble check (Core pp. 45–49, 76)', () => {
-  const { row, context, draft } = preview({ ranks: { 'core.skill.tumble': 0.5 } })
-  expect(row('Tumble')).toMatchObject({ assigned: true, invalid: false })
+test('cross-class purchases require whole points and one point trains Tumble', () => {
+  const { row } = preview({ ranks: { 'core.skill.tumble': 0.5 } })
+  expect(row('Tumble')).toMatchObject({ assigned: true, invalid: true })
   expect(Object.fromEntries(row('Tumble').details)['Check before equipment']).toBeUndefined()
-  expect(buildCharacter(draft, context).skills.find(skill => skill.name === 'Tumble').ranks).toBe(0.5)
+  expect(preview({ ranks: { 'core.skill.tumble': 3 } }).row('Tumble').invalid).toBe(true)
   const trained = preview({ ranks: { 'core.skill.tumble': 1 } }).row('Tumble')
   expect(Object.fromEntries(trained.details)['Check before equipment']).toContain('Ranks +1')
 })

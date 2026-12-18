@@ -130,7 +130,7 @@ test('only eligible advanced classes open a draft and selected features survive 
   changeValue(hp, '3')
   changeValue(profession, '4')
   click(button('Allocate skills'))
-  changeValue(sheet.querySelector('select[aria-label="Climb purchased ranks"]'), '3.5')
+  changeValue(sheet.querySelector('select[aria-label="Climb purchased ranks"]'), '7')
   click(button('Apply ranks'))
   expect(button('Review level 4').disabled, sheet.querySelector('.level-actions').textContent).toBe(false)
   click(button('Review level 4'))
@@ -245,7 +245,7 @@ test('shows multiclass levels, unrecorded XP, feats, talents and the selected FX
   expect(fx.querySelector('span').textContent).toBe('Sample FX')
   expect(fx.querySelector('strong').textContent).toBe('Arcane')
   expect(sheet.textContent).toContain('Arcane spells')
-  expect(sheet.textContent).toContain('1.5 ranks')
+  expect(sheet.textContent).toContain('2 ranks')
 })
 
 test('opens from the class summary, previews multiclass gains and resets without saving', () => {

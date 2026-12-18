@@ -3,8 +3,7 @@ import { levelTraining } from '../../../../packages/rules/level-training.js'
 import { ABILITY_KEYS, abilityNames } from '../../../../packages/rules/character-creation.js'
 import { Budget, RankEditor } from '../pages/skill-picker.jsx'
 
-// The shared editor stages ranks. Keep the level draft in whole points so
-// changing the class never turns a half-rank into a fractional payment.
+// The shared editor stages ranks and the level draft stores whole points.
 function pointsFor(rows, ranks) {
   return Object.fromEntries(rows.filter(row => ranks[row.id])
     .map(row => [row.id, ranks[row.id] * row.cost]))
@@ -29,7 +28,7 @@ export function LevelTraining({ character, state, option, budget, purchases, onC
       summary: [row.ability, 1 / row.cost + ' rank per point', row.before + ' current', 'Cap ' + row.cap].join(' · '),
       details: [
         ['Rank cap', row.classContext + ' · ' + row.cap],
-        ['Purchase rate', option.hero.name + ' · ' + (row.cost === 1 ? 'Class' : 'Cross-class')],
+        ['Purchase rate', '1 point per rank'],
         ['Training', row.trainedOnly ? 'Trained only' : 'Can be used untrained'],
       ],
     }))

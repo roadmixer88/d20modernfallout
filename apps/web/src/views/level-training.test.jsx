@@ -23,16 +23,19 @@ test('the offline Skills tab keeps unpurchased advanced class skills', () => {
 })
 
 // Core Rulebook PDF pp. 19, 41–42.
-test('a previous class can raise the cap without lowering the current price', () => {
+test('a previous class raises the cap while all ranks cost one point', () => {
   const result = levelTraining(sampleCharacter, state, strong, 5,
     { 'core.skill.search': 3, 'core.skill.survival': 1, 'core.skill.jump': 1 })
   expect(result.errors).toEqual([])
-  expect(result.rows.find(row => row.name === 'Search')).toMatchObject({ before: 4, cost: 2, cap: 7 })
+  expect(result.rows.find(row => row.name === 'Search')).toMatchObject({ before: 4, cost: 1, cap: 7 })
   expect(result.skills).toEqual(expect.arrayContaining([
-    expect.objectContaining({ name: 'Search', ranks: 5.5, total: '+7' }),
-    expect.objectContaining({ name: 'Survival', ranks: 2, total: '+2' }),
+    expect.objectContaining({ name: 'Search', ranks: 7, total: '+9' }),
+    expect.objectContaining({ name: 'Survival', ranks: 3, total: '+3' }),
     expect.objectContaining({ name: 'Jump', ranks: 1, purchasedRanks: 1 }),
   ]))
+  expect(result.rows.find(row => row.name === 'Survival')).toMatchObject({
+    classContext: 'Cross-class', before: 2, cost: 1, cap: 3.5, ranks: 3,
+  })
   expect(sampleCharacter.skills[0].ranks).toBe(4)
   const advanced = levelTraining(sampleCharacter, state, choose('Soldier'), 1, { 'core.skill.knowledge-tactics': 1 })
   expect(advanced.errors).toEqual([])
@@ -45,16 +48,16 @@ test('keeps grants and permanent class skills, unlocks later training and reject
     talents: [{ name: 'Smarty Pants 1', option: 'Hide' }],
     skills: [{ name: 'Survival', ranks: 3, grantedRanks: 3 }, { name: 'Balance', classContext: 'Class skill (occupation)', ranks: 0 }] }
   const result = levelTraining(character, state, strong, 4,
-    { 'core.skill.hide': 1, 'core.skill.balance': 1, 'core.skill.survival': 1, 'core.skill.drive': 1 })
+    { 'core.skill.hide': 1, 'core.skill.balance': 1, 'core.skill.drive': 2 })
   expect(result.errors).toEqual([])
   expect(result.skills).toEqual(expect.arrayContaining([
     expect.objectContaining({ name: 'Hide', ranks: 1, classContext: 'Class skill (Smarty Pants)' }),
     expect.objectContaining({ name: 'Balance', ranks: 1 }),
-    expect.objectContaining({ name: 'Survival', ranks: 3.5, grantedRanks: 3, purchasedRanks: 0.5 }),
+    expect.objectContaining({ name: 'Survival', ranks: 3, grantedRanks: 3 }),
   ]))
   const deathclaw = levelTraining({ ...character, species: 'Deathclaw' }, state, strong, 1, { 'core.skill.drive': 1 })
   expect(deathclaw.errors).toContain('Remove unavailable skill purchases.')
-  for (const points of [0, -1, 0.5, 2, '1', null]) {
+  for (const points of [0, -1, 0.5, 1, 2, '1', null]) {
     expect(levelTraining(character, state, strong, 1, { 'core.skill.survival': points }).errors.length).toBeGreaterThan(0)
   }
 })

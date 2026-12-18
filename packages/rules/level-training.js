@@ -8,15 +8,15 @@ function includesSkill(hero, skill) {
   return hero.classSkills?.some(entry => entry.replaceAll('.', '-') === key || entry === key + '.*')
 }
 
-// Core PDF pp. 19, 41–42. The new class sets the price. Any held class
-// can supply the higher cap, including the one taken for the first time.
+// Core PDF pp. 19, 41–42. Any held or incoming class can supply the higher cap.
+// The campaign charges one point per rank regardless of class.
 export function levelTraining(character, state, option, budget, purchases = {}) {
   const classes = state.held.map(entry => entry.hero)
   if (!option.continuing) classes.push(option.hero)
   const errors = []
   const skills = [...(character.skills ?? [])]
   const smarty = character.talents?.find(t => t.name === 'Smarty Pants 1')?.option
-  // Core PDF p. 185. The reduced price only applies on Personality levels.
+  // Core PDF p. 185. Bonus Class Skill counts toward the Personality cap.
   const personality = new Set(character.specialAbilities?.filter(f => f.name === 'Bonus Class Skill').map(f => f.option))
   const classSkill = (hero, skill) => includesSkill(hero, skill) ||
     (hero.id === 'core.class.personality' && personality.has(skill.name))
@@ -41,7 +41,7 @@ export function levelTraining(character, state, option, budget, purchases = {}) 
       : smarty === name ? 'Class skill (Smarty Pants)'
       : matches.length ? 'Class skill (' + matches.map(hero => hero.name).join(', ') + ')' : 'Cross-class'
     const cap = classContext === 'Cross-class' ? state.next.crossClassSkillMaxRanks : state.next.classSkillMaxRanks
-    const cost = !alwaysCrossClass && (permanent || smarty === name || classSkill(option.hero, skill)) ? 1 : 2
+    const cost = 1
     const points = Object.hasOwn(purchases, id) ? purchases[id] : 0
     const valid = Number.isSafeInteger(points) && points >= 0
     const ranks = before + (valid ? points / cost : 0)

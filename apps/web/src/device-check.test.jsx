@@ -78,8 +78,8 @@ test('Device review · release gun, vehicle kit, trap, restraints and pinned tec
   }
 })
 
-test('Device review · half a rank does not permit a trained check', () => {
-  expect(setup(0.5).panel).toBeNull()
+test('Device review · a saved half rank rounds up and permits a trained check', () => {
+  expect(setup(0.5).panel).toBeTruthy()
 })
 
 test('Device review · Jack of All Trades permits an untrained check (Future 13)', () => {
@@ -88,7 +88,7 @@ test('Device review · Jack of All Trades permits an untrained check (Future 13)
 
 test.each([0, 0.5, 1])('Device review · Cautious requires one rank even with Jack of All Trades at %s', ranks => {
   const { result } = setup(ranks, [{ name: 'Jack of All Trades' }, { name: 'Cautious' }])
-  expect(result()).toContain('GM modifier +' + (ranks >= 1 ? 5 : 3))
+  expect(result()).toContain('GM modifier +' + (ranks === 0.5 ? 6 : ranks >= 1 ? 5 : 3))
 })
 
 test('Device review · Cautious checks training separately for each skill', () => {

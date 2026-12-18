@@ -8,6 +8,21 @@ const hero = { ...loadCharacter(), created: true, id: 'one', inventory: [
 ] }
 const ally = { ...hero, id: 'two' }
 
+test('legacy half ranks round up once on roster and sample sheets', () => {
+  const legacy = { ...hero, level: hero.level + 1, advancementHistory: [],
+    skills: [{ name: 'Survival', ranks: 3.5, grantedRanks: 1, purchasedRanks: 2.5, total: '+4' }] }
+  for (const storage of [
+    memory(rosterKey, JSON.stringify({ characters: [legacy] })),
+    memory(sampleKey, JSON.stringify({ progression: legacy })),
+  ]) {
+    const restored = loadCharacter(storage)
+    expect(restored.skills[0]).toMatchObject({ ranks: 4, grantedRanks: 1, purchasedRanks: 3, total: '+5' })
+    expect(storage.setItem).not.toHaveBeenCalled()
+    saveCharacter(storage, restored)
+    expect(loadCharacter(storage).skills).toEqual(restored.skills)
+  }
+})
+
 function memory(key, raw) {
   const data = new Map([[key, raw]])
   return { getItem: name => data.get(name) ?? null, setItem: vi.fn((name, value) => data.set(name, value)) }

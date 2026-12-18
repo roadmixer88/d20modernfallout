@@ -152,9 +152,11 @@ Source: *d20 Apocalypse*, PDF pp. 39–55 and 95–96, *d20 Future*, PDF pp. 201
 
 ### Skills, languages, and training
 
+**Approved campaign rule.** At character creation and every level-up, one skill point buys one rank in either a class or a cross-class skill. This overrides the cross-class price in *d20 Modern Core Rulebook*, Skill Points and Multiclass Characters (PDF pp. 41–42) and Skills (PDF pp. 43–45). Apply this rate when reviewing new skill sources. Buy only whole ranks. Round existing half-ranks up once when restoring a saved sheet, even if that puts the skill above its cap. Allow no further purchases until a full rank fits. Class status still determines the cap. The class cap is character level + 3 and the cross-class cap is half that amount, including fractions. A skill on any held class list uses the class cap unless a specific restriction applies.
+
 | Option | Proposed campaign access |
 | --- | --- |
-| Core skill list and Fallout Barter | Use Core rank costs, caps, and class skills with approved Fallout exceptions. Add Charisma-based Barter and apply the approved negotiation rules. |
+| Core skill list and Fallout Barter | Charge one skill point per rank for all skills. Use Core caps and class skills with approved Fallout exceptions. Add Charisma-based Barter and apply the approved negotiation rules. |
 | Species and background restrictions | Apply first-level exclusions at creation. Later training or access can satisfy a listed unlock when available. Permanent exclusions and always-cross-class rules continue to apply unless an explicit feature overrides them. |
 | Technology and vehicle skills | Keep eligible skills such as Computer Use, Drive, Pilot, and Repair. Follow individual starting and training restrictions. The relevant gear, infrastructure, and required proficiency still govern use. |
 | Skills tied to FX or spacecraft | Keep magic-only skills and uses, including Knowledge (arcane lore), reference only for this pass. Enable psionic skill uses when a progression unlock supports them. Ordinary Pilot and Navigate remain selectable where eligible. |

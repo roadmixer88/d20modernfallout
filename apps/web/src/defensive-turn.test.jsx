@@ -7,7 +7,7 @@ import { sampleCharacter } from './sample.js'
 import { defenseTotal } from './defense.js'
 import { changeValue, click, render } from './test-dom.js'
 
-test.each([[4.5, 2], [5, 3]])('Defensive turn · %s Tumble ranks, melee trades, ranged attack and round reset', (ranks, dodge) => {
+test.each([[4, 2], [4.5, 3], [5, 3]])('Defensive turn · %s Tumble ranks, melee trades, ranged attack and round reset', (ranks, dodge) => {
   saveCharacter(localStorage, { ...sampleCharacter, created: true, id: 'guard',
     feats: [{ name: 'Combat Expertise' }], skills: [{ name: 'Tumble', ranks }] })
   const root = render(<CharacterSheet />)

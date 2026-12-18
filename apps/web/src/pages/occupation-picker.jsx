@@ -19,7 +19,7 @@ function occupationDetails(option) {
 }
 
 function OccupationChange({ draft, context, choice }) {
-  // Preview the same draft used on Apply. Preserve purchased ranks even when their cost or cap changes.
+  // Preview the same draft used on Apply. Preserve purchased ranks even when their cap changes.
   const next = creationContext({ ...draft, occupation: choice.name })
   const kept = context.activeOccupationSkills.filter(name => next.activeOccupationSkills.includes(name))
   const restored = next.activeOccupationSkills.filter(name => !context.activeOccupationSkills.includes(name))
@@ -29,7 +29,7 @@ function OccupationChange({ draft, context, choice }) {
   const changedRanks = next.purchases.filter(skill => {
     if (!skill.ranks) return false
     const old = context.purchases.find(item => item.id === skill.id)
-    return old && (skill.cost !== old.cost || skill.cap !== old.cap)
+    return old && skill.cap !== old.cap
   })
   return <div className="occupation-impact">
     <strong>{draft.occupation} → {choice.name}</strong>
@@ -41,7 +41,7 @@ function OccupationChange({ draft, context, choice }) {
     {overflow > 0 && <p>Deselect {overflow} after applying.</p>}
     {draft.occupationFeat && <p>{draft.occupationFeat} {!next.activeOccupationFeat
       ? 'will be inactive.' : context.activeOccupationFeat ? 'remains selected.' : 'will be restored.'}</p>}
-    {changedRanks.length > 0 && <p>Ranks retained · Check cost and cap for {changedRanks.map(skill => skill.name).join(', ')}.</p>}
+    {changedRanks.length > 0 && <p>Ranks retained · Check rank cap for {changedRanks.map(skill => skill.name).join(', ')}.</p>}
   </div>
 }
 

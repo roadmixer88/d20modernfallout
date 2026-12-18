@@ -78,7 +78,7 @@ Track Mutation Points, unlocked options, and acquired feats and powers separatel
 
 | Option | Proposed campaign access |
 | --- | --- |
-| Core skill list and Fallout Barter | Use Core rank costs, caps, and class skills with approved Fallout exceptions. Add Charisma-based Barter and apply the approved negotiation rules. |
+| Core skill list and Fallout Barter | Charge one skill point per rank for all skills. Use Core caps and class skills with approved Fallout exceptions. Add Charisma-based Barter and apply the approved negotiation rules. |
 | Species and background restrictions | Apply first-level exclusions at creation. Later training or access can satisfy a listed unlock when available. Permanent exclusions and always-cross-class rules continue to apply unless an explicit feature overrides them. |
 | Technology and vehicle skills | Keep eligible skills such as Computer Use, Drive, Pilot, and Repair. Follow individual starting and training restrictions. The relevant gear, infrastructure, and required proficiency still govern use. |
 | Skills tied to FX or spacecraft | Keep magic-only skills and uses, including Knowledge (arcane lore), reference only for this pass. Enable psionic skill uses when a progression unlock supports them. Ordinary Pilot and Navigate remain selectable where eligible. |

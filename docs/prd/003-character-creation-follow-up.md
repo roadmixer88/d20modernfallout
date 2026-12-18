@@ -20,7 +20,7 @@ The designer reviewed the wizard layout and interaction code. QA reviewed valida
 ## QA recommendations
 
 - **High priority** Put trait selection before skill allocation and skill allocation before feats. Offer a searchable feat picker with the full requirements, the requirements currently unmet, and the rules reference. Keep an already selected feat visible if an earlier edit makes it invalid.
-- **High priority** Add scenario coverage for exact and off-by-one budgets, half ranks, automatic grants, same-level feat chains in both pick orders, and revalidation after upstream changes. Exercise both successful and blocked Continue with keyboard and screen reader navigation.
+- **High priority** Add scenario coverage for exact and off-by-one budgets, whole ranks at fractional caps, automatic grants, same-level feat chains in both pick orders, and revalidation after upstream changes. Exercise both successful and blocked Continue with keyboard and screen reader navigation.
 - **Medium priority** Expand guided options for persistent feat parameters and trait choices, including Good Natured and Tech Wizard. Review language training costs and approved equipment packages, including loaded ammunition. Specify which unstructured choices may be adjudicated by a GM and how approval is recorded before implementing overrides. [Campaign character options](../fallout-ruleset.md#character-options)
 
 ## Acceptance criteria

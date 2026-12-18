@@ -19,7 +19,7 @@ On wide screens, give Overview a main column for play stats, abilities, saves, a
 | Destination | Default content and actions | Field map |
 | --- | --- | --- |
 | Overview | Put current and maximum HP, Defense, Initiative, Speed, and Action Points first. Show all six abilities with scores and modifiers. Provide temporary-value details, individual saves, base attack bonus, Reputation, and Wealth. Character details includes player, starting occupation, and appearance. | P1-01–P1-08 |
-| Skills | Search by skill name or specialty and filter by supplied skill status. Keep name, ranks, total, and relevant status readable on each row. Open details for key ability, contributions, training context, and applicable penalties. Show class and cross-class caps in the advancement context and retain fractional ranks. | P1-12 |
+| Skills | Search by skill name or specialty and filter by supplied skill status. Keep name, ranks, total, and relevant status readable on each row. Open details for key ability, contributions, training context, and applicable penalties. Show class and cross-class caps in the advancement context and display whole ranks. | P1-12 |
 | Combat | Show melee and ranged attack summaries. List repeatable weapons and protective items. Show attack, damage, and critical values on weapon rows and expose secondary properties in details. Show armor proficiency, equipment bonus, and applicable penalties with explicit labels. | P1-09–P1-11 |
 | Gear | Show total carried weight and repeatable inventory rows with item and weight. Support linked items and free-form gear entries. Link equipped items to their Combat details. | P1-10–P1-11, P2-02 |
 | Progression | Show character level, XP, class entries and levels, feats, talents, and special abilities. Group applicable FX into arcane spells, divine spells, and psionic powers. Start with inspection of class and training details. | P1-01, P1-12, P2-01, P2-05–P2-07 |
@@ -49,13 +49,13 @@ If the player leaves an editor with changes, offer a choice to stay and finish o
 
 ## Acceptance criteria
 
-Use the same illustrative Rowan Vale multiclass fixture at desktop and mobile widths. Include supplied totals and breakdowns, a fractional skill rank, a zero, an absent value, and a character with empty optional collections.
+Use the same illustrative Rowan Vale multiclass fixture at desktop and mobile widths. Include supplied totals and breakdowns, a cross-class skill, a zero, an absent value, and a character with empty optional collections.
 
 | ID | Scenario | Expected result |
 | --- | --- | --- |
 | UI-01 | Open the sheet on desktop and mobile. Visit each section using its primary navigation. | Overview opens first, the active section is apparent, all six destinations are reachable, and character identity remains visible. |
 | UI-02 | Edit current HP, cancel once, then save a valid signed value. Try malformed input and simulate a save failure. | Cancel keeps the prior value. Successful save updates the overview. Input errors preserve the saved value. A save failure retains the draft and supports retry. |
-| UI-03 | Find a skill by specialty, filter the list, open its breakdown, then return. | The row shows the supplied total and fractional ranks. Details distinguish training, class context, and penalties. The prior query, filter, scroll, and focus are restored. |
+| UI-03 | Find a skill by specialty, filter the list, open its breakdown, then return. | The row shows the total and whole ranks. Details distinguish training, class context, and penalties. The prior query, filter, scroll, and focus are restored. |
 | UI-04 | Inspect Defense or another supplied total, including fixture cases with zero and missing data. | The total is readable without opening the detail. Available contributions show labels and signs. Zero is displayed as a value and missing data has an explicit state. |
 | UI-05 | Add a linked item and a free-form entry in Gear, edit one row, then remove it. Open an equipped item in Combat. | Each action affects the intended row. Cancel abandons the draft. Removal offers confirmation or undo. The equipment link opens the matching Combat detail. |
 | UI-06 | Open the class summary and inspect class entries, feats, and FX. Open Campaign & notes. | Progression displays the supplied class levels and feature instances. Relevant FX categories and empty states are accessible. Languages show speaking and literacy separately. |

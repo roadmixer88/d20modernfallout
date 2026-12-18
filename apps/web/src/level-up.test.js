@@ -75,7 +75,7 @@ test('Smarty Pants permits full ranks at creation and when advancing in another 
     talent: 'Smarty Pants 1', talentOption: 'Hide', ranks: { 'core.skill.hide': 4 } }
   const context = creationContext(creation)
   const hide = context => context.purchases.find(skill => skill.name === 'Hide')
-  expect(hide(creationContext({ ...creation, talentOption: 'Climb' }))).toMatchObject({ cost: 2, cap: 2 })
+  expect(hide(creationContext({ ...creation, talentOption: 'Climb' }))).toMatchObject({ cost: 1, cap: 2 })
   expect(hide(context)).toMatchObject({ cost: 1, cap: 4, ranks: 4 })
   const created = buildCharacter(creation, context)
   const result = apply({ ...created, xp: 1000 }, {

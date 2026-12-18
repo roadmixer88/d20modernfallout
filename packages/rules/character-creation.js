@@ -16,7 +16,7 @@ export function startingSkillTerms(skill, smartySkill, permanent) {
   const smarty = !skill.alwaysCrossClass && skill.name === smartySkill
   const classSkill = smarty || skill.classContext !== 'Cross-class'
   return {
-    permanent, cost: classSkill || permanent ? 1 : 2,
+    permanent, cost: 1, // Campaign rule for both class and cross-class ranks.
     cap: classSkill || permanent ? 4 : 2,
     classContext: smarty ? 'Class skill (Smarty Pants)' : permanent ? 'Class skill (occupation)' : skill.classContext,
     occupationBonus: permanent && classSkill ? 1 : 0,

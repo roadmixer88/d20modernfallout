@@ -6,7 +6,7 @@ import { sampleCharacter } from './sample.js'
 import { saveCharacter } from './character-storage.js'
 import { changeValue, click, render } from './test-dom.js'
 
-function open(ranks = 4.5) {
+function open(ranks = 4) {
   saveCharacter(localStorage, { ...sampleCharacter, id: 'storm', created: true,
     skills: [{ name: 'Survival', ranks, abilityMod: '+1', total: '+6' }] })
   const root = render(<CharacterSheet />)

@@ -14,7 +14,7 @@ See the [review backlog](rules-backlog.md), [campaign decisions](rules-adjudicat
 | [characters](/compendium/guide-characters.html) · Create, save and reload | 568 | 414 | 46 | 46 | 62 | 0 | 0 | 10 |
 | [advancement](/compendium/guide-advancement.html) · Progression and level review | 152 | 152 | 0 | 0 | 0 | 0 | 0 | 12 |
 | [classes](/compendium/guide-classes.html) · Class entry, awards and activations | 2019 | 1220 | 64 | 22 | 713 | 0 | 0 | 22 |
-| [skills](/compendium/guide-skills.html) · Skill list, quick skills and checks | 775 | 556 | 50 | 159 | 10 | 0 | 0 | 14 |
+| [skills](/compendium/guide-skills.html) · Skill list, quick skills and checks | 776 | 557 | 50 | 159 | 10 | 0 | 0 | 14 |
 | [feats](/compendium/guide-feats.html) · Creation, advancement and feat effects | 564 | 437 | 60 | 21 | 46 | 0 | 0 | 38 |
 | [combat](/compendium/guide-combat.html) · Combat, Overview and round tracking | 332 | 301 | 0 | 6 | 25 | 0 | 0 | 50 |
 | [weapons](/compendium/guide-weapons.html) · Gear, attacks and full attacks | 877 | 487 | 252 | 110 | 28 | 0 | 0 | 37 |

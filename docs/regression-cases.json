@@ -210,6 +210,7 @@
     "empty ID survives creation, switching, ally changes, catalog refresh and removal",
     "invalid feats survives creation, switching, ally changes, catalog refresh and removal",
     "invalid inventory survives creation, switching, ally changes, catalog refresh and removal",
+    "legacy half ranks round up once on roster and sample sheets",
     "missing characters survives creation, switching, ally changes, catalog refresh and removal",
     "mixed roster survives creation, switching, ally changes, catalog refresh and removal",
     "older Human backgrounds and their packages load as Wastelander without rewriting notes",
@@ -423,6 +424,7 @@
     "saved mutations and drawbacks affect Overview without rewriting recorded values"
   ],
   "apps/web/src/defensive-turn.test.jsx": [
+    "Defensive turn · 4 Tumble ranks, melee trades, ranged attack and round reset",
     "Defensive turn · 4.5 Tumble ranks, melee trades, ranged attack and round reset",
     "Defensive turn · 5 Tumble ranks, melee trades, ranged attack and round reset",
     "Defensive turn · Master Defender stacks in qualifying armor (Future PDF p. 21)"
@@ -437,8 +439,8 @@
     "Device review · Cautious requires one rank even with Jack of All Trades at 0.5",
     "Device review · Cautious requires one rank even with Jack of All Trades at 1",
     "Device review · Jack of All Trades permits an untrained check (Future 13)",
+    "Device review · a saved half rank rounds up and permits a trained check",
     "Device review · all ten difficulty rows, training, precision, kit and secret results",
-    "Device review · half a rank does not permit a trained check",
     "Device review · release gun, vehicle kit, trap, restraints and pinned technology"
   ],
   "apps/web/src/disarm.test.jsx": [
@@ -913,7 +915,7 @@
     "keeps an unfinished gear roll when the dialog reopens (random 0.7)",
     "keeps an unfinished gear roll when the dialog reopens (random 0.9999999999999998)",
     "language assignments share the skill budget and can be cancelled or refunded",
-    "occupation skill comparisons retain hidden picks, enforce limits and preview repriced ranks",
+    "occupation skill comparisons retain hidden picks, enforce limits and preview cap changes",
     "saves a Human with the Beastlord background and its own active grants",
     "saves a Human with the Paramilitary background and its own active grants",
     "saves a Human with the Reaver background and its own active grants",
@@ -1331,8 +1333,8 @@
     "Size review · independent creature attack and Defense previews preserve recorded totals"
   ],
   "apps/web/src/skill-options.test.js": [
-    "a half rank is saved without previewing a trained Tumble check (Core pp. 45–49, 76)",
     "allocation details separate costs, whole ranks, modifiers and occupation overlap",
+    "cross-class purchases require whole points and one point trains Tumble",
     "grants consume purchase capacity and never spend points or cause a false error",
     "selected feat prerequisites follow staged purchases, including impossible and unavailable requirements",
     "the editor and wizard agree on invalid class fractions, over-cap purchases and unavailable ranks"
@@ -1496,7 +1498,7 @@
     "Wealth reference · all brackets and 20 level benchmarks are descriptive only"
   ],
   "apps/web/src/trap-review.test.jsx": [
-    "Trap review · GM precision option preserves training and default INT at 0.5 ranks",
+    "Trap review · GM precision option preserves training and default INT at 0 ranks",
     "Trap review · GM precision option preserves training and default INT at 3 ranks"
   ],
   "apps/web/src/unarmed.test.jsx": [
@@ -1617,7 +1619,7 @@
     "shows carried weight, linked equipment and free-form inventory"
   ],
   "apps/web/src/views/level-training.test.jsx": [
-    "a previous class can raise the cap without lowering the current price",
+    "a previous class raises the cap while all ranks cost one point",
     "keeps grants and permanent class skills, unlocks later training and rejects unavailable skills",
     "rank dialog stages, applies and cancels changes without spending beyond budget",
     "the offline Skills tab keeps unpurchased advanced class skills"
@@ -1669,10 +1671,10 @@
     "filters favorites and keeps the star separate from details and rolls",
     "half ranks keep untrained restrictions and exceptions in QuickSkills (Core pp. 45–49, 71, 73, 76)",
     "half ranks keep untrained restrictions and exceptions in Skills (Core pp. 45–49, 71, 73, 76)",
-    "preserves fractional ranks and combines text search with training and armor flags",
     "quick checks compute only displayed favorites and update totals after edits and armor changes",
     "quick checks show four ranked defaults or the first four available favorites in saved order",
     "quick search stays in place for repeated rolls and restores favorites when cleared",
+    "shows whole ranks and combines text search with training and armor flags",
     "uses temporary scores and manual modifiers while honoring untrained restrictions"
   ],
   "apps/web/src/water-check.test.jsx": [

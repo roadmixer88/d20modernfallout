@@ -27,7 +27,7 @@ test('the species preview uses live wizard totals and restores stored benefits o
   expect(hero).toEqual(original)
   expect(change(hero, 'Human')).toEqual({ previous, proposed: previous, warnings: [] })
   const trained = { ...hero, occupationSkills: ['Climb', 'Hide'], ranks: { 'core.skill.hide': 4 } }
-  expect(change(trained, 'Deathclaw').warnings).toContain('Hide · Rank cost 1 → 2, cap 4 → 2.')
+  expect(change(trained, 'Deathclaw').warnings).toContain('Hide · Rank cap 4 → 2.')
 })
 
 test('incomplete scores, pending backgrounds and missing class never yield provisional totals', () => {

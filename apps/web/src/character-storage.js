@@ -1,4 +1,5 @@
 import { checkModifier } from '../../../packages/rules/dice.js'
+import { signedModifier } from '../../../packages/rules/skill-check.js'
 import { livingAnatomyRanks, restorePassives } from '../../../packages/rules/passives.js'
 import { sampleCharacter } from './sample.js'
 import { clearFatalAttack } from '../../../packages/rules/injury-recovery.js'
@@ -280,7 +281,20 @@ function restoreInitiativePlan(plan) {
   }
 }
 
+// Migrate after capturing the original storage version. Old checks counted
+// only whole ranks, so rounding up also adds one to a stored check total.
+function restoreWholeRanks(character) {
+  for (const skill of character.skills) {
+    if (typeof skill.ranks !== 'number' || skill.ranks % 1 !== 0.5) continue
+    skill.ranks = Math.ceil(skill.ranks)
+    if (typeof skill.purchasedRanks === 'number') skill.purchasedRanks = Math.ceil(skill.purchasedRanks)
+    const total = checkModifier(skill.total)
+    if (total !== null) skill.total = signedModifier(total + 1)
+  }
+}
+
 function restoreCreatedCharacter(created) {
+  restoreWholeRanks(created)
   if (created.initiativePlan) created.initiativePlan = restoreInitiativePlan(created.initiativePlan)
   normalizeOrigin(created)
   for (const key of ['hp', 'actionPoints']) {
@@ -364,6 +378,7 @@ function loadSample(storage, versions) {
   }
   character.inventory = restoreInventory(inventory, character.inventory)
   character.carriedWeight = carriedWeight(character.inventory)
+  restoreWholeRanks(character)
   character.skills = livingAnatomyRanks(character)
   return { character: clearFatalAttack(character), blocked }
 }

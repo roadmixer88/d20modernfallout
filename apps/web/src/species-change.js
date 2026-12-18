@@ -94,8 +94,8 @@ function originChange(draft, context, field, value) {
   for (const skill of next.purchases) {
     const old = oldSkills.get(skill.id)
     if (!skill.ranks) continue
-    if (old && (old.cost !== skill.cost || old.cap !== skill.cap)) {
-      warnings.push(skill.name + ' · Rank cost ' + old.cost + ' → ' + skill.cost + ', cap ' + old.cap + ' → ' + skill.cap + '.')
+    if (old && old.cap !== skill.cap) {
+      warnings.push(skill.name + ' · Rank cap ' + old.cap + ' → ' + skill.cap + '.')
     }
     if (old?.grantedRanks !== skill.grantedRanks && (old?.grantedRanks || skill.grantedRanks)) {
       const limit = skillPurchaseLimit(skill)
