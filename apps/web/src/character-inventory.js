@@ -2,7 +2,8 @@ import { customEquipment } from './custom-equipment.js'
 import { armorFits } from '../../../packages/rules/armor-fitting.js'
 import { armorPrototype } from '../../../packages/rules/prototype-armor.js'
 import { isShield } from '../../../packages/rules/shield.js'
-import { carriedItems, unitWeight } from '../../../packages/rules/carrying.js'
+import { restoreLoad } from '../../../packages/rules/apocalypse-load.js'
+import { carriedItems, unitWeight, itemWeight, incompleteLoad } from '../../../packages/rules/carrying.js'
 export { unitWeight }
 
 const stockTypes = new Set(['ingredient', 'SEC', 'MFC', 'ammunition', 'consumable'])
@@ -16,6 +17,10 @@ export function prepareInventoryRow(fields, existing) {
   const result = prepareItem(fields, existing)
   const { row } = result
   if (!row) return result
+  if (existing?.apocalypse && (fields.customEquipment || fields.loaded != null)) {
+    return { message: 'Use the ammunition controls for this weapon.' }
+  }
+  restoreLoad(row, existing ? existing.apocalypse : fields.apocalypse)
   // Keep a scratch suit distinct from legacy equipment with the same display name.
   if (fields.scratchArmor === true || existing?.scratchArmor) row.scratchArmor = true
   // Editing a note or storage location must not turn an unknown load into zero.
@@ -139,7 +144,7 @@ function applyCatalogProfile(item, profile) {
 }
 
 export function canLinkEquipment(item, profile) {
-  return Boolean(item?.customEquipment && !item.catalogId && !item.stockType &&
+  return Boolean(item?.customEquipment && !item.apocalypse && !item.catalogId && !item.stockType &&
     profile?.id?.startsWith('homebrew.') && ['weapon', 'armor'].includes(profile.stockUnit) &&
     item.stockUnit === profile.stockUnit && item.customEquipment.stockUnit === profile.stockUnit)
 }
@@ -211,7 +216,7 @@ export function restoreInventory(saved, fallback) {
     const { row } = prepareInventoryRow(entry)
     if (!row) return []
     // Legacy records may specify capacity without ever recording a load (CORE-65).
-    if (entry.loaded == null) delete row.loaded
+    if (entry.loaded == null && !row.apocalypse) delete row.loaded
     let id = typeof entry.id === 'string' && entry.id.trim() ? entry.id : `legacy-${index}`
     while (ids.has(id)) id += '-copy'
     ids.add(id)
@@ -226,7 +231,8 @@ export function weightSummary(inventory) {
   let unknown = 0
   let known = 0
   for (const item of carriedItems(inventory)) {
-    const unit = unitWeight(item.weight)
+    const unit = itemWeight(item)
+    if (incompleteLoad(item)) unknown++
     const weight = unit === null ? null : unit * (item.quantity ?? 1)
     if (weight === null || !Number.isFinite(weight)) {
       unknown++

@@ -1,3 +1,5 @@
+import { discharge } from './apocalypse-load.js'
+
 // Core pp. 80–82, 149–150. Aimed burst, area fire and Fallout suppression
 // spend ammunition differently. A spare magazine is never a loaded round.
 export function firePlan(item, rates, has, choices, modes) {
@@ -38,5 +40,5 @@ export function fireWeapon(hero, shot) {
   if (loaded < shot.rounds) return null
   if (loaded === undefined) return hero
   return { ...hero, inventory: hero.inventory.map(item => item.id === shot.id
-    ? { ...item, loaded: loaded - shot.rounds } : item) }
+    ? item.apocalypse ? discharge(item) : { ...item, loaded: loaded - shot.rounds } : item) }
 }

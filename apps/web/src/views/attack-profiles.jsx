@@ -80,7 +80,7 @@ function inventoryAttacks(weapons, species) {
       summary: damage ? `${damage} base damage` : 'Damage unavailable',
       details: [['Attack type', attackType], ['Base damage', damage], ['Damage type', damageType],
         ['Critical threat', critical], ['Proficiency', proficiency]],
-      ...profile, inventoryId: item.id, quantity: item.quantity, capacity: item.capacity,
+      ...profile, inventoryId: item.id, quantity: item.quantity, capacity: item.capacity, apocalypse: item.apocalypse,
       id: legacyId ?? item.equipment ?? `inventory-${item.id}`, name: item.name, source: sourceLabel(profile.source),
     }
   })
@@ -157,6 +157,7 @@ export function weaponProfile(character, species, activeArmor, weapon) {
   const effects = namedOptions(character, activeArmor, weapon, type, damage,
     { ...choices, ability: choices?.abilities?.[weapon.id] }, species?.reachFeet)
   const hands = oneHanderModifier(character, weapon, species?.size)
+  if (weapon.apocalypse?.model === 'Tire shredder') effects.attack.push(['Tire shredder', 2])
   if (weapon.repeatableNatural || weapon.id === 'natural-bite') {
     const bite = weapon.name === 'Fangs' || weapon.id === 'natural-bite'
     const { focus, bonus, injury } = mutationBonuses(character, weapon.name, bite)

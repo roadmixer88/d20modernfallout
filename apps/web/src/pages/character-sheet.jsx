@@ -179,7 +179,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
           onAddInventory: inventory.addInventory, onEditInventory: inventory.editInventory,
           onRemoveInventory: inventory.removeInventory, onLinkInventory: inventory.linkInventory,
           onToggleEquipment: inventory.toggleEquipment, onUseConsumable: inventory.useConsumable,
-          onAddWithdrawal: inventory.addWithdrawal, onUsePrototype: inventory.usePrototype }
+          onAddWithdrawal: inventory.addWithdrawal, onUsePrototype: inventory.usePrototype, onReloadWeapon: inventory.reloadWeapon }
       case 'catalog':
         return { character, equipment: loadout, onAddInventory: inventory.addInventory, onNavigate: navigate }
       case 'progression':

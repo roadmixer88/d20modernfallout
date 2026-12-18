@@ -55,7 +55,7 @@ Use the appropriate strength for the disease. Gain +2 circumstance on Fortitude 
 | Brain buster | Archaic | 1d6/1d8 | 19–20 | Bludgeoning | — | — | — | Large | 8 | 4 |
 | Sawblade axe | Archaic | 1d12 | 19–20 | Slashing | — | — | — | Large | 12 | 4 |
 | Dirty gun¹² | Personal firearms | 1d10 | 20 | Special | 20 | 1 | 1 internal | Medium | 9 | 6 |
-| Disc shooter | Personal firearms | 1d8 | 20 | Slashing | 30 | Single | 1 internal | Medium | 7 | 4 |
+| Disc shooter | Personal firearms | 1d8 | 20 | Slashing | 30 | 1 | 1 internal | Medium | 7 | 4 |
 | Rock launcher² | Personal firearms | 2d6 | 20 | Piercing | 10 | 1 | 1 internal | Medium | 10 | 6 |
 | Heavy rock launcher² | Personal firearms | 2d8 | 20 | Piercing | 20 | 1 | 1 internal | Large | 16 | 8 |
 | Tire shredder² | Personal firearms | 3d6 | 20 | Piercing | 10 | 1 | 1 internal | Huge | 24 | 16 |
@@ -68,11 +68,11 @@ Double weapon. When attacking with both ends, apply normal two-weapon fighting p
 
 ## Dirty gun
 
-Replace the CO₂ cartridge after two shots as a move action that provokes. Irradiated debris also inflicts low radiation exposure.
+Ordinary debris costs no TU. Replace the CO₂ cartridge after two shots as a move action that provokes. Irradiated debris also inflicts low radiation exposure on a hit. Table 2-11 prints S for the Dirty gun and Disc shooter. Both use single-shot in 2277 (APOCALYPSE-15).
 
 ## Disc shooter
 
-Treat as the table’s disc-firing crossbow equivalent.
+Load one disk or one shuriken. This crossbow-like weapon needs no CO₂ cartridge.
 
 ## Rock launcher
 
@@ -84,7 +84,7 @@ Replace the cartridge after two shots as a provoking move action.
 
 ## Tire shredder
 
-Gain +2 on attacks. Expend one CO₂ cartridge and four crossbow bolts per shot. Loading is a provoking full-round action.
+Gain +2 on attacks. Expend one CO₂ cartridge and four crossbow bolts per shot. Loading is a provoking full-round action even with Quick Reload (2277, APOCALYPSE-16).
 
 ## Irradiated debris
 

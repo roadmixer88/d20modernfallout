@@ -50,7 +50,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.endsWith('/converted/past-armor.json')) return
+          if (id.endsWith('/converted/past-armor.json') || id.endsWith('/converted/apocalypse-player-equipment-travel.json')) return
           if (id.startsWith(rules + 'converted/') && /\.json(\?sheet)?$/.test(id)) return 'rules-compendium'
         },
       },

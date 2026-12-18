@@ -26,6 +26,22 @@
     "creation checks the adjusted scores, pledge limit and priority order",
     "level-up counts new pledges even when replacing abandoned allegiances"
   ],
+  "apps/web/src/apocalypse-ammo.test.js": [
+    "Apocalypse loads · Tire shredder consumes one cartridge and four bolts atomically across carried stacks",
+    "Apocalypse loads · gas capacity, free projectiles and retained cartridge weight (Table 2-11)",
+    "Apocalypse loads · irradiated debris, disks and shuriken require exact loose ammunition (Table 2-12)",
+    "Apocalypse loads · model, inventory and action gates including Quick Reload (Core pp. 87, 136)",
+    "Apocalypse loads · proximity uses the moderate source row, total cover and personal protections",
+    "Apocalypse loads · rates, capacities, damage and TU lots follow the 2277 table"
+  ],
+  "apps/web/src/apocalypse-gear.test.jsx": [
+    "Apocalypse gear · Dirty gun remembers irradiated debris and uses two shots per cartridge (Apocalypse p. 26)",
+    "Apocalypse gear · Disc shooter consumes individual disks or shuriken without gas (Apocalypse p. 26)",
+    "Apocalypse gear · Heavy rock launcher spends a cartridge every 2 shots (Apocalypse p. 26)",
+    "Apocalypse gear · Rock launcher spends a cartridge every 5 shots (Apocalypse p. 26)",
+    "Apocalypse gear · Tire shredder needs both resources and grants +2 through confirmation (Apocalypse p. 26)",
+    "Apocalypse gear · disabled Quick Reload spends a single move across reload, preserving HP"
+  ],
   "apps/web/src/armor-fitting.test.jsx": [
     "Deathclaw approval is specific to one light suit and can be withdrawn",
     "Environmental Armor MkII needs its helmet for separate avoidance and Fortitude rolls (Fallout p. 74)",
@@ -75,6 +91,10 @@
     "Fallout PDF pp. 11–12 distinguish temporary exclusions from lasting restrictions",
     "Tribal inherits restrictions but replaces the Beastlord grant and companion (FALLOUT-12)",
     "the six available backgrounds match the grants in the creation wizard"
+  ],
+  "apps/web/src/brain-buster.test.jsx": [
+    "Brain buster · Gear saves the primary die and Full attack rolls each end with light off-hand penalties",
+    "Brain buster · profile recognizes both ends and rejects name-only imitations (Apocalypse p. 25)"
   ],
   "apps/web/src/campaign-progression.test.js": [
     "Campaign fixtures enumerate every playable species, published class and class level",

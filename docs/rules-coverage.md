@@ -17,7 +17,7 @@ See the [review backlog](rules-backlog.md), [campaign decisions](rules-adjudicat
 | [skills](/compendium/guide-skills.html) · Skill list, quick skills and checks | 775 | 563 | 50 | 162 | 0 | 0 | 0 | 3 |
 | [feats](/compendium/guide-feats.html) · Creation, advancement and feat effects | 564 | 425 | 60 | 21 | 58 | 0 | 0 | 37 |
 | [combat](/compendium/guide-combat.html) · Combat, Overview and round tracking | 332 | 187 | 65 | 80 | 0 | 0 | 0 | 15 |
-| [weapons](/compendium/guide-weapons.html) · Gear, attacks and full attacks | 877 | 414 | 288 | 151 | 24 | 0 | 0 | 7 |
+| [weapons](/compendium/guide-weapons.html) · Gear, attacks and full attacks | 877 | 424 | 278 | 151 | 24 | 0 | 0 | 13 |
 | [equipment](/compendium/guide-equipment.html) · Catalog, inventory and use | 1112 | 73 | 664 | 375 | 0 | 0 | 0 | 1 |
 | [armor](/compendium/guide-armor.html) · Gear, Defense, hazard saves and damage | 219 | 53 | 66 | 66 | 34 | 0 | 0 | 12 |
 | [trade](/compendium/guide-trade.html) · Barter, Wealth and negotiation | 228 | 22 | 159 | 47 | 0 | 0 | 0 | 0 |
@@ -40,12 +40,12 @@ The review started with 566 unclassified passages at `0e5875b`. Four outdated no
 | classes | 305 | 26 | 0 | 4 | 275 | 0 | 0 |
 | combat | 5 | 5 | 0 | 0 | 0 | 0 | 0 |
 | feats | 97 | 39 | 0 | 0 | 58 | 0 | 0 |
-| weapons | 75 | 2 | 36 | 13 | 24 | 0 | 0 |
-| Total | 560 | 93 | 42 | 30 | 395 | 0 | 0 |
+| weapons | 75 | 12 | 26 | 13 | 24 | 0 | 0 |
+| Total | 560 | 103 | 32 | 30 | 395 | 0 | 0 |
 
 ## Evidence for partially automated passages
 
-Each of these 93 passages names the scenarios that must pass in a fresh verification run. Match the IDs below to the [scenario table](#named-regression-scenarios). The CSV reports their result in **Scenario evidence** and keeps **Status** partial so manual steps and external decisions stay visible.
+Each of these 103 passages names the scenarios that must pass in a fresh verification run. Match the IDs below to the [scenario table](#named-regression-scenarios). The CSV reports their result in **Scenario evidence** and keeps **Status** partial so manual steps and external decisions stay visible.
 
 | Passage | Supported workflow and limits | Required scenarios |
 |---|---|---|
@@ -140,6 +140,16 @@ Each of these 93 passages names the scenarios that must pass in a fresh verifica
 | [feats#historical-feat-availability-and-surgery/1](/compendium/guide-feats.html#historical-feat-availability-and-surgery) | Past pp. 17–20 and CORE-62. Apply both missing Surgery penalties. Historical technology restrictions depend on the selected era. | surgery |
 | [feats#sidekick/1](/compendium/guide-feats.html#sidekick) | Past pp. 20, 36. Check the leader score, follower level cap and replacement timing. The GM runs the follower. | explorer-sidekick |
 | [feats#quick-reload-with-historical-weapons/1](/compendium/guide-feats.html#quick-reload-with-historical-weapons) | Past p. 19. Gear and Combat show reload timing for recognized historical weapons. Spend actions and update ammunition manually. | historical-reload |
+| [weapons#brain-buster/1](/compendium/guide-weapons.html#brain-buster) | Choose the primary end and select the same weapon twice in Full attack (Apocalypse p. 25) | brain-buster |
+| [weapons#dirty-gun/1](/compendium/guide-weapons.html#dirty-gun) | Load ordinary or irradiated debris and replace CO₂ every two shots. Confirm actions and hit exposure (Apocalypse p. 25) | apocalypse-fire cartridge-costs apocalypse-table |
+| [weapons#disc-shooter/1](/compendium/guide-weapons.html#disc-shooter) | Load one disk or shuriken without a cartridge. Confirm acquisition (Apocalypse p. 25) | apocalypse-fire cartridge-costs apocalypse-table reload-disabled |
+| [weapons#rock-launcher/1](/compendium/guide-weapons.html#rock-launcher) | Track five shots or two for the heavy launcher. Confirm rocks and provoking actions (Apocalypse pp. 25–26) | apocalypse-fire cartridge-costs |
+| [weapons#heavy-rock-launcher/1](/compendium/guide-weapons.html#heavy-rock-launcher) | Track five shots or two for the heavy launcher. Confirm rocks and provoking actions (Apocalypse pp. 25–26) | apocalypse-fire cartridge-costs |
+| [weapons#tire-shredder/1](/compendium/guide-weapons.html#tire-shredder) | Add +2 and load four bolts and a cartridge together. Confirm a provoking full round (Apocalypse p. 26) | apocalypse-fire cartridge-costs |
+| [weapons#irradiated-debris/1](/compendium/guide-weapons.html#irradiated-debris) | Preview proximity exposure and flag low exposure on hits. Track time and resolve saves separately (Apocalypse pp. 25–26) | apocalypse-fire debris-exposure |
+| [weapons#table-2-12--ammunition/1](/compendium/guide-weapons.html#table-2-12--ammunition) | Record loose ammunition from TU lots. Confirm local trade and individual weights (Apocalypse p. 26) | apocalypse-table cartridge-costs apocalypse-fire |
+| [weapons#table-2-12--ammunition/2](/compendium/guide-weapons.html#table-2-12--ammunition) | Record loose ammunition from TU lots. Confirm local trade and individual weights (Apocalypse p. 26) | apocalypse-table apocalypse-fire |
+| [weapons#table-2-12--ammunition/3](/compendium/guide-weapons.html#table-2-12--ammunition) | Record loose ammunition from TU lots. Confirm local trade and individual weights (Apocalypse p. 26) | apocalypse-table apocalypse-fire |
 | [weapons#gauss-rifle/1](/compendium/guide-weapons.html#gauss-rifle) | Confirm a hit and enter the target save. Apply double robot damage independently of shutdown (Future Tech pp. 19–20, FUTURE-28). | prototype-resolution prototype-weapons |
 | [weapons#plasma-grenade/1](/compendium/guide-weapons.html#plasma-grenade) | Confirm the landing and target saves. Use a shared five-foot burst roll and spend the grenade (Future Tech pp. 20–21, FUTURE-27). | prototype-resolution prototype-spend prototype-weapons |
 
@@ -149,6 +159,12 @@ The 490a cases address the audit of commit `490a0a5`. Each row identifies the pa
 
 | Case | Subject and path | Source | Implementation | Regression |
 |---|---|---|---|---|
+| brain-buster | Brain buster · Choose a primary end and roll the opposite die with light off-hand penalties after reload | Apocalypse 25–26 | [paired-attacks.js](../packages/rules/paired-attacks.js) | [brain-buster.test.jsx](../apps/web/src/brain-buster.test.jsx) |
+| apocalypse-table | Postapocalyptic weapons · Verify five single-shot profiles, reserve lots and TU values | Apocalypse 25–26 · APOCALYPSE-15 | [apocalypse-gear.js](../packages/compendium/apocalypse-gear.js) | [apocalypse-ammo.test.js](../apps/web/src/apocalypse-ammo.test.js) |
+| cartridge-costs | CO₂ and ammunition · Check charge limits, atomic stock costs, carried weight and Quick Reload | Apocalypse 25–26, Core 87,136 · APOCALYPSE-16 FALLOUT-56 | [apocalypse-ammo.js](../packages/rules/apocalypse-ammo.js) | [apocalypse-ammo.test.js](../apps/web/src/apocalypse-ammo.test.js) |
+| apocalypse-fire | Single-shot weapons · Acquire, load, equip, fire, confirm and restore five weapon profiles with separate reserves | Apocalypse 25–26 · APOCALYPSE-15 APOCALYPSE-16 | [apocalypse-gear.jsx](../apps/web/src/views/apocalypse-gear.jsx) | [apocalypse-gear.test.jsx](../apps/web/src/apocalypse-gear.test.jsx) |
+| debris-exposure | Irradiated debris · Apply the moderate source row, cover and personal protection independently of hit exposure | Apocalypse 14–15,25–26, Future 81–82 · FUTURE-56 APOCALYPSE-01 | [apocalypse-ammo.js](../packages/rules/apocalypse-ammo.js) | [apocalypse-ammo.test.js](../apps/web/src/apocalypse-ammo.test.js) |
+| reload-disabled | Quick Reload · Spend one disabled move without losing HP and keep the action spent through reload | Core 87,136,142–143 · CORE-22 CORE-63 | [apocalypse-ammo.js](../packages/rules/apocalypse-ammo.js) | [apocalypse-gear.test.jsx](../apps/web/src/apocalypse-gear.test.jsx) |
 | scratch-armor | Scratch-built armor · Check paired limbs, distinct materials, group caps, worst quality and Gear reload | Fallout 75–77 · FALLOUT-16 FALLOUT-57 | [scratch-armor.js](../packages/rules/scratch-armor.js) | [scratch-armor.test.jsx](../apps/web/src/scratch-armor.test.jsx) |
 | historical-armor | Historical armor · Check eight profiles, acquisition, proficiency, speed and Defense after reload | Past 28 | [historical-armor.js](../packages/compendium/historical-armor.js) | [historical-armor.test.jsx](../apps/web/src/historical-armor.test.jsx) |
 | shield-defense | Improvised shield · Stack Defense and penalties, check touch, storage and GM confirmation | Apocalypse 27 · APOCALYPSE-14 | [shield.js](../packages/rules/shield.js) | [shield.test.jsx](../apps/web/src/shield.test.jsx) |
@@ -517,6 +533,8 @@ Each entry corresponds to the same ID in the campaign decisions. The local repor
 | APOCALYPSE-12 | partial | Offer both eligible Salvager exotic proficiencies | [advanced-bonus-feats.js](../packages/compendium/advanced-bonus-feats.js) | [feat-preview.test.js](../apps/web/src/feat-preview.test.js) |
 | APOCALYPSE-13 | partial | Track a daily allowance per boosted mutation, including misses | [unarmed.js](../packages/rules/unarmed.js) | [review-feats.test.js](../apps/web/src/review-feats.test.js) |
 | APOCALYPSE-14 | partial | Stack held shield Defense and penalties with worn armor | [shield.js](../packages/rules/shield.js) | [shield.test.jsx](../apps/web/src/shield.test.jsx) |
+| APOCALYPSE-15 | partial | Use one internal shot for the Dirty gun and Disc shooter | [apocalypse-gear.js](../packages/compendium/apocalypse-gear.js) | [apocalypse-ammo.test.js](../apps/web/src/apocalypse-ammo.test.js) |
+| APOCALYPSE-16 | partial | Keep the Tire shredder full-round load and separate cartridge changes | [apocalypse-ammo.js](../packages/rules/apocalypse-ammo.js) | [apocalypse-ammo.test.js](../apps/web/src/apocalypse-ammo.test.js) |
 | PAST-01 | partial | Grant Sweep once before Trailblazing | [advanced-features.js](../packages/rules/advanced-features.js) | [advanced-features.test.js](../apps/web/src/advanced-features.test.js) |
 | PAST-02 | partial | Compare Expedition Explorer level 10 Defense and Reputation with the baseline. Verify Sidekick separately | [campaign-rules.js](../packages/compendium/campaign-rules.js) | [campaign-progression.test.js](../apps/web/src/campaign-progression.test.js) |
 | PAST-03 | partial | Distinguish Expedition Explorer from Ruins Explorer during progression | [advanced-features.js](../packages/rules/advanced-features.js) | [advanced-features.test.js](../apps/web/src/advanced-features.test.js) |

@@ -239,6 +239,8 @@ export const adjudications = {
   'APOCALYPSE-12': ['partial', 'Offer both eligible Salvager exotic proficiencies', 'packages/compendium/advanced-bonus-feats.js', 'apps/web/src/feat-preview.test.js'],
   'APOCALYPSE-13': ['partial', 'Track a daily allowance per boosted mutation, including misses', 'packages/rules/unarmed.js', 'apps/web/src/review-feats.test.js'],
   'APOCALYPSE-14': ['partial', 'Stack held shield Defense and penalties with worn armor', 'packages/rules/shield.js', 'apps/web/src/shield.test.jsx'],
+  'APOCALYPSE-15': ['partial', 'Use one internal shot for the Dirty gun and Disc shooter', 'packages/compendium/apocalypse-gear.js', 'apps/web/src/apocalypse-ammo.test.js'],
+  'APOCALYPSE-16': ['partial', 'Keep the Tire shredder full-round load and separate cartridge changes', 'packages/rules/apocalypse-ammo.js', 'apps/web/src/apocalypse-ammo.test.js'],
   // PAST
   'PAST-01': ['partial', 'Grant Sweep once before Trailblazing', 'packages/rules/advanced-features.js', 'apps/web/src/advanced-features.test.js'],
   'PAST-02': ['partial', 'Compare Expedition Explorer level 10 Defense and Reputation with the baseline. Verify Sidekick separately', 'packages/compendium/campaign-rules.js', 'apps/web/src/campaign-progression.test.js'],

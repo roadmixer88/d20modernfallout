@@ -25,11 +25,25 @@ export function pairPenalties(character, light) {
 }
 
 const sizes = ['fine', 'diminutive', 'tiny', 'small', 'medium', 'large', 'huge', 'gargantuan', 'colossal']
+// Apocalypse p. 25, Table 2-11. Keep the chosen primary end in the portable
+// damage field. A custom weapon sharing only the name remains ordinary.
+export const brainBuster = {
+  stockUnit: 'weapon', kind: 'melee', name: 'Brain buster', size: 'Large',
+  proficiency: 'Archaic Weapons Proficiency', damageType: 'Bludgeoning',
+  critical: '19–20', weightLb: 8,
+}
+
+export function otherEnd(weapon) {
+  if (!Object.entries(brainBuster).every(([key, value]) => weapon[key] === value)) return
+  if (weapon.damage === '1d6') return '1d8'
+  if (weapon.damage === '1d8') return '1d6'
+}
+
 // Core PDF pp. 99–100, 107–109, 137, 139. Legacy profiles can omit size.
 export function handUse(weapon, heroSize = 'medium') {
   if (weapon.id === 'unarmed') return 'light'
   if (isLongarm(weapon)) return 'two'
-  if (weapon.doubleWeapon || /^(chain|three-section staff)$/i.test(weapon.name)) return 'double'
+  if (weapon.doubleWeapon || /^(chain|three-section staff)$/i.test(weapon.name) || otherEnd(weapon)) return 'double'
   if (weapon.twoHanded || /^crossbow$/i.test(weapon.name)) return 'two'
   const size = weapon.size ?? weapon.details?.find(([label]) => label === 'Size')?.[1]
   const index = sizes.indexOf(size?.toLowerCase())
@@ -140,9 +154,10 @@ export function fullAttack(character, primary, off, armor, size) {
     return { error: 'Mixing melee and ranged attacks requires Improved Two-Weapon Fighting.' }
   }
   const strength = combatStrengthCheck(character, armor).modifier
+  const secondDie = double && otherEnd(primary.weapon)
   return withExtraAttack(character, [
     hand(primary, 'Primary', count, penalty.primary, double ? strength : undefined),
-    hand(off, 'Off hand', penalty.offCount, penalty.off,
+    hand(secondDie ? { ...off, damage: secondDie } : off, 'Off hand', penalty.offCount, penalty.off,
       off.weapon.damageAbility === 'STR' || off.type === 'Melee' ? strength : undefined),
   ], armor)
 }

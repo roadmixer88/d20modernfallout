@@ -131,7 +131,8 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
   const boosted = last?.boost && last.hit !== false
   const strike = (spec, fastShot = false) => onRoll({ ...spec, shot, boost, ...(fastShot && { fastShot }), onNatural: (die, failed, total, { weapon: publish = update } = {}) => {
     const hit = !failed && unarmedHit(die, spec.modifier, shot?.area ? 10 : spec.cleave != null ? '' : state.target, total)
-    publish({ boost: null, cleave: null, ...(spec.cleave != null && { target: '' }), last: { id: rollKey, attack: spec, boost, hit, threat: !shot?.area && hit !== false && die >= options.threat, checks: 0 } })
+    publish({ boost: null, cleave: null, ...(spec.cleave != null && { target: '' }), last: { id: rollKey, attack: spec,
+      irradiated: weapon.apocalypse?.payload === 'Irradiated debris', boost, hit, threat: !shot?.area && hit !== false && die >= options.threat, checks: 0 } })
   } })
   function confirm() {
     const roll = unarmedConfirmation(character, last.attack)
@@ -153,6 +154,8 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
   }
   return <>
     {shot && <small>{shot.rounds} round{shot.rounds > 1 ? 's' : ''} · {loaded == null ? 'Track ammunition manually' : loaded + ' loaded'}{empty && ' · Reload in Gear'} {shot.effect}</small>}
+    {weapon.apocalypse?.payload && <small>{weapon.apocalypse.payload} loaded</small>}
+    {last?.irradiated && last.hit !== false && <small>Low radiation exposure {last.hit ? 'to the target' : 'if the shot hits'} in addition to damage. Resolve protection and saves separately.</small>}
     {suppress ? renderAttack ? <small>Use suppression as a separate full-round action.</small> :
       <button type="button" disabled={!onRoll || empty || !inRange || pendingAttack(character) || actsAsDisabled(character) || attack.modifier == null}
         onClick={() => onRoll({ shot })}>Suppress · full round{!inRange && ' · Set distance within first two increments'}</button>

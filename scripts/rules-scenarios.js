@@ -19,6 +19,12 @@ const classReview = 'review-classes.test.js'
 const featReview = 'review-feats.test.js'
 const featActions = 'feat-actions.test.jsx'
 export const scenarios = [
+  ['brain-buster','weapons','Brain buster','Choose a primary end and roll the opposite die with light off-hand penalties after reload','Apocalypse 25–26',rules+'paired-attacks.js','brain-buster.test.jsx','Brain buster ·'],
+  ['apocalypse-table','weapons','Postapocalyptic weapons','Verify five single-shot profiles, reserve lots and TU values','Apocalypse 25–26','packages/compendium/apocalypse-gear.js','apocalypse-ammo.test.js','Apocalypse loads · rates','APOCALYPSE-15'],
+  ['cartridge-costs','weapons','CO₂ and ammunition','Check charge limits, atomic stock costs, carried weight and Quick Reload','Apocalypse 25–26, Core 87,136',rules+'apocalypse-ammo.js','apocalypse-ammo.test.js','Apocalypse loads ·','APOCALYPSE-16 FALLOUT-56'],
+  ['apocalypse-fire','weapons','Single-shot weapons','Acquire, load, equip, fire, confirm and restore five weapon profiles with separate reserves','Apocalypse 25–26',views+'apocalypse-gear.jsx','apocalypse-gear.test.jsx','Apocalypse gear ·','APOCALYPSE-15 APOCALYPSE-16'],
+  ['debris-exposure','weapons','Irradiated debris','Apply the moderate source row, cover and personal protection independently of hit exposure','Apocalypse 14–15,25–26, Future 81–82',rules+'apocalypse-ammo.js','apocalypse-ammo.test.js','Apocalypse loads · proximity','FUTURE-56 APOCALYPSE-01'],
+  ['reload-disabled','weapons','Quick Reload','Spend one disabled move without losing HP and keep the action spent through reload','Core 87,136,142–143',rules+'apocalypse-ammo.js','apocalypse-gear.test.jsx','Apocalypse gear · disabled','CORE-22 CORE-63'],
   ['scratch-armor','armor','Scratch-built armor','Check paired limbs, distinct materials, group caps, worst quality and Gear reload','Fallout 75–77',rules+'scratch-armor.js','scratch-armor.test.jsx','Scratch armor ·','FALLOUT-16 FALLOUT-57'],
   ['historical-armor','armor','Historical armor','Check eight profiles, acquisition, proficiency, speed and Defense after reload','Past 28','packages/compendium/historical-armor.js','historical-armor.test.jsx','Historical armor ·'],
   ['shield-defense','armor','Improvised shield','Stack Defense and penalties, check touch, storage and GM confirmation','Apocalypse 27',rules+'shield.js','shield.test.jsx','Improvised shield ·','APOCALYPSE-14'],

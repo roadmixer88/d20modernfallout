@@ -52,7 +52,7 @@ In **Combat → Special attacks**, adjust the attack with action points before m
 
 ### Armor workflows reviewed after bff24b3
 
-All ten individual Armor passages moved to partial. The 560 reviewed passages now include 93 partial, 42 manual, 30 GM and 395 reference only. The other 11,940 passages still need systematic review of their inherited classifications.
+All ten individual Armor passages moved to partial at `2c8fe53`.
 
 | Completed Armor passages | Executable scenarios | Remaining player or GM steps |
 | --- | --- | --- |
@@ -62,11 +62,22 @@ All ten individual Armor passages moved to partial. The 560 reviewed passages no
 | silent-suit/1, space-combat-suit/1–2 · Future p. 75, FUTURE-43 | silent-suit, space-suit | Confirm the named prototype and costs. Resolve seal, communications and zero-gravity jetpack use at the table. |
 | chameleonic-surface/1–3, gravlight-systems/1 · Future pp. 60, 75 and Future Tech p. 22, FUTURE-39 | armor-gadgets | Confirm the PL 7 host, seal, gadget approval and costs. Keep one suit per row. Local approvals and gadgets stay with the character when exporting an equipment template. |
 
-Resume with **Weapons**. Filter `reports/reviewed-passages.csv` by Status = manual. These 42 rows have been inventoried and still need a second pass. Keep the same IDs as each group moves into executable coverage. For a row that stays manual after review, record its ID and reason here so it leaves this queue.
+### Apocalypse weapons reviewed after 2c8fe53
+
+Ten individual Weapons passages moved to partial. The 560 reviewed passages now include 103 partial, 32 manual, 30 GM and 395 reference only. The other 11,940 passages still need systematic review of their inherited classifications.
+
+| Completed Weapons passages | Executable scenarios | Remaining player or GM steps |
+| --- | --- | --- |
+| brain-buster/1 · Apocalypse pp. 25–26 | brain-buster | Choose the primary end when recording the weapon and select it in both hands for Full attack. |
+| dirty-gun/1, disc-shooter/1, rock-launcher/1, heavy-rock-launcher/1, tire-shredder/1 · Apocalypse pp. 25–26, Core pp. 87, 136, 142–143 | apocalypse-table, cartridge-costs, apocalypse-fire, reload-disabled | Use the dedicated Gear presets. Confirm action time, provocation, available rocks and ordinary debris. The Dirty gun and Disc shooter use single-shot under APOCALYPSE-15. The Tire shredder always requires a full round under APOCALYPSE-16. While disabled the sheet blocks combined loads that require two actions. |
+| table-2-12--ammunition/1–3 · Apocalypse p. 26 | apocalypse-table, cartridge-costs, apocalypse-fire | Confirm local trade separately. Lots become loose reserve units. Record weights where known. Stocks with matching names are spent in carried inventory order. Existing weapons retain their previous load handling. |
+| irradiated-debris/1 · Apocalypse pp. 14–15, 25–26, Future pp. 81–82 | debris-exposure, apocalypse-fire | Track rounds within 5 ft outside lead shielding. Enter the 24-hour total and qualifying total cover for a preview. Adjudicate hit exposure separately and record saves, incubation and effects at the table. |
+
+Resume with **Weapons**. Filter `reports/reviewed-passages.csv` by Status = manual. These 32 rows have been inventoried and still need a second pass. Keep the same IDs as each group moves into executable coverage. For a row that stays manual after review, record its ID and reason here so it leaves this queue.
 
 | Queue | Rows | Next checks |
 | --- | ---: | --- |
-| Weapons | 36 | Start with Apocalypse ammunition and combined cartridge costs. Check named prototypes, ammunition effects, gadgets and range or firing restrictions against approved availability. |
+| Weapons | 26 | Start with deflecting, plasma-coated and seeker ammunition (Future pp. 73–74). Check named prototypes, ammunition effects, gadgets and range or firing restrictions against approved availability. |
 | Campaign and Characters | 6 | Observer-specific recognition, age and physical details, and cargo transfers. Preserve manual aging and separate base scores. |
 
 The 30 GM and 395 reference-only individual rows await their own passes. The 11,940 remaining guide passages inherit section decisions. To isolate them, subtract IDs in the reviewed CSV from guide passage IDs in `reports/rules-coverage.csv` and exclude adjudications and scenario rows. Promote checked passages to explicit review mappings, with their own evidence for any partial behavior. Keep the original 560 separate in future counts using the reviewed IDs at `61eefd9`.

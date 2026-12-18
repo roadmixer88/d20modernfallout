@@ -19,6 +19,16 @@ export function unitWeight(weight) {
   return match && Number.isFinite(Number(match[1])) ? Number(match[1]) : null
 }
 
+export function itemWeight(item) {
+  const base = unitWeight(item.weight)
+  if (!item.apocalypse || base === null) return base
+  return base + (item.apocalypse.cartridgeWeight ?? 0) + (item.apocalypse.payloadWeight ?? 0)
+}
+
+export function incompleteLoad(item) {
+  return item.apocalypse && (item.apocalypse.partialWeight || item.apocalypse.cartridgeWeight == null || item.apocalypse.payloadWeight == null)
+}
+
 export function carriedItems(inventory = []) {
   return inventory.filter(item => item.quantity !== 0 && !['stored', 'worn'].includes(item.carryStatus))
 }
@@ -34,9 +44,9 @@ export function carrying(character, armor) {
   const items = carriedItems(character.inventory)
   let weight = 0, unknown = 0, equipment = 0
   for (const item of items) {
-    const lb = unitWeight(item.weight)
-    if (lb === null) unknown++
-    else weight += lb * (item.quantity ?? 1)
+    const lb = itemWeight(item)
+    if (lb === null || incompleteLoad(item)) unknown++
+    if (lb !== null) weight += lb * (item.quantity ?? 1)
     // Core pp. 116–118. Equipment bonuses do not stack.
     if (item.carryStatus === 'in-use') {
       if (/^backpack$/i.test(item.name)) equipment = Math.max(equipment, 1)

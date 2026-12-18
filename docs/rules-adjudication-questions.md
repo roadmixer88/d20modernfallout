@@ -249,6 +249,8 @@ Use this list for the adjudication session after conversion. PDF page numbers ar
 | APOCALYPSE-12 | Which feats qualify for Salvager’s generic Exotic Weapon Proficiency entry? | **Resolved.** Offer either Exotic Firearms Proficiency or Exotic Melee Weapon Proficiency. Apply each Core feat’s own requirements and specialization rules. This uses one bonus feat award. *d20 Apocalypse*, PDF p. 63 and *D20 Modern Core Rulebook*, PDF pp. 83–84. |
 | APOCALYPSE-13 | Does Mutation Damage Boost share uses between mutations? | **Resolved.** Each chosen mutation gets its own daily allowance of 1 + positive Constitution modifier. Declare before rolling the attack. A miss spends the use and a hit adds 1d6. *Apocalypse*, p. 59. |
 | APOCALYPSE-14 | How does an improvised shield interact with armor and proficiency? | **Resolved.** A held shield adds +1 Defense, or +2 with GM-confirmed proficiency. Stack its Defense and −1 armor penalty with worn armor. The shield hand cannot wield a weapon. *d20 Apocalypse*, PDF p. 27, Table 2-13. |
+| APOCALYPSE-15 | Should the Dirty gun and Disc shooter use the printed semiautomatic rate? | **Resolved.** Table 2-11 prints S for both. Use single-shot in 2277 with one internal load and no Double Tap or suppression. *d20 Apocalypse*, PDF pp. 25–26. |
+| APOCALYPSE-16 | Does Quick Reload shorten the Tire shredder’s special load? | **Resolved.** Loading four crossbow bolts and one CO₂ cartridge always takes a full-round action that provokes. Quick Reload still shortens ordinary internal loads to a move action. A separate cartridge change remains a provoking move action. *d20 Apocalypse*, PDF pp. 25–26 and *Core*, PDF pp. 87, 136. |
 
 ## Past
 

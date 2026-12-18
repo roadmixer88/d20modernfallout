@@ -187,7 +187,8 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
       }
       if (targets.includes('initiative.check')) updated = { ...updated, initiativeCount: result }
       if (updated !== character) {
-        const status = persist(updated)
+        const status = persist(updated.inventory === character.inventory ? updated
+          : { ...updated, carriedWeight: carriedWeight(updated.inventory) })
         if (status !== 'Saved.') setCreationStatus(status)
       }
     }

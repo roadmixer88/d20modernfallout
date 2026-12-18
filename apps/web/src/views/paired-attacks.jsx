@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { startingSpecies } from '../../../../packages/compendium/character-creation.js'
-import { fullAttack, handUse } from '../../../../packages/rules/paired-attacks.js'
+import { fullAttack, handUse, otherEnd } from '../../../../packages/rules/paired-attacks.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { diceFormula } from '../../../../packages/rules/dice.js'
 import { NamedActions } from './attack-options.jsx'
@@ -57,6 +57,7 @@ export function PairedAttacks({ character, profiles, activeArmor, onRoll, contex
   const offItems = items.filter(item => !item.weapon.repeatableNatural)
   const off = !primary.weapon.repeatableNatural && offItems.find(item => item.key === choices.off)
   const result = fullAttack(character, primary, off, activeArmor, size)
+  const secondDie = otherEnd(primary.weapon)
   const pick = (hand, label, selected) => <label>{label}
     <select value={selected?.key ?? ''} onChange={event => change(hand, event.target.value)}>
       {hand === 'off' && <option value="">None</option>}
@@ -79,6 +80,7 @@ export function PairedAttacks({ character, profiles, activeArmor, onRoll, contex
           </select>
         </label>)}
     </div>
+    {secondDie && <p>Brain buster · Choose the same weapon in both hands for {primary.damage} primary and {secondDie} light off-hand damage. Apocalypse p. 25.</p>}
     {result.error ? <p role="status">{result.error}</p> : <>
       <p>Full round. Roll each attack separately, highest bonus first. Roll damage for each hit.</p>
       {result.notices.map(message => <p key={message}>{message}</p>)}

@@ -142,6 +142,10 @@ export function inventoryActions({ character, equipment, catalog, consumables, r
 
   return {
     addInventory, editInventory, removeInventory, linkInventory, toggleEquipment, useConsumable, usePrototype,
+    reloadWeapon: (resolve, id, payload) => {
+      const result = resolve(character, id, payload)
+      return result.error ? { ok: false, message: result.error } : saveInventory(result.inventory, result.changes)
+    },
     addWithdrawal, dismissCondition, saveCustomCondition, handleAddiction, updateTemporaryHp,
     onDamageChange: (conditions, hp) => saveEffect(changeConditions(character, conditions, hp)),
   }
