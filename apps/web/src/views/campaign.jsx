@@ -2,6 +2,7 @@ import React from 'react'
 import { HazardFollowup } from './hazard-followup.jsx'
 import { Survival } from './survival.jsx'
 import { Falls } from './falls.jsx'
+import { ContactHazards } from './contact-hazards.jsx'
 import { Encounter } from './encounter.jsx'
 import { Exposure } from './exposure.jsx'
 import { Radiation } from './radiation.jsx'
@@ -41,6 +42,7 @@ export function Campaign({ character, activeArmor, onRoll, recordRoll, noteDraft
         <li key={name}>{name} · {spoken === false ? 'Reads and writes only' : literate == null ? 'Literacy not recorded' : literate ? 'Reads and writes' : 'Speaks only'}</li>
       )) : <li>None recorded.</li>}</ul>
       <Falls character={character} />
+      <ContactHazards key={'contact-' + character.id} character={character} />
       <Survival character={character} activeArmor={activeArmor} />
       <Exposure key={'exposure-' + character.id} character={character} activeArmor={activeArmor} />
       <Radiation key={'radiation-' + character.id} character={character} activeArmor={activeArmor} onRoll={onRoll} recordRoll={recordRoll} />

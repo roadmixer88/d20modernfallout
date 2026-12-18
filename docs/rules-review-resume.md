@@ -1,13 +1,13 @@
 # Resume the d20 Modern Fallout rules review
 
-Copy the prompt below into a new Codex conversation. Commit `ae1f9d0` contains milestones 67–86. Continue from the branch tip and preserve any uncommitted review work.
+Copy the prompt below into a new Codex conversation. The review paused after milestone 128. Check the current branch and preserve any uncommitted work.
 
 ```text
 Continue development of the d20 Modern Fallout character sheet,
 rules engine and compendium.
 
-Work on the existing branch codex/consolidate-compendium, preserving
-the current working tree. Do not reset to a historical baseline.
+Resume from the latest main on a codex/ branch, preserving the
+current working tree. Do not reset to a historical baseline.
 
 Read AGENTS.md and follow the project's agent workflow. Verify the
 working directory, Git root, branch and current commit before editing.
@@ -44,19 +44,20 @@ Read these files before beginning:
 
 CURRENT VERIFIED BASELINE
 
-Milestones 1–86 are committed through ae1f9d0.
-Check Git status for the review and commit state of later work.
+Milestones 1–128 are complete. The individual passage count measures
+review coverage only. The user has limited time. Prioritize gaps that
+affect 2277 play and avoid repeating checks already supported by evidence.
 
 - 17 guides, 12,500 passages and 258 rulings through FUTURE-102
-- 253 named scenarios
-- 1,281 tests across 197 test files
-- Startup JavaScript 248,959 gzip bytes, budget 252,885
+- 262 named scenarios
+- 1,303 tests across 204 test files
+- Startup JavaScript 249,351 gzip bytes, budget 252,885
 
 The original 566 unverified passages consolidated into 560.
 Those 560 now have 160 partial, 17 GM and 383 reference only decisions.
-The first 836 inherited reviews add 793 partial, 6 GM and 37 reference
-only. All 953 partial passages have scenario links.
-Use reports/inherited-passages.csv for the remaining 11,104.
+The first 955 inherited reviews add 900 partial, 7 GM and 48 reference
+only. All 1,060 partial passages have scenario links.
+Use reports/inherited-passages.csv for the remaining 10,985.
 Regenerate local reports with npm run verify if needed.
 
 RECENTLY COMPLETED WORK
@@ -150,14 +151,28 @@ RECENTLY COMPLETED WORK
     CORE-06 (Core 61, 138–140, 153–156). No inherited Combat
     passages remain. Partial coverage still requires GM input.
 
+105–108. Balance and Climb surfaces, movement, gravity and damage
+    rechecks (Core 50–52, Future 82–83, Future Tech 15–18).
+109–112. Jump tables, reach, speed and nonstacking Run bonus
+    (Core 49, 66–67, 87, CORE-08/14).
+113–117. Swim gear, breath, fatigue and Tumble reactions
+    (Core 75–76, 78, 81, 214).
+118–120. Acid, electricity and acid rain previews
+    (Core 216, Apocalypse 39–55).
+121–124. Listen, Search, foraging and severe weather sharing
+    (Core 68–69, 73, 75, 214, CORE-59).
+125–128. Navigate, covering tracks and clearing foliage
+    (Core 69, Fallout 13–14, Future 9–16, Apocalypse 56–63).
+
 The backlog records evidence, remaining manual work and limits.
 Do not reopen settled decisions without a genuine conflict.
 
-NEXT TASK — MILESTONE 105
+NEXT TASK — MILESTONE 129
 
-Review skills#balance-dexterity and skills#climb-strength. Check
-surface, armor, movement, failure and fall interactions. Then
-continue the inherited skill and health procedures.
+Review skills#research and skills#research-access-modifiers,
+then skills#investigate-intelligence and skills#gather-information-charisma.
+Check facility support, timing, secret rolls and investigation
+in ruins. Continue inherited skill and health procedures.
 
 REMAINING ROADMAP
 
@@ -209,7 +224,7 @@ REGRESSION AND REVIEW REQUIREMENTS
 
 IMPORTANT PERFORMANCE CONSTRAINT
 
-3,926 gzip bytes remain in the existing startup budget.
+3,534 gzip bytes remain in the existing startup budget.
 Address performance proactively through appropriate lazy loading,
 data projection or other maintainable optimizations. Do not silently
 increase the budget or weaken existing checks.
@@ -230,5 +245,5 @@ Do not merge into main, publish or deploy.
 Leave each completed milestone ready for my review and commit
 instruction.
 
-Begin with milestone 105.
+Begin with milestone 129.
 ```

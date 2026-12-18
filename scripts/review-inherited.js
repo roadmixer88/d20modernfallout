@@ -43,7 +43,41 @@ const light = 'health#table-7-9-light-sources/'
 const fall = 'health#smoke-strangulation-falling-and-poison/'
 const vacuum = 'space#vacuum/'
 const pl6 = 'weapons#table-3-8--progress-level-6-explosives-and-splash-weapons/'
+const terrain = 'health#terrain-vertical-movement-and-falls/'
+const scouting = 'skills#travel-scouting-and-ruin-exploration/'
+const passages = (anchor, count, headings) => group(anchor, count).filter((_, i) => !headings.includes(i + 1))
 const checks = [
+  [group('skills#balance-dexterity', 7).concat(group('skills#climb-strength', 13), terrain + 2, terrain + 4),
+    'Confirm route, grip, kit, load and gravity. Resolve actual movement, damage and landing separately (Core 50–52, Future 16, 82–83, Future Tech 15–18).',
+    'vertical', 'vertical', 'vertical-check jump-check fall-check movement-plan'],
+  [passages('skills#jump-distances-and-heights', 30, [2, 10, 20]).concat('skills#jump-strength/1'),
+    'Supply total before speed and Run. Confirm synergy, gravity, available movement and saves (Core 49, 66–67, 87).',
+    'jump-check', 'jump-check', 'jump-check vertical-check fall-check'],
+  [passages('skills#swim', 5, [2]).concat('feats#athletic/1'),
+    'Include known worn gear. Confirm missing weights and hourly failures. Apply conditions separately (Core 75, 81, 214).',
+    'water-check', 'water-check', 'water-check vertical-check exposure-check'],
+  [['skills#tumble/1', 'feats#acrobatic/1'], 'Confirm eligibility, distance, threats and fall adjustment once (Core 76, 78, 136–138).',
+    'passive-skills', 'water-check', 'tumble-check jump-check defensive-turn fall-check'],
+  [[terrain + 1, terrain + 5], 'Check grid and effect rules. GM locates obstacles and resolves reach, forced movement and falling (Core 138, 144, 152–153, 215).',
+    'movement', 'movement', 'grid-range maneuver-check concussion-impact fall-check'],
+  [group('health#table-7-12-acid-damage', 4).concat(group('health#table-7-13-electricity-damage', 4), 'health#acid-rain/1'),
+    'Confirm exposure, cover, save and rolled damage. Apply effects and track duration separately (Core 216, Apocalypse 39–55).',
+    'contact-hazards', 'contact-hazards', 'contact-check'],
+  [passages('skills#listen', 15, [2, 13]).concat(passages('skills#search', 6, [2])),
+    'Confirm barriers and distances. GM rolls secret checks and resolves opposed results and DCs above 25 (Core 68–69, 73).',
+    'detection-check', 'detection-check', 'detection-check senses-check'],
+  [passages('skills#survival', 5, [2]).concat('skills#travel-and-survival/3'),
+    'Supply total, pace and hazard. Apply weather protection and account for supplies separately (Core 75, 214).',
+    'weather', 'field-survival', 'field-survival CORE-59 survival-clock'],
+  [passages('skills#navigate', 6, [2]).concat('skills#travel-and-survival/1', 'skills#travel-and-survival/2',
+    'skills#travel-and-survival/4', scouting + 2),
+    'Confirm route, territory, sensors and recovery with the GM. Track supplies and surprise separately (Core 69, Fallout 13–14, Future 9–16).',
+    'navigate-check', 'navigate-check', 'navigate-check field-survival detection-check senses-check'],
+  [[scouting + 3], 'Confirm light geometry and vision. Track power separately (Core 119–121, 214).',
+    'senses', 'senses', 'senses-check'],
+  [group('skills#trailblazing-foliage-dcs', 4).concat('skills#survival--cover-tracks/1', 'skills#survival--trailblazing/1'),
+    'Choose one Survival task. GM confirms gear, terrain, success covering tracks and travel progress (Apocalypse 56–63).',
+    'trailblazing', 'field-survival', 'trail-check'],
   [group('skills#escape-artist-dexterity', 7), 'Use CORE-06 for ropes. Confirm fit, armor, opposition and actual escape (Core 61, 117–119, 153–155).',
     'grapple', 'escape-check', 'escape-check grapple-check'],
   [['feats#cautious/1'], 'Check training for each skill. Confirm recorded bonuses and exceptions (Core 59–60, 82, Future 13).',
@@ -342,6 +376,11 @@ export const additionalEvidence = Object.fromEntries(checks.flatMap(([ids, , , ,
     timingRows.map(id => [id, 'action-timing action-cost movement-plan opportunity-budget']),
     sceneRows.map(id => [id, 'scene-note initiative-order encounter-level party-xp adventure-reward'])))
 export default [
+  [[terrain + 6], 'GM', 'Keep map positions and temporary terrain effects current as the route changes.', '', ''],
+  [[terrain + 7, scouting + 8, 'skills#jump-distances-and-heights/2', 'skills#jump-distances-and-heights/10',
+    'skills#jump-distances-and-heights/20', 'skills#swim/2', 'skills#listen/2', 'skills#listen/13',
+    'skills#search/2', 'skills#survival/2', 'skills#navigate/2'],
+    'reference only', 'Table titles and navigation to movement, exploration and skill procedures.', '', ''],
   [timingRows, 'partial', 'Check timing, step restrictions and provocation. GM confirms map and special exceptions (Core 138–140).',
     'apps/web/src/views/action-reference.jsx', 'apps/web/src/action-timing.test.jsx'],
   [['combat#combat-modifiers/2', ...group('combat#unarmed-and-ranged-attacks', 2)], 'reference only',

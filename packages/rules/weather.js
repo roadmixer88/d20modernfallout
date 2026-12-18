@@ -8,6 +8,16 @@ export function enduranceCheck(character, check) {
   return bonus.length ? { ...check, modifier: check.modifier + 4, rows: [...check.rows, ...bonus] } : check
 }
 
+// Core PDF p. 75. Count the hero among the people fed.
+export function fieldSurvival(character, task, input, stationary) {
+  const total = Number(input)
+  if (input === '' || !Number.isSafeInteger(total)) return 'Enter a whole Survival total.'
+  if (task === 'Subsist') return total < 10 ? 'No food secured.' : 'People fed including you · ' + (1 + Math.floor((total - 10) / 2))
+  if (task === 'Hazards') return total < 18 ? 'Resolve the hazard with the GM.' : 'Avoid getting lost or the natural hazard.'
+  const { shareBonus, shareCount } = weatherSave(character, { total, movement: stationary ? 'stationary' : 'half' })
+  return shareBonus ? 'Fortitude +' + shareBonus + ' · Additional people protected · ' + shareCount : 'No weather protection.'
+}
+
 // Core PDF pp. 75, 214 and CORE-59. Only the severe weather benefit is shareable.
 export function weatherSave(character, { activeArmor, total, movement, temperature, extremeCold, shared, cold, heavy }) {
   const base = savingThrow(character, 'Fortitude', { activeArmor })

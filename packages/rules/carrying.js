@@ -70,7 +70,23 @@ export function carrying(character, armor) {
     penalty: [0,-3,-6,-6][level], dexCap: [null,3,1,0][level], overloaded: level === 3 }
 }
 
+// Core PDF p. 75 counts worn gear for Swim even when it is exempt from load.
+export function swimLoad(character) {
+  let weight = 0, unknown = 0
+  for (const item of character.inventory ?? []) {
+    if (item.carryStatus === 'stored' || item.quantity === 0) continue
+    const lb = itemWeight(item)
+    if (lb == null || incompleteLoad(item)) unknown++
+    if (lb != null) weight += lb * (item.quantity ?? 1)
+  }
+  return { weight, unknown, penalty: -Math.floor((weight + weight * Number.EPSILON * 8) / 5) }
+}
+
 export function loadSkillPenalty(character, skill, armor) {
+  if (skill.name === 'Swim') {
+    const { penalty, unknown } = swimLoad(character)
+    return penalty ? [[unknown ? 'Swim gear (known weight only)' : 'Swim gear', penalty]] : []
+  }
   if (!penalties.has(skill.name)) return []
   const { penalty } = carrying(character, armor)
   return penalty ? [['Encumbrance', penalty]] : []

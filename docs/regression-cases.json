@@ -344,6 +344,11 @@
     "legacy Berry Mentats competes with Mentats only on applicable Spot checks",
     "repeated active penalties count once per source while crashes remain independent"
   ],
+  "apps/web/src/contact-hazards.test.jsx": [
+    "Contact hazards · every voltage, half damage, insulation and failed saves",
+    "Contact hazards · rain warning, first round and ordinary cover",
+    "Contact hazards · splash and immersion damage per round and untrained rain warning"
+  ],
   "apps/web/src/core-activations.test.js": [
     "Daredevil 8 chooses two scores and becomes fatigued after the rush (Core p. 174)",
     "Exploit Weakness starts only on a successful check and expires with combat (Core p. 28)",
@@ -421,6 +426,10 @@
     "Defensive turn · 4.5 Tumble ranks, melee trades, ranged attack and round reset",
     "Defensive turn · 5 Tumble ranks, melee trades, ranged attack and round reset",
     "Defensive turn · Master Defender stacks in qualifying armor (Future PDF p. 21)"
+  ],
+  "apps/web/src/detection-check.test.jsx": [
+    "Detection review · Search checks within ten feet preserve the open-ended DC",
+    "Detection review · sound, opposed examples and listener adjustments remain separate"
   ],
   "apps/web/src/device-check.test.jsx": [
     "Device review · Cautious checks training separately for each skill",
@@ -567,6 +576,10 @@
     "section links and inter-book references resolve to unique targets",
     "topic guides connect the original variants without publishing them in Fallout only"
   ],
+  "apps/web/src/field-survival.test.jsx": [
+    "Field review · covering tracks and clearing foliage exclude one another",
+    "Field review · subsistence, weather sharing and hazard thresholds"
+  ],
   "apps/web/src/field-treatment.test.jsx": [
     "Field treatment · Restore HP caps at maximum and long-term care replaces normal recovery",
     "Field treatment · stabilize then revive using separate actions without restoring HP"
@@ -699,6 +712,14 @@
     "Jinxed Surgery retains the natural 3 even above DC (Fallout p. 15, Core pp. 75–76)",
     "nearby Jinxed exposure affects hits only while selected and preserves history (Fallout p. 15)"
   ],
+  "apps/web/src/jump-check.test.jsx": [
+    "Jump review · Run competes with occupation +1 and high jumps use hero size",
+    "Jump review · Run competes with occupation +2 and high jumps use hero size",
+    "Jump review · high jump table and standing reach by size",
+    "Jump review · negative recorded modifier still allows Run",
+    "Jump review · running start, Run competence, speed, catching an edge and landing",
+    "Jump review · untrained landing, hop movement and effective fall"
+  ],
   "apps/web/src/knockout-blow.test.jsx": [
     "Knockout Blow · AP changes a miss to an automatic nonlethal critical against a helpless target (Core p. 148)",
     "Knockout Blow · Investigator waiver, natural dice, Jinx and critical flat modifiers",
@@ -810,6 +831,10 @@
     "mutation damage at large size",
     "mutation damage at medium size",
     "mutation damage at small size"
+  ],
+  "apps/web/src/navigate-check.test.jsx": [
+    "Navigate review · course exceptions, sensors, position and branches",
+    "Navigate review · duration, recovery and Tribal home territory"
   ],
   "apps/web/src/nonlethal.test.jsx": [
     "Nonlethal review · Constitution threshold, AP and no HP loss, spend false",
@@ -1541,6 +1566,11 @@
   "apps/web/src/vehicle-scale.test.jsx": [
     "Vehicle scale · preview attack distances on foot and between vehicles without changing speed"
   ],
+  "apps/web/src/vertical.test.jsx": [
+    "Vertical review · Balance surfaces, armor, acceleration and falls",
+    "Vertical review · Climb cumulative DC, catch, damage, line and zero gravity",
+    "Vertical review · disabled climbers cannot take a full round but can recheck after damage"
+  ],
   "apps/web/src/views/campaign.test.jsx": [
     "shows allegiances, literacy status and editable notes"
   ],
@@ -1644,6 +1674,12 @@
     "quick checks show four ranked defaults or the first four available favorites in saved order",
     "quick search stays in place for repeated rolls and restores favorites when cleared",
     "uses temporary scores and manual modifiers while honoring untrained restrictions"
+  ],
+  "apps/web/src/water-check.test.jsx": [
+    "Water review · Tumble thresholds, training and defensive bonuses",
+    "Water review · count strenuous actions before the first escalating Constitution check",
+    "Water review · once per round, underwater threshold and hourly failure progression",
+    "Water review · worn weight, stored gear and Athletic in the actual Swim modifier"
   ],
   "apps/web/src/wealth-exchange.test.jsx": [
     "Adventure rewards · all twenty levels, combined floor, equal split and one assigned remainder",

@@ -4,6 +4,52 @@ This review covers the 22 decisions initially marked unverified in the [decision
 
 The items below track regression cases and steps players handle at the table. A passing suite only covers the behavior it asserts. The class baseline records catalog values at `490a0a5` and requires independent comparison with the cited tables before any update.
 
+## Goals and remaining work
+
+The goal is a dependable character sheet and compendium for the 2277 campaign. A player should be able to find the applicable rule, see how the sheet calculated a result, and know which inputs or consequences still belong to the table. A maintainer should be able to trace that behavior to a source, a campaign ruling where relevant and a test that would catch a regression.
+
+For each group of rules, check the source and campaign applicability, inspect existing behavior, fix demonstrated gaps and test the player workflow. Record the passage decision and its limits. Preserve manual and GM decisions where appropriate. Keep saves local, the API read-only and startup within budget.
+
+### Where the review stands through milestone 128
+
+Of 12,500 passages, 1,515 have individual decisions (12.1%). These include 1,060 partial passages with scenario links, 24 GM decisions and 431 reference entries. The [remaining inventory](../reports/inherited-passages.csv) has 10,985 passages whose labels come from broader coverage. Those labels currently indicate 3,458 partial, 3,787 manual, 2,449 GM and 1,291 reference only. Individual review can change them. A single test may support many rows, while one paragraph may need several tests. See the [live matrix](rules-coverage.md) for updated counts.
+
+### Proposed milestones after 128
+
+Milestone 129 is the current handoff. The split below is a planning estimate. Reassess the numbering after the first investigation and ruins pass. The estimates describe review and testing, with implementation where the evidence shows a gap.
+
+| Milestones | Work | What to verify |
+| --- | --- | --- |
+| 129–131 | Research, Investigate and Gather Information | Compare access and facility modifiers, distinguish staff and hero checks, check time, retries, costs and secret results. |
+| 132–135 | Investigation and infiltration | Follow a lead through opposed detection, disguise, documents and alarms. Record what the GM decides and what players can see. |
+| 136–139 | Ruin condition and safe movement | Respect established sites. Check condition modifiers, table boundaries, movement triggers, Survival and mishaps on unkeyed sites. |
+| 140–144 | Scavenging and recovered stock | Check area, time, previous searches and finds. Verify quantity and inventory changes happen once across character switches and reloads. |
+| 145–148 | Health and recovery | Check stabilization, recovery, treatment, medicine use and persistent conditions across turns and saves. |
+| 149–152 | Advancement and character updates | Check multiclass totals, attacks, skill ranks, talent grants and action points before and after saving. Reconcile earlier open checks with newer tests. |
+
+### Remaining work by area
+
+Counts include the proposed milestones above. The order prioritizes common player workflows. For optional material, establish campaign applicability before scheduling automation.
+
+| Area | Passages awaiting individual review | Next actions |
+| --- | ---: | --- |
+| Skills, health and advancement | 951 | Finish the proposed pass, then cover training, languages, social checks, crafting, conditions, chems and recovery. |
+| Characters, classes, feats and mutations | 3,142 | Compare prerequisites and level tables with the source books. Test grants, stacking, activation, expiry, exchanges and legacy saves. |
+| Equipment, weapons, armor and trade | 2,135 | Check individual profiles, access, prices, fit, ammunition, consumables, stock and resource accounting. |
+| Vehicles and machines | 1,872 | Check crew actions, chases, damage, repairs, robots, implants and power use. |
+| Campaign | 118 | Verify 2277 availability, faction permissions, companions, technology limits and rule precedence across all areas. |
+| Space and magic | 2,767 | Separate material relevant to the campaign from optional systems, GM procedures and reference tables. Test applicable exceptions. |
+| Combat | 0 | Keep testing interactions with new features, especially special attacks, reactions, resource spending and turn changes. |
+
+**Sizing the work.** The last three passes reviewed 156, 90 and 119 passages. At that pace, an exhaustive review would take roughly 70–122 more comparable passes, averaging about 90. The estimate describes review volume only. Table-heavy areas can move faster than rules involving several characters or saved state. Re-estimate after milestone 152 using observed throughput and the mix of work remaining.
+
+### Verification and publication follow-up
+
+- Reconcile the priority tables at the end of this file with the current tests. Keep confirmed behavior, outstanding checks and permanent player responsibilities distinct.
+- Exercise special attacks, action points, inventory, effect expiry, character switching and reload. Keep needle rifle area and paired nanoround damage with the GM pending clarification.
+- Verify old saves, interrupted saves, recovery, keyboard navigation and touch use. Record human feedback separately from simulated playtesting.
+- Refresh the [publication review](rules-publication-review.md), which covers milestone 33. Check campaign access, regressions, read-only API behavior and startup performance. Before release, rehearse backup recovery and rollback and check the deployed origin with a test profile.
+
 ## Review of the 566 passages from 0e5875b
 
 The [matrix](rules-coverage.md#individual-passage-reviews) counts current passages. See the [filtered CSV](../reports/reviewed-passages.csv) for exact text, classification, reasons and related tests. Each entry is keyed by the guide, heading and ordinal. The verification script checks the passage text against the saved digest.
@@ -362,7 +408,33 @@ This pass adds 156 individual reviews. Across both cohorts **1,306 reviewed** in
 
 The pass adds 87 partial and three reference decisions. Across both cohorts **1,396 reviewed** include 953 partial, 23 GM and 420 reference only. **11,104 inherited** remain, with none in the Combat guide. Simulated Edge checks at 360, 768 and 1,280 pixels showed no horizontal overflow in expanded Combat and Skills panels. They checked size, a DC 23 survival save, facility totals and reset, a 20-foot chase range, rope DC 22 from a binder check of 12 and lock DC 50. Human playtesting remains open.
 
-**Next pass · milestone 105.** Review skills#balance-dexterity and skills#climb-strength with armor, surface conditions, speed and fall outcomes. Then continue inherited skill checks and health procedures.
+### Milestones 105–108 · Balance, Climb and terrain
+
+**vertical-check** applies surface DCs, cumulative bracing and footing adjustments, armor, pace, damage rechecks and catch DCs. Use the GM’s route and load limits. A disabled climber can recheck after damage but cannot spend a full round climbing. Confirm gravity, clearance and actual position on the map. Use Campaign to resolve falls. Superlube uses DC 15 and crawling grants +5. Climb remains unavailable in zero gravity (Core PDF pp. 50–52, 142–144, Future pp. 16, 82–83, Future Tech pp. 15–18, FUTURE-07/55).
+
+### Milestones 109–112 · Jump
+
+**jump-check** uses the specific long jump table. A 30-foot jump needs DC 35 with a straight 20-foot start or DC 70 without one. Run applies to long jumps either way and competes with other competence bonuses. Enter the check before speed and Run, confirm size and apply any gravity changes once. The preview uses full 10-foot speed intervals. The GM confirms synergy, movement remaining, edge catches, reach outside the table and landing consequences (Core PDF pp. 49, 66–67, 87, Future pp. 82–83, CORE-08/14).
+
+### Milestones 113–117 · Swim and Tumble
+
+**water-check** applies −1 per complete 5 lb of known gear to Swim rolls, including worn items and excluding stored items. Resolve missing weights separately. The normal-gravity preview checks pace, submersion, breath cost and hourly fatigue. Supply the number of strenuous actions during breath holding and subsequent successful Constitution checks. **tumble-check** distinguishes a reaction during a fall from movement past opponents. Acrobatic needs one Tumble rank even if Jack of All Trades allows the attempt. Apply the fall reduction only once (Core PDF pp. 75–76, 78, 81, 136–138, 214, Future p. 13).
+
+### Milestones 118–120 · Contact hazards
+
+**contact-check** previews acid splash and immersion by round, electrical saves with insulation and acid rain warning time for heroes with at least five Survival ranks. The GM confirms exposure, cover and saves. Track elapsed time, fumes and HP separately (Core PDF p. 216 and Apocalypse pp. 39–55).
+
+### Milestones 121–124 · Detection and field Survival
+
+**detection-check** separates fixed Listen DCs from typical opposed results, applies barriers and listener penalties and checks Search distance. Preserve GM control over rolls and DCs of 25 or higher. **field-survival** shows people fed, additional people protected and natural hazard results. Carry the higher applicable Survival bonus to Weather exposure and record supplies manually (Core PDF pp. 68–69, 73, 75, 214, CORE-59).
+
+### Milestones 125–128 · Navigation and trail work
+
+**navigate-check** covers trip length, recovery, branch and position checks, Tribal home territory and starship course requirements. The home benefit prevents getting lost. Ordinary delays can still apply. **trail-check** keeps covering tracks and clearing foliage mutually exclusive. The GM confirms the check for each mile or round, equipment and movement. Expedition Explorer journey time remains separate (Core PDF p. 69, Fallout pp. 13–14, Future pp. 9–16, Apocalypse pp. 56–63 and Past p. 35).
+
+This pass adds 107 partial, one GM and 11 reference decisions. Across both cohorts **1,515 reviewed** include 1,060 partial, 24 GM and 431 reference only. **10,985 inherited** remain. Temporary previews leave HP, supplies and campaign time to the table. Simulated Edge checks at 360, 768 and 1,280 pixels found no horizontal overflow with the new panels expanded. They confirmed DC 70 and 35 for the same 30-foot jump, high reach and drop results, hourly fatigue, navigation recovery and 7 damage from a rolled 15 on a successful electrical save, falling to zero with insulation. Human playtesting remains open.
+
+**Next pass · milestone 129.** Review skills#research, skills#research-access-modifiers, skills#investigate-intelligence and skills#gather-information-charisma. Test access prerequisites, elapsed time, facility personnel and the GM’s secret results. Continue through investigation and ruin exploration.
 
 ### Regression coverage for partial passages
 

@@ -4,6 +4,12 @@ import { SkillModifiers } from './skill-modifiers.jsx'
 import { VehicleSpeed } from './vehicle-speed.jsx'
 import { Trailblazing } from './trailblazing.jsx'
 import { ResourceAccess } from './resource-access.jsx'
+import { SwimCheck, TumbleCheck } from './water-check.jsx'
+import { DetectionCheck } from './detection-check.jsx'
+import { NavigateCheck } from './navigate-check.jsx'
+import { FieldSurvival } from './field-survival.jsx'
+import { Vertical } from './vertical.jsx'
+import { JumpCheck } from './jump-check.jsx'
 import { EscapeCheck } from './escape-check.jsx'
 import { DeviceCheck } from './device-check.jsx'
 import { Barter } from './barter.jsx'
@@ -60,11 +66,22 @@ export function Skills({ roster, latestRoll, resolveRoll, recordRoll, onSaveWork
         onFilter('all')
       }}>Clear search and filter</button>}
       <p>Advancement rank caps · Class {classCap} / Cross-class {crossClass}</p>
+      <span className="sr-only" role="status">
+        {matches.length} skill{matches.length === 1 ? '' : 's'} found.
+        {abilityChecks.length > 0 && ` ${abilityChecks.length} untrained ability checks found.`}
+      </span>
       <div className="skill-list">
         {matches.map(row => <SkillRow key={row.skill.id} {...row} onRoll={onRoll}
           removalFocus={filter === 'favorites' ? searchInput : null}
           onToggleFavorite={onToggleFavorite}>
           {row.skill.id === 'core.skill.disable-device' && <DeviceCheck key={character.id} skill={row.skill} totals={row.totals} />}
+          {['Balance', 'Climb'].includes(row.skill.name) && <Vertical key={character.id} {...row} character={character} activeArmor={activeArmor} />}
+          {['Listen', 'Search'].includes(row.skill.name) && <DetectionCheck key={character.id} {...row} character={character} />}
+          {row.skill.name === 'Navigate' && <NavigateCheck key={character.id} {...row} character={character} />}
+          {row.skill.name === 'Survival' && <FieldSurvival key={character.id} character={character} activeArmor={activeArmor} />}
+          {row.skill.name === 'Swim' && <SwimCheck key={character.id} character={character} activeArmor={activeArmor} />}
+          {row.skill.name === 'Tumble' && <TumbleCheck key={character.id} character={character} />}
+          {row.skill.name === 'Jump' && <JumpCheck key={character.id} {...row} character={character} activeArmor={activeArmor} />}
           {row.skill.name === 'Escape Artist' && <EscapeCheck key={character.id} />}
           {row.skill.name === 'Barter' && <Barter key={character.id} />}
           {onSaveSkillModifiers && <SkillModifiers skill={row.skill} entries={row.totals.entries}
@@ -79,10 +96,6 @@ export function Skills({ roster, latestRoll, resolveRoll, recordRoll, onSaveWork
         <CyberSurgery {...{ character, onSaveWork, onRoll, activeArmor }} />
       </React.Fragment>}
       <AbilityChecks abilityChecks={abilityChecks} character={character} activeArmor={activeArmor} onRoll={onRoll} />
-      <span className="sr-only" role="status">
-        {matches.length} skill{matches.length === 1 ? '' : 's'} found.
-        {abilityChecks.length > 0 && ` ${abilityChecks.length} untrained ability checks found.`}
-      </span>
       <ResourceAccess key={'facility-' + character.id} character={character} />
     </section>
   )

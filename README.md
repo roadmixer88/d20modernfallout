@@ -40,6 +40,10 @@ Open **Encounter level and XP** to add independent obstacles faced together. Sel
 
 In **Overview → Weather exposure**, supply prior checks and confirm clothing modifiers. For **Skills → Disable Device**, use Intelligence unless the GM approves Dexterity for manual precision. Give the modifier to the GM for a secret check. Rolls made on the sheet appear in history. Expand **Task DC, tools and time** for a private preview without rolling. Use **Escape Artist → Restraints and escape time** for the approved rope DC and **Facility access** to choose between your own check and a staff roll.
 
+Expand **Balance**, **Climb**, **Jump**, **Swim** or **Tumble** under **Skills** to check movement and falls. For Jump, enter the check total before speed and Run. Swim rolls already include known gear at −1 per 5 lb, including worn armor. Check missing weights before using the result. Use **Campaign & notes** for falls, acid, electricity and acid rain.
+
+In **Skills**, use **Listen** and **Search** to give the GM a modifier without rolling. Use **Navigate** for travel and recovery, then **Survival** for food, weather, covering tracks or clearing foliage. Record actual time, supplies and damage separately.
+
 In **Combat**, enter attack and Defense totals before size in **Creature size modifiers**. The preview leaves the recorded sheet unchanged. In **Attack options**, confirm invisibility and whether the targeted part is at least 10 feet from the nearest ally when firing into melee. Clear these choices when circumstances change. Selecting an onboard speed opens a vehicle scale guide. Copy the displayed range into the attack distance field.
 
 ## Purchases and requisitions
