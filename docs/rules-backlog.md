@@ -290,7 +290,35 @@ This pass adds 170 reviews. Across both cohorts **1,037 reviewed** include 620 p
 
 During verification, OneDrive reported regular synced files as links in directory listings. The static host now checks individual file metadata without following symbolic links. The single-node suite simulates those listings and excludes directories with page names. The API remains read-only.
 
-**Next pass · milestone 53.** Start with combat#readied-actions-interruptions-and-defensive-turns/1–7. Check delay, expiry, interruption, the Bruiser exception, Tumble and shared round limits. Continue to withdrawal and special maneuvers.
+### Milestones 53–54 · Ready, delay and defensive turns
+
+**turn-timing** exercises declared actions and triggers, expiry, lower counts, interruption order and browser save failures (Core PDF pp. 134–136, 148, Fallout p. 15, FALLOUT-03). A ready survives one round boundary. Confirm the trigger or expire it at the next action. Triggering in the following round replaces the regular turn. The sheet records this without enforcing a complete turn economy. Resolve simultaneous interruptions, delay disputes, and temporary opponents that are no longer present at the table. Round spending stays separate (**action-spending**, **opportunity-budget**, CORE-04).
+
+**defensive-turn** checks the −4 attack penalty, melee-only Combat Expertise, loss of dodge, Master Defender, the five-rank Tumble threshold and Total Defense (Core pp. 76, 82, 136–138, Future p. 21, Fallout p. 91, CORE-58). The fighting defensively choice is temporary. Confirm eligibility and clear it after the round if the round control is unavailable.
+
+### Milestones 55–56 · Movement and reinforcements
+
+**movement-plan** uses armor, carried weight, visibility, Constitution and structured conditions to preview movement, withdrawal and running (Core pp. 81, 87, 122, 134–144, Fallout pp. 15, 46–47, 91, CORE-14, FALLOUT-56). Review caught fatigue permitting running and charging. Both previews now exclude them. Freeform conditions remain manual. The GM confirms the combined Run and heavy load limit, terrain, reinforcement entry, pursuit, morale, surrender and scene transitions.
+
+### Milestones 57–61 · Maneuvers and escape
+
+- **maneuver-check** covers bull rush, overrun, trip, size eligibility and follow distance (Core pp. 85–86, 152–153, Apocalypse pp. 41, 43–44, APOCALYPSE-08).
+- **disarm-check** covers grip, creature and weapon size, worn items and nine object Defense sizes (Core pp. 85, 151, 153). Super Mutants and Deathclaws now start at Large.
+- **grapple-check** separates grabbing and holding, checks all nine size modifiers, multiple opponents, pin escape and a rope DC from the binder’s check (Core pp. 61, 153–155, CORE-06).
+
+Supply the requested totals. Confirm reach, touch attacks, provocation, available space, exceptional creatures, counterattacks and ongoing conditions. Record item transfers and limited uses separately.
+
+### Milestones 62–64 · Objects, damage and campaign exceptions
+
+**object-hit** checks all 11 substances and 23 object profiles, energy adjustment before hardness, and the break DC reduction at half HP (Core p. 151). FALLOUT-22 uses the approved Salvage Cutter exception and normal T45LE hardness (Fallout pp. 62, 67, 70–71 and campaign equipment). Footnote 4 stays unassigned. The preview accepts a hit after saves. The GM resolves repair, access, cover and function. Track actual HP and equipment expenditure separately.
+
+### Milestones 65–66 · Grid and flanking
+
+**grid-range** checks alternating diagonal costs, an obstructed route and charge limits. **flank-check** checks confirmed melee flanking separately from ranged attacks and incoming Defense (Core pp. 138, 144–145). Confirm threat, reach, exceptions and path with the GM. Apply charge modifiers manually.
+
+This pass adds 113 reviews. Across both cohorts **1,150 reviewed** include 718 partial, 23 GM and 409 reference only. **11,350 inherited** remain. Simulated Edge checks at 360, 768 and 1,280 pixels found no horizontal overflow with the new panels open. A readied trigger and initiative survived reload. A 70-point hit left a steel door at 60/120 HP with break DC 33. Human playtesting remains open.
+
+**Next pass · milestone 67.** Review combat#area-effects-traps-and-environmental-hazards/1–7 and combat#blast-radius-and-scatter. Check per-target saves, multiple effects, duration, reload and shared resource accounting. Continue with scene setup, sensors and communication.
 
 ### Regression coverage for partial passages
 

@@ -23,6 +23,9 @@ Copy any changes you want to keep before reloading or closing that tab. Reload t
 ## Combat at the table
 
 - Open **Initiative and surprise** to roll for the current hero. Each hero keeps their count and original modifier until **End combat**. Roll for saved heroes first, then add temporary opponents and mark awareness. Clear temporary participants between encounters. Leaving Combat or changing heroes resets these entries. Set flat-footed Defense separately until the first opportunity to act.
+- After rolling, open **Initiative and surprise → Ready or delay**. Enter the trigger and intended action. Use **Interrupt now** when the GM confirms the trigger, or expire the unused ready at your next action. A lower delayed count stays until combat ends. Marking an interruption changes initiative. Roll the declared action separately.
+- **Movement and withdrawal** previews distances and running checks. For **Grid distance and charge**, count straight and diagonal steps separately. Confirm the route and apply charge modifiers manually. Use **Attack options** for fighting defensively and confirmed flanking.
+- Under **Special attacks**, choose a maneuver or **Objects and barriers**. Enter the requested totals before the listed bonuses. These previews leave inventory, conditions and object HP unchanged.
 - **Turn actions and provocation** shows action costs and the campaign exception for standing from prone. Check threatened squares with the GM. Set the attacker's posture separately from the defender's position.
 - **Cover and concealment** uses the target's Defense before cover and the final attack result. Resolve location, saves and damage separately.
 - In **Nonlethal damage**, enter one hit after reductions. Finish the save and any duration roll before leaving Combat. Track the resulting condition manually. The check leaves HP unchanged.

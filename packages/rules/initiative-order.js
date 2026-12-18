@@ -17,11 +17,21 @@ export function initiativeOrder(entries) {
     // A legacy save can lack the original modifier. Do not treat it as zero.
     const unknown = group.some(row => !Number.isSafeInteger(row.modifier))
     if (!unknown) group.sort((a, b) => b.modifier - a.modifier)
-    return group.map((row, index) => {
+    // Ready overrides the modifier within this count and Bruiser group.
+    // Multiple or circular interruptions need an explicit table decision.
+    const interrupts = group.filter(row => row.before && group.some(other => other.id === row.before))
+    if (interrupts.length > 1) return group.map(row => ({ ...row, tie: 'Confirm interruption order' }))
+    const [first] = interrupts
+    if (first) group.splice(group.indexOf(first), 1)
+    const rows = group.map((row, index) => {
       const tied = [group[index - 1], group[index + 1]].some(other =>
         other && (unknown || other.modifier === row.modifier))
-      return { ...row, tie: tied ? (unknown ? 'Compare original modifiers' : 'Reroll tie') : null }
+      const delay = group.some(other => other.delayed && other.modifier === row.modifier)
+      const tie = unknown ? 'Compare original modifiers' : delay ? 'Compare Dexterity' : 'Reroll tie'
+      return { ...row, tie: tied ? tie : null }
     })
+    if (first) rows.splice(rows.findIndex(row => row.id === first.before), 0, first)
+    return rows
   })
   return { surprise, pending, turns }
 }

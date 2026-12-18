@@ -1,6 +1,6 @@
 # Resume the d20 Modern Fallout rules review
 
-Copy the prompt below into a new Codex conversation. Commit `0f2c394` contains milestones 34–43. Continue from the branch tip and preserve any uncommitted review work.
+Copy the prompt below into a new Codex conversation. Commit `17ada34` contains milestones 44–52. Continue from the branch tip and preserve any uncommitted review work.
 
 ```text
 Continue development of the d20 Modern Fallout character sheet,
@@ -44,19 +44,19 @@ Read these files before beginning:
 
 CURRENT VERIFIED BASELINE
 
-Milestones 1–43 are committed through 0f2c394.
+Milestones 1–52 are committed through 17ada34.
 Check Git status for the review and commit state of later work.
 
 - 17 guides, 12,500 passages and 258 rulings through FUTURE-102
-- 221 named scenarios
-- 1,206 tests across 170 test files
-- Startup JavaScript 245,984 gzip bytes, budget 252,885
+- 230 named scenarios
+- 1,226 tests across 177 test files
+- Startup JavaScript 247,371 gzip bytes, budget 252,885
 
 The original 566 unverified passages consolidated into 560.
 Those 560 now have 160 partial, 17 GM and 383 reference only decisions.
-The first 477 inherited reviews add 460 partial and seventeen reference
-only. All 620 partial passages have scenario links.
-Use reports/inherited-passages.csv for the remaining 11,463.
+The first 590 inherited reviews add 558 partial, 6 GM and 26 reference
+only. All 718 partial passages have scenario links.
+Use reports/inherited-passages.csv for the remaining 11,350.
 Regenerate local reports with npm run verify if needed.
 
 RECENTLY COMPLETED WORK
@@ -120,15 +120,24 @@ RECENTLY COMPLETED WORK
     and nonlethal hits (Core 135–142). Apply the CORE-20 exception.
     Finish nonlethal saves before leaving Combat. Track rounds manually.
 
+53–54. Ready, delay and interruption timing, Tumble and defensive
+    turns (Core 76, 134–138, 148). Confirm timing and expiry manually.
+55–56. Speed, running, fatigue, withdrawal and reinforcement entry.
+57–61. Bull rush, overrun, trip, disarm, grapple and rope escape
+    previews (Core 61, 151–155). GM confirms movement and targets.
+62–64. Objects, material HP, break DC and FALLOUT-22 exceptions.
+65–66. Diagonal costs, charge limits and confirmed melee flanking.
+    The GM checks reach, path and sight (Core 138, 144–145).
+
 The backlog records evidence, remaining manual work and limits.
 Do not reopen settled decisions without a genuine conflict.
 
-NEXT TASK — MILESTONE 53
+NEXT TASK — MILESTONE 67
 
-Review combat#readied-actions-interruptions-and-defensive-turns/1–7.
-Check ready triggers and expiry, delay, Bruiser order, opportunity
-attacks, Tumble and shared AP limits. Continue with withdrawal,
-reinforcements and special maneuvers. Preserve manual GM timing.
+Review combat#area-effects-traps-and-environmental-hazards/1–7 and
+combat#blast-radius-and-scatter. Check targets, multiple effects,
+saves, duration, resource use, hero switches and reload. Continue
+with encounter setup, visibility, special senses and communication.
 
 REMAINING ROADMAP
 
@@ -180,7 +189,7 @@ REGRESSION AND REVIEW REQUIREMENTS
 
 IMPORTANT PERFORMANCE CONSTRAINT
 
-6,901 gzip bytes remain in the existing startup budget.
+5,514 gzip bytes remain in the existing startup budget.
 Address performance proactively through appropriate lazy loading,
 data projection or other maintainable optimizations. Do not silently
 increase the budget or weaken existing checks.
@@ -201,5 +210,5 @@ Do not merge into main, publish or deploy.
 Leave each completed milestone ready for my review and commit
 instruction.
 
-Begin with milestone 53.
+Begin with milestone 67.
 ```

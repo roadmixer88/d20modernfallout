@@ -54,6 +54,7 @@ export function adjacentTarget(choices) {
 export function meleePosition(choices = {}) {
   const rows = []
   if (choices.prone) rows.push(['Attacking prone', -4])
+  if (choices.flanking) rows.push(['Flanking', 2])
   if (choices.higherGround) rows.push(['Higher ground', 1])
   return rows
 }

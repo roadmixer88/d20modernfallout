@@ -1,0 +1,41 @@
+// Core PDF p. 151. Hardness, HP per inch for substances.
+export const substances = [
+  ['Paper', 0, 2],
+  ['Rope', 0, 2],
+  ['Plastic, soft', 0, 3],
+  ['Glass', 1, 1],
+  ['Ceramic', 1, 2],
+  ['Ice', 0, 3],
+  ['Plastic, hard', 2, 5],
+  ['Wood', 5, 10],
+  ['Aluminum', 6, 10],
+  ['Concrete', 8, 15],
+  ['Steel', 10, 30],
+]
+
+// Hardness, HP and break DC. Manufactured values are minimums.
+export const objects = [
+  ['Lock: Cheap', 0, 1, 10],
+  ['Lock: Average', 3, 5, 15],
+  ['Lock: High quality', 5, 10, 20],
+  ['Lock: High security', 10, 120, 35],
+  ['Lock: Ultrahigh security', 20, 150, 40],
+  ['Manufactured: Fine', 0, 1, 10],
+  ['Manufactured: Diminutive', 0, 1, 10],
+  ['Manufactured: Tiny', 1, 2, 10],
+  ['Manufactured: Small', 3, 3, 12],
+  ['Manufactured: Medium-size', 5, 5, 15],
+  ['Manufactured: Large', 5, 10, 15],
+  ['Manufactured: Huge', 8, 10, 20],
+  ['Manufactured: Gargantuan', 8, 20, 30],
+  ['Manufactured: Colossal', 10, 30, 50],
+  ['Firearm, Medium-size', 5, 7, 17],
+  ['Rope', 0, 2, 23],
+  ['Simple wooden door', 5, 10, 13],
+  ['Strong wooden door', 5, 20, 23],
+  ['Steel door', 10, 120, 35],
+  ['Cinderblock wall', 8, 90, 35],
+  ['Chain', 10, 5, 26],
+  ['Handcuffs', 10, 10, 30],
+  ['Metal bars', 10, 15, 30],
+]

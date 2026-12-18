@@ -385,6 +385,15 @@
     "posture and Unbalance Opponent keep enemy and player math separate (Core pp. 89–90, 145, Fallout p. 46)",
     "saved mutations and drawbacks affect Overview without rewriting recorded values"
   ],
+  "apps/web/src/defensive-turn.test.jsx": [
+    "Defensive turn · 4.5 Tumble ranks, melee trades, ranged attack and round reset",
+    "Defensive turn · 5 Tumble ranks, melee trades, ranged attack and round reset",
+    "Defensive turn · Master Defender stacks in qualifying armor (Future PDF p. 21)"
+  ],
+  "apps/web/src/disarm.test.jsx": [
+    "Disarm review · Improved Disarm and every object size against a held ranged weapon",
+    "Disarm review · opposed size differences and grip, counter-disarm and worn items"
+  ],
   "apps/web/src/evolutionary.test.js": [
     "490a-H2 Re-Evolution cannot leave Acidic Saliva without a natural bite",
     "490a-H2 Re-Evolution cannot leave Venomous Bite without a natural bite",
@@ -557,6 +566,10 @@
     "FUTURE-95 Soldier powered armor award checks both prerequisites with [\"medium\"]",
     "FUTURE-95 Soldier powered armor award checks both prerequisites with []"
   ],
+  "apps/web/src/grapple.test.jsx": [
+    "Grapple review · pin escape, highest opponent and rope DC (CORE-06)",
+    "Grapple review · size replaces attack size and the two-category restriction applies to hold only"
+  ],
   "apps/web/src/gravity-snare.test.jsx": [
     "Gravity snare · miss skips the save and success cannot be rerolled (Future pp. 73–74)",
     "Gravity snare · verify an unknown hit in Quick Attacks and record one duration in Combat (Future pp. 73–74)"
@@ -598,6 +611,13 @@
     "Initiative review · Bruisers last, modifier ties, legacy and late arrivals",
     "Initiative review · preserve the original modifier through reload and clear it at combat end",
     "Initiative review · surprise only with mixed awareness and temporary opponents"
+  ],
+  "apps/web/src/initiative-timing.test.jsx": [
+    "Timing review · delay rejects higher counts and survives reload",
+    "Timing review · expire unused ready at next action, not at round boundary",
+    "Timing review · malformed ready and failed storage during a next-round interrupt",
+    "Timing review · next-round interruption precedes higher modifier and replaces regular turn",
+    "Timing review · same-round interruption keeps AP and opportunity budgets and Bruiser order"
   ],
   "apps/web/src/injury-recovery.test.jsx": [
     "Buffout withdrawal expiry preserves death at -7 starting HP (Core p. 142, Fallout p. 52)",
@@ -658,6 +678,11 @@
     "490a-H6 storing a stack removes its weight and survives reload",
     "490a-H6 worn clothing loses the exemption when renamed as armor"
   ],
+  "apps/web/src/maneuvers.test.jsx": [
+    "Maneuvers · bull rush size limits, charge, follow cap and stable defense",
+    "Maneuvers · fatigue prevents the charging bonus",
+    "Maneuvers · overrun approach, avoidance, blocking and trip outcomes"
+  ],
   "apps/web/src/market.test.jsx": [
     "Market preview · Gear compares custom, market and robot design costs without spending Wealth",
     "Market preview · mastercraft and individual PL prices stay separate from permission"
@@ -679,6 +704,11 @@
     "Surgery feat true, carried kit false, external kit true (Core pp. 75–76)",
     "Surgery feat true, carried kit true, external kit false (Core pp. 75–76)",
     "Surgery rolls time and patient-level healing, caps fatigue and enforces independent patient clocks (Core pp. 75–76, 182)"
+  ],
+  "apps/web/src/movement.test.jsx": [
+    "Movement review · Run, Blind-Fight, armor and encumbrance limits",
+    "Movement review · fatigue, exhaustion and disabled actions limit running (Core 141–143)",
+    "Movement review · withdrawal, visibility, endurance and arrivals in Combat"
   ],
   "apps/web/src/mutate.test.js": [
     "490a-H1 Mutate blocks lost Chain proficiency even with GM confirmation (legacy false)",
@@ -725,6 +755,10 @@
     "invalid entries and duplicate IDs do not break valid notes",
     "roster members keep independent notebooks",
     "sample saves preserve old notes until replaced and respect an empty notebook"
+  ],
+  "apps/web/src/object-damage.test.jsx": [
+    "Object review · every material and object matches Core PDF 151",
+    "Object review · hardness after energy adjustment, half HP break DC and campaign equipment"
   ],
   "apps/web/src/occupation-languages.test.jsx": [
     "Occupation language choices follow the active occupation and reject native or paid duplicates",

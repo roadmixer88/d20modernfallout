@@ -26,7 +26,49 @@ const modifiers = 'combat#attack-rolls-defense-cover-and-concealment/'
 const position = 'combat#position-range-and-movement/'
 const damage = 'combat#damage-critical-hits-and-follow-up-attacks/'
 const turn = 'combat#choose-actions-for-your-turn/'
+const ready = 'combat#readied-actions-interruptions-and-defensive-turns/'
+const moves = 'combat#defense-movement-and-full-round-actions/'
+const retreat = 'combat#withdrawal-pursuit-surrender-and-reinforcements/'
+const special = 'combat#grappling-disarming-and-other-special-maneuvers/'
+const trip = 'combat#overrun-trip-and-disarm/'
+const barriers = 'combat#barriers-destructible-objects-and-equipment-objectives/'
+const grid = 'combat#using-a-grid/'
 const checks = [
+  [[moves + 6, grid + 2, grid + 7, 'combat#moving-on-the-grid/1'],
+    'Count straight and alternating diagonal steps. Confirm direct route, reach and actions, then apply charge modifiers manually (Core 138, 144).',
+    'movement', 'movement', 'grid-range'],
+  [['combat#flanking/1'], 'Confirm threatening allies, position, size and exceptions. Only melee gains the bonus (Core 144–145).',
+    'attack-options', 'position-review', 'flank-check opening-defense'],
+  [[ready + 1, ready + 2, ready + 3, ready + 6, 'combat#special-initiative-actions-delay/1', 'combat#special-initiative-actions-ready/1'],
+    'Confirm triggers, disputed order, provocation and expiry at the table. Preserve round spending and Bruiser priority (Core 134–136, 148, Fallout 15).',
+    'initiative-timing', 'initiative-timing', 'turn-timing initiative-order action-spending opportunity-budget'],
+  [[ready + 4, ready + 5, moves + 1, moves + 2, moves + 7],
+    'Apply defensive attack and Tumble modifiers. Confirm action availability, movement and target sequence (Core 76, 82, 136–138, Fallout 91).',
+    'defense', 'defensive-turn', 'defensive-turn CORE-58 paired-table pair-continuity'],
+  [[moves + 3, retreat + 1, 'combat#withdraw/1', 'combat#run/1', 'combat#tactical-movement-and-passing-through/1'],
+    'Calculate distances and endurance checks. Confirm route, threatened squares, terrain and unusual limits separately (Core 81, 87, 122, 138–144).',
+    'movement', 'movement', 'movement-plan action-cost'],
+  [[moves + 4], 'Standing costs a move and provokes only from prone (Core 136, 138, CORE-20).',
+    'defense', 'defender-review', 'defender-posture action-cost'],
+  [[retreat + 4], 'Confirm trigger and arrival with the GM. Roll when entering and apply Bruiser order (Core 134–135, Fallout 15).',
+    'initiative-order', 'initiative-order', 'movement-plan initiative-order'],
+  [[special + 3, trip + 1, trip + 2, 'combat#bull-rush-and-overrun/1', 'combat#bull-rush-and-overrun/2'],
+    'Check size, approach, supplied checks and push distance. Resolve threat, touch, ties, movement and counter-trips manually (Core 85–86, 152–153).',
+    'maneuvers', 'maneuvers', 'maneuver-check'],
+  [group('combat#table-5-8-size-and-defense-of-objects', 9).concat(special + 4, trip + 3),
+    'Choose object, sizes, grip and attack totals. Resolve provocation, damage and transfers separately (Core 85, 151, 153).',
+    'disarm', 'disarm', 'disarm-check object-hit'],
+  [[special + 5], 'Apply melee Aid Another. Confirm creature-specific profiles and poison separately (Core 149).',
+    'attack-options', 'aid-another', 'melee-aid aid-oath'],
+  [[special + 1, special + 2, special + 6, trip + 4, 'combat#starting-a-grapple/1', 'combat#starting-a-grapple/2',
+    'combat#actions-while-grappling/1', 'combat#actions-while-grappling/2', 'combat#multiple-grapplers-and-vehicle-scale/1',
+    ...group('combat#table-5-11-grapple-modifiers', 9)],
+    'Check hold eligibility, grapple size, opposed totals and escape. Confirm provocation, grab, occupied space, ties and ongoing conditions (Core 61, 153–155).',
+    'grapple', 'grapple', 'grapple-check defender-posture'],
+  [[barriers + 1, barriers + 2, barriers + 4, barriers + 5, 'combat#attacking-objects/1',
+    ...group('combat#table-5-9-substance-hardness-and-hit-points', 11), ...group('combat#table-5-10-object-hardness-and-hit-points', 24)],
+    'Apply profile or material defaults, energy before hardness, campaign exceptions and half-HP break DC. Resolve saving throws, repairs, equipment use and scene effects manually (Core 151, Fallout 62, 67, 70–71, FALLOUT-22).',
+    'object-damage', 'object-damage', 'object-hit disarm-check'],
   [[damage + 1], 'Confirm type, active protection and each damage instance (Fallout 18, 52, Core 177).',
     'damage', 'load', '490a-D1'],
   [[damage + 2], 'Confirm threat and distinguish multiplied dice from extras (Core 131–132, Fallout 15–19).',
@@ -212,6 +254,10 @@ const actionRows = group('combat#table-5-2--actions-in-combat', 56)
 export const additionalEvidence = Object.fromEntries(checks.flatMap(([ids, , , , scenarios]) =>
   ids.map(id => [id, scenarios])).concat(actionRows.map(id => [id, 'action-cost'])))
 export default [
+  [[grid + 1, grid + 3, grid + 4, grid + 5, grid + 6], 'reference only', 'Map scale and miniature conventions for physical play (Core 144).', '', ''],
+  [[ready + 7, retreat + 7, special + 7, barriers + 7], 'reference only', 'Navigation to combat procedures and campaign equipment.', '', ''],
+  [[retreat + 2, retreat + 3, retreat + 5, retreat + 6], 'GM', 'Decide pursuit, morale, surrender terms, reinforcements and scene closure.', '', ''],
+  [[barriers + 3, barriers + 6], 'GM', 'Decide how object damage affects cover, access, function and encounter objectives.', '', ''],
   [actionRows, 'partial', 'Look up cost and provocation, applying CORE-20. GM checks triggers, movement and special exceptions. No action deduction (Core 135–140).',
     'apps/web/src/views/action-reference.jsx', 'apps/web/src/action-reference.test.jsx'],
   [[damage + 7, turn + 7], 'reference only', 'Navigation to combat procedures, action points and examples.', '', ''],

@@ -1,3 +1,4 @@
+import { defensiveDodge } from '../../../../packages/rules/total-defense.js'
 import { VehicleSpeed } from './vehicle-speed.jsx'
 import { remainingRounds } from '../../../../packages/rules/firearms.js'
 import { plasmaTarget } from '../../../../packages/rules/future-shot.js'
@@ -33,7 +34,7 @@ export function AttackOptions({ character, onCombatChange, attacks, species }) {
   const summary = [power && 'Power Attack ' + power, expertise && 'Expertise ' + expertise,
     usesDistance && choices.distance !== '' && choices.distance != null && choices.distance + ' ft',
     longarm && adjacentTarget(choices) && 'Adjacent',
-    choices.prone && 'Attacking prone', choices.higherGround && 'Higher ground',
+    choices.fightingDefensively && 'Fighting defensively', choices.prone && 'Attacking prone', choices.higherGround && 'Higher ground', choices.flanking && 'Flanking',
     choices.intoMelee && 'Into melee', choices.nonlethal && 'Nonlethal', choices.object && (sunder ? 'Sunder' : 'Held object'),
     choices.speed, choices.size && 'Improvised · ' + choices.size, choices.mode].filter(Boolean)
   return <details className="attack-options">
@@ -64,8 +65,12 @@ export function AttackOptions({ character, onCombatChange, attacks, species }) {
       {number('Target Defense (optional)', 'target', choices.target ?? '')}
       <label><input type="checkbox" checked={!!choices.prone}
         onChange={e => set('prone', e.target.checked)} /> Attacking prone (−4 melee, no ranged bonus)</label>
+      <label><input type="checkbox" checked={!!choices.flanking}
+        onChange={e => set('flanking', e.target.checked)} /> Flanking confirmed (+2 melee with a threatening ally directly opposite)</label>
       <label><input type="checkbox" checked={!!choices.higherGround}
         onChange={e => set('higherGround', e.target.checked)} /> Higher ground (+1 melee)</label>
+      <label><input type="checkbox" checked={!!choices.fightingDefensively}
+        onChange={e => set('fightingDefensively', e.target.checked)} /> Fighting defensively (−4 attacks, +{defensiveDodge(character)} dodge this round)</label>
       {plasma && number('Armor included in Defense (plasma-coated only)', 'targetArmor', choices.targetArmor ?? '')}
       <button type="button" onClick={() => onCombatChange({})}>Clear combat choices</button>
     </div>

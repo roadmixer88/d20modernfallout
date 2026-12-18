@@ -21,9 +21,22 @@ export function reconcileCombatState(previous, next) {
   return { ...sheet, conditions: sheet.conditions.filter(row => row.sourceId !== totalDefenseId) }
 }
 
-export function totalDefenseBonus(sheet) {
+function trainedTumble(sheet) {
   const tumble = sheet.skills?.find(skill => skill.id === 'core.skill.tumble' || skill.name === 'Tumble')
-  return tumble?.ranks >= 5 ? 6 : 4
+  return tumble?.ranks >= 5
+}
+
+export function totalDefenseBonus(sheet) {
+  return trainedTumble(sheet) ? 6 : 4
+}
+
+// Core PDF pp. 76, 82, 136–138. Fighting defensively accompanies attacks.
+export function defensiveDodge(sheet) {
+  return trainedTumble(sheet) ? 3 : 2
+}
+
+export function fightingDefensively(sheet) {
+  return sheet.combatChoices?.fightingDefensively && !combatActionBlock(sheet)
 }
 
 // Future PDF p. 21. This stacks separately from the ordinary dodge bonus.

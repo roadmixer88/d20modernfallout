@@ -268,7 +268,20 @@ export function refreshStoredGear(storage, profiles, blocked = {}, versions) {
   }
 }
 
+function restoreInitiativePlan(plan) {
+  if (!plan || typeof plan !== 'object') return
+  const { ready, before, target, delayed, replacesTurn } = plan
+  return {
+    ...(typeof before === 'string' && typeof target === 'string' && { before, target }),
+    ...(delayed === true && { delayed }),
+    ...(replacesTurn === true && { replacesTurn }),
+    ...(ready && ['Attack', 'Move'].includes(ready.action) && typeof ready.trigger === 'string' &&
+      { ready: { action: ready.action, trigger: ready.trigger, nextRound: !!ready.nextRound } }),
+  }
+}
+
 function restoreCreatedCharacter(created) {
+  if (created.initiativePlan) created.initiativePlan = restoreInitiativePlan(created.initiativePlan)
   normalizeOrigin(created)
   for (const key of ['hp', 'actionPoints']) {
     if (typeof created[key] === 'string') created[key] = Number(created[key])
@@ -314,6 +327,7 @@ function loadSample(storage, versions) {
     inventory = saved?.inventory
     if (Number.isSafeInteger(saved?.initiativeCount)) {
       character.initiativeCount = saved.initiativeCount
+      if (saved.initiativePlan) character.initiativePlan = restoreInitiativePlan(saved.initiativePlan)
       if (Number.isSafeInteger(saved.initiativeModifier)) character.initiativeModifier = saved.initiativeModifier
     }
     for (const key of ['workshop', 'salvaged', 'salvageCheck', 'salvageMessage', 'senseMutation']) {
@@ -402,6 +416,7 @@ export function saveCharacter(storage, character, others = [], blocked = {}, ver
       abilityUses: character.abilityUses,
       initiativeCount: character.initiativeCount,
       initiativeModifier: character.initiativeModifier,
+      initiativePlan: character.initiativePlan,
       skillModifiers: character.skillModifiers,
       favoriteSkills: character.favoriteSkills,
       allegiances: character.allegiances,

@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Timing } from './initiative-timing.jsx'
 import { initiativeOrder } from '../../../../packages/rules/initiative-order.js'
 import { initiativeTotal } from '../initiative.js'
 import { RollButton } from '../components/rolls.jsx'
@@ -6,17 +7,18 @@ import { signedModifier } from '../../../../packages/rules/skill-check.js'
 
 const integer = value => value === '' ? null : Number(value)
 
-export function InitiativeOrder({ character, roster = [], activeArmor, onRoll }) {
+export function InitiativeOrder({ save, resolveRoll, character, roster = [], activeArmor, onRoll }) {
   const [choices, setChoices] = useState(new Map())
   const [guests, setGuests] = useState([])
   const heroes = [character, ...roster.filter(row => row.id !== character.id)]
   const entries = heroes.map(hero => ({
-    id: hero.id, name: hero.name, count: hero.initiativeCount, modifier: hero.initiativeModifier,
+    id: hero.id, before: hero.initiativePlan?.before, delayed: hero.initiativePlan?.delayed, name: hero.name, count: hero.initiativeCount, modifier: hero.initiativeModifier,
     bruiser: hero.specialAbilities?.some(trait => (trait.name ?? trait) === 'Bruiser'),
     ...choices.get(hero.id),
   }))
   const { surprise, pending, turns } = initiativeOrder([...entries, ...guests.map((g, guestIndex) => ({ ...g, guestIndex }))])
   const initiative = character.play.find(([label]) => label === 'Initiative')
+  const plan = character.initiativePlan
   const stat = initiative && initiativeTotal(character, initiative, activeArmor)
 
   function add(event) {
@@ -27,13 +29,13 @@ export function InitiativeOrder({ character, roster = [], activeArmor, onRoll })
     const count = integer(fields.get('count'))
     const modifier = integer(fields.get('modifier'))
     if (!name || !Number.isSafeInteger(count) || !Number.isSafeInteger(modifier)) return
-    setGuests([...guests, { name, count, modifier, bruiser: fields.has('bruiser'), unaware: fields.has('unaware') }])
+    setGuests([...guests, { id: crypto.randomUUID(), name, count, modifier, bruiser: fields.has('bruiser'), unaware: fields.has('unaware') }])
     form.reset()
   }
 
   return <details className="initiative-order">
-    <summary><span>Initiative and surprise</span></summary>
-    {stat && <RollButton onRoll={onRoll} label={Number.isSafeInteger(character.initiativeCount) ? 'Initiative again' : 'Initiative'} targets={['initiative.check']}
+    <summary><span>Initiative and surprise{plan?.ready ? ' · Ready pending' : plan?.replacesTurn ? ' · Turn used' : ''}</span></summary>
+    {stat && !plan?.ready && !plan?.replacesTurn && <RollButton onRoll={onRoll} label={Number.isSafeInteger(character.initiativeCount) ? 'Initiative again' : 'Initiative'} targets={['initiative.check']}
       modifier={stat[1]} rows={stat[2]}>{Number.isSafeInteger(character.initiativeCount) ? 'Reroll' : 'Roll'} Initiative for {character.name}</RollButton>}
     <p>Each hero keeps their own roll until End combat. Roll when joining. Mark awareness with the GM.
       Until your first opportunity to act, check Flat-footed in Defense.</p>
@@ -70,7 +72,9 @@ export function InitiativeOrder({ character, roster = [], activeArmor, onRoll })
       <label><input name="unaware" type="checkbox" /> Unaware</label>
       <button type="submit">Add to order</button>
     </form>
-    <small>Higher modifier breaks ties. Resolve rerolls, delays and readied actions at the table.
+    {save && turns.some(row => row.id === character.id) &&
+      <Timing hero={character} turns={turns} save={save} resolveRoll={resolveRoll} />}
+    <small>Higher modifier breaks ties. Resolve rerolls and disputed order at the table.
       A round lasts about six seconds. Effects usually end just before their starting count.
     </small>
   </details>

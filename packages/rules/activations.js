@@ -1,3 +1,4 @@
+import { nextTimingRound } from './initiative-timing.js'
 import { coreActivations } from './core-activations.js'
 import { effectTarget } from './conditions.js'
 import { hasJinx, jinxedFailure } from './jinxed.js'
@@ -331,6 +332,9 @@ export function advanceAbilities(sheet, event, roll) {
   if (periods?.includes('combat')) {
     delete updated.initiativeCount
     delete updated.initiativeModifier
+    delete updated.initiativePlan
+  } else if (type === 'round' && updated.initiativePlan) {
+    updated.initiativePlan = nextTimingRound(updated.initiativePlan)
   }
   if (delayedHit) return settleDelayedHit(updated, delayedHit)
   return { updated }

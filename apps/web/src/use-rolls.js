@@ -189,7 +189,7 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
       if (spec.extraDice && (!spec.extraName || spec.extraName === 'Streetfighting')) {
         updated = { ...updated, abilityUses: { ...updated.abilityUses, 'round:streetfighting': 1 } }
       }
-      if (targets.includes('initiative.check')) updated = { ...updated, initiativeCount: result, initiativeModifier: checkModifier(spec.modifier) }
+      if (targets.includes('initiative.check')) updated = { ...updated, initiativeCount: result, initiativeModifier: checkModifier(spec.modifier), initiativePlan: undefined }
       if (updated !== character) {
         const status = persist(updated.inventory === character.inventory ? updated
           : { ...updated, carriedWeight: carriedWeight(updated.inventory) })

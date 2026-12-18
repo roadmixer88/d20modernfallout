@@ -19,10 +19,12 @@ test('Position review · attacker prone and higher ground adjust melee only acro
   click(root.querySelector('.attack-options summary'))
   click(field(root, 'Attacking prone'))
   click(field(root, 'Higher ground'))
+  click(field(root, 'Flanking confirmed'))
   click(attack())
   const latest = () => root.querySelector('.roll-entry').textContent
   expect(latest()).toMatch(/Attacking prone.4/)
   expect(latest()).toContain('Higher ground+1')
+  expect(latest()).toContain('Flanking+2')
   changeValue(root.querySelector('#section'), 'combat')
   expect(field(root, 'Attacking prone').checked).toBe(true)
   const explosive = root.querySelector('.thrown-explosive')
@@ -30,7 +32,7 @@ test('Position review · attacker prone and higher ground adjust melee only acro
   expect(explosive.textContent).toContain('Cannot throw while prone')
   expect(explosive.querySelector('button').disabled).toBe(true)
   click(root.querySelector('[aria-label="Roll Ranged attack"]'))
-  expect(latest()).not.toMatch(/Attacking prone|Higher ground/)
+  expect(latest()).not.toMatch(/Attacking prone|Higher ground|Flanking/)
 })
 
 test('Position review · defender posture, lost Dexterity and flanking are separate from attacker choices', () => {

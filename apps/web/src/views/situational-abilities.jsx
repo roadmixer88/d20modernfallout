@@ -190,7 +190,7 @@ export function SituationalAbilities({ hasTurn, character, roster, equipment, on
       <small>Starting a new day or week ends active abilities and resets uses for that period.
         {abilities.some(item => item.limit?.period === 'harvest') && ' Unclaimed Bonsai harvests carry over.'}</small>}
     <div className="ability-clock">
-      {(periods.includes('round') || active.some(row => row.duration === 'round')) && <button type="button" onClick={() => act({ type: 'round' })}>Next round</button>}
+      {(character.initiativeCount != null || periods.includes('round') || active.some(row => row.duration === 'round')) && <button type="button" onClick={() => act({ type: 'round' })}>Next round</button>}
       {(character.initiativeCount != null || periods.includes('combat') || active.some(row => row.duration === 'combat')) &&
         <button type="button" onClick={() => act({ type: 'combat' })}>End combat</button>}
       {['day', 'week'].filter(period => periods.includes(period)).map(period =>

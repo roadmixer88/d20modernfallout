@@ -21,7 +21,8 @@ import { featCount, hasMutation, passiveStatRows, withoutPassiveDuplicates } fro
 import { RadiationExposure, ConvertDrain } from './feat-actions.jsx'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { initiativeTotal } from '../initiative.js'
-import { carrying, loadSpeed } from '../../../../packages/rules/carrying.js'
+import { walkingSpeed } from '../../../../packages/rules/movement.js'
+import { carrying } from '../../../../packages/rules/carrying.js'
 
 function SavingThrow({ character, stat, onRoll, activeArmor }) {
   const [name] = stat
@@ -86,22 +87,7 @@ function playTotal(character, stat, activeArmor) {
     ]]
   }
   if (label !== 'Speed') return stat
-  const details = []
-  let speed = Number(/^([0-9]+) ft$/.exec(value)?.[1])
-  if (!Number.isSafeInteger(speed)) return stat
-  const load = carrying(character, activeArmor)
-  const limited = load.overloaded && load.weight > 2 * load.thresholds[2] ? 0 : loadSpeed(speed, load.level)
-  if (Number.isFinite(activeArmor?.speedFeet) && activeArmor.speedFeet < speed) {
-    speed = activeArmor.speedFeet
-    details.push([`Speed in ${activeArmor.name}`, `${speed} ft`])
-  }
-  const effects = conditionRows(character, ['movement.speed'])
-  speed += sumRows(effects)
-  details.push(...effects.map(([source, amount], index) => [source, `${signedModifier(amount)} ft`, index]))
-  if (load.level && speed > limited) {
-    speed = limited
-    details.push([load.overloaded ? 'Overloaded · stagger only' : 'Encumbrance', speed + ' ft'])
-  }
+  const { speed, details } = walkingSpeed(character, activeArmor, value)
   return details.length ? [label, `${Math.max(0, speed)} ft`, [['Base speed', value], ...details]] : stat
 }
 
@@ -239,7 +225,7 @@ export function Overview({ combatChoices, onCombatChange, situationalAbilities, 
           {character.play.map(stat => {
             const current = playTotal(character, stat, activeArmor)
             return <React.Fragment key={stat[0]}>
-              <OverviewRow stat={current} actions={onRoll && stat[0] === 'Initiative' &&
+              <OverviewRow stat={current} actions={onRoll && !character.initiativePlan?.ready && !character.initiativePlan?.replacesTurn && stat[0] === 'Initiative' &&
                 <RollButton onRoll={onRoll} label="Initiative" targets={['initiative.check']} modifier={checkModifier(current[1])} rows={current[2]} />} />
               {stat[0] === 'Defense' && physicalReduction > 0 &&
                 <p className="damage-reduction">Damage reduction · Physical weapons {physicalReduction} · Internal {damageReduction(character, activeArmor, false)}</p>}

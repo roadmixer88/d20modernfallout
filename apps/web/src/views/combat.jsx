@@ -11,6 +11,11 @@ import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { equipmentLoadout } from '../equipment.js'
 import { Cover } from './cover.jsx'
 import { ActionReference } from './action-reference.jsx'
+import { Grapple } from './grapple.jsx'
+import { ObjectDamage } from './object-damage.jsx'
+import { Disarm } from './disarm.jsx'
+import { Maneuvers } from './maneuvers.jsx'
+import { Movement } from './movement.jsx'
 import { InitiativeOrder } from './initiative-order.jsx'
 import { AttackOptions } from './attack-options.jsx'
 import { KnockoutBlow } from './knockout-blow.jsx'
@@ -58,7 +63,7 @@ function ActiveArmor({ activeArmor, profile }) {
 }
 
 export function Combat({ recordRoll, situationalAbilities, character, roster, history, onRoll: sheetRoll, loadCatalog, equipment, onDamageChange,
-  latestRoll, onDelayDamage, onResolveRoll, combatChoices, onCombatChange }) {
+  latestRoll, onSaveTiming, onDelayDamage, onResolveRoll, combatChoices, onCombatChange }) {
   const savedCharacter = character
   const onRoll = combatActionBlock(character) ? undefined : sheetRoll
   const [local, setLocal] = useState({})
@@ -75,14 +80,19 @@ export function Combat({ recordRoll, situationalAbilities, character, roster, hi
     <section className="panel" aria-labelledby="section-heading">
       <h2 id="section-heading" tabIndex={-1}>Combat</h2>
       {situationalAbilities}
-      {sheetRoll && <InitiativeOrder character={character} roster={roster} activeArmor={activeArmor} onRoll={sheetRoll} />}
+      {sheetRoll && <InitiativeOrder save={onSaveTiming} resolveRoll={onResolveRoll} character={savedCharacter} roster={roster} activeArmor={activeArmor} onRoll={sheetRoll} />}
       <ActionReference />
+      <Movement key={'movement-' + character.id} character={character} activeArmor={activeArmor} />
       {recordRoll && <Cover key={'cover-' + character.id} character={character} recordRoll={recordRoll} />}
       {onRoll && <AttackOptions {...{ character, onCombatChange, attacks, species }} />}
       {sheetRoll && <details className="special-attacks" key={character.id}>
         <summary>Special attacks</summary>
         <KnockoutBlow {...{ character, species, activeArmor, profiles, onRoll, onCombatChange, history }} />
         <AidAnother {...{ character, roster, species, activeArmor, onRoll, onCombatChange, history, latestRoll, onResolveRoll }} />
+        <Grapple key={character.id} character={character} species={species} />
+        <ObjectDamage />
+        <Disarm character={character} species={species} />
+        <Maneuvers {...{ character, species }} />
         <ThrownExplosive {...{ character, species, activeArmor, onRoll, onCombatChange, history, latestRoll }} />
       </details>}
       <div className="stats">{character.combat.map(stat => {
