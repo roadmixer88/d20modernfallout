@@ -10,23 +10,38 @@ See the [review backlog](rules-backlog.md), [campaign decisions](rules-adjudicat
 
 | Guide | Passages | partial | manual | GM | reference only | unimplemented | unverified | Scenarios |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| [campaign](/compendium/guide-campaign.html) · Campaign selection and permissions | 182 | 33 | 0 | 69 | 43 | 0 | 37 | 1 |
-| [characters](/compendium/guide-characters.html) · Create, save and reload | 568 | 394 | 56 | 45 | 59 | 0 | 14 | 3 |
-| [advancement](/compendium/guide-advancement.html) · Progression and level review | 152 | 88 | 0 | 64 | 0 | 0 | 0 | 3 |
-| [classes](/compendium/guide-classes.html) · Class entry, awards and activations | 2025 | 1194 | 64 | 18 | 438 | 0 | 311 | 5 |
+| [campaign](/compendium/guide-campaign.html) · Campaign selection and permissions | 182 | 33 | 1 | 80 | 68 | 0 | 0 | 1 |
+| [characters](/compendium/guide-characters.html) · Create, save and reload | 568 | 399 | 61 | 46 | 62 | 0 | 0 | 6 |
+| [advancement](/compendium/guide-advancement.html) · Progression and level review | 152 | 88 | 0 | 64 | 0 | 0 | 0 | 4 |
+| [classes](/compendium/guide-classes.html) · Class entry, awards and activations | 2019 | 1212 | 72 | 22 | 713 | 0 | 0 | 7 |
 | [skills](/compendium/guide-skills.html) · Skill list, quick skills and checks | 775 | 563 | 50 | 162 | 0 | 0 | 0 | 3 |
-| [feats](/compendium/guide-feats.html) · Creation, advancement and feat effects | 564 | 386 | 60 | 21 | 0 | 0 | 97 | 4 |
-| [combat](/compendium/guide-combat.html) · Combat, Overview and round tracking | 332 | 182 | 65 | 80 | 0 | 0 | 5 | 7 |
-| [weapons](/compendium/guide-weapons.html) · Gear, attacks and full attacks | 877 | 412 | 252 | 138 | 0 | 0 | 75 | 4 |
+| [feats](/compendium/guide-feats.html) · Creation, advancement and feat effects | 564 | 411 | 74 | 21 | 58 | 0 | 0 | 8 |
+| [combat](/compendium/guide-combat.html) · Combat, Overview and round tracking | 332 | 184 | 68 | 80 | 0 | 0 | 0 | 7 |
+| [weapons](/compendium/guide-weapons.html) · Gear, attacks and full attacks | 877 | 414 | 288 | 151 | 24 | 0 | 0 | 5 |
 | [equipment](/compendium/guide-equipment.html) · Catalog, inventory and use | 1112 | 73 | 664 | 375 | 0 | 0 | 0 | 1 |
-| [armor](/compendium/guide-armor.html) · Gear, Defense, hazard saves and damage | 219 | 37 | 66 | 65 | 24 | 0 | 27 | 3 |
+| [armor](/compendium/guide-armor.html) · Gear, Defense, hazard saves and damage | 219 | 43 | 76 | 66 | 34 | 0 | 0 | 4 |
 | [trade](/compendium/guide-trade.html) · Barter, Wealth and negotiation | 228 | 22 | 159 | 47 | 0 | 0 | 0 | 0 |
 | [health](/compendium/guide-health.html) · Exposure, conditions, treatment and recovery | 385 | 244 | 51 | 90 | 0 | 0 | 0 | 12 |
-| [mutations](/compendium/guide-mutations.html) · Eligibility, purchases, exchanges and effects | 440 | 255 | 153 | 21 | 11 | 0 | 0 | 5 |
+| [mutations](/compendium/guide-mutations.html) · Eligibility, purchases, exchanges and effects | 440 | 255 | 153 | 21 | 11 | 0 | 0 | 6 |
 | [vehicles](/compendium/guide-vehicles.html) · Onboard actions and chases | 651 | 31 | 526 | 94 | 0 | 0 | 0 | 2 |
 | [machines](/compendium/guide-machines.html) · Implants, robots and mecha | 1223 | 0 | 703 | 346 | 174 | 0 | 0 | 0 |
 | [space](/compendium/guide-space.html) · Starships and encounters | 2231 | 0 | 1154 | 1077 | 0 | 0 | 0 | 0 |
 | [magic](/compendium/guide-magic.html) · Reference in 2277 | 542 | 0 | 0 | 0 | 542 | 0 | 0 | 0 |
+
+## Individual passage reviews
+
+The review started with 566 unclassified passages at `0e5875b`. Four outdated notes were incorporated into existing class descriptions. Three fragments of a Tri-staff table became one row. The [review report](../reports/reviewed-passages.csv) gives each remaining passage, its decision and any related code or tests. These decisions take priority over inherited headings.
+
+| Guide | Reviewed | partial | manual | GM | reference only | unimplemented | unverified |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| armor | 27 | 6 | 10 | 1 | 10 | 0 | 0 |
+| campaign | 37 | 0 | 1 | 11 | 25 | 0 | 0 |
+| characters | 14 | 5 | 5 | 1 | 3 | 0 | 0 |
+| classes | 305 | 18 | 8 | 4 | 275 | 0 | 0 |
+| combat | 5 | 2 | 3 | 0 | 0 | 0 | 0 |
+| feats | 97 | 25 | 14 | 0 | 58 | 0 | 0 |
+| weapons | 75 | 2 | 36 | 13 | 24 | 0 | 0 |
+| Total | 560 | 58 | 77 | 30 | 395 | 0 | 0 |
 
 ## Named regression scenarios
 
@@ -34,6 +49,19 @@ The 490a cases address the audit of commit `490a0a5`. Each row identifies the pa
 
 | Case | Subject and path | Source | Implementation | Regression |
 |---|---|---|---|---|
+| manual-aging | Manual aging · Changing age leaves base scores intact | Core 36 · FUTURE-88 | [character-creation.jsx](../apps/web/src/pages/character-creation.jsx) | [review-core.test.jsx](../apps/web/src/review-core.test.jsx) |
+| academic | Academic · Minimum age, skill overlap and Wealth | Core 33 | [occupation-options.js](../packages/rules/occupation-options.js) | [review-core.test.jsx](../apps/web/src/review-core.test.jsx) |
+| CORE-64 | Occupation languages · Free named capabilities, paid ranks and Linguist | Core 27,33–34,71,74 · CORE-64 CORE-05 | [languages.js](../packages/rules/languages.js) | [occupation-languages.test.jsx](../apps/web/src/occupation-languages.test.jsx) |
+| linguist-training | Linguist · Only paid speech or three purchased literacy ranks qualify after reload | Core 27,33–34 · CORE-05 CORE-64 | [talent-preview.js](../packages/rules/talent-preview.js) | [review-core.test.jsx](../apps/web/src/review-core.test.jsx) |
+| class-review | Campaign class list · Class access, AP progression and Explorer features | Core 40–42 • Past 35–36 • Future 21–22 · FUTURE-09 PAST-02 | [advancement.js](../packages/rules/advancement.js) | [review-classes.test.js](../apps/web/src/review-classes.test.js) |
+| FUTURE-95 | Soldier · Powered proficiency prerequisites | Core 166–167 • Future 12 • Fallout 17 · FUTURE-95 FALLOUT-35 | [advanced-bonus-feats.js](../packages/compendium/advanced-bonus-feats.js) | [feat-preview.test.js](../apps/web/src/feat-preview.test.js) |
+| APOCALYPSE-13 | Mutation Damage Boost · Daily counters, hit, miss and reload | Apocalypse 59 · APOCALYPSE-13 | [unarmed.js](../packages/rules/unarmed.js) | [review-feats.test.js](../apps/web/src/review-feats.test.js) |
+| immunity | Mutation Immunity · Purchases and exchanges | Apocalypse 59,95–96 | [evolutionary.js](../packages/rules/evolutionary.js) | [review-feats.test.js](../apps/web/src/review-feats.test.js) |
+| salvage | Expert Scrounger and Shrewd Bargainer · Scoped Search and Diplomacy bonuses | Apocalypse 59–60,62–63 | [supplement-activations.js](../packages/rules/supplement-activations.js) | [review-feats.test.js](../apps/web/src/review-feats.test.js) |
+| soaker | Rad Soaker · Display exposure guidance before rolling | Apocalypse 59 | [overview.jsx](../apps/web/src/views/overview.jsx) | [review-feats.test.js](../apps/web/src/review-feats.test.js) |
+| FUTURE-02 | Technosavant · Craft and science prerequisites | Future 13 · FUTURE-02 | [feat-preview.js](../packages/rules/feat-preview.js) | [review-feats.test.js](../apps/web/src/review-feats.test.js) |
+| prototype-armor | Supply bands · Armor availability | Fallout 74–75 | [equipment-catalog.js](../packages/compendium/equipment-catalog.js) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
+| prototype-weapons | Prototype exceptions · Catalog profiles and reviewed equipment records | Future Tech 19–21,25 • Future 73–78 · FUTURE-26 FUTURE-27 FUTURE-28 FUTURE-36 FUTURE-37 FUTURE-38 FUTURE-39 FUTURE-40 FUTURE-41 FUTURE-42 | [equipment-catalog.js](../packages/compendium/equipment-catalog.js) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
 | CORE-58 | Total Defense · Cross-tab restrictions and next round | Core 136,138 • Fallout 91 · CORE-58 | [total-defense.js](../packages/rules/total-defense.js) | [total-defense.test.jsx](../apps/web/src/total-defense.test.jsx) |
 | CORE-59 | Severe weather · Share only the applicable Survival bonus | Core 75,214 · CORE-59 | [weather.js](../packages/rules/weather.js) | [weather.test.jsx](../apps/web/src/weather.test.jsx) |
 | CORE-60 | Patient recovery · Unaided round, hourly and daily checks | Core 132,142–143 · CORE-60 | [injury-recovery.js](../packages/rules/injury-recovery.js) | [injury-recovery.test.jsx](../apps/web/src/injury-recovery.test.jsx) |
@@ -157,6 +185,7 @@ Each entry corresponds to the same ID in the campaign decisions. The local repor
 | CORE-61 | partial | Enforce creation limits and one new pledge per level | [allegiances.js](../packages/rules/allegiances.js) | [allegiances.test.jsx](../apps/web/src/allegiances.test.jsx) |
 | CORE-62 | partial | Combine missing kit and missing feat penalties for Surgery | [medical-activation.js](../packages/rules/medical-activation.js) | [medical-activation.test.js](../apps/web/src/medical-activation.test.js) |
 | CORE-63 | partial | Continue stabilization while conscious and preserve the unconscious option | [injury-recovery.js](../packages/rules/injury-recovery.js) | [injury-recovery.test.jsx](../apps/web/src/injury-recovery.test.jsx) |
+| CORE-64 | partial | Separate free occupation languages from purchased training and Linguist prerequisites | [languages.js](../packages/rules/languages.js) | [occupation-languages.test.jsx](../apps/web/src/occupation-languages.test.jsx) |
 | FALLOUT-01 | partial | Resolve individual reuse intervals and withdrawal events in Gear and Overview | [chem-effects.js](../packages/rules/chem-effects.js) | [character-sheet-consumables.test.jsx](../apps/web/src/pages/character-sheet-consumables.test.jsx) |
 | FALLOUT-02 | partial | Exercise both Mentats profiles through dose expiry and check both addiction cutoffs | [inventory-profiles.js](../packages/compendium/inventory-profiles.js) | [character-sheet-consumables.test.jsx](../apps/web/src/pages/character-sheet-consumables.test.jsx) |
 | FALLOUT-03 | manual | Place Bruisers last and order ties at the table |  |  |
@@ -221,7 +250,7 @@ Each entry corresponds to the same ID in the campaign decisions. The local repor
 | FUTURE-06 | reference only | Apply the Flechette Rifle falloff using its own range increments |  |  |
 | FUTURE-07 | manual | Set Superlube Balance DC when leaving a coated square |  |  |
 | FUTURE-08 | partial | Check odd levels and competence stacking | [supplement-activations.js](../packages/rules/supplement-activations.js) | [supplement-activations.test.js](../apps/web/src/supplement-activations.test.js) |
-| FUTURE-09 | partial | Engineer participates in the all-class entry check at ten ranks. Check five versus six separately | [class-entry.js](../packages/compendium/class-entry.js) | [class-entry.test.js](../apps/web/src/class-entry.test.js) |
+| FUTURE-09 | partial | Engineer entry checks five versus six electronic Craft ranks | [class-entry.js](../packages/compendium/class-entry.js) | [review-classes.test.js](../apps/web/src/review-classes.test.js) |
 | FUTURE-10 | manual | Track each active weapon reconfiguration penalty |  |  |
 | FUTURE-11 | partial | Resolve ordinary Lore without a die when taking 10 | [supplement-activations.js](../packages/rules/supplement-activations.js) | [specialized-activations.test.js](../apps/web/src/specialized-activations.test.js) |
 | FUTURE-12 | reference only | Read passenger figures as maximum capacity |  |  |
@@ -238,9 +267,9 @@ Each entry corresponds to the same ID in the campaign decisions. The local repor
 | FUTURE-23 | manual | Apply the nanoround purchase DC modifier |  |  |
 | FUTURE-24 | GM | Decide access to the Celebrity package before applying its Wealth floor |  |  |
 | FUTURE-25 | reference only | Resolve Displacement Wand self-use and melee touch attacks |  |  |
-| FUTURE-26 | GM | Check Hellgel licensing and local availability |  |  |
-| FUTURE-27 | reference only | Use the PL 7 plasma grenade burst and damage profile |  |  |
-| FUTURE-28 | reference only | Distinguish robot shutdown from direct Gauss damage |  |  |
+| FUTURE-26 | reference only | Hellgel remains PL 8 despite its corrected license (Future Tech p. 25, FUTURE-26) | [future-tech-player-advanced-gear.json](../rules/converted/future-tech-player-advanced-gear.json) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
+| FUTURE-27 | partial | Check the distinct PL 7 plasma grenade catalog profile and five-foot burst. Targets save separately (Future Tech pp. 20–21, FUTURE-27) | [equipment-catalog.js](../packages/compendium/equipment-catalog.js) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
+| FUTURE-28 | partial | The prototype catalog distinguishes double damage from shutdown. Resolve the target save manually (Future Tech pp. 19–20, FUTURE-28) | [equipment-catalog.js](../packages/compendium/equipment-catalog.js) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
 | FUTURE-29 | manual | Price an integrated weapon separately from its host armor |  |  |
 | FUTURE-30 | manual | Recalculate only the armor weight for Ultralight Composition |  |  |
 | FUTURE-31 | manual | Resolve stun mode without adding weapon damage |  |  |
@@ -248,13 +277,13 @@ Each entry corresponds to the same ID in the campaign decisions. The local repor
 | FUTURE-33 | manual | Resolve concussion grenade radius and nonlethal damage |  |  |
 | FUTURE-34 | manual | Keep EMP equipment effects separate from the damage save |  |  |
 | FUTURE-35 | manual | Expense two rounds for the OICW burst setting |  |  |
-| FUTURE-36 | manual | Resolve the stun grenade radius and sequential saves |  |  |
-| FUTURE-37 | reference only | Use the plasma pistol license and purchase DC |  |  |
-| FUTURE-38 | reference only | Resolve Dissolver exposure at the beginning of a turn |  |  |
-| FUTURE-39 | manual | Select one applicable Chameleonic Surface bonus |  |  |
-| FUTURE-40 | manual | Modify Listen DC only for the suppressed item |  |  |
-| FUTURE-41 | reference only | Roll distinct Reflex and Will saves for the psionic grenade |  |  |
-| FUTURE-42 | reference only | Apply the Boost Armor increase after listed speed |  |  |
+| FUTURE-36 | manual | Use a 15-foot burst with sequential saves and respect stun immunity (Future pp. 73–74, FUTURE-36) | [future-player-gear-pl7-8.json](../rules/converted/future-player-gear-pl7-8.json) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
+| FUTURE-37 | GM | PL 7 plasma pistol approval uses Licensed (+1), DC 17 and standard power packs (Future pp. 73–74, FUTURE-37) | [future-player-gear-pl7-8.json](../rules/converted/future-player-gear-pl7-8.json) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
+| FUTURE-38 | manual | Apply the cloud to living creatures and organic materials. Roll Reflex each affected turn for half (Future pp. 73–74, FUTURE-38) | [future-player-gear-pl7-8.json](../rules/converted/future-player-gear-pl7-8.json) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
+| FUTURE-39 | manual | Apply one highest Hide bonus, including +10 for sealed armor. Track purchase DC +6 manually (Future p. 75, FUTURE-39) | [future-player-gear-pl7-8.json](../rules/converted/future-player-gear-pl7-8.json) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
+| FUTURE-40 | manual | Modify Listen DC only for the suppressed item | [future-player-gear-pl7-8.json](../rules/converted/future-player-gear-pl7-8.json) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
+| FUTURE-41 | reference only | The PL 8 psionic grenade requires independent saves if used outside the standard ceiling (Future p. 77, FUTURE-41) | [future-player-gear-pl7-8.json](../rules/converted/future-player-gear-pl7-8.json) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
+| FUTURE-42 | reference only | PL 8 Boost Armor exceeds the ceiling. Its +10 feet follows the printed speed (Future p. 78, FUTURE-42) | [future-player-gear-pl7-8.json](../rules/converted/future-player-gear-pl7-8.json) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
 | FUTURE-43 | reference only | Classify Space combat suit and Boost Armor as powered |  |  |
 | FUTURE-44 | reference only | Use Large ship software pricing |  |  |
 | FUTURE-45 | reference only | Use standard missile range rules for internal bursts |  |  |
@@ -307,6 +336,7 @@ Each entry corresponds to the same ID in the campaign decisions. The local repor
 | FUTURE-92 | partial | Remove one Ability Decay for 4 MP and retain the other on reload | [evolutionary.js](../packages/rules/evolutionary.js) | [evolutionary.test.js](../apps/web/src/evolutionary.test.js) |
 | FUTURE-93 | partial | Count Ruins Explorer Evasion toward talent prerequisites | [talent-preview.js](../packages/rules/talent-preview.js) | [talent-preview.test.js](../apps/web/src/talent-preview.test.js) |
 | FUTURE-94 | partial | Apply Resolve to the defensive level check | [resist-intimidation.js](../packages/rules/resist-intimidation.js) | [resist-intimidation.test.jsx](../apps/web/src/views/resist-intimidation.test.jsx) |
+| FUTURE-95 | partial | Check both prerequisites for Soldier powered armor proficiency | [advanced-bonus-feats.js](../packages/compendium/advanced-bonus-feats.js) | [feat-preview.test.js](../apps/web/src/feat-preview.test.js) |
 | APOCALYPSE-01 | GM | Determine total cover and remaining radiation exposure |  |  |
 | APOCALYPSE-02 | partial | Grant Lawbringer goods at entry and after allegiance review | [advanced-features.js](../packages/rules/advanced-features.js) | [advanced-features.test.js](../apps/web/src/advanced-features.test.js) |
 | APOCALYPSE-03 | partial | Grant Development and MP at Evolutionary level ten | [advanced-features.js](../packages/rules/advanced-features.js) | [advanced-features.test.js](../apps/web/src/advanced-features.test.js) |
@@ -319,6 +349,7 @@ Each entry corresponds to the same ID in the campaign decisions. The local repor
 | APOCALYPSE-10 | manual | Recalculate cargo allowance after stripping a frame |  |  |
 | APOCALYPSE-11 | GM | Set local TU values and negotiate a single Barter adjustment |  |  |
 | APOCALYPSE-12 | partial | Offer both eligible Salvager exotic proficiencies | [advanced-bonus-feats.js](../packages/compendium/advanced-bonus-feats.js) | [feat-preview.test.js](../apps/web/src/feat-preview.test.js) |
+| APOCALYPSE-13 | partial | Track a daily allowance per boosted mutation, including misses | [unarmed.js](../packages/rules/unarmed.js) | [review-feats.test.js](../apps/web/src/review-feats.test.js) |
 | PAST-01 | partial | Grant Sweep once before Trailblazing | [advanced-features.js](../packages/rules/advanced-features.js) | [advanced-features.test.js](../apps/web/src/advanced-features.test.js) |
 | PAST-02 | partial | Compare Expedition Explorer level 10 Defense and Reputation with the baseline. Verify Sidekick separately | [campaign-rules.js](../packages/compendium/campaign-rules.js) | [campaign-progression.test.js](../apps/web/src/campaign-progression.test.js) |
 | PAST-03 | partial | Distinguish Expedition Explorer from Ruins Explorer during progression | [advanced-features.js](../packages/rules/advanced-features.js) | [advanced-features.test.js](../apps/web/src/advanced-features.test.js) |

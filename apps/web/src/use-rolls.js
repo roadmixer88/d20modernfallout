@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { carrying } from '../../../packages/rules/carrying.js'
+import { mutationBoosts } from '../../../packages/rules/unarmed.js'
 import { actsAsDisabled, finishDisabledAction, pendingAttack, reserveAttack } from '../../../packages/rules/injury-recovery.js'
 import { rollDice } from '../../../packages/rules/dice.js'
 import { hasJinx, jinxedFailure } from '../../../packages/rules/jinxed.js'
@@ -129,6 +130,8 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
   function sheetRoll(spec) {
     const { targets = [] } = spec
     const attack = targets.includes('attack.roll') && !spec.confirmation
+    const boost = attack && spec.boost && mutationBoosts(character).find(row => row.name === spec.boost && row.remaining)
+    if (attack && spec.boost && !boost) return
     if (attack && (pendingAttack(character) || carrying(character, equipment?.activeArmor).overloaded)) return
     if (spec.fastShot && character.abilityUses?.['round:fast-shot']) return
     if (combatActionBlock(character) && targets.some(target => target.startsWith('attack.') || target === 'damage.roll')) return
@@ -150,6 +153,7 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
     if (result != null) {
       let updated = consumeRoll(character, targets)
       if (attack && actsAsDisabled(character)) updated = reserveAttack(updated)
+      if (boost) updated = { ...updated, abilityUses: { ...updated.abilityUses, [boost.key]: boost.used + 1 } }
       if (spec.mutationUse) updated = { ...updated, abilityUses: { ...updated.abilityUses, ['round:' + spec.mutationUse]: 1 } }
       if (spec.fastShot) updated = { ...updated, abilityUses: { ...updated.abilityUses, 'round:fast-shot': 1 } }
       if (spec.scourge) updated = { ...updated, abilityUses: { ...updated.abilityUses, 'round:scourge': 1 } }

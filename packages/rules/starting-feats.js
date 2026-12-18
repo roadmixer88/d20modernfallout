@@ -1,5 +1,6 @@
 import { startingFeats } from '../compendium/character-creation.js'
 import { campaignFeatText, featCorrections } from '../compendium/feat-options.js'
+import { dealsHitPointDamage } from './mutation-damage.js'
 import meleeEquipment from '../../rules/converted/core-equipment-part-3.json' with { type: 'json' }
 import rangedEquipment from '../../rules/converted/core-equipment-part-2.json' with { type: 'json' }
 
@@ -263,8 +264,8 @@ function campaignCheck(rule, { allegiances, mutations }) {
     return { text: 'no mutations', met: mutations == null ? undefined : mutations.length === 0 }
   }
   if (rule.op === 'present' && rule.args[0].ref === 'mutation.dealsHitPointDamage') {
-    const met = mutations?.some(mutation => mutation.dealsHitPointDamage === true)
-    const unknown = mutations?.some(mutation => typeof mutation.dealsHitPointDamage !== 'boolean')
+    const met = mutations?.some(dealsHitPointDamage)
+    const unknown = mutations?.some(mutation => dealsHitPointDamage(mutation) == null)
     return { text: 'a mutation that deals hit point damage', met: !met && unknown ? undefined : met }
   }
 }

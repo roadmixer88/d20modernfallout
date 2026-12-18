@@ -31,7 +31,7 @@ Use Core character creation and advancement. Ask the GM which of the [eight Futu
 
 - **Action Boost.** Roll d8s instead of d6s when boosting a result with an action point.
 - **Alien Weapons Proficiency.** Remove the −4 nonproficiency penalty when attacking with an alien weapon.
-- **Armor Proficiency (Powered).** Requires light and medium Armor Proficiency. Add powered armor’s full equipment bonus to Defense. Soldiers can select this as a bonus feat.
+- **Armor Proficiency (Powered).** Requires light and medium Armor Proficiency. Add powered armor’s full equipment bonus to Defense. Soldiers can select this as a bonus feat. In 2277, use the Fallout proficiency and its armor check penalties (FALLOUT-35 and FUTURE-95).
 - **Charismatic Plus.** Favor, captivate, dazzle, taunt, inspiration, greater inspiration.
 
 For each **Plus** feat, select two listed talents from different trees and meet both talents’ prerequisites. A repeated selection requires a different pair. Smart Plus additionally permits selecting Savant multiple times for different skills.

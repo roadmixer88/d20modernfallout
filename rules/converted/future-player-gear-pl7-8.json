@@ -77,7 +77,7 @@
           "size": "Medium",
           "weightPounds": 3,
           "purchaseDC": 17,
-          "restriction": "Lic (+2)"
+          "restriction": "Lic (+1)"
         },
         {
           "name": "Plasma rifle",
@@ -265,7 +265,7 @@
           "damage": "Special",
           "critical": null,
           "damageType": null,
-          "burstRadiusFeet": 10,
+          "burstRadiusFeet": 15,
           "reflexDC": 18,
           "rangeIncrementFeet": 10,
           "size": "Tiny",
@@ -484,7 +484,8 @@
         ]
       },
       "notes": [
-        "A persistent cloud affects living creatures and organic materials in a 5-foot radius, dealing 2d6 acid damage per round for 1 minute. The gravity well prevents even strong winds from dispersing it."
+        "A persistent cloud affects living creatures and organic materials in a 5-foot radius, dealing 2d6 acid damage per round for 1 minute. The gravity well prevents even strong winds from dispersing it.",
+        "2277 (FUTURE-38). Each creature starting its turn in the cloud makes a DC 15 Reflex save for half damage that turn. Table 3-14 supplies the DC but leaves the timing and effect unspecified."
       ],
       "effects": [],
       "progressLevel": 7,
@@ -499,13 +500,7 @@
         "weightPounds": 2,
         "purchaseDC": 14,
         "restriction": "Res (+2)"
-      },
-      "manualResolution": [
-        {
-          "condition": "use item",
-          "reason": "The table lists Reflex DC 15 and the entry does not specify its effect or when to make the save against recurring damage."
-        }
-      ]
+      }
     },
     {
       "id": "future.equipment.gravitic-grenade",
@@ -556,7 +551,8 @@
         ]
       },
       "notes": [
-        "The grenade deals no damage. A creature in the burst first attempts a DC 18 Reflex save. On failure, a DC 15 Fortitude save prevents 1d4 rounds of stun. Robots and other stun-immune creatures are unaffected."
+        "The grenade deals no damage. A creature in the burst first attempts a DC 18 Reflex save. On failure, a DC 15 Fortitude save prevents 1d4 rounds of stun. Robots and other stun-immune creatures are unaffected.",
+        "2277 (FUTURE-36). Use the 15-foot burst radius from the description. Table 3-14 lists 10 feet."
       ],
       "effects": [],
       "progressLevel": 7,
@@ -564,20 +560,14 @@
         "damage": "Special",
         "critical": null,
         "damageType": null,
-        "burstRadiusFeet": 10,
+        "burstRadiusFeet": 15,
         "reflexDC": 18,
         "rangeIncrementFeet": 10,
         "size": "Tiny",
         "weightPounds": 1,
         "purchaseDC": 17,
         "restriction": "Mil (+3)"
-      },
-      "manualResolution": [
-        {
-          "condition": "use item",
-          "reason": "The table lists a 10-foot burst radius. The description specifies 15 feet."
-        }
-      ]
+      }
     },
     {
       "id": "future.equipment.plasma-pistol",
@@ -595,7 +585,8 @@
         ]
       },
       "notes": [
-        "Uses standard power packs from Table 3-7 instead of ammunition."
+        "Uses standard power packs from Table 3-7 instead of ammunition.",
+        "2277 (FUTURE-37). Use Licensed (+1) and base Purchase DC 17. Table 3-11 prints Lic (+2)."
       ],
       "effects": [],
       "progressLevel": 7,
@@ -609,14 +600,8 @@
         "size": "Medium",
         "weightPounds": 3,
         "purchaseDC": 17,
-        "restriction": "Lic (+2)"
-      },
-      "manualResolution": [
-        {
-          "condition": "use item",
-          "reason": "The table prints Lic (+2), while the usual Licensed black-market modifier is +1."
-        }
-      ]
+        "restriction": "Lic (+1)"
+      }
     },
     {
       "id": "future.equipment.plasma-rifle",
@@ -971,7 +956,8 @@
       "restriction": "None",
       "purchaseDCModifier": 6,
       "notes": [
-        "Grants +4 on Hide checks for light armor, +6 for medium, or +10 for heavy, powered or environmentally sealed armor."
+        "Grants +4 on Hide checks for light armor, +6 for medium, or +10 for heavy, powered or environmentally sealed armor.",
+        "2277 (FUTURE-39). Use the highest applicable bonus once. Sealed light or medium armor grants +10 total on Hide checks."
       ],
       "effects": [
         {
@@ -983,25 +969,19 @@
           "op": "add",
           "target": "skill.hide",
           "value": 4,
-          "when": "wearing eligible light armor"
+          "when": "wearing eligible light armor without an environmental seal"
         },
         {
           "op": "add",
           "target": "skill.hide",
           "value": 6,
-          "when": "wearing eligible medium armor"
+          "when": "wearing eligible medium armor without an environmental seal"
         },
         {
           "op": "add",
           "target": "skill.hide",
           "value": 10,
           "when": "wearing heavy, powered or environmentally sealed armor"
-        }
-      ],
-      "manualResolution": [
-        {
-          "condition": "apply gadget",
-          "reason": "The text assigns one bonus for armor category and +10 for an environmental seal. Confirm which value applies when a light or medium armor is also sealed."
         }
       ]
     },
@@ -1546,7 +1526,8 @@
       "restriction": "None",
       "purchaseDCModifier": 3,
       "notes": [
-        "The gadget’s field reduces noise to a whine. Its numerical rule specifies +10 to Listen DC for hearing weapon fire."
+        "The gadget’s field reduces noise to a whine. Its numerical rule specifies +10 to Listen DC for hearing weapon fire.",
+        "2277 (FUTURE-40). Add +10 to the Listen DC for the modified item’s operating noise. Other sounds nearby use their normal DCs."
       ],
       "effects": [
         {
@@ -1558,13 +1539,7 @@
           "op": "add",
           "target": "skill.listen.dc",
           "value": 10,
-          "when": "to hear the affected weapon firing"
-        }
-      ],
-      "manualResolution": [
-        {
-          "condition": "apply gadget",
-          "reason": "The equipment entry describes silencing almost any noise but gives a Listen DC modifier only for weapon fire."
+          "when": "to hear the modified item operating"
         }
       ]
     },
@@ -2014,7 +1989,8 @@
         ]
       },
       "notes": [
-        "Only creatures with psionic abilities or powers are affected. Within the 10-foot burst, Reflex DC 18 avoids temporary loss of psionic abilities and powers for 1d4 rounds. The description also calls for Will DC 15 to avoid 1d6 temporary Intelligence, Wisdom, and Charisma damage."
+        "Only creatures with psionic abilities or powers are affected. Within the 10-foot burst, Reflex DC 18 avoids temporary loss of psionic abilities and powers for 1d4 rounds. The description also calls for Will DC 15 to avoid 1d6 temporary Intelligence, Wisdom, and Charisma damage.",
+        "FUTURE-41. Affected creatures roll both saves independently. A successful Reflex save still requires the Will save."
       ],
       "effects": [],
       "progressLevel": 8,
@@ -2029,13 +2005,7 @@
         "weightPounds": 1,
         "purchaseDC": 22,
         "restriction": "Res (+2)"
-      },
-      "manualResolution": [
-        {
-          "condition": "use item",
-          "reason": "The second save is introduced separately. Confirm whether a psionic target must roll Will when it succeeds at the Reflex save."
-        }
-      ]
+      }
     },
     {
       "id": "future.equipment.singularity-grenade",
@@ -2299,7 +2269,8 @@
       "progressLevel": 8,
       "effectTemplate": "core.rule.armor-table-effects",
       "notes": [
-        "While worn, gain +4 Strength, +2 on Reflex saves and +10 feet of movement speed."
+        "While worn, gain +4 Strength, +2 on Reflex saves and +10 feet of movement speed.",
+        "Boost Armor belongs to the Powered category. Apply the +10 feet after the listed armor speed (FUTURE-42). Base speeds of 30 and 20 feet become 30 and 25 feet respectively."
       ],
       "effects": [
         {
@@ -2318,13 +2289,7 @@
           "op": "add",
           "target": "speed.landFeet",
           "value": 10,
-          "when": "wearing boost armor"
-        }
-      ],
-      "manualResolution": [
-        {
-          "condition": "resolve movement speed",
-          "reason": "The description grants +10 feet while wearing Boost Armor. The source leaves open whether the listed armor speed already includes this bonus."
+          "when": "after applying the listed Boost Armor speed"
         }
       ]
     },

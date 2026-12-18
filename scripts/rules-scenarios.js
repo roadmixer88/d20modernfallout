@@ -14,6 +14,19 @@ const views = 'apps/web/src/views/'
 const fight = 'mutation-attacks.test.jsx'
 const hazards = 'pages/hazard-workflows.test.jsx'
 export const scenarios = [
+  ['manual-aging','characters','Manual aging','Changing age leaves base scores intact','Core 36', 'apps/web/src/pages/character-creation.jsx','review-core.test.jsx','Manual aging guidance','FUTURE-88'],
+  ['academic','characters','Academic','Minimum age, skill overlap and Wealth','Core 33',rules+'occupation-options.js','review-core.test.jsx','Academic checks age'],
+  ['CORE-64','characters','Occupation languages','Free named capabilities, paid ranks and Linguist','Core 27,33–34,71,74',rules+'languages.js','occupation-languages.test.jsx','Occupation language','CORE-64 CORE-05'],
+  ['linguist-training','advancement','Linguist','Only paid speech or three purchased literacy ranks qualify after reload','Core 27,33–34',rules+'talent-preview.js','review-core.test.jsx','CORE-64 Linguist','CORE-05 CORE-64'],
+  ['class-review','classes','Campaign class list','Class access, AP progression and Explorer features','Core 40–42 • Past 35–36 • Future 21–22',rules+'advancement.js','review-classes.test.js','Class review','FUTURE-09 PAST-02'],
+  ['FUTURE-95','classes','Soldier','Powered proficiency prerequisites','Core 166–167 • Future 12 • Fallout 17','packages/compendium/advanced-bonus-feats.js','feat-preview.test.js',undefined,'FUTURE-95 FALLOUT-35'],
+  ['APOCALYPSE-13','feats','Mutation Damage Boost','Daily counters, hit, miss and reload','Apocalypse 59',rules+'unarmed.js','review-feats.test.js','Mutation Damage Boost','APOCALYPSE-13'],
+  ['immunity','mutations','Mutation Immunity','Purchases and exchanges','Apocalypse 59,95–96',rules+'evolutionary.js','review-feats.test.js','Mutation Immunity prevents'],
+  ['salvage','feats','Expert Scrounger and Shrewd Bargainer','Scoped Search and Diplomacy bonuses','Apocalypse 59–60,62–63',rules+'supplement-activations.js','review-feats.test.js','augments the applicable Salvager check'],
+  ['soaker','feats','Rad Soaker','Display exposure guidance before rolling','Apocalypse 59',views+'overview.jsx','review-feats.test.js','Rad Soaker reduces'],
+  ['FUTURE-02','feats','Technosavant','Craft and science prerequisites','Future 13',rules+'feat-preview.js','review-feats.test.js',undefined,'FUTURE-02'],
+  ['prototype-armor','armor','Supply bands','Armor availability','Fallout 74–75','packages/compendium/equipment-catalog.js','review-gear.test.js','2277 armor access'],
+  ['prototype-weapons','weapons','Prototype exceptions','Catalog profiles and reviewed equipment records','Future Tech 19–21,25 • Future 73–78','packages/compendium/equipment-catalog.js','review-gear.test.js','FUTURE-','FUTURE-26 FUTURE-27 FUTURE-28 FUTURE-36 FUTURE-37 FUTURE-38 FUTURE-39 FUTURE-40 FUTURE-41 FUTURE-42'],
   ['CORE-58','combat','Total Defense','Cross-tab restrictions and next round','Core 136,138 • Fallout 91',rules+'total-defense.js','total-defense.test.jsx','Total Defense persists','CORE-58'],
   ['CORE-59','skills','Severe weather','Share only the applicable Survival bonus','Core 75,214',rules+'weather.js','weather.test.jsx','Weather uses one Survival','CORE-59'],
   ['CORE-60','health','Patient recovery','Unaided round, hourly and daily checks','Core 132,142–143',rules+'injury-recovery.js','injury-recovery.test.jsx','unaided recovery separates','CORE-60'],

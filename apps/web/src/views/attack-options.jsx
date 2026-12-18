@@ -120,9 +120,11 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
   const street = options.melee && options.light && featCount(character, 'Streetfighting') > 0
   const spent = !!character.abilityUses?.['round:streetfighting']
   const useStreet = street && state.street === id && !spent
-  const strike = (spec, fastShot = false) => onRoll({ ...spec, ...(fastShot && { fastShot }), onNatural: (die, failed, total, { weapon: publish = update } = {}) => {
+  const boost = options.boosts?.find(row => row.remaining && state.boost === row.name)?.name
+  const boosted = last?.boost && last.hit !== false
+  const strike = (spec, fastShot = false) => onRoll({ ...spec, boost, ...(fastShot && { fastShot }), onNatural: (die, failed, total, { weapon: publish = update } = {}) => {
     const hit = !failed && unarmedHit(die, spec.modifier, spec.cleave != null ? '' : state.target, total)
-    publish({ cleave: null, ...(spec.cleave != null && { target: '' }), last: { id: rollKey, attack: spec, hit, threat: hit !== false && die >= options.threat, checks: 0 } })
+    publish({ boost: null, cleave: null, ...(spec.cleave != null && { target: '' }), last: { id: rollKey, attack: spec, boost, hit, threat: hit !== false && die >= options.threat, checks: 0 } })
   } })
   function confirm() {
     const roll = unarmedConfirmation(character, last.attack)
@@ -135,7 +137,7 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
   }
   function deal(spec) {
     onRoll({ ...spec, strengthDamage: weapon.damageAbility === 'STR', critical: !!confirmed, copies, multiplier: options.increased ? 1.5 : undefined,
-      ...(options.mutationDice && { mutationDice: options.mutationDice }),
+      mutationDice: boosted ? [...(options.mutationDice ?? []), { name: 'Mutation Damage Boost', extra: '1d6' }] : options.mutationDice,
       ...(attack.mutationUse && { mutationUse: attack.mutationUse }),
       extraDice: useStreet ? '1d4' : options.extraDice, extraName: useStreet ? 'Streetfighting' : options.mode })
     update({ last: null, street: null, mode: '',
@@ -153,6 +155,13 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
     {state.cleave?.rollKey === rollKey && <FollowUp character={character} attack={state.cleave.attack}
       highest={profile.highest ?? attack} onStrike={strike} ranged={options.ranged} onRoll={onRoll} />}
     {options.beyond && <small>Beyond range</small>}
+    {options.boosts?.map(row => <label key={row.name}>
+      <input type="checkbox" aria-label={'Boost ' + name + ' damage' + (options.boosts.length > 1 ? ' with ' + row.name : '')}
+        checked={boost === row.name} disabled={!row.remaining || !!pendingAttack(character)}
+        onChange={event => update({ boost: event.target.checked ? row.name : null })} />
+      Mutation Damage Boost · {row.name} · {row.remaining}/{row.limit} left today. Spend on the next attack, even on a miss.
+    </label>)}
+    {boosted && <small>Mutation Damage Boost · +1d6 on hit</small>}
     {options.mutationBlock && <small>{options.mutationBlock}</small>}
     {options.injury && <small>{options.injury}</small>}
     {knockout && <small>Knockout Punch · automatic nonlethal critical on a hit</small>}

@@ -370,6 +370,9 @@
     "skill choices require distinct class specialties (Fallout pp. 23, 25–26, 29–30, 37)"
   ],
   "apps/web/src/feat-preview.test.js": [
+    "FUTURE-95 Soldier checks powered armor with [\"light\",\"medium\"]",
+    "FUTURE-95 Soldier checks powered armor with [\"light\"]",
+    "FUTURE-95 Soldier checks powered armor with [\"medium\"]",
     "Frailty bars Great Fortitude in the preview and a submitted level award",
     "Hypersensitivity supplies Blind-Fight while held (Future pp. 207–208)",
     "Lethargy bars Lightning Reflexes in the preview and a submitted level award",
@@ -508,6 +511,11 @@
     "invalid entries and duplicate IDs do not break valid notes",
     "roster members keep independent notebooks",
     "sample saves preserve old notes until replaced and respect an empty notebook"
+  ],
+  "apps/web/src/occupation-languages.test.jsx": [
+    "Occupation language choices follow the active occupation and reject native or paid duplicates",
+    "Occupation language grants merge, cost no ranks and never qualify for Linguist (Core pp. 27, 33, CORE-05)",
+    "Occupation language picker saves a free spoken language with paid literacy and reloads it (Core pp. 34, 71, 74)"
   ],
   "apps/web/src/occupation-options.test.js": [
     "all 24 campaign occupations use their actual skills, feats, sources and level-one bonuses",
@@ -801,6 +809,59 @@
     "The regression gate rejects a pending test",
     "The regression gate rejects a skipped test",
     "The regression gate rejects a todo test"
+  ],
+  "apps/web/src/review-classes.test.js": [
+    "Class review Engineer requires electronic Craft at six ranks (Future pp. 21–22, FUTURE-09)",
+    "Class review Expedition Explorer chooses five distinct skills at INT 14 and gains Sidekick at ten (Past pp. 35–36)",
+    "Class review Expedition Explorer entry and bonus lists stay separate from Ruins Explorer (Past pp. 35–36)",
+    "Class review Expedition Explorer grants and upgrades Uncanny Dodge without Evasion (Past pp. 35–36)",
+    "Class review excludes alternate campaign paths from advancement (Future 37–58, 153–174 and Past 37–97)",
+    "Class review uses total level for AP and preserves Swindler and Lawbringer exceptions"
+  ],
+  "apps/web/src/review-core.test.jsx": [
+    "Academic checks age, overlaps, campaign limits and Wealth (Core p. 33)",
+    "CORE-64 Linguist at multiclass entry with 0 paid literacy ranks and paid speech false",
+    "CORE-64 Linguist at multiclass entry with 0 paid literacy ranks and paid speech true",
+    "CORE-64 Linguist at multiclass entry with 2 paid literacy ranks and paid speech false",
+    "CORE-64 Linguist at multiclass entry with 3 paid literacy ranks and paid speech false",
+    "Manual aging guidance keeps scores unchanged at age boundaries (Core p. 36)"
+  ],
+  "apps/web/src/review-feats.test.js": [
+    "Expert Scrounger augments the applicable Salvager check once (Apocalypse pp. 59–60, 62–63)",
+    "FUTURE-02 Technosavant Craft and Knowledge ranks 10/10/4 (Future p. 13)",
+    "FUTURE-02 Technosavant Craft and Knowledge ranks 10/10/5 (Future p. 13)",
+    "FUTURE-02 Technosavant Craft and Knowledge ranks 10/9/5 (Future p. 13)",
+    "FUTURE-02 Technosavant Craft and Knowledge ranks 7/8/5 (Future p. 13)",
+    "FUTURE-02 Technosavant Craft and Knowledge ranks 8/7/5 (Future p. 13)",
+    "FUTURE-02 Technosavant Craft and Knowledge ranks 8/8/0 (Future p. 13)",
+    "FUTURE-02 Technosavant Craft and Knowledge ranks 9/10/5 (Future p. 13)",
+    "Fight with Anything removes the improvised penalty (Apocalypse p. 59)",
+    "Imported Mounted Combat uses Ride ranks at the class bonus picker (Apocalypse pp. 59–60)",
+    "Imported Shrewd Bargainer uses Diplomacy ranks at the class bonus picker (Apocalypse pp. 59–60)",
+    "Imported Thrifty Mechanic uses Repair ranks at the class bonus picker (Apocalypse pp. 59–60)",
+    "Imported bonus eligibility for Road Warrior and Rad Soaker (Apocalypse p. 59, Future p. 14)",
+    "Imported bonus eligibility for Tracer and Nerve Pinch (Apocalypse p. 59, Future p. 14)",
+    "Mutation Damage Boost only allows HP damage from \"Acidic Saliva\" (Apocalypse p. 59, Future pp. 204–210)",
+    "Mutation Damage Boost only allows HP damage from \"Claws\" (Apocalypse p. 59, Future pp. 204–210)",
+    "Mutation Damage Boost only allows HP damage from \"Fangs\" (Apocalypse p. 59, Future pp. 204–210)",
+    "Mutation Damage Boost only allows HP damage from \"Thick Hide\" (Apocalypse p. 59, Future pp. 204–210)",
+    "Mutation Damage Boost only allows HP damage from \"Venomous Bite\" (Apocalypse p. 59, Future pp. 204–210)",
+    "Mutation Damage Boost only allows HP damage from {\"name\":\"Thick Hide\",\"dealsHitPointDamage\":false} (Apocalypse p. 59, Future pp. 204–210)",
+    "Mutation Damage Boost only allows HP damage from {\"name\":\"Venomous Bite\",\"dealsHitPointDamage\":true} (Apocalypse p. 59, Future pp. 204–210)",
+    "Mutation Damage Boost spends on a miss, adds one die on a hit and tracks each mutation across reload (Apocalypse p. 59)",
+    "Mutation Damage Boost tracks manual attacks with one use at negative Constitution (Apocalypse p. 59)",
+    "Mutation Immunity prevents mutationPurchase and preserves banked MP (Apocalypse pp. 59, 95–96)",
+    "Mutation Immunity prevents replacement1 and preserves banked MP (Apocalypse pp. 59, 95–96)",
+    "Rad Soaker reduces the exposure grade before the save without stacking (Apocalypse p. 59)",
+    "Shrewd Bargainer augments the applicable Salvager check once (Apocalypse pp. 59–60, 62–63)"
+  ],
+  "apps/web/src/review-gear.test.js": [
+    "2277 armor access follows the PL 4–6 supply bands (Fallout pp. 74–75)",
+    "FUTURE-26, FUTURE-41 and FUTURE-42 retain PL 8 reference corrections (Future Tech p. 25, Future pp. 77–78)",
+    "FUTURE-27 keeps the prototype grenade separate from Fallout plasma (Future Tech pp. 20–21, Fallout pp. 66–67)",
+    "FUTURE-28 robot damage survives a successful shutdown save (Future Tech p. 19)",
+    "FUTURE-36 through FUTURE-38 align the PL 7 table and individual entries (Future pp. 73–74)",
+    "FUTURE-39 and FUTURE-40 distinguish the seal and noise conditions (Future pp. 75–76)"
   ],
   "apps/web/src/sheet-entry.test.jsx": [
     "trusted contexts with UUID support open the sheet",

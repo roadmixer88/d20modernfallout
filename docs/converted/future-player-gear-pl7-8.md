@@ -14,7 +14,7 @@ These weapons, armors and equipment are available at PL 7 or later. Gravity Age 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Concussion rifle | 2d10 + special | 20 | Concussion | 20 | S | — | Large | 6 | 22 | Lic (+1) |
 | Gravity snare | Special | — | — | 30 | S | — | Large | 7 | 17 | Lic (+1) |
-| Plasma pistol | 2d10 | 20 | Fire | 40 | S | 50 box | Medium | 3 | 17 | Lic (+2) |
+| Plasma pistol | 2d10 | 20 | Fire | 40 | S | 50 box | Medium | 3 | 17 | Lic (+1) |
 | Plasma rifle | 3d10 | 20 | Fire | 80 | S, A | 50 box | Large | 8 | 19 | Res (+2) |
 | Rail gun | 3d12 | 20 | Ballistic | 100 | S | 20 box | Large | 18 | 24 | Mil (+3) |
 
@@ -45,7 +45,7 @@ Footnote 1. All weapons in this table require Simple Weapons Proficiency.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Dissolver grenade | 2d6 | — | Acid | 5 | 15 | 10 | Small | 2 | 14 | Res (+2) |
 | Gravitic grenade | 6d6 | — | Bludgeoning | 10 | 15 | 10 | Tiny | 1 | 20 | Mil (+3) |
-| Stun grenade | Special | — | — | 10 | 18 | 10 | Tiny | 1 | 17 | Mil (+3) |
+| Stun grenade | Special | — | — | 15 | 18 | 10 | Tiny | 1 | 17 | Mil (+3) |
 
 Footnote 1. See the weapon description for details. Its marker is on the stun grenade’s Special damage entry.
 
@@ -77,7 +77,7 @@ A hit requires a DC 13 Reflex save. On failure, the target is entangled and unab
 
 A persistent cloud affects living creatures and organic materials in a 5-foot radius, dealing 2d6 acid damage per round for 1 minute. The gravity well prevents even strong winds from dispersing it.
 
-**Adjudication.** The table lists Reflex DC 15 and the entry does not specify its effect or when to make the save against recurring damage.
+**2277 (FUTURE-38).** Each creature starting its turn in the cloud makes a DC 15 Reflex save for half damage that turn. Table 3-14 supplies the DC but leaves the timing and effect unspecified.
 
 #### Gravitic grenade
 
@@ -87,13 +87,13 @@ Creatures within its 10-foot burst take 6d6 bludgeoning damage. A successful DC 
 
 The grenade deals no damage. A creature in the burst first attempts a DC 18 Reflex save. On failure, a DC 15 Fortitude save prevents 1d4 rounds of stun. Robots and other stun-immune creatures are unaffected.
 
-**Adjudication.** The table lists a 10-foot burst radius. The description specifies 15 feet.
+**2277 (FUTURE-36).** Use the 15-foot burst radius from the description. Table 3-14 lists 10 feet.
 
 #### Plasma pistol
 
 Uses standard power packs from Table 3-7 instead of ammunition.
 
-**Adjudication.** The table prints Lic (+2), while the usual Licensed black-market modifier is +1.
+**2277 (FUTURE-37).** Use Licensed (+1) and base Purchase DC 17. Table 3-11 prints Lic (+2).
 
 #### Plasma rifle
 
@@ -149,7 +149,7 @@ Grants +4 on Hide checks for light armor, +6 for medium, or +10 for heavy, power
 
 Purchase DC modifier +6. Restrictions — None.
 
-**Adjudication.** The text assigns one bonus for armor category and +10 for an environmental seal. Confirm which value applies when a light or medium armor is also sealed.
+**2277 (FUTURE-39).** Use the highest applicable bonus once. Sealed light or medium armor grants +10 total on Hide checks.
 
 ### Equipment
 
@@ -227,7 +227,7 @@ The gadget’s field reduces noise to a whine. Its numerical rule specifies +10 
 
 Purchase DC modifier +3. Restrictions — None.
 
-**Adjudication.** The equipment entry describes silencing almost any noise but gives a Listen DC modifier only for weapon fire.
+**2277 (FUTURE-40).** Add +10 to the Listen DC for the modified item’s operating noise. Other sounds nearby use their normal DCs.
 
 ## Progress Level 8 — Energy Age
 
@@ -299,7 +299,7 @@ Creatures in the 10-foot burst take 8d6 cold damage. Reflex DC 15 halves damage.
 
 Only creatures with psionic abilities or powers are affected. Within the 10-foot burst, Reflex DC 18 avoids temporary loss of psionic abilities and powers for 1d4 rounds. The description also calls for Will DC 15 to avoid 1d6 temporary Intelligence, Wisdom, and Charisma damage.
 
-**Adjudication.** The second save is introduced separately. Confirm whether a psionic target must roll Will when it succeeds at the Reflex save.
+**FUTURE-41.** Affected creatures roll both saves independently. A successful Reflex save still requires the Will save.
 
 #### Singularity grenade
 
@@ -338,7 +338,7 @@ Purchase DC modifier +6. Restrictions — Ranged weapons only.
 
 While worn, gain +4 Strength, +2 on Reflex saves and +10 feet of movement speed.
 
-Boost Armor belongs to the Powered category. The description grants +10 feet of movement while wearing the armor. Whether the listed armor speed already includes the bonus is open for adjudication.
+Boost Armor belongs to the Powered category. Apply the +10 feet after the listed armor speed (FUTURE-42). Base speeds of 30 and 20 feet become 30 and 25 feet respectively.
 
 #### Unisoldier combat armor
 

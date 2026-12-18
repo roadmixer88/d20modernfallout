@@ -10,6 +10,10 @@ import { scenarios, guides } from './rules-scenarios.js'
 import { adjudications } from './rules-adjudications.js'
 import { workflows } from './rules-workflows.js'
 import { coverageSummary } from './coverage-summary.js'
+import core from './review-core.js'
+import classes from './review-classes.js'
+import feats from './review-feats.js'
+import gear from './review-gear.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const read = path => readFileSync(resolve(root, path), 'utf8').replaceAll('\r','')
@@ -37,6 +41,19 @@ for (const [guide, pattern, ...mapping] of workflows) {
   if (!guides[guide] || !(pattern instanceof RegExp) || pattern.global) errors.push('Invalid workflow ' + guide)
   checkMapping(guide + pattern, mapping)
 }
+// Check specific reviews before falling back to a heading. An ordinal cannot
+// silently disappear, change its meaning or acquire two competing decisions.
+const reviews = new Map()
+for (const [keys, ...mapping] of [...core, ...classes, ...feats, ...gear]) {
+  if (!keys.length) throw Error('Empty passage review')
+  checkMapping(keys[0], mapping)
+  for (const key of keys) {
+    if (reviews.has(key)) throw Error('Duplicate passage review ' + key)
+    reviews.set(key, mapping)
+  }
+}
+const reviewed = {}
+const reviewedRows = []
 const folder = 'apps/web/public/compendium/'
 const actual = readdirSync(resolve(root, folder)).filter(f => /^guide-.*\.html$/.test(f)).sort()
 if (actual.length !== 17 || actual.some(f => !guides[f.slice(6,-5)])) throw Error('Check guide inventory and build the compendium first.')
@@ -71,8 +88,14 @@ for (const file of actual) {
     if (!anchor || el.matches('p.source') || el.closest('td') || el.parentElement?.closest('li')) continue
     const text = clean(el.tagName === 'TR' ? [...el.cells].map(c=>c.textContent).join(' | ') : el.textContent)
     if (!text) continue
-    rows.push([anchor + '/' + ++ordinal, name, title, text,
-      ...(mapping ?? ['unverified', guides[name], '', '']), file + '#' + anchor.split('#')[1]])
+    const id = anchor + '/' + ++ordinal
+    const review = reviews.get(id)
+    if (review) reviewed[id] = digest(text)
+    const classification = review ?? mapping
+    if (!classification || classification[0] === 'unverified') errors.push('Review unclassified passage ' + id)
+    rows.push([id, name, title, text,
+      ...(classification ?? ['unverified', guides[name], '', '']), file + '#' + anchor.split('#')[1]])
+    if (review) reviewedRows.push(rows.at(-1))
   }
   if (rows.length === start) throw Error('Empty source ' + file)
   for (const [,pattern] of routes) {
@@ -82,6 +105,8 @@ for (const file of actual) {
   inventory[name] = { passages: items.length, hash: digest(clean(section.textContent)),
     ...Object.fromEntries(statuses.map(state => [state,items.filter(row=>row[4] === state).length])) }
 }
+for (const id of reviews.keys()) if (!reviewed[id]) errors.push('Missing reviewed passage ' + id)
+inventory.reviewed = reviewed
 const rulings = new Map()
 for (const line of read('docs/rules-adjudication-questions.md').split('\n')) {
   const match = /^\| ([A-Z]+-\d+\w*) \| (.*?) \| (.*) \|$/.exec(line)
@@ -119,14 +144,16 @@ for (const [id,[title,body]] of rulings) {
 }
 const encoded = JSON.stringify(inventory,null,2)+'\n'
 const index = 'docs/rules-coverage.md'
-const summary = coverageSummary(inventory,guides,scenarios,adjudications,statuses)
+const summary = coverageSummary(inventory,guides,scenarios,adjudications,statuses,reviewedRows)
 if (process.argv.includes('--update') && !errors.length) writeFileSync(resolve(root,index),summary)
 if (!existsSync(resolve(root,index)) || read(index) !== summary) errors.push('Review the matrix and run npm run coverage:update.')
 if (process.argv.includes('--update') && !errors.length) writeFileSync(resolve(root,snapshot),encoded)
 if (!existsSync(resolve(root,snapshot)) || read(snapshot) !== encoded) errors.push('Guides or adjudications changed. Review related cases then run npm run coverage:update and inspect the diff.')
-const csv = [['ID','Guide','Subject','Source or rule text','Status','Workflow or case IDs','Implementation','Test / name includes','Guide link'], ...rows]
+const header = ['ID','Guide','Subject','Source or rule text','Status','Workflow or case IDs','Implementation','Test / name includes','Guide link']
 const quote = s => '"' + (/^[=+@-]/.test(s) ? "'" : '') + s.replaceAll('"','""') + '"'
-writeFileSync(resolve(output,'rules-coverage.csv'),'\ufeff'+csv.map(row=>row.map(quote).join(',')).join('\r\n'))
+for (const [filename, entries] of [['rules-coverage.csv', rows], ['reviewed-passages.csv', reviewedRows]]) {
+  writeFileSync(resolve(output, filename),'\ufeff'+[header,...entries].map(row=>row.map(quote).join(',')).join('\r\n'))
+}
 console.log(actual.length + ' guides, ' + anchors.size + ' headings, ' + (rows.length-ids.size-rulings.size) + ' passages, ' +
   rulings.size + ' rulings, ' + ids.size + ' cases. See reports/rules-coverage.csv')
 if (errors.length) throw Error(errors.join('\n'))

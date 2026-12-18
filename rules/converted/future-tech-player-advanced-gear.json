@@ -27,7 +27,7 @@
         ]
       },
       "notes": [
-        "Use a ranged touch attack for 2d6 damage. A powered-armor wearer who fails a DC 13 Fortitude save has nonfunctional armor for 1d3 rounds. Robots and mecha take double damage and become nonfunctional for 1d3 rounds; a DC 13 Fortitude save negates the stated effect."
+        "Use a ranged touch attack for 2d6 damage. A powered-armor wearer who fails a DC 13 Fortitude save has nonfunctional armor for 1d3 rounds. Robots and mecha take double damage on a hit. Their DC 13 Fortitude save prevents only the 1d3 rounds of shutdown (FUTURE-28)."
       ],
       "effects": [
         {
@@ -113,12 +113,6 @@
               "mecha"
             ]
           }
-        }
-      ],
-      "manualResolution": [
-        {
-          "condition": "when used",
-          "reason": "Determine whether the Fortitude save against a robot or mecha negates only shutdown or also doubled damage."
         }
       ]
     },
@@ -266,7 +260,7 @@
         ]
       },
       "notes": [
-        "Use the stats in Table 1-10. The published row has a dash for burst radius, although the description calls the radius small."
+        "The PL 7 prototype deals 8d6 energy damage in a 5-foot burst with Reflex DC 15 (FUTURE-27). Table 1-10 omits the radius and the description calls it small. Keep this prototype separate from the Fallout grenade."
       ],
       "effects": [
         {
@@ -278,12 +272,11 @@
           "op": "set",
           "target": "attack.reflexDC",
           "value": 15
-        }
-      ],
-      "manualResolution": [
+        },
         {
-          "condition": "when used",
-          "reason": "Confirm the blast radius during adjudication."
+          "op": "set",
+          "target": "attack.burstRadiusFeet",
+          "value": 5
         }
       ]
     },
@@ -571,7 +564,7 @@
           "damage": "8d6",
           "critical": null,
           "damageType": "Energy",
-          "burstRadiusFeet": null,
+          "burstRadiusFeet": 5,
           "reflexDC": 15,
           "rangeIncrementFeet": 10,
           "size": "Tiny",
@@ -1794,7 +1787,7 @@
         ]
       },
       "notes": [
-        "One tube covers a 3-ft. × 3-ft. hole. Tubes may be combined end to end. Apply at 2 rounds per square foot and ignite with the attached remote (range 15 ft.). Burns for 1 round and deals 4d10 damage. The prose says ordinarily licensed to salvage and rescue workers; the table has no restriction."
+        "One tube covers a 3-ft. × 3-ft. hole. Tubes may be combined end to end. Apply at 2 rounds per square foot and ignite with the attached remote (range 15 ft.). Burns for 1 round and deals 4d10 damage. The prose says ordinarily licensed to salvage and rescue workers; the table has no restriction. FUTURE-26 uses Purchase DC 10 and Licensed (+1). This PL 8 item is for reference only in 2277."
       ],
       "effects": [
         {
@@ -1860,7 +1853,7 @@
           "size": "Tiny",
           "weightLb": 0.5,
           "purchaseDC": 10,
-          "restriction": null
+          "restriction": "Lic (+1)"
         },
         {
           "category": "Computer",

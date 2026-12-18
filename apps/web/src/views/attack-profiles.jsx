@@ -9,7 +9,7 @@ import { carrying } from '../../../../packages/rules/carrying.js'
 import { checkModifier, diceFormula } from '../../../../packages/rules/dice.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { combatStrengthCheck, meleeSmash } from '../../../../packages/rules/passive-combat.js'
-import { grappleBonuses, mutationAttacks, mutationBonuses, unarmedProfile } from '../../../../packages/rules/unarmed.js'
+import { grappleBonuses, mutationAttacks, mutationBonuses, mutationBoosts, unarmedProfile } from '../../../../packages/rules/unarmed.js'
 import { meleeTrades, namedOptions, improvisedAttack } from '../../../../packages/rules/attack-options.js'
 import { weaponRestriction } from '../../../../packages/rules/weapon-restrictions.js'
 import { oneHanderModifier } from '../../../../packages/rules/paired-attacks.js'
@@ -157,7 +157,10 @@ export function weaponProfile(character, species, activeArmor, weapon) {
     { ...choices, ability: choices?.abilities?.[weapon.id] }, species?.reachFeet)
   const hands = oneHanderModifier(character, weapon, species?.size)
   if (weapon.repeatableNatural || weapon.id === 'natural-bite') {
-    const { focus, bonus, injury } = mutationBonuses(character, weapon.name, weapon.name === 'Fangs' || weapon.id === 'natural-bite')
+    const bite = weapon.name === 'Fangs' || weapon.id === 'natural-bite'
+    const { focus, bonus, injury } = mutationBonuses(character, weapon.name, bite)
+    effects.boosts = mutationBoosts(character).filter(row => row.name === weapon.name ||
+      (bite && row.name === 'Acidic Saliva'))
     if (injury) effects.injury = injury
     if (focus) effects.attack.push(['Focus Mutation', 1])
     if (bonus.length) effects.mutationDice = bonus

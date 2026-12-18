@@ -1,3 +1,5 @@
+import { dealsHitPointDamage } from './mutation-damage.js'
+
 // D20 Future PDF pp. 201–210 and d20 Apocalypse PDF pp. 39–55, 95–96.
 // The published descriptions contain the campaign-adjudicated MP costs.
 // A development's exchange allowance never draws on the character's MP bank.
@@ -14,8 +16,6 @@ const conflicts = [
     ['Thin Skin', 'Thick Hide', 'Very Thick Hide', 'Extremely Thick Hide', 'Scaly Armor']
       .filter(name => name !== hide).map(name => [hide, name])),
 ]
-const damaging = ['Acidic Saliva', 'Claws', 'Fangs', 'Great Horns', 'Tail', 'Prickly Pear', 'Stinger',
-  'Tentacle', 'Living Furnace', 'Shocker']
 const nameOf = item => item.name ?? item
 const psionic = name => name.startsWith('Psionic Talent, ')
 const price = item => item.mutationPointCost ?? item.mp ?? item.cost ??
@@ -67,6 +67,12 @@ export function resolveEvolutionary(character, grants, draft, catalog) {
   }
 
   function acquire(key, prompt, available) {
+    // Apocalypse p. 59. Existing drawbacks may still be removed. Neither
+    // a banked purchase nor a Re-Evolution replacement can add a mutation.
+    if (character.feats?.some(f => f.id === 'apocalypse.feat.mutation-immunity' || nameOf(f) === 'Mutation Immunity')) {
+      if (values[key] && values[key] !== 'None') grants.errors.push('Mutation Immunity prevents gaining mutations.')
+      return 0
+    }
     const options = mutations.filter(item => price(item) <= available &&
       (psionic(item.name) || ![...held, ...added].some(other => nameOf(other) === item.name)))
     const value = pick(key, prompt + ' · ' + available + ' MP available', options.map(label), true)
@@ -74,7 +80,7 @@ export function resolveEvolutionary(character, grants, draft, catalog) {
     const record = options.find(item => label(item) === value)
     const { id, name, description, source } = record
     const option = specialize(key, name)
-    const item = { id, name, option, mutationPointCost: price(record), dealsHitPointDamage: damaging.includes(name) }
+    const item = { id, name, option, mutationPointCost: price(record), dealsHitPointDamage: !!dealsHitPointDamage(name) }
     // Repeatable powers can have the same name and even the same choice.
     if (psionic(name)) item.featureId = id + ':' + (character.level + 1) + ':' + key
     added.push(item)

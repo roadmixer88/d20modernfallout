@@ -66,6 +66,12 @@ test('the campaign and offline feat catalogs agree and every class has a distinc
 
 const classes = progressionCatalog(character, listCampaignRules()).classes
 const optionsOf = name => find(classes, name).advancement.bonusFeats
+test.each([[['light']], [['medium']], [['light', 'medium']]])('FUTURE-95 Soldier checks powered armor with %j', weights => {
+  const feats = weights.map(weight => find(generalFeats, 'Armor Proficiency (' + weight + ')'))
+  const powered = find(advanced('Soldier', { feats }), 'Armor Proficiency (powered)')
+  expect(powered?.id).toBe('fallout.feat.armor-proficiency-powered')
+  expect(powered.status).toBe(weights.length === 2 ? 'available' : 'blocked')
+})
 function advanced(name, changes = {}, level = 8) {
   const state = { held: [], next: { level, featNumbers: [], classSkillMaxRanks: level + 3 } }
   const option = { hero: find(classes, name), row: { feature: 'Bonus feat' }, projected: { attack: 5 } }

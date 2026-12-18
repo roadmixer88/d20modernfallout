@@ -45,7 +45,9 @@ describe('source analysis pilot', () => {
     const results = find({})
     expect(results).toHaveLength(3879)
     expect(results.filter(e => e.effects.length)).toHaveLength(1840)
-    expect(summarize(results).effects).toBe(10353)
+    expect(summarize(results).effects).toBe(10354)
+    expect(find({ id: 'future-tech.equipment.plasma-grenade' })[0].effects).toContainEqual(
+      expect.objectContaining({ operation: 'set', target: 'attack.burst-radius-feet', formula: 5 }))
     expect(results.every(e => e.classification.topic && e.classification.subject && e.classification.basis)).toBe(true)
     expect(search(buildIndex('rules'))).toHaveLength(963)
     const indexedEquipment = search(buildIndex('equipment'))

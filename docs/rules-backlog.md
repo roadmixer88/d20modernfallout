@@ -4,13 +4,28 @@ This review covers the 22 decisions initially marked unverified in the [decision
 
 The items below track regression cases and steps players handle at the table. A passing suite only covers the behavior it asserts. The class baseline records catalog values at `490a0a5` and requires independent comparison with the cited tables before any update.
 
-## Guide review queue
+## Review of the 566 passages from 0e5875b
 
-Filter the local `reports/rules-coverage.csv` to **unverified** after verification. These passages lack a workflow classification. They may be introductions, optional variants, individual exceptions or rules already supported elsewhere. Review individual mechanics before changing their status.
+The [matrix](rules-coverage.md#individual-passage-reviews) counts current passages. See the [filtered CSV](../reports/reviewed-passages.csv) for exact text, classification, reasons and related tests. Each entry is keyed by the guide, heading and ordinal. The verification script checks the passage text against the saved digest.
 
-1. Start with combat, weapons and armor. Check helping allies, area attacks, Knockout Blow, ammunition types and suit modifications against the roll preview, actual roll and history.
-2. Check advancement and prerequisites in the classes and feats guides. Separate campaign choices from setting-specific classes such as Purifier and Bughunter. Check the imported feat tables for exceptions to the usual prerequisites.
-3. Review campaign and character passages on Reputation, occupations, age and carrying capacity. Verify that the creation preview, saved hero and later level increases agree.
+| Former Classes passage | Where to find the rule now |
+|---|---|
+| adjudication-candidates/1 | [Open Arms](/compendium/guide-classes.html#table-1-2-the-ambassador), paragraph 13, FUTURE-08 |
+| adjudication-candidates/2 | [Engineer prerequisites](/compendium/guide-classes.html#engineer), paragraph 2, FUTURE-09 |
+| adjudication-candidates/3 | [Reconfigure Weapon](/compendium/guide-classes.html#table-1-6-the-engineer), paragraph 16, FUTURE-10 |
+| adjudication-candidates/4 | [Explorer Lore](/compendium/guide-classes.html#table-1-9-the-explorer), paragraph 12, FUTURE-11 |
+| tri-staff-weapon-statistics/1 through /3 | [Tri-staff](/compendium/guide-classes.html#tri-staff-weapon-statistics), one restored table row |
+
+### Occupation language choices
+
+Resolved under CORE-64 (Core pp. 33–34). Academic and Dilettante offer a new spoken language. Academic also offers literacy. Check that each uses one occupation choice and no skill points. When combining a free capability and paid training in the same language, only the paid rank counts toward Linguist (CORE-05).
+
+### Remaining table procedures
+
+- **Combat.** Core pp. 148–149. Confirm helplessness and critical immunity before Knockout Blow. Resolve ordinary Aid Another against the chosen opponent and apply the bonus to the ally's next turn. Check thrown explosive scatter, area saves, suppression and ammunition separately from individual attacks.
+- **Equipment.** Advanced prototypes require approval. Target saves, gadget conditions, material restrictions and consumable use still need table resolution even where the catalog supplies damage or a DC.
+- **Character and campaign.** Core pp. 36, 38–39. Players track aging manually. The GM evaluates recognition, local circumstances and faction access. Apply recognition modifiers only against the relevant observer.
+- **Feats.** Determine radiation intensity before using a hazard save. Apply Rad Soaker once. Confirm situational prerequisites such as allegiance, salvage targets and scavenging. When a mutation has no dedicated attack, track its boost use and resolve the attack at the table.
 
 The sheet relies on the player or GM to identify strenuous actions, resolve poison on another character, confirm targets and reach, and supply missing weights. Test these handoffs when changing the corresponding controls. For supported workflows already marked partial, prioritize exceptions that change eligibility, roll modifiers, action use, resource cost or persisted state.
 
@@ -32,9 +47,9 @@ The sheet relies on the player or GM to identify strenuous actions, resolve pois
 | CORE-26 · Core pp. 59–60, 182–184 | `core-adjudications.test.jsx` checks INT by default, the melee waiver at Investigator 4, the independent improvised penalty and exclusion of shooting. Verify the GM-approved DEX substitution for precision separately. |
 | FALLOUT-02 · Drugs in the Wasteland p. 1 | Tested Mentats at 20 and 21 and Orange Mentats at 40 and 41 in `chem-effects.test.js`. The sheet tests cover benefits and expiry. |
 | FALLOUT-13 · Fallout pp. 6–9 | `species-options.test.js` checks the Deathclaw summary. Save and reload Toughness plus two eligible selections. Reject missing or ineligible choices. |
-| FUTURE-02 · Future p. 13 | `feat-preview.test.js` checks Craft Cybernetics with Core specialty names. Lower electronic ranks from 10 to 9 and earth and life sciences from 5 to 4 independently. Check Mastercrafter too. |
+| FUTURE-02 · Future p. 13 | Tested Craft Cybernetics and Mastercrafter against the specialty and science thresholds in review-feats.test.js. |
 | FUTURE-08 · Future p. 18 | Tested Open Arms at Ambassador levels 3 and 5 for +1 and +2 Diplomacy. A higher competence bonus wins. |
-| FUTURE-09 · Future pp. 21–22 | `class-entry.test.js` covers all advanced classes with high ranks and empty records. Keep other Engineer prerequisites met and compare Craft (electronic) 5 versus 6. |
+| FUTURE-09 · Future pp. 21–22 | Tested Engineer Craft (electronic) at 5 versus 6 ranks in review-classes.test.js. |
 | FUTURE-20 · Future pp. 27, 29–30, 33 | Tested Field Officer 5 Uncanny Survival for +2 Defense and expiry. Players halve time manually, using 2½ from 5 where possible or 2 in whole units, with a one-unit minimum. |
 | FUTURE-91 · Future p. 207 | Tested removing Neutrad Dependency. Re-Evolution rejects a 5 MP allowance and accepts 6 MP. |
 | FUTURE-92 · Future p. 204 | Tested exchanging one 4 MP Ability Decay while preserving the other on reload. Check the corrected creation example separately (7 MP less 6 for Enlarged Form leaves 1 MP). |

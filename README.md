@@ -128,7 +128,9 @@ Open [the sheet](http://127.0.0.1:3001/), [the Field Manual](http://127.0.0.1:30
 4. After reviewing changes to guides or mappings, use `npm run coverage:update` and inspect the matrix and inventory diff. Changes to the [class table baseline](apps/web/src/campaign-progression-baseline.js) require checking the relevant source rows independently. These projections exercise arithmetic across species, including combinations that may be ineligible at creation.
 5. Run `npm run coverage:baseline` for intentional test additions, renames or replacements. Review every removal in `docs/regression-cases.json`. Run `npm run verify` before merging. It rejects source drift, missing mappings for rulings, missing suites, skipped tests and changes to the inventory of test names. It never refreshes the baseline.
 
-The local `reports/rules-coverage.csv` links passages, rulings and named scenarios. A passing run verifies the stated examples. Test names alone cannot detect weakened assertions, so review the assertions and the baseline together. Browser workflows in Vitest use a simulated DOM. Check real-device behavior separately for changes involving layout, storage origins or browser permissions.
+The local `reports/rules-coverage.csv` links passages, rulings and named scenarios. The smaller `reports/reviewed-passages.csv` isolates individual passage decisions in `scripts/review-*.js`. These override heading classifications. Verification flags missing, duplicate and unclassified passages. When editing or reordering reviewed text, check each changed ID and digest in `docs/rules-inventory.json` against its current text.
+
+A passing run verifies the stated examples. Test names alone cannot detect weakened assertions, so review the assertions and the baseline together. Browser workflows in Vitest use a simulated DOM. Check real-device behavior separately for changes involving layout, storage origins or browser permissions.
 
 ### Local HTTPS on one Node process
 

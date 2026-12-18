@@ -1,4 +1,5 @@
 import { basicClasses } from '../compendium/character-creation.js'
+import { damagingMutations } from './mutation-damage.js'
 import { levelSkillOptions } from '../compendium/skills.js'
 import { abilityModifier } from './character-creation.js'
 import { previewFeats } from './feat-preview.js'
@@ -50,7 +51,7 @@ function featParameter(selected, character, option) {
     return { specialization: 'Allegiance', choices: character.allegiances }
   }
   if (imported?.selection?.uniqueBy === 'mutation') {
-    return { specialization: 'Mutation', choices: character.mutations?.filter(m => m.dealsHitPointDamage).map(m => m.name) }
+    return { specialization: 'Mutation', choices: damagingMutations(character.mutations) }
   }
   const { feat } = parseStartingFeat(selected.name)
   if (!feat || !featSpecialization(feat)) return {}

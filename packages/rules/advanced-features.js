@@ -1,4 +1,5 @@
 import { classFeats, featureIds, upgrades } from '../compendium/advanced-features.js'
+import { damagingMutations } from './mutation-damage.js'
 import { levelSkillOptions } from '../compendium/skills.js'
 import { abilityModifier } from './character-creation.js'
 import { focusOptions, focusSelections } from './advanced-focus.js'
@@ -203,7 +204,7 @@ function development(feature, character, prior, records, choose) {
   const mutations = character.mutations
   const focused = prior.filter(f => f.development === 'Focus Mutation').map(f => f.mutation)
   const available = mutations?.map(m => m.name ?? m).filter(name => !focused.includes(name))
-  const damaging = mutations?.filter(m => m.dealsHitPointDamage).map(m => m.name)
+  const damaging = damagingMutations(mutations)
   const options = ['Conceal Mutations', 'Damaging Mutation', 'Focus Mutation', 'Re-Evolution'].filter(name => {
     if (name === 'Re-Evolution') return prior.at(-1)?.development !== name
     if (name === 'Focus Mutation') return !available || available.length

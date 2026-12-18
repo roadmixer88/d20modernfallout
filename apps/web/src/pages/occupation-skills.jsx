@@ -5,6 +5,10 @@ import { CharacterOptions } from '../components/character-options.jsx'
 function occupationSkillOptions(context) {
   const purchases = new Map(context.purchases.map(skill => [skill.id, skill]))
   return context.occupationSkills.map(skill => {
+    if (skill.language) return {
+      ...skill, status: 'available', summary: 'One free language · No skill points',
+      benefit: skill.mode === 'spoken' ? 'Speak and understand one language.' : 'Read and write one language.',
+    }
     const purchase = purchases.get(skill.id)
     const { ranks, grantedRanks } = purchase
     const base = startingSkillTerms(skill, context.smartySkill, false)
@@ -28,7 +32,7 @@ function occupationSkillOptions(context) {
   })
 }
 
-export function OccupationSkills({ draft, context, onChange }) {
+export function OccupationSkills({ draft, context, onChange, onLanguages, onNativeLanguage }) {
   const { occupation, activeOccupationSkills: active } = context
   const options = occupationSkillOptions(context)
   const selectedIds = options.filter(skill => active.includes(skill.name)).map(skill => skill.id)
@@ -43,11 +47,21 @@ export function OccupationSkills({ draft, context, onChange }) {
         {active.includes(name) ? 'Remove · ' : 'Remove inactive skill · '}{name}
       </button>)}
     </div>}
+    {options.some(row => row.language && active.includes(row.name)) &&
+      <label>Native language
+        <input value={draft.nativeLanguage} onChange={event => onNativeLanguage(event.target.value)} />
+      </label>}
+    {options.filter(row => row.language && active.includes(row.name)).map(({ name, mode }) =>
+      <label key={mode}>{name} · Free language
+        <input aria-label={'Occupation language for ' + name} value={draft.occupationLanguages?.[mode] ?? ''}
+          onChange={event => onLanguages({ ...draft.occupationLanguages, [mode]: event.target.value })} />
+      </label>)}
     <CharacterOptions key={occupation.id} title="Occupation skills" selectedIds={selectedIds}
       options={options} selectionLimit={occupation.skillCount} showAvailabilityFilter={false}
       searchPrompt="Search by skill or ability"
-      description="Choose permanent class skills. Skills you already have as class skills also gain +1 competence."
-      renderDetails={skill => <>
+      description={'Choose permanent class skills. Skills you already have as class skills also gain +1 competence.' +
+        (options.some(row => row.language) ? ' Language choices instead grant a free capability. They give no competence bonus or credit toward Linguist.' : '')}
+      renderDetails={skill => skill.language ? null : <>
         <p>{skill.ranks} purchased · {skill.grantedRanks} granted · Purchase limit if selected {skill.limit}</p>
         <p>{skill.trainedOnly ? 'Trained only' : 'Can be used untrained'}{skill.untrainedUse && ' · ' + skill.untrainedUse}</p>
       </>}

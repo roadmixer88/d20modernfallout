@@ -1,4 +1,5 @@
 import { classRollEffects } from './class-effects.js'
+import { damagingMutations } from './mutation-damage.js'
 import { conditionEffects } from './conditions.js'
 import { featCount, hasMutation } from './passives.js'
 import { checkModifier } from './dice.js'
@@ -13,6 +14,25 @@ const naturalMutations = [
   ['Great Horns', 'Gore', 'Piercing', 207],
   ['Stinger', 'Sting', 'Piercing', 209],
 ]
+
+// Apocalypse p. 59. Each selected mutation has its own daily allowance.
+export function mutationBoosts(character) {
+  const selected = new Set()
+  for (const feat of character.feats ?? []) {
+    const name = feat.name === 'Mutation Damage Boost' ? feat.option : /^Mutation Damage Boost \((.+)\)$/.exec(feat.name)?.[1]
+    if (name && damagingMutations(character.mutations)?.includes(name)) selected.add(name)
+  }
+  if (!selected.size) return []
+  const con = getAbilityCheck(character, 'CON').modifier
+  const limit = con == null ? 0 : 1 + Math.max(0, con)
+  return [...selected].map(name => {
+    const id = 'mutation-boost:' + name
+    const key = 'day:' + id
+    const used = character.abilityUses?.[key] ?? 0
+    const manual = !naturalMutations.some(([attack]) => attack === name) && name !== 'Acidic Saliva'
+    return { name, id, key, used, limit, manual, remaining: Math.max(0, limit - used) }
+  })
+}
 
 // Apocalypse pp. 95–96. Extra dice are separate damage, never multiplied.
 export function mutationBonuses(character, name, bite) {

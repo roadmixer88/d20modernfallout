@@ -27,15 +27,39 @@ export function languageTraining(rows, selections, known = []) {
   return { purchases, problem, spent: purchases.reduce((sum, row) => sum + row.points, 0) }
 }
 
-export function startingLanguages(draft) {
+// Core pp. 33–34. One named capability per occupation choice. CORE-05
+// distinguishes free language grants from ranks bought with skill points.
+function mergeLanguages(items) {
+  const combined = new Map()
+  for (const item of items) {
+    const name = key(item.name)
+    const prior = combined.get(name)
+    if (!prior) combined.set(name, { ...item })
+    else {
+      prior.spoken ||= !!item.spoken
+      prior.literate ||= !!item.literate
+      prior.trained ||= !!item.trained
+    }
+  }
+  return [...combined.values()]
+}
+
+export function startingLanguages(draft, occupationChoices = []) {
   // Fallout PDF pp. 9, 45 and FALLOUT-34. Enclave training unlocks these later.
   const locked = draft.species === 'Deathclaw'
   const native = { name: locked ? 'Deathclaw' : draft.nativeLanguage.trim(),
     native: true, spoken: true, literate: !locked, trained: false }
   const selections = locked ? [] : draft.languageTraining
   const rows = languageSkills.map(skill => ({ ...skill, cost: 1, before: 0, cap: 4 }))
-  const training = languageTraining(rows, selections, [native])
-  const languages = [native, ...selections.map(item => ({ ...item, name: item.name.trim(), trained: true }))]
-  return { ...training, locked, native, selections, rows, languages,
-    problem: native.name ? training.problem : 'Choose a native language.' }
+  const awards = locked ? [] : rows.filter(row => occupationChoices.includes(row.name)).map(({ mode }) => ({
+    name: draft.occupationLanguages?.[mode]?.trim() ?? '', spoken: mode === 'spoken', literate: mode === 'literate', trained: false,
+  }))
+  const grantProblem = awards.length && !native.name ? 'Choose a native language.'
+    : awards.some(item => !item.name) ? 'Enter a language for each occupation choice.'
+    : awards.some(item => key(item.name) === key(native.name)) ? 'Choose a language other than your native language.' : ''
+  const grants = mergeLanguages(awards.filter(item => item.name))
+  const training = languageTraining(rows, selections, [native, ...grants])
+  const languages = mergeLanguages([native, ...grants, ...selections.map(item => ({ ...item, name: item.name.trim(), trained: true }))])
+  return { ...training, locked, native, selections, rows, languages, grants, grantProblem,
+    problem: native.name ? grantProblem || training.problem : 'Choose a native language.' }
 }

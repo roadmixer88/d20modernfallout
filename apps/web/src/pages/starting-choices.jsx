@@ -229,7 +229,7 @@ export function StartingChoices({ draft, context, update, problems = {} }) {
       <LanguageSummary languages={context.training.languages} />
       {context.training.locked
         ? <p>Enclave Enhanced Deathclaw level 1 grants native literacy and unlocks language training.</p>
-        : <LanguagePicker nativeLanguage={draft.nativeLanguage} rows={context.training.rows}
+        : <LanguagePicker nativeLanguage={draft.nativeLanguage} rows={context.training.rows} grants={context.training.grants}
           selections={context.training.selections} remaining={(context.stats?.skillPoints ?? 0) - context.skillSpent}
           onApply={(languageTraining, nativeLanguage) => update({ languageTraining, nativeLanguage })} />}
     </ChoiceSection>

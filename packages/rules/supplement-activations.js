@@ -3,6 +3,8 @@ import { conditionTotal } from './conditions.js'
 import { checkModifier } from './dice.js'
 import { startingSpecies } from '../compendium/character-creation.js'
 import { masterDefenderBonus } from './total-defense.js'
+import { featCount } from './passives.js'
+import { mutationBoosts } from './unarmed.js'
 
 const effect = (target, value, bonusType) => bonusType ? { target, value, bonusType } : { target, value }
 const skill = (id, value, type) => effect('skill.' + id + '.check', value, type)
@@ -198,6 +200,30 @@ export function supplementActivations(character) {
   if (road.level >= 5) road.add('skillful-boarding', 'Skillful Boarding',
     'Jump between moving vehicles.', [skill('jump', road.level)])
 
+  for (const boost of mutationBoosts(character)) {
+    if (!boost.manual) continue
+    result.push({
+      id: boost.id, name: 'Mutation Damage Boost · ' + boost.name, source: apocalypse + ' · PDF p. 59',
+      description: 'Spend before attacking at the table. Add 1d6 only on a hit. The use is spent even on a miss.',
+      duration: 'instant', effects: [], limit: day(boost.limit),
+    })
+  }
+
+  // Declare each feat independently. Their scope differs from the Salvager
+  // class features, which also apply when their own conditions are met.
+  if (featCount(character, 'Expert Scrounger')) result.push({
+    id: 'apocalypse.feat.expert-scrounger', name: 'Expert Scrounger', source: apocalypse + ' · PDF p. 59',
+    description: 'Search while scavenging.', duration: 'roll', effects: [skill('search', 5)],
+  })
+  if (featCount(character, 'Shrewd Bargainer')) {
+    const intelligence = getAbilityCheck(character, 'INT').modifier
+    result.push({
+      id: 'apocalypse.feat.shrewd-bargainer', name: 'Shrewd Bargainer', source: apocalypse + ' · PDF p. 60',
+      description: 'Add your Intelligence modifier to Diplomacy while bartering.',
+      duration: 'roll', effects: [skill('diplomacy', intelligence ?? 0)],
+      disabled: intelligence == null ? 'Record Intelligence first.' : undefined,
+    })
+  }
   const salvage = from('apocalypse.class.salvager', 'Salvager', apocalypse, 'pp. 62–63')
   if (salvage.level) {
     salvage.add('bargainer', 'Bargainer', 'Change an NPC’s attitude with Diplomacy while bartering with them.',

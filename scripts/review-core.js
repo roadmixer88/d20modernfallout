@@ -1,0 +1,37 @@
+// Passage-level decisions for the previously unclassified campaign, character
+// creation and combat texts. Ordinals refer to rendered paragraphs or rows.
+const range = (section, start, end) => Array.from({ length: end - start + 1 }, (_, i) => section + '/' + (i + start))
+const campaign = (...titles) => titles.map(title => 'campaign#' + title + '/1')
+const age = (from, to = from) => range('characters#age-physical-details-and-carrying-capacity', from, to)
+const academic = (from, to = from) => range('characters#academic', from, to)
+const area = n => ['combat#helping-allies-and-attacking-an-area/' + n]
+const entry = (ids, status, reason, code = '', suite = '') => [ids, status, reason, code, suite]
+const creation = 'apps/web/src/review-core.test.jsx'
+
+export default [
+  entry(campaign('campaigns-factions-and-running-the-game','playing-in-2277'), 'GM', 'Agree on the setting, faction access and campaign precedence before character creation.'),
+  entry(campaign('playing-the-game','setup','general-advice'), 'reference only', 'Core pp. 11–15. Group size, preparation, disclosure of dice and house rules are table guidance.'),
+  entry(range('campaign#the-first-game-session', 1, 3), 'reference only', 'Core pp. 11–15. Department-7 worked example of Listen, surprise, initiative and actions. Its rolls are illustrations.'),
+  entry(range('campaign#fallout-campaign-ruleset', 1, 10), 'reference only', 'Campaign introduction and navigation links. Specific rules are mapped under the linked headings.'),
+  entry(['campaign#reputation/1', ...range('campaign#reputation-check-modifiers', 1, 4)], 'GM', 'Core pp. 38–39. Decide whether recognition is possible, choose Intelligence or Knowledge and apply the applicable +10, +5 or +2 to the DC 25 check.'),
+  entry(['campaign#reputation/2'], 'manual', 'Core pp. 38–39. Apply the observer-specific +4 or −4 to the listed social checks for this encounter only.'),
+  entry(campaign('campaign-foundations','postapocalypse-eras','survivor-origins-and-communities','ruin-zones'), 'GM', 'Apocalypse campaign setup. The GM selects the era, backgrounds, settlement relationships and local devastation before using the corresponding tables.'),
+  entry(campaign('atomic-sunrise-campaign-choices','department-7-membership','plague-world-campaign-choices'), 'reference only', 'Alternate Apocalypse campaigns. Their technology, exceptions and Department-7 membership benefits do not automatically transfer to 2277.'),
+  entry(campaign('bughunters-campaign','dimension-x-campaign','from-the-dark-heart-of-space-campaign','detecting-agents-of-the-void','mecha-crusade-campaign','the-wasteland-campaign'), 'reference only', 'Future campaign modules. The Void detection check and setting-specific classes and technologies belong to those settings.'),
+  entry(['characters#create-a-character/1'], 'GM', 'Choose party effective level and campaign permissions before spending points.'),
+  entry(age(1,2), 'manual', 'Core p. 36 and FUTURE-88. Players apply cumulative Human age modifiers manually. Use species rules for other heroes.', 'apps/web/src/pages/character-creation.jsx', creation),
+  entry(age(3), 'manual', 'Core p. 36. Choose physical dimensions separately from species size and reach.'),
+  entry(age(4), 'partial', 'Core p. 122 and FALLOUT-56. Compare actual weight with fractional thresholds including Small Frame.', 'packages/rules/carrying.js','apps/web/src/load.test.jsx'),
+  entry(age(5), 'manual', 'Transfer cargo off the hero and check the animal or vehicle capacity separately.'),
+  entry(age(6), 'manual', 'Core pp. 36, 122. Record age effects separately and check the resulting carrying Strength. Age does not assign starting level.'),
+  entry(age(7), 'reference only', 'Links to age, carrying, species and trait rules.'),
+  entry(academic(1), 'reference only', 'Core p. 33. Examples of academic professions.'),
+  entry([...academic(2,3), ...academic(5)], 'partial', 'Core p. 33. Require age 23, three eligible skills, competence on overlaps and +3 Wealth.', 'packages/rules/occupation-options.js', creation),
+  entry(academic(4), 'partial', 'Core pp. 33–34 and CORE-64. Grant a named language capability per occupation choice. Only purchased ranks qualify for Linguist. Arcane lore remains reference only.', 'packages/rules/languages.js', 'apps/web/src/occupation-languages.test.jsx'),
+  entry(['characters#apocalypse-player-characters-character-options/1'], 'reference only', 'Atomic Sunrise and Plague World introduce optional campaign-specific choices.'),
+  entry(['combat#attacks-defense-and-firing-modes/1'], 'partial', 'Select a target and mode. Quick Attacks applies range and firing options. Area resolution and suppression remain manual.', 'packages/rules/attack-options.js','apps/web/src/firearm-profiles.test.jsx'),
+  entry(['combat#knockout-blow/1'], 'manual', 'Core p. 148. Confirm helplessness and critical vulnerability, spend a full round, resolve provocation, roll against size-adjusted Defense 5 and apply an automatic critical on a hit. Distinct from Knockout Punch.'),
+  entry(area(1), 'manual', 'Core p. 149. Resolve melee aid against Defense 10 and apply +2 to the chosen ally against that opponent next turn. The Improved Aid Another talent has its own controls.'),
+  entry(area(2), 'partial', 'Core p. 149. Check ordinary firearm proficiency separately. Area autofire still requires checking Advanced Firearms Proficiency, ammunition and saves at the table.', 'apps/web/src/views/attack-profiles.jsx','apps/web/src/one-hander.test.jsx'),
+  entry(area(3), 'manual', 'Core p. 149. Roll a d4 for the corner within one increment. Beyond it target Defense 10 without a proficiency penalty.'),
+]

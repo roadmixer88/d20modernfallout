@@ -1,4 +1,5 @@
 import { startingOccupations } from '../compendium/character-creation.js'
+import { languageSkills } from '../compendium/skills.js'
 import { startingFeatOption } from './starting-feats.js'
 
 // Core PDF pp. 33–35, Future PDF pp. 9–10 and Fallout PDF pp. 6–14.
@@ -24,8 +25,9 @@ export function startingOccupationOptions({ origins, species, background, age, g
   }
   return startingOccupations.map(item => {
     const { id, name, skillCount, featCount, wealth, reputation, minimumAge, minimumAthleteAbility } = item
-    const skills = item.skills.filter(skill => skillChoices.has(skill))
-    const overlapSkills = skills.filter(skill => skill === smartySkill || skillChoices.get(skill).classContext !== 'Cross-class')
+    const skills = item.skills.filter(skill => skillChoices.has(skill) || languageSkills.some(row => row.name === skill))
+    const overlapSkills = skills.filter(skill => skillChoices.has(skill) &&
+      (skill === smartySkill || skillChoices.get(skill).classContext !== 'Cross-class'))
     const listedFeats = item.feats.filter(feat => feat && featAllowed(feat)
       && !(background === 'Paramilitary' && feat === 'Personal Firearms Proficiency'))
     const feats = listedFeats.filter(eligibleFeat)

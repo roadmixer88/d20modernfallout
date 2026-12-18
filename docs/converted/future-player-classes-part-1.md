@@ -37,7 +37,7 @@ Source: PDF 17, printed 16.
 
 **Diplomatic Immunity (level 1).** Arrested Ambassador may invoke credentials with Diplomacy using Table 1-3. Success avoids normal punishment but can impose listed consequences. An Ambassador can aid a consul’s Diplomacy check or intercede after the consul fails. Repeated privilege use can lead to recall or termination at GM discretion.
 
-**Open Arms (level 2).** Add a competence bonus equal to half Ambassador class level on Diplomacy checks. Recognition and maintained allegiance govern the privilege.
+**Open Arms (level 2).** Add a competence bonus equal to half Ambassador class level on Diplomacy checks. In 2277, round down (FUTURE-08). Recognition and maintained allegiance govern the privilege.
 
 **Information Access (level 4).** Gather Information needs no money or Wealth check when informants are helpful, friendly, indifferent, or unfriendly toward the Ambassador or those represented. Hostile informants use normal Wealth checks.
 
@@ -139,7 +139,7 @@ Source: PDF 20, printed 19.
 
 A field technician who builds, repairs, modifies and disables equipment. Smart Hero is the suggested path.
 
-**Requirements.** Computer Use 6 ranks, Craft (electrical as printed) 6, Craft (mechanical) 6, Knowledge (technology) 6, and Repair 6.
+**Requirements.** Computer Use 6 ranks, Craft (electronic) 6, Craft (mechanical) 6, Knowledge (technology) 6, and Repair 6. The printed prerequisite calls the specialty “electrical.” In 2277, use the Core electronic specialty (FUTURE-09).
 
 **Class information.** Hit Die 1d6 plus Constitution modifier. Skill points 7 + Intelligence modifier (6 + Intelligence modifier for nonhumans). Class skills are computer use, craft · electronic, craft · mechanical, craft · structural, disable device, drive, knowledge · physical sciences, knowledge · technology, navigate, pilot, profession, read write language (any), repair, search, speak language (any).
 
@@ -170,7 +170,7 @@ Source: PDF 22, printed 21.
 
 **Superior Repair (level 2).** Restore HP to a robot, vehicle, mecha, starship, or cybernetic attachment with one hour of work and the Superior Repair table. Use a suitable facility. Without a mechanical kit, take −4. Repeat by the hour to restore further HP.
 
-**Reconfigure Weapon (level 4).** As a tabletop equipment modification, choose a new weapon benefit with one hour and Repair DC 20 plus mastercraft bonus. Take 10 or 20 if eligible. Add −1 attacks for a reconfiguration. Choose a different benefit on each repeat. Undo with one hour and Disable Device DC 20 + Engineer class level.
+**Reconfigure Weapon (level 4).** As a tabletop equipment modification, choose a new weapon benefit with one hour and Repair DC 20 plus mastercraft bonus. Take 10 or 20 if eligible. Choose a different benefit on each repeat. In 2277 each active reconfiguration imposes −1 on attack rolls with that weapon. Undo one with an hour of work and a Disable Device check against DC 20 + Engineer class level. This removes both its benefit and its penalty (FUTURE-10).
 
 **Sabotage (level 4).** A full-round tabletop action alters a device or weapon. Disable Device DC 20 plus mastercraft bonus. Detect with Search DC equal to the sabotage check result. Repair removes sabotage. A device applies the Engineer’s class-level penalty to checks using it. A weapon misfires or breaks at next use.
 
@@ -231,7 +231,7 @@ Source: PDF 25, printed 24. Campaign ruling FUTURE-94.
 
 **Bonus feat choices.** At levels 3, 6, 9, select an option whose prerequisites are met. Action Boost†, Advanced Two-Weapon Fighting, Aircraft Operation (spacecraft), Archaic Weapons Proficiency, Attentive, Brawl, Dodge, Educated, Endurance, Exotic Firearms Proficiency, Exotic Melee Weapon Proficiency, Heroic Surge, Improved Feint, Improved Knockout Punch, Improved Two-Weapon Fighting, Jack of All Trades†, Knockout Punch, Mobility, Nimble, Renown, Spacer†, Streetfighting, Studious, Track, Two-Weapon Fighting, Vehicle Expert. † Future chapter feat.
 
-**Explorer Lore (level 1).** Roll Explorer class level + Intelligence modifier as a special knowledge check. Add +2 with at least 5 ranks in Knowledge (history). Lore can hint at a magic or psionic item’s function but cannot identify its powers.
+**Explorer Lore (level 1).** Roll Explorer class level + Intelligence modifier as a special knowledge check. Add +2 with at least 5 ranks in Knowledge (history). Lore can hint at a magic or psionic item’s function but cannot identify its powers. In 2277, you can take 10 on an ordinary Lore check under normal conditions. Always roll for magic or psionic items. You cannot take 20 on Lore (FUTURE-11).
 
 **Survivalist (level 1).** Gain Guide and Track as bonus feats.
 
@@ -253,10 +253,3 @@ Source: PDF 25, printed 24. Campaign ruling FUTURE-94.
 | 20 | Uncommon and known by few in the area | Known but uncharted world’s coordinates, rumors of a psionic artifact |
 | 25 | Obscure and hard to discover | Documented alien customs, the true homeworld of a dynasty |
 | 30 | Extremely obscure or nearly forgotten | Lost tomb location, artifact history and creator, or probable coordinates of a fabled uncharted planet |
-
-## Adjudication candidates
-
-- PDF 18’s Open Arms uses half Ambassador class level without specifying rounding.
-- PDF 21 says Craft (electrical) for Engineer entry. The class skill list and other feature text say Craft (electronic).
-- PDF 23 allows reconfiguring a weapon more than once and choosing a different benefit each time. It does not specify whether the attack penalty accumulates.
-- PDF 25 first permits taking 10 on Explorer Lore, then says taking 10 or 20 is barred in the paragraph discussing magic and psionic items. See [Explorer paths](guide-advancement.md#which-explorer-should-i-take) for the 2277 ruling.

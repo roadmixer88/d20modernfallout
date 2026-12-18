@@ -196,10 +196,8 @@ Hit die 1d8 plus Constitution modifier. Skill points per level are 5 + Intellige
 
 ### Tri-staff weapon statistics
 
-| damage | critical | damageType | rangeIncrement | size | weightPounds | purchaseDC | restriction |
-
+| Damage | Critical | Damage type | Range increment | Size | Weight (lb.) | Purchase DC | Restriction |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-
 | 2d6 | 19–20 | Slashing | — | Large | 12 | 23 | Military (+3) |
 
 ### Tri-staff
@@ -342,7 +340,7 @@ Hit die 1d10 plus Constitution modifier. Skill points per level are 7 + Intellig
 
 - **Levels 2, 5, 8.** At the first two levels choose a minor mutation or increase radiation sickness Fortitude resistance by +2. At 8 choose a major or minor mutation or increase radiation sickness Fortitude resistance by +4. Mutations taken through this feature have no MP cost or offsetting drawback.
 
-- **Levels 3, 6, 9.** Choose a bonus For which you meet the prerequisites from Action Boost*, Alertness, Archaic Weapons Proficiency, Athletic, Endurance, Exotic Melee Weapon Proficiency, Great Fortitude, Guide, Improved Damage Threshold, Iron Will, Jack of All Trades*, Lightning Reflexes, Low Profile, Personal Firearms Proficiency, Renown, Salvage*, Toughness, Track, Ultra Immune System*.
+- **Levels 3, 6, 9.** Choose a bonus feat for which you meet the prerequisites from Action Boost*, Alertness, Archaic Weapons Proficiency, Athletic, Endurance, Exotic Melee Weapon Proficiency, Great Fortitude, Guide, Improved Damage Threshold, Iron Will, Jack of All Trades*, Lightning Reflexes, Low Profile, Personal Firearms Proficiency, Renown, Salvage*, Toughness, Track, Ultra Immune System*.
 
 - **Levels 5, 10.** Detect harmful radiation and estimate relative distance and direction within 60 feet, increasing to 120 feet at level 10. A full-round action and Survival DC 20 identify light, moderate, high or severe irradiation or source radioactivity.
 

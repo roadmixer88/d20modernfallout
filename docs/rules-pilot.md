@@ -29,7 +29,7 @@ Academics include librarians, archaeologists, scholars, professors, teachers, an
 
 **Skills:** Choose three of the following skills as permanent class skills. If a skill you select is already a class skill, you receive a +1 competence bonus on checks using that skill.
 
-Computer Use, Craft (writing), Decipher Script, Gather Information, Knowledge (arcane lore, art, behavioral sciences, business, civics, current events, earth and life sciences, history, physical sciences, popular culture, tactics, technology, or theology and philosophy), Research, or add a new Read/Write Language or a new Speak Language.
+Computer Use, Craft (writing), Decipher Script, Gather Information, Knowledge (arcane lore, art, behavioral sciences, business, civics, current events, earth and life sciences, history, physical sciences, popular culture, tactics, technology, or theology and philosophy), Research, or add a new Read/Write Language or a new Speak Language. In 2277, arcane lore is reference only. Each language choice grants one named capability for free instead of a competence bonus. For example, speaking and reading Spanish take two of your three choices. Neither counts toward Linguist (CORE-64).
 
 **Wealth Bonus Increase:** +3.
 

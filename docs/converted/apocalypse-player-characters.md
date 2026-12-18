@@ -97,7 +97,7 @@ Requires 1 Ride rank. Once per round, when a mounted character's mount is hit in
 
 ### Mutation Damage Boost
 
-Requires Constitution 13 and a mutation that deals HP damage. Pick one damaging mutation per selection. Declare before the attack roll. A hit deals +1d6 damage and a miss still expends the use. Uses per day are 1 + Constitution bonus. May be selected again for a different mutation. Effects do not stack.
+Requires Constitution 13 and a mutation that deals HP damage. Pick one damaging mutation per selection. Declare before the attack roll. A hit deals +1d6 damage and a miss still expends the use. Uses per day are 1 + Constitution bonus. May be selected again for a different mutation. In 2277, track the daily allowance separately for each chosen mutation. A negative modifier never reduces the allowance below one. Effects do not stack.
 
 ### Mutation Immunity
 

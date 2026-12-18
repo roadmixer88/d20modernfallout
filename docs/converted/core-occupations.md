@@ -6,7 +6,7 @@ See [Academic](../rules-pilot.md#academic) for the academic occupation.
 
 Select one starting occupation for a 1st-level character. Its benefits apply once, at character creation. Each occupation may have prerequisites, provides permanent class skills chosen from its list, may provide a bonus feat or Reputation bonus, and increases Wealth. A selected permanent class skill remains a class skill; if already a class skill when selected, the character receives a one-time +1 competence bonus on checks with it. Occupation availability is subject to the GM.
 
-For every entry below, choose the stated number of distinct skills as permanent class skills, with the existing-class-skill bonus described above. Specialized Craft, Knowledge, and Perform entries represent individual specializations. A bonus feat is one selection from the listed options.
+For every entry below, choose the stated number of distinct skills as permanent class skills, with the existing-class-skill bonus described above. Specialized Craft, Knowledge, and Perform entries represent individual specializations. A bonus feat is one selection from the listed options. In 2277, a Dilettante can spend their one occupation choice to speak a new language for free. Literacy requires separate training. The free choice grants no competence bonus and does not count toward Linguist (CORE-64).
 
 | Occupation (PDF / printed pages) | Prerequisite | Skills to choose | Eligible skills | Bonus feat choices | Reputation increase | Wealth increase |
 | --- | --- | ---: | --- | --- | ---: | ---: |

@@ -2086,7 +2086,7 @@
         "speak-language.*"
       ],
       "notes": [
-        "The prerequisite calls the Craft specialty electrical. Class skills, the Core skill and the class's own other text use electronic. The prerequisite key is provisionally normalized to craft.electronic."
+        "The prerequisite calls the Craft specialty electrical. Class skills, the Core skill and the class's own other text use electronic. The prerequisite key is craft.electronic in 2277 (FUTURE-09)."
       ],
       "progression": {
         "mode": "current-class-level-row",
@@ -3452,12 +3452,17 @@
           "op": "add",
           "target": "skill.diplomacy.check",
           "value": {
-            "op": "divide",
+            "op": "floor",
             "args": [
               {
-                "ref": "class.ambassador.level"
-              },
-              2
+                "op": "divide",
+                "args": [
+                  {
+                    "ref": "class.ambassador.level"
+                  },
+                  2
+                ]
+              }
             ]
           },
           "bonusType": "competence",
@@ -3466,11 +3471,8 @@
           }
         }
       ],
-      "manualResolution": [
-        {
-          "condition": "Odd Ambassador class level",
-          "reason": "The feature does not state how to round the half-level bonus."
-        }
+      "notes": [
+        "The feature does not state how to round the half-level bonus. FUTURE-08. Round half the Ambassador level down."
       ]
     },
     {
@@ -4121,11 +4123,8 @@
         "+10 ft. range increment",
         "signature shooter; other users take −4 nonproficient penalty"
       ],
-      "manualResolution": [
-        {
-          "condition": "Multiple reconfigurations",
-          "reason": "The feature permits repeated different benefits but does not expressly state whether the −1 attack penalty accumulates."
-        }
+      "notes": [
+        "The feature permits repeated different benefits but does not expressly state whether the −1 attack penalty accumulates. FUTURE-10. Apply the −1 attack penalty once per active reconfiguration. Undoing one removes its benefit and its penalty."
       ]
     },
     {
@@ -4334,11 +4333,8 @@
       ],
       "tableRef": "future.table.explorer-lore",
       "take20": false,
-      "manualResolution": [
-        {
-          "condition": "Taking 10 on Explorer Lore",
-          "reason": "The first paragraph allows taking 10. The next paragraph disallows taking 10 or 20 on ‘this check’ following the item discussion."
-        }
+      "notes": [
+        "The first paragraph allows taking 10. The next paragraph disallows taking 10 or 20 on ‘this check’ following the item discussion. FUTURE-11. Take 10 under normal conditions except when examining magic or psionic items. Never take 20."
       ]
     },
     {

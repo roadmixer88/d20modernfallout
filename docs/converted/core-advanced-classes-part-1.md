@@ -23,7 +23,7 @@ Advanced classes specialize a hero beyond the six basic classes. The GM determin
 
 Source: PDF pages 166–167.
 
-The Soldier combines melee and ranged expertise.
+The Soldier combines melee and ranged expertise. In 2277, the Soldier can also choose Armor Proficiency (powered) as a bonus feat after gaining both light and medium armor proficiency. Future p. 12 adds this choice to the Core list below. Use Fallout p. 17 for the effects. The feat does not grant a suit.
 
 **Requirements.** +3 base attack bonus, 3 ranks in Knowledge (tactics), and Personal Firearms Proficiency.
 

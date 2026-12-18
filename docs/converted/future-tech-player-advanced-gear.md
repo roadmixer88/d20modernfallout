@@ -9,7 +9,7 @@ The general availability floor for gear is the Progress Level of its section. Ga
 ### Gauss rifle
 Source: *d20 Future Tech*, PDF p. 19.
 
-Use a ranged touch attack for 2d6 damage. A powered-armor wearer who fails a DC 13 Fortitude save has nonfunctional armor for 1d3 rounds. Robots and mecha take double damage and become nonfunctional for 1d3 rounds; a DC 13 Fortitude save negates the stated effect.
+Use a ranged touch attack for 2d6 damage. A powered-armor wearer who fails a DC 13 Fortitude save has nonfunctional armor for 1d3 rounds. Robots and mecha take double damage on a hit. Their DC 13 Fortitude save prevents only the 1d3 rounds of shutdown (FUTURE-28).
 
 ### Grav-glob gun
 Source: *d20 Future Tech*, PDF pp. 19, 20.
@@ -19,7 +19,7 @@ A hit attaches a glob weighing 1 lb. It doubles each round to 2, 4, 8 and 16 lb.
 ### Plasma grenade
 Source: *d20 Future Tech*, PDF pp. 20, 21.
 
-Use the stats in Table 1-10. The published row has a dash for burst radius, although the description calls the radius small.
+The PL 7 prototype deals 8d6 energy damage in a 5-foot burst with Reflex DC 15 (FUTURE-27). Table 1-10 omits the radius and the description calls it small. Keep this prototype separate from the Fallout grenade.
 
 ### Light antitank pistol
 Source: *d20 Future Tech*, PDF p. 20.
@@ -64,7 +64,7 @@ Source: *d20 Future Tech*, PDF p. 21.
 
 | weapon | damage | critical | damage type | burst radius feet | reflex DC | range increment feet | size | weight lb | purchase DC | restriction |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Grenade, plasma | 8d6 | — | Energy | — | 15 | 10 | Tiny | 1 | 16 | Mil (+3) |
+| Grenade, plasma | 8d6 | — | Energy | 5 | 15 | 10 | Tiny | 1 | 16 | Mil (+3) |
 
 ### Nanoround
 Source: *d20 Future Tech*, PDF pp. 20, 21.
@@ -237,7 +237,7 @@ Single-dose injections grant the indicated mutation for 5 minutes. Purchase DC e
 ### Hellgel
 Source: *d20 Future Tech*, PDF p. 25.
 
-One tube covers a 3-ft. × 3-ft. hole. Tubes may be combined end to end. Apply at 2 rounds per square foot and ignite with the attached remote (range 15 ft.). Burns for 1 round and deals 4d10 damage. The prose says ordinarily licensed to salvage and rescue workers; the table has no restriction.
+One tube covers a 3-ft. × 3-ft. hole. Tubes may be combined end to end. Apply at 2 rounds per square foot and ignite with the attached remote (range 15 ft.). Burns for 1 round and deals 4d10 damage. The prose says ordinarily licensed to salvage and rescue workers; the table has no restriction. FUTURE-26 uses Purchase DC 10 and Licensed (+1). This PL 8 item is for reference only in 2277.
 
 ### Table 1-16 — Progress Level 8 Equipment
 Source: *d20 Future Tech*, PDF p. 25.
@@ -245,7 +245,7 @@ Source: *d20 Future Tech*, PDF p. 25.
 | category | name | size | weight lb | purchase DC | restriction |
 | --- | --- | --- | --- | --- | --- |
 | Chemical and medical | Chemical, mutagenic inducer | Diminutive | — | Varies | Res (+2) |
-| Chemical and medical | Hellgel | Tiny | 0.5 | 10 | — |
+| Chemical and medical | Hellgel | Tiny | 0.5 | 10 | Lic (+1) |
 | Computer | Hydromolecular medium | Tiny | — | [1] | — |
 | Miscellaneous | Hoverpack | Tiny | 13 | 17 | — |
 | Psitech | Psicomm | Diminutive | — | 16 | Lic (+1) |

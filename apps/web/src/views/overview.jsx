@@ -16,7 +16,7 @@ import { resistIntimidation } from '../../../../packages/rules/resist-intimidati
 import { maximumHitPoints, saveAbilities, saveTargets, savingThrow } from '../../../../packages/rules/character-totals.js'
 import { abilityRollRows, conditionActive, conditionRows, d20ConditionRows, withdrawalSuppressed } from '../../../../packages/rules/conditions.js'
 import { checkModifier } from '../../../../packages/rules/dice.js'
-import { passiveStatRows, withoutPassiveDuplicates } from '../../../../packages/rules/passives.js'
+import { featCount, passiveStatRows, withoutPassiveDuplicates } from '../../../../packages/rules/passives.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { startingTraits } from '../../../../packages/compendium/character-creation.js'
 import { carrying, loadSpeed } from '../../../../packages/rules/carrying.js'
@@ -32,14 +32,16 @@ function SavingThrow({ character, stat, onRoll, activeArmor }) {
     ['electrical', 'Electrical damage'],
   ] : name === 'Reflex' ? [['exterior', 'Falling from a vehicle']] : []
   contexts.push(['fear', 'Fear'])
+  const soaker = name === 'Fortitude' && featCount(character, 'Rad Soaker') > 0
   const hazards = onRoll ? contexts.flatMap(([against, label]) => {
     const save = savingThrow(character, name, { activeArmor, against })
-    if (save.modifier === modifier && save.rows.length === rows.length) return []
+    if (save.modifier === modifier && save.rows.length === rows.length && !(soaker && against === 'radiation')) return []
     return [<RollButton key={against} onRoll={onRoll} label={`${name} versus ${label.toLowerCase()}`}
       {...save} targets={saveTargets(name, against)}>
       {label} {signedModifier(save.modifier)}
     </RollButton>]
   }) : []
+  if (onRoll && soaker) hazards.unshift(<small key="rad-soaker">Rad Soaker · Reduce radiation exposure by one degree before saving. Mild exposure has no effect. Does not stack with Radiation Resistance from Apocalypse.</small>)
   if (onRoll && name === 'Fortitude' && activeArmor?.avoidance) {
     const chance = activeArmor.avoidance
     hazards.unshift(<RollButton key="avoid" onRoll={onRoll} dice="1d100" targets={['roll.exposure']}

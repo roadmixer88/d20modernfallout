@@ -122,5 +122,11 @@ export function advancedBonusFeats(record) {
       options.set(id, { id, name: key, reviewKind: 'implementation', restriction: 'This class option has no linked feat record yet.' })
     }
   }
+  // FUTURE-95. Future p. 12 adds a Soldier option. Use the Fallout
+  // proficiency so prerequisites and FALLOUT-35 effects remain shared.
+  if (record.id === 'core.class.soldier') {
+    const powered = lookup.get('fallout.feat.armor-proficiency-powered')
+    options.set(powered.id, { ...powered, ruling: 'FUTURE-95' })
+  }
   return [...options.values()]
 }

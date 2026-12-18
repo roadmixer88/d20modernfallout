@@ -11,14 +11,16 @@ export function LanguageSummary({ languages }) {
   </li>)}</ul>
 }
 
-function LanguageEditor({ known, rows, selections, remaining, nativeLanguage, finish }) {
+function LanguageEditor({ known, rows, selections, remaining, nativeLanguage, grants = [], finish }) {
   const [native, setNative] = useState(nativeLanguage)
   const [items, setItems] = useState(selections)
   const list = useId()
-  const prior = native === undefined ? known : [{ name: native, spoken: true, literate: true }]
+  const prior = native === undefined ? known : [{ name: native, spoken: true, literate: true }, ...grants]
   const { purchases, problem, spent } = languageTraining(rows, items, prior)
   const balance = remaining + languageTraining(rows, selections).spent - spent
-  const error = native?.trim() === '' ? 'Enter your native language.' : problem ||
+  const error = native?.trim() === '' ? 'Enter your native language.'
+    : grants.some(item => item.name.toLowerCase() === native?.trim().toLowerCase())
+      ? 'Your native language cannot also be an occupation choice.' : problem ||
     (balance < 0 ? 'Refund ' + -balance + ' skill points before applying.' : '')
   function change(index, patch) {
     setItems(items.map((item, i) => index === i ? { ...item, ...patch } : item))
@@ -32,6 +34,7 @@ function LanguageEditor({ known, rows, selections, remaining, nativeLanguage, fi
         {native !== undefined ? <>
           <label>Native language<input list={list} value={native} onChange={event => setNative(event.target.value)} /></label>
           <p>Native speech and literacy are free. Only purchased ranks count toward Linguist.</p>
+          {!!grants.length && <><h4>Occupation languages · Free</h4><LanguageSummary languages={grants} /></>}
         </> : !!known.length && <>
           <h4>Already known</h4>
           <LanguageSummary languages={known.map(item => typeof item === 'string' ? { name: item } : item)} />

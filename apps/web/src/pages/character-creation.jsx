@@ -127,6 +127,8 @@ export function CharacterCreation({ onCancel, onCreate }) {
           {input('Age in years', 'age', { type: 'number', min: 1, required: true })}
           {input('Origin or home settlement', 'origin')}
         </div>
+        <p className="source">Age determines occupation eligibility. Track <a href="/compendium/guide-characters.html#table-1-9-aging-effects"
+          target="_blank" rel="noreferrer">aging effects</a> manually. The sheet leaves ability scores unchanged.</p>
         <SpeciesPicker draft={draft} context={context} update={update} />
         {draft.species === 'Human' && <div {...target('background')} tabIndex={-1}>
           <BackgroundPicker draft={draft} context={context} update={update} />
@@ -194,7 +196,8 @@ export function CharacterCreation({ onCancel, onCreate }) {
               <OccupationFeats draft={draft} context={context} onChange={set('occupationFeat')} />
             </div>}
             {!!occupation.skillCount && <div {...target('occupationSkills')} tabIndex={-1}>
-              <OccupationSkills draft={draft} context={context} onChange={set('occupationSkills')} />
+              <OccupationSkills draft={draft} context={context} onChange={set('occupationSkills')}
+                onLanguages={set('occupationLanguages')} onNativeLanguage={set('nativeLanguage')} />
             </div>}
             <Source record={occupation} />
           </>}

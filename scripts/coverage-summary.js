@@ -1,6 +1,6 @@
 // Keep the reviewable index in source control. The CSV carries the full text
 // and current run status without putting thousands of passages into this file.
-export function coverageSummary(inventory, guides, scenarios, decisions, statuses) {
+export function coverageSummary(inventory, guides, scenarios, decisions, statuses, reviewedRows) {
   const lines = [
     '# Rules coverage matrix', '',
     'This index maps the 2277 compendium to the sheet. Counts describe passages, not individual rules or a percentage of correctness. A single passage can contain several exceptions. Only a passing named scenario earns **tested** status in the [local report](../reports/rules-coverage.csv) after `npm run verify`.', '',
@@ -14,6 +14,15 @@ export function coverageSummary(inventory, guides, scenarios, decisions, statuse
     const item = inventory[guide]
     lines.push('| [' + guide + '](/compendium/guide-' + guide + '.html) · ' + label + ' | ' + item.passages + ' | ' +
       statuses.map(state => item[state]).join(' | ') + ' | ' + scenarios.filter(s => s[1] === guide).length + ' |')
+  }
+  lines.push('', '## Individual passage reviews', '',
+    'The review started with 566 unclassified passages at `0e5875b`. Four outdated notes were incorporated into existing class descriptions. Three fragments of a Tri-staff table became one row. The [review report](../reports/reviewed-passages.csv) gives each remaining passage, its decision and any related code or tests. These decisions take priority over inherited headings.', '',
+    '| Guide | Reviewed | ' + statuses.join(' | ') + ' |',
+    '|---|' + '---:|'.repeat(statuses.length + 1))
+  for (const guide of [...new Set(reviewedRows.map(row => row[1])), 'Total']) {
+    const entries = reviewedRows.filter(row => guide === 'Total' || row[1] === guide)
+    lines.push('| ' + guide + ' | ' + entries.length + ' | ' +
+      statuses.map(state => entries.filter(row => row[4] === state).length).join(' | ') + ' |')
   }
   lines.push('', '## Named regression scenarios', '',
     'The 490a cases address the audit of commit `490a0a5`. Each row identifies the path exercised and its source. The [scenario definitions](../scripts/rules-scenarios.js) specify which test titles must pass. The [test inventory](regression-cases.json) also protects each individual test and parameter case across the suite.', '',
