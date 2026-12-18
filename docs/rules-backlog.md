@@ -75,7 +75,7 @@ Ten individual Weapons passages moved to partial at `c0b7d80`.
 
 ### Future ammunition reviewed after c0b7d80
 
-Three manual passages and three related GM table rows moved to partial. The 560 individual reviews now include 109 partial, 29 manual, 27 GM and 395 reference only.
+Three manual passages and three related GM table rows moved to partial. The 560 individual reviews then included 109 partial, 29 manual, 27 GM and 395 reference only.
 
 | Completed Weapons passages | Executable scenarios | Remaining player or GM steps |
 | --- | --- | --- |
@@ -84,11 +84,21 @@ Three manual passages and three related GM table rows moved to partial. The 560 
 | plasma-coated/1 · Future pp. 73–74, FUTURE-98 | plasma-shot | Enter the armor bonus included in target Defense for a direct attack. Leave it blank for manual resolution. Apply resistance to each component in roll history. Use the ballistic share for the odd point. |
 | seeker/1 · Future pp. 73–74 | seeker-shot, future-suppression | Check the attack breakdown for the ranged bonus. Shots, including misses and suppression, use loaded ammunition. The GM resolves suppression saves. |
 
-Resume with **Weapons**. Filter `reports/reviewed-passages.csv` by Status = manual. These 29 rows have been inventoried and still need a second pass. Keep the same IDs as each group moves into executable coverage. For a row that stays manual after review, record its ID and reason here so it leaves this queue.
+### PL 7 concussion weapons and gravity snare reviewed after 0205bd4
+
+Three Weapons passages moved to partial. The 560 individual reviews now include 112 partial, 26 manual, 27 GM and 395 reference only. The gravity-prototypes scenario covers GM approval, named issue, equip and reload for all three. Resolve acquisition separately. Rifle and snare use standard attacks only despite the printed S (FUTURE-102). No ammunition is listed. Weapon records persist locally. Target follow-ups belong to the current session.
+
+| Completed Weapons passages | Executable scenarios | Remaining player or GM steps |
+| --- | --- | --- |
+| concussion-rifle/1 · Future pp. 73–74, 82–83, Core p. 215, FUTURE-54, FUTURE-101 | gravity-prototypes, concussion-impact | Enter damage dealt after reductions and actual distance to a solid surface. Confirm gravity, Tumble and saves. Apply movement, prone and collision damage to the target. |
+| concussion-rod/1 · Future pp. 73–74, FUTURE-100 | gravity-prototypes, rod-split | Resolve resistance after splitting the final roll, including critical hits. Bludgeoning gets the odd point. |
+| gravity-snare/1 · Future pp. 73–74 | gravity-prototypes, snare-save | Confirm uncertain hits and report the target’s Reflex result. Corrections keep the duration roll. Track rounds and adjudicate escape on the target. |
+
+Resume with **Weapons**. Filter `reports/reviewed-passages.csv` by Status = manual. These 26 rows have been inventoried and still need a second pass. Keep the same IDs as each group moves into executable coverage. For a row that stays manual after review, record its ID and reason here so it leaves this queue.
 
 | Queue | Rows | Next checks |
 | --- | ---: | --- |
-| Weapons | 23 | Start with the concussion rifle, concussion rod and gravity snare (Future pp. 73–74). Check named prototypes, damage types, saves, gadgets and firing restrictions against approved availability. |
+| Weapons | 20 | Start with dissolver, gravitic and stun grenades (Future pp. 73–74). Check burst areas, repeated saves, immunity and expenditure. |
 | Campaign and Characters | 6 | Observer-specific recognition, age and physical details, and cargo transfers. Preserve manual aging and separate base scores. |
 
 The 27 GM and 395 reference-only individual rows await their own passes. The 11,940 remaining guide passages inherit section decisions. To isolate them, subtract IDs in the reviewed CSV from guide passage IDs in `reports/rules-coverage.csv` and exclude adjudications and scenario rows. Promote checked passages to explicit review mappings, with their own evidence for any partial behavior. Keep the original 560 separate in future counts using the reviewed IDs at `61eefd9`.

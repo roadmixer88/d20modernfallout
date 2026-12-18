@@ -4,6 +4,7 @@ import { armorPrototype } from '../../../packages/rules/prototype-armor.js'
 import { isShield } from '../../../packages/rules/shield.js'
 import { restoreLoad } from '../../../packages/rules/apocalypse-load.js'
 import { normalizeLot, lotName } from '../../../packages/rules/future-ammo.js'
+import { gravityProfile } from '../../../packages/compendium/gravity-weapons.js'
 import { carriedItems, unitWeight, itemWeight, incompleteLoad } from '../../../packages/rules/carrying.js'
 export { unitWeight }
 
@@ -73,6 +74,13 @@ export function prepareInventoryRow(fields, existing) {
 }
 
 function prepareItem(fields, existing) {
+  const prototype = (existing ?? fields).prototypeWeapon
+  const profile = gravityProfile(prototype)
+  if (profile) {
+    const prototypeWeapon = { model: profile.model, designation: prototype.designation.trim(), approved: true }
+    return { row: { ...existing, prototypeWeapon, name: profile.name, quantity: 1,
+      weight: profile.weightLb + ' lb', stockUnit: 'weapon' } }
+  }
   if (fields.customEquipment || existing?.customEquipment) {
     let profile
     try {

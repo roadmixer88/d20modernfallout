@@ -109,5 +109,8 @@ export const evidence = {
   'weapons#deflecting/1': 'future-loads deflecting-shot skip-minimum',
   'weapons#plasma-coated/1': 'future-loads plasma-shot',
   'weapons#seeker/1': 'future-loads seeker-shot future-suppression',
+  'weapons#concussion-rifle/1': 'gravity-prototypes concussion-impact',
+  'weapons#concussion-rod/1': 'gravity-prototypes rod-split',
+  'weapons#gravity-snare/1': 'gravity-prototypes snare-save',
   'weapons#plasma-grenade/1': 'prototype-resolution prototype-spend prototype-weapons',
 }

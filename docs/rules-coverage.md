@@ -17,7 +17,7 @@ See the [review backlog](rules-backlog.md), [campaign decisions](rules-adjudicat
 | [skills](/compendium/guide-skills.html) · Skill list, quick skills and checks | 775 | 563 | 50 | 162 | 0 | 0 | 0 | 3 |
 | [feats](/compendium/guide-feats.html) · Creation, advancement and feat effects | 564 | 425 | 60 | 21 | 58 | 0 | 0 | 37 |
 | [combat](/compendium/guide-combat.html) · Combat, Overview and round tracking | 332 | 187 | 65 | 80 | 0 | 0 | 0 | 15 |
-| [weapons](/compendium/guide-weapons.html) · Gear, attacks and full attacks | 877 | 430 | 275 | 148 | 24 | 0 | 0 | 20 |
+| [weapons](/compendium/guide-weapons.html) · Gear, attacks and full attacks | 877 | 433 | 272 | 148 | 24 | 0 | 0 | 24 |
 | [equipment](/compendium/guide-equipment.html) · Catalog, inventory and use | 1112 | 73 | 664 | 375 | 0 | 0 | 0 | 1 |
 | [armor](/compendium/guide-armor.html) · Gear, Defense, hazard saves and damage | 219 | 53 | 66 | 66 | 34 | 0 | 0 | 12 |
 | [trade](/compendium/guide-trade.html) · Barter, Wealth and negotiation | 228 | 22 | 159 | 47 | 0 | 0 | 0 | 0 |
@@ -40,12 +40,12 @@ The review started with 566 unclassified passages at `0e5875b`. Four outdated no
 | classes | 305 | 26 | 0 | 4 | 275 | 0 | 0 |
 | combat | 5 | 5 | 0 | 0 | 0 | 0 | 0 |
 | feats | 97 | 39 | 0 | 0 | 58 | 0 | 0 |
-| weapons | 75 | 18 | 23 | 10 | 24 | 0 | 0 |
-| Total | 560 | 109 | 29 | 27 | 395 | 0 | 0 |
+| weapons | 75 | 21 | 20 | 10 | 24 | 0 | 0 |
+| Total | 560 | 112 | 26 | 27 | 395 | 0 | 0 |
 
 ## Evidence for partially automated passages
 
-Each of these 109 passages names the scenarios that must pass in a fresh verification run. Match the IDs below to the [scenario table](#named-regression-scenarios). The CSV reports their result in **Scenario evidence** and keeps **Status** partial so manual steps and external decisions stay visible.
+Each of these 112 passages names the scenarios that must pass in a fresh verification run. Match the IDs below to the [scenario table](#named-regression-scenarios). The CSV reports their result in **Scenario evidence** and keeps **Status** partial so manual steps and external decisions stay visible.
 
 | Passage | Supported workflow and limits | Required scenarios |
 |---|---|---|
@@ -156,6 +156,9 @@ Each of these 109 passages names the scenarios that must pass in a fresh verific
 | [weapons#deflecting/1](/compendium/guide-weapons.html#deflecting) | Offer Skip Shot on eligible shots. Confirm the surface and remove eligible cover from target Defense (Core pp. 87–88, Future pp. 73–74) | future-loads deflecting-shot skip-minimum |
 | [weapons#plasma-coated/1](/compendium/guide-weapons.html#plasma-coated) | Enter the armor included in Defense. Split the rolled total before resolving resistances separately (Future pp. 73–74) | future-loads plasma-shot |
 | [weapons#seeker/1](/compendium/guide-weapons.html#seeker) | Add +1 only to ranged attacks with loaded seeker rounds. Confirm prototype supply (Future pp. 73–74) | future-loads seeker-shot future-suppression |
+| [weapons#concussion-rifle/1](/compendium/guide-weapons.html#concussion-rifle) | Enter damage dealt and actual distance to the surface. GM resolves saves and movement (Future pp. 73–74, Core p. 215) | gravity-prototypes concussion-impact |
+| [weapons#concussion-rod/1](/compendium/guide-weapons.html#concussion-rod) | Split rolled damage with the extra point to bludgeoning. Resolve resistance separately (Future pp. 73–74) | gravity-prototypes rod-split |
+| [weapons#gravity-snare/1](/compendium/guide-weapons.html#gravity-snare) | Confirm hit and target save to roll duration. Resolve escape and track the target separately (Future pp. 73–74) | gravity-prototypes snare-save |
 | [weapons#gauss-rifle/1](/compendium/guide-weapons.html#gauss-rifle) | Confirm a hit and enter the target save. Apply double robot damage independently of shutdown (Future Tech pp. 19–20, FUTURE-28). | prototype-resolution prototype-weapons |
 | [weapons#plasma-grenade/1](/compendium/guide-weapons.html#plasma-grenade) | Confirm the landing and target saves. Use a shared five-foot burst roll and spend the grenade (Future Tech pp. 20–21, FUTURE-27). | prototype-resolution prototype-spend prototype-weapons |
 
@@ -165,6 +168,10 @@ The 490a cases address the audit of commit `490a0a5`. Each row identifies the pa
 
 | Case | Subject and path | Source | Implementation | Regression |
 |---|---|---|---|---|
+| gravity-prototypes | PL 7 prototypes · Confirm approval, equip, reload and restrict ranged devices to standard attacks | Future 73–74 · FUTURE-102 | [gravity-weapons.js](../packages/compendium/gravity-weapons.js) | [gravity-weapons.test.jsx](../apps/web/src/gravity-weapons.test.jsx) |
+| rod-split | Concussion rod · Split critical damage including Knockout Blow and give odd points to bludgeoning | Future 73–74 · FUTURE-100 | [concussion.js](../packages/rules/concussion.js) | [gravity-weapons.test.jsx](../apps/web/src/gravity-weapons.test.jsx) |
+| concussion-impact | Concussion rifle · Calculate push, prone save and falling damage using actual distance, gravity and Tumble | Future 73–74, 82–83, Core 215 · FUTURE-101 | [concussion.js](../packages/rules/concussion.js) | [concussion.test.jsx](../apps/web/src/concussion.test.jsx) |
+| snare-save | Gravity snare · Resolve hit and target save, retain duration through corrections and show escape checks | Future 73–74 · FUTURE-102 | [gravity-snare.jsx](../apps/web/src/views/gravity-snare.jsx) | [gravity-snare.test.jsx](../apps/web/src/gravity-snare.test.jsx) |
 | future-lots | PL 7 ammunition · Confirm named acquisition, DCs, restrictions, caliber and persistence for three 20-round lots | Future 73 | [future-gear.jsx](../apps/web/src/views/future-gear.jsx) | [future-gear.test.jsx](../apps/web/src/future-gear.test.jsx) |
 | future-loads | Special loads · Track supply, weight, action limits, original reserves and catalog changes | Core 87,96–98,122,136, Future 73–74 · FALLOUT-56 | [future-ammo.js](../packages/rules/future-ammo.js) | [future-ammo.test.js](../apps/web/src/future-ammo.test.js) |
 | deflecting-shot | Deflecting · Keep Skip Shot damage for the last round without permanently granting the feat | Future 73, Core 87–88 · FUTURE-99 | [attack-options.js](../packages/rules/attack-options.js) | [future-shot.test.jsx](../apps/web/src/future-shot.test.jsx) |
@@ -534,6 +541,9 @@ Each entry corresponds to the same ID in the campaign decisions. The local repor
 | FUTURE-97 | partial | Pay Mastercrafter XP once per project | [workshop.js](../packages/rules/workshop.js) | [workshop.test.jsx](../apps/web/src/workshop.test.jsx) |
 | FUTURE-98 | partial | Assign odd plasma-coated damage to ballistic before target resistance | [future-shot.js](../packages/rules/future-shot.js) | [future-shot.test.jsx](../apps/web/src/future-shot.test.jsx) |
 | FUTURE-99 | partial | Require two damage dice for Skip Shot from either source | [attack-options.js](../packages/rules/attack-options.js) | [future-shot.test.jsx](../apps/web/src/future-shot.test.jsx) |
+| FUTURE-100 | partial | Split rod damage before resistance with odd points to bludgeoning | [concussion.js](../packages/rules/concussion.js) | [gravity-weapons.test.jsx](../apps/web/src/gravity-weapons.test.jsx) |
+| FUTURE-101 | partial | Use the GM-confirmed distance to the solid surface for impact | [concussion.js](../packages/rules/concussion.js) | [concussion.test.jsx](../apps/web/src/concussion.test.jsx) |
+| FUTURE-102 | partial | Offer standard attacks only for rifle and snare after prototype approval | [attack-options.js](../packages/rules/attack-options.js) | [gravity-weapons.test.jsx](../apps/web/src/gravity-weapons.test.jsx) |
 | APOCALYPSE-01 | GM | Determine total cover and remaining radiation exposure |  |  |
 | APOCALYPSE-02 | partial | Grant Lawbringer goods at entry and after allegiance review | [advanced-features.js](../packages/rules/advanced-features.js) | [advanced-features.test.js](../apps/web/src/advanced-features.test.js) |
 | APOCALYPSE-03 | partial | Grant Development and MP at Evolutionary level ten | [advanced-features.js](../packages/rules/advanced-features.js) | [advanced-features.test.js](../apps/web/src/advanced-features.test.js) |

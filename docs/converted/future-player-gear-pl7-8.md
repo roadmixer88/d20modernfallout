@@ -63,15 +63,15 @@ Seeker ammunition gives +1 on ranged attacks using it.
 
 #### Concussion rifle
 
-A hit deals 2d10 concussion damage and pushes the target directly away by 5 feet for every 5 damage. The target must succeed on a Fortitude save with DC equal to damage dealt or fall prone. If thrown into a solid surface, take falling damage as for a fall equal to the distance thrown.
+A hit deals 2d10 concussion damage and pushes the target directly away by 5 feet for every 5 damage. The target must succeed on a Fortitude save with DC equal to damage dealt or fall prone. If thrown into a solid surface, take falling damage as for a fall equal to the distance thrown. In 2277 use the actual distance traveled to the surface and allow standard attacks only despite the printed S (FUTURE-101, FUTURE-102).
 
 #### Concussion rod
 
-A successful hit deals 2d8 damage, half bludgeoning and half concussion.
+A successful hit deals 2d8 damage, half bludgeoning and half concussion. In 2277 give any odd point to bludgeoning before resistance (FUTURE-100).
 
 #### Gravity snare
 
-A hit requires a DC 13 Reflex save. On failure, the target is entangled and unable to move for 1d6 rounds. It can escape with a DC 40 Escape Artist check or break free with a DC 30 Strength check.
+A hit requires a DC 13 Reflex save. On failure, the target is entangled and unable to move for 1d6 rounds. It can escape with a DC 40 Escape Artist check or break free with a DC 30 Strength check. In 2277 allow standard attacks only despite the printed S (FUTURE-102).
 
 #### Dissolver grenade
 

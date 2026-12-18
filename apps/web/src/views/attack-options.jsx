@@ -4,6 +4,7 @@ import { plasmaTarget } from '../../../../packages/rules/future-shot.js'
 import { actsAsDisabled, pendingAttack } from '../../../../packages/rules/injury-recovery.js'
 import React from 'react'
 import { NervePinch } from './feat-actions.jsx'
+import { GravitySnare } from './gravity-snare.jsx'
 import { adjacentTarget, isLongarm, meleeTrades, objectSizes, improvisedAttack, rabidAttack } from '../../../../packages/rules/attack-options.js'
 import { featCount } from '../../../../packages/rules/passives.js'
 import { diceFormula } from '../../../../packages/rules/dice.js'
@@ -105,6 +106,7 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
   const state = character.combatChoices ?? {}
   const update = patch => onChange({ ...state, ...patch })
   const rollKey = profile.rollKey ?? id
+  const snare = weapon.gravityModel === 'Gravity snare'
   const last = state.last?.id === rollKey ? state.last : null
   const { shot } = options
   const round = weapon.futureLoad?.type
@@ -137,12 +139,12 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
   const useStreet = street && state.street === id && !spent
   const boost = options.boosts?.find(row => row.remaining && state.boost === row.name)?.name
   const boosted = last?.boost && last.hit !== false
-  const strike = (spec, fastShot = false) => onRoll({ ...spec, shot, boost, ...(fastShot && { fastShot }), onNatural: (die, failed, total, { weapon: publish = update } = {}) => {
+  const strike = (spec, fastShot = false) => onRoll({ ...spec, shot, boost, ...(snare && { snareKey: rollKey }), ...(fastShot && { fastShot }), onNatural: (die, failed, total, { weapon: publish = update } = {}) => {
     const defense = spec.cleave != null ? '' : target
     const hit = !failed && unarmedHit(die, spec.modifier, defense, total)
     publish({ boost: null, cleave: null, ...(spec.cleave != null && { target: '' }), last: { id: rollKey, attack: spec,
       defense, round, skipDice: options.mode === 'Skip Shot' ? damage : undefined,
-      irradiated: weapon.apocalypse?.payload === 'Irradiated debris', boost, hit, threat: !shot?.area && hit !== false && die >= options.threat, checks: 0 } })
+      irradiated: weapon.apocalypse?.payload === 'Irradiated debris', boost, hit, threat: !snare && !shot?.area && hit !== false && die >= options.threat, checks: 0 } })
   } })
   function confirm() {
     const roll = unarmedConfirmation(character, last.attack)
@@ -156,6 +158,7 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
   function deal(spec) {
     onRoll({ ...spec, strengthDamage: weapon.damageAbility === 'STR', critical: !!confirmed, copies, multiplier: options.increased ? 1.5 : undefined,
       plasma: (last?.attack ? last.round : round) === 'Plasma-coated',
+      gravityModel: weapon.gravityModel,
       mutationDice: boosted ? [...(options.mutationDice ?? []), { name: 'Mutation Damage Boost', extra: '1d6' }] : options.mutationDice,
       ...(attack.mutationUse && { mutationUse: attack.mutationUse }),
       extraDice: useStreet ? '1d4' : options.extraDice, extraName: useStreet ? 'Streetfighting' : options.mode })
@@ -165,6 +168,7 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
   }
   return <>
     {shot && <small>{shot.rounds} round{shot.rounds > 1 ? 's' : ''} · {loaded == null ? 'Track ammunition manually' : loaded + ' loaded'}{empty && ' · Reload in Gear'} {shot.effect}</small>}
+    {weapon.designation && <small>PL 7 · {weapon.designation}</small>}
     {weapon.apocalypse?.payload && <small>{weapon.apocalypse.payload} loaded</small>}
     {round && <small>{round} · {weapon.futureLoad.designation}</small>}
     {plasma && <small>{adjusted ? 'Plasma-coated Defense ' + adjusted.defense + ' · armor +' + adjusted.armor :
@@ -179,10 +183,11 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
       : renderAttack ? renderAttack(options.beyond || empty ? undefined : strike) : <RollButton onRoll={options.beyond || empty ? undefined : strike} label={name + ' attack'} {...attack} modifier={pendingAttack(character) ? null : attack.modifier}>
       {showTotals ? 'Attack ' + attackTotal : 'Attack'}
     </RollButton>}
+    {snare ? <GravitySnare {...{ last, onRoll, update }} /> :
     <RollButton onRoll={suppress || (shot?.area && !last?.hit) ? undefined : deal} label={name + ' damage'} dice={dice ?? null}
       {...damageRoll} modifier={last?.pinched ? null : modifier} rows={rows} minimum={1}>
       {confirmed ? 'Critical damage' : showTotals ? 'Damage ' + (last?.skipDice ?? damageTotal) : 'Damage'}
-    </RollButton>
+    </RollButton>}
     <NervePinch dc={options.pinchDC} last={last} onRoll={onRoll} onResolve={() => update({ last: { id: rollKey, pinched: true }, cleave: null, street: null })} />
     {!suppress && state.cleave?.rollKey === rollKey && <FollowUp character={character} attack={state.cleave.attack}
       highest={profile.highest ?? attack} onStrike={strike} ranged={options.ranged} onRoll={onRoll} />}
@@ -210,7 +215,7 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
     {threat && !confirmed && !last.failed && last.checks < checks &&
       <button type="button" onClick={confirm}>Confirm {name}{checks > 1 ? ' ' + (last.checks + 1) + '/2' : ''}</button>}
     <details className="attack-options">
-      <summary>Roll options · {options.threat === 20 ? '20' : options.threat + '–20'} ×{factor}</summary>
+      <summary>Roll options{!snare && ' · ' + (options.threat === 20 ? '20' : options.threat + '–20') + ' ×' + factor}</summary>
       <div>
         {options.increment > 0 && <small>Range increment · {options.increment} ft</small>}
         {!!options.substitutions.length && <label>Attack ability<select value={state.abilities?.[id] ?? 'best'}
@@ -226,10 +231,10 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
           onChange={e => update({ threeRound: e.target.checked ? id : null })} /> Weapon has a three-round burst setting</label>}
         {street && <label><input type="checkbox" disabled={spent} checked={!!useStreet}
           onChange={e => update({ street: e.target.checked ? id : null })} /> Streetfighting {spent ? '· Used this round' : '+1d4'}</label>}
-        {!shot?.area && !suppress && <label><input type="checkbox" checked={!!confirmed} disabled={!!(threat && options.automatic)}
+        {!snare && !shot?.area && !suppress && <label><input type="checkbox" checked={!!confirmed} disabled={!!(threat && options.automatic)}
           onChange={e => update({ last: { ...last, id: rollKey, confirmed: e.target.checked } })} /> Confirmed critical</label>}
         {options.increased && <small>Increased Damage · +50% of base damage</small>}
-        {options.automatic && <small>{options.automatic} · automatic confirmation on hit</small>}
+        {!snare && options.automatic && <small>{options.automatic} · automatic confirmation on hit</small>}
       </div>
     </details>
   </>

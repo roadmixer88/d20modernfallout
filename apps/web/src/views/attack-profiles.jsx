@@ -78,10 +78,11 @@ function inventoryAttacks(weapons, species) {
     return {
       attackType, damage, proficiency,
       damageAbility: attackType === 'Melee' ? 'STR' : undefined, twoHanded,
-      summary: damage ? `${damage} base damage` : 'Damage unavailable',
-      details: [['Attack type', attackType], ['Base damage', damage], ['Damage type', damageType],
-        ['Critical threat', critical], ['Proficiency', proficiency]],
+      summary: profile.model === 'Gravity snare' ? 'Reflex DC 13' : damage ? `${damage} base damage` : 'Damage unavailable',
+      details: [['Attack type', attackType], ...(profile.model === 'Gravity snare' ? [['Effect', 'Reflex DC 13']] :
+        [['Base damage', damage], ['Damage type', damageType], ['Critical threat', critical]]), ['Proficiency', proficiency]],
       ...profile, inventoryId: item.id, quantity: item.quantity, capacity: item.capacity, apocalypse: item.apocalypse,
+      gravityModel: item.prototypeWeapon?.model, designation: item.prototypeWeapon?.designation,
       futureLoad: item.loaded > 0 && item.futureLoad && eligibleWeapon(item, profile) ? item.futureLoad : undefined,
       id: legacyId ?? item.equipment ?? `inventory-${item.id}`, name: item.name, source: sourceLabel(profile.source),
     }
@@ -213,7 +214,8 @@ export function weaponRolls(profile, character, onRoll, onChange, showTotals = f
   </>
   const critical = profile.weapon.summary?.split(' · ').find(part => part.includes('critical'))
   const attackSummary = options.chooseHands ? 'Attack pending' : `${attackTotal} attack`
-  return { actions, summary: [attackSummary, `Damage ${damageTotal}`, critical].filter(Boolean).join(' · ') }
+  const effect = profile.weapon.gravityModel === 'Gravity snare' ? 'Reflex DC 13' : `Damage ${damageTotal}`
+  return { actions, summary: [attackSummary, effect, critical].filter(Boolean).join(' · ') }
 }
 
 export function namedAttacks(character, species, weapons, includeUnequipped = false) {

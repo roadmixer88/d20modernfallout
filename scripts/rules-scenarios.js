@@ -19,6 +19,10 @@ const classReview = 'review-classes.test.js'
 const featReview = 'review-feats.test.js'
 const featActions = 'feat-actions.test.jsx'
 export const scenarios = [
+  ['gravity-prototypes','weapons','PL 7 prototypes','Confirm approval, equip, reload and restrict ranged devices to standard attacks','Future 73–74','packages/compendium/gravity-weapons.js','gravity-weapons.test.jsx','Gravity weapons ·','FUTURE-102'],
+  ['rod-split','weapons','Concussion rod','Split critical damage including Knockout Blow and give odd points to bludgeoning','Future 73–74',rules+'concussion.js','gravity-weapons.test.jsx','Gravity weapons · rod splits','FUTURE-100'],
+  ['concussion-impact','weapons','Concussion rifle','Calculate push, prone save and falling damage using actual distance, gravity and Tumble','Future 73–74, 82–83, Core 215',rules+'concussion.js','concussion.test.jsx','Concussion rifle ·','FUTURE-101'],
+  ['snare-save','weapons','Gravity snare','Resolve hit and target save, retain duration through corrections and show escape checks','Future 73–74',views+'gravity-snare.jsx','gravity-snare.test.jsx','Gravity snare ·','FUTURE-102'],
   ['future-lots','weapons','PL 7 ammunition','Confirm named acquisition, DCs, restrictions, caliber and persistence for three 20-round lots','Future 73',views+'future-gear.jsx','future-gear.test.jsx','Future gear ·'],
   ['future-loads','weapons','Special loads','Track supply, weight, action limits, original reserves and catalog changes','Core 87,96–98,122,136, Future 73–74',rules+'future-ammo.js','future-ammo.test.js','Future ammunition ·','FALLOUT-56'],
   ['deflecting-shot','weapons','Deflecting','Keep Skip Shot damage for the last round without permanently granting the feat','Future 73, Core 87–88',rules+'attack-options.js','future-shot.test.jsx','Future shot · Deflecting','FUTURE-99'],

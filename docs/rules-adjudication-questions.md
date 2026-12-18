@@ -232,6 +232,9 @@ Use this list for the adjudication session after conversion. PDF page numbers ar
 | FUTURE-97 | When is Mastercrafter XP spent again? | **Resolved.** Pay 250 XP per point once per project before the first Craft check. A failed attempt requires new materials and another double work period. A new project has its own XP cost. *Future*, p. 13 and *Core*, pp. 54–56. |
 | FUTURE-98 | Which damage type receives the odd point from plasma-coated ammunition? | **Resolved.** Give the extra point to ballistic. Split the full damage total before resistance. A result of 9 deals 5 ballistic and 4 fire. *d20 Future*, PDF pp. 73–74. |
 | FUTURE-99 | Can Skip Shot reduce a weapon to zero damage dice? | **Resolved.** Require at least two damage dice for Skip Shot, whether using the feat or deflecting rounds. Apply −2 on the attack and remove one die. *Core*, PDF pp. 87–88 and *d20 Future*, PDF pp. 73–74. |
+| FUTURE-100 | Which half gets odd concussion rod damage? | **Resolved.** Split the final total before resistance. Give the odd point to bludgeoning, so 9 yields 5 bludgeoning and 4 concussion. *d20 Future*, PDF pp. 73–74. |
+| FUTURE-101 | How far does a concussion rifle throw a target for impact damage? | **Resolved.** Use actual distance traveled to the solid surface. A 20-foot push stopped after 5 feet causes no falling damage. Apply FUTURE-54. *d20 Future*, PDF pp. 73–74, 82–83 and *Core*, PDF p. 215. |
+| FUTURE-102 | Which firing modes apply to the concussion rifle and gravity snare? | **Resolved.** Standard attacks only for both. Table 3–11 prints S with no magazine. Neither spends ammunition or offers Double Tap, suppression or Skip Shot. *d20 Future*, PDF pp. 73–74, *Core*, PDF pp. 80–82, 87–88 and *Fallout*, PDF pp. 46–47. |
 
 ## Apocalypse
 

@@ -76,13 +76,13 @@ export function namedOptions(hero, armor, item, type, dice, choices = {}, reach 
   const heavy = feature(hero, 'Heavy Handed')
   const formula = diceFormula(dice)
   const modes = []
-  if (firearm && rates.includes('S') && has('Double Tap')) modes.push('Double Tap')
+  if (!item.gravityModel && firearm && rates.includes('S') && has('Double Tap')) modes.push('Double Tap')
   if (firearm && rates.includes('A') && has('Burst Fire')) modes.push('Burst Fire')
   const round = ranged && item.futureLoad?.type
-  if (ranged && formula?.count > 1 && (has('Skip Shot') || round === 'Deflecting')) modes.push('Skip Shot')
+  if (!item.gravityModel && ranged && formula?.count > 1 && (has('Skip Shot') || round === 'Deflecting')) modes.push('Skip Shot')
   const gun = ranged && (item.kind === 'firearm' || isLongarm(item) || item.weaponGroup === 'handgun' ||
     (!item.kind && firearm))
-  const shot = gun || (ranged && (item.magazineCapacity || item.capacity || rates.includes('A') || rates.includes('S')))
+  const shot = !item.gravityModel && (gun || (ranged && (item.magazineCapacity || item.capacity || rates.includes('A') || rates.includes('S'))))
     ? firePlan(item, rates, has, choices, modes) : undefined
   const mode = modes.includes(choices.mode) && choices.item === item.id ? choices.mode : ''
   if (round === 'Seeker' && shot && !shot.suppress) attack.push(['Seeker ammunition', 1])

@@ -1,5 +1,7 @@
 import React, { memo, useId, useState } from 'react'
 import { plasmaDamage } from '../../../../packages/rules/future-shot.js'
+import { Concussion } from '../views/concussion.jsx'
+import { rodDamage } from '../../../../packages/rules/concussion.js'
 import { jinxedFailure } from '../../../../packages/rules/jinxed.js'
 import { specialRollOptions } from '../../../../packages/rules/special-rolls.js'
 import { checkModifier, diceFormula } from '../../../../packages/rules/dice.js'
@@ -36,9 +38,10 @@ function rollLabel(entry) {
   return jinxedFailure(entry.exposed, entry.roll.dice[0]) ? 'Jinxed · automatic failure · ' + entry.label : entry.label
 }
 
-const RollEntry = memo(function RollEntry({ entry, children }) {
+const RollEntry = memo(function RollEntry({ entry, drafts, children }) {
   const { roll, rows, minimum } = entry
   const split = entry.plasma && plasmaDamage(entry.result)
+  const rod = entry.gravityModel === 'Concussion rod' && rodDamage(entry.result)
   const description = useId()
   const breakdown = [
     [`${roll.count}d${roll.sides}`, roll.dice.join(' + '), 'dice'],
@@ -59,6 +62,8 @@ const RollEntry = memo(function RollEntry({ entry, children }) {
       <div className="roll-breakdown" id={description}>
         <Breakdown rows={breakdown} />
         {split && <small>Plasma-coated · {split.ballistic} ballistic + {split.fire} fire before resistance</small>}
+        {entry.gravityModel === 'Concussion rifle' && <Concussion key={entry.result} total={entry.result} entry={entry} drafts={drafts} />}
+        {rod && <small>Concussion rod · {rod.bludgeoning} bludgeoning + {rod.concussion} concussion before resistance</small>}
         {entry.knockdown && <small>Knockdown · Target rolls Fortitude vs damage dealt (DC {entry.result} before reductions) or falls prone.</small>}
       </div>
       {children}
@@ -68,7 +73,7 @@ const RollEntry = memo(function RollEntry({ entry, children }) {
 
 const pageSize = 25
 
-function RollPages({ entries, children }) {
+function RollPages({ entries, drafts, children }) {
   const [selection, setSelection] = useState(null)
   const latest = entries[0].id
   const start = selection?.latest === latest ? selection.start : 0
@@ -87,7 +92,7 @@ function RollPages({ entries, children }) {
     )}
     <ol key={start} className="roll-list" start={start + 1}>
       {entries.slice(start, start + pageSize).map(entry => (
-        <RollEntry key={entry.id} entry={entry}>{entry === entries[0] && children}</RollEntry>
+        <RollEntry drafts={drafts} key={entry.id} entry={entry}>{entry === entries[0] && children}</RollEntry>
       ))}
     </ol>
   </>
@@ -129,6 +134,7 @@ export function RollHistory({ character = {}, entries, onRoll, roster = [], onMo
   const latest = entries[0]
   // Save feedback belongs to the roll, even while its page is unmounted.
   const [feedback, setFeedback] = useState(null)
+  const [drafts] = useState(() => new WeakMap())
   const expanded = view !== 'collapsed'
   const sizeLabel = {
     collapsed: 'Expand roll history',
@@ -158,7 +164,7 @@ export function RollHistory({ character = {}, entries, onRoll, roster = [], onMo
           </Disclosure>
         )}
         {expanded && (latest ? (
-          <RollPages key={character.id} entries={entries}>
+          <RollPages drafts={drafts} key={character.id} entries={entries}>
             {onModify && <RollActions entry={latest} character={character} roster={roster}
               message={feedback && feedback.id === latest.id ? feedback.message : ''}
               onModify={option => setFeedback({ id: latest.id, message: onModify(option) })} />}

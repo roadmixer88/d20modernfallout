@@ -25,6 +25,8 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
   const [turn, setTurn] = useState({})
   const combatChoices = turn.id === character.id ? turn.choices : undefined
   function onCombatChange(choices) {
+    const last = choices?.last
+    if ((last?.snareHit || last?.snare) && history[0]?.snareKey === last.id) resolveRoll()
     setTurn({ id: character.id, choices })
   }
 
@@ -138,6 +140,7 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
   }
 
   function sheetRoll(spec) {
+    if (spec.snareDuration) return recordRoll({ label: spec.label, dice: '1d6', modifier: 0 })
     const { targets = [] } = spec
     // A close throw spends the attack action without an attack check.
     const attack = spec.attackAction || (targets.includes('attack.roll') && !spec.confirmation)
@@ -196,7 +199,7 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
     return result
   }
 
-  function recordRoll({ label, dice, modifier, rows = [], minimum, targets, interactive = false, onNatural, pendingField, critical, multiplier, copies, strengthDamage, plasma }) {
+  function recordRoll({ label, dice, modifier, rows = [], minimum, targets, interactive = false, onNatural, pendingField, critical, multiplier, copies, strengthDamage, plasma, gravityModel, snareKey }) {
     const outcome = rollWithTraits(character, { dice, modifier, rows, targets, critical, multiplier, copies })
     const roll = outcome?.roll
     if (!roll) return
@@ -204,7 +207,7 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
       targets?.some(target => target === 'skill.check' || target === 'attack.roll')
     const entry = {
       id: ++rollId.current, label, roll, rows: outcome.rows, minimum, targets, critical, multiplier, copies, resolved: !interactive,
-      exposed, pendingField, plasma,
+      exposed, pendingField, plasma, gravityModel, snareKey,
       result: minimum == null ? roll.total : Math.max(minimum, roll.total),
     }
     const failed = jinxedFailure(exposed, roll.dice[0])

@@ -26,6 +26,6 @@ export function knockoutDamage({ weapon, damage, damageRoll, options, attack }) 
   if (formula.adjustment) rows.push(['Formula modifier', formula.adjustment])
   rows.push(['Critical ×' + copies, (copies - 1) * modifier])
   return { ...damageRoll, rows, modifier: copies * modifier, dice: copies * formula.count + 'd' + formula.sides,
-    minimum: 1, critical: true, copies, strengthDamage: weapon.damageAbility === 'STR',
+    gravityModel: weapon.gravityModel, minimum: 1, critical: true, copies, strengthDamage: weapon.damageAbility === 'STR',
     multiplier: options.increased ? 1.5 : undefined, mutationDice: options.mutationDice, mutationUse: attack.mutationUse }
 }

@@ -226,6 +226,9 @@ export const adjudications = {
   'FUTURE-97': ['partial', 'Pay Mastercrafter XP once per project', 'packages/rules/workshop.js', 'apps/web/src/workshop.test.jsx'],
   'FUTURE-98': ['partial', 'Assign odd plasma-coated damage to ballistic before target resistance', 'packages/rules/future-shot.js', 'apps/web/src/future-shot.test.jsx'],
   'FUTURE-99': ['partial', 'Require two damage dice for Skip Shot from either source', 'packages/rules/attack-options.js', 'apps/web/src/future-shot.test.jsx'],
+  'FUTURE-100': ['partial', 'Split rod damage before resistance with odd points to bludgeoning', 'packages/rules/concussion.js', 'apps/web/src/gravity-weapons.test.jsx'],
+  'FUTURE-101': ['partial', 'Use the GM-confirmed distance to the solid surface for impact', 'packages/rules/concussion.js', 'apps/web/src/concussion.test.jsx'],
+  'FUTURE-102': ['partial', 'Offer standard attacks only for rifle and snare after prototype approval', 'packages/rules/attack-options.js', 'apps/web/src/gravity-weapons.test.jsx'],
   // APOCALYPSE
   'APOCALYPSE-01': ['GM', 'Determine total cover and remaining radiation exposure', '', ''],
   'APOCALYPSE-02': ['partial', 'Grant Lawbringer goods at entry and after allegiance review', 'packages/rules/advanced-features.js', 'apps/web/src/advanced-features.test.js'],

@@ -17,6 +17,11 @@ const weaponReaders = ['starting-equipment.js', 'setting-profiles.js', '../rules
 // Only these readers can use partial bundles. The catalog and
 // manual need the entire source, including reference-only records.
 export const sheetInputs = {
+  'converted/future-player-gear-pl7-8.json': {
+    readers: ['gravity-weapons.js', 'future-ammunition.js'],
+    include: record => /^future\.table\.table-3-1[123]-/.test(record.id),
+    project: ({ id, rows }) => ({ id, rows }),
+  },
   'core-pilot.json': {
     readers: ['character-creation.js', 'setting-options.js'],
     include: record => ['class', 'occupation', 'feat', 'talent'].includes(record.kind),

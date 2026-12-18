@@ -271,6 +271,11 @@
   "apps/web/src/components/totals.test.jsx": [
     "distinguishes missing totals from zero and discloses contributions with supplied sources"
   ],
+  "apps/web/src/concussion.test.jsx": [
+    "Concussion rifle · Tumble reduces distance and Reflex DC, half damage rounds down (Core p. 215)",
+    "Concussion rifle · damage dealt sets push and Fortitude, GM confirms collision distance (Future pp. 73–74)",
+    "Concussion rifle · gravity changes sides and caps only dice at twenty (FUTURE-54)"
+  ],
   "apps/web/src/conditions.test.js": [
     "Rad-X caps its own scoped contribution and recalculates after separate expirations",
     "combination doses compete with each parent per ability in either dose order",
@@ -499,6 +504,17 @@
     "FUTURE-95 Soldier powered armor award checks both prerequisites with [\"light\"]",
     "FUTURE-95 Soldier powered armor award checks both prerequisites with [\"medium\"]",
     "FUTURE-95 Soldier powered armor award checks both prerequisites with []"
+  ],
+  "apps/web/src/gravity-snare.test.jsx": [
+    "Gravity snare · miss skips the save and success cannot be rerolled (Future pp. 73–74)",
+    "Gravity snare · verify an unknown hit in Quick Attacks and record one duration in Combat (Future pp. 73–74)"
+  ],
+  "apps/web/src/gravity-weapons.test.jsx": [
+    "Gravity weapons · profiles match both printed tables and require approval (Future pp. 73–74)",
+    "Gravity weapons · rifle damage opens push, save and actual collision distance after reload",
+    "Gravity weapons · rod splits nonlethal critical damage from Knockout Blow",
+    "Gravity weapons · rod splits the final critical total, giving odd damage to bludgeoning",
+    "Gravity weapons · standard firing only even with feats, no invented ammunition (FUTURE-102)"
   ],
   "apps/web/src/historical-armor.test.jsx": [
     "Historical armor · eight portable presets match Table 2-11 (Past p. 28)",

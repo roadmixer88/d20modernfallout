@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react'
 import { HistoricalArmor } from './historical-armor.jsx'
 import { BrainBuster } from './brain-buster.jsx'
 import { FutureGear, FutureLoad } from './future-gear.jsx'
+import { GravityWeapons } from './gravity-weapons.jsx'
 import { eligibleWeapon } from '../../../../packages/rules/future-ammo.js'
 import { ApocalypseGear, ApocalypseLoad, DebrisWarning } from './apocalypse-gear.jsx'
 import { ScratchArmor } from './scratch-armor.jsx'
@@ -176,7 +177,7 @@ function InventoryEditor({ item, record, onEdit, onRemove }) {
       setFeedback('Edit canceled.')
     }} className="gear-form">
       <div className="gear-fields">
-        {!item.catalogId && !item.customEquipment && !item.futureLot && !item.futureLoad &&
+        {!item.prototypeWeapon && !item.catalogId && !item.customEquipment && !item.futureLot && !item.futureLoad &&
           <CustomFields key={`${item.stockType ?? ''}:${revision}`} item={item} />}
         {item.catalogId && record?.weightLb == null && (item.localWeight || unitWeight(item.weight) == null) &&
           <label>
@@ -184,7 +185,7 @@ function InventoryEditor({ item, record, onEdit, onRemove }) {
             <input name="localWeight" type="number" step="any" min="0" placeholder="Unknown"
               defaultValue={unitWeight(item.weight) ?? ''} />
           </label>}
-        {(item.capacity == null || item.quantity !== 1) && (
+        {!item.prototypeWeapon && (item.capacity == null || item.quantity !== 1) && (
           <label>
             {item.stockUnit === 'finished-dose' ? 'Finished doses' : record?.packQuantity > 1 ? 'Packs' : 'Quantity'}
             <input key={item.quantity} name="quantity" defaultValue={item.quantity ?? 1} type="number" min="0" step="1" required />
@@ -199,8 +200,8 @@ function InventoryEditor({ item, record, onEdit, onRemove }) {
         )}
       </div>
       <div className="edit-controls">
-        {!item.apocalypse && <button type="submit">Save</button>}
-        {!item.apocalypse && <button type="reset">Cancel</button>}
+        {!item.prototypeWeapon && !item.apocalypse && <button type="submit">Save</button>}
+        {!item.prototypeWeapon && !item.apocalypse && <button type="reset">Cancel</button>}
         <button type="button" ref={removeButton} aria-expanded={confirming} onClick={() => setConfirming(true)}>
           Remove item
         </button>
@@ -306,7 +307,8 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
       : quantity > 1 ? `${formatWeight(perItem)} each · ${formatWeight(perItem * quantity)} total` : formatWeight(perItem * quantity)
     const stored = item.carryStatus === 'stored'
     const summary = [stored && 'Stored', item.shieldHeld && 'Shield in hand', item.carryStatus === 'worn' && 'Worn clothing', entry?.equipped && 'Equipped', item.customEquipment && 'Custom',
-      item.catalogId?.startsWith('homebrew.') && 'Catalog linked', units, mass, incompleteLoad(item) && 'Ammo weight unknown']
+      item.catalogId?.startsWith('homebrew.') && 'Catalog linked', item.prototypeWeapon?.designation,
+      units, mass, incompleteLoad(item) && 'Ammo weight unknown']
       .filter(Boolean).join(' · ')
     const target = entry?.legacyId ?? item.equipment ?? `inventory-${id}`
     const action = entry?.equipped ? 'Unequip' : 'Equip'
@@ -453,6 +455,7 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
       {groupHeading('Weapons', loadout.weapons.map(entry => entry.item), 'weapon')}
       {onAddInventory && <ApocalypseGear key={character.id} onAdd={onAddInventory} />}
       {onAddInventory && <FutureGear key={'future-' + character.id} onAdd={onAddInventory} />}
+      {onAddInventory && <GravityWeapons key={'weapons-' + character.id} onAdd={onAddInventory} />}
       {onAddInventory && <BrainBuster key={'brain-' + character.id} onAdd={onAddInventory} />}
       {loadout.weapons.length ? loadout.weapons.map(entry => inventoryRow(entry.item, entry, 'weapons')) : <p>No weapons recorded.</p>}
       {groupHeading('Armor', loadout.armor.map(entry => entry.item), 'armor')}
