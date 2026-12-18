@@ -19,7 +19,7 @@ See the [review backlog](rules-backlog.md), [campaign decisions](rules-adjudicat
 | [combat](/compendium/guide-combat.html) · Combat, Overview and round tracking | 332 | 187 | 65 | 80 | 0 | 0 | 0 | 15 |
 | [weapons](/compendium/guide-weapons.html) · Gear, attacks and full attacks | 877 | 414 | 288 | 151 | 24 | 0 | 0 | 7 |
 | [equipment](/compendium/guide-equipment.html) · Catalog, inventory and use | 1112 | 73 | 664 | 375 | 0 | 0 | 0 | 1 |
-| [armor](/compendium/guide-armor.html) · Gear, Defense, hazard saves and damage | 219 | 43 | 76 | 66 | 34 | 0 | 0 | 5 |
+| [armor](/compendium/guide-armor.html) · Gear, Defense, hazard saves and damage | 219 | 53 | 66 | 66 | 34 | 0 | 0 | 12 |
 | [trade](/compendium/guide-trade.html) · Barter, Wealth and negotiation | 228 | 22 | 159 | 47 | 0 | 0 | 0 | 0 |
 | [health](/compendium/guide-health.html) · Exposure, conditions, treatment and recovery | 385 | 244 | 51 | 90 | 0 | 0 | 0 | 12 |
 | [mutations](/compendium/guide-mutations.html) · Eligibility, purchases, exchanges and effects | 440 | 255 | 153 | 21 | 11 | 0 | 0 | 6 |
@@ -34,27 +34,37 @@ The review started with 566 unclassified passages at `0e5875b`. Four outdated no
 
 | Guide | Reviewed | partial | manual | GM | reference only | unimplemented | unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| armor | 27 | 6 | 10 | 1 | 10 | 0 | 0 |
+| armor | 27 | 16 | 0 | 1 | 10 | 0 | 0 |
 | campaign | 37 | 0 | 1 | 11 | 25 | 0 | 0 |
 | characters | 14 | 5 | 5 | 1 | 3 | 0 | 0 |
 | classes | 305 | 26 | 0 | 4 | 275 | 0 | 0 |
 | combat | 5 | 5 | 0 | 0 | 0 | 0 | 0 |
 | feats | 97 | 39 | 0 | 0 | 58 | 0 | 0 |
 | weapons | 75 | 2 | 36 | 13 | 24 | 0 | 0 |
-| Total | 560 | 83 | 52 | 30 | 395 | 0 | 0 |
+| Total | 560 | 93 | 42 | 30 | 395 | 0 | 0 |
 
 ## Evidence for partially automated passages
 
-Each of these 83 passages names the scenarios that must pass in a fresh verification run. Match the IDs below to the [scenario table](#named-regression-scenarios). The CSV reports their result in **Scenario evidence** and keeps **Status** partial so manual steps and external decisions stay visible.
+Each of these 93 passages names the scenarios that must pass in a fresh verification run. Match the IDs below to the [scenario table](#named-regression-scenarios). The CSV reports their result in **Scenario evidence** and keeps **Status** partial so manual steps and external decisions stay visible.
 
 | Passage | Supported workflow and limits | Required scenarios |
 |---|---|---|
+| [armor#armor-and-protective-equipment/1](/compendium/guide-armor.html#armor-and-protective-equipment) | Plan pieces, quality, penalties and caps. Record completed suits and apply effects manually (Fallout pp. 75–77, FALLOUT-16, FALLOUT-57) | scratch-armor |
 | [armor#armor-and-protective-equipment/2](/compendium/guide-armor.html#armor-and-protective-equipment) | Check PL 4, 5 and 6 suit profiles in Gear. Local supply, faction access and manufacturing remain GM decisions (Fallout pp. 74–75, campaign availability) | armor-supply prototype-armor |
 | [armor#armor-and-protective-equipment/3](/compendium/guide-armor.html#armor-and-protective-equipment) | Check PL 4, 5 and 6 suit profiles in Gear. Local supply, faction access and manufacturing remain GM decisions (Fallout pp. 74–75, campaign availability) | armor-supply prototype-armor |
 | [armor#armor-and-protective-equipment/4](/compendium/guide-armor.html#armor-and-protective-equipment) | Check PL 4, 5 and 6 suit profiles in Gear. Local supply, faction access and manufacturing remain GM decisions (Fallout pp. 74–75, campaign availability) | armor-supply prototype-armor |
 | [armor#armor-and-protective-equipment/5](/compendium/guide-armor.html#armor-and-protective-equipment) | Check PL 4, 5 and 6 suit profiles in Gear. Local supply, faction access and manufacturing remain GM decisions (Fallout pp. 74–75, campaign availability) | armor-supply prototype-armor |
 | [armor#armor-and-protective-equipment/6](/compendium/guide-armor.html#armor-and-protective-equipment) | Check PL 4, 5 and 6 suit profiles in Gear. Local supply, faction access and manufacturing remain GM decisions (Fallout pp. 74–75, campaign availability) | armor-supply prototype-armor |
 | [armor#armor-and-protective-equipment/8](/compendium/guide-armor.html#armor-and-protective-equipment) | Fit matching helmets per suit and apply +5 to the two protected hazards. Record spare parts separately (Fallout pp. 73–75) | armor-supply helmet |
+| [armor#armor/1](/compendium/guide-armor.html#armor) | Record eight historical suits. Confirm acquisition and nonstandard speed limits (Past p. 28) | historical-armor |
+| [armor#improvised-shield/1](/compendium/guide-armor.html#improvised-shield) | Hold a shield and stack Defense and armor penalty. GM confirms proficiency and players confirm free hands (Apocalypse p. 27, APOCALYPSE-14) | shield-defense shield-hand |
+| [armor#silent-suit/1](/compendium/guide-armor.html#silent-suit) | Apply the approved Silent suit equipment bonus while worn. GM controls access (Future p. 75) | silent-suit |
+| [armor#space-combat-suit/1](/compendium/guide-armor.html#space-combat-suit) | Apply Powered proficiency. Resolve seal, communications and zero-gravity maneuvering at the table (Future p. 75, FUTURE-43) | space-suit |
+| [armor#space-combat-suit/2](/compendium/guide-armor.html#space-combat-suit) | Apply Powered proficiency. Resolve seal, communications and zero-gravity maneuvering at the table (Future p. 75, FUTURE-43) | space-suit |
+| [armor#chameleonic-surface/1](/compendium/guide-armor.html#chameleonic-surface) | Apply the highest Hide bonus once. Confirm prototype access and seal (Future p. 75, FUTURE-39) | armor-gadgets |
+| [armor#chameleonic-surface/2](/compendium/guide-armor.html#chameleonic-surface) | Apply the highest Hide bonus once. Confirm prototype access and seal (Future p. 75, FUTURE-39) | armor-gadgets |
+| [armor#chameleonic-surface/3](/compendium/guide-armor.html#chameleonic-surface) | Apply the highest Hide bonus once. Confirm prototype access and seal (Future p. 75, FUTURE-39) | armor-gadgets |
+| [armor#gravlight-systems/1](/compendium/guide-armor.html#gravlight-systems) | Adjust approved PL 7 suits and cap movement at base speed. Settle costs separately (Future Tech p. 22) | armor-gadgets |
 | [characters#age-physical-details-and-carrying-capacity/4](/compendium/guide-characters.html#age-physical-details-and-carrying-capacity) | Core p. 122 and FALLOUT-56. Compare actual weight with fractional thresholds including Small Frame. | 490a-H6 |
 | [characters#academic/2](/compendium/guide-characters.html#academic) | Core p. 33. Require age 23, three eligible skills, competence on overlaps and +3 Wealth. | academic |
 | [characters#academic/3](/compendium/guide-characters.html#academic) | Core p. 33. Require age 23, three eligible skills, competence on overlaps and +3 Wealth. | academic |
@@ -139,6 +149,13 @@ The 490a cases address the audit of commit `490a0a5`. Each row identifies the pa
 
 | Case | Subject and path | Source | Implementation | Regression |
 |---|---|---|---|---|
+| scratch-armor | Scratch-built armor · Check paired limbs, distinct materials, group caps, worst quality and Gear reload | Fallout 75–77 · FALLOUT-16 FALLOUT-57 | [scratch-armor.js](../packages/rules/scratch-armor.js) | [scratch-armor.test.jsx](../apps/web/src/scratch-armor.test.jsx) |
+| historical-armor | Historical armor · Check eight profiles, acquisition, proficiency, speed and Defense after reload | Past 28 | [historical-armor.js](../packages/compendium/historical-armor.js) | [historical-armor.test.jsx](../apps/web/src/historical-armor.test.jsx) |
+| shield-defense | Improvised shield · Stack Defense and penalties, check touch, storage and GM confirmation | Apocalypse 27 · APOCALYPSE-14 | [shield.js](../packages/rules/shield.js) | [shield.test.jsx](../apps/web/src/shield.test.jsx) |
+| shield-hand | Improvised shield · Block occupied hands in Quick, Combat and Gear including ammunition expenditure | Apocalypse 27 · APOCALYPSE-14 | [paired-attacks.js](../packages/rules/paired-attacks.js) | [shield-attacks.test.jsx](../apps/web/src/shield-attacks.test.jsx) |
+| silent-suit | Silent suit · Check prototype approval and competing Move Silently equipment bonuses | Future 75 | [skill-totals.js](../apps/web/src/skill-totals.js) | [prototype-armor.test.jsx](../apps/web/src/prototype-armor.test.jsx) |
+| space-suit | Space combat suit · Check Powered proficiency, penalties and speed after reload | Future 75 · FUTURE-43 | [prototype-armor.js](../packages/rules/prototype-armor.js) | [prototype-armor.test.jsx](../apps/web/src/prototype-armor.test.jsx) |
+| armor-gadgets | Chameleonic Surface and Gravlight Systems · Check PL limits, highest Hide bonus, Purchase DC, Defense, Dex, penalty and speed caps | Future 75, Future Tech 22 · FUTURE-39 | [prototype-armor.js](../packages/rules/prototype-armor.js) | [prototype-armor.test.jsx](../apps/web/src/prototype-armor.test.jsx) |
 | knockout-blow | Knockout Blow · Check full-round eligibility, size, AP adjustments and automatic critical damage | Core 142,148 · FALLOUT-41 | [knockout-blow.js](../packages/rules/knockout-blow.js) | [knockout-blow.test.jsx](../apps/web/src/knockout-blow.test.jsx) |
 | knockout-conversion | Nonlethal Force · Check native nonlethal profiles, lethal conversion and Investigator waiver | Core 108,148,182–184 · CORE-26 | [knockout-blow.js](../packages/rules/knockout-blow.js) | [knockout-blow.test.jsx](../apps/web/src/knockout-blow.test.jsx) |
 | melee-aid | Aid Another · Check Defense 10, disabled action, scoped choice and adjusted roll | Core 149 | [aid-another.jsx](../apps/web/src/views/aid-another.jsx) | [aid-another.test.jsx](../apps/web/src/aid-another.test.jsx) |
@@ -347,7 +364,8 @@ Each entry corresponds to the same ID in the campaign decisions. The local repor
 | FALLOUT-13 | partial | Verify the species summary shows Toughness and two choices. Confirm all three grants on save | [species-options.js](../apps/web/src/species-options.js) | [species-options.test.js](../apps/web/src/species-options.test.js) |
 | FALLOUT-14 | partial | Check adjacency for the longarm attack penalty | [attack-options.js](../packages/rules/attack-options.js) | [firearm-profiles.test.jsx](../apps/web/src/firearm-profiles.test.jsx) |
 | FALLOUT-15 | partial | Apply running Defense by attack type | [defense.js](../packages/rules/defense.js) | [defense-context.test.jsx](../apps/web/src/defense-context.test.jsx) |
-| FALLOUT-16 | manual | Calculate material and quality adjustments for a scratch-built suit |  |  |
+| FALLOUT-16 | partial | Plan material and quality adjustments and record the suit | [scratch-armor.js](../packages/rules/scratch-armor.js) | [scratch-armor.test.jsx](../apps/web/src/scratch-armor.test.jsx) |
+| FALLOUT-57 | partial | Add each special material penalty once per suit | [scratch-armor.js](../packages/rules/scratch-armor.js) | [scratch-armor.test.jsx](../apps/web/src/scratch-armor.test.jsx) |
 | FALLOUT-17 | partial | Track matching helmet protection per powered suit | [armor-fitting.js](../packages/rules/armor-fitting.js) | [armor-fitting.test.jsx](../apps/web/src/armor-fitting.test.jsx) |
 | FALLOUT-18 | manual | Use the corrected Buggy speed and Scouter capacity during play |  |  |
 | FALLOUT-19 | partial | Check AK112 starting ammunition, with other cartridge variants reviewed separately | [starting-equipment.js](../packages/compendium/starting-equipment.js) | [starting-equipment.test.js](../apps/web/src/starting-equipment.test.js) |
@@ -426,11 +444,11 @@ Each entry corresponds to the same ID in the campaign decisions. The local repor
 | FUTURE-36 | manual | Use a 15-foot burst with sequential saves and respect stun immunity (Future pp. 73–74, FUTURE-36) | [future-player-gear-pl7-8.json](../rules/converted/future-player-gear-pl7-8.json) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
 | FUTURE-37 | GM | PL 7 plasma pistol approval uses Licensed (+1), DC 17 and standard power packs (Future pp. 73–74, FUTURE-37) | [future-player-gear-pl7-8.json](../rules/converted/future-player-gear-pl7-8.json) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
 | FUTURE-38 | manual | Apply the cloud to living creatures and organic materials. Roll Reflex each affected turn for half (Future pp. 73–74, FUTURE-38) | [future-player-gear-pl7-8.json](../rules/converted/future-player-gear-pl7-8.json) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
-| FUTURE-39 | manual | Apply one highest Hide bonus, including +10 for sealed armor. Track purchase DC +6 manually (Future p. 75, FUTURE-39) | [future-player-gear-pl7-8.json](../rules/converted/future-player-gear-pl7-8.json) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
+| FUTURE-39 | partial | Use one highest Hide bonus on approved PL 7 armor | [prototype-armor.js](../packages/rules/prototype-armor.js) | [prototype-armor.test.jsx](../apps/web/src/prototype-armor.test.jsx) |
 | FUTURE-40 | manual | Modify Listen DC only for the suppressed item | [future-player-gear-pl7-8.json](../rules/converted/future-player-gear-pl7-8.json) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
 | FUTURE-41 | reference only | The PL 8 psionic grenade requires independent saves if used outside the standard ceiling (Future p. 77, FUTURE-41) | [future-player-gear-pl7-8.json](../rules/converted/future-player-gear-pl7-8.json) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
 | FUTURE-42 | reference only | PL 8 Boost Armor exceeds the ceiling. Its +10 feet follows the printed speed (Future p. 78, FUTURE-42) | [future-player-gear-pl7-8.json](../rules/converted/future-player-gear-pl7-8.json) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
-| FUTURE-43 | reference only | Classify Space combat suit and Boost Armor as powered |  |  |
+| FUTURE-43 | partial | Apply Powered proficiency to the Space combat suit. Boost Armor remains PL 8 reference | [prototype-armor.js](../packages/rules/prototype-armor.js) | [prototype-armor.test.jsx](../apps/web/src/prototype-armor.test.jsx) |
 | FUTURE-44 | reference only | Use Large ship software pricing |  |  |
 | FUTURE-45 | reference only | Use standard missile range rules for internal bursts |  |  |
 | FUTURE-46 | reference only | Pool ship shields before applying damage |  |  |
@@ -498,6 +516,7 @@ Each entry corresponds to the same ID in the campaign decisions. The local repor
 | APOCALYPSE-11 | GM | Set local TU values and negotiate a single Barter adjustment |  |  |
 | APOCALYPSE-12 | partial | Offer both eligible Salvager exotic proficiencies | [advanced-bonus-feats.js](../packages/compendium/advanced-bonus-feats.js) | [feat-preview.test.js](../apps/web/src/feat-preview.test.js) |
 | APOCALYPSE-13 | partial | Track a daily allowance per boosted mutation, including misses | [unarmed.js](../packages/rules/unarmed.js) | [review-feats.test.js](../apps/web/src/review-feats.test.js) |
+| APOCALYPSE-14 | partial | Stack held shield Defense and penalties with worn armor | [shield.js](../packages/rules/shield.js) | [shield.test.jsx](../apps/web/src/shield.test.jsx) |
 | PAST-01 | partial | Grant Sweep once before Trailblazing | [advanced-features.js](../packages/rules/advanced-features.js) | [advanced-features.test.js](../apps/web/src/advanced-features.test.js) |
 | PAST-02 | partial | Compare Expedition Explorer level 10 Defense and Reputation with the baseline. Verify Sidekick separately | [campaign-rules.js](../packages/compendium/campaign-rules.js) | [campaign-progression.test.js](../apps/web/src/campaign-progression.test.js) |
 | PAST-03 | partial | Distinguish Expedition Explorer from Ruins Explorer during progression | [advanced-features.js](../packages/rules/advanced-features.js) | [advanced-features.test.js](../apps/web/src/advanced-features.test.js) |

@@ -5,6 +5,7 @@ import { STARTING_GEAR_ITEMS } from '../../../packages/compendium/starting-equip
 import { armorCheckPenalty } from '../../../packages/rules/passive-combat.js'
 import { weaponRestriction } from '../../../packages/rules/weapon-restrictions.js'
 import { armorFitting, armorProtection } from '../../../packages/rules/armor-fitting.js'
+import { prototypeProfile } from '../../../packages/rules/prototype-armor.js'
 
 const campaign = inventoryProfiles().filter(item => ['armor', 'weapon'].includes(item.stockUnit))
 const startingWeapons = Object.values(STARTING_GEAR_ITEMS).filter(item => item.attackType)
@@ -53,7 +54,7 @@ export function equipmentLoadout(character, catalogItems = []) {
   const weapons = []
   const armor = []
   for (const item of character.inventory ?? []) {
-    if (item.stockType || item.stockUnit === 'finished-dose' || item.stockUnit === 'item') continue
+    if (item.scratchArmor || item.stockType || item.stockUnit === 'finished-dose' || item.stockUnit === 'item') continue
     const record = item.customEquipment ?? catalog.get(item.catalogId)
     if (!record && item.catalogId?.startsWith('homebrew.')) continue
     const legacyArmor = character.armor?.find(armor => isLinked(item, armor))
@@ -61,8 +62,9 @@ export function equipmentLoadout(character, catalogItems = []) {
       : !item.customEquipment && recognizedArmor.find(profile => nameKey(profile.name) === nameKey(item.name))
     if (armorProfile) {
       const { blocked, fitting } = armorFitting(species?.name, armorProfile, item)
-      const profile = fitting?.stripped ? { ...armorProfile, strengthBonus: 0 } : armorProfile
-      armor.push({ item, profile, legacyId: legacyArmor?.id, blocked, fitting,
+      const profile = fitting?.stripped ? { ...armorProfile, strengthBonus: 0 }
+        : prototypeProfile(armorProfile, item, parseInt(character.play?.find(([key]) => key === 'Speed')?.[1], 10))
+      armor.push({ item, profile, baseProfile: armorProfile, legacyId: legacyArmor?.id, blocked, fitting,
         equipped: !blocked && selected.armorId === item.id })
       continue
     }

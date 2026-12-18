@@ -1,6 +1,16 @@
 // Every individually reviewed partial passage names the scenarios required to
 // verify its supported behavior. Keep the remaining limits in review-*.js.
 export const evidence = {
+  'armor#armor-and-protective-equipment/1': 'scratch-armor',
+  'armor#armor/1': 'historical-armor',
+  'armor#improvised-shield/1': 'shield-defense shield-hand',
+  'armor#silent-suit/1': 'silent-suit',
+  'armor#space-combat-suit/1': 'space-suit',
+  'armor#space-combat-suit/2': 'space-suit',
+  'armor#chameleonic-surface/1': 'armor-gadgets',
+  'armor#chameleonic-surface/2': 'armor-gadgets',
+  'armor#chameleonic-surface/3': 'armor-gadgets',
+  'armor#gravlight-systems/1': 'armor-gadgets',
   'combat#knockout-blow/1': 'knockout-blow knockout-conversion',
   'combat#helping-allies-and-attacking-an-area/1': 'melee-aid aid-oath',
   'combat#helping-allies-and-attacking-an-area/3': 'throw-range throw-action',

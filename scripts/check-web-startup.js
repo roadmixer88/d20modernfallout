@@ -41,8 +41,7 @@ for (const name of initial) {
 console.log(JSON.stringify({ initial: [...initial], gzipBytes, eagerScreens, rulesInputs: rulesInputs.sort() }))
 assert(initial.size > 0, 'Missing startup JavaScript')
 assert.deepEqual(eagerScreens, [], 'Deferred screen modules loaded on startup')
-for (const file of Object.keys(sheetInputs)) {
-  const source = 'converted/' + file
+for (const source of Object.keys(sheetInputs)) {
   const imports = rulesInputs.filter(id => id.split('?')[0] === source)
   assert.deepEqual(imports, [source + '?sheet'], 'Expected only the sheet projection of ' + source)
 }

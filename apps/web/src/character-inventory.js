@@ -1,5 +1,7 @@
 import { customEquipment } from './custom-equipment.js'
 import { armorFits } from '../../../packages/rules/armor-fitting.js'
+import { armorPrototype } from '../../../packages/rules/prototype-armor.js'
+import { isShield } from '../../../packages/rules/shield.js'
 import { carriedItems, unitWeight } from '../../../packages/rules/carrying.js'
 export { unitWeight }
 
@@ -14,15 +16,22 @@ export function prepareInventoryRow(fields, existing) {
   const result = prepareItem(fields, existing)
   const { row } = result
   if (!row) return result
+  // Keep a scratch suit distinct from legacy equipment with the same display name.
+  if (fields.scratchArmor === true || existing?.scratchArmor) row.scratchArmor = true
   // Editing a note or storage location must not turn an unknown load into zero.
   if (existing?.capacity != null && existing.loaded == null && fields.loaded == null) delete row.loaded
   const carry = fields.carryStatus ?? existing?.carryStatus
   delete row.carryStatus
-  const clothing = (!existing || existing.name === row.name) && !row.stockUnit && !row.equipment && !row.stockType && !row.customEquipment
-  if (carry === 'stored' || (carry === 'worn' && clothing) ||
-      (carry === 'in-use' && /^(backpack|mesh vest)$/i.test(row.name))) row.carryStatus = carry
+  const clothing = (!existing || existing.name === row.name) && !row.stockUnit && !row.equipment && !row.stockType && !row.customEquipment && !isShield(row)
+  if (carry === 'stored' || (carry === 'worn' && clothing && !row.scratchArmor) ||
+      (carry === 'in-use' && !row.scratchArmor && /^(backpack|mesh vest)$/i.test(row.name))) row.carryStatus = carry
   const fit = Object.hasOwn(fields, 'armorFit') ? fields.armorFit : existing?.armorFit
   delete row.armorFit
+  delete row.shieldHeld
+  delete row.shieldProficient
+  if (isShield(row) && row.quantity === 1 && (fields.shieldProficient ?? existing?.shieldProficient) === true) row.shieldProficient = true
+  if (isShield(row) && row.quantity === 1 && carry !== 'stored' &&
+      (fields.shieldHeld ?? existing?.shieldHeld) === true) row.shieldHeld = true
   if (armorFits.includes(fit?.type) && ['Deathclaw', 'Super Mutant'].includes(fit.species) &&
       ['light', 'medium', 'heavy', 'powered'].includes(fit.category) && row.quantity > 0 &&
       (!existing || (row.name === existing.name && !fields.customEquipment))) {
@@ -31,6 +40,10 @@ export function prepareInventoryRow(fields, existing) {
   const helmet = Object.hasOwn(fields, 'matchingHelmet') ? fields.matchingHelmet : existing?.matchingHelmet
   delete row.matchingHelmet
   const stripped = row.armorFit?.type === 'resized' && row.armorFit.category === 'powered'
+  const prototype = armorPrototype(Object.hasOwn(fields, 'armorPrototype') ? fields.armorPrototype : existing?.armorPrototype)
+  delete row.armorPrototype
+  if (prototype && !stripped && row.quantity === 1 && row.stockUnit === 'armor' &&
+      (!existing || (row.name === existing.name && !fields.customEquipment))) row.armorPrototype = prototype
   if (helmet === true && row.quantity > 0 && !row.customEquipment && !stripped &&
       (!existing || row.name === existing.name)) row.matchingHelmet = true
   return result
@@ -138,6 +151,7 @@ export function linkEquipment(item, profile) {
   delete row.armorFit
   delete row.matchingHelmet
   row.catalogId = profile.id
+  delete row.armorPrototype
   if (profile.weightLb == null && customEquipment.weightLb != null) row.localWeight = true
   return applyCatalogProfile(row, profile)
 }

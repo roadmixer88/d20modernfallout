@@ -1,4 +1,5 @@
 import { getAbilityCheck } from './ability-check.js'
+import { heldShield } from './shield.js'
 import { carrying } from './carrying.js'
 import { baseDefenseRows } from './character-creation.js'
 import { conditionEffects, conditionActive } from './conditions.js'
@@ -108,6 +109,8 @@ export function resolveDefense(character, stat, activeArmor, classes, origin, co
     rows.push([`Equipment bonus (${activeArmor.name}${proficiency})`, armorBonus])
   }
   if (!rows.some(([name]) => name.startsWith('Equipment bonus'))) rows.push(['Equipment bonus', 0])
+  const shield = heldShield(character)
+  if (shield) rows.push(['Equipment bonus (Improvised shield)', shield.shieldProficient === true ? 2 : 1])
 
   const { losesDex, adjustments } = context ? defenseSituation(character, context) : { losesDex: false, adjustments: [] }
   const bonuses = passiveDefenseRows(character).concat(adjustments)

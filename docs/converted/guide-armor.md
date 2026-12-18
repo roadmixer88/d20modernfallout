@@ -46,13 +46,13 @@ Choose pieces from [Fallout Table 5-20](fallout-player-equipment.md#table-5-20--
 | Medium | −1 at two pieces and another −1 per extra piece | 25 ft. at three pieces |
 | Heavy | −2 at two pieces and another −2 per extra piece | 20 ft. at three or more pieces |
 
-**2277 mixed sets.** Count pieces separately in each material group and use the strictest applicable speed cap. Add material penalties and the adjustment from the suit’s worst quality once. Check [material effects, quality and upkeep](fallout-armor-vehicle-rules.md#scratch-built-armor) for the individual adjustments.
+**2277 mixed sets.** Count pieces separately in each material group and use the strictest applicable speed cap. Add each distinct material’s special penalty once per suit. Any number of Heavy Metal pieces adds −1 and any number of Ceramic Plate pieces adds −2. Apply the adjustment from the suit’s worst quality once. Check [material effects, quality and upkeep](fallout-armor-vehicle-rules.md#scratch-built-armor) for the individual adjustments.
 
 **Example.** Two medium pieces and two heavy pieces give −1 and −2 respectively. If the worst piece is average quality, four pieces add another −2 for a total armor penalty of −5 before special material effects. Neither group reaches three pieces, so neither material speed cap applies. Average quality still reduces speed by 5 ft.
 
 The general Fallout description includes firearms and energy weapons while the later crafting rule mentions firearms alone. In 2277 subtract **2 Defense once per suit** against either.
 
-Source: *Fallout d20 Rules*, PDF pp. 72, 75–77. FALLOUT-16.
+Source: *Fallout d20 Rules*, PDF pp. 72, 75–77. FALLOUT-16 and FALLOUT-57.
 
 ## Modify or replace armor
 

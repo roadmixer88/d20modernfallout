@@ -1,4 +1,8 @@
 import React, { useRef, useState } from 'react'
+import { HistoricalArmor } from './historical-armor.jsx'
+import { ScratchArmor } from './scratch-armor.jsx'
+import { heldShield, isShield } from '../../../../packages/rules/shield.js'
+import { PrototypeArmor } from './prototype-armor.jsx'
 import { useCatalog } from '../catalog.js'
 import { combatActionBlock, isDefending } from '../../../../packages/rules/total-defense.js'
 import { armorProtection } from '../../../../packages/rules/armor-fitting.js'
@@ -296,7 +300,7 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
     const mass = perItem == null ? quantity > 0 && 'Weight missing'
       : quantity > 1 ? `${formatWeight(perItem)} each · ${formatWeight(perItem * quantity)} total` : formatWeight(perItem * quantity)
     const stored = item.carryStatus === 'stored'
-    const summary = [stored && 'Stored', item.carryStatus === 'worn' && 'Worn clothing', entry?.equipped && 'Equipped', item.customEquipment && 'Custom',
+    const summary = [stored && 'Stored', item.shieldHeld && 'Shield in hand', item.carryStatus === 'worn' && 'Worn clothing', entry?.equipped && 'Equipped', item.customEquipment && 'Custom',
       item.catalogId?.startsWith('homebrew.') && 'Catalog linked', units, mass]
       .filter(Boolean).join(' · ')
     const target = entry?.legacyId ?? item.equipment ?? `inventory-${id}`
@@ -325,6 +329,18 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
         )}
         {entry?.blocked && <p>{entry.blocked}</p>}
         {entry?.fitting && <ArmorFit entry={entry} onEdit={onEditInventory} onStatus={setEquipStatus} />}
+        {isShield(item) && onEditInventory && <div className="gear-form">
+          <p>One hand occupied · Defense +{item.shieldProficient ? 2 : 1} · Armor penalty −1. Both stack with worn armor. Track one shield per row.</p>
+          <label><input type="checkbox" name="shieldProficient" disabled={quantity !== 1} checked={!!item.shieldProficient}
+            onChange={e => setEquipStatus(onEditInventory(id, { shieldProficient: e.target.checked }).message || '')} /> GM confirmed shield proficiency</label>
+          <label><input type="checkbox" name="shieldHeld" checked={!!item.shieldHeld}
+            disabled={stored || quantity !== 1 || equipBlocked || (!item.shieldHeld && !!heldShield(character))}
+            onChange={e => setEquipStatus(onEditInventory(id, { shieldHeld: e.target.checked }).message || '')} /> Hold shield</label>
+        </div>}
+        {entry?.profile.progressLevel === 7 && entry.profile.stockUnit === 'armor' && onEditInventory &&
+          quantity === 1 && !entry.fitting?.stripped &&
+          <PrototypeArmor key={JSON.stringify(Object.entries(entry.baseProfile).sort(([a], [b]) => a.localeCompare(b)))}
+            character={character} entry={entry} onEdit={onEditInventory} />}
         {electricalBonus && <p>While equipped, add +{electricalBonus} to Fortitude when taking electrical damage. Roll in Overview.</p>}
         {helmetBonus && !entry.fitting?.stripped && <div className="gear-form">
           <label><input type="checkbox" checked={item.matchingHelmet === true}
@@ -388,9 +404,9 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
             }}>
             <option value="carried">Carried</option>
             <option value="stored">Stored elsewhere</option>
-            {!entry && !item.stockType && !item.stockUnit && !item.equipment &&
+            {!entry && !item.stockType && !item.stockUnit && !item.equipment && !item.scratchArmor && !isShield(item) &&
               <option value="worn">Worn clothing</option>}
-            {/^(backpack|mesh vest)$/i.test(name) && <option value="in-use">In use for carrying</option>}
+            {!item.scratchArmor && /^(backpack|mesh vest)$/i.test(name) && <option value="in-use">In use for carrying</option>}
           </select>
           {entry?.equipped && <small>Unequip before storing.</small>}
         </label>}
@@ -428,6 +444,13 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
       {groupHeading('Weapons', loadout.weapons.map(entry => entry.item), 'weapon')}
       {loadout.weapons.length ? loadout.weapons.map(entry => inventoryRow(entry.item, entry, 'weapons')) : <p>No weapons recorded.</p>}
       {groupHeading('Armor', loadout.armor.map(entry => entry.item), 'armor')}
+      {onAddInventory && <button type="button" onClick={() => {
+        const result = onAddInventory({ name: 'Improvised shield', weight: '7 lb', note: 'Apocalypse p. 27 · 3 TU' })
+        setEquipStatus(result.message || (result.ok ? 'Shield added. Open it under Inventory to hold it.' : 'Could not record shield.'))
+      }}>Record acquired improvised shield (7 lb · 3 TU)</button>}
+      {onAddInventory && <PrototypeArmor key={'prototype-' + character.id} character={character} onAdd={onAddInventory} />}
+      {onAddInventory && <HistoricalArmor key={'past-' + character.id} character={character} onAdd={onAddInventory} />}
+      {onAddInventory && <ScratchArmor key={'scratch-' + character.id} onAdd={onAddInventory} />}
       {loadout.armor.length ? loadout.armor.map(entry => inventoryRow(entry.item, entry, 'armor')) : <p>No armor recorded.</p>}
       <p className="status gear-equip-status" role="status">{equipStatus}</p>
       {groupHeading('Consumables', supplies.map(entry => entry.item))}

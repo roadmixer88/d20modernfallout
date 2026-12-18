@@ -1,6 +1,7 @@
 import { combatActionBlock } from './total-defense.js'
 import { actsAsDisabled, finishDisabledAction, pendingAttack } from './injury-recovery.js'
 import { carrying } from './carrying.js'
+import { shieldHandBlock } from './paired-attacks.js'
 
 export const gaussId = 'future-tech.equipment.gauss-rifle'
 export const plasmaId = 'future-tech.equipment.plasma-grenade'
@@ -11,6 +12,7 @@ export function prototypeBlock(character, armor, item) {
     (item.carryStatus === 'stored' && 'Retrieve this item first.') ||
     (!item.quantity && 'None remaining.') ||
     (carrying(character, armor).overloaded && 'Reduce the carried load before attacking.') ||
+    (item.catalogId === gaussId && shieldHandBlock(character, { weaponGroup: 'longarm' })) ||
     (item.catalogId === gaussId && item.loaded === 0 && 'Record loaded rounds before firing.')
 }
 

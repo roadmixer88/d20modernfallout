@@ -125,7 +125,7 @@ Treat exposure as two categories weaker. Low and mild exposures have no effect. 
 
 ## Improvised shield
 
-The hand holding the shield cannot use a weapon.
+The hand holding the shield cannot use a weapon. **2277 (APOCALYPSE-14).** Add +1 Defense, or +2 when the GM confirms proficiency. The shield’s Defense and −1 armor penalty stack with worn armor.
 
 ### Table 2-14 — General Equipment
 

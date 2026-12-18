@@ -4,10 +4,11 @@ import { skillCheck } from '../../../packages/rules/skill-check.js'
 import { skillCheckEffects, skillMastery } from '../../../packages/rules/class-effects.js'
 import { getAbilityCheck } from '../../../packages/rules/ability-check.js'
 import { conditionEffects } from '../../../packages/rules/conditions.js'
+import { heldShield } from '../../../packages/rules/shield.js'
 
 const poweredMovementSkills = new Set(['Drive', 'Pilot', 'Ride', 'Swim'])
 
-export function armorSkillRules(skill, armor) {
+export function armorSkillRules(skill, armor, character) {
   const ride = skill.id === 'core.skill.ride'
   const poweredNonproficiency = armor?.powered && !armor.proficient
   const applies = poweredNonproficiency
@@ -18,7 +19,10 @@ export function armorSkillRules(skill, armor) {
   if (skill.id === 'core.skill.move-silently' && armor?.moveSilentlyPenalty) {
     modifiers.push([`Movement noise (${armor.name})`, armor.moveSilentlyPenalty])
   }
-  const fastMountPenalty = ride && !armor?.powered ? armor?.armorPenalty : null
+  const shield = character && heldShield(character)
+  if (shield && skill.armorPenalty && !ride) modifiers.push(['Improvised shield', -1])
+  const mount = ride && !armor?.powered ? armor?.armorPenalty : null
+  const fastMountPenalty = ride && shield ? (mount ?? 0) - 1 : mount
   let note = 'Does not apply'
   if (skill.armorPenalty) note = armor === undefined ? skill.armorNote ?? 'May apply' : 'No active penalty'
   if (fastMountPenalty) note = skill.armorNote
@@ -46,16 +50,22 @@ function skillBonuses(character, skill, livingTarget = false) {
   return { bonuses, hasLivingSpot }
 }
 
-export function skillTotals(character, skill, activeArmor, armorRules = armorSkillRules(skill, activeArmor), situational = []) {
+export function skillTotals(character, skill, activeArmor, armorRules = armorSkillRules(skill, activeArmor, character), situational = []) {
   const entries = character.skillModifiers?.[skill.id] ?? []
   const ability = getAbilityCheck(character, skill.ability, activeArmor)
   const adjustments = [...ability.rows.slice(1), ...armorRules.modifiers,
     ...loadSkillPenalty(character, skill, activeArmor), ...vehicleAdjustments(character)]
   const { bonuses, hasLivingSpot } = skillBonuses(character, skill)
+  if (activeArmor?.silentSuit && skill.id === 'core.skill.move-silently') {
+    bonuses.push({ source: activeArmor.name, amount: 10, type: 'equipment' })
+  }
+  if (activeArmor?.hideBonus && skill.id === 'core.skill.hide') {
+    bonuses.push({ source: 'Chameleonic Surface', amount: activeArmor.hideBonus, type: 'untyped' })
+  }
   const manual = entries.filter(entry => entry.source !== 'Occupation competence bonus')
   const check = skillCheck(skill, manual, adjustments, [...bonuses, ...situational])
   const fastMount = armorRules.fastMountPenalty ? skillCheck(skill, manual, [
-    ...adjustments, [`Armor penalty (${activeArmor.name})`, armorRules.fastMountPenalty],
+    ...adjustments, [heldShield(character) ? 'Fast mount armor penalty' : `Armor penalty (${activeArmor.name})`, armorRules.fastMountPenalty],
   ], bonuses) : null
   // Recalculate all matching effects together so scoped and general Mentats
   // bonuses compete for the same skill instead of being added twice.

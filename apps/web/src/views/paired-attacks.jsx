@@ -56,7 +56,7 @@ export function PairedAttacks({ character, profiles, activeArmor, onRoll, contex
   const primary = items.find(item => item.key === choices.primary) ?? items[0]
   const offItems = items.filter(item => !item.weapon.repeatableNatural)
   const off = !primary.weapon.repeatableNatural && offItems.find(item => item.key === choices.off)
-  const result = fullAttack(character, primary, off, activeArmor)
+  const result = fullAttack(character, primary, off, activeArmor, size)
   const pick = (hand, label, selected) => <label>{label}
     <select value={selected?.key ?? ''} onChange={event => change(hand, event.target.value)}>
       {hand === 'off' && <option value="">None</option>}
@@ -70,7 +70,7 @@ export function PairedAttacks({ character, profiles, activeArmor, onRoll, contex
       {pick('primary', 'Primary hand', primary)}
       {!primary.weapon.repeatableNatural && pick('off', 'Off hand', off)}
       {items.filter(item => !item.known && (item === primary || item === off) &&
-        (off || item.options?.chooseHands || item.use)).map(item =>
+        (off || item.options?.chooseHands || item.options?.shieldBlock || item.use)).map(item =>
         <label key={item.key}>{item.weapon.name} use
           <select value={item.use ?? ''} onChange={event => change('use-' + item.key, event.target.value)}>
             <option value="">Choose…</option><option value="light">Light</option>

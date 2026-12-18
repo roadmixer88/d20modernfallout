@@ -459,6 +459,12 @@
     "FUTURE-95 Soldier powered armor award checks both prerequisites with [\"medium\"]",
     "FUTURE-95 Soldier powered armor award checks both prerequisites with []"
   ],
+  "apps/web/src/historical-armor.test.jsx": [
+    "Historical armor · eight portable presets match Table 2-11 (Past p. 28)",
+    "Historical armor · equip, reload and apply speed, Dex and penalty (proficient false)",
+    "Historical armor · equip, reload and apply speed, Dex and penalty (proficient true)",
+    "Historical armor · nonstandard base speed needs a confirmed limit"
+  ],
   "apps/web/src/hunter-traps.test.jsx": [
     "Hunter traps · group damage rolls once per confirmed creature and never repeats (FALLOUT-33)",
     "Hunter traps · profiles follow class level and Fallout p. 41, FALLOUT-33",
@@ -871,6 +877,14 @@
     "old saves credit only missing starting sources and retain non-feat adjustments",
     "starting feats affect creation, Overview rolls, and repeated loads once (Core pp. 85–88)"
   ],
+  "apps/web/src/prototype-armor.test.jsx": [
+    "Prototype armor · Space combat suit uses Powered proficiency false after reloading (FUTURE-43, FALLOUT-35)",
+    "Prototype armor · Space combat suit uses Powered proficiency true after reloading (FUTURE-43, FALLOUT-35)",
+    "Prototype armor · access and designation required, Silent suit stacks only the highest equipment bonus (Future p. 75)",
+    "Prototype armor · gadgets require one PL 7 host and keep its original stats across edits (Future p. 75, Future Tech p. 22)",
+    "Prototype armor · resized powered suit loses special systems even after a later refit",
+    "Prototype armor · sealed medium uses one Hide bonus and Gravlight caps speed and penalty (FUTURE-39, Future Tech p. 22)"
+  ],
   "apps/web/src/quick-reload.test.jsx": [
     "Historical Quick Reload applies to named weapons only (Past p. 19)",
     "Historical Quick Reload in Gear and Combat preserves manual loads across reload (Past p. 19)",
@@ -948,6 +962,11 @@
     "Salvage feat · retry in a stale tab cannot credit another hero for the same wreck",
     "Salvage feat · retry requires fresh time and one award survives reload and roster changes"
   ],
+  "apps/web/src/scratch-armor.test.jsx": [
+    "Scratch armor · Gear records the maker, salvage, weight and per-piece quality across reload without auto-equipping",
+    "Scratch armor · matching limbs share Defense but count separately for penalties (Fallout Table 5-20, FALLOUT-16)",
+    "Scratch armor · worst quality applies once and material groups cap speed independently (Fallout pp. 75–77)"
+  ],
   "apps/web/src/sense-mutation.test.jsx": [
     "Sense Mutation · AP changes the pending Spot total before finalization and consumes one-use bonuses once",
     "Sense Mutation · disclosure margins, Jinx, tied key scores and distance (Apocalypse pp. 59–60, Core p. 74)",
@@ -958,6 +977,16 @@
     "trusted contexts with UUID support open the sheet",
     "without a supported browser, secure context false, leave saves untouched",
     "without a supported browser, secure context true, leave saves untouched"
+  ],
+  "apps/web/src/shield-attacks.test.jsx": [
+    "Shield hand · Gear protects Gauss ammunition, allows plasma and respects Extra Arms",
+    "Shield hand · Overview and Combat block both-hand attacks and pairing while preserving alternatives (Apocalypse p. 27)",
+    "Shield hand · legacy grip choices cannot bypass known two-handed or double use",
+    "Shield hand · natural attacks and Extra Arms retain their own uses (Future pp. 206, 209, FALLOUT-54)"
+  ],
+  "apps/web/src/shield.test.jsx": [
+    "Improvised shield · Defense, touch, skills and storage with armor false",
+    "Improvised shield · Defense, touch, skills and storage with armor true"
   ],
   "apps/web/src/single-node.test.js": [
     "CONNECT bypasses the normal Node request handler but still receives 405",

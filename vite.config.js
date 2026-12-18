@@ -3,7 +3,7 @@ import { defineConfig, normalizePath } from 'vite'
 import { sheetInputs, sheetRecords } from './packages/compendium/sheet-records.js'
 
 const compendium = normalizePath(fileURLToPath(new URL('./packages/compendium/', import.meta.url)))
-const converted = normalizePath(fileURLToPath(new URL('./rules/converted/', import.meta.url)))
+const rules = normalizePath(fileURLToPath(new URL('./rules/', import.meta.url)))
 
 // A separate module ID lets a full bundle and its sheet projection coexist.
 // Vite still reads and watches the original JSON, then handles serialization.
@@ -12,15 +12,15 @@ const sheetData = {
   apply: 'build',
   enforce: 'pre',
   resolveId(source, importer) {
-    if (!source.startsWith('../../rules/converted/')) return
-    const file = source.slice('../../rules/converted/'.length)
+    if (!source.startsWith('../../rules/')) return
+    const file = source.slice('../../rules/'.length)
     if (sheetInputs[file]?.readers.some(reader => importer === compendium + reader)) {
-      return converted + file + '?sheet'
+      return rules + file + '?sheet'
     }
   },
   transform(source, id) {
-    if (!id.startsWith(converted) || !id.endsWith('.json?sheet')) return
-    const file = id.slice(converted.length, -'?sheet'.length)
+    if (!id.startsWith(rules) || !id.endsWith('.json?sheet')) return
+    const file = id.slice(rules.length, -'?sheet'.length)
     return JSON.stringify(sheetRecords(file, JSON.parse(source)))
   },
 }
@@ -50,7 +50,8 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.startsWith(converted) && /\.json(\?sheet)?$/.test(id)) return 'rules-compendium'
+          if (id.endsWith('/converted/past-armor.json')) return
+          if (id.startsWith(rules + 'converted/') && /\.json(\?sheet)?$/.test(id)) return 'rules-compendium'
         },
       },
     },

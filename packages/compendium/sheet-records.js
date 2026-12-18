@@ -13,14 +13,22 @@ const skillInput = {
 // Only these compendium readers can use partial bundles. The catalog and
 // manual need the entire source, including reference-only records.
 export const sheetInputs = {
-  'core-skills-part-1.json': skillInput,
-  'core-skills-part-2.json': skillInput,
-  'core-skills-part-3.json': skillInput,
-  'fallout-player-perks-classes.json': {
+  'core-pilot.json': {
+    readers: ['character-creation.js', 'setting-options.js'],
+    include: record => ['class', 'occupation', 'feat', 'talent'].includes(record.kind),
+  },
+  'converted/core-character-generation.json': {
+    readers: ['advancement.js'],
+    include: record => record.id === 'core.table.experience-and-level-dependent-benefits',
+  },
+  'converted/core-skills-part-1.json': skillInput,
+  'converted/core-skills-part-2.json': skillInput,
+  'converted/core-skills-part-3.json': skillInput,
+  'converted/fallout-player-perks-classes.json': {
     readers: ['character-creation.js', 'skills.js'],
     include: record => record.kind === 'feat' || record.kind === 'talent' || record.id === 'fallout.skill.barter',
   },
-  'past-player-equipment-travel.json': {
+  'converted/past-player-equipment-travel.json': {
     readers: ['starting-equipment.js'],
     include: record => record.id === 'past.table.table-2-10-melee-weapons',
   },

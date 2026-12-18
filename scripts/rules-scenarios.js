@@ -19,6 +19,13 @@ const classReview = 'review-classes.test.js'
 const featReview = 'review-feats.test.js'
 const featActions = 'feat-actions.test.jsx'
 export const scenarios = [
+  ['scratch-armor','armor','Scratch-built armor','Check paired limbs, distinct materials, group caps, worst quality and Gear reload','Fallout 75–77',rules+'scratch-armor.js','scratch-armor.test.jsx','Scratch armor ·','FALLOUT-16 FALLOUT-57'],
+  ['historical-armor','armor','Historical armor','Check eight profiles, acquisition, proficiency, speed and Defense after reload','Past 28','packages/compendium/historical-armor.js','historical-armor.test.jsx','Historical armor ·'],
+  ['shield-defense','armor','Improvised shield','Stack Defense and penalties, check touch, storage and GM confirmation','Apocalypse 27',rules+'shield.js','shield.test.jsx','Improvised shield ·','APOCALYPSE-14'],
+  ['shield-hand','armor','Improvised shield','Block occupied hands in Quick, Combat and Gear including ammunition expenditure','Apocalypse 27',rules+'paired-attacks.js','shield-attacks.test.jsx','Shield hand ·','APOCALYPSE-14'],
+  ['silent-suit','armor','Silent suit','Check prototype approval and competing Move Silently equipment bonuses','Future 75','apps/web/src/skill-totals.js','prototype-armor.test.jsx','Prototype armor · access'],
+  ['space-suit','armor','Space combat suit','Check Powered proficiency, penalties and speed after reload','Future 75',rules+'prototype-armor.js','prototype-armor.test.jsx','Prototype armor · Space combat suit','FUTURE-43'],
+  ['armor-gadgets','armor','Chameleonic Surface and Gravlight Systems','Check PL limits, highest Hide bonus, Purchase DC, Defense, Dex, penalty and speed caps','Future 75, Future Tech 22',rules+'prototype-armor.js','prototype-armor.test.jsx','Prototype armor ·','FUTURE-39'],
   ['knockout-blow','combat','Knockout Blow','Check full-round eligibility, size, AP adjustments and automatic critical damage','Core 142,148',rules+'knockout-blow.js','knockout-blow.test.jsx','Knockout Blow ·','FALLOUT-41'],
   ['knockout-conversion','combat','Nonlethal Force','Check native nonlethal profiles, lethal conversion and Investigator waiver','Core 108,148,182–184',rules+'knockout-blow.js','knockout-blow.test.jsx','Knockout Blow · Investigator waiver','CORE-26'],
   ['melee-aid','combat','Aid Another','Check Defense 10, disabled action, scoped choice and adjusted roll','Core 149',views+'aid-another.jsx','aid-another.test.jsx','Melee Aid Another ·'],

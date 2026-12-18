@@ -13,7 +13,7 @@ import { combatStrengthCheck, meleeSmash } from '../../../../packages/rules/pass
 import { grappleBonuses, mutationAttacks, mutationBonuses, mutationBoosts, unarmedProfile } from '../../../../packages/rules/unarmed.js'
 import { meleeTrades, namedOptions, improvisedAttack } from '../../../../packages/rules/attack-options.js'
 import { weaponRestriction } from '../../../../packages/rules/weapon-restrictions.js'
-import { oneHanderModifier } from '../../../../packages/rules/paired-attacks.js'
+import { oneHanderModifier, shieldHandBlock } from '../../../../packages/rules/paired-attacks.js'
 import { equipmentLoadout, withWeaponStats } from '../equipment.js'
 import { NamedActions } from './attack-options.jsx'
 import { PairedAttacks } from './paired-attacks.jsx'
@@ -180,6 +180,9 @@ export function weaponProfile(character, species, activeArmor, weapon) {
     effects.chooseHands = true
     attack.modifier = null
   }
+  const grip = choices?.pair?.['use-' + (weapon.inventoryId ?? weapon.id)]
+  effects.shieldBlock = shieldHandBlock(character, weapon, species?.size, grip)
+  if (effects.shieldBlock) attack.modifier = damageRoll.modifier = null
   const size = weapon.size ?? weapon.details?.find(([key]) => key === 'Size')?.[1]
   const rank = sizes.indexOf(size?.toLowerCase())
   effects.light = rank >= 0 && rank < sizes.indexOf(species?.size ?? 'medium')
@@ -196,6 +199,7 @@ export function weaponProfile(character, species, activeArmor, weapon) {
 
 export function weaponRolls(profile, character, onRoll, onChange, showTotals = false) {
   const { attack, damage, damageRoll, options } = profile
+  if (options.shieldBlock) return { actions: <small>{options.shieldBlock}</small>, summary: 'Shield hand occupied' }
   const attackTotal = options.chooseHands ? 'pending' : signedModifier(attack.modifier)
   const damageTotal = damageFormula(damage, damageRoll.modifier) + (options.extraDice ? ' + ' + options.extraDice : '') +
     (options.mutationDice ?? []).map(die => ' + ' + die.extra).join('')

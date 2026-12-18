@@ -74,7 +74,7 @@ export function SkillRow({ skill, totals, armorRules, favorite, onToggleFavorite
 export function skillRows(character, activeArmor, search, filter, favorites) {
   return characterSkills(character)
     .filter(skill => skill.name.toLowerCase().includes(search))
-    .map(skill => ({ skill, armorRules: armorSkillRules(skill, activeArmor), favorite: favorites.includes(skill.name) }))
+    .map(skill => ({ skill, armorRules: armorSkillRules(skill, activeArmor, character), favorite: favorites.includes(skill.name) }))
     .filter(({ skill, armorRules, favorite }) => filter === 'all'
       || (filter === 'favorites' && favorite)
       || (filter === 'trained' && skill.trainedOnly && !skill.untrainedUse)
@@ -94,7 +94,7 @@ export function quickRows(character, activeArmor, search, favorites) {
   const matches = []
   for (const skill of candidates) {
     if (!available.length && skill.ranks < 1 && skill.untrainedMustTake10) continue
-    const armorRules = armorSkillRules(skill, activeArmor)
+    const armorRules = armorSkillRules(skill, activeArmor, character)
     const totals = skillTotals(character, skill, activeArmor, armorRules)
     if (!available.length && checkModifier(totals.check.total) === null) continue
     matches.push({ skill, armorRules, totals, favorite: Boolean(available.length) })

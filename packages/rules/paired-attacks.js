@@ -1,7 +1,8 @@
 import { checkModifier } from './dice.js'
 import { actsAsDisabled, injuryActionBlock } from './injury-recovery.js'
 import { combatStrengthCheck } from './passive-combat.js'
-import { featCount } from './passives.js'
+import { featCount, hasMutation } from './passives.js'
+import { heldShield } from './shield.js'
 import { conditionActive } from './conditions.js'
 import { isLongarm } from './attack-options.js'
 
@@ -35,6 +36,17 @@ export function handUse(weapon, heroSize = 'medium') {
   const hero = sizes.indexOf(heroSize.toLowerCase())
   if (index < 0 || hero < 0) return null
   return index < hero ? 'light' : index === hero ? 'one' : 'two'
+}
+
+// Apocalypse p. 27. The shield occupies one hand. Extra Arms (Future
+// p. 206) leaves both ordinary hands free, without granting extra attacks.
+export function shieldHandBlock(character, weapon, size, use, paired = false) {
+  if (!heldShield(character) || hasMutation(character, 'Extra Arms')) return
+  if (paired) return 'Improvised shield occupies one hand. Choose no off-hand weapon or release the shield in Gear.'
+  if (weapon.id === 'unarmed' || weapon.id?.startsWith('natural-')) return
+  const grip = handUse(weapon, size) ?? use
+  if (grip === 'two' || grip === 'double') return 'Release the improvised shield in Gear to use this weapon with both hands.'
+  if (grip !== 'light' && grip !== 'one') return 'Improvised shield occupies one hand. Choose weapon use in Full attack.'
 }
 
 // Fallout PDF p. 15. A light weapon needs only one hand. Unarmed strikes
@@ -96,9 +108,11 @@ function withExtraAttack(character, hands, armor) {
   return { hands, notices }
 }
 
-export function fullAttack(character, primary, off, armor) {
+export function fullAttack(character, primary, off, armor, size) {
   const blocked = injuryActionBlock(character)
   if (blocked || actsAsDisabled(character)) return { error: blocked || 'No full attack while disabled.' }
+  const conflict = shieldHandBlock(character, primary.weapon, size, primary.use, !!off)
+  if (conflict) return { error: conflict }
   // FALLOUT-54 applies even when an imported hand choice says otherwise.
   if (off && (isLongarm(primary.weapon) || isLongarm(off.weapon))) {
     return { error: 'Longarms and shotguns require both hands. Use one as the primary weapon with no off-hand weapon.' }

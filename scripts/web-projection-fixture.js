@@ -3,7 +3,7 @@ import * as creation from '../packages/compendium/character-creation.js'
 import * as gear from '../packages/compendium/starting-equipment.js'
 import * as skills from '../packages/compendium/skills.js'
 import { inventoryProfiles, findCampaignConsumable } from '../packages/compendium/inventory-profiles.js'
-import { progressionCatalog } from '../packages/compendium/advancement.js'
+import { levelBenefits, progressionCatalog } from '../packages/compendium/advancement.js'
 import { availableAbilities } from '../packages/rules/activations.js'
 import { rollWithTraits } from '../packages/rules/special-rolls.js'
 import { loadSheet } from '../apps/web/src/character-storage.js'
@@ -12,6 +12,7 @@ import { skillTotals } from '../apps/web/src/skill-totals.js'
 
 const inventory = inventoryProfiles()
 export const catalogs = {
+  levelBenefits,
   creation: { ...creation },
   gear: { ...gear },
   inventory,

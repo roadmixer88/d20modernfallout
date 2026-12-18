@@ -50,11 +50,22 @@ In **Combat → Special attacks**, adjust the attack with action points before m
 | Combat · helping-allies-and-attacking-an-area/1 · Core pp. 29, 149, Future p. 14 | melee-aid, aid-oath | Confirm melee position and identify the ally and opponent. After success choose attack or Defense. Apply the displayed circumstance bonus on the ally’s next turn against that opponent only. Improved Aid Another and qualifying Oathbound are included. Avoid granting the benefit a second time through an activation. |
 | Combat · helping-allies-and-attacking-an-area/3 · Core pp. 149–150, Fallout pp. 9, 13–14 | throw-range, throw-action | Supply the printed increment, distance and any required weapon size. Combat checks Far Shot and locates the landing corner. Spend one explosive in Gear, using the dedicated action for a prototype. Confirm burst coverage, saves and target effects separately. |
 
-Resume with **Armor**. Filter `reports/reviewed-passages.csv` by Status = manual. These 52 rows have been inventoried and still need a second pass. Keep the same IDs as each group moves into executable coverage. For a row that stays manual after review, record its ID and reason here so it leaves this queue.
+### Armor workflows reviewed after bff24b3
+
+All ten individual Armor passages moved to partial. The 560 reviewed passages now include 93 partial, 42 manual, 30 GM and 395 reference only. The other 11,940 passages still need systematic review of their inherited classifications.
+
+| Completed Armor passages | Executable scenarios | Remaining player or GM steps |
+| --- | --- | --- |
+| armor-and-protective-equipment/1 · Fallout pp. 75–77, FALLOUT-16 and FALLOUT-57 | scratch-armor | Plan the pieces in Gear. Confirm salvage, checks, upkeep and weight. The record is a manual suit. Apply its effects separately and confirm missing nonproficient Defense and maximum Dexterity with the GM. |
+| armor/1 · Past p. 28 | historical-armor | Settle acquisition separately. Confirm the speed limit for a base other than 30 ft. |
+| improvised-shield/1 · Apocalypse p. 27, APOCALYPSE-14 | shield-defense, shield-hand | Record acquisition under Armor and hold the shield in Inventory. The GM confirms proficiency. Confirm unknown weapon grips in Full attack. |
+| silent-suit/1, space-combat-suit/1–2 · Future p. 75, FUTURE-43 | silent-suit, space-suit | Confirm the named prototype and costs. Resolve seal, communications and zero-gravity jetpack use at the table. |
+| chameleonic-surface/1–3, gravlight-systems/1 · Future pp. 60, 75 and Future Tech p. 22, FUTURE-39 | armor-gadgets | Confirm the PL 7 host, seal, gadget approval and costs. Keep one suit per row. Local approvals and gadgets stay with the character when exporting an equipment template. |
+
+Resume with **Weapons**. Filter `reports/reviewed-passages.csv` by Status = manual. These 42 rows have been inventoried and still need a second pass. Keep the same IDs as each group moves into executable coverage. For a row that stays manual after review, record its ID and reason here so it leaves this queue.
 
 | Queue | Rows | Next checks |
 | --- | ---: | --- |
-| Armor | 10 | Scratch-built and historical armor, shield hand use, Silent Suit, Space Combat Suit, Chameleonic Surface and Gravlight Systems. Check fitted armor, highest applicable bonus and speed caps. |
 | Weapons | 36 | Start with Apocalypse ammunition and combined cartridge costs. Check named prototypes, ammunition effects, gadgets and range or firing restrictions against approved availability. |
 | Campaign and Characters | 6 | Observer-specific recognition, age and physical details, and cargo transfers. Preserve manual aging and separate base scores. |
 
