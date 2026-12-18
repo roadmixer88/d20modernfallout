@@ -20,7 +20,29 @@ The [matrix](rules-coverage.md#individual-passage-reviews) counts current passag
 
 Resolved under CORE-64 (Core pp. 33–34). Academic and Dilettante offer a new spoken language. Academic also offers literacy. Check that each uses one occupation choice and no skill points. When combining a free capability and paid training in the same language, only the paid rank counts toward Linguist (CORE-05).
 
-### Regression coverage for the 58 partial passages
+### Manual review checkpoint from 61eefd9
+
+The initial inventory contained 77 individual manual passages. The first implementation pass moved 11 to partial. The original 58 partial passages retain their evidence. The [generated matrix](rules-coverage.md#individual-passage-reviews) and the reviewed CSV are the current counts and exact passage IDs.
+
+| Completed passages | Executable scenarios | Remaining player or GM steps |
+| --- | --- | --- |
+| Classes · hunter-trap-lookup/1–7 · Fallout p. 41, FALLOUT-33 | hunter-profiles, hunter-tracking, hunter-group | In Skills, choose Set Trap (level 5) or Set Ambush (level 8). Confirm elapsed setup rounds, triggers and target counts. Resolve Spot, disarm, escape and damage application at the table. The sheet saves independent records, including each damage result. |
+| Classes · explorer-trailblazing/1 · Past p. 35, PAST-01 | explorer-grants, trailblazing | In Skills, confirm travel conditions and normal duration. Roll Survival or take 10. The calculator consumes applicable one-check bonuses. Its estimate is temporary. Record actual time, companions and supplies separately. |
+| Feats · feats-from-craft-cybernetics-to-mastercrafter/8–10 · Future p. 13, FUTURE-97 | mastercraft-grades, mastercrafter | Workshop already applied the three DC increases. It now shows both DC adjustments before starting. Confirm the object, skill, base values and any existing improvement. Apply the result to the item once. |
+
+Resume with **Salvage**. Filter `reports/reviewed-passages.csv` by Status = manual. These 66 rows have been inventoried and still need a second pass. Keep the same IDs as each group moves into executable coverage. For a row that stays manual after review, record its ID and reason here so it leaves this queue.
+
+| Queue | Rows | Next checks |
+| --- | ---: | --- |
+| Feats | 11 | Future p. 14, Salvage /4–7 and /14–18 under feats-from-nerve-pinch-to-starship-battle-run. Verify elapsed time, Search DC, one success per target and Wealth persistence independently of Salvager. Then Sense Mutation and historical Quick Reload. |
+| Combat | 3 | Knockout Blow, ordinary Aid Another and thrown explosive targeting. Check action costs and automatic critical or scatter exceptions. |
+| Armor | 10 | Scratch-built and historical armor, shield hand use, Silent Suit, Space Combat Suit, Chameleonic Surface and Gravlight Systems. Check fitted armor, highest applicable bonus and speed caps. |
+| Weapons | 36 | Start with Apocalypse ammunition and combined cartridge costs. Check named prototypes, ammunition effects, gadgets and range or firing restrictions against approved availability. |
+| Campaign and Characters | 6 | Observer-specific recognition, age and physical details, and cargo transfers. Preserve manual aging and separate base scores. |
+
+The 30 GM and 395 reference-only individual rows await their own passes. The 11,940 remaining guide passages inherit section decisions. To isolate them, subtract IDs in the reviewed CSV from guide passage IDs in `reports/rules-coverage.csv` and exclude adjudications and scenario rows. Promote checked passages to explicit review mappings, with their own evidence for any partial behavior. Keep the original 560 separate in future counts using the reviewed IDs at `61eefd9`.
+
+### Regression coverage for partial passages
 
 The [evidence table](rules-coverage.md#evidence-for-partially-automated-passages) connects each passage to named scenarios. A fresh verification run requires every linked scenario to pass. Use the **Scenario evidence** column to check the result. **Partial** describes how much the sheet handles, including where the player supplies facts about another character, equipment or campaign time.
 

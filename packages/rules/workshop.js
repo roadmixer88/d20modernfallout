@@ -8,6 +8,9 @@ import { signedModifier } from './skill-check.js'
 import { combatActionBlock } from './total-defense.js'
 
 export const workshops = ['Craft Cybernetics', 'Mastercrafter', 'Thrifty Mechanic']
+// Future p. 13. Purchase DC increases by the grade itself.
+export const mastercraftGrades = [3, 5, 10].map((craftDC, i) =>
+  ({ bonus: i + 1, craftDC, xp: (i + 1) * 250 }))
 export const improvements = ['Weapon attack', 'Weapon damage', 'Armor Defense', 'Device checks', 'Vehicle checks']
 export const complexities = ['Simple', 'Moderate', 'Complex', 'Advanced']
 export const crafts = ['Craft (electronic)', 'Craft (mechanical)', 'Craft (structural)']
@@ -59,11 +62,12 @@ function plan(character, draft) {
   if (!whole(purchase) || !whole(pl) || pl > 7) return error('Enter a purchase DC and a 2277 Progress Level from 0 to 7.')
   if (pl >= 6 && !draft.access) return error('Confirm the PL 6 supply source or named PL 7 prototype with the GM.')
   if (feat === workshops[0]) return { ...project, pl, purchase, stage: 'purchase', skill: crafts[0], dc: 30, hours: 24 }
-  if (!crafts.includes(skill) || !improvements.includes(improvement) || ![1,2,3].includes(bonus) ||
+  const grade = mastercraftGrades.find(row => row.bonus === bonus)
+  if (!crafts.includes(skill) || !improvements.includes(improvement) || !grade ||
       !Number.isFinite(hours * 2) || hours <= 0 || !whole(purchase + bonus)) return error('Enter one improvement, a Craft skill and the ordinary work time.')
   const quick = craftReserve(character).engineer >= 5
   return { ...project, pl, purchase: purchase + bonus, stage: 'purchase', skill, improvement, bonus,
-    xp: bonus * 250, dc: dc + [0,3,5,10][bonus], hours: quick ? hours : hours * 2 }
+    xp: grade.xp, dc: dc + grade.craftDC, hours: quick ? hours : hours * 2 }
 }
 
 // Future p. 13. A project stores its original terms, so retries cannot

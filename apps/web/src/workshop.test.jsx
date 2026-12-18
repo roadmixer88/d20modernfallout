@@ -17,6 +17,31 @@ const craft = { type: 'craft', modifier: 12, targets: ['skill.check'], waited: t
 const buy = { type: 'purchase' }
 const fixed = n => () => n
 
+test.each([[1, 18], [2, 20], [3, 25]])('Mastercrafter grade %i shows separate costs and reloads the project (Future p. 13)', (bonus, dc) => {
+  saveCharacter(localStorage, hero)
+  function open(key) {
+    const root = render(<CharacterSheet key={key} />)
+    changeValue(root.querySelector('#section'), 'skills')
+    return root.querySelector('.workshop')
+  }
+  const view = open('plan')
+  click(view.querySelector('summary'))
+  const fields = view.querySelector('form').elements
+  changeValue(fields.namedItem('feat'), 'Mastercrafter')
+  for (const [key, value] of Object.entries({ name: 'Servo', pl: 4, dc: 15, purchase: 12, hours: 5, bonus })) {
+    changeValue(fields.namedItem(key), String(value))
+  }
+  expect(fields.namedItem('bonus').selectedOptions[0].textContent)
+    .toBe('+' + bonus + ' · ' + bonus * 250 + ' XP')
+  expect(view.querySelector('output').textContent).toBe('Craft DC +' + (dc - 15) + ' · Purchase DC +' + bonus)
+  click(view.querySelector('button'))
+  const project = open('reload').textContent
+  expect(project).toContain('Craft (electronic) DC ' + dc + ' · 10 hours')
+  expect(project).toContain('Purchase DC ' + (12 + bonus))
+  expect(project).toContain(bonus * 250 + ' XP before the first check')
+  expect(loadCharacter(localStorage).xp).toBe(hero.xp)
+})
+
 test('Workshop Craft Cybernetics · GM access, two DC 30 checks, 24-hour retry and paid components survive reload (Future p. 13)', () => {
   saveCharacter(localStorage, hero)
   function open(key) {

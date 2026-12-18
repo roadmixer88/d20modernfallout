@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { characterSkills } from '../../../../packages/compendium/skills.js'
-import { workshops, improvements, complexities, crafts, workshopStep, partsCost, xpFloor, wealthBonus, craftReserve } from '../../../../packages/rules/workshop.js'
+import { workshops, improvements, complexities, crafts, workshopStep, partsCost, xpFloor, wealthBonus, craftReserve, mastercraftGrades } from '../../../../packages/rules/workshop.js'
 import { featCount } from '../../../../packages/rules/passives.js'
 import { checkModifier } from '../../../../packages/rules/dice.js'
 import { skillTotals } from '../skill-totals.js'
@@ -12,11 +12,13 @@ function options(names) {
 function Plan({ available, reserve }) {
   const [feat, setFeat] = useState(available[0])
   const [skill, setSkill] = useState(crafts[0])
+  const [grade, setGrade] = useState(mastercraftGrades[0])
   const parts = feat === workshops[2]
   return <>
     <label>Workshop feat<select name="feat" value={feat} onChange={e => {
       setFeat(e.target.value)
       setSkill(crafts[0])
+      setGrade(mastercraftGrades[0])
     }}>{options(available)}</select></label>
     <label>Project name<input name="name" required /></label>
     {!parts && <>
@@ -37,11 +39,14 @@ function Plan({ available, reserve }) {
     </>}
     {feat === workshops[1] && <>
       <label>Single improvement<select name="improvement">{options(improvements)}</select></label>
-      <label>Bonus<select name="bonus">{[1,2,3].map(n => <option value={n} key={n}>+{n} · {250*n} XP</option>)}</select></label>
+      <label>Bonus<select name="bonus" value={grade.bonus} onChange={e => setGrade(mastercraftGrades[e.target.selectedIndex])}>
+        {mastercraftGrades.map(({ bonus, xp }) => <option value={bonus} key={bonus}>+{bonus} · {xp} XP</option>)}
+      </select></label>
+      <output>Craft DC +{grade.craftDC} · Purchase DC +{grade.bonus}</output>
       <label>Ordinary hours<input type="number" name="hours" required min="0" step="any" /></label>
       {reserve.balance === null && <label>Craft XP Reserve remaining (maximum {reserve.cap})
         <input type="number" name="balance" required min="0" max={reserve.cap} /></label>}
-      <small>Choose an object without an existing improvement. Use the same checks for upgrades.
+      <small>Choose one feature of an electronic or mechanical object. To upgrade that feature, pay the full new grade.
         Work takes twice the usual time. Engineer 5 halves that time. Future pp. 13, 21–22.</small>
     </>}
     {feat === workshops[0] && <small>After purchasing components, spend 24 hours and make both DC 30 Craft checks. Future p. 13.</small>}

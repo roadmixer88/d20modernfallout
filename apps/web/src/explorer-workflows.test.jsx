@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import React from 'react'
+import React, { act } from 'react'
+import { Trailblazing } from './views/trailblazing.jsx'
 import { test, expect, vi } from 'vitest'
 import { progressionCatalog } from '../../../packages/compendium/advancement.js'
 import { listCampaignRules } from '../../../packages/compendium/campaign-rules.js'
@@ -16,9 +17,76 @@ import { loadCharacter, saveCharacter } from './character-storage.js'
 import { CharacterSheet } from './pages/test-sheet.jsx'
 import { Weather } from './views/weather.jsx'
 import { Skills } from './views/skills.jsx'
+import { sampleCharacter } from './sample.js'
+import { canTrailblaze, trailblazing } from '../../../packages/rules/trailblazing.js'
 import { changeValue, click, render } from './test-dom.js'
 
 const rules = listCampaignRules()
+
+test('Trailblazing gates the expedition class and both Survival thresholds (Past p. 35)', () => {
+  const eligible = (levels, id) => canTrailblaze({ classes: [{ name: 'Expedition Explorer', levels, id }] })
+  expect(eligible(1)).toBe(false)
+  expect(eligible(2)).toBe(true)
+  expect(eligible(8, 'future.class.explorer')).toBe(false)
+  expect([14, 15, 24, 25].map(n => trailblazing(8, n).hours)).toEqual([8, 6, 6, 4])
+  expect(trailblazing(8, 25, true).reduction).toBe(0)
+  expect(trailblazing(0, 25)).toBeUndefined()
+})
+
+const guide = { ...sampleCharacter, id: 'guide', created: true, species: 'Human',
+    classes: [{ name: 'Expedition Explorer', levels: 2, id: 'past.class.explorer' }],
+    skills: [{ name: 'Survival', ranks: 5, ability: 'WIS', abilityMod: '+0' }],
+    conditions: [{ id: 'aid', kind: 'ability', name: 'Guide aid', duration: 'roll', sourceId: 'guide-aid',
+      effects: [{ op: 'add', target: 'skill.survival.check', value: 10 }] }] }
+
+test('Trailblazing keeps the latest check through late adjustments and storage warnings', () => {
+  let adjust
+  const root = render(<Trailblazing character={guide} onSaveWork={() => 'Session only'}
+    onRoll={spec => { adjust = total => spec.onNatural(5, false, total); adjust(20) }} />)
+  const eligible = root.querySelector('input[type=checkbox]')
+  click(eligible)
+  changeValue(root.querySelector('input[type=number]'), '8')
+  const [roll, take] = root.querySelectorAll('button')
+  const status = root.querySelector('[role=status]')
+  click(roll)
+  expect(status.textContent).toContain('6 hours')
+  act(() => adjust(26))
+  expect(status.textContent).toContain('4 hours')
+  click(take)
+  act(() => adjust(22))
+  expect(status.textContent).toContain('Survival 25 · 50% reduction · 4 hours Session only')
+  click(eligible)
+  click(eligible)
+  expect(status.textContent.trim()).toBe('')
+})
+
+test('Trailblazing in Skills spends a one-check bonus once and rolls after reload (Past p. 35)', () => {
+  saveCharacter(localStorage, guide)
+  function open(key) {
+    const root = render(<CharacterSheet key={key} />)
+    changeValue(root.querySelector('#section'), 'skills')
+    const view = root.querySelector('.trailblazing')
+    click(view.querySelector('summary'))
+    const [roll, take] = view.querySelectorAll('button')
+    expect(view.textContent).not.toContain('Take 20')
+    expect(take.disabled).toBe(true)
+    changeValue(view.querySelector('input[type=number]'), '7')
+    expect(roll.disabled).toBe(true)
+    click(view.querySelector('input[type=checkbox]'))
+    return { roll, take, status: view.querySelector('[role=status]') }
+  }
+  const first = open('first')
+  click(first.take)
+  expect(first.status.textContent).toContain('Survival 25 · 50% reduction · 3.5 hours')
+  expect(loadCharacter(localStorage).conditions).toEqual([])
+  const next = open('reload')
+  expect(next.take.textContent).toContain('15')
+  const random = vi.spyOn(Math, 'random').mockReturnValue(.45)
+  try {
+    click(next.roll)
+    expect(next.status.textContent).toContain('Survival 15 · 25% reduction · 5.25 hours')
+  } finally { random.mockRestore() }
+})
 const key = 'past.rule.explorer-bonus-language'
 const language = { [key]: 'Spanish', [key + '-writing']: 'Has a written form' }
 

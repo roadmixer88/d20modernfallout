@@ -16,7 +16,7 @@ export default [
   partial([['action-points-by-class', 3], ['action-points-by-class', 1, 5], 'ambassador-through-explorer', 'field-officer-through-xenophile'],
     'Compare action point awards at total levels 3 and 4 across all selectable classes, including Swindler. Core pp. 20–35 and Future pp. 17–36.', 'advancement'),
   reference('Future pp. 37–58. The six Chapter 2 campaign paths are outside 2277 advancement.', ['action-points-by-class', 1, 4]),
-  directed('manual', 'Fallout p. 41, FALLOUT-33. Resolve trap construction, targets and saves at the table. Level 8 damage is 3d6 single or 1d6 per creature in a group.', ['hunter-trap-lookup', 7]),
+  partial([['hunter-trap-lookup', 7]], 'Fallout p. 41, FALLOUT-33. Skills tracks trap states and rolls damage per confirmed target. Confirm setup, triggers, targets and external checks at the table.', 'hunter-traps', 'hunter-traps.test.jsx'),
   sourceClass('Bughunter', 'Future pp. 39–40', ['bughunter',9], ['table-2-1-bughunter',10]),
   sourceClass('Purifier', 'Future pp. 44–46', ['purifier',10], 'the-tohar-shelahl', ['table-2-3-purifier',10]),
   reference('Future ch. 2, pp. 37–58. Genetech frank packages and Moreau options are outside the four playable species.',
@@ -33,7 +33,7 @@ export default [
 
   partial([['explorer-advanced-class',2]], 'Past pp. 35–36. Check entry with and without Guide using Spot 4 and Survival 6. Skill selection is exercised at level 7.', 'class-entry'),
   partial(['explorer-track','explorer-endurance','explorer-bonus-language'], 'Past pp. 35–36. Award feats and record spoken and written language choices.', 'advanced-features','advanced-features.test.js'),
-  directed('manual', 'Past pp. 35–36, PAST-01. The level 2 feature is awarded. Apply the Survival result to long-distance travel time at the table.', 'explorer-trailblazing'),
+  partial(['explorer-trailblazing'], 'Past p. 35, PAST-01. Skills applies Survival to travel time. Confirm terrain, party and ordinary travel hours, then track elapsed time and supplies separately.', 'trailblazing', 'explorer-workflows.test.jsx'),
   partial(['explorer-sweep'], 'Past pp. 35–36, PAST-01. Activate the +4 circumstance Spot bonus at encounter start, granted at class level 1.', 'supplement-activations','supplement-activations.test.js'),
   partial(['explorer-bonus-feat'], 'Past pp. 35–36. Check both bonus levels and the Expedition Explorer feat list, including conventional Aircraft Operation.', 'level-awards'),
   partial(['explorer-uncanny-dodge'], 'Past pp. 35–36. Grant or upgrade Uncanny Dodge without Evasion and test Defense when immobilized, surprised or flanked.', 'defense'),

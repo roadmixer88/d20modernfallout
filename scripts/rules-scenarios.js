@@ -19,6 +19,11 @@ const classReview = 'review-classes.test.js'
 const featReview = 'review-feats.test.js'
 const featActions = 'feat-actions.test.jsx'
 export const scenarios = [
+  ['hunter-profiles','classes','Hunter traps','Class level gates and all six trap profiles','Fallout 41',rules+'hunter-traps.js','hunter-traps.test.jsx','Hunter traps · profiles','FALLOUT-33'],
+  ['hunter-tracking','classes','Hunter traps','Record, trigger, disable and reload independent traps','Fallout 41',rules+'hunter-traps.js','hunter-traps.test.jsx','Hunter traps · setup and resolution','FALLOUT-33'],
+  ['hunter-group','classes','Set Ambush','Roll once per creature for a group damage trap','Fallout 41',rules+'hunter-traps.js','hunter-traps.test.jsx','Hunter traps · group damage','FALLOUT-33'],
+  ['trailblazing','classes','Trailblazing','Gate the class, take 10 or roll Survival and adjust journey time','Past 35',rules+'trailblazing.js',explorer,'Trailblazing ','PAST-01'],
+  ['mastercraft-grades','feats','Mastercrafter','Preview grade costs and reload all three Craft and purchase DCs','Future 13',rules+'workshop.js','workshop.test.jsx','Mastercrafter grade','FUTURE-97'],
   ['fire-modes','combat','Fire modes','Resolve firing options and area attacks','Core 149',rules+'firearms.js','fire-modes.test.jsx','Fire modes','CORE-65'],
   ['firearm-range','combat','Quick Attacks','Range, adjacency and firing modes','Core 96–98,149',rules+'attack-options.js','firearm-profiles.test.jsx','Quick Attacks applies distance'],
   ['class-eligibility','classes','Entry checks','Prerequisite coverage across 46 advanced and prestige classes','Core 40–42 and campaign classes','packages/compendium/class-entry.js','class-entry.test.js','all 46 published classes'],

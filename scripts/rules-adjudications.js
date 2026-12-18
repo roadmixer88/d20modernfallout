@@ -101,7 +101,7 @@ export const adjudications = {
   'FALLOUT-30': ['manual', 'Creation limits are described in the class record. Apply value and tool kit limits at the table', 'packages/compendium/setting-options.js', ''],
   'FALLOUT-31': ['partial', 'Apply Rule Through Fear to eligible allies', 'packages/rules/fallout-activations.js', 'apps/web/src/fallout-activations.test.js'],
   'FALLOUT-32': ['partial', 'Spend powder and track the Herbal Master patient limit', 'packages/rules/fallout-activations.js', 'apps/web/src/fallout-activations.test.js'],
-  'FALLOUT-33': ['manual', 'Select the Hunter trap damage by target count', '', ''],
+  'FALLOUT-33': ['partial', 'Roll the selected trap profile for confirmed targets', 'packages/rules/hunter-traps.js', 'apps/web/src/hunter-traps.test.jsx'],
   'FALLOUT-34': ['partial', 'Apply Intelligence Boost and check Deathclaw language access', 'packages/rules/fallout-features.js', 'apps/web/src/fallout-features.test.js'],
   'FALLOUT-35': ['partial', 'Distinguish proficient and nonproficient powered armor effects', 'apps/web/src/skill-totals.js', 'apps/web/src/views/skills.test.jsx'],
   'FALLOUT-36': ['partial', 'Wait seven days per tree and bank each unrolled harvest', 'packages/rules/fallout-activations.js', 'apps/web/src/pages/situational-abilities.test.jsx'],

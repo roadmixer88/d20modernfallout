@@ -195,6 +195,10 @@ main :is(.stats, .abilities) > .with-roll-actions { margin: 0; }
 .gear-weight p { margin: 0; padding: .65rem; font-size: .9rem; }
 .gear-add { margin-top: 1rem; }
 .gear-form { margin-block: .65rem; }
+.hunter-traps, .trailblazing, .workshop { margin-block: .75rem; overflow-wrap: anywhere; }
+.hunter-traps fieldset { min-width: 0; margin-block: .75rem; }
+:is(.hunter-traps, .workshop) .gear-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+:is(.hunter-traps, .workshop) :is(select, input:not([type=checkbox])) { display: block; width: 100%; }
 .gear-fields {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));

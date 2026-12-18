@@ -2,6 +2,8 @@ import React, { useLayoutEffect, useRef } from 'react'
 import { skillAbilityChecks } from '../../../../packages/compendium/skills.js'
 import { SkillModifiers } from './skill-modifiers.jsx'
 import { VehicleSpeed } from './vehicle-speed.jsx'
+import { Trailblazing } from './trailblazing.jsx'
+import { HunterTraps } from './HunterTraps.jsx'
 import { AbilityChecks, SkillRow, skillRows } from './skill-rows.jsx'
 
 import { CyberSurgery } from './cyber-surgery.jsx'
@@ -25,7 +27,9 @@ export function Skills({ recordRoll, onSaveWork, situationalAbilities, character
     <section className="panel" aria-labelledby="section-heading">
       <h2 id="section-heading" tabIndex={-1} ref={heading}>Skills</h2>
       {situationalAbilities}
+      {onSaveWork && <Trailblazing key={'travel-' + character.id} {...{ character, activeArmor, onRoll, onSaveWork }} />}
       <VehicleSpeed choices={combatChoices} onChange={onCombatChange} />
+      {onSaveWork && <HunterTraps key={'traps-' + character.id} character={character} save={onSaveWork} roll={recordRoll} />}
       <div className="filters">
         <div>
           <label htmlFor="skill-search">Search skills</label>

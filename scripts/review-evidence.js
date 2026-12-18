@@ -1,6 +1,17 @@
 // Every individually reviewed partial passage names the scenarios required to
 // verify its supported behavior. Keep the remaining limits in review-*.js.
 export const evidence = {
+  'classes#hunter-trap-lookup/1': 'hunter-profiles hunter-tracking',
+  'classes#hunter-trap-lookup/2': 'hunter-profiles hunter-tracking',
+  'classes#hunter-trap-lookup/3': 'hunter-profiles hunter-tracking',
+  'classes#hunter-trap-lookup/4': 'hunter-profiles hunter-tracking',
+  'classes#hunter-trap-lookup/5': 'hunter-profiles hunter-tracking',
+  'classes#hunter-trap-lookup/6': 'hunter-profiles hunter-tracking hunter-group',
+  'classes#hunter-trap-lookup/7': 'hunter-profiles hunter-tracking hunter-group',
+  'classes#explorer-trailblazing/1': 'explorer-grants trailblazing',
+  'feats#feats-from-craft-cybernetics-to-mastercrafter/8': 'mastercraft-grades mastercrafter',
+  'feats#feats-from-craft-cybernetics-to-mastercrafter/9': 'mastercraft-grades mastercrafter',
+  'feats#feats-from-craft-cybernetics-to-mastercrafter/10': 'mastercraft-grades mastercrafter',
   'characters#age-physical-details-and-carrying-capacity/4': '490a-H6',
   'characters#academic/2': 'academic',
   'characters#academic/3': 'academic',

@@ -13,9 +13,9 @@ See the [review backlog](rules-backlog.md), [campaign decisions](rules-adjudicat
 | [campaign](/compendium/guide-campaign.html) · Campaign selection and permissions | 182 | 33 | 1 | 80 | 68 | 0 | 0 | 1 |
 | [characters](/compendium/guide-characters.html) · Create, save and reload | 568 | 399 | 61 | 46 | 62 | 0 | 0 | 6 |
 | [advancement](/compendium/guide-advancement.html) · Progression and level review | 152 | 88 | 0 | 64 | 0 | 0 | 0 | 4 |
-| [classes](/compendium/guide-classes.html) · Class entry, awards and activations | 2019 | 1212 | 72 | 22 | 713 | 0 | 0 | 18 |
+| [classes](/compendium/guide-classes.html) · Class entry, awards and activations | 2019 | 1220 | 64 | 22 | 713 | 0 | 0 | 22 |
 | [skills](/compendium/guide-skills.html) · Skill list, quick skills and checks | 775 | 563 | 50 | 162 | 0 | 0 | 0 | 3 |
-| [feats](/compendium/guide-feats.html) · Creation, advancement and feat effects | 564 | 411 | 74 | 21 | 58 | 0 | 0 | 30 |
+| [feats](/compendium/guide-feats.html) · Creation, advancement and feat effects | 564 | 414 | 71 | 21 | 58 | 0 | 0 | 31 |
 | [combat](/compendium/guide-combat.html) · Combat, Overview and round tracking | 332 | 184 | 68 | 80 | 0 | 0 | 0 | 9 |
 | [weapons](/compendium/guide-weapons.html) · Gear, attacks and full attacks | 877 | 414 | 288 | 151 | 24 | 0 | 0 | 7 |
 | [equipment](/compendium/guide-equipment.html) · Catalog, inventory and use | 1112 | 73 | 664 | 375 | 0 | 0 | 0 | 1 |
@@ -37,15 +37,15 @@ The review started with 566 unclassified passages at `0e5875b`. Four outdated no
 | armor | 27 | 6 | 10 | 1 | 10 | 0 | 0 |
 | campaign | 37 | 0 | 1 | 11 | 25 | 0 | 0 |
 | characters | 14 | 5 | 5 | 1 | 3 | 0 | 0 |
-| classes | 305 | 18 | 8 | 4 | 275 | 0 | 0 |
+| classes | 305 | 26 | 0 | 4 | 275 | 0 | 0 |
 | combat | 5 | 2 | 3 | 0 | 0 | 0 | 0 |
-| feats | 97 | 25 | 14 | 0 | 58 | 0 | 0 |
+| feats | 97 | 28 | 11 | 0 | 58 | 0 | 0 |
 | weapons | 75 | 2 | 36 | 13 | 24 | 0 | 0 |
-| Total | 560 | 58 | 77 | 30 | 395 | 0 | 0 |
+| Total | 560 | 69 | 66 | 30 | 395 | 0 | 0 |
 
 ## Evidence for partially automated passages
 
-Each of these 58 passages names the scenarios that must pass in a fresh verification run. Match the IDs below to the [scenario table](#named-regression-scenarios). The CSV reports their result in **Scenario evidence** and keeps **Status** partial so manual steps and external decisions stay visible.
+Each of these 69 passages names the scenarios that must pass in a fresh verification run. Match the IDs below to the [scenario table](#named-regression-scenarios). The CSV reports their result in **Scenario evidence** and keeps **Status** partial so manual steps and external decisions stay visible.
 
 | Passage | Supported workflow and limits | Required scenarios |
 |---|---|---|
@@ -66,11 +66,19 @@ Each of these 58 passages names the scenarios that must pass in a fresh verifica
 | [classes#action-points-by-class/3](/compendium/guide-classes.html#action-points-by-class) | Compare action point awards at total levels 3 and 4 across all selectable classes, including Swindler. Core pp. 20–35 and Future pp. 17–36. | class-awards |
 | [classes#action-points-by-class/5](/compendium/guide-classes.html#action-points-by-class) | Compare action point awards at total levels 3 and 4 across all selectable classes, including Swindler. Core pp. 20–35 and Future pp. 17–36. | class-awards |
 | [classes#prestige-classes/1](/compendium/guide-classes.html#prestige-classes) | Check eligibility before applying new class benefits. Core pp. 40–42 and Fallout prestige classes. | class-eligibility class-review |
+| [classes#hunter-trap-lookup/1](/compendium/guide-classes.html#hunter-trap-lookup) | Fallout p. 41, FALLOUT-33. Skills tracks trap states and rolls damage per confirmed target. Confirm setup, triggers, targets and external checks at the table. | hunter-profiles hunter-tracking |
+| [classes#hunter-trap-lookup/2](/compendium/guide-classes.html#hunter-trap-lookup) | Fallout p. 41, FALLOUT-33. Skills tracks trap states and rolls damage per confirmed target. Confirm setup, triggers, targets and external checks at the table. | hunter-profiles hunter-tracking |
+| [classes#hunter-trap-lookup/3](/compendium/guide-classes.html#hunter-trap-lookup) | Fallout p. 41, FALLOUT-33. Skills tracks trap states and rolls damage per confirmed target. Confirm setup, triggers, targets and external checks at the table. | hunter-profiles hunter-tracking |
+| [classes#hunter-trap-lookup/4](/compendium/guide-classes.html#hunter-trap-lookup) | Fallout p. 41, FALLOUT-33. Skills tracks trap states and rolls damage per confirmed target. Confirm setup, triggers, targets and external checks at the table. | hunter-profiles hunter-tracking |
+| [classes#hunter-trap-lookup/5](/compendium/guide-classes.html#hunter-trap-lookup) | Fallout p. 41, FALLOUT-33. Skills tracks trap states and rolls damage per confirmed target. Confirm setup, triggers, targets and external checks at the table. | hunter-profiles hunter-tracking |
+| [classes#hunter-trap-lookup/6](/compendium/guide-classes.html#hunter-trap-lookup) | Fallout p. 41, FALLOUT-33. Skills tracks trap states and rolls damage per confirmed target. Confirm setup, triggers, targets and external checks at the table. | hunter-profiles hunter-tracking hunter-group |
+| [classes#hunter-trap-lookup/7](/compendium/guide-classes.html#hunter-trap-lookup) | Fallout p. 41, FALLOUT-33. Skills tracks trap states and rolls damage per confirmed target. Confirm setup, triggers, targets and external checks at the table. | hunter-profiles hunter-tracking hunter-group |
 | [classes#ambassador-through-explorer/1](/compendium/guide-classes.html#ambassador-through-explorer) | Compare action point awards at total levels 3 and 4 across all selectable classes, including Swindler. Core pp. 20–35 and Future pp. 17–36. | class-awards |
 | [classes#field-officer-through-xenophile/1](/compendium/guide-classes.html#field-officer-through-xenophile) | Compare action point awards at total levels 3 and 4 across all selectable classes, including Swindler. Core pp. 20–35 and Future pp. 17–36. | class-awards |
 | [classes#explorer-advanced-class/1](/compendium/guide-classes.html#explorer-advanced-class) | Past pp. 35–36. Check entry with and without Guide using Spot 4 and Survival 6. Skill selection is exercised at level 7. | explorer-entry explorer-mastery |
 | [classes#explorer-advanced-class/2](/compendium/guide-classes.html#explorer-advanced-class) | Past pp. 35–36. Check entry with and without Guide using Spot 4 and Survival 6. Skill selection is exercised at level 7. | explorer-entry explorer-mastery |
 | [classes#explorer-track/1](/compendium/guide-classes.html#explorer-track) | Past pp. 35–36. Award feats and record spoken and written language choices. | explorer-grants explorer-language |
+| [classes#explorer-trailblazing/1](/compendium/guide-classes.html#explorer-trailblazing) | Past p. 35, PAST-01. Skills applies Survival to travel time. Confirm terrain, party and ordinary travel hours, then track elapsed time and supplies separately. | explorer-grants trailblazing |
 | [classes#explorer-sweep/1](/compendium/guide-classes.html#explorer-sweep) | Past pp. 35–36, PAST-01. Activate the +4 circumstance Spot bonus at encounter start, granted at class level 1. | explorer-sweep explorer-language |
 | [classes#explorer-endurance/1](/compendium/guide-classes.html#explorer-endurance) | Past pp. 35–36. Award feats and record spoken and written language choices. | explorer-grants explorer-endurance |
 | [classes#explorer-bonus-language/1](/compendium/guide-classes.html#explorer-bonus-language) | Past pp. 35–36. Award feats and record spoken and written language choices. | explorer-grants explorer-language |
@@ -90,6 +98,9 @@ Each of these 58 passages names the scenarios that must pass in a fresh verifica
 | [feats#feats-from-craft-cybernetics-to-mastercrafter/3](/compendium/guide-feats.html#feats-from-craft-cybernetics-to-mastercrafter) | Future p. 13. Check repeat eligibility and safe capacity. Players supply the installed count. | cyber-surgery cyber-eligibility |
 | [feats#feats-from-craft-cybernetics-to-mastercrafter/6](/compendium/guide-feats.html#feats-from-craft-cybernetics-to-mastercrafter) | Future p. 13. Permit untrained checks without granting ranks or bypassing origin restrictions. | jack |
 | [feats#feats-from-craft-cybernetics-to-mastercrafter/7](/compendium/guide-feats.html#feats-from-craft-cybernetics-to-mastercrafter) | Future p. 13 and FUTURE-02. Check Craft and science ranks. Use the workshop for project time and costs with GM-supplied project details. | FUTURE-02 mastercrafter |
+| [feats#feats-from-craft-cybernetics-to-mastercrafter/8](/compendium/guide-feats.html#feats-from-craft-cybernetics-to-mastercrafter) | Future p. 13, FUTURE-97. Workshop applies grade to Craft DC, purchase DC and XP. Confirm the item and base costs and apply the completed improvement manually. | mastercraft-grades mastercrafter |
+| [feats#feats-from-craft-cybernetics-to-mastercrafter/9](/compendium/guide-feats.html#feats-from-craft-cybernetics-to-mastercrafter) | Future p. 13, FUTURE-97. Workshop applies grade to Craft DC, purchase DC and XP. Confirm the item and base costs and apply the completed improvement manually. | mastercraft-grades mastercrafter |
+| [feats#feats-from-craft-cybernetics-to-mastercrafter/10](/compendium/guide-feats.html#feats-from-craft-cybernetics-to-mastercrafter) | Future p. 13, FUTURE-97. Workshop applies grade to Craft DC, purchase DC and XP. Confirm the item and base costs and apply the completed improvement manually. | mastercraft-grades mastercrafter |
 | [feats#feats-from-nerve-pinch-to-starship-battle-run/1](/compendium/guide-feats.html#feats-from-nerve-pinch-to-starship-battle-run) | Future p. 14. Check Tracer eligibility and replace damage with paralysis. Confirm anatomy, interruption and target save at the table. | pinch feat-minima imported-gates |
 | [feats#feats-from-nerve-pinch-to-starship-battle-run/2](/compendium/guide-feats.html#feats-from-nerve-pinch-to-starship-battle-run) | Future p. 14. Track primary and broken oaths, aid for eligible allies and attacks. Players confirm enemy allegiance. | oath |
 | [feats#ultra-immune-system/1](/compendium/guide-feats.html#ultra-immune-system) | Future p. 16. Check Constitution 13, apply the hazard bonus and record drain as temporary damage. Players adjust recovery over time. | feat-minima |
@@ -114,6 +125,11 @@ The 490a cases address the audit of commit `490a0a5`. Each row identifies the pa
 
 | Case | Subject and path | Source | Implementation | Regression |
 |---|---|---|---|---|
+| hunter-profiles | Hunter traps · Class level gates and all six trap profiles | Fallout 41 · FALLOUT-33 | [hunter-traps.js](../packages/rules/hunter-traps.js) | [hunter-traps.test.jsx](../apps/web/src/hunter-traps.test.jsx) |
+| hunter-tracking | Hunter traps · Record, trigger, disable and reload independent traps | Fallout 41 · FALLOUT-33 | [hunter-traps.js](../packages/rules/hunter-traps.js) | [hunter-traps.test.jsx](../apps/web/src/hunter-traps.test.jsx) |
+| hunter-group | Set Ambush · Roll once per creature for a group damage trap | Fallout 41 · FALLOUT-33 | [hunter-traps.js](../packages/rules/hunter-traps.js) | [hunter-traps.test.jsx](../apps/web/src/hunter-traps.test.jsx) |
+| trailblazing | Trailblazing · Gate the class, take 10 or roll Survival and adjust journey time | Past 35 · PAST-01 | [trailblazing.js](../packages/rules/trailblazing.js) | [explorer-workflows.test.jsx](../apps/web/src/explorer-workflows.test.jsx) |
+| mastercraft-grades | Mastercrafter · Preview grade costs and reload all three Craft and purchase DCs | Future 13 · FUTURE-97 | [workshop.js](../packages/rules/workshop.js) | [workshop.test.jsx](../apps/web/src/workshop.test.jsx) |
 | fire-modes | Fire modes · Resolve firing options and area attacks | Core 149 · CORE-65 | [firearms.js](../packages/rules/firearms.js) | [fire-modes.test.jsx](../apps/web/src/fire-modes.test.jsx) |
 | firearm-range | Quick Attacks · Range, adjacency and firing modes | Core 96–98,149 | [attack-options.js](../packages/rules/attack-options.js) | [firearm-profiles.test.jsx](../apps/web/src/firearm-profiles.test.jsx) |
 | class-eligibility | Entry checks · Prerequisite coverage across 46 advanced and prestige classes | Core 40–42 and campaign classes | [class-entry.js](../packages/compendium/class-entry.js) | [class-entry.test.js](../apps/web/src/class-entry.test.js) |
@@ -322,7 +338,7 @@ Each entry corresponds to the same ID in the campaign decisions. The local repor
 | FALLOUT-30 | manual | Creation limits are described in the class record. Apply value and tool kit limits at the table | [setting-options.js](../packages/compendium/setting-options.js) |  |
 | FALLOUT-31 | partial | Apply Rule Through Fear to eligible allies | [fallout-activations.js](../packages/rules/fallout-activations.js) | [fallout-activations.test.js](../apps/web/src/fallout-activations.test.js) |
 | FALLOUT-32 | partial | Spend powder and track the Herbal Master patient limit | [fallout-activations.js](../packages/rules/fallout-activations.js) | [fallout-activations.test.js](../apps/web/src/fallout-activations.test.js) |
-| FALLOUT-33 | manual | Select the Hunter trap damage by target count |  |  |
+| FALLOUT-33 | partial | Roll the selected trap profile for confirmed targets | [hunter-traps.js](../packages/rules/hunter-traps.js) | [hunter-traps.test.jsx](../apps/web/src/hunter-traps.test.jsx) |
 | FALLOUT-34 | partial | Apply Intelligence Boost and check Deathclaw language access | [fallout-features.js](../packages/rules/fallout-features.js) | [fallout-features.test.js](../apps/web/src/fallout-features.test.js) |
 | FALLOUT-35 | partial | Distinguish proficient and nonproficient powered armor effects | [skill-totals.js](../apps/web/src/skill-totals.js) | [skills.test.jsx](../apps/web/src/views/skills.test.jsx) |
 | FALLOUT-36 | partial | Wait seven days per tree and bank each unrolled harvest | [fallout-activations.js](../packages/rules/fallout-activations.js) | [situational-abilities.test.jsx](../apps/web/src/pages/situational-abilities.test.jsx) |

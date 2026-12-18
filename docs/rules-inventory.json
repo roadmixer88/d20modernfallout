@@ -42,8 +42,8 @@
   "classes": {
     "passages": 2019,
     "hash": "d8cd617bc75a8edfa315",
-    "partial": 1212,
-    "manual": 72,
+    "partial": 1220,
+    "manual": 64,
     "GM": 22,
     "reference only": 713,
     "unimplemented": 0,
@@ -72,8 +72,8 @@
   "feats": {
     "passages": 564,
     "hash": "d54a10d9955031c59f29",
-    "partial": 411,
-    "manual": 74,
+    "partial": 414,
+    "manual": 71,
     "GM": 21,
     "reference only": 58,
     "unimplemented": 0,

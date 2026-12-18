@@ -85,6 +85,10 @@ function validRows(saved) {
     && (saved.rankCaps === undefined || validRankCaps(saved.rankCaps))
     && rows('favoriteSkills', name => typeof name === 'string')
     && rows('allegiances', name => typeof name === 'string')
+    && rows('hunterTraps', trap => typeof trap?.name === 'string' && trap.name.trim() &&
+      typeof trap.profile === 'string' && ['active', 'disabled', 'triggered'].includes(trap.status) &&
+      (trap.status !== 'triggered' || (Number.isInteger(trap.count) && Array.isArray(trap.damage) &&
+        trap.damage.every(Number.isFinite))))
     && rows('inventory', item => item && prepareInventoryRow(item).row)
 }
 
@@ -283,6 +287,7 @@ function loadSample(storage, versions) {
     }
     if (Number.isSafeInteger(saved?.cyberneticAttachments)) character.cyberneticAttachments = saved.cyberneticAttachments
     if (saved?.abilityUses) character.abilityUses = saved.abilityUses
+    if (saved?.hunterTraps) character.hunterTraps = saved.hunterTraps
     if (Array.isArray(saved?.conditions)) character.conditions = saved.conditions
     if (saved?.equipped && typeof saved.equipped === 'object') character.equipped = saved.equipped
     character.favoriteSkills = restoreFavorites(saved?.favoriteSkills)
@@ -343,6 +348,7 @@ export function saveCharacter(storage, character, others = [], blocked = {}, ver
       equipped: character.equipped,
       conditions: character.conditions,
       workshop: character.workshop,
+      hunterTraps: character.hunterTraps,
       cyberneticAttachments: character.cyberneticAttachments,
       abilityUses: character.abilityUses,
       initiativeCount: character.initiativeCount,

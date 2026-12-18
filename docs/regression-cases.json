@@ -359,7 +359,10 @@
     "Explorer workflow Endurance applies only to listed checks and never increases shared protection (Core p. 83)",
     "Explorer workflow Sidekick uses leader score, level cap, and departure timing across reloads (Past pp. 19–20, 35–36)",
     "Explorer workflow adds speech to literacy but rejects known speech (Past pp. 35–36)",
-    "Explorer workflow keeps Take 10 under stress on selected class skills only after reload (Past p. 36)"
+    "Explorer workflow keeps Take 10 under stress on selected class skills only after reload (Past p. 36)",
+    "Trailblazing gates the expedition class and both Survival thresholds (Past p. 35)",
+    "Trailblazing in Skills spends a one-check bonus once and rolls after reload (Past p. 35)",
+    "Trailblazing keeps the latest check through late adjustments and storage warnings"
   ],
   "apps/web/src/fallout-activations.test.js": [
     "Fallout PDF pp. 21–22 uses current Strength and only the strongest Hellfire and Brimstone tier",
@@ -449,6 +452,12 @@
     "FUTURE-95 Soldier powered armor award checks both prerequisites with [\"light\"]",
     "FUTURE-95 Soldier powered armor award checks both prerequisites with [\"medium\"]",
     "FUTURE-95 Soldier powered armor award checks both prerequisites with []"
+  ],
+  "apps/web/src/hunter-traps.test.jsx": [
+    "Hunter traps · group damage rolls once per confirmed creature and never repeats (FALLOUT-33)",
+    "Hunter traps · profiles follow class level and Fallout p. 41, FALLOUT-33",
+    "Hunter traps · setup and resolution persist independently across reload (Fallout p. 41)",
+    "Hunter traps · setup and resolution survive sample advancement and incapacitation"
   ],
   "apps/web/src/injury-recovery.test.jsx": [
     "Buffout withdrawal expiry preserves death at -7 starting HP (Core p. 142, Fallout p. 52)",
@@ -1194,6 +1203,9 @@
     "Weather uses one Survival bonus per person and shares only the severe weather benefit (Core pp. 75, 214)"
   ],
   "apps/web/src/workshop.test.jsx": [
+    "Mastercrafter grade 1 shows separate costs and reloads the project (Future p. 13)",
+    "Mastercrafter grade 2 shows separate costs and reloads the project (Future p. 13)",
+    "Mastercrafter grade 3 shows separate costs and reloads the project (Future p. 13)",
     "Workshop Craft Cybernetics · GM access, two DC 30 checks, 24-hour retry and paid components survive reload (Future p. 13)",
     "Workshop Craft Cybernetics · ceiling and Wealth loss, failed purchase retry (Future p. 13, Core pp. 92–95)",
     "Workshop Mastercrafter · Engineer 5 halves time and spends only the confirmed reserve balance (Future pp. 21–22)",
