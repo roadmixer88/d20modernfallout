@@ -10,18 +10,18 @@ See the [review backlog](rules-backlog.md), [campaign decisions](rules-adjudicat
 
 | Guide | Passages | partial | manual | GM | reference only | unimplemented | unverified | Scenarios |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| [campaign](/compendium/guide-campaign.html) · Campaign selection and permissions | 182 | 33 | 1 | 80 | 68 | 0 | 0 | 1 |
-| [characters](/compendium/guide-characters.html) · Create, save and reload | 568 | 399 | 61 | 46 | 62 | 0 | 0 | 6 |
+| [campaign](/compendium/guide-campaign.html) · Campaign selection and permissions | 182 | 39 | 0 | 75 | 68 | 0 | 0 | 2 |
+| [characters](/compendium/guide-characters.html) · Create, save and reload | 568 | 414 | 46 | 46 | 62 | 0 | 0 | 9 |
 | [advancement](/compendium/guide-advancement.html) · Progression and level review | 152 | 88 | 0 | 64 | 0 | 0 | 0 | 4 |
 | [classes](/compendium/guide-classes.html) · Class entry, awards and activations | 2019 | 1220 | 64 | 22 | 713 | 0 | 0 | 22 |
 | [skills](/compendium/guide-skills.html) · Skill list, quick skills and checks | 775 | 563 | 50 | 162 | 0 | 0 | 0 | 3 |
-| [feats](/compendium/guide-feats.html) · Creation, advancement and feat effects | 564 | 425 | 60 | 21 | 58 | 0 | 0 | 37 |
+| [feats](/compendium/guide-feats.html) · Creation, advancement and feat effects | 564 | 437 | 60 | 21 | 46 | 0 | 0 | 38 |
 | [combat](/compendium/guide-combat.html) · Combat, Overview and round tracking | 332 | 187 | 65 | 80 | 0 | 0 | 0 | 15 |
-| [weapons](/compendium/guide-weapons.html) · Gear, attacks and full attacks | 877 | 433 | 272 | 148 | 24 | 0 | 0 | 24 |
+| [weapons](/compendium/guide-weapons.html) · Gear, attacks and full attacks | 877 | 443 | 265 | 144 | 25 | 0 | 0 | 28 |
 | [equipment](/compendium/guide-equipment.html) · Catalog, inventory and use | 1112 | 73 | 664 | 375 | 0 | 0 | 0 | 1 |
 | [armor](/compendium/guide-armor.html) · Gear, Defense, hazard saves and damage | 219 | 53 | 66 | 66 | 34 | 0 | 0 | 12 |
 | [trade](/compendium/guide-trade.html) · Barter, Wealth and negotiation | 228 | 22 | 159 | 47 | 0 | 0 | 0 | 0 |
-| [health](/compendium/guide-health.html) · Exposure, conditions, treatment and recovery | 385 | 244 | 51 | 90 | 0 | 0 | 0 | 12 |
+| [health](/compendium/guide-health.html) · Exposure, conditions, treatment and recovery | 385 | 243 | 51 | 90 | 1 | 0 | 0 | 18 |
 | [mutations](/compendium/guide-mutations.html) · Eligibility, purchases, exchanges and effects | 440 | 255 | 153 | 21 | 11 | 0 | 0 | 6 |
 | [vehicles](/compendium/guide-vehicles.html) · Onboard actions and chases | 651 | 31 | 526 | 94 | 0 | 0 | 0 | 2 |
 | [machines](/compendium/guide-machines.html) · Implants, robots and mecha | 1223 | 0 | 703 | 346 | 174 | 0 | 0 | 0 |
@@ -30,22 +30,23 @@ See the [review backlog](rules-backlog.md), [campaign decisions](rules-adjudicat
 
 ## Individual passage reviews
 
-The review started with 566 unclassified passages at `0e5875b`. Four outdated notes were incorporated into existing class descriptions. Three fragments of a Tri-staff table became one row. The [review report](../reports/reviewed-passages.csv) gives each remaining passage, its decision and any related code or tests. These decisions take priority over inherited headings.
+The review started with 566 unclassified passages at `0e5875b`. Four outdated notes were incorporated into existing class descriptions. Three fragments of a Tri-staff table became one row. The [review report](../reports/reviewed-passages.csv) combines those 560 current passages with [later reviews](../scripts/review-inherited.js). The [remaining queue](../reports/inherited-passages.csv) contains only passages that still inherit a heading classification. These decisions take priority over inherited headings.
 
 | Guide | Reviewed | partial | manual | GM | reference only | unimplemented | unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | armor | 27 | 16 | 0 | 1 | 10 | 0 | 0 |
-| campaign | 37 | 0 | 1 | 11 | 25 | 0 | 0 |
-| characters | 14 | 5 | 5 | 1 | 3 | 0 | 0 |
-| classes | 305 | 26 | 0 | 4 | 275 | 0 | 0 |
+| campaign | 37 | 6 | 0 | 6 | 25 | 0 | 0 |
+| characters | 24 | 20 | 0 | 1 | 3 | 0 | 0 |
+| classes | 306 | 27 | 0 | 4 | 275 | 0 | 0 |
 | combat | 5 | 5 | 0 | 0 | 0 | 0 | 0 |
-| feats | 97 | 39 | 0 | 0 | 58 | 0 | 0 |
-| weapons | 75 | 21 | 20 | 10 | 24 | 0 | 0 |
-| Total | 560 | 112 | 26 | 27 | 395 | 0 | 0 |
+| feats | 97 | 51 | 0 | 0 | 46 | 0 | 0 |
+| health | 9 | 8 | 0 | 0 | 1 | 0 | 0 |
+| weapons | 79 | 31 | 13 | 10 | 25 | 0 | 0 |
+| Total | 584 | 164 | 13 | 22 | 385 | 0 | 0 |
 
 ## Evidence for partially automated passages
 
-Each of these 112 passages names the scenarios that must pass in a fresh verification run. Match the IDs below to the [scenario table](#named-regression-scenarios). The CSV reports their result in **Scenario evidence** and keeps **Status** partial so manual steps and external decisions stay visible.
+Each of these 164 passages names the scenarios that must pass in a fresh verification run. Match the IDs below to the [scenario table](#named-regression-scenarios). The CSV reports their result in **Scenario evidence** and keeps **Status** partial so manual steps and external decisions stay visible.
 
 | Passage | Supported workflow and limits | Required scenarios |
 |---|---|---|
@@ -65,7 +66,28 @@ Each of these 112 passages names the scenarios that must pass in a fresh verific
 | [armor#chameleonic-surface/2](/compendium/guide-armor.html#chameleonic-surface) | Apply the highest Hide bonus once. Confirm prototype access and seal (Future p. 75, FUTURE-39) | armor-gadgets |
 | [armor#chameleonic-surface/3](/compendium/guide-armor.html#chameleonic-surface) | Apply the highest Hide bonus once. Confirm prototype access and seal (Future p. 75, FUTURE-39) | armor-gadgets |
 | [armor#gravlight-systems/1](/compendium/guide-armor.html#gravlight-systems) | Adjust approved PL 7 suits and cap movement at base speed. Settle costs separately (Future Tech p. 22) | armor-gadgets |
+| [campaign#reputation/1](/compendium/guide-campaign.html#reputation) | GM decides recognition eligibility, observer modifier and circumstances (Core pp. 38–39). | recognition |
+| [campaign#reputation/2](/compendium/guide-campaign.html#reputation) | Apply the displayed modifier to this observer and encounter only (Core pp. 38–39). | recognition |
+| [campaign#reputation-check-modifiers/1](/compendium/guide-campaign.html#reputation-check-modifiers) | GM decides recognition eligibility, observer modifier and circumstances (Core pp. 38–39). | recognition |
+| [campaign#reputation-check-modifiers/2](/compendium/guide-campaign.html#reputation-check-modifiers) | GM decides recognition eligibility, observer modifier and circumstances (Core pp. 38–39). | recognition |
+| [campaign#reputation-check-modifiers/3](/compendium/guide-campaign.html#reputation-check-modifiers) | GM decides recognition eligibility, observer modifier and circumstances (Core pp. 38–39). | recognition |
+| [campaign#reputation-check-modifiers/4](/compendium/guide-campaign.html#reputation-check-modifiers) | GM decides recognition eligibility, observer modifier and circumstances (Core pp. 38–39). | recognition |
+| [characters#age-physical-details-and-carrying-capacity/1](/compendium/guide-characters.html#age-physical-details-and-carrying-capacity) | Apply displayed Human adjustments manually. Check other species separately (Core p. 36, FUTURE-88). | age-preview manual-aging |
+| [characters#age-physical-details-and-carrying-capacity/2](/compendium/guide-characters.html#age-physical-details-and-carrying-capacity) | Apply displayed Human adjustments manually. Check other species separately (Core p. 36, FUTURE-88). | age-preview manual-aging |
+| [characters#age-physical-details-and-carrying-capacity/3](/compendium/guide-characters.html#age-physical-details-and-carrying-capacity) | Copy optional Human dimensions to Appearance. Keep species size and reach (Core p. 37). | human-build |
 | [characters#age-physical-details-and-carrying-capacity/4](/compendium/guide-characters.html#age-physical-details-and-carrying-capacity) | Core p. 122 and FALLOUT-56. Compare actual weight with fractional thresholds including Small Frame. | 490a-H6 |
+| [characters#age-physical-details-and-carrying-capacity/5](/compendium/guide-characters.html#age-physical-details-and-carrying-capacity) | Confirm carrier access and actual capacity. Transfer cargo using Carry status (Core p. 122). | carrier-load |
+| [characters#age-physical-details-and-carrying-capacity/6](/compendium/guide-characters.html#age-physical-details-and-carrying-capacity) | Apply age adjustments separately once. Confirm carrying Strength and starting level (Core pp. 36, 122). | age-preview manual-aging |
+| [characters#table-1-9-aging-effects/1](/compendium/guide-characters.html#table-1-9-aging-effects) | Preview cumulative Human adjustments only. Track manually (Core p. 36, FUTURE-88). | age-preview manual-aging |
+| [characters#table-1-9-aging-effects/2](/compendium/guide-characters.html#table-1-9-aging-effects) | Preview cumulative Human adjustments only. Track manually (Core p. 36, FUTURE-88). | age-preview manual-aging |
+| [characters#table-1-9-aging-effects/3](/compendium/guide-characters.html#table-1-9-aging-effects) | Preview cumulative Human adjustments only. Track manually (Core p. 36, FUTURE-88). | age-preview manual-aging |
+| [characters#table-1-9-aging-effects/4](/compendium/guide-characters.html#table-1-9-aging-effects) | Preview cumulative Human adjustments only. Track manually (Core p. 36, FUTURE-88). | age-preview manual-aging |
+| [characters#table-1-9-aging-effects/5](/compendium/guide-characters.html#table-1-9-aging-effects) | Preview cumulative Human adjustments only. Track manually (Core p. 36, FUTURE-88). | age-preview manual-aging |
+| [characters#table-1-9-aging-effects/6](/compendium/guide-characters.html#table-1-9-aging-effects) | Preview cumulative Human adjustments only. Track manually (Core p. 36, FUTURE-88). | age-preview manual-aging |
+| [characters#table-1-9-aging-effects/7](/compendium/guide-characters.html#table-1-9-aging-effects) | Preview cumulative Human adjustments only. Track manually (Core p. 36, FUTURE-88). | age-preview manual-aging |
+| [characters#table-1-11-height-and-weight/1](/compendium/guide-characters.html#table-1-11-height-and-weight) | Calculate dimensions from the listed bases. Players may choose averages or record other plausible values (Core p. 37). | human-build |
+| [characters#table-1-11-height-and-weight/2](/compendium/guide-characters.html#table-1-11-height-and-weight) | Calculate dimensions from the listed bases. Players may choose averages or record other plausible values (Core p. 37). | human-build |
+| [characters#table-1-11-height-and-weight/3](/compendium/guide-characters.html#table-1-11-height-and-weight) | Calculate dimensions from the listed bases. Players may choose averages or record other plausible values (Core p. 37). | human-build |
 | [characters#academic/2](/compendium/guide-characters.html#academic) | Core p. 33. Require age 23, three eligible skills, competence on overlaps and +3 Wealth. | academic |
 | [characters#academic/3](/compendium/guide-characters.html#academic) | Core p. 33. Require age 23, three eligible skills, competence on overlaps and +3 Wealth. | academic |
 | [characters#academic/4](/compendium/guide-characters.html#academic) | Core pp. 33–34 and CORE-64. Grant a named language capability per occupation choice. Only purchased ranks qualify for Linguist. Arcane lore remains reference only. | CORE-64 linguist-training |
@@ -85,6 +107,7 @@ Each of these 112 passages names the scenarios that must pass in a fresh verific
 | [classes#hunter-trap-lookup/7](/compendium/guide-classes.html#hunter-trap-lookup) | Fallout p. 41, FALLOUT-33. Skills tracks trap states and rolls damage per confirmed target. Confirm setup, triggers, targets and external checks at the table. | hunter-profiles hunter-tracking hunter-group |
 | [classes#ambassador-through-explorer/1](/compendium/guide-classes.html#ambassador-through-explorer) | Compare action point awards at total levels 3 and 4 across all selectable classes, including Swindler. Core pp. 20–35 and Future pp. 17–36. | class-awards |
 | [classes#field-officer-through-xenophile/1](/compendium/guide-classes.html#field-officer-through-xenophile) | Compare action point awards at total levels 3 and 4 across all selectable classes, including Swindler. Core pp. 20–35 and Future pp. 17–36. | class-awards |
+| [classes#table-1-16-the-tracer/12](/compendium/guide-classes.html#table-1-16-the-tracer) | Tracer 1 awards Urban Tracking. GM controls trail progress (Future pp. 16, 34). | urban-tracking |
 | [classes#explorer-advanced-class/1](/compendium/guide-classes.html#explorer-advanced-class) | Past pp. 35–36. Check entry with and without Guide using Spot 4 and Survival 6. Skill selection is exercised at level 7. | explorer-entry explorer-mastery |
 | [classes#explorer-advanced-class/2](/compendium/guide-classes.html#explorer-advanced-class) | Past pp. 35–36. Check entry with and without Guide using Spot 4 and Survival 6. Skill selection is exercised at level 7. | explorer-entry explorer-mastery |
 | [classes#explorer-track/1](/compendium/guide-classes.html#explorer-track) | Past pp. 35–36. Award feats and record spoken and written language choices. | explorer-grants explorer-language |
@@ -127,6 +150,18 @@ Each of these 112 passages names the scenarios that must pass in a fresh verific
 | [feats#feats-from-nerve-pinch-to-starship-battle-run/18](/compendium/guide-feats.html#feats-from-nerve-pinch-to-starship-battle-run) | Future pp. 14, 33. Skills checks Search, records destroyed targets and awards Wealth once. Confirm time, identity and previous salvage outside this roster. | salvage-table salvage-tech salvage-wealth salvage-roll |
 | [feats#ultra-immune-system/1](/compendium/guide-feats.html#ultra-immune-system) | Future p. 16. Check Constitution 13, apply the hazard bonus and record drain as temporary damage. Players adjust recovery over time. | feat-minima |
 | [feats#ultra-immune-system/2](/compendium/guide-feats.html#ultra-immune-system) | Future p. 16. Check Constitution 13, apply the hazard bonus and record drain as temporary damage. Players adjust recovery over time. | ultra-save ultra-drain |
+| [feats#urban-tracking/1](/compendium/guide-feats.html#urban-tracking) | Tracer 1 grants Urban Tracking. Confirm circumstances, retries and GM-secret check count (Future pp. 16, 34). | urban-tracking |
+| [feats#urban-tracking/2](/compendium/guide-feats.html#urban-tracking) | Tracer 1 grants Urban Tracking. Confirm circumstances, retries and GM-secret check count (Future pp. 16, 34). | urban-tracking |
+| [feats#urban-tracking/3](/compendium/guide-feats.html#urban-tracking) | Tracer 1 grants Urban Tracking. Confirm circumstances, retries and GM-secret check count (Future pp. 16, 34). | urban-tracking |
+| [feats#urban-tracking/4](/compendium/guide-feats.html#urban-tracking) | Tracer 1 grants Urban Tracking. Confirm circumstances, retries and GM-secret check count (Future pp. 16, 34). | urban-tracking |
+| [feats#urban-tracking/5](/compendium/guide-feats.html#urban-tracking) | Tracer 1 grants Urban Tracking. Confirm circumstances, retries and GM-secret check count (Future pp. 16, 34). | urban-tracking |
+| [feats#urban-tracking/6](/compendium/guide-feats.html#urban-tracking) | Tracer 1 grants Urban Tracking. Confirm circumstances, retries and GM-secret check count (Future pp. 16, 34). | urban-tracking |
+| [feats#urban-tracking/7](/compendium/guide-feats.html#urban-tracking) | Tracer 1 grants Urban Tracking. Confirm circumstances, retries and GM-secret check count (Future pp. 16, 34). | urban-tracking |
+| [feats#urban-tracking/8](/compendium/guide-feats.html#urban-tracking) | Tracer 1 grants Urban Tracking. Confirm circumstances, retries and GM-secret check count (Future pp. 16, 34). | urban-tracking |
+| [feats#urban-tracking/9](/compendium/guide-feats.html#urban-tracking) | Tracer 1 grants Urban Tracking. Confirm circumstances, retries and GM-secret check count (Future pp. 16, 34). | urban-tracking |
+| [feats#urban-tracking/10](/compendium/guide-feats.html#urban-tracking) | Tracer 1 grants Urban Tracking. Confirm circumstances, retries and GM-secret check count (Future pp. 16, 34). | urban-tracking |
+| [feats#urban-tracking/11](/compendium/guide-feats.html#urban-tracking) | Tracer 1 grants Urban Tracking. Confirm circumstances, retries and GM-secret check count (Future pp. 16, 34). | urban-tracking |
+| [feats#urban-tracking/12](/compendium/guide-feats.html#urban-tracking) | Tracer 1 grants Urban Tracking. Confirm circumstances, retries and GM-secret check count (Future pp. 16, 34). | urban-tracking |
 | [feats#adjudication-notes/1](/compendium/guide-feats.html#adjudication-notes) | Future p. 13 and FUTURE-02. Check Craft and science ranks. Use the workshop for project time and costs with GM-supplied project details. | FUTURE-02 |
 | [feats#expert-scrounger/1](/compendium/guide-feats.html#expert-scrounger) | Apocalypse p. 59. Activate Expert Scrounger for a Search check when scavenging. | salvage |
 | [feats#fight-with-anything/1](/compendium/guide-feats.html#fight-with-anything) | Apocalypse p. 59. Remove the improvised attack penalty with Fight with Anything. | improvised feat-minima |
@@ -140,6 +175,14 @@ Each of these 112 passages names the scenarios that must pass in a fresh verific
 | [feats#historical-feat-availability-and-surgery/1](/compendium/guide-feats.html#historical-feat-availability-and-surgery) | Past pp. 17–20 and CORE-62. Apply both missing Surgery penalties. Historical technology restrictions depend on the selected era. | surgery |
 | [feats#sidekick/1](/compendium/guide-feats.html#sidekick) | Past pp. 20, 36. Check the leader score, follower level cap and replacement timing. The GM runs the follower. | explorer-sidekick |
 | [feats#quick-reload-with-historical-weapons/1](/compendium/guide-feats.html#quick-reload-with-historical-weapons) | Past p. 19. Gear and Combat show reload timing for recognized historical weapons. Spend actions and update ammunition manually. | historical-reload |
+| [health#disabled-at-0-hit-points/1](/compendium/guide-health.html#disabled-at-0-hit-points) | Identify strenuous actions and finish a pending attack once (Core pp. 142–143). | 490a-H5 reload-disabled CORE-63 |
+| [health#dying-and-dead/1](/compendium/guide-health.html#dying-and-dead) | Advance checks manually. Remain Conscious does not waive stabilization (Core pp. 26, 142–143). | CORE-60 CORE-63 unable-to-act fatal-stabilization death |
+| [health#injury-recovery-and-persistent-character-effects/1](/compendium/guide-health.html#injury-recovery-and-persistent-character-effects) | Check damage, HP pools and recovery separately. Confirm in-game timing (Core pp. 142–143). | 490a-H5 CORE-60 CORE-63 damage-pools healing |
+| [health#injury-recovery-and-persistent-character-effects/2](/compendium/guide-health.html#injury-recovery-and-persistent-character-effects) | Check natural healing eligibility and capped doses. Calculate rest HP manually and track care limits (CORE-22). | CORE-60 healing |
+| [health#injury-recovery-and-persistent-character-effects/3](/compendium/guide-health.html#injury-recovery-and-persistent-character-effects) | Exposure examples and damage tracking only. Confirm overlaps, incubation and progression separately (Future pp. 81–82). | debris-exposure exposure soaker FALLOUT-46 damage-pools |
+| [health#injury-recovery-and-persistent-character-effects/4](/compendium/guide-health.html#injury-recovery-and-persistent-character-effects) | Track individual doses, withdrawal and recovery. Confirm elapsed days and treatment (DRUGS-02). | daily-recovery withdrawal-relief FALLOUT-45 psycho |
+| [health#injury-recovery-and-persistent-character-effects/5](/compendium/guide-health.html#injury-recovery-and-persistent-character-effects) | Specific drain conversion and dose effects only. Track disease, poison and save schedules separately. | ultra-drain psycho |
+| [health#injury-recovery-and-persistent-character-effects/6](/compendium/guide-health.html#injury-recovery-and-persistent-character-effects) | Rad-X stacking and withdrawal suppression are tested examples. Confirm elapsed time and other overlaps separately. | rad-x-doses withdrawal-relief FALLOUT-45 |
 | [weapons#brain-buster/1](/compendium/guide-weapons.html#brain-buster) | Choose the primary end and select the same weapon twice in Full attack (Apocalypse p. 25) | brain-buster |
 | [weapons#dirty-gun/1](/compendium/guide-weapons.html#dirty-gun) | Load ordinary or irradiated debris and replace CO₂ every two shots. Confirm actions and hit exposure (Apocalypse p. 25) | apocalypse-fire cartridge-costs apocalypse-table |
 | [weapons#disc-shooter/1](/compendium/guide-weapons.html#disc-shooter) | Load one disk or shuriken without a cartridge. Confirm acquisition (Apocalypse p. 25) | apocalypse-fire cartridge-costs apocalypse-table reload-disabled |
@@ -153,12 +196,22 @@ Each of these 112 passages names the scenarios that must pass in a fresh verific
 | [weapons#table-3-13-progress-level-7-ammunition-types/1](/compendium/guide-weapons.html#table-3-13-progress-level-7-ammunition-types) | Record named 20-round lots after GM approval. Confirm access, caliber, trade and action timing (Future p. 73) | future-lots future-loads |
 | [weapons#table-3-13-progress-level-7-ammunition-types/2](/compendium/guide-weapons.html#table-3-13-progress-level-7-ammunition-types) | Record named 20-round lots after GM approval. Confirm access, caliber, trade and action timing (Future p. 73) | future-lots future-loads |
 | [weapons#table-3-13-progress-level-7-ammunition-types/4](/compendium/guide-weapons.html#table-3-13-progress-level-7-ammunition-types) | Record named 20-round lots after GM approval. Confirm access, caliber, trade and action timing (Future p. 73) | future-lots future-loads |
+| [weapons#table-3-14-progress-level-7-explosives-and-splash-weapons/1](/compendium/guide-weapons.html#table-3-14-progress-level-7-explosives-and-splash-weapons) | Issue a named prototype after GM approval. Confirm landing, targets and saves (Future pp. 73–74). | cloud-rounds throw-range throw-action |
+| [weapons#table-3-14-progress-level-7-explosives-and-splash-weapons/2](/compendium/guide-weapons.html#table-3-14-progress-level-7-explosives-and-splash-weapons) | Issue a named prototype after GM approval. Confirm landing, targets and saves (Future pp. 73–74). | gravitic-burst throw-range throw-action |
+| [weapons#table-3-14-progress-level-7-explosives-and-splash-weapons/3](/compendium/guide-weapons.html#table-3-14-progress-level-7-explosives-and-splash-weapons) | Issue a named prototype after GM approval. Confirm landing, targets and saves (Future pp. 73–74). | stun-targets throw-range throw-action |
 | [weapons#deflecting/1](/compendium/guide-weapons.html#deflecting) | Offer Skip Shot on eligible shots. Confirm the surface and remove eligible cover from target Defense (Core pp. 87–88, Future pp. 73–74) | future-loads deflecting-shot skip-minimum |
 | [weapons#plasma-coated/1](/compendium/guide-weapons.html#plasma-coated) | Enter the armor included in Defense. Split the rolled total before resolving resistances separately (Future pp. 73–74) | future-loads plasma-shot |
 | [weapons#seeker/1](/compendium/guide-weapons.html#seeker) | Add +1 only to ranged attacks with loaded seeker rounds. Confirm prototype supply (Future pp. 73–74) | future-loads seeker-shot future-suppression |
 | [weapons#concussion-rifle/1](/compendium/guide-weapons.html#concussion-rifle) | Enter damage dealt and actual distance to the surface. GM resolves saves and movement (Future pp. 73–74, Core p. 215) | gravity-prototypes concussion-impact |
 | [weapons#concussion-rod/1](/compendium/guide-weapons.html#concussion-rod) | Split rolled damage with the extra point to bludgeoning. Resolve resistance separately (Future pp. 73–74) | gravity-prototypes rod-split |
 | [weapons#gravity-snare/1](/compendium/guide-weapons.html#gravity-snare) | Confirm hit and target save to roll duration. Resolve escape and track the target separately (Future pp. 73–74) | gravity-prototypes snare-save |
+| [weapons#dissolver-grenade/1](/compendium/guide-weapons.html#dissolver-grenade) | Advance once per round. Confirm exposure, organic material and saves at each turn start (Future pp. 73–74, FUTURE-38) | cloud-rounds throw-range throw-action |
+| [weapons#dissolver-grenade/2](/compendium/guide-weapons.html#dissolver-grenade) | Advance once per round. Confirm exposure, organic material and saves at each turn start (Future pp. 73–74, FUTURE-38) | cloud-rounds throw-range throw-action |
+| [weapons#gravitic-grenade/1](/compendium/guide-weapons.html#gravitic-grenade) | Confirm landing, affected creatures and saves for shared burst damage (Future pp. 73–74) | gravitic-burst throw-range throw-action |
+| [weapons#stun-grenade/1](/compendium/guide-weapons.html#stun-grenade) | Confirm immunity and sequential saves per target. Track stun separately (Future pp. 73–74, FUTURE-36) | stun-targets throw-range throw-action |
+| [weapons#stun-grenade/2](/compendium/guide-weapons.html#stun-grenade) | Confirm immunity and sequential saves per target. Track stun separately (Future pp. 73–74, FUTURE-36) | stun-targets throw-range throw-action |
+| [weapons#sound-suppressor-weapon/1](/compendium/guide-weapons.html#sound-suppressor-weapon) | Confirm PL 7 ranged eligibility, settle trade and apply firing Listen DC only (Future p. 74, FUTURE-40) | weapon-suppressor |
+| [weapons#sound-suppressor-weapon/2](/compendium/guide-weapons.html#sound-suppressor-weapon) | Confirm PL 7 ranged eligibility, settle trade and apply firing Listen DC only (Future p. 74, FUTURE-40) | weapon-suppressor |
 | [weapons#gauss-rifle/1](/compendium/guide-weapons.html#gauss-rifle) | Confirm a hit and enter the target save. Apply double robot damage independently of shutdown (Future Tech pp. 19–20, FUTURE-28). | prototype-resolution prototype-weapons |
 | [weapons#plasma-grenade/1](/compendium/guide-weapons.html#plasma-grenade) | Confirm the landing and target saves. Use a shared five-foot burst roll and spend the grenade (Future Tech pp. 20–21, FUTURE-27). | prototype-resolution prototype-spend prototype-weapons |
 
@@ -168,6 +221,21 @@ The 490a cases address the audit of commit `490a0a5`. Each row identifies the pa
 
 | Case | Subject and path | Source | Implementation | Regression |
 |---|---|---|---|---|
+| unable-to-act | Incapacitation · Block actions while dead or unconscious | Core 132,142–143 | [injury-recovery.js](../packages/rules/injury-recovery.js) | [total-defense.test.jsx](../apps/web/src/total-defense.test.jsx) |
+| fatal-stabilization | Dying · A failed save at −9 HP ends recovery | Core 142–143 | [injury-recovery.js](../packages/rules/injury-recovery.js) | [injury-recovery.test.jsx](../apps/web/src/injury-recovery.test.jsx) |
+| damage-pools | Damage application · Mitigation, temporary HP and separate radiation damage | Core 142–143, Future 81–82 | [damage.js](../packages/rules/damage.js) | [damage.test.jsx](../apps/web/src/views/damage.test.jsx) |
+| daily-recovery | Addiction · Apply treatment, retain progress on failure and reset on reuse | Drugs 1 · DRUGS-02 | [chem-effects.js](../packages/rules/chem-effects.js) | [character-sheet-consumables.test.jsx](../apps/web/src/pages/character-sheet-consumables.test.jsx) |
+| withdrawal-relief | Withdrawal · Distinguish suppression and targeted removal | Drugs 1 · DRUGS-02 | [chem-effects.js](../packages/rules/chem-effects.js) | [character-sheet-consumables.test.jsx](../apps/web/src/pages/character-sheet-consumables.test.jsx) |
+| rad-x-doses | Rad-X · Cap radiation bonus and expire doses independently | Fallout 52–53, Drugs 1–2 · FALLOUT-23 DRUGS-04 | [chem-effects.js](../packages/rules/chem-effects.js) | [character-sheet-consumables.test.jsx](../apps/web/src/pages/character-sheet-consumables.test.jsx) |
+| urban-tracking | Urban Tracking · Check the Tracer grant, population DC, fast search and ordinary inquiries | Future 16, 34 | [urban-tracking.js](../packages/rules/urban-tracking.js) | [urban-tracking.test.jsx](../apps/web/src/urban-tracking.test.jsx) |
+| recognition | Reputation · Resolve observer recognition and temporary social modifiers | Core 38–39 | [reputation.js](../packages/rules/reputation.js) | [reputation.test.jsx](../apps/web/src/reputation.test.jsx) |
+| carrier-load | Animal or vehicle cargo · Check selected stored items against supplied capacity | Core 122 | [carrier-load.js](../packages/rules/carrier-load.js) | [carrier-load.test.jsx](../apps/web/src/carrier-load.test.jsx) |
+| human-build | Height and weight · Calculate optional Human dimensions from two rolls | Core 37 | [physical-details.js](../packages/rules/physical-details.js) | [review-core.test.jsx](../apps/web/src/review-core.test.jsx) |
+| age-preview | Aging · Show cumulative Human adjustments without changing base scores | Core 36 · FUTURE-88 | [physical-details.js](../packages/rules/physical-details.js) | [review-core.test.jsx](../apps/web/src/review-core.test.jsx) |
+| weapon-suppressor | sound suppressor weapon · Confirm PL 7 ranged eligibility, settle trade and apply firing Listen DC only (Future p. 74, FUTURE-40) | Future 73–74 · FUTURE-40 | [sound-suppressor.js](../packages/rules/sound-suppressor.js) | [sound-suppressor.test.jsx](../apps/web/src/sound-suppressor.test.jsx) |
+| stun-targets | stun grenade · Confirm immunity and sequential saves per target. Track stun separately (Future pp. 73–74, FUTURE-36) | Future 73–74 · FUTURE-36 | [future-grenades.js](../packages/rules/future-grenades.js) | [future-grenades.test.jsx](../apps/web/src/future-grenades.test.jsx) |
+| gravitic-burst | gravitic grenade · Confirm landing, affected creatures and saves for shared burst damage (Future pp. 73–74) | Future 73–74 | [future-grenades.js](../packages/rules/future-grenades.js) | [future-grenades.test.jsx](../apps/web/src/future-grenades.test.jsx) |
+| cloud-rounds | dissolver grenade · Advance once per round. Confirm exposure, organic material and saves at each turn start (Future pp. 73–74, FUTURE-38) | Future 73–74 · FUTURE-38 | [future-grenades.js](../packages/rules/future-grenades.js) | [future-grenades.test.jsx](../apps/web/src/future-grenades.test.jsx) |
 | gravity-prototypes | PL 7 prototypes · Confirm approval, equip, reload and restrict ranged devices to standard attacks | Future 73–74 · FUTURE-102 | [gravity-weapons.js](../packages/compendium/gravity-weapons.js) | [gravity-weapons.test.jsx](../apps/web/src/gravity-weapons.test.jsx) |
 | rod-split | Concussion rod · Split critical damage including Knockout Blow and give odd points to bludgeoning | Future 73–74 · FUTURE-100 | [concussion.js](../packages/rules/concussion.js) | [gravity-weapons.test.jsx](../apps/web/src/gravity-weapons.test.jsx) |
 | concussion-impact | Concussion rifle · Calculate push, prone save and falling damage using actual distance, gravity and Tumble | Future 73–74, 82–83, Core 215 · FUTURE-101 | [concussion.js](../packages/rules/concussion.js) | [concussion.test.jsx](../apps/web/src/concussion.test.jsx) |
@@ -477,11 +545,11 @@ Each entry corresponds to the same ID in the campaign decisions. The local repor
 | FUTURE-33 | manual | Resolve concussion grenade radius and nonlethal damage |  |  |
 | FUTURE-34 | manual | Keep EMP equipment effects separate from the damage save |  |  |
 | FUTURE-35 | manual | Expense two rounds for the OICW burst setting |  |  |
-| FUTURE-36 | manual | Use a 15-foot burst with sequential saves and respect stun immunity (Future pp. 73–74, FUTURE-36) | [future-player-gear-pl7-8.json](../rules/converted/future-player-gear-pl7-8.json) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
+| FUTURE-36 | partial | Confirm immunity and sequential saves per target. Track stun separately (Future pp. 73–74, FUTURE-36) | [future-grenades.js](../packages/rules/future-grenades.js) | [future-grenades.test.jsx](../apps/web/src/future-grenades.test.jsx) |
 | FUTURE-37 | GM | PL 7 plasma pistol approval uses Licensed (+1), DC 17 and standard power packs (Future pp. 73–74, FUTURE-37) | [future-player-gear-pl7-8.json](../rules/converted/future-player-gear-pl7-8.json) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
-| FUTURE-38 | manual | Apply the cloud to living creatures and organic materials. Roll Reflex each affected turn for half (Future pp. 73–74, FUTURE-38) | [future-player-gear-pl7-8.json](../rules/converted/future-player-gear-pl7-8.json) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
+| FUTURE-38 | partial | Advance once per round. Confirm exposure, organic material and saves at each turn start (Future pp. 73–74, FUTURE-38) | [future-grenades.js](../packages/rules/future-grenades.js) | [future-grenades.test.jsx](../apps/web/src/future-grenades.test.jsx) |
 | FUTURE-39 | partial | Use one highest Hide bonus on approved PL 7 armor | [prototype-armor.js](../packages/rules/prototype-armor.js) | [prototype-armor.test.jsx](../apps/web/src/prototype-armor.test.jsx) |
-| FUTURE-40 | manual | Modify Listen DC only for the suppressed item | [future-player-gear-pl7-8.json](../rules/converted/future-player-gear-pl7-8.json) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
+| FUTURE-40 | partial | Confirm PL 7 ranged eligibility, settle trade and apply firing Listen DC only (Future p. 74, FUTURE-40) | [sound-suppressor.js](../packages/rules/sound-suppressor.js) | [sound-suppressor.test.jsx](../apps/web/src/sound-suppressor.test.jsx) |
 | FUTURE-41 | reference only | The PL 8 psionic grenade requires independent saves if used outside the standard ceiling (Future p. 77, FUTURE-41) | [future-player-gear-pl7-8.json](../rules/converted/future-player-gear-pl7-8.json) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
 | FUTURE-42 | reference only | PL 8 Boost Armor exceeds the ceiling. Its +10 feet follows the printed speed (Future p. 78, FUTURE-42) | [future-player-gear-pl7-8.json](../rules/converted/future-player-gear-pl7-8.json) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
 | FUTURE-43 | partial | Apply Powered proficiency to the Space combat suit. Boost Armor remains PL 8 reference | [prototype-armor.js](../packages/rules/prototype-armor.js) | [prototype-armor.test.jsx](../apps/web/src/prototype-armor.test.jsx) |
@@ -529,7 +597,7 @@ Each entry corresponds to the same ID in the campaign decisions. The local repor
 | FUTURE-85 | reference only | Resolve sundering only against the extended mounted weapon |  |  |
 | FUTURE-86 | reference only | Exclude damaging attacks from the Microbot profile |  |  |
 | FUTURE-87 | reference only | Limit Intruder attacks by functional claws and attack count |  |  |
-| FUTURE-88 | manual | Record human age modifiers separately at the middle-age threshold |  |  |
+| FUTURE-88 | partial | Preview cumulative Human adjustments and record them separately | [physical-details.js](../packages/rules/physical-details.js) | [review-core.test.jsx](../apps/web/src/review-core.test.jsx) |
 | FUTURE-89 | reference only | Weren are outside ordinary 2277 character creation |  |  |
 | FUTURE-90 | partial | Price Elasticity in the Re-Evolution budget | [evolutionary.js](../packages/rules/evolutionary.js) | [evolutionary.test.js](../apps/web/src/evolutionary.test.js) |
 | FUTURE-91 | partial | Removing Neutrad Dependency costs exactly 6 MP | [evolutionary.js](../packages/rules/evolutionary.js) | [evolutionary.test.js](../apps/web/src/evolutionary.test.js) |

@@ -1,13 +1,13 @@
 # Resume the d20 Modern Fallout rules review
 
-Copy the prompt below into a new Codex conversation. Commit `b757077` is the verified milestone 7 baseline. Continue from the branch tip and keep this documentation commit.
+Copy the prompt below into a new Codex conversation. The milestone 8–12 review followed `d565283` on top of milestone 7 at `b757077`. Continue from the branch tip and preserve any uncommitted review work.
 
 ```text
 Continue development of the d20 Modern Fallout character sheet,
 rules engine and compendium.
 
-Work on the existing branch codex/consolidate-compendium, starting
-from commit b757077.
+Work on the existing branch codex/consolidate-compendium, preserving
+the current working tree. Do not reset to a historical baseline.
 
 Read AGENTS.md and follow the project's agent workflow. Verify the
 working directory, Git root, branch and current commit before editing.
@@ -38,93 +38,66 @@ Read these files before beginning:
 - scripts/rules-coverage.js
 - scripts/review-evidence.js
 - scripts/review-gear.js
+- scripts/review-inherited.js
 - scripts/rules-scenarios.js
 - README.md
 
 CURRENT VERIFIED BASELINE
 
-Milestones 1–7 are completed and committed.
+Milestones 1–7 were committed before the milestone 8–12 pass.
+Check Git status for the review and commit state of later work.
 
-- 17 guides
-- 12,500 passages
-- 258 campaign rulings
-- 145 named regression scenarios
-- 1,074 passing tests across 135 test files
-- Startup JavaScript 252,223 gzip bytes
-- Startup budget 252,885 gzip bytes
+- 17 guides, 12,500 passages and 258 rulings through FUTURE-102
+- 160 named scenarios
+- 1,087 tests across 140 test files
+- Startup JavaScript 252,206 gzip bytes, budget 252,885
 
-The original 566 unverified passages were individually reviewed
-and consolidated into 560 current passages.
-
-Current individual review classifications:
-
-- 112 partially automated, all with passing regression evidence
-- 26 manual
-- 27 requiring GM involvement
-- 395 reference only
-- 0 unverified or known unimplemented
-
-The remaining 11,940 compendium passages inherit section-level
-classifications and still require systematic review.
+The original 566 unverified passages consolidated into 560.
+Those 560 now have 142 partial, 13 manual, 22 GM and 383 reference
+only decisions. The first 24 inherited reviews add 22 partial and
+two reference only. All 164 partial passages have scenario links.
+Use reports/inherited-passages.csv for the remaining 11,916.
+Regenerate local reports with npm run verify if needed.
 
 RECENTLY COMPLETED WORK
 
-Milestone 4 — Armor, including improvised shields, stacking and
-distinct material penalties.
+8. Named dissolver, gravitic and stun grenades, throw handoff,
+   persisted expenditure and effects (Future 73–74, FUTURE-36/38).
+9. PL 7 weapon sound suppressor calculator (Future 74, FUTURE-40).
+10. Recognition, manual aging preview, physical details and
+    carrier load checks (Core 36–39, 122, FUTURE-88).
+11. GM and reference-only applicability review. Tracer 1 grants
+    Urban Tracking, now in Skills (Future 16, 34).
+12. First inherited reviews covering age and physical details,
+    grenade profiles, the Tracer grant and injury workflows.
 
-Milestone 5 — Apocalypse weapons, ammunition, combined cartridge
-costs and special reload requirements.
+The backlog records evidence, remaining manual work and limits.
+Do not reopen settled decisions without a genuine conflict.
 
-Milestone 6 — Future deflecting, plasma-coated and seeker ammunition,
-including inventory accounting and special attacks.
+NEXT TASK — MILESTONE 13
 
-Milestone 7 — Concussion rifle, concussion rod and gravity snare,
-including named prototype acquisition, persistence, damage splitting,
-collision calculations, saves and duration handling.
-
-All approved rulings through FUTURE-102 are documented and
-authoritative. Do not reopen settled decisions without identifying
-a genuine conflict.
-
-NEXT TASK — MILESTONE 8
-
-Continue the manual Weapons review, starting with:
-
-1. Dissolver grenade
-2. Gravitic grenade
-3. Stun grenade
-
-Consult d20 Future PDF pp. 73–74, the consolidated compendium,
-existing grenade workflows and applicable campaign rulings,
-particularly FUTURE-36 and FUTURE-38.
-
-Review acquisition, prototype approval, inventory expenditure,
-throwing and landing, burst areas, damage, repeated saves, duration,
-immunities, condition effects and interactions with existing rules.
-
-Preserve GM authority over targets, positioning and adjudication.
+Review PL 7 plasma rifle, rail gun and shards with the plasma pistol
+and standard power packs. Consult Future Tables 3–7, 3–11 and 3–13,
+PDF pp. 73–74 for PL 7 weapons, and FUTURE-37. Confirm named GM
+approval, separate 50-charge packs and 20-shard lots, reloads,
+firing modes, expenditure, legacy character safety and persistence.
+Keep Fallout cells and other special ammunition separate. Do not
+reuse gravityModel restrictions on firearms with magazines.
 
 REMAINING ROADMAP
 
-1. Complete the 20 remaining manual Weapons passages.
-2. Complete the six remaining manual Campaign and Characters
-   passages.
-3. Review the 27 GM-dependent passages for useful player-facing
-   assistance, calculators, validation and recording tools.
-4. Confirm the 395 reference-only classifications are appropriate
-   for the 2277 campaign.
-5. Systematically audit the 11,940 inherited classifications for
-   missing behavior, incomplete automation and inadequate evidence.
-6. Prioritize inherited rules affecting ordinary Fallout gameplay
-   before rarely applicable advanced systems.
-7. Conduct a dedicated publication-readiness review covering
+1. Complete the remaining 13 manual Weapons passages. Review linked
+   GM rows alongside the applicable acquisition workflows.
+2. Continue the inherited audit. Prioritize ordinary health, combat
+   and advancement. Check health#field-treatment-and-healing/1–6
+   for rest calculations, special healing bonuses and treatment
+   limits. See docs/rules-backlog.md for known gaps.
+3. Add individual evidence in scripts/review-inherited.js. Keep
+   the original 560 separate. An inherited heading or passing
+   neighboring scenario is insufficient evidence.
+4. Conduct a dedicated publication-readiness review covering
    character integrity, combat, resources, campaign compliance,
    usability, deployment and regression confidence.
-
-The previous planning estimate was 12–18 additional milestones
-before a controlled campaign release and 30–45 additional milestones
-for comprehensive review. These are estimates, not deadlines.
-Reassess them as evidence accumulates.
 
 IMPLEMENTATION REQUIREMENTS
 
@@ -162,7 +135,7 @@ REGRESSION AND REVIEW REQUIREMENTS
 
 IMPORTANT PERFORMANCE CONSTRAINT
 
-Only 662 gzip bytes remain in the existing startup budget.
+Only 679 gzip bytes remain in the existing startup budget.
 Address performance proactively through appropriate lazy loading,
 data projection or other maintainable optimizations. Do not silently
 increase the budget or weaken existing checks.
@@ -183,5 +156,5 @@ Do not merge into main, publish or deploy.
 Leave each completed milestone ready for my review and commit
 instruction.
 
-Begin with milestone 8.
+Begin with milestone 13.
 ```

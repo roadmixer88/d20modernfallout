@@ -18,8 +18,8 @@ const weaponReaders = ['starting-equipment.js', 'setting-profiles.js', '../rules
 // manual need the entire source, including reference-only records.
 export const sheetInputs = {
   'converted/future-player-gear-pl7-8.json': {
-    readers: ['gravity-weapons.js', 'future-ammunition.js'],
-    include: record => /^future\.table\.table-3-1[123]-/.test(record.id),
+    readers: ['gravity-weapons.js', 'future-grenades.js', 'future-ammunition.js'],
+    include: record => /^future\.table\.table-3-1[1234]-/.test(record.id),
     project: ({ id, rows }) => ({ id, rows }),
   },
   'core-pilot.json': {

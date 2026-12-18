@@ -6,7 +6,6 @@ import { equipmentSelection } from './equipment.js'
 import { armorFitting } from '../../../packages/rules/armor-fitting.js'
 import { combatActionBlock, isDefending } from '../../../packages/rules/total-defense.js'
 import { consumableProfile } from './consumables.js'
-import { resolvePrototype } from '../../../packages/rules/prototype-gear.js'
 
 export function inventoryActions({ character, equipment, catalog, consumables, recordRoll, persist }) {
   function saveInventory(inventory, changes = {}) {
@@ -106,10 +105,10 @@ export function inventoryActions({ character, equipment, catalog, consumables, r
     return saveInventory(inventory)
   }
 
-  function usePrototype(id, outcome) {
+  function usePrototype(resolve, id, outcome) {
     const item = character.inventory.find(row => row.id === id)
     if (!item) return { ok: false, message: 'Inventory item could not be found.' }
-    const result = resolvePrototype(character, equipment?.activeArmor, item, outcome, recordRoll)
+    const result = resolve(character, equipment?.activeArmor, item, outcome, recordRoll)
     if (result.error) return { ok: false, message: result.error }
     const saved = saveInventory(character.inventory.map(row => row === item ? result.row : row), result.changes)
     return { ...saved, message: [result.message, result.changes.hp != null && 'Disabled action · −1 HP.', saved.message].filter(Boolean).join(' ') }

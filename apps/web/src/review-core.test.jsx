@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import React from 'react'
 import { expect, test } from 'vitest'
+import { PhysicalDetails } from './pages/physical-details.jsx'
 import { CharacterCreation } from './pages/character-creation.jsx'
 import { changeValue, render } from './test-dom.js'
 import { buildCharacter, creationContext, initialDraft } from './character-creation.js'
@@ -58,4 +59,38 @@ test.each([
   const state = progressionState(sheet, progressionCatalog(sheet))
   const smart = state.options.find(item => item.hero.name === 'Smart')
   expect(previewTalents(sheet, state, smart).find(t => t.name === 'Linguist').status).toBe(status)
+})
+
+test('Physical details · cumulative Human bands and species-specific guidance (Core p. 36)', () => {
+  const root = render(<CharacterCreation />)
+  const panel = root.querySelector('.physical-details')
+  for (const [age, expected] of [
+    [11, 'Child · STR -3, DEX -1, CON -3, INT -1, WIS -1, CHA -1'],
+    [12, 'Young adult · Original scores'], [16, 'Adult · Original scores'], [39, 'Adult · Original scores'],
+    [40, 'Middle age · STR -1, DEX -1, CON -1, INT +1, WIS +1, CHA +1'],
+    [60, 'Old · STR -2, DEX -2, CON -2, INT +2, WIS +2, CHA +2'],
+    [80, 'Venerable · STR -3, DEX -3, CON -3, INT +3, WIS +3, CHA +3'],
+  ]) {
+    changeValue(root.querySelector('#creation-identity input[type="number"]'), String(age))
+    expect(panel.textContent).toContain(expected)
+  }
+  const ghoul = render(<PhysicalDetails species="Ghoul" age="80" />)
+  expect(ghoul.textContent).toContain('apparent life stage')
+  expect(ghoul.textContent).not.toContain('STR')
+  expect(ghoul.querySelector('details')).toBeNull()
+})
+
+test('Physical details · Table 1-11 reuses the height roll for weight (Core p. 37)', () => {
+  const root = render(<CharacterCreation />)
+  const panel = root.querySelector('.physical-details details')
+  const [height, weight] = panel.querySelectorAll('input')
+  changeValue(height, '12')
+  changeValue(weight, '5')
+  expect(panel.textContent).toContain('6 ft 0 in · 180 lb')
+  changeValue(panel.querySelector('select'), 'Female')
+  expect(panel.textContent).toContain('5 ft 7 in · 145 lb')
+  for (const raw of ['1', '9', '2.5', '']) {
+    changeValue(weight, raw)
+    expect(panel.textContent).toContain('Enter whole rolls')
+  }
 })

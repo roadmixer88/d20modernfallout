@@ -11,7 +11,11 @@ import { PrototypeArmor } from './prototype-armor.jsx'
 import { useCatalog } from '../catalog.js'
 import { combatActionBlock, isDefending } from '../../../../packages/rules/total-defense.js'
 import { armorProtection } from '../../../../packages/rules/armor-fitting.js'
-import { gaussId, plasmaId } from '../../../../packages/rules/prototype-gear.js'
+import { CarrierLoad } from './carrier-load.jsx'
+import { SoundSuppressor } from './sound-suppressor.jsx'
+import { FutureGrenades, GrenadeUse } from './future-grenades.jsx'
+import { resolveGrenade } from '../../../../packages/rules/future-grenades.js'
+import { gaussId, plasmaId, resolvePrototype } from '../../../../packages/rules/prototype-gear.js'
 import { PrototypeGear } from './prototype-gear.jsx'
 import { ReloadTime } from './reload-time.jsx'
 import { carrying, itemWeight, incompleteLoad } from '../../../../packages/rules/carrying.js'
@@ -177,7 +181,7 @@ function InventoryEditor({ item, record, onEdit, onRemove }) {
       setFeedback('Edit canceled.')
     }} className="gear-form">
       <div className="gear-fields">
-        {!item.prototypeWeapon && !item.catalogId && !item.customEquipment && !item.futureLot && !item.futureLoad &&
+        {!item.prototypeWeapon && !item.prototypeGrenade && !item.catalogId && !item.customEquipment && !item.futureLot && !item.futureLoad &&
           <CustomFields key={`${item.stockType ?? ''}:${revision}`} item={item} />}
         {item.catalogId && record?.weightLb == null && (item.localWeight || unitWeight(item.weight) == null) &&
           <label>
@@ -185,7 +189,7 @@ function InventoryEditor({ item, record, onEdit, onRemove }) {
             <input name="localWeight" type="number" step="any" min="0" placeholder="Unknown"
               defaultValue={unitWeight(item.weight) ?? ''} />
           </label>}
-        {!item.prototypeWeapon && (item.capacity == null || item.quantity !== 1) && (
+        {!item.prototypeWeapon && !item.prototypeGrenade && (item.capacity == null || item.quantity !== 1) && (
           <label>
             {item.stockUnit === 'finished-dose' ? 'Finished doses' : record?.packQuantity > 1 ? 'Packs' : 'Quantity'}
             <input key={item.quantity} name="quantity" defaultValue={item.quantity ?? 1} type="number" min="0" step="1" required />
@@ -200,8 +204,8 @@ function InventoryEditor({ item, record, onEdit, onRemove }) {
         )}
       </div>
       <div className="edit-controls">
-        {!item.prototypeWeapon && !item.apocalypse && <button type="submit">Save</button>}
-        {!item.prototypeWeapon && !item.apocalypse && <button type="reset">Cancel</button>}
+        {!item.prototypeWeapon && !item.prototypeGrenade && !item.apocalypse && <button type="submit">Save</button>}
+        {!item.prototypeWeapon && !item.prototypeGrenade && !item.apocalypse && <button type="reset">Cancel</button>}
         <button type="button" ref={removeButton} aria-expanded={confirming} onClick={() => setConfirming(true)}>
           Remove item
         </button>
@@ -307,7 +311,7 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
       : quantity > 1 ? `${formatWeight(perItem)} each · ${formatWeight(perItem * quantity)} total` : formatWeight(perItem * quantity)
     const stored = item.carryStatus === 'stored'
     const summary = [stored && 'Stored', item.shieldHeld && 'Shield in hand', item.carryStatus === 'worn' && 'Worn clothing', entry?.equipped && 'Equipped', item.customEquipment && 'Custom',
-      item.catalogId?.startsWith('homebrew.') && 'Catalog linked', item.prototypeWeapon?.designation,
+      item.catalogId?.startsWith('homebrew.') && 'Catalog linked', item.prototypeWeapon?.designation, item.prototypeGrenade?.designation,
       units, mass, incompleteLoad(item) && 'Ammo weight unknown']
       .filter(Boolean).join(' · ')
     const target = entry?.legacyId ?? item.equipment ?? `inventory-${id}`
@@ -379,7 +383,10 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
         {stockType === 'ammunition' && name === 'Irradiated debris' && quantity > 0 && <DebrisWarning character={character} />}
         {record && <EquipmentDetails item={record} />}
         {onUsePrototype && [gaussId, plasmaId].includes(item.catalogId) &&
-          <PrototypeGear character={character} armor={loadout.activeArmor} item={item} onUse={onUsePrototype} />}
+          <PrototypeGear character={character} armor={loadout.activeArmor} item={item} onUse={(id, outcome) => onUsePrototype(resolvePrototype, id, outcome)} />}
+        {onUsePrototype && item.prototypeGrenade &&
+          <GrenadeUse item={item}
+            onUse={(id, outcome) => onUsePrototype(resolveGrenade, id, outcome)} />}
         {item.customEquipment && !item.apocalypse && !item.futureLoad && <div className="edit-controls">
           {onEditInventory && <button type="button" aria-haspopup="dialog"
             onClick={() => setEditor({ kind: item.stockUnit, item })}>Edit custom item</button>}
@@ -445,6 +452,7 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
         </div>}
         {unknown > 0 && <p>{unknown} {unknown === 1 ? 'entry is' : 'entries are'} missing weight. Expand each marked item to enter its weight.</p>}
       </div>
+      <CarrierLoad key={'cargo-' + character.id} inventory={character.inventory} />
       {editor && <CustomEquipmentDialog {...editor} catalog={catalog} parseImport={parseEquipment}
         onSave={saveCustom} onClose={() => setEditor(null)} />}
       {linking && <LinkEquipmentDialog item={linking} catalog={catalog} onLink={confirmLink}
@@ -455,6 +463,8 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
       {groupHeading('Weapons', loadout.weapons.map(entry => entry.item), 'weapon')}
       {onAddInventory && <ApocalypseGear key={character.id} onAdd={onAddInventory} />}
       {onAddInventory && <FutureGear key={'future-' + character.id} onAdd={onAddInventory} />}
+      <SoundSuppressor key={'suppressor-' + character.id} />
+      {onAddInventory && <FutureGrenades key={'grenades-' + character.id} onAdd={onAddInventory} />}
       {onAddInventory && <GravityWeapons key={'weapons-' + character.id} onAdd={onAddInventory} />}
       {onAddInventory && <BrainBuster key={'brain-' + character.id} onAdd={onAddInventory} />}
       {loadout.weapons.length ? loadout.weapons.map(entry => inventoryRow(entry.item, entry, 'weapons')) : <p>No weapons recorded.</p>}

@@ -1,5 +1,6 @@
 import React from 'react'
 import { Notebook } from './notebook.jsx'
+import { Reputation } from './reputation.jsx'
 import { activeOath, oathName } from '../../../../packages/rules/allegiances.js'
 
 export function Campaign({ character, noteDrafts, onSaveNotebook, onAbandon, onBreakOath }) {
@@ -9,6 +10,7 @@ export function Campaign({ character, noteDrafts, onSaveNotebook, onAbandon, onB
     <section className="panel" aria-labelledby="section-heading">
       <h2 id="section-heading" tabIndex={-1}>Campaign &amp; notes</h2>
       <p>{character.campaign ?? 'Not recorded'}</p>
+      <Reputation key={character.id} character={character} />
       <h3>Allegiances</h3>
       {oath && <details>
         <summary>Primary oath · {oath}</summary>

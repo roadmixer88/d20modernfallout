@@ -3,6 +3,7 @@ import { skillAbilityChecks } from '../../../../packages/compendium/skills.js'
 import { SkillModifiers } from './skill-modifiers.jsx'
 import { VehicleSpeed } from './vehicle-speed.jsx'
 import { Trailblazing } from './trailblazing.jsx'
+import { UrbanTracking } from './urban-tracking.jsx'
 import { HunterTraps } from './HunterTraps.jsx'
 import { SenseMutation } from './sense-mutation.jsx'
 import { Salvage } from './salvage.jsx'
@@ -29,6 +30,7 @@ export function Skills({ roster, latestRoll, resolveRoll, recordRoll, onSaveWork
     <section className="panel" aria-labelledby="section-heading">
       <h2 id="section-heading" tabIndex={-1} ref={heading}>Skills</h2>
       {situationalAbilities}
+      <UrbanTracking key={'urban-' + character.id} character={{ ...character, combatChoices }} activeArmor={activeArmor} onRoll={onRoll} />
       {onSaveWork && <Salvage key={'salvage-' + character.id} {...{ character, roster, activeArmor, combatChoices, onRoll, onSaveWork, latestRoll, resolveRoll }} />}
       {onSaveWork && <SenseMutation key={'sense-' + character.id} {...{ character, activeArmor, combatChoices, onRoll, onSaveWork, latestRoll, resolveRoll }} />}
       {onSaveWork && <Trailblazing key={'travel-' + character.id} {...{ character, activeArmor, onRoll, onSaveWork }} />}

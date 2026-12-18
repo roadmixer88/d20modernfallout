@@ -4,6 +4,7 @@ import { armorPrototype } from '../../../packages/rules/prototype-armor.js'
 import { isShield } from '../../../packages/rules/shield.js'
 import { restoreLoad } from '../../../packages/rules/apocalypse-load.js'
 import { normalizeLot, lotName } from '../../../packages/rules/future-ammo.js'
+import { grenadeProfile } from '../../../packages/compendium/future-grenades.js'
 import { gravityProfile } from '../../../packages/compendium/gravity-weapons.js'
 import { carriedItems, unitWeight, itemWeight, incompleteLoad } from '../../../packages/rules/carrying.js'
 export { unitWeight }
@@ -73,7 +74,38 @@ export function prepareInventoryRow(fields, existing) {
   return result
 }
 
+function restoredGrenadeEffect(profile, effect) {
+  if (!effect) return
+  const { round, damage, target, fortitude, rounds } = effect
+  if (profile.damageType) {
+    const cloud = profile.model === 'Dissolver grenade'
+    const dice = cloud ? 2 : 6
+    if (Number.isInteger(round) && round >= 1 && round <= (cloud ? 10 : 1) &&
+        Number.isInteger(damage) && damage >= dice && damage <= dice * 6) {
+      return { round, damage, half: Math.floor(damage / 2) }
+    }
+  } else {
+    if (target === 'immune' || target === 'passed') return { target }
+    if (target === 'failed' && fortitude === 'passed') return { target, fortitude }
+    if (target === 'failed' && fortitude === 'failed' && Number.isInteger(rounds) && rounds >= 1 && rounds <= 4)
+      return { target, fortitude, rounds }
+    return { round: 1 }
+  }
+}
+
 function prepareItem(fields, existing) {
+  const grenade = (existing ?? fields).prototypeGrenade
+  if (grenade) {
+    const profile = grenadeProfile(grenade)
+    if (!profile) return { message: 'Confirm a named grenade prototype with the GM.' }
+    const prototypeGrenade = { model: profile.model, designation: grenade.designation.trim(), approved: true }
+    const source = existing ?? fields
+    const quantity = source.quantity ?? 1
+    if (![0, 1].includes(quantity)) return { message: 'Record one grenade per prototype.' }
+    const grenadeEffect = quantity === 0 && restoredGrenadeEffect(profile, source.grenadeEffect)
+    return { row: { ...existing, prototypeGrenade, name: profile.model, quantity, ...(grenadeEffect && { grenadeEffect }),
+      weight: profile.weightLb + ' lb', stockUnit: 'explosive' } }
+  }
   const prototype = (existing ?? fields).prototypeWeapon
   const profile = gravityProfile(prototype)
   if (profile) {

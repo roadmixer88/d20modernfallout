@@ -94,14 +94,71 @@ Three Weapons passages moved to partial. The 560 individual reviews now include 
 | concussion-rod/1 · Future pp. 73–74, FUTURE-100 | gravity-prototypes, rod-split | Resolve resistance after splitting the final roll, including critical hits. Bludgeoning gets the odd point. |
 | gravity-snare/1 · Future pp. 73–74 | gravity-prototypes, snare-save | Confirm uncertain hits and report the target’s Reflex result. Corrections keep the duration roll. Track rounds and adjudicate escape on the target. |
 
-Resume with **Weapons**. Filter `reports/reviewed-passages.csv` by Status = manual. These 26 rows have been inventoried and still need a second pass. Keep the same IDs as each group moves into executable coverage. For a row that stays manual after review, record its ID and reason here so it leaves this queue.
+### Milestone 8 · PL 7 grenades
 
-| Queue | Rows | Next checks |
+Five Weapons passages moved to partial. Record a named, GM-approved prototype in Gear. Resolve the attack and landing once in **Combat → Special attacks → Thrown explosive** (Core pp. 149–150, throw-range and throw-action). Enter the 10 ft increment and applicable size. Spend the grenade in Gear even on a miss. Gear records a confirmed throw without repeating its action or disabled HP cost. The GM identifies affected targets. Apply saves, resistance and conditions on each target.
+
+| Weapons passages · Future pp. 73–74 | Scenario | Table and storage boundaries |
+| --- | --- | --- |
+| dissolver-grenade/1–2 · FUTURE-38 | cloud-rounds | Advance once per round for ten rounds. Use one 2d6 acid result for that round. Living creatures starting their turns inside save separately each turn. The GM resolves organic material damage. |
+| gravitic-grenade/1 | gravitic-burst | Share one 6d6 bludgeoning result within 10 feet. Use the displayed half for successful Reflex saves. |
+| stun-grenade/1–2 · FUTURE-36 | stun-targets | No damage within 15 feet. Exclude immune targets. Only after both saves fail roll 1d4 rounds. Record each duration before resolving another target. See Core p. 141. |
+
+Reload preserves zero stock and the current cloud round, burst or last stun result. Removing the row removes its record. Independent review caught a replenishment bug in restoration. The mounted tests and repeat storage checks cover the fix.
+
+### Milestone 9 · Weapon sound suppressor
+
+Both sound-suppressor-weapon passages moved to partial (Future p. 74, FUTURE-40, weapon-suppressor). Gear calculates purchase and firing Listen DCs for a GM-approved named PL 7 ranged weapon. The player supplies base DCs, settles trade and records the gadget separately. Other sounds are unchanged.
+
+### Milestone 10 · Campaign and Characters
+
+Six manual and five GM rows moved to partial. The 560 individual reviews now include 130 partial, 13 manual, 22 GM and 395 reference only.
+
+| Passages | Scenarios | Boundaries |
+| --- | --- | --- |
+| Campaign · reputation/1–2 and reputation-check-modifiers/1–4 · Core pp. 38–39 | recognition | In Campaign the GM determines possibility, applicable observer modifier, circumstances, die and reaction. Check observer-specific bonuses separately. Apply the result only to eligible checks for that observer this encounter. |
+| Characters · age-physical-details-and-carrying-capacity/1–2 and /6 · Core pp. 36, 122, FUTURE-88 | age-preview, manual-aging | Creation shows cumulative Human adjustments. Record adjustments once outside base scores and confirm carrying Strength. Check other species separately. Existing characters and starting levels stay unchanged. |
+| Same heading /3 · Core pp. 36–37 | human-build | Optional Table 1–11 calculator uses the table’s 60-inch male base despite the example. Copy chosen details to Appearance. Species controls reach and size. |
+| Same heading /5 · Core p. 122 | carrier-load | In Gear transfer stacks to Stored elsewhere. Select one carrier’s stacks, supply capacity and other cargo, and check incomplete weights. Carry status persists. Record the temporary manifest separately. |
+
+### GM review and remaining queue
+
+Reviewed the remaining 22 GM rows for player assistance. Keep permission decisions with the GM.
+
+- Six Campaign rows cover setup, faction access, era, settlements and ruin zones. One Characters row covers party effective level. Use Campaign notes and creation requirements. No numerical rule follows solely from these choices.
+- Four Classes rows cover historical permissions, ship borrowing and an optional spring. Confirm applicability before using Favor DC 30 or spring rewards. Keep the optional campaign effects outside routine 2277 automation.
+- One Armor row and four Weapons introductions cover prototype, era and settlement access. Existing named acquisition and supply guidance assist these checks. The six other Weapons rows cover bio-agent supply, packs, shards and plasma pistol access. Review packs, shards and the pistol alongside the next rifle workflow. Keep bio-agent availability separate.
+
+Resume with **Weapons**. Filter the reviewed CSV by manual. The 13 remaining passages start with plasma-rifle/1, rail-gun/1 and rail-gun-shards/1 (Future pp. 73–74). Include the PL 7 pistol under FUTURE-37. Check separate 50-charge packs and 20-shard lots, empty reloads, single and automatic fire, and saved reserves. Keep ordinary Fallout ammunition separate. The other ten rows cover grav glob, light antitank pistol, nanorounds, needle weapons, power cestus, render rifle and zero-point battery.
+
+### Milestone 11 · Reference-only review and Urban Tracking
+
+Checked the original 395 reference-only decisions against 2277 access and the recorded source groups. This was an applicability pass, not a new transcription audit. Retained 383. The exception was **feats#urban-tracking/1–12**. Tracer level 1 automatically grants this feat (Future pp. 16, 34), despite its absence from selectable lists. Review automatic grants alongside starting, general and bonus choices in future audits.
+
+| Original group | Retained | Reason |
 | --- | ---: | --- |
-| Weapons | 20 | Start with dissolver, gravitic and stun grenades (Future pp. 73–74). Check burst areas, repeated saves, immunity and expenditure. |
-| Campaign and Characters | 6 | Observer-specific recognition, age and physical details, and cargo transfers. Preserve manual aging and separate base scores. |
+| Classes | 275 | 111 excluded Future and 147 excluded Past class passages. Seven Genetech entries, three editorial notes, a campaign action-point row, a Dogfighter warning, four historical profiles and an Apocalypse availability overview add no selectable 2277 mechanic here. Check specific Apocalypse adjustments separately. |
+| Feats | 46 | 31 unavailable feat passages, nine historical introduction dates and six mecha or spacecraft salvage entries. Checked 155 starting options, 157 general choices, 772 bonus options across 52 classes and class grants. |
+| Weapons | 24 | PL 8–9, above the campaign ceiling. Preserve off-campaign corrections including FUTURE-41. |
+| Armor | 10 | Seven PL 8–9 passages, two introduction or navigation entries and one descriptive field-of-view sentence. |
+| Campaign | 25 | Six setup or play examples, ten introduction and navigation entries, nine alternate-setting passages. |
+| Characters | 3 | Reference links, academic examples and alternate-setting introduction. |
 
-The 27 GM and 395 reference-only individual rows await their own passes. The 11,940 remaining guide passages inherit section decisions. To isolate them, subtract IDs in the reviewed CSV from guide passage IDs in `reports/rules-coverage.csv` and exclude adjudications and scenario rows. Promote checked passages to explicit review mappings, with their own evidence for any partial behavior. Keep the original 560 separate in future counts using the reviewed IDs at `61eefd9`.
+The **urban-tracking** scenario checks the automatic award, all six population bands, −1 DC per full three creatures, +1 per completed day, +5 for lying low, the fast −5 check and vehicle speed (Core pp. 156–162). In Skills the player rolls Gather Information. The GM rolls the required count privately and determines trail difficulty and progress. Players observe retry time. Ordinary inquiries remain distinct. No campaign rulings changed.
+
+### Milestone 12 · First inherited passage review
+
+The original 560 now comprise 142 partial, 13 manual, 22 GM and 383 reference only. The [additional review mappings](../scripts/review-inherited.js) add 14 partial and one reference-only passage. These are the seven aging and three height and weight entries from Core Tables 1–9 and 1–11, the Tracer level 1 Urban Tracking description and the three grenade rows and descriptive footnote from Future Table 3–14. Use the same scenarios and limits as above. No other Tracer abilities or progression values are validated by this grant test.
+
+### Milestone 12 continued · Injury and recovery evidence
+
+Reviewed nine more inherited Health passages (Core pp. 26, 132, 142–143, Future pp. 81–82, Fallout pp. 52–53, Drugs pp. 1–2). Disabled and dying now link to action, stabilization and death tests. The six injury overview rows link to specific tested portions. The seventh is navigation. This adds eight partial and one reference-only review. The six new named scenarios exercise existing tests. No healing or condition behavior changed.
+
+- Check HP, temporary pools, action costs and automatic death separately. Confirm whether a move is strenuous. Pending actions interrupted by HP changes still need a dedicated test.
+- Natural healing eligibility and capped doses have evidence. Complete rest still needs a calculator. Use actual level under CORE-22. Check Cancerous Growth, Faster Healing, Rad Child and Glowing One before automating exposure-dependent bonuses. Validate treatment limits separately.
+- Exposure modifiers and damage tracking do not establish incubation or disease progression. Likewise, specific chem timers, suppression and drain conversion do not establish general calendar, disease or poison automation.
+
+The combined 584 reviews leave **11,916** passages in [the inherited queue](../reports/inherited-passages.csv). The queue excludes reviews, adjudications and scenario records. Continue ordinary gameplay checks in health (376), combat (327) and advancement (152). Start with field-treatment-and-healing/1–6, then action timing, magazine expenditure and level-up persistence. These counts identify scope only. Keep digest and scenario checks for each promotion to individual review.
 
 ### Regression coverage for partial passages
 

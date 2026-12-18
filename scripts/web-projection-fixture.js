@@ -1,4 +1,5 @@
 // This entry runs twice, directly in Node and through the production web build.
+import { grenadeProfiles } from '../packages/compendium/future-grenades.js'
 import * as creation from '../packages/compendium/character-creation.js'
 import * as gear from '../packages/compendium/starting-equipment.js'
 import * as skills from '../packages/compendium/skills.js'
@@ -13,6 +14,7 @@ import { skillTotals } from '../apps/web/src/skill-totals.js'
 
 const inventory = inventoryProfiles()
 export const catalogs = {
+  grenadeProfiles,
   levelBenefits,
   creation: { ...creation },
   gear: { ...gear },

@@ -15,6 +15,7 @@ import classes from './review-classes.js'
 import feats from './review-feats.js'
 import gear from './review-gear.js'
 import { evidence } from './review-evidence.js'
+import additional, { additionalEvidence } from './review-inherited.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const read = path => readFileSync(resolve(root, path), 'utf8').replaceAll('\r','')
@@ -45,7 +46,7 @@ for (const [guide, pattern, ...mapping] of workflows) {
 // Check specific reviews before falling back to a heading. An ordinal cannot
 // silently disappear, change its meaning or acquire two competing decisions.
 const reviews = new Map()
-for (const [keys, ...mapping] of [...core, ...classes, ...feats, ...gear]) {
+for (const [keys, ...mapping] of [...core, ...classes, ...feats, ...gear, ...additional]) {
   if (!keys.length) throw Error('Empty passage review')
   checkMapping(keys[0], mapping)
   for (const key of keys) {
@@ -55,6 +56,7 @@ for (const [keys, ...mapping] of [...core, ...classes, ...feats, ...gear]) {
 }
 const reviewed = {}
 const reviewedRows = []
+const inheritedRows = []
 const folder = 'apps/web/public/compendium/'
 const actual = readdirSync(resolve(root, folder)).filter(f => /^guide-.*\.html$/.test(f)).sort()
 if (actual.length !== 17 || actual.some(f => !guides[f.slice(6,-5)])) throw Error('Check guide inventory and build the compendium first.')
@@ -97,6 +99,7 @@ for (const file of actual) {
     rows.push([id, name, title, text,
       ...(classification ?? ['unverified', guides[name], '', '']), file + '#' + anchor.split('#')[1]])
     if (review) reviewedRows.push(rows.at(-1))
+    else inheritedRows.push(rows.at(-1))
   }
   if (rows.length === start) throw Error('Empty source ' + file)
   for (const [,pattern] of routes) {
@@ -139,13 +142,13 @@ for (const [id, guide, subject, path, source, module, file, pattern = id, decisi
 }
 // Keep applicability separate from evidence. A passing scenario exercises
 // the described workflow, while the rest of the passage may need a GM.
-for (const id of Object.keys(evidence)) {
+for (const id of Object.keys({ ...evidence, ...additionalEvidence })) {
   if (reviews.get(id)?.[0] !== 'partial') errors.push('Stale partial passage link ' + id)
 }
 for (const row of reviewedRows) {
   if (row[4] !== 'partial') continue
   const id = row[0]
-  const cases = evidence[id]?.split(' ').filter(Boolean) ?? []
+  const cases = (additionalEvidence[id] ?? evidence[id])?.split(' ').filter(Boolean) ?? []
   if (!cases.length || new Set(cases).size !== cases.length) errors.push('Missing or duplicate passage evidence ' + id)
   for (const key of cases) if (!checkedCases.has(key)) errors.push('Unknown scenario ' + key + ' for ' + id)
   const checked = cases.map(key => checkedCases.get(key)).filter(Boolean)
@@ -172,7 +175,7 @@ if (process.argv.includes('--update') && !errors.length) writeFileSync(resolve(r
 if (!existsSync(resolve(root,snapshot)) || read(snapshot) !== encoded) errors.push('Guides or adjudications changed. Review related cases then run npm run coverage:update and inspect the diff.')
 const header = ['ID','Guide','Subject','Source or rule text','Status','Workflow or case IDs','Implementation','Test / name includes','Guide link','Regression cases','Scenario evidence']
 const quote = s => '"' + (/^[=+@-]/.test(s) ? "'" : '') + s.replaceAll('"','""') + '"'
-for (const [filename, entries] of [['rules-coverage.csv', rows], ['reviewed-passages.csv', reviewedRows]]) {
+for (const [filename, entries] of [['rules-coverage.csv', rows], ['reviewed-passages.csv', reviewedRows], ['inherited-passages.csv', inheritedRows]]) {
   writeFileSync(resolve(output, filename),'\ufeff'+[header,...entries].map(row=>header.map((_,i)=>quote(row[i] ?? '')).join(',')).join('\r\n'))
 }
 console.log(actual.length + ' guides, ' + anchors.size + ' headings, ' + (rows.length-ids.size-rulings.size) + ' passages, ' +

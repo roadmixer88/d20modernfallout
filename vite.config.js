@@ -51,7 +51,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (['past-armor', 'apocalypse-player-equipment-travel', 'future-player-gear-pl7-8']
+          if (['core-vital-statistics', 'past-armor', 'apocalypse-player-equipment-travel', 'future-player-gear-pl7-8']
             .some(name => id.endsWith('/converted/' + name + '.json'))) return
           if (id.startsWith(rules + 'converted/') && /\.json(\?sheet)?$/.test(id)) return 'rules-compendium'
         },

@@ -16,7 +16,7 @@ export function coverageSummary(inventory, guides, scenarios, decisions, statuse
       statuses.map(state => item[state]).join(' | ') + ' | ' + scenarios.filter(s => s[1] === guide).length + ' |')
   }
   lines.push('', '## Individual passage reviews', '',
-    'The review started with 566 unclassified passages at `0e5875b`. Four outdated notes were incorporated into existing class descriptions. Three fragments of a Tri-staff table became one row. The [review report](../reports/reviewed-passages.csv) gives each remaining passage, its decision and any related code or tests. These decisions take priority over inherited headings.', '',
+    'The review started with 566 unclassified passages at `0e5875b`. Four outdated notes were incorporated into existing class descriptions. Three fragments of a Tri-staff table became one row. The [review report](../reports/reviewed-passages.csv) combines those 560 current passages with [later reviews](../scripts/review-inherited.js). The [remaining queue](../reports/inherited-passages.csv) contains only passages that still inherit a heading classification. These decisions take priority over inherited headings.', '',
     '| Guide | Reviewed | ' + statuses.join(' | ') + ' |',
     '|---|' + '---:|'.repeat(statuses.length + 1))
   for (const guide of [...new Set(reviewedRows.map(row => row[1])), 'Total']) {

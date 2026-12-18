@@ -1,6 +1,7 @@
 import React, { useLayoutEffect, useRef, useState } from 'react'
 import { livingAnatomyGrant } from '../../../../packages/rules/passives.js'
 import { startingBackgrounds } from '../../../../packages/compendium/character-creation.js'
+import { PhysicalDetails } from './physical-details.jsx'
 import { SpeciesPicker } from './species-picker.jsx'
 import { SheetBrand } from '../components/sheet-brand.jsx'
 import { BackgroundPicker, backgroundSummary } from './background-picker.jsx'
@@ -129,6 +130,7 @@ export function CharacterCreation({ onCancel, onCreate }) {
         </div>
         <p className="source">Age determines occupation eligibility. Track <a href="/compendium/guide-characters.html#table-1-9-aging-effects"
           target="_blank" rel="noreferrer">aging effects</a> manually. The sheet leaves ability scores unchanged.</p>
+        <PhysicalDetails species={draft.species} age={draft.age} />
         <SpeciesPicker draft={draft} context={context} update={update} />
         {draft.species === 'Human' && <div {...target('background')} tabIndex={-1}>
           <BackgroundPicker draft={draft} context={context} update={update} />

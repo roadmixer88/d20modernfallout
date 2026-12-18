@@ -18,7 +18,23 @@ const gear = 'gear-resolution.test.jsx'
 const classReview = 'review-classes.test.js'
 const featReview = 'review-feats.test.js'
 const featActions = 'feat-actions.test.jsx'
+const consumables = 'pages/character-sheet-consumables.test.jsx'
 export const scenarios = [
+  ['unable-to-act','health','Incapacitation','Block actions while dead or unconscious','Core 132,142–143',rules+'injury-recovery.js','total-defense.test.jsx','dead and unconscious heroes'],
+  ['fatal-stabilization','health','Dying','A failed save at −9 HP ends recovery','Core 142–143',rules+'injury-recovery.js','injury-recovery.test.jsx','failed stabilization at −9 HP'],
+  ['damage-pools','health','Damage application','Mitigation, temporary HP and separate radiation damage','Core 142–143, Future 81–82',rules+'damage.js','views/damage.test.jsx','Combat applies mitigation'],
+  ['daily-recovery','health','Addiction','Apply treatment, retain progress on failure and reset on reuse','Drugs 1',rules+'chem-effects.js',consumables,'daily recovery keeps progress','DRUGS-02'],
+  ['withdrawal-relief','health','Withdrawal','Distinguish suppression and targeted removal','Drugs 1',rules+'chem-effects.js',consumables,'Fixer suppresses both','DRUGS-02'],
+  ['rad-x-doses','health','Rad-X','Cap radiation bonus and expire doses independently','Fallout 52–53, Drugs 1–2',rules+'chem-effects.js',consumables,'Rad-X stacks','FALLOUT-23 DRUGS-04'],
+  ['urban-tracking','feats','Urban Tracking','Check the Tracer grant, population DC, fast search and ordinary inquiries','Future 16, 34',rules+'urban-tracking.js','urban-tracking.test.jsx','Urban tracking ·'],
+  ['recognition','campaign','Reputation','Resolve observer recognition and temporary social modifiers','Core 38–39','packages/rules/reputation.js','reputation.test.jsx','Recognition ·'],
+  ['carrier-load','characters','Animal or vehicle cargo','Check selected stored items against supplied capacity','Core 122','packages/rules/carrier-load.js','carrier-load.test.jsx','Carrier load ·'],
+  ['human-build','characters','Height and weight','Calculate optional Human dimensions from two rolls','Core 37','packages/rules/physical-details.js','review-core.test.jsx','Physical details · Table'],
+  ['age-preview','characters','Aging','Show cumulative Human adjustments without changing base scores','Core 36','packages/rules/physical-details.js','review-core.test.jsx','Physical details · cumulative','FUTURE-88'],
+  ['weapon-suppressor','weapons','sound suppressor weapon','Confirm PL 7 ranged eligibility, settle trade and apply firing Listen DC only (Future p. 74, FUTURE-40)','Future 73–74','packages/rules/sound-suppressor.js','sound-suppressor.test.jsx','Weapon suppressor ·','FUTURE-40'],
+  ['stun-targets','weapons','stun grenade','Confirm immunity and sequential saves per target. Track stun separately (Future pp. 73–74, FUTURE-36)','Future 73–74','packages/rules/future-grenades.js','future-grenades.test.jsx','PL 7 grenades · FUTURE-36','FUTURE-36'],
+  ['gravitic-burst','weapons','gravitic grenade','Confirm landing, affected creatures and saves for shared burst damage (Future pp. 73–74)','Future 73–74','packages/rules/future-grenades.js','future-grenades.test.jsx','PL 7 grenades · gravitic'],
+  ['cloud-rounds','weapons','dissolver grenade','Advance once per round. Confirm exposure, organic material and saves at each turn start (Future pp. 73–74, FUTURE-38)','Future 73–74','packages/rules/future-grenades.js','future-grenades.test.jsx','PL 7 grenades · FUTURE-38','FUTURE-38'],
   ['gravity-prototypes','weapons','PL 7 prototypes','Confirm approval, equip, reload and restrict ranged devices to standard attacks','Future 73–74','packages/compendium/gravity-weapons.js','gravity-weapons.test.jsx','Gravity weapons ·','FUTURE-102'],
   ['rod-split','weapons','Concussion rod','Split critical damage including Knockout Blow and give odd points to bludgeoning','Future 73–74',rules+'concussion.js','gravity-weapons.test.jsx','Gravity weapons · rod splits','FUTURE-100'],
   ['concussion-impact','weapons','Concussion rifle','Calculate push, prone save and falling damage using actual distance, gravity and Tumble','Future 73–74, 82–83, Core 215',rules+'concussion.js','concussion.test.jsx','Concussion rifle ·','FUTURE-101'],

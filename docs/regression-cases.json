@@ -155,6 +155,10 @@
     "Human reload keeps actual levels, ECL and an ability increase separate",
     "Super Mutant reload keeps actual levels, ECL and an ability increase separate"
   ],
+  "apps/web/src/carrier-load.test.jsx": [
+    "Carrier load · partial ammunition weight and fractional boundaries",
+    "Carrier load · transfer and retrieve a stack while checking one temporary manifest"
+  ],
   "apps/web/src/character-storage.test.js": [
     "a failed read or quota error keeps the original roster intact",
     "accepts whole numbers, clears temporary values and rejects invalid edits",
@@ -482,6 +486,11 @@
     "Future gear · Plasma-coated and Deflecting loads stay separate on duplicate weapons with unknown weights",
     "Future gear · acquired Seeker rounds survive reload, fire once and return to the original reserve (Future Table 3-13)",
     "Future gear · mismatched calibers and unknown legacy loads cannot spend a reserve"
+  ],
+  "apps/web/src/future-grenades.test.jsx": [
+    "PL 7 grenades · FUTURE-36 immune and successful targets bypass stun and double failure rolls duration",
+    "PL 7 grenades · FUTURE-38 shared cloud rounds survive reload and stop at ten",
+    "PL 7 grenades · gravitic landing spends once and preserves the disabled attack (Core pp. 149–150)"
   ],
   "apps/web/src/future-shot.test.jsx": [
     "Future shot · Deflecting grants temporary Skip Shot and preserves the last shot damage die",
@@ -957,6 +966,10 @@
     "The regression gate rejects a skipped test",
     "The regression gate rejects a todo test"
   ],
+  "apps/web/src/reputation.test.jsx": [
+    "Recognition · GM confirms observer, recognition at 25 and encounter adjustments without changing the hero",
+    "Recognition · active Reputation effects count once and missing Reputation prevents a check"
+  ],
   "apps/web/src/review-classes.test.js": [
     "Class review Engineer requires electronic Craft at six ranks (Future pp. 21–22, FUTURE-09)",
     "Class review Expedition Explorer chooses five distinct skills at INT 14 and gains Sidekick at ten (Past pp. 35–36)",
@@ -971,7 +984,9 @@
     "CORE-64 Linguist at multiclass entry with 0 paid literacy ranks and paid speech true",
     "CORE-64 Linguist at multiclass entry with 2 paid literacy ranks and paid speech false",
     "CORE-64 Linguist at multiclass entry with 3 paid literacy ranks and paid speech false",
-    "Manual aging guidance keeps scores unchanged at age boundaries (Core p. 36)"
+    "Manual aging guidance keeps scores unchanged at age boundaries (Core p. 36)",
+    "Physical details · Table 1-11 reuses the height roll for weight (Core p. 37)",
+    "Physical details · cumulative Human bands and species-specific guidance (Core p. 36)"
   ],
   "apps/web/src/review-feats.test.js": [
     "Expert Scrounger augments the applicable Salvager check once (Apocalypse pp. 59–60, 62–63)",
@@ -1059,6 +1074,9 @@
     "grants consume purchase capacity and never spend points or cause a false error",
     "selected feat prerequisites follow staged purchases, including impossible and unavailable requirements",
     "the editor and wizard agree on invalid class fractions, over-cap purchases and unavailable ranks"
+  ],
+  "apps/web/src/sound-suppressor.test.jsx": [
+    "Weapon suppressor · only an approved named ranged prototype adjusts purchase and firing DCs (Future p. 74)"
   ],
   "apps/web/src/special-rolls.test.js": [
     "Action Trust checks the acting officer even on an ally’s sheet (Future p. 27, Core pp. 138, 142)",
@@ -1179,6 +1197,11 @@
     "a saved hero can threaten from Overview, then roll damage and spend Streetfighting on Combat",
     "automatic confirmation satisfies Heavy Handed and damage multipliers combine additively",
     "named bonuses apply once to grapple and unarmed attacks on Combat (Core pp. 90, 166)"
+  ],
+  "apps/web/src/urban-tracking.test.jsx": [
+    "Urban tracking · Tracer bonus feat enables the fast Gather Information roll without rolling the secret count",
+    "Urban tracking · population thresholds and complete groups and days (Future p. 16)",
+    "Urban tracking · without the feat only ordinary questioning is available"
   ],
   "apps/web/src/use-roster.test.jsx": [
     "a conflicting edit stays local through a switch and never resurrects a deleted character",

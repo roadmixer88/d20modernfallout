@@ -14,6 +14,7 @@ import { armorSkillRules } from './skill-totals.js'
 import { equipmentLoadout } from './equipment.js'
 import { startingFeatProblem } from '../../../packages/rules/starting-feats.js'
 import { creationContext, initialDraft } from './character-creation.js'
+import { resolvePrototype } from '../../../packages/rules/prototype-gear.js'
 import { inventoryActions } from './inventory-actions.js'
 import { savingThrow } from '../../../packages/rules/character-totals.js'
 
@@ -125,7 +126,7 @@ test('FUTURE-27 stored gear, Total Defense and overload block spending. A disabl
   const recordRoll = vi.fn(() => 31)
   const persist = vi.fn(() => 'Saved.')
   const use = change => inventoryActions({ character: { ...hero, inventory: [grenade], ...change }, recordRoll, persist })
-    .usePrototype(grenade.id)
+    .usePrototype(resolvePrototype, grenade.id)
   expect(use({ inventory: [{ ...grenade, carryStatus: 'stored' }] }).ok).toBe(false)
   expect(use({ conditions: [{ kind: 'ability', sourceId: 'core.total-defense' }] }).ok).toBe(false)
   expect(use({ inventory: [grenade, { name: 'Scrap', weight: '300 lb' }] }).ok).toBe(false)
