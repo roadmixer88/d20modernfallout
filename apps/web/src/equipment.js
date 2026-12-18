@@ -4,6 +4,7 @@ import { startingSpecies } from '../../../packages/compendium/character-creation
 import { STARTING_GEAR_ITEMS } from '../../../packages/compendium/starting-equipment.js'
 import { armorCheckPenalty } from '../../../packages/rules/passive-combat.js'
 import { weaponRestriction } from '../../../packages/rules/weapon-restrictions.js'
+import { eligibleWeapon, matchingCaliber } from '../../../packages/rules/future-ammo.js'
 import { armorFitting, armorProtection } from '../../../packages/rules/armor-fitting.js'
 import { prototypeProfile } from '../../../packages/rules/prototype-armor.js'
 
@@ -19,7 +20,7 @@ export function withWeaponStats(attack) {
 function mergeWeaponStats(attack, source) {
   if (!source) return attack
   const updated = { ...attack }
-  for (const field of ['attackType', 'size', 'rangeIncrementFeet', 'rateOfFire', 'weaponGroup']) {
+  for (const field of ['attackType', 'size', 'rangeIncrementFeet', 'rateOfFire', 'weaponGroup', 'damageType', 'magazineType', 'ammunition']) {
     if (source[field] != null && updated[field] == null) {
       const label = field === 'size' ? 'Size' : field === 'attackType' ? 'Range' : null
       const saved = label && attack.details?.find(([key]) => key === label)?.[1]
@@ -74,7 +75,8 @@ export function equipmentLoadout(character, catalogItems = []) {
         || nameKey(weapon.name) === nameKey(item.name))
     const profile = legacy ? (source ? mergeWeaponStats(legacy, source) : withWeaponStats(legacy)) : source
     if (!profile) continue
-    const blocked = weaponRestriction(species, profile)
+    const incompatible = item.futureLoad && (!eligibleWeapon(item, profile) || !matchingCaliber(item, profile, item.futureLoad))
+    const blocked = incompatible ? 'Weapon profile changed. Unload special rounds before firing.' : weaponRestriction(species, profile)
     weapons.push({ item, profile, legacyId: legacy?.id, blocked, equipped: !blocked && selected.weaponIds.includes(item.id) })
   }
 

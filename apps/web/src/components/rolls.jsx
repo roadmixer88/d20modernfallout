@@ -1,4 +1,5 @@
 import React, { memo, useId, useState } from 'react'
+import { plasmaDamage } from '../../../../packages/rules/future-shot.js'
 import { jinxedFailure } from '../../../../packages/rules/jinxed.js'
 import { specialRollOptions } from '../../../../packages/rules/special-rolls.js'
 import { checkModifier, diceFormula } from '../../../../packages/rules/dice.js'
@@ -37,6 +38,7 @@ function rollLabel(entry) {
 
 const RollEntry = memo(function RollEntry({ entry, children }) {
   const { roll, rows, minimum } = entry
+  const split = entry.plasma && plasmaDamage(entry.result)
   const description = useId()
   const breakdown = [
     [`${roll.count}d${roll.sides}`, roll.dice.join(' + '), 'dice'],
@@ -56,6 +58,7 @@ const RollEntry = memo(function RollEntry({ entry, children }) {
       </details>
       <div className="roll-breakdown" id={description}>
         <Breakdown rows={breakdown} />
+        {split && <small>Plasma-coated · {split.ballistic} ballistic + {split.fire} fire before resistance</small>}
         {entry.knockdown && <small>Knockdown · Target rolls Fortitude vs damage dealt (DC {entry.result} before reductions) or falls prone.</small>}
       </div>
       {children}

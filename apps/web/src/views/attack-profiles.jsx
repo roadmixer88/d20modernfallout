@@ -15,6 +15,7 @@ import { meleeTrades, namedOptions, improvisedAttack } from '../../../../package
 import { weaponRestriction } from '../../../../packages/rules/weapon-restrictions.js'
 import { oneHanderModifier, shieldHandBlock } from '../../../../packages/rules/paired-attacks.js'
 import { equipmentLoadout, withWeaponStats } from '../equipment.js'
+import { eligibleWeapon } from '../../../../packages/rules/future-ammo.js'
 import { NamedActions } from './attack-options.jsx'
 import { PairedAttacks } from './paired-attacks.jsx'
 import { DefenseContext } from './defense-context.jsx'
@@ -81,6 +82,7 @@ function inventoryAttacks(weapons, species) {
       details: [['Attack type', attackType], ['Base damage', damage], ['Damage type', damageType],
         ['Critical threat', critical], ['Proficiency', proficiency]],
       ...profile, inventoryId: item.id, quantity: item.quantity, capacity: item.capacity, apocalypse: item.apocalypse,
+      futureLoad: item.loaded > 0 && item.futureLoad && eligibleWeapon(item, profile) ? item.futureLoad : undefined,
       id: legacyId ?? item.equipment ?? `inventory-${item.id}`, name: item.name, source: sourceLabel(profile.source),
     }
   })

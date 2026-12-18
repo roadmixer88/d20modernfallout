@@ -56,6 +56,8 @@ Custom conditions are saved per character in this browser. Clear **Apply now** t
 
 On **Gear**, use **+** beside Weapons or Armor. Start with a blank item, copy an equippable catalog template, or choose **Import JSON**. Review the fields and add the item. Expand a custom item to edit it or choose **Export JSON**.
 
+For approved deflecting, plasma-coated or seeker rounds, open **Gear → Weapons → PL 7 prototype ammunition**. Record the designation, matching caliber and number of 20-round lots. Expand an empty ballistic firearm to transfer rounds. Keep the original reserve carried when unloading. To change ammunition, edit the firearm or link it to the catalog, unload first. For a plasma-coated shot enter the armor included in target Defense under **Attack options**. Expand the damage roll to see the ballistic and fire shares. *Future*, pp. 73–74.
+
 For *Apocalypse* weapons (pp. 25–26), use **Gear → Weapons → Apocalypse weapons and ammunition**. Record each acquired weapon and its supplies after settling trade. The sheet counts disks individually, ten per lot. Enter any known unit weights in Inventory. Expand the weapon, confirm the actions and load one shot. Loading takes supplies from carried reserve stacks in inventory order. Quick Attacks and Combat spend the shot even on a miss. The remaining CO₂ stays with that weapon. These presets keep their own loading rules and save with the character. Existing custom weapons retain their original behavior.
 
 Each file contains one definition under `item`, with `format` set to `d20-modern-fallout/equipment` and `version` set to `1`. The file limit is 64 KiB. Gear imports create separate, unequipped copies. Quantities, loaded rounds, character data and catalog IDs stay local.

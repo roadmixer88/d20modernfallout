@@ -224,6 +224,8 @@ export const adjudications = {
   'FUTURE-95': ['partial', 'Check both prerequisites for Soldier powered armor proficiency', 'packages/compendium/advanced-bonus-feats.js', 'apps/web/src/feat-preview.test.js'],
   'FUTURE-96': ['partial', 'Resolve one cybernetic injury per operation', 'packages/rules/cyber-surgery.js', 'apps/web/src/cyber-surgery.test.jsx'],
   'FUTURE-97': ['partial', 'Pay Mastercrafter XP once per project', 'packages/rules/workshop.js', 'apps/web/src/workshop.test.jsx'],
+  'FUTURE-98': ['partial', 'Assign odd plasma-coated damage to ballistic before target resistance', 'packages/rules/future-shot.js', 'apps/web/src/future-shot.test.jsx'],
+  'FUTURE-99': ['partial', 'Require two damage dice for Skip Shot from either source', 'packages/rules/attack-options.js', 'apps/web/src/future-shot.test.jsx'],
   // APOCALYPSE
   'APOCALYPSE-01': ['GM', 'Determine total cover and remaining radiation exposure', '', ''],
   'APOCALYPSE-02': ['partial', 'Grant Lawbringer goods at entry and after allegiance review', 'packages/rules/advanced-features.js', 'apps/web/src/advanced-features.test.js'],

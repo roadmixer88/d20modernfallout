@@ -2,7 +2,8 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig, normalizePath } from 'vite'
 import { sheetInputs, sheetRecords } from './packages/compendium/sheet-records.js'
 
-const compendium = normalizePath(fileURLToPath(new URL('./packages/compendium/', import.meta.url)))
+const compendium = new URL('./packages/compendium/', import.meta.url)
+const readerPath = reader => normalizePath(fileURLToPath(new URL(reader, compendium)))
 const rules = normalizePath(fileURLToPath(new URL('./rules/', import.meta.url)))
 
 // A separate module ID lets a full bundle and its sheet projection coexist.
@@ -14,7 +15,7 @@ const sheetData = {
   resolveId(source, importer) {
     if (!source.startsWith('../../rules/')) return
     const file = source.slice('../../rules/'.length)
-    if (sheetInputs[file]?.readers.some(reader => importer === compendium + reader)) {
+    if (sheetInputs[file]?.readers.some(reader => importer === readerPath(reader))) {
       return rules + file + '?sheet'
     }
   },
@@ -50,7 +51,8 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.endsWith('/converted/past-armor.json') || id.endsWith('/converted/apocalypse-player-equipment-travel.json')) return
+          if (['past-armor', 'apocalypse-player-equipment-travel', 'future-player-gear-pl7-8']
+            .some(name => id.endsWith('/converted/' + name + '.json'))) return
           if (id.startsWith(rules + 'converted/') && /\.json(\?sheet)?$/.test(id)) return 'rules-compendium'
         },
       },

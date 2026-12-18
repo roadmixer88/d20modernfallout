@@ -1,7 +1,7 @@
 import { addictionEvent, changeConditions, endDose, startWithdrawal, takeDose } from '../../../packages/rules/chem-effects.js'
 import { conditionTotal } from '../../../packages/rules/conditions.js'
 import { spendTemporaryHp } from '../../../packages/rules/damage.js'
-import { carriedWeight, combineDoses, linkEquipment, prepareInventoryRow } from './character-inventory.js'
+import { carriedWeight, combineDoses, linkEquipment, prepareInventoryRow, refreshCatalogGear } from './character-inventory.js'
 import { equipmentSelection } from './equipment.js'
 import { armorFitting } from '../../../packages/rules/armor-fitting.js'
 import { combatActionBlock, isDefending } from '../../../packages/rules/total-defense.js'
@@ -129,6 +129,9 @@ export function inventoryActions({ character, equipment, catalog, consumables, r
   }
 
   function removeInventory(id) {
+    if (character.inventory.some(row => row.futureLoad && (row.id === id || row.futureLoad.sourceId === id))) {
+      return { ok: false, message: 'Unload special rounds before removing the weapon or its reserve.' }
+    }
     return saveInventory(character.inventory.filter(item => item.id !== id))
   }
 
@@ -144,7 +147,16 @@ export function inventoryActions({ character, equipment, catalog, consumables, r
     addInventory, editInventory, removeInventory, linkInventory, toggleEquipment, useConsumable, usePrototype,
     reloadWeapon: (resolve, id, payload) => {
       const result = resolve(character, id, payload)
-      return result.error ? { ok: false, message: result.error } : saveInventory(result.inventory, result.changes)
+      if (result.error) return { ok: false, message: result.error }
+      const before = character.inventory.find(row => row.id === id)
+      if (before?.futureLoad && before.catalogId?.startsWith('homebrew.')) {
+        const profile = catalog?.items.find(row => row.id === before.catalogId)
+        if (profile) {
+          const refreshed = refreshCatalogGear({ ...character, inventory: result.inventory }, new Map([[profile.id, profile]]))
+          return saveInventory(refreshed.inventory, result.changes)
+        }
+      }
+      return saveInventory(result.inventory, result.changes)
     },
     addWithdrawal, dismissCondition, saveCustomCondition, handleAddiction, updateTemporaryHp,
     onDamageChange: (conditions, hp) => saveEffect(changeConditions(character, conditions, hp)),

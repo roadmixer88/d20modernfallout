@@ -19,6 +19,13 @@ const classReview = 'review-classes.test.js'
 const featReview = 'review-feats.test.js'
 const featActions = 'feat-actions.test.jsx'
 export const scenarios = [
+  ['future-lots','weapons','PL 7 ammunition','Confirm named acquisition, DCs, restrictions, caliber and persistence for three 20-round lots','Future 73',views+'future-gear.jsx','future-gear.test.jsx','Future gear ·'],
+  ['future-loads','weapons','Special loads','Track supply, weight, action limits, original reserves and catalog changes','Core 87,96–98,122,136, Future 73–74',rules+'future-ammo.js','future-ammo.test.js','Future ammunition ·','FALLOUT-56'],
+  ['deflecting-shot','weapons','Deflecting','Keep Skip Shot damage for the last round without permanently granting the feat','Future 73, Core 87–88',rules+'attack-options.js','future-shot.test.jsx','Future shot · Deflecting','FUTURE-99'],
+  ['skip-minimum','weapons','Skip Shot','Require at least two dice and apply the benefit only once','Core 87–88, Future 73',rules+'attack-options.js','future-shot.test.jsx','Future shot · Skip Shot','FUTURE-99'],
+  ['plasma-shot','weapons','Plasma-coated','Adjust only armor, preserve the confirmation target and split final damage','Future 73–74',rules+'future-shot.js','future-shot.test.jsx','Future shot · plasma','FUTURE-98'],
+  ['seeker-shot','weapons','Seeker','Apply one ranged bonus and spend Double Tap rounds on a miss','Future 73–74',rules+'attack-options.js','future-shot.test.jsx','Future shot · Seeker'],
+  ['future-suppression','weapons','Suppression','Spend the remaining five rounds and refresh carried weight immediately','Fallout 46–47, Core 122',rules+'firearms.js','future-shot.test.jsx','Future shot · suppression','FALLOUT-56'],
   ['brain-buster','weapons','Brain buster','Choose a primary end and roll the opposite die with light off-hand penalties after reload','Apocalypse 25–26',rules+'paired-attacks.js','brain-buster.test.jsx','Brain buster ·'],
   ['apocalypse-table','weapons','Postapocalyptic weapons','Verify five single-shot profiles, reserve lots and TU values','Apocalypse 25–26','packages/compendium/apocalypse-gear.js','apocalypse-ammo.test.js','Apocalypse loads · rates','APOCALYPSE-15'],
   ['cartridge-costs','weapons','CO₂ and ammunition','Check charge limits, atomic stock costs, carried weight and Quick Reload','Apocalypse 25–26, Core 87,136',rules+'apocalypse-ammo.js','apocalypse-ammo.test.js','Apocalypse loads ·','APOCALYPSE-16 FALLOUT-56'],

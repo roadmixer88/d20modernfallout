@@ -3,6 +3,7 @@ import { armorFits } from '../../../packages/rules/armor-fitting.js'
 import { armorPrototype } from '../../../packages/rules/prototype-armor.js'
 import { isShield } from '../../../packages/rules/shield.js'
 import { restoreLoad } from '../../../packages/rules/apocalypse-load.js'
+import { normalizeLot, lotName } from '../../../packages/rules/future-ammo.js'
 import { carriedItems, unitWeight, itemWeight, incompleteLoad } from '../../../packages/rules/carrying.js'
 export { unitWeight }
 
@@ -17,6 +18,23 @@ export function prepareInventoryRow(fields, existing) {
   const result = prepareItem(fields, existing)
   const { row } = result
   if (!row) return result
+  const source = existing ?? fields
+  const lot = normalizeLot(source.futureLot)
+  if (lot && row.stockType === 'ammunition' && !row.catalogId && !row.customEquipment && row.capacity == null) {
+    row.futureLot = lot
+    row.name = lotName(lot)
+  }
+  if (existing?.futureLoad && (fields.customEquipment || fields.loaded != null)) {
+    return { message: 'Unload special rounds before editing the weapon.' }
+  }
+  const load = normalizeLot(source.futureLoad)
+  const sourceId = source.futureLoad?.sourceId
+  delete row.futureLoad
+  if (load && typeof sourceId === 'string' && sourceId && !source.apocalypse &&
+      row.quantity === 1 && row.loaded > 0 && !row.stockType) {
+    const weight = source.futureLoad.weight
+    row.futureLoad = { ...load, sourceId, weight: Number.isFinite(weight) && weight >= 0 ? weight : null }
+  }
   if (existing?.apocalypse && (fields.customEquipment || fields.loaded != null)) {
     return { message: 'Use the ammunition controls for this weapon.' }
   }
@@ -144,7 +162,7 @@ function applyCatalogProfile(item, profile) {
 }
 
 export function canLinkEquipment(item, profile) {
-  return Boolean(item?.customEquipment && !item.apocalypse && !item.catalogId && !item.stockType &&
+  return Boolean(item?.customEquipment && !item.apocalypse && !item.futureLoad && !item.catalogId && !item.stockType &&
     profile?.id?.startsWith('homebrew.') && ['weapon', 'armor'].includes(profile.stockUnit) &&
     item.stockUnit === profile.stockUnit && item.customEquipment.stockUnit === profile.stockUnit)
 }
@@ -170,6 +188,10 @@ export function refreshCatalogGear(character, profiles, notices = []) {
     if (item.stockUnit && item.stockUnit !== profile.stockUnit) return item
 
     const next = applyCatalogProfile(item, profile)
+    if (item.futureLoad && (next.loaded !== item.loaded || next.ammunition !== item.ammunition)) {
+      notices.push(character.name + ' · ' + item.name + ' — unload special rounds before applying changed magazine or ammunition.')
+      return item
+    }
     if (['name', 'weight', 'localWeight', 'ammunition', 'capacity', 'loaded'].every(key => next[key] === item[key])) {
       return item
     }

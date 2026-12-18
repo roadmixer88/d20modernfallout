@@ -51,11 +51,11 @@ Footnote 1. See the weapon description for details. Its marker is on the stun gr
 
 #### Deflecting
 
-Deflecting ammunition grants the benefit of the Skip Shot feat while used.
+Deflecting ammunition grants the benefit of [Skip Shot](core-feats-part-2.md#skip-shot) while used. In 2277, both the feat and these rounds require at least two damage dice to use Skip Shot (FUTURE-99).
 
 #### Plasma-coated
 
-Plasma-coated ammunition reduces the target armor’s Defense bonus by 2, to a minimum of +1. It deals half fire and half ballistic damage.
+Plasma-coated ammunition reduces the target armor’s Defense bonus by 2, to a minimum of +1. A target without armor gains no bonus. Split damage equally between fire and ballistic before resistance. In 2277, an odd point goes to ballistic (FUTURE-98).
 
 #### Seeker
 

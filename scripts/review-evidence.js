@@ -103,5 +103,11 @@ export const evidence = {
   'weapons#table-2-12--ammunition/1': 'apocalypse-table cartridge-costs apocalypse-fire',
   'weapons#table-2-12--ammunition/2': 'apocalypse-table apocalypse-fire',
   'weapons#table-2-12--ammunition/3': 'apocalypse-table apocalypse-fire',
+  'weapons#table-3-13-progress-level-7-ammunition-types/1': 'future-lots future-loads',
+  'weapons#table-3-13-progress-level-7-ammunition-types/2': 'future-lots future-loads',
+  'weapons#table-3-13-progress-level-7-ammunition-types/4': 'future-lots future-loads',
+  'weapons#deflecting/1': 'future-loads deflecting-shot skip-minimum',
+  'weapons#plasma-coated/1': 'future-loads plasma-shot',
+  'weapons#seeker/1': 'future-loads seeker-shot future-suppression',
   'weapons#plasma-grenade/1': 'prototype-resolution prototype-spend prototype-weapons',
 }

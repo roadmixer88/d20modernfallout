@@ -64,7 +64,7 @@ All ten individual Armor passages moved to partial at `2c8fe53`.
 
 ### Apocalypse weapons reviewed after 2c8fe53
 
-Ten individual Weapons passages moved to partial. The 560 reviewed passages now include 103 partial, 32 manual, 30 GM and 395 reference only. The other 11,940 passages still need systematic review of their inherited classifications.
+Ten individual Weapons passages moved to partial at `c0b7d80`.
 
 | Completed Weapons passages | Executable scenarios | Remaining player or GM steps |
 | --- | --- | --- |
@@ -73,14 +73,25 @@ Ten individual Weapons passages moved to partial. The 560 reviewed passages now 
 | table-2-12--ammunition/1–3 · Apocalypse p. 26 | apocalypse-table, cartridge-costs, apocalypse-fire | Confirm local trade separately. Lots become loose reserve units. Record weights where known. Stocks with matching names are spent in carried inventory order. Existing weapons retain their previous load handling. |
 | irradiated-debris/1 · Apocalypse pp. 14–15, 25–26, Future pp. 81–82 | debris-exposure, apocalypse-fire | Track rounds within 5 ft outside lead shielding. Enter the 24-hour total and qualifying total cover for a preview. Adjudicate hit exposure separately and record saves, incubation and effects at the table. |
 
-Resume with **Weapons**. Filter `reports/reviewed-passages.csv` by Status = manual. These 32 rows have been inventoried and still need a second pass. Keep the same IDs as each group moves into executable coverage. For a row that stays manual after review, record its ID and reason here so it leaves this queue.
+### Future ammunition reviewed after c0b7d80
+
+Three manual passages and three related GM table rows moved to partial. The 560 individual reviews now include 109 partial, 29 manual, 27 GM and 395 reference only.
+
+| Completed Weapons passages | Executable scenarios | Remaining player or GM steps |
+| --- | --- | --- |
+| table-3-13-progress-level-7-ammunition-types/1–2 and /4 · Future p. 73 | future-lots, future-loads | Confirm a named prototype, access, acquisition, compatible bullet caliber, weight and actions in Gear. Load a single lot into a known empty magazine. Return remaining rounds to the same carried reserve before switching types. Row /3, rail gun shards, stays GM-dependent. |
+| deflecting/1 · Future pp. 73–74, Core pp. 87–88, FUTURE-99 | deflecting-shot, skip-minimum | Confirm a smooth solid surface within 10 ft of the target and enter Defense without eligible cover. Select Skip Shot in Roll options. The sheet requires at least two damage dice and removes one. |
+| plasma-coated/1 · Future pp. 73–74, FUTURE-98 | plasma-shot | Enter the armor bonus included in target Defense for a direct attack. Leave it blank for manual resolution. Apply resistance to each component in roll history. Use the ballistic share for the odd point. |
+| seeker/1 · Future pp. 73–74 | seeker-shot, future-suppression | Check the attack breakdown for the ranged bonus. Shots, including misses and suppression, use loaded ammunition. The GM resolves suppression saves. |
+
+Resume with **Weapons**. Filter `reports/reviewed-passages.csv` by Status = manual. These 29 rows have been inventoried and still need a second pass. Keep the same IDs as each group moves into executable coverage. For a row that stays manual after review, record its ID and reason here so it leaves this queue.
 
 | Queue | Rows | Next checks |
 | --- | ---: | --- |
-| Weapons | 26 | Start with deflecting, plasma-coated and seeker ammunition (Future pp. 73–74). Check named prototypes, ammunition effects, gadgets and range or firing restrictions against approved availability. |
+| Weapons | 23 | Start with the concussion rifle, concussion rod and gravity snare (Future pp. 73–74). Check named prototypes, damage types, saves, gadgets and firing restrictions against approved availability. |
 | Campaign and Characters | 6 | Observer-specific recognition, age and physical details, and cargo transfers. Preserve manual aging and separate base scores. |
 
-The 30 GM and 395 reference-only individual rows await their own passes. The 11,940 remaining guide passages inherit section decisions. To isolate them, subtract IDs in the reviewed CSV from guide passage IDs in `reports/rules-coverage.csv` and exclude adjudications and scenario rows. Promote checked passages to explicit review mappings, with their own evidence for any partial behavior. Keep the original 560 separate in future counts using the reviewed IDs at `61eefd9`.
+The 27 GM and 395 reference-only individual rows await their own passes. The 11,940 remaining guide passages inherit section decisions. To isolate them, subtract IDs in the reviewed CSV from guide passage IDs in `reports/rules-coverage.csv` and exclude adjudications and scenario rows. Promote checked passages to explicit review mappings, with their own evidence for any partial behavior. Keep the original 560 separate in future counts using the reviewed IDs at `61eefd9`.
 
 ### Regression coverage for partial passages
 

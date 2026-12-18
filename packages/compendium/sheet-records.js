@@ -10,7 +10,11 @@ const skillInput = {
   },
 }
 
-// Only these compendium readers can use partial bundles. The catalog and
+// Equipment selection and Weapon Focus use the complete weapon tables,
+// including sizes and proficiencies, but no other records from these files.
+const weaponReaders = ['starting-equipment.js', 'setting-profiles.js', '../rules/starting-feats.js', '../rules/advanced-focus.js']
+
+// Only these readers can use partial bundles. The catalog and
 // manual need the entire source, including reference-only records.
 export const sheetInputs = {
   'core-pilot.json': {
@@ -20,6 +24,14 @@ export const sheetInputs = {
   'converted/core-character-generation.json': {
     readers: ['advancement.js'],
     include: record => record.id === 'core.table.experience-and-level-dependent-benefits',
+  },
+  'converted/core-equipment-part-2.json': {
+    readers: weaponReaders,
+    include: record => record.id === 'core.table.ranged-weapons',
+  },
+  'converted/core-equipment-part-3.json': {
+    readers: weaponReaders,
+    include: record => record.id === 'core.table.melee-weapons',
   },
   'converted/core-skills-part-1.json': skillInput,
   'converted/core-skills-part-2.json': skillInput,

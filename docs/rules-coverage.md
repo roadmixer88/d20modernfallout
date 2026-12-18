@@ -17,7 +17,7 @@ See the [review backlog](rules-backlog.md), [campaign decisions](rules-adjudicat
 | [skills](/compendium/guide-skills.html) · Skill list, quick skills and checks | 775 | 563 | 50 | 162 | 0 | 0 | 0 | 3 |
 | [feats](/compendium/guide-feats.html) · Creation, advancement and feat effects | 564 | 425 | 60 | 21 | 58 | 0 | 0 | 37 |
 | [combat](/compendium/guide-combat.html) · Combat, Overview and round tracking | 332 | 187 | 65 | 80 | 0 | 0 | 0 | 15 |
-| [weapons](/compendium/guide-weapons.html) · Gear, attacks and full attacks | 877 | 424 | 278 | 151 | 24 | 0 | 0 | 13 |
+| [weapons](/compendium/guide-weapons.html) · Gear, attacks and full attacks | 877 | 430 | 275 | 148 | 24 | 0 | 0 | 20 |
 | [equipment](/compendium/guide-equipment.html) · Catalog, inventory and use | 1112 | 73 | 664 | 375 | 0 | 0 | 0 | 1 |
 | [armor](/compendium/guide-armor.html) · Gear, Defense, hazard saves and damage | 219 | 53 | 66 | 66 | 34 | 0 | 0 | 12 |
 | [trade](/compendium/guide-trade.html) · Barter, Wealth and negotiation | 228 | 22 | 159 | 47 | 0 | 0 | 0 | 0 |
@@ -40,12 +40,12 @@ The review started with 566 unclassified passages at `0e5875b`. Four outdated no
 | classes | 305 | 26 | 0 | 4 | 275 | 0 | 0 |
 | combat | 5 | 5 | 0 | 0 | 0 | 0 | 0 |
 | feats | 97 | 39 | 0 | 0 | 58 | 0 | 0 |
-| weapons | 75 | 12 | 26 | 13 | 24 | 0 | 0 |
-| Total | 560 | 103 | 32 | 30 | 395 | 0 | 0 |
+| weapons | 75 | 18 | 23 | 10 | 24 | 0 | 0 |
+| Total | 560 | 109 | 29 | 27 | 395 | 0 | 0 |
 
 ## Evidence for partially automated passages
 
-Each of these 103 passages names the scenarios that must pass in a fresh verification run. Match the IDs below to the [scenario table](#named-regression-scenarios). The CSV reports their result in **Scenario evidence** and keeps **Status** partial so manual steps and external decisions stay visible.
+Each of these 109 passages names the scenarios that must pass in a fresh verification run. Match the IDs below to the [scenario table](#named-regression-scenarios). The CSV reports their result in **Scenario evidence** and keeps **Status** partial so manual steps and external decisions stay visible.
 
 | Passage | Supported workflow and limits | Required scenarios |
 |---|---|---|
@@ -150,6 +150,12 @@ Each of these 103 passages names the scenarios that must pass in a fresh verific
 | [weapons#table-2-12--ammunition/1](/compendium/guide-weapons.html#table-2-12--ammunition) | Record loose ammunition from TU lots. Confirm local trade and individual weights (Apocalypse p. 26) | apocalypse-table cartridge-costs apocalypse-fire |
 | [weapons#table-2-12--ammunition/2](/compendium/guide-weapons.html#table-2-12--ammunition) | Record loose ammunition from TU lots. Confirm local trade and individual weights (Apocalypse p. 26) | apocalypse-table apocalypse-fire |
 | [weapons#table-2-12--ammunition/3](/compendium/guide-weapons.html#table-2-12--ammunition) | Record loose ammunition from TU lots. Confirm local trade and individual weights (Apocalypse p. 26) | apocalypse-table apocalypse-fire |
+| [weapons#table-3-13-progress-level-7-ammunition-types/1](/compendium/guide-weapons.html#table-3-13-progress-level-7-ammunition-types) | Record named 20-round lots after GM approval. Confirm access, caliber, trade and action timing (Future p. 73) | future-lots future-loads |
+| [weapons#table-3-13-progress-level-7-ammunition-types/2](/compendium/guide-weapons.html#table-3-13-progress-level-7-ammunition-types) | Record named 20-round lots after GM approval. Confirm access, caliber, trade and action timing (Future p. 73) | future-lots future-loads |
+| [weapons#table-3-13-progress-level-7-ammunition-types/4](/compendium/guide-weapons.html#table-3-13-progress-level-7-ammunition-types) | Record named 20-round lots after GM approval. Confirm access, caliber, trade and action timing (Future p. 73) | future-lots future-loads |
+| [weapons#deflecting/1](/compendium/guide-weapons.html#deflecting) | Offer Skip Shot on eligible shots. Confirm the surface and remove eligible cover from target Defense (Core pp. 87–88, Future pp. 73–74) | future-loads deflecting-shot skip-minimum |
+| [weapons#plasma-coated/1](/compendium/guide-weapons.html#plasma-coated) | Enter the armor included in Defense. Split the rolled total before resolving resistances separately (Future pp. 73–74) | future-loads plasma-shot |
+| [weapons#seeker/1](/compendium/guide-weapons.html#seeker) | Add +1 only to ranged attacks with loaded seeker rounds. Confirm prototype supply (Future pp. 73–74) | future-loads seeker-shot future-suppression |
 | [weapons#gauss-rifle/1](/compendium/guide-weapons.html#gauss-rifle) | Confirm a hit and enter the target save. Apply double robot damage independently of shutdown (Future Tech pp. 19–20, FUTURE-28). | prototype-resolution prototype-weapons |
 | [weapons#plasma-grenade/1](/compendium/guide-weapons.html#plasma-grenade) | Confirm the landing and target saves. Use a shared five-foot burst roll and spend the grenade (Future Tech pp. 20–21, FUTURE-27). | prototype-resolution prototype-spend prototype-weapons |
 
@@ -159,6 +165,13 @@ The 490a cases address the audit of commit `490a0a5`. Each row identifies the pa
 
 | Case | Subject and path | Source | Implementation | Regression |
 |---|---|---|---|---|
+| future-lots | PL 7 ammunition · Confirm named acquisition, DCs, restrictions, caliber and persistence for three 20-round lots | Future 73 | [future-gear.jsx](../apps/web/src/views/future-gear.jsx) | [future-gear.test.jsx](../apps/web/src/future-gear.test.jsx) |
+| future-loads | Special loads · Track supply, weight, action limits, original reserves and catalog changes | Core 87,96–98,122,136, Future 73–74 · FALLOUT-56 | [future-ammo.js](../packages/rules/future-ammo.js) | [future-ammo.test.js](../apps/web/src/future-ammo.test.js) |
+| deflecting-shot | Deflecting · Keep Skip Shot damage for the last round without permanently granting the feat | Future 73, Core 87–88 · FUTURE-99 | [attack-options.js](../packages/rules/attack-options.js) | [future-shot.test.jsx](../apps/web/src/future-shot.test.jsx) |
+| skip-minimum | Skip Shot · Require at least two dice and apply the benefit only once | Core 87–88, Future 73 · FUTURE-99 | [attack-options.js](../packages/rules/attack-options.js) | [future-shot.test.jsx](../apps/web/src/future-shot.test.jsx) |
+| plasma-shot | Plasma-coated · Adjust only armor, preserve the confirmation target and split final damage | Future 73–74 · FUTURE-98 | [future-shot.js](../packages/rules/future-shot.js) | [future-shot.test.jsx](../apps/web/src/future-shot.test.jsx) |
+| seeker-shot | Seeker · Apply one ranged bonus and spend Double Tap rounds on a miss | Future 73–74 | [attack-options.js](../packages/rules/attack-options.js) | [future-shot.test.jsx](../apps/web/src/future-shot.test.jsx) |
+| future-suppression | Suppression · Spend the remaining five rounds and refresh carried weight immediately | Fallout 46–47, Core 122 · FALLOUT-56 | [firearms.js](../packages/rules/firearms.js) | [future-shot.test.jsx](../apps/web/src/future-shot.test.jsx) |
 | brain-buster | Brain buster · Choose a primary end and roll the opposite die with light off-hand penalties after reload | Apocalypse 25–26 | [paired-attacks.js](../packages/rules/paired-attacks.js) | [brain-buster.test.jsx](../apps/web/src/brain-buster.test.jsx) |
 | apocalypse-table | Postapocalyptic weapons · Verify five single-shot profiles, reserve lots and TU values | Apocalypse 25–26 · APOCALYPSE-15 | [apocalypse-gear.js](../packages/compendium/apocalypse-gear.js) | [apocalypse-ammo.test.js](../apps/web/src/apocalypse-ammo.test.js) |
 | cartridge-costs | CO₂ and ammunition · Check charge limits, atomic stock costs, carried weight and Quick Reload | Apocalypse 25–26, Core 87,136 · APOCALYPSE-16 FALLOUT-56 | [apocalypse-ammo.js](../packages/rules/apocalypse-ammo.js) | [apocalypse-ammo.test.js](../apps/web/src/apocalypse-ammo.test.js) |
@@ -519,6 +532,8 @@ Each entry corresponds to the same ID in the campaign decisions. The local repor
 | FUTURE-95 | partial | Check both prerequisites for Soldier powered armor proficiency | [advanced-bonus-feats.js](../packages/compendium/advanced-bonus-feats.js) | [feat-preview.test.js](../apps/web/src/feat-preview.test.js) |
 | FUTURE-96 | partial | Resolve one cybernetic injury per operation | [cyber-surgery.js](../packages/rules/cyber-surgery.js) | [cyber-surgery.test.jsx](../apps/web/src/cyber-surgery.test.jsx) |
 | FUTURE-97 | partial | Pay Mastercrafter XP once per project | [workshop.js](../packages/rules/workshop.js) | [workshop.test.jsx](../apps/web/src/workshop.test.jsx) |
+| FUTURE-98 | partial | Assign odd plasma-coated damage to ballistic before target resistance | [future-shot.js](../packages/rules/future-shot.js) | [future-shot.test.jsx](../apps/web/src/future-shot.test.jsx) |
+| FUTURE-99 | partial | Require two damage dice for Skip Shot from either source | [attack-options.js](../packages/rules/attack-options.js) | [future-shot.test.jsx](../apps/web/src/future-shot.test.jsx) |
 | APOCALYPSE-01 | GM | Determine total cover and remaining radiation exposure |  |  |
 | APOCALYPSE-02 | partial | Grant Lawbringer goods at entry and after allegiance review | [advanced-features.js](../packages/rules/advanced-features.js) | [advanced-features.test.js](../apps/web/src/advanced-features.test.js) |
 | APOCALYPSE-03 | partial | Grant Development and MP at Evolutionary level ten | [advanced-features.js](../packages/rules/advanced-features.js) | [advanced-features.test.js](../apps/web/src/advanced-features.test.js) |

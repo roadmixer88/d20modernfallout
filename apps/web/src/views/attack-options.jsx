@@ -1,5 +1,6 @@
 import { VehicleSpeed } from './vehicle-speed.jsx'
 import { remainingRounds } from '../../../../packages/rules/firearms.js'
+import { plasmaTarget } from '../../../../packages/rules/future-shot.js'
 import { actsAsDisabled, pendingAttack } from '../../../../packages/rules/injury-recovery.js'
 import React from 'react'
 import { NervePinch } from './feat-actions.jsx'
@@ -13,13 +14,14 @@ export function AttackOptions({ character, onCombatChange, attacks, species }) {
   const choices = character.combatChoices ?? {}
   const { maxPower, maxExpertise, power, expertise } = meleeTrades(character, choices)
   const ranged = attacks.some(item => item.attackType === 'Ranged')
+  const plasma = attacks.some(item => item.futureLoad?.type === 'Plasma-coated')
   const usesDistance = ranged || attacks.some(item => item.reachFeet)
   const melee = attacks.some(item => item.attackType === 'Melee')
   const sunder = featCount(character, 'Sunder') > 0
   const fastShot = character.specialAbilities?.some(row => row.name === 'Fast Shot')
   const longarm = attacks.some(isLongarm)
   const set = (key, value) => onCombatChange({ ...choices, [key]: value, last: null,
-    ...(key === 'distance' && { adjacent: undefined }) })
+    ...(key === 'target' && { targetArmor: '' }), ...(key === 'distance' && { adjacent: undefined }) })
   const number = (label, key, value, max) => <label>{label}
     <input type="number" min="0" max={max} value={value} onChange={e => set(key, e.target.value)} />
   </label>
@@ -58,6 +60,7 @@ export function AttackOptions({ character, onCombatChange, attacks, species }) {
       {!!sizes.length && choices.size && <label><input type="checkbox" checked={thrown} disabled={!canThrow && !thrown}
         onChange={e => set('thrown', e.target.checked)} /> Thrown{!canThrow && !thrown && ' (requires a larger weapon)'}</label>}
       {number('Target Defense (optional)', 'target', choices.target ?? '')}
+      {plasma && number('Armor included in Defense (plasma-coated only)', 'targetArmor', choices.targetArmor ?? '')}
       <button type="button" onClick={() => onCombatChange({})}>Clear combat choices</button>
     </div>
     <small>These choices carry between Overview and Combat until cleared or the round advances.</small>
@@ -104,6 +107,10 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
   const rollKey = profile.rollKey ?? id
   const last = state.last?.id === rollKey ? state.last : null
   const { shot } = options
+  const round = weapon.futureLoad?.type
+  const plasma = round === 'Plasma-coated' && !shot?.area && !shot?.suppress
+  const adjusted = plasma && plasmaTarget(state.target, state.targetArmor)
+  const target = shot?.area ? 10 : adjusted?.defense ?? state.target
   const loaded = remainingRounds(character, shot)
   const empty = loaded < shot?.rounds
   const suppress = shot?.suppress
@@ -114,8 +121,9 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
   const confirmed = last?.confirmed || knockout || (threat && options.automatic && last.hit !== false)
   const factor = options.criticalFactor ?? 2
   const copies = 1 + (confirmed ? factor - 1 : 0) + Number(!!options.sunder)
-  const formula = diceFormula(damage)
-  const dice = formula && copies > 1 ? formula.count * copies + 'd' + formula.sides : damage
+  const baseDice = last?.skipDice ?? damage
+  const formula = diceFormula(baseDice)
+  const dice = formula && copies > 1 ? formula.count * copies + 'd' + formula.sides : baseDice
   const rows = [...damageRoll.rows]
   let modifier = damageRoll.modifier
   if (copies > 1 && formula && modifier != null) {
@@ -130,14 +138,16 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
   const boost = options.boosts?.find(row => row.remaining && state.boost === row.name)?.name
   const boosted = last?.boost && last.hit !== false
   const strike = (spec, fastShot = false) => onRoll({ ...spec, shot, boost, ...(fastShot && { fastShot }), onNatural: (die, failed, total, { weapon: publish = update } = {}) => {
-    const hit = !failed && unarmedHit(die, spec.modifier, shot?.area ? 10 : spec.cleave != null ? '' : state.target, total)
+    const defense = spec.cleave != null ? '' : target
+    const hit = !failed && unarmedHit(die, spec.modifier, defense, total)
     publish({ boost: null, cleave: null, ...(spec.cleave != null && { target: '' }), last: { id: rollKey, attack: spec,
+      defense, round, skipDice: options.mode === 'Skip Shot' ? damage : undefined,
       irradiated: weapon.apocalypse?.payload === 'Irradiated debris', boost, hit, threat: !shot?.area && hit !== false && die >= options.threat, checks: 0 } })
   } })
   function confirm() {
     const roll = unarmedConfirmation(character, last.attack)
     onRoll({ ...roll, confirmation: true, cleave: false, scourge: false, label: name + ' critical confirmation', dice: '1d20', onNatural: (die, failed, total, { weapon: publish = update } = {}) => {
-      const hit = !failed && unarmedHit(die, roll.modifier, state.target, total)
+      const hit = !failed && unarmedHit(die, roll.modifier, last.defense ?? state.target, total)
       const passed = last.checks + 1
       publish({ last: { ...last, checks: passed, failed: hit === false,
         confirmed: passed === checks && hit === true && !last.unknown, unknown: hit == null || last.unknown } })
@@ -145,6 +155,7 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
   }
   function deal(spec) {
     onRoll({ ...spec, strengthDamage: weapon.damageAbility === 'STR', critical: !!confirmed, copies, multiplier: options.increased ? 1.5 : undefined,
+      plasma: (last?.attack ? last.round : round) === 'Plasma-coated',
       mutationDice: boosted ? [...(options.mutationDice ?? []), { name: 'Mutation Damage Boost', extra: '1d6' }] : options.mutationDice,
       ...(attack.mutationUse && { mutationUse: attack.mutationUse }),
       extraDice: useStreet ? '1d4' : options.extraDice, extraName: useStreet ? 'Streetfighting' : options.mode })
@@ -155,6 +166,12 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
   return <>
     {shot && <small>{shot.rounds} round{shot.rounds > 1 ? 's' : ''} · {loaded == null ? 'Track ammunition manually' : loaded + ' loaded'}{empty && ' · Reload in Gear'} {shot.effect}</small>}
     {weapon.apocalypse?.payload && <small>{weapon.apocalypse.payload} loaded</small>}
+    {round && <small>{round} · {weapon.futureLoad.designation}</small>}
+    {plasma && <small>{adjusted ? 'Plasma-coated Defense ' + adjusted.defense + ' · armor +' + adjusted.armor :
+      'Enter the included armor bonus in Attack options to adjust Defense. Use 0 for no armor.'}</small>}
+    {options.mode === 'Skip Shot' && <small>Use a solid, relatively smooth surface within 10 ft of the target.
+      Enter Defense without cover up to nine-tenths. −2 attack and one fewer damage die.</small>}
+    {last?.round && <small>Last shot · {last.round}{last.hit == null ? '' : last.hit ? ' · Hit' : ' · Miss'}</small>}
     {last?.irradiated && last.hit !== false && <small>Low radiation exposure {last.hit ? 'to the target' : 'if the shot hits'} in addition to damage. Resolve protection and saves separately.</small>}
     {suppress ? renderAttack ? <small>Use suppression as a separate full-round action.</small> :
       <button type="button" disabled={!onRoll || empty || !inRange || pendingAttack(character) || actsAsDisabled(character) || attack.modifier == null}
@@ -164,7 +181,7 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
     </RollButton>}
     <RollButton onRoll={suppress || (shot?.area && !last?.hit) ? undefined : deal} label={name + ' damage'} dice={dice ?? null}
       {...damageRoll} modifier={last?.pinched ? null : modifier} rows={rows} minimum={1}>
-      {confirmed ? 'Critical damage' : showTotals ? 'Damage ' + damageTotal : 'Damage'}
+      {confirmed ? 'Critical damage' : showTotals ? 'Damage ' + (last?.skipDice ?? damageTotal) : 'Damage'}
     </RollButton>
     <NervePinch dc={options.pinchDC} last={last} onRoll={onRoll} onResolve={() => update({ last: { id: rollKey, pinched: true }, cleave: null, street: null })} />
     {!suppress && state.cleave?.rollKey === rollKey && <FollowUp character={character} attack={state.cleave.attack}

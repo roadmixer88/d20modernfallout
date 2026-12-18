@@ -230,6 +230,8 @@ Use this list for the adjudication session after conversion. PDF page numbers ar
 | FUTURE-95 | Can a Soldier take powered armor proficiency as a bonus feat? | **Resolved.** Add Armor Proficiency (powered) to the Core Soldier bonus list. Require both light and medium proficiency. Use Fallout effects under FALLOUT-35 and keep equipment access separate. *Core*, pp. 166–167, *Future*, p. 12 and *Fallout*, p. 17. |
 | FUTURE-96 | Does a failed cybernetic removal cause a second injury? | **Resolved.** On installation or removal, a miss by 5–9 deals 1d4 temporary CON damage and a miss by 10 or more deals 1d4 drain. Unsurgical removal deals 1d4 drain. Apply only one injury. Ultra Immune System converts drain to temporary damage. *Future*, pp. 13, 193–194. |
 | FUTURE-97 | When is Mastercrafter XP spent again? | **Resolved.** Pay 250 XP per point once per project before the first Craft check. A failed attempt requires new materials and another double work period. A new project has its own XP cost. *Future*, p. 13 and *Core*, pp. 54–56. |
+| FUTURE-98 | Which damage type receives the odd point from plasma-coated ammunition? | **Resolved.** Give the extra point to ballistic. Split the full damage total before resistance. A result of 9 deals 5 ballistic and 4 fire. *d20 Future*, PDF pp. 73–74. |
+| FUTURE-99 | Can Skip Shot reduce a weapon to zero damage dice? | **Resolved.** Require at least two damage dice for Skip Shot, whether using the feat or deflecting rounds. Apply −2 on the attack and remove one die. *Core*, PDF pp. 87–88 and *d20 Future*, PDF pp. 73–74. |
 
 ## Apocalypse
 

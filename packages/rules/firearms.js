@@ -39,6 +39,11 @@ export function fireWeapon(hero, shot) {
   const loaded = remainingRounds(hero, shot)
   if (loaded < shot.rounds) return null
   if (loaded === undefined) return hero
-  return { ...hero, inventory: hero.inventory.map(item => item.id === shot.id
-    ? item.apocalypse ? discharge(item) : { ...item, loaded: loaded - shot.rounds } : item) }
+  return { ...hero, inventory: hero.inventory.map(item => {
+    if (item.id !== shot.id) return item
+    if (item.apocalypse) return discharge(item)
+    const next = { ...item, loaded: loaded - shot.rounds }
+    if (!next.loaded) delete next.futureLoad
+    return next
+  }) }
 }

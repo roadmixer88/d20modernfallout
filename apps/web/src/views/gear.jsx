@@ -1,6 +1,8 @@
 import React, { useRef, useState } from 'react'
 import { HistoricalArmor } from './historical-armor.jsx'
 import { BrainBuster } from './brain-buster.jsx'
+import { FutureGear, FutureLoad } from './future-gear.jsx'
+import { eligibleWeapon } from '../../../../packages/rules/future-ammo.js'
 import { ApocalypseGear, ApocalypseLoad, DebrisWarning } from './apocalypse-gear.jsx'
 import { ScratchArmor } from './scratch-armor.jsx'
 import { heldShield, isShield } from '../../../../packages/rules/shield.js'
@@ -174,7 +176,8 @@ function InventoryEditor({ item, record, onEdit, onRemove }) {
       setFeedback('Edit canceled.')
     }} className="gear-form">
       <div className="gear-fields">
-        {!item.catalogId && !item.customEquipment && <CustomFields key={`${item.stockType ?? ''}:${revision}`} item={item} />}
+        {!item.catalogId && !item.customEquipment && !item.futureLot && !item.futureLoad &&
+          <CustomFields key={`${item.stockType ?? ''}:${revision}`} item={item} />}
         {item.catalogId && record?.weightLb == null && (item.localWeight || unitWeight(item.weight) == null) &&
           <label>
             Weight per {record?.packQuantity > 1 ? 'pack' : item.stockUnit === 'finished-dose' ? 'dose' : 'item'} (lb)
@@ -187,7 +190,7 @@ function InventoryEditor({ item, record, onEdit, onRemove }) {
             <input key={item.quantity} name="quantity" defaultValue={item.quantity ?? 1} type="number" min="0" step="1" required />
           </label>
         )}
-        {!item.apocalypse && item.capacity != null && item.quantity !== 0 && (
+        {!item.apocalypse && !item.futureLoad && item.capacity != null && item.quantity !== 0 && (
           <label>
             Loaded rounds
             <input key={`${item.capacity}:${item.loaded}`} name="loaded" defaultValue={item.loaded ?? ''} placeholder="Unknown" type="number" min="0" max={item.capacity}
@@ -369,11 +372,13 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
         )}
         <ReloadTime character={character} weapon={record ?? item} />
         {item.apocalypse && <ApocalypseLoad character={character} item={item} onReload={onReloadWeapon} />}
+        {onReloadWeapon && (item.futureLoad || eligibleWeapon(item, record)) &&
+          <FutureLoad character={character} item={item} profile={record} onReload={onReloadWeapon} />}
         {stockType === 'ammunition' && name === 'Irradiated debris' && quantity > 0 && <DebrisWarning character={character} />}
         {record && <EquipmentDetails item={record} />}
         {onUsePrototype && [gaussId, plasmaId].includes(item.catalogId) &&
           <PrototypeGear character={character} armor={loadout.activeArmor} item={item} onUse={onUsePrototype} />}
-        {item.customEquipment && !item.apocalypse && <div className="edit-controls">
+        {item.customEquipment && !item.apocalypse && !item.futureLoad && <div className="edit-controls">
           {onEditInventory && <button type="button" aria-haspopup="dialog"
             onClick={() => setEditor({ kind: item.stockUnit, item })}>Edit custom item</button>}
           <button type="button" onClick={() => downloadEquipment(item.customEquipment)}>Export JSON</button>
@@ -447,6 +452,7 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
         }} />}
       {groupHeading('Weapons', loadout.weapons.map(entry => entry.item), 'weapon')}
       {onAddInventory && <ApocalypseGear key={character.id} onAdd={onAddInventory} />}
+      {onAddInventory && <FutureGear key={'future-' + character.id} onAdd={onAddInventory} />}
       {onAddInventory && <BrainBuster key={'brain-' + character.id} onAdd={onAddInventory} />}
       {loadout.weapons.length ? loadout.weapons.map(entry => inventoryRow(entry.item, entry, 'weapons')) : <p>No weapons recorded.</p>}
       {groupHeading('Armor', loadout.armor.map(entry => entry.item), 'armor')}

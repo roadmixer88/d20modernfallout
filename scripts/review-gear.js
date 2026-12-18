@@ -7,6 +7,7 @@ const catalog = 'packages/compendium/equipment-catalog.js'
 const future = 'rules/converted/future-player-gear-pl7-8.json'
 const tech = 'rules/converted/future-tech-player-advanced-gear.json'
 const suits = armor('armor-and-protective-equipment', 9)
+const rounds = weapon('table-3-13-progress-level-7-ammunition-types', 4)
 export default [
   [armor('armor-protection-and-upgrades'), 'reference only',
     'Guide introduction to protection, movement and price systems', '', ''],
@@ -68,14 +69,16 @@ export default [
     'Approve restricted PL 6 ammunition and check power-pack compatibility. Retain weapon damage type (Future pp. 64–72, Table 3-7)', '', ''],
   [weapon('progress-level-7--gravity-age'), 'GM',
     'Require named prototypes before applying Gravity Age compatibility rules (Future pp. 73–76)', '', ''],
-  [weapon('table-3-13-progress-level-7-ammunition-types', 4), 'GM',
-    'Confirm prototype approval, quantities and restrictions for each PL 7 ammunition type (Future p. 73)', '', ''],
-  [weapon('deflecting'), 'manual',
-    'Grant Skip Shot only for attacks using deflecting ammunition (Future pp. 73–74)', '', ''],
-  [weapon('plasma-coated'), 'manual',
-    'Adjust target armor to at least +1 and divide plasma-coated damage between fire and ballistic (Future pp. 73–74)', '', ''],
-  [weapon('seeker'), 'manual',
-    'Add +1 only to shots using seeker rounds (Future pp. 73–74)', '', ''],
+  [[rounds[0], rounds[1], rounds[3]], 'partial',
+    'Record named 20-round lots after GM approval. Confirm access, caliber, trade and action timing (Future p. 73)', 'packages/rules/future-ammo.js', 'apps/web/src/future-gear.test.jsx'],
+  [[rounds[2]], 'GM',
+    'Confirm prototype approval and rail gun compatibility before issuing shards (Future p. 73)', '', ''],
+  [weapon('deflecting'), 'partial',
+    'Offer Skip Shot on eligible shots. Confirm the surface and remove eligible cover from target Defense (Core pp. 87–88, Future pp. 73–74)', 'packages/rules/attack-options.js', 'apps/web/src/future-shot.test.jsx'],
+  [weapon('plasma-coated'), 'partial',
+    'Enter the armor included in Defense. Split the rolled total before resolving resistances separately (Future pp. 73–74)', 'packages/rules/future-shot.js', 'apps/web/src/future-shot.test.jsx'],
+  [weapon('seeker'), 'partial',
+    'Add +1 only to ranged attacks with loaded seeker rounds. Confirm prototype supply (Future pp. 73–74)', 'packages/rules/attack-options.js', 'apps/web/src/future-shot.test.jsx'],
   [weapon('concussion-rifle'), 'manual',
     'Resolve concussion distance, prone save and impact damage against the target (Future pp. 73–74)', '', ''],
   [weapon('concussion-rod'), 'manual',

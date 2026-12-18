@@ -465,6 +465,27 @@
     "issued and catalog firearms resolve the same group, size, rate and range",
     "old linked and standalone attacks gain missing stats without changing saved values"
   ],
+  "apps/web/src/future-ammo.test.js": [
+    "Future ammunition · catalog changes block incompatible shots and reconcile the magazine on unloading",
+    "Future ammunition · disabled actions, prepared magazines and Quick Reload (Core pp. 87, 96–98, 136)",
+    "Future ammunition · load and return only unspent rounds to their original lot despite profile changes",
+    "Future ammunition · loaded rounds preserve known weight in an unknown-weight firearm",
+    "Future ammunition · lot identity and ballistic firearm boundaries (Future pp. 73–74)",
+    "Future ammunition · reject invalid counts, unknown or occupied loads, incompatible calibers and unavailable stock"
+  ],
+  "apps/web/src/future-gear.test.jsx": [
+    "Future gear · Plasma-coated and Deflecting loads stay separate on duplicate weapons with unknown weights",
+    "Future gear · acquired Seeker rounds survive reload, fire once and return to the original reserve (Future Table 3-13)",
+    "Future gear · mismatched calibers and unknown legacy loads cannot spend a reserve"
+  ],
+  "apps/web/src/future-shot.test.jsx": [
+    "Future shot · Deflecting grants temporary Skip Shot and preserves the last shot damage die",
+    "Future shot · Seeker adds one on a ranged roll and consumes a Double Tap even on a miss",
+    "Future shot · Skip Shot requires two dice and never stacks with an existing feat",
+    "Future shot · plasma keeps adjusted Defense through confirmation and splits the final critical total",
+    "Future shot · plasma reduces only existing armor and assigns odd points to ballistic",
+    "Future shot · suppression updates remaining weight immediately and spends the last five rounds"
+  ],
   "apps/web/src/gear-resolution.test.jsx": [
     "Armor supply bands and matching helmets persist per suit (Fallout pp. 73–75)",
     "Core pp. 80–81 and CORE-10 armor Defense and skill penalties after equipping with proficiency false",

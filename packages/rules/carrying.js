@@ -21,11 +21,13 @@ export function unitWeight(weight) {
 
 export function itemWeight(item) {
   const base = unitWeight(item.weight)
+  if (item.futureLoad) return (base ?? 0) + item.loaded * (item.futureLoad.weight ?? 0)
   if (!item.apocalypse || base === null) return base
   return base + (item.apocalypse.cartridgeWeight ?? 0) + (item.apocalypse.payloadWeight ?? 0)
 }
 
 export function incompleteLoad(item) {
+  if (item.futureLoad) return item.futureLoad.weight == null || unitWeight(item.weight) == null
   return item.apocalypse && (item.apocalypse.partialWeight || item.apocalypse.cartridgeWeight == null || item.apocalypse.payloadWeight == null)
 }
 

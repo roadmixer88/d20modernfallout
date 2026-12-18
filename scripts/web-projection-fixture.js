@@ -5,6 +5,7 @@ import * as skills from '../packages/compendium/skills.js'
 import { inventoryProfiles, findCampaignConsumable } from '../packages/compendium/inventory-profiles.js'
 import { levelBenefits, progressionCatalog } from '../packages/compendium/advancement.js'
 import { availableAbilities } from '../packages/rules/activations.js'
+import { focusOptions } from '../packages/rules/advanced-focus.js'
 import { rollWithTraits } from '../packages/rules/special-rolls.js'
 import { loadSheet } from '../apps/web/src/character-storage.js'
 import { equipmentLoadout } from '../apps/web/src/equipment.js'
@@ -26,6 +27,7 @@ export function options(character) {
     advancement: skills.levelSkillOptions(character),
     checks: skills.skillAbilityChecks(character),
     progression: progressionCatalog(character),
+    weaponFocus: [undefined, 'one-handed', 'personal'].map(restriction => focusOptions(character, restriction)),
   }
 }
 
