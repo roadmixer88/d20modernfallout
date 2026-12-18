@@ -1,6 +1,6 @@
 # Resume the d20 Modern Fallout rules review
 
-Copy the prompt below into a new Codex conversation. The milestone 8–12 review followed `d565283` on top of milestone 7 at `b757077`. Continue from the branch tip and preserve any uncommitted review work.
+Copy the prompt below into a new Codex conversation. Commit `dde16d9` contains milestones 8–12. Continue from the branch tip and preserve any uncommitted review work.
 
 ```text
 Continue development of the d20 Modern Fallout character sheet,
@@ -44,19 +44,19 @@ Read these files before beginning:
 
 CURRENT VERIFIED BASELINE
 
-Milestones 1–7 were committed before the milestone 8–12 pass.
+Milestones 1–12 are committed through dde16d9.
 Check Git status for the review and commit state of later work.
 
 - 17 guides, 12,500 passages and 258 rulings through FUTURE-102
-- 160 named scenarios
-- 1,087 tests across 140 test files
-- Startup JavaScript 252,206 gzip bytes, budget 252,885
+- 173 named scenarios
+- 1,105 tests across 145 test files
+- Startup JavaScript 244,968 gzip bytes, budget 252,885
 
 The original 566 unverified passages consolidated into 560.
-Those 560 now have 142 partial, 13 manual, 22 GM and 383 reference
-only decisions. The first 24 inherited reviews add 22 partial and
-two reference only. All 164 partial passages have scenario links.
-Use reports/inherited-passages.csv for the remaining 11,916.
+Those 560 now have 160 partial, 17 GM and 383 reference only decisions.
+The first 81 inherited reviews add 76 partial and five reference
+only. All 236 partial passages have scenario links.
+Use reports/inherited-passages.csv for the remaining 11,859.
 Regenerate local reports with npm run verify if needed.
 
 RECENTLY COMPLETED WORK
@@ -71,27 +71,33 @@ RECENTLY COMPLETED WORK
 12. First inherited reviews covering age and physical details,
     grenade profiles, the Tracer grant and injury workflows.
 
+13. Named plasma and rail firearms with separate reserves and
+    saved expenditure (Future 69, 73–74, FUTURE-37).
+14–15. Gear calculators for Future Tech weapons, batteries,
+    nanorounds and needle weapons (Future Tech 19–22, FUTURE-23).
+16–17. Ordinary rest and field treatment previews (Core 75–76,
+    142–143). Special bonuses and final recording remain manual.
+18. Inherited firing modes and advancement, including XP caps,
+    all 20 benefit rows and effective level exceptions.
+
 The backlog records evidence, remaining manual work and limits.
 Do not reopen settled decisions without a genuine conflict.
 
-NEXT TASK — MILESTONE 13
+NEXT TASK — MILESTONE 19
 
-Review PL 7 plasma rifle, rail gun and shards with the plasma pistol
-and standard power packs. Consult Future Tables 3–7, 3–11 and 3–13,
-PDF pp. 73–74 for PL 7 weapons, and FUTURE-37. Confirm named GM
-approval, separate 50-charge packs and 20-shard lots, reloads,
-firing modes, expenditure, legacy character safety and persistence.
-Keep Fallout cells and other special ammunition separate. Do not
-reuse gravityModel restrictions on firearms with magazines.
+Review advancement#gain-and-spend-action-points/1–6. Check
+multiclass awards and carryover, eligible checks, timing and
+per-round limits, Daredevil Action Boost, and feature activations.
+Verify through advancement, combat, turn changes and save/reload.
 
 REMAINING ROADMAP
 
-1. Complete the remaining 13 manual Weapons passages. Review linked
-   GM rows alongside the applicable acquisition workflows.
-2. Continue the inherited audit. Prioritize ordinary health, combat
-   and advancement. Check health#field-treatment-and-healing/1–6
-   for rest calculations, special healing bonuses and treatment
-   limits. See docs/rules-backlog.md for known gaps.
+1. Continue inherited health, combat and advancement checks.
+   Review pending attacks interrupted by HP changes, reloads
+   and turn transitions. Check radiation, disease and timers.
+2. Preserve GM control of the needle rifle area and paired
+   nanoround damage unless the user clarifies those details.
+   Review other partial workflows for outstanding manual work.
 3. Add individual evidence in scripts/review-inherited.js. Keep
    the original 560 separate. An inherited heading or passing
    neighboring scenario is insufficient evidence.
@@ -135,7 +141,7 @@ REGRESSION AND REVIEW REQUIREMENTS
 
 IMPORTANT PERFORMANCE CONSTRAINT
 
-Only 679 gzip bytes remain in the existing startup budget.
+7,917 gzip bytes remain in the existing startup budget.
 Address performance proactively through appropriate lazy loading,
 data projection or other maintainable optimizations. Do not silently
 increase the budget or weaken existing checks.
@@ -156,5 +162,5 @@ Do not merge into main, publish or deploy.
 Leave each completed milestone ready for my review and commit
 instruction.
 
-Begin with milestone 13.
+Begin with milestone 19.
 ```

@@ -20,6 +20,19 @@ const featReview = 'review-feats.test.js'
 const featActions = 'feat-actions.test.jsx'
 const consumables = 'pages/character-sheet-consumables.test.jsx'
 export const scenarios = [
+  ['xp-cap','advancement','XP award limit','Cap 5,000 plus 6,000 XP to 9,999','Core 40',rules+'advancement.js','advancement.test.js','advancing one class replaces'],
+  ['xp-benefits','advancement','Level benefits','Check all 20 rows, Super Mutant and Deathclaw adjustments','Core 19, 40–42, Fallout 6, 9',rules+'advancement.js','advancement.test.js','uses ECL for XP only'],
+  ['xp-apply','advancement','Level application','Stage and apply one capped level and reload','Core 19, 40–42',rules+'level-up.js','views/progression.test.jsx','records capped XP'],
+  ['pl7-firearms','weapons','Plasma and rail weapons','Issue, load, attack, restore and return partial reserves','Future 69, 73–74','packages/rules/pl7-firearms.js','pl7-firearms.test.jsx','PL7 firearms ·','FUTURE-37'],
+  ['grav-glob','weapons','Grav-glob gun','Check weight, critical attachment and removal','Future Tech 19–20','packages/rules/tech-weapons.js','tech-weapons.test.jsx','Tech weapons · grav'],
+  ['antitank','weapons','Light antitank pistol','Check extension, proficiency, range, hardness and burst','Future Tech 20, Core 83','packages/rules/tech-weapons.js','tech-weapons.test.jsx','Tech weapons · antitank'],
+  ['power-cestus','weapons','Power cestus','Gate lethal bonus damage on feat and hit','Future Tech 22','packages/rules/tech-weapons.js','tech-weapons.test.jsx','Tech weapons · cestus'],
+  ['render-hit','weapons','Render rifle','Separate Reflex and Constitution damage','Future Tech 22','packages/rules/tech-weapons.js','tech-weapons.test.jsx','Tech weapons · render'],
+  ['zero-point','weapons','Zero-point battery','Check power pack eligibility, clip and price','Future Tech 22','packages/rules/tech-weapons.js','tech-weapons.test.jsx','Tech weapons · battery'],
+  ['nano-delay','weapons','Nanorounds','Calculate purchase DC and delayed duration for one material','Future Tech 20–21','packages/rules/special-ammunition.js','special-ammunition.test.jsx','Special ammunition · nanoround','FUTURE-23'],
+  ['needle-fire','weapons','Needle weapons','Check autofire area, jam, Burst Fire and remaining magazine','Future Tech 20–21, Core 80–82, 149–150','packages/rules/special-ammunition.js','special-ammunition.test.jsx','Special ammunition · needle'],
+  ['rest-preview','health','Ordinary rest','Preview capped healing using actual level after eligibility checks','Core 142–143','packages/rules/rest-preview.js','rest-preview.test.jsx','Rest preview ·','CORE-22 CORE-60 CORE-63'],
+  ['field-treatment','health','Field treatment','Preview medical care after table confirmation','Core 75–76, 142–143','packages/rules/field-treatment.js','field-treatment.test.jsx','Field treatment ·'],
   ['unable-to-act','health','Incapacitation','Block actions while dead or unconscious','Core 132,142–143',rules+'injury-recovery.js','total-defense.test.jsx','dead and unconscious heroes'],
   ['fatal-stabilization','health','Dying','A failed save at −9 HP ends recovery','Core 142–143',rules+'injury-recovery.js','injury-recovery.test.jsx','failed stabilization at −9 HP'],
   ['damage-pools','health','Damage application','Mitigation, temporary HP and separate radiation damage','Core 142–143, Future 81–82',rules+'damage.js','views/damage.test.jsx','Combat applies mitigation'],
@@ -76,7 +89,7 @@ export const scenarios = [
   ['hunter-group','classes','Set Ambush','Roll once per creature for a group damage trap','Fallout 41',rules+'hunter-traps.js','hunter-traps.test.jsx','Hunter traps · group damage','FALLOUT-33'],
   ['trailblazing','classes','Trailblazing','Gate the class, take 10 or roll Survival and adjust journey time','Past 35',rules+'trailblazing.js',explorer,'Trailblazing ','PAST-01'],
   ['mastercraft-grades','feats','Mastercrafter','Preview grade costs and reload all three Craft and purchase DCs','Future 13',rules+'workshop.js','workshop.test.jsx','Mastercrafter grade','FUTURE-97'],
-  ['fire-modes','combat','Fire modes','Resolve firing options and area attacks','Core 149',rules+'firearms.js','fire-modes.test.jsx','Fire modes','CORE-65'],
+  ['fire-modes','combat','Fire modes','Resolve firing options and area attacks','Core 80–82, 149–150, Fallout 46–47, Future 64',rules+'firearms.js','fire-modes.test.jsx','Fire modes','CORE-65 FUTURE-35'],
   ['firearm-range','combat','Quick Attacks','Range, adjacency and firing modes','Core 96–98,149',rules+'attack-options.js','firearm-profiles.test.jsx','Quick Attacks applies distance'],
   ['class-eligibility','classes','Entry checks','Prerequisite coverage across 46 advanced and prestige classes','Core 40–42 and campaign classes','packages/compendium/class-entry.js','class-entry.test.js','all 46 published classes'],
   ['class-awards','classes','Action points','Compare level 3 and 4 awards and class exceptions','Core 20–35 and campaign classes',rules+'advancement.js',classReview,'Class review uses total level for AP'],

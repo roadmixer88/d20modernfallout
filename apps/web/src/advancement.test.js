@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
-import { progressionCatalog } from '../../../packages/compendium/advancement.js'
+import { levelBenefits, progressionCatalog } from '../../../packages/compendium/advancement.js'
 import { listCampaignRules } from '../../../packages/compendium/campaign-rules.js'
-import { attackSequence, previewLevel, progressionState } from '../../../packages/rules/advancement.js'
+import { attackSequence, previewLevel, progressionState, recordExperience } from '../../../packages/rules/advancement.js'
 import { sampleCharacter } from './sample.js'
 
 const rules = listCampaignRules()
@@ -15,6 +15,8 @@ function preview(character, name, increase) {
 // Core PDF pp. 19, 40–42. Rowan's recorded save totals include additional modifiers.
 test('advancing one class replaces its cumulative row and keeps recorded totals intact', () => {
   const before = structuredClone(sampleCharacter)
+  expect(recordExperience({ ...sampleCharacter, xp: 5000 }, progressionCatalog(sampleCharacter), 6000, true))
+    .toEqual({ xp: 9999, capped: true })
   const { state, result } = preview(sampleCharacter, 'Strong')
   expect(state).toMatchObject({ level: 3, threshold: 6000, remaining: null,
     current: { attack: 2, fortitude: 2, reflex: 0, will: 1, defense: 2, reputation: 1 },
@@ -28,6 +30,18 @@ test('advancing one class replaces its cumulative row and keeps recorded totals 
 })
 
 test('uses ECL for XP only and observes the Deathclaw Hit Die and real-level feat timing', () => {
+  // Core Table 1-2. Index benefits by actual level, independently of the XP adjustment.
+  expect(levelBenefits).toHaveLength(20)
+  for (let level = 1; level <= 20; level++) {
+    expect(levelBenefits[level - 1]).toMatchObject({
+      level, xp: 500 * level * (level - 1), classSkillMaxRanks: level + 3, crossClassSkillMaxRanks: (level + 3) / 2,
+      featNumbers: level === 1 ? [1, 2] : level % 3 === 0 ? [2 + level / 3] : [],
+      abilityIncreaseNumber: level % 4 === 0 ? level / 4 : null,
+    })
+  }
+  const mutant = { ...sampleCharacter, species: 'Super Mutant', level: 2, xp: 10000, classes: [{ name: 'Strong', levels: 2 }] }
+  expect(preview(mutant, 'Strong').state).toMatchObject({ effective: 4, threshold: 10000, remaining: 0,
+    next: { level: 3, featNumbers: [3], classSkillMaxRanks: 6, crossClassSkillMaxRanks: 3 } })
   const character = { ...sampleCharacter, level: 1, species: 'Deathclaw', xp: 0, classes: [{ name: 'Strong', levels: 1 }] }
   const { state, result } = preview(character, 'Smart')
   expect(state).toMatchObject({ effective: 4, threshold: 10000, remaining: 10000,

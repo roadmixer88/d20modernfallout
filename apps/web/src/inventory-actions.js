@@ -128,6 +128,9 @@ export function inventoryActions({ character, equipment, catalog, consumables, r
   }
 
   function removeInventory(id) {
+    if (character.inventory.some(row => row.pl7Weapon && row.loaded > 0 && (row.id === id || row.pl7SourceId === id))) {
+      return { ok: false, message: 'Unload the prototype before removing the weapon or its supply.' }
+    }
     if (character.inventory.some(row => row.futureLoad && (row.id === id || row.futureLoad.sourceId === id))) {
       return { ok: false, message: 'Unload special rounds before removing the weapon or its reserve.' }
     }

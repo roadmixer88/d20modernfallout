@@ -82,7 +82,7 @@ function inventoryAttacks(weapons, species) {
       details: [['Attack type', attackType], ...(profile.model === 'Gravity snare' ? [['Effect', 'Reflex DC 13']] :
         [['Base damage', damage], ['Damage type', damageType], ['Critical threat', critical]]), ['Proficiency', proficiency]],
       ...profile, inventoryId: item.id, quantity: item.quantity, capacity: item.capacity, apocalypse: item.apocalypse,
-      gravityModel: item.prototypeWeapon?.model, designation: item.prototypeWeapon?.designation,
+      gravityModel: item.prototypeWeapon?.model, designation: item.prototypeWeapon?.designation ?? item.pl7Weapon?.designation,
       futureLoad: item.loaded > 0 && item.futureLoad && eligibleWeapon(item, profile) ? item.futureLoad : undefined,
       id: legacyId ?? item.equipment ?? `inventory-${item.id}`, name: item.name, source: sourceLabel(profile.source),
     }

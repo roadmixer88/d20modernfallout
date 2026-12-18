@@ -458,6 +458,10 @@
     "section links and inter-book references resolve to unique targets",
     "topic guides connect the original variants without publishing them in Fallout only"
   ],
+  "apps/web/src/field-treatment.test.jsx": [
+    "Field treatment · Restore HP caps at maximum and long-term care replaces normal recovery",
+    "Field treatment · stabilize then revive using separate actions without restoring HP"
+  ],
   "apps/web/src/fire-modes.test.jsx": [
     "Fire modes allow critical confirmation and damage after firing the last round",
     "Fire modes distinguish OICW, untrained burst, area fire and suppression",
@@ -943,6 +947,15 @@
     "old saves credit only missing starting sources and retain non-feat adjustments",
     "starting feats affect creation, Overview rolls, and repeated loads once (Core pp. 85–88)"
   ],
+  "apps/web/src/pl7-firearms.test.jsx": [
+    "PL7 firearms · Table 3–11, FUTURE-37 and legacy names",
+    "PL7 firearms · changing reserves resets readiness and stored supplies retain their designation",
+    "PL7 firearms · issue, load and fire Plasma pistol then return only unspent ammunition after reload",
+    "PL7 firearms · issue, load and fire Plasma rifle then return only unspent ammunition after reload",
+    "PL7 firearms · issue, load and fire Rail gun then return only unspent ammunition after reload",
+    "PL7 firearms · no cross-loading, refills while disabled or shots past empty",
+    "PL7 firearms · preserve only a unique matching depleted source on restore"
+  ],
   "apps/web/src/prototype-armor.test.jsx": [
     "Prototype armor · Space combat suit uses Powered proficiency false after reloading (FUTURE-43, FALLOUT-35)",
     "Prototype armor · Space combat suit uses Powered proficiency true after reloading (FUTURE-43, FALLOUT-35)",
@@ -969,6 +982,10 @@
   "apps/web/src/reputation.test.jsx": [
     "Recognition · GM confirms observer, recognition at 25 and encounter adjustments without changing the hero",
     "Recognition · active Reputation effects count once and missing Reputation prevents a check"
+  ],
+  "apps/web/src/rest-preview.test.jsx": [
+    "Rest preview · actual fifth level heals five or ten without editing Current HP (CORE-22)",
+    "Rest preview · capped totals and eligibility before and after stabilization (Core p. 143)"
   ],
   "apps/web/src/review-classes.test.js": [
     "Class review Engineer requires electronic Craft at six ranks (Future pp. 21–22, FUTURE-09)",
@@ -1078,6 +1095,10 @@
   "apps/web/src/sound-suppressor.test.jsx": [
     "Weapon suppressor · only an approved named ranged prototype adjusts purchase and firing DCs (Future p. 74)"
   ],
+  "apps/web/src/special-ammunition.test.jsx": [
+    "Special ammunition · nanoround purchase, material and delayed duration (FUTURE-23)",
+    "Special ammunition · needle weapon limits, jam and burst (Future Tech pp. 20–21)"
+  ],
   "apps/web/src/special-rolls.test.js": [
     "Action Trust checks the acting officer even on an ally’s sheet (Future p. 27, Core pp. 138, 142)",
     "Apocalypse p. 43 · Dual Brains keeps the best d20 for Will only, preserving the breakdown",
@@ -1161,6 +1182,13 @@
     "every published talent belongs to one basic class and only appears on its talent rows",
     "matches saved names and IDs, and explains only the missing prerequisites",
     "repeatable talents and purchased language ranks respect saved data"
+  ],
+  "apps/web/src/tech-weapons.test.jsx": [
+    "Tech weapons · antitank extension, 20 ft arming, direct hardness and shared burst",
+    "Tech weapons · battery checks compatibility and resets approval without changing stock",
+    "Tech weapons · cestus requires the qualifying feat and an unarmed hit",
+    "Tech weapons · grav glob weight caps and critical outcomes differ",
+    "Tech weapons · render save prevents only Constitution damage"
   ],
   "apps/web/src/thrown-explosive.test.jsx": [
     "Thrown explosive · Super Mutant needs a Large ranged weapon",

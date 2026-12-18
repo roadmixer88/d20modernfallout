@@ -1,4 +1,5 @@
 import { inventoryProfiles } from '../../../packages/compendium/inventory-profiles.js'
+import { firearmProfile } from '../../../packages/compendium/pl7-firearms.js'
 import { gravityProfile } from '../../../packages/compendium/gravity-weapons.js'
 import { hasProficiency } from '../../../packages/rules/passives.js'
 import { startingSpecies } from '../../../packages/compendium/character-creation.js'
@@ -57,7 +58,7 @@ export function equipmentLoadout(character, catalogItems = []) {
   const armor = []
   for (const item of character.inventory ?? []) {
     if (item.scratchArmor || item.stockType || item.stockUnit === 'finished-dose' || item.stockUnit === 'item') continue
-    const record = gravityProfile(item.prototypeWeapon) ?? item.customEquipment ?? catalog.get(item.catalogId)
+    const record = firearmProfile(item) ?? gravityProfile(item.prototypeWeapon) ?? item.customEquipment ?? catalog.get(item.catalogId)
     if (!record && item.catalogId?.startsWith('homebrew.')) continue
     const legacyArmor = character.armor?.find(armor => isLinked(item, armor))
     const armorProfile = record?.stockUnit === 'armor' ? record

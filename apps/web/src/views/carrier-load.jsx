@@ -21,7 +21,7 @@ export function CarrierLoad({ inventory = [] }) {
       {stored.map(item => <label key={item.id}>
         <input type="checkbox" checked={selected.includes(item.id)} onChange={e =>
           setSelected(e.target.checked ? [...selected, item.id] : selected.filter(id => id !== item.id))} />
-        {[item.name, item.prototypeGrenade?.designation ?? item.prototypeWeapon?.designation].filter(Boolean).join(' · ')}
+        {[item.name, item.prototypeGrenade?.designation ?? item.prototypeWeapon?.designation ?? item.pl7Weapon?.designation ?? item.pl7Supply?.designation].filter(Boolean).join(' · ')}
         {' × '}{item.quantity ?? 1} · {item.weight ? 'Base weight ' + item.weight + ' each' : 'Unknown weight'}
       </label>)}
       <p role="status">{result ? <>

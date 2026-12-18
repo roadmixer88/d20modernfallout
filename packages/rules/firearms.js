@@ -43,7 +43,10 @@ export function fireWeapon(hero, shot) {
     if (item.id !== shot.id) return item
     if (item.apocalypse) return discharge(item)
     const next = { ...item, loaded: loaded - shot.rounds }
-    if (!next.loaded) delete next.futureLoad
+    if (!next.loaded) {
+      delete next.futureLoad
+      delete next.pl7SourceId
+    }
     return next
   }) }
 }

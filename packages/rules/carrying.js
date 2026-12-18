@@ -27,6 +27,7 @@ export function itemWeight(item) {
 }
 
 export function incompleteLoad(item) {
+  if (item.pl7Weapon && item.loaded > 0) return true
   if (item.futureLoad) return item.futureLoad.weight == null || unitWeight(item.weight) == null
   return item.apocalypse && (item.apocalypse.partialWeight || item.apocalypse.cartridgeWeight == null || item.apocalypse.payloadWeight == null)
 }

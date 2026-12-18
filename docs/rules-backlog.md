@@ -160,6 +160,42 @@ Reviewed nine more inherited Health passages (Core pp. 26, 132, 142–143, Futur
 
 The combined 584 reviews leave **11,916** passages in [the inherited queue](../reports/inherited-passages.csv). The queue excludes reviews, adjudications and scenario records. Continue ordinary gameplay checks in health (376), combat (327) and advancement (152). Start with field-treatment-and-healing/1–6, then action timing, magazine expenditure and level-up persistence. These counts identify scope only. Keep digest and scenario checks for each promotion to individual review.
 
+### Milestone 13 · Plasma and rail weapons
+
+In Gear → Weapons, record one approved named firearm and its reserve separately. Equip and load in Gear. Resolve attacks in Combat. The **pl7-firearms** scenario covers the plasma pistol and rifle, rail gun, shards and related ammunition rows, including Future Table 3–11 (PDF pp. 69, 73–74). Keep the printed Personal Firearms Proficiency for these particular *Future* profiles under [campaign equipment rules](fallout-ruleset.md#equipment-availability). Fallout plasma profiles and their energy proficiency stay separate. The PL 7 pistol is DC 17, Licensed (+1) under FUTURE-37.
+
+- Each standard PL 6 power pack holds 50 charges. Each approved rail gun lot holds 20 shards. No substitute cells or special ballistic ammunition. Confirm access, trade and ammunition weight separately. The load summary flags missing weights.
+- Return a partial reserve to its original row before switching. A loaded weapon and its source cannot be removed until unloaded. Restoration clears inconsistent loads with missing, duplicate, mismatched or nonempty reserves. A change of lot clears prepared-magazine confirmation. Reviewers reproduced both edge cases and verified the fixes.
+- The sheet preserves existing untagged equipment. A matching name alone never assigns a prototype. Gear uses the normal box magazine rules for prepared packs and magazines. Confirm removal time with the GM.
+
+### Milestones 14–15 · Future Tech weapon calculations
+
+These Gear panels calculate effects for named, approved prototypes. They do not create inventory, apply damage to another creature or spend ammunition. Record the result before leaving Gear. The source is *D20 Future Tech*, PDF pp. 19–22.
+
+| Scenario | Confirm at the table |
+| --- | --- |
+| grav-glob | Enter rounds since impact and critical save. Track the 1–16 lb glob, movement penalties and Strength DC 17 removal separately. |
+| antitank | Confirm extension, proficiency, distance, hit and direct object. Apply hardness reduction only to that object. Discard after firing even on a miss. |
+| power-cestus | Confirm a qualifying unarmed hit and record each gauntlet separately. Add 2d4 lethal damage once. |
+| render-hit | Resolve the normal slashing hit separately. Reflex DC 15 negates the additional Constitution damage. |
+| zero-point | For an eligible pack weapon calculate six times capacity and +4 purchase DC. Record the modified weapon separately. The standard pack workflow remains fixed at 50. |
+| nano-delay | Set one material, add +4 to ammunition purchase DC under FUTURE-23 and roll the duration after a confirmed hit. No impact damage. The GM resolves paired damage entries and tracks each following round. |
+| needle-fire | Check magazine capacity, available rounds, poison jam and a qualifying Burst Fire estimate. The pistol specifies a 5 ft square. Confirm rifle area with the GM. Apply attack modifiers and update actual ammunition separately. |
+
+No new permanent rulings were inferred for the rifle area or paired damage. Revisit these only if automating the target outcomes. The 13 previously manual Weapons rows and five related GM rows now have partial evidence. The original 560 comprise **160 partial, 17 GM and 383 reference only**. No manual rows remain in that cohort. Manual steps remain within partial workflows.
+
+### Milestones 16–17 · Rest and treatment
+
+Overview previews ordinary rest and field treatment (Core PDF pp. 75–76, 142–143, CORE-22/60/63). **rest-preview** checks actual level, maximum HP and recovery eligibility. **field-treatment** separates stabilization and revival and previews confirmed treatment results. Confirm checks, kit, actions, daily limits and elapsed time. Record the selected result in Current HP once. Track temporary ability damage, special bonuses and calendar changes manually. Long-term care replaces ordinary recovery for the same interval.
+
+### Milestone 18 · Fire modes and advancement
+
+Reviewed combat#burst-fire-autofire-and-suppression/1–8 and advancement#check-xp-and-level-benefits/1–24. **fire-modes** checks tracked and unknown magazines, confirmation, three- and five-round bursts, area fire, suppression range, saves and the OICW setting (Core pp. 80–82, 149–150, Fallout pp. 46–47, Future p. 64, FUTURE-35). Targets and exemptions still require GM confirmation. **xp-cap**, **xp-benefits** and **xp-apply** check all 20 benefit rows, the one-level award cap, advancement and reload. Core pp. 19, 40–42 and Fallout pp. 6, 9 distinguish effective XP level from actual level for rank caps, feats and ability increases.
+
+Across milestones 13–18, 57 inherited passages received individual decisions, including weapon tables, nanoround settings and field treatment. Combined coverage is **641 reviewed** (236 partial, 17 GM, 388 reference only), with **11,859 inherited**. All partial rows require executable evidence. The startup bundle uses only the eight Fallout equipment tables needed by starting and inventory profiles. The server and catalog retain the complete source.
+
+**Next pass · milestone 19.** Start with advancement#gain-and-spend-action-points/1–6. Check multiclass awards, carryover, roll timing, round limits, Action Boost and feature spending against the relevant book and campaign decisions. Then review pending attack recovery across HP changes, reload and turn transitions. Continue exposure and disease timing after these ordinary play checks.
+
 ### Regression coverage for partial passages
 
 The [evidence table](rules-coverage.md#evidence-for-partially-automated-passages) connects each passage to named scenarios. A fresh verification run requires every linked scenario to pass. Use the **Scenario evidence** column to check the result. **Partial** describes how much the sheet handles, including where the player supplies facts about another character, equipment or campaign time.

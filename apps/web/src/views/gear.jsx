@@ -11,6 +11,9 @@ import { PrototypeArmor } from './prototype-armor.jsx'
 import { useCatalog } from '../catalog.js'
 import { combatActionBlock, isDefending } from '../../../../packages/rules/total-defense.js'
 import { armorProtection } from '../../../../packages/rules/armor-fitting.js'
+import { Pl7Firearms, Pl7Reload } from './pl7-firearms.jsx'
+import { SpecialAmmunition } from './special-ammunition.jsx'
+import { TechWeapons } from './tech-weapons.jsx'
 import { CarrierLoad } from './carrier-load.jsx'
 import { SoundSuppressor } from './sound-suppressor.jsx'
 import { FutureGrenades, GrenadeUse } from './future-grenades.jsx'
@@ -158,6 +161,7 @@ function InventoryEditor({ item, record, onEdit, onRemove }) {
   const [confirming, setConfirming] = useState(false)
   const [revision, setRevision] = useState(0)
   const removeButton = useRef(null)
+  const fixed = item.prototypeWeapon || item.prototypeGrenade || item.pl7Weapon || item.pl7Supply
 
   function save(event) {
     event.preventDefault()
@@ -181,7 +185,7 @@ function InventoryEditor({ item, record, onEdit, onRemove }) {
       setFeedback('Edit canceled.')
     }} className="gear-form">
       <div className="gear-fields">
-        {!item.prototypeWeapon && !item.prototypeGrenade && !item.catalogId && !item.customEquipment && !item.futureLot && !item.futureLoad &&
+        {!fixed && !item.catalogId && !item.customEquipment && !item.futureLot && !item.futureLoad &&
           <CustomFields key={`${item.stockType ?? ''}:${revision}`} item={item} />}
         {item.catalogId && record?.weightLb == null && (item.localWeight || unitWeight(item.weight) == null) &&
           <label>
@@ -189,13 +193,13 @@ function InventoryEditor({ item, record, onEdit, onRemove }) {
             <input name="localWeight" type="number" step="any" min="0" placeholder="Unknown"
               defaultValue={unitWeight(item.weight) ?? ''} />
           </label>}
-        {!item.prototypeWeapon && !item.prototypeGrenade && (item.capacity == null || item.quantity !== 1) && (
+        {!fixed && (item.capacity == null || item.quantity !== 1) && (
           <label>
             {item.stockUnit === 'finished-dose' ? 'Finished doses' : record?.packQuantity > 1 ? 'Packs' : 'Quantity'}
             <input key={item.quantity} name="quantity" defaultValue={item.quantity ?? 1} type="number" min="0" step="1" required />
           </label>
         )}
-        {!item.apocalypse && !item.futureLoad && item.capacity != null && item.quantity !== 0 && (
+        {!fixed && !item.apocalypse && !item.futureLoad && item.capacity != null && item.quantity !== 0 && (
           <label>
             Loaded rounds
             <input key={`${item.capacity}:${item.loaded}`} name="loaded" defaultValue={item.loaded ?? ''} placeholder="Unknown" type="number" min="0" max={item.capacity}
@@ -204,8 +208,8 @@ function InventoryEditor({ item, record, onEdit, onRemove }) {
         )}
       </div>
       <div className="edit-controls">
-        {!item.prototypeWeapon && !item.prototypeGrenade && !item.apocalypse && <button type="submit">Save</button>}
-        {!item.prototypeWeapon && !item.prototypeGrenade && !item.apocalypse && <button type="reset">Cancel</button>}
+        {!fixed && !item.apocalypse && <button type="submit">Save</button>}
+        {!fixed && !item.apocalypse && <button type="reset">Cancel</button>}
         <button type="button" ref={removeButton} aria-expanded={confirming} onClick={() => setConfirming(true)}>
           Remove item
         </button>
@@ -224,7 +228,7 @@ function InventoryEditor({ item, record, onEdit, onRemove }) {
   )
 }
 
-export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEditInventory, onRemoveInventory, onLinkInventory,
+export function Gear({ character, recordRoll, onNavigate, loadCatalog, onAddInventory, onEditInventory, onRemoveInventory, onLinkInventory,
   equipment, onToggleEquipment, consumables, onUseConsumable, onAddWithdrawal, onUsePrototype, onReloadWeapon }) {
   const localCatalog = useCatalog(equipment ? undefined : loadCatalog)
   const catalog = equipment?.catalog ?? localCatalog
@@ -305,13 +309,15 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
     const overlaps = helmetBonus && current.filter(c => c.kind === 'custom' && c.active !== false &&
       c.name?.trim().toLowerCase() !== 'matching helmet' && c.effects?.some(effect =>
         ['save.airborne', 'save.radiation', 'save.fortitude', 'save.all'].includes(effect.target) && effect.value === helmetBonus))
-    const units = record?.packQuantity > 1 ? `${quantity} × ${record.packQuantity} pack` : stock
+    const units = item.pl7Supply ? quantity + (name === 'Power pack' ? ' charges' : ' shards')
+      : record?.packQuantity > 1 ? `${quantity} × ${record.packQuantity} pack` : stock
     const perItem = itemWeight(item)
     const mass = perItem == null ? quantity > 0 && 'Weight missing'
       : quantity > 1 ? `${formatWeight(perItem)} each · ${formatWeight(perItem * quantity)} total` : formatWeight(perItem * quantity)
     const stored = item.carryStatus === 'stored'
     const summary = [stored && 'Stored', item.shieldHeld && 'Shield in hand', item.carryStatus === 'worn' && 'Worn clothing', entry?.equipped && 'Equipped', item.customEquipment && 'Custom',
       item.catalogId?.startsWith('homebrew.') && 'Catalog linked', item.prototypeWeapon?.designation, item.prototypeGrenade?.designation,
+      item.pl7Weapon?.designation, item.pl7Supply?.designation,
       units, mass, incompleteLoad(item) && 'Ammo weight unknown']
       .filter(Boolean).join(' · ')
     const target = entry?.legacyId ?? item.equipment ?? `inventory-${id}`
@@ -377,6 +383,7 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
           <p>{item.loaded ?? '?'}/{capacity} {ammunition && `${ammunition} `}rounds loaded</p>
         )}
         <ReloadTime character={character} weapon={record ?? item} />
+        {item.pl7Weapon && onReloadWeapon && <Pl7Reload character={character} item={item} onReload={onReloadWeapon} />}
         {item.apocalypse && <ApocalypseLoad character={character} item={item} onReload={onReloadWeapon} />}
         {onReloadWeapon && (item.futureLoad || eligibleWeapon(item, record)) &&
           <FutureLoad character={character} item={item} profile={record} onReload={onReloadWeapon} />}
@@ -463,6 +470,9 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
       {groupHeading('Weapons', loadout.weapons.map(entry => entry.item), 'weapon')}
       {onAddInventory && <ApocalypseGear key={character.id} onAdd={onAddInventory} />}
       {onAddInventory && <FutureGear key={'future-' + character.id} onAdd={onAddInventory} />}
+      {onAddInventory && <Pl7Firearms key={'pl7-' + character.id} onAdd={onAddInventory} />}
+      {recordRoll && <SpecialAmmunition key={'special-ammo-' + character.id} character={character} recordRoll={recordRoll} />}
+      {recordRoll && <TechWeapons key={'tech-' + character.id} character={character} recordRoll={recordRoll} />}
       <SoundSuppressor key={'suppressor-' + character.id} />
       {onAddInventory && <FutureGrenades key={'grenades-' + character.id} onAdd={onAddInventory} />}
       {onAddInventory && <GravityWeapons key={'weapons-' + character.id} onAdd={onAddInventory} />}

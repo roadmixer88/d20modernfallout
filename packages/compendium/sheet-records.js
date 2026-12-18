@@ -18,9 +18,15 @@ const weaponReaders = ['starting-equipment.js', 'setting-profiles.js', '../rules
 // manual need the entire source, including reference-only records.
 export const sheetInputs = {
   'converted/future-player-gear-pl7-8.json': {
-    readers: ['gravity-weapons.js', 'future-grenades.js', 'future-ammunition.js'],
+    readers: ['pl7-firearms.js', 'gravity-weapons.js', 'future-grenades.js', 'future-ammunition.js'],
     include: record => /^future\.table\.table-3-1[1234]-/.test(record.id),
     project: ({ id, rows }) => ({ id, rows }),
+  },
+  // Offline starting weapons and inventory armor use these eight tables.
+  // Catalog generation continues to read the full equipment book.
+  'converted/fallout-player-equipment.json': {
+    readers: ['inventory-profiles.js', 'starting-equipment.js'],
+    include: record => /^fallout\.table\.(approved-campaign-longarms|5-(1|2|5|6|17|18|19))$/.test(record.id),
   },
   'core-pilot.json': {
     readers: ['character-creation.js', 'setting-options.js'],

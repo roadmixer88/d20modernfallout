@@ -5,6 +5,7 @@ import { isShield } from '../../../packages/rules/shield.js'
 import { restoreLoad } from '../../../packages/rules/apocalypse-load.js'
 import { normalizeLot, lotName } from '../../../packages/rules/future-ammo.js'
 import { grenadeProfile } from '../../../packages/compendium/future-grenades.js'
+import { normalizePl7 } from '../../../packages/compendium/pl7-firearms.js'
 import { gravityProfile } from '../../../packages/compendium/gravity-weapons.js'
 import { carriedItems, unitWeight, itemWeight, incompleteLoad } from '../../../packages/rules/carrying.js'
 export { unitWeight }
@@ -17,6 +18,15 @@ function wholeNumber(value) {
 }
 
 export function prepareInventoryRow(fields, existing) {
+  const input = existing ?? fields
+  if (input.pl7Weapon || input.pl7Supply) {
+    const result = normalizePl7(fields, existing)
+    if (result.row) {
+      if ((fields.carryStatus ?? existing?.carryStatus) === 'stored') result.row.carryStatus = 'stored'
+      else delete result.row.carryStatus
+    }
+    return result
+  }
   const result = prepareItem(fields, existing)
   const { row } = result
   if (!row) return result
@@ -273,17 +283,30 @@ export function combineDoses(rows) {
 export function restoreInventory(saved, fallback) {
   const rows = Array.isArray(saved) ? saved : fallback
   const ids = new Set()
+  const duplicates = new Set()
   const restored = rows.flatMap((entry, index) => {
     if (!entry || typeof entry !== 'object') return []
     const { row } = prepareInventoryRow(entry)
     if (!row) return []
     // Legacy records may specify capacity without ever recording a load (CORE-65).
-    if (entry.loaded == null && !row.apocalypse) delete row.loaded
+    if (entry.loaded == null && !row.apocalypse && !row.pl7Weapon) delete row.loaded
     let id = typeof entry.id === 'string' && entry.id.trim() ? entry.id : `legacy-${index}`
+    if (ids.has(id)) duplicates.add(id)
     while (ids.has(id)) id += '-copy'
     ids.add(id)
     return [{ ...row, id, ...(typeof entry.equipment === 'string' && { equipment: entry.equipment }) }]
   })
+  // A loaded pack or shard lot has exactly one owner and no loose remainder.
+  // Keep the serialized reserve and firearm, but never manufacture a second load.
+  const loaded = restored.filter(row => row.pl7Weapon && row.loaded > 0)
+  for (const weapon of loaded) {
+    const source = restored.find(row => row.id === weapon.pl7SourceId)
+    if (!source?.pl7Supply || source.pl7Supply.model !== weapon.ammunition || source.quantity !== 0 ||
+        duplicates.has(source.id) || loaded.some(other => other !== weapon && other.pl7SourceId === source.id)) {
+      weapon.loaded = 0
+    }
+  }
+  for (const weapon of loaded) if (!weapon.loaded) delete weapon.pl7SourceId
   return combineDoses(restored) ?? restored
 }
 

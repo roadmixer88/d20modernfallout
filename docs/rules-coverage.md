@@ -12,16 +12,16 @@ See the [review backlog](rules-backlog.md), [campaign decisions](rules-adjudicat
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | [campaign](/compendium/guide-campaign.html) · Campaign selection and permissions | 182 | 39 | 0 | 75 | 68 | 0 | 0 | 2 |
 | [characters](/compendium/guide-characters.html) · Create, save and reload | 568 | 414 | 46 | 46 | 62 | 0 | 0 | 9 |
-| [advancement](/compendium/guide-advancement.html) · Progression and level review | 152 | 88 | 0 | 64 | 0 | 0 | 0 | 4 |
+| [advancement](/compendium/guide-advancement.html) · Progression and level review | 152 | 88 | 0 | 64 | 0 | 0 | 0 | 7 |
 | [classes](/compendium/guide-classes.html) · Class entry, awards and activations | 2019 | 1220 | 64 | 22 | 713 | 0 | 0 | 22 |
 | [skills](/compendium/guide-skills.html) · Skill list, quick skills and checks | 775 | 563 | 50 | 162 | 0 | 0 | 0 | 3 |
 | [feats](/compendium/guide-feats.html) · Creation, advancement and feat effects | 564 | 437 | 60 | 21 | 46 | 0 | 0 | 38 |
-| [combat](/compendium/guide-combat.html) · Combat, Overview and round tracking | 332 | 187 | 65 | 80 | 0 | 0 | 0 | 15 |
-| [weapons](/compendium/guide-weapons.html) · Gear, attacks and full attacks | 877 | 443 | 265 | 144 | 25 | 0 | 0 | 28 |
+| [combat](/compendium/guide-combat.html) · Combat, Overview and round tracking | 332 | 186 | 65 | 80 | 1 | 0 | 0 | 15 |
+| [weapons](/compendium/guide-weapons.html) · Gear, attacks and full attacks | 877 | 478 | 252 | 120 | 27 | 0 | 0 | 36 |
 | [equipment](/compendium/guide-equipment.html) · Catalog, inventory and use | 1112 | 73 | 664 | 375 | 0 | 0 | 0 | 1 |
 | [armor](/compendium/guide-armor.html) · Gear, Defense, hazard saves and damage | 219 | 53 | 66 | 66 | 34 | 0 | 0 | 12 |
 | [trade](/compendium/guide-trade.html) · Barter, Wealth and negotiation | 228 | 22 | 159 | 47 | 0 | 0 | 0 | 0 |
-| [health](/compendium/guide-health.html) · Exposure, conditions, treatment and recovery | 385 | 243 | 51 | 90 | 1 | 0 | 0 | 18 |
+| [health](/compendium/guide-health.html) · Exposure, conditions, treatment and recovery | 385 | 243 | 51 | 90 | 1 | 0 | 0 | 20 |
 | [mutations](/compendium/guide-mutations.html) · Eligibility, purchases, exchanges and effects | 440 | 255 | 153 | 21 | 11 | 0 | 0 | 6 |
 | [vehicles](/compendium/guide-vehicles.html) · Onboard actions and chases | 651 | 31 | 526 | 94 | 0 | 0 | 0 | 2 |
 | [machines](/compendium/guide-machines.html) · Implants, robots and mecha | 1223 | 0 | 703 | 346 | 174 | 0 | 0 | 0 |
@@ -34,22 +34,47 @@ The review started with 566 unclassified passages at `0e5875b`. Four outdated no
 
 | Guide | Reviewed | partial | manual | GM | reference only | unimplemented | unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|
+| advancement | 24 | 24 | 0 | 0 | 0 | 0 | 0 |
 | armor | 27 | 16 | 0 | 1 | 10 | 0 | 0 |
 | campaign | 37 | 6 | 0 | 6 | 25 | 0 | 0 |
 | characters | 24 | 20 | 0 | 1 | 3 | 0 | 0 |
 | classes | 306 | 27 | 0 | 4 | 275 | 0 | 0 |
-| combat | 5 | 5 | 0 | 0 | 0 | 0 | 0 |
+| combat | 13 | 12 | 0 | 0 | 1 | 0 | 0 |
 | feats | 97 | 51 | 0 | 0 | 46 | 0 | 0 |
-| health | 9 | 8 | 0 | 0 | 1 | 0 | 0 |
-| weapons | 79 | 31 | 13 | 10 | 25 | 0 | 0 |
-| Total | 584 | 164 | 13 | 22 | 385 | 0 | 0 |
+| health | 15 | 14 | 0 | 0 | 1 | 0 | 0 |
+| weapons | 98 | 66 | 0 | 5 | 27 | 0 | 0 |
+| Total | 641 | 236 | 0 | 17 | 388 | 0 | 0 |
 
 ## Evidence for partially automated passages
 
-Each of these 164 passages names the scenarios that must pass in a fresh verification run. Match the IDs below to the [scenario table](#named-regression-scenarios). The CSV reports their result in **Scenario evidence** and keeps **Status** partial so manual steps and external decisions stay visible.
+Each of these 236 passages names the scenarios that must pass in a fresh verification run. Match the IDs below to the [scenario table](#named-regression-scenarios). The CSV reports their result in **Scenario evidence** and keeps **Status** partial so manual steps and external decisions stay visible.
 
 | Passage | Supported workflow and limits | Required scenarios |
 |---|---|---|
+| [advancement#check-xp-and-level-benefits/1](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Confirm the award and complete advancement before another level (Core p. 40). | xp-cap xp-apply |
+| [advancement#check-xp-and-level-benefits/2](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
+| [advancement#check-xp-and-level-benefits/3](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
+| [advancement#check-xp-and-level-benefits/4](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
+| [advancement#check-xp-and-level-benefits/5](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
+| [advancement#check-xp-and-level-benefits/6](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
+| [advancement#check-xp-and-level-benefits/7](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
+| [advancement#check-xp-and-level-benefits/8](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
+| [advancement#check-xp-and-level-benefits/9](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
+| [advancement#check-xp-and-level-benefits/10](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
+| [advancement#check-xp-and-level-benefits/11](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
+| [advancement#check-xp-and-level-benefits/12](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
+| [advancement#check-xp-and-level-benefits/13](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
+| [advancement#check-xp-and-level-benefits/14](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
+| [advancement#check-xp-and-level-benefits/15](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
+| [advancement#check-xp-and-level-benefits/16](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
+| [advancement#check-xp-and-level-benefits/17](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
+| [advancement#check-xp-and-level-benefits/18](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
+| [advancement#check-xp-and-level-benefits/19](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
+| [advancement#check-xp-and-level-benefits/20](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
+| [advancement#check-xp-and-level-benefits/21](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
+| [advancement#check-xp-and-level-benefits/22](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
+| [advancement#check-xp-and-level-benefits/23](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
+| [advancement#check-xp-and-level-benefits/24](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
 | [armor#armor-and-protective-equipment/1](/compendium/guide-armor.html#armor-and-protective-equipment) | Plan pieces, quality, penalties and caps. Record completed suits and apply effects manually (Fallout pp. 75–77, FALLOUT-16, FALLOUT-57) | scratch-armor |
 | [armor#armor-and-protective-equipment/2](/compendium/guide-armor.html#armor-and-protective-equipment) | Check PL 4, 5 and 6 suit profiles in Gear. Local supply, faction access and manufacturing remain GM decisions (Fallout pp. 74–75, campaign availability) | armor-supply prototype-armor |
 | [armor#armor-and-protective-equipment/3](/compendium/guide-armor.html#armor-and-protective-equipment) | Check PL 4, 5 and 6 suit profiles in Gear. Local supply, faction access and manufacturing remain GM decisions (Fallout pp. 74–75, campaign availability) | armor-supply prototype-armor |
@@ -120,6 +145,13 @@ Each of these 164 passages names the scenarios that must pass in a fresh verific
 | [classes#explorer-skill-mastery/1](/compendium/guide-classes.html#explorer-skill-mastery) | Past pp. 35–36. Check selection count, distinct class skills and taking 10 under stress after reload. | explorer-mastery explorer-stress |
 | [classes#explorer-sidekick/1](/compendium/guide-classes.html#explorer-sidekick) | Past pp. 35–36, PAST-02. Grant Sidekick at ten. Check leader score, level cap and replacement timing. The GM runs the follower. | explorer-sidekick |
 | [combat#attacks-defense-and-firing-modes/1](/compendium/guide-combat.html#attacks-defense-and-firing-modes) | Choose a target, distance and firing mode. Check range, tracked ammunition and suppression cost. Players confirm target outcomes. | fire-modes firearm-range |
+| [combat#burst-fire-autofire-and-suppression/1](/compendium/guide-combat.html#burst-fire-autofire-and-suppression) | Spend loaded rounds once. Track unknown loads and confirm targets (CORE-65). | fire-modes pl7-firearms seeker-shot |
+| [combat#burst-fire-autofire-and-suppression/2](/compendium/guide-combat.html#burst-fire-autofire-and-suppression) | Confirm firing mode, burst setting and affected targets. Resolve individual saves (Core pp. 80–82, 149–150). | fire-modes pl7-firearms |
+| [combat#burst-fire-autofire-and-suppression/3](/compendium/guide-combat.html#burst-fire-autofire-and-suppression) | Confirm firing mode, burst setting and affected targets. Resolve individual saves (Core pp. 80–82, 149–150). | fire-modes pl7-firearms |
+| [combat#burst-fire-autofire-and-suppression/4](/compendium/guide-combat.html#burst-fire-autofire-and-suppression) | Confirm distance, exemptions and target saves. OICW uses two rounds (Fallout pp. 46–47, FUTURE-35). | fire-modes future-suppression |
+| [combat#burst-fire-autofire-and-suppression/5](/compendium/guide-combat.html#burst-fire-autofire-and-suppression) | Confirm distance, exemptions and target saves. OICW uses two rounds (Fallout pp. 46–47, FUTURE-35). | fire-modes future-suppression |
+| [combat#burst-fire-autofire-and-suppression/6](/compendium/guide-combat.html#burst-fire-autofire-and-suppression) | Confirm distance, exemptions and target saves. OICW uses two rounds (Fallout pp. 46–47, FUTURE-35). | fire-modes future-suppression |
+| [combat#burst-fire-autofire-and-suppression/7](/compendium/guide-combat.html#burst-fire-autofire-and-suppression) | Check magazine preparation, action costs and weapon exceptions manually (Core pp. 87, 96–98, 136). | pl7-firearms reload-disabled future-loads historical-reload |
 | [combat#knockout-blow/1](/compendium/guide-combat.html#knockout-blow) | Core pp. 108, 142, 148, CORE-26. Combat checks size-adjusted Defense, conversion and automatic critical damage. Confirm eligibility, reach and action cost. Resolve provocation and the target’s save separately. | knockout-blow knockout-conversion |
 | [combat#helping-allies-and-attacking-an-area/1](/compendium/guide-combat.html#helping-allies-and-attacking-an-area) | Core pp. 29, 149 and Future p. 14. Combat checks melee aid against Defense 10 and calculates the selected bonus. Confirm position and apply the benefit once against the named opponent on the ally’s next turn. | melee-aid aid-oath |
 | [combat#helping-allies-and-attacking-an-area/2](/compendium/guide-combat.html#helping-allies-and-attacking-an-area) | Core p. 149 and CORE-65. Apply firing mode and ammunition rules to area attacks. Resolve individual saves and untracked loads at the table. | fire-modes |
@@ -175,10 +207,16 @@ Each of these 164 passages names the scenarios that must pass in a fresh verific
 | [feats#historical-feat-availability-and-surgery/1](/compendium/guide-feats.html#historical-feat-availability-and-surgery) | Past pp. 17–20 and CORE-62. Apply both missing Surgery penalties. Historical technology restrictions depend on the selected era. | surgery |
 | [feats#sidekick/1](/compendium/guide-feats.html#sidekick) | Past pp. 20, 36. Check the leader score, follower level cap and replacement timing. The GM runs the follower. | explorer-sidekick |
 | [feats#quick-reload-with-historical-weapons/1](/compendium/guide-feats.html#quick-reload-with-historical-weapons) | Past p. 19. Gear and Combat show reload timing for recognized historical weapons. Spend actions and update ammunition manually. | historical-reload |
+| [health#field-treatment-and-healing/1](/compendium/guide-health.html#field-treatment-and-healing) | Confirm kit, checks, elapsed time and patient limits. Apply the preview once (Core pp. 75–76, 143). | field-treatment CORE-60 CORE-63 |
+| [health#field-treatment-and-healing/2](/compendium/guide-health.html#field-treatment-and-healing) | Confirm kit, checks, elapsed time and patient limits. Apply the preview once (Core pp. 75–76, 143). | field-treatment CORE-60 CORE-63 |
+| [health#field-treatment-and-healing/3](/compendium/guide-health.html#field-treatment-and-healing) | Preview capped ordinary healing. Handle special bonuses, temporary ability damage and recording separately (Core p. 143). | rest-preview field-treatment |
+| [health#field-treatment-and-healing/4](/compendium/guide-health.html#field-treatment-and-healing) | Preview capped ordinary healing. Handle special bonuses, temporary ability damage and recording separately (Core p. 143). | rest-preview field-treatment |
+| [health#field-treatment-and-healing/5](/compendium/guide-health.html#field-treatment-and-healing) | Confirm kit, checks, elapsed time and patient limits. Apply the preview once (Core pp. 75–76, 143). | field-treatment CORE-60 CORE-63 |
+| [health#field-treatment-and-healing/6](/compendium/guide-health.html#field-treatment-and-healing) | Preview capped ordinary healing. Handle special bonuses, temporary ability damage and recording separately (Core p. 143). | rest-preview field-treatment |
 | [health#disabled-at-0-hit-points/1](/compendium/guide-health.html#disabled-at-0-hit-points) | Identify strenuous actions and finish a pending attack once (Core pp. 142–143). | 490a-H5 reload-disabled CORE-63 |
 | [health#dying-and-dead/1](/compendium/guide-health.html#dying-and-dead) | Advance checks manually. Remain Conscious does not waive stabilization (Core pp. 26, 142–143). | CORE-60 CORE-63 unable-to-act fatal-stabilization death |
 | [health#injury-recovery-and-persistent-character-effects/1](/compendium/guide-health.html#injury-recovery-and-persistent-character-effects) | Check damage, HP pools and recovery separately. Confirm in-game timing (Core pp. 142–143). | 490a-H5 CORE-60 CORE-63 damage-pools healing |
-| [health#injury-recovery-and-persistent-character-effects/2](/compendium/guide-health.html#injury-recovery-and-persistent-character-effects) | Check natural healing eligibility and capped doses. Calculate rest HP manually and track care limits (CORE-22). | CORE-60 healing |
+| [health#injury-recovery-and-persistent-character-effects/2](/compendium/guide-health.html#injury-recovery-and-persistent-character-effects) | Check natural healing eligibility and capped doses. Preview ordinary rest and track care limits separately (CORE-22). | CORE-60 healing rest-preview field-treatment |
 | [health#injury-recovery-and-persistent-character-effects/3](/compendium/guide-health.html#injury-recovery-and-persistent-character-effects) | Exposure examples and damage tracking only. Confirm overlaps, incubation and progression separately (Future pp. 81–82). | debris-exposure exposure soaker FALLOUT-46 damage-pools |
 | [health#injury-recovery-and-persistent-character-effects/4](/compendium/guide-health.html#injury-recovery-and-persistent-character-effects) | Track individual doses, withdrawal and recovery. Confirm elapsed days and treatment (DRUGS-02). | daily-recovery withdrawal-relief FALLOUT-45 psycho |
 | [health#injury-recovery-and-persistent-character-effects/5](/compendium/guide-health.html#injury-recovery-and-persistent-character-effects) | Specific drain conversion and dose effects only. Track disease, poison and save schedules separately. | ultra-drain psycho |
@@ -193,8 +231,18 @@ Each of these 164 passages names the scenarios that must pass in a fresh verific
 | [weapons#table-2-12--ammunition/1](/compendium/guide-weapons.html#table-2-12--ammunition) | Record loose ammunition from TU lots. Confirm local trade and individual weights (Apocalypse p. 26) | apocalypse-table cartridge-costs apocalypse-fire |
 | [weapons#table-2-12--ammunition/2](/compendium/guide-weapons.html#table-2-12--ammunition) | Record loose ammunition from TU lots. Confirm local trade and individual weights (Apocalypse p. 26) | apocalypse-table apocalypse-fire |
 | [weapons#table-2-12--ammunition/3](/compendium/guide-weapons.html#table-2-12--ammunition) | Record loose ammunition from TU lots. Confirm local trade and individual weights (Apocalypse p. 26) | apocalypse-table apocalypse-fire |
+| [weapons#table-3-7--progress-level-6-ammunition-types/2](/compendium/guide-weapons.html#table-3-7--progress-level-6-ammunition-types) | Confirm source and track the weight of standard packs and shards separately (Future pp. 69, 73) | pl7-firearms |
+| [weapons#table-3-7--progress-level-6-ammunition-types/3](/compendium/guide-weapons.html#table-3-7--progress-level-6-ammunition-types) | Confirm source and track the weight of standard packs and shards separately (Future pp. 69, 73) | pl7-firearms |
+| [weapons#table-3-11-progress-level-7-ranged-weapons/1](/compendium/guide-weapons.html#table-3-11-progress-level-7-ranged-weapons) | Record named prototypes. Standard attacks only (Future pp. 73–74, FUTURE-102). | gravity-prototypes |
+| [weapons#table-3-11-progress-level-7-ranged-weapons/2](/compendium/guide-weapons.html#table-3-11-progress-level-7-ranged-weapons) | Record named prototypes. Standard attacks only (Future pp. 73–74, FUTURE-102). | gravity-prototypes |
+| [weapons#table-3-11-progress-level-7-ranged-weapons/3](/compendium/guide-weapons.html#table-3-11-progress-level-7-ranged-weapons) | Record the approved issue, reserve and transfers separately. Correct the pistol license under FUTURE-37. | pl7-firearms |
+| [weapons#table-3-11-progress-level-7-ranged-weapons/4](/compendium/guide-weapons.html#table-3-11-progress-level-7-ranged-weapons) | Record the approved issue, reserve and transfers separately. Correct the pistol license under FUTURE-37. | pl7-firearms |
+| [weapons#table-3-11-progress-level-7-ranged-weapons/5](/compendium/guide-weapons.html#table-3-11-progress-level-7-ranged-weapons) | Record the approved issue, reserve and transfers separately. Correct the pistol license under FUTURE-37. | pl7-firearms |
+| [weapons#table-3-11-progress-level-7-ranged-weapons/6](/compendium/guide-weapons.html#table-3-11-progress-level-7-ranged-weapons) | Check Personal Firearms Proficiency independently of access (Future p. 73). | gravity-prototypes pl7-firearms |
+| [weapons#table-3-11-progress-level-7-ranged-weapons/7](/compendium/guide-weapons.html#table-3-11-progress-level-7-ranged-weapons) | Record the approved issue, reserve and transfers separately. Correct the pistol license under FUTURE-37. | pl7-firearms |
 | [weapons#table-3-13-progress-level-7-ammunition-types/1](/compendium/guide-weapons.html#table-3-13-progress-level-7-ammunition-types) | Record named 20-round lots after GM approval. Confirm access, caliber, trade and action timing (Future p. 73) | future-lots future-loads |
 | [weapons#table-3-13-progress-level-7-ammunition-types/2](/compendium/guide-weapons.html#table-3-13-progress-level-7-ammunition-types) | Record named 20-round lots after GM approval. Confirm access, caliber, trade and action timing (Future p. 73) | future-lots future-loads |
+| [weapons#table-3-13-progress-level-7-ammunition-types/3](/compendium/guide-weapons.html#table-3-13-progress-level-7-ammunition-types) | Confirm source and track the weight of standard packs and shards separately (Future pp. 69, 73) | pl7-firearms |
 | [weapons#table-3-13-progress-level-7-ammunition-types/4](/compendium/guide-weapons.html#table-3-13-progress-level-7-ammunition-types) | Record named 20-round lots after GM approval. Confirm access, caliber, trade and action timing (Future p. 73) | future-lots future-loads |
 | [weapons#table-3-14-progress-level-7-explosives-and-splash-weapons/1](/compendium/guide-weapons.html#table-3-14-progress-level-7-explosives-and-splash-weapons) | Issue a named prototype after GM approval. Confirm landing, targets and saves (Future pp. 73–74). | cloud-rounds throw-range throw-action |
 | [weapons#table-3-14-progress-level-7-explosives-and-splash-weapons/2](/compendium/guide-weapons.html#table-3-14-progress-level-7-explosives-and-splash-weapons) | Issue a named prototype after GM approval. Confirm landing, targets and saves (Future pp. 73–74). | gravitic-burst throw-range throw-action |
@@ -210,10 +258,35 @@ Each of these 164 passages names the scenarios that must pass in a fresh verific
 | [weapons#gravitic-grenade/1](/compendium/guide-weapons.html#gravitic-grenade) | Confirm landing, affected creatures and saves for shared burst damage (Future pp. 73–74) | gravitic-burst throw-range throw-action |
 | [weapons#stun-grenade/1](/compendium/guide-weapons.html#stun-grenade) | Confirm immunity and sequential saves per target. Track stun separately (Future pp. 73–74, FUTURE-36) | stun-targets throw-range throw-action |
 | [weapons#stun-grenade/2](/compendium/guide-weapons.html#stun-grenade) | Confirm immunity and sequential saves per target. Track stun separately (Future pp. 73–74, FUTURE-36) | stun-targets throw-range throw-action |
+| [weapons#plasma-pistol/1](/compendium/guide-weapons.html#plasma-pistol) | Named PL 7 issue only. Use standard packs and Licensed (+1) at DC 17 (Future pp. 73–74, FUTURE-37) | pl7-firearms |
+| [weapons#plasma-pistol/2](/compendium/guide-weapons.html#plasma-pistol) | Named PL 7 issue only. Use standard packs and Licensed (+1) at DC 17 (Future pp. 73–74, FUTURE-37) | pl7-firearms |
+| [weapons#plasma-rifle/1](/compendium/guide-weapons.html#plasma-rifle) | Use standard packs. Confirm automatic fire targets at the table (Future pp. 73–74) | pl7-firearms |
+| [weapons#rail-gun/1](/compendium/guide-weapons.html#rail-gun) | Issue separate 20-shard lots. Confirm magazine preparation (Future pp. 73–74) | pl7-firearms |
+| [weapons#rail-gun-shards/1](/compendium/guide-weapons.html#rail-gun-shards) | Issue separate 20-shard lots. Confirm magazine preparation (Future pp. 73–74) | pl7-firearms |
 | [weapons#sound-suppressor-weapon/1](/compendium/guide-weapons.html#sound-suppressor-weapon) | Confirm PL 7 ranged eligibility, settle trade and apply firing Listen DC only (Future p. 74, FUTURE-40) | weapon-suppressor |
 | [weapons#sound-suppressor-weapon/2](/compendium/guide-weapons.html#sound-suppressor-weapon) | Confirm PL 7 ranged eligibility, settle trade and apply firing Listen DC only (Future p. 74, FUTURE-40) | weapon-suppressor |
 | [weapons#gauss-rifle/1](/compendium/guide-weapons.html#gauss-rifle) | Confirm a hit and enter the target save. Apply double robot damage independently of shutdown (Future Tech pp. 19–20, FUTURE-28). | prototype-resolution prototype-weapons |
+| [weapons#grav-glob-gun/1](/compendium/guide-weapons.html#grav-glob-gun) | Enter elapsed rounds and critical save. Track encumbrance and removal separately (Future Tech pp. 19–20) | grav-glob |
 | [weapons#plasma-grenade/1](/compendium/guide-weapons.html#plasma-grenade) | Confirm the landing and target saves. Use a shared five-foot burst roll and spend the grenade (Future Tech pp. 20–21, FUTURE-27). | prototype-resolution prototype-spend prototype-weapons |
+| [weapons#light-antitank-pistol/1](/compendium/guide-weapons.html#light-antitank-pistol) | Confirm extension and hit. Apply burst and discard separately (Future Tech p. 20) | antitank |
+| [weapons#table-1-7--progress-level-7-ranged-weapons/3](/compendium/guide-weapons.html#table-1-7--progress-level-7-ranged-weapons) | Check launcher proficiency, extension, hit and damage. Discard manually (Future Tech p. 20). | antitank |
+| [weapons#table-1-7--progress-level-7-ranged-weapons/4](/compendium/guide-weapons.html#table-1-7--progress-level-7-ranged-weapons) | Check magazine and attack estimates. Track actual attacks and expenditure separately (Future Tech pp. 20–21). | needle-fire |
+| [weapons#table-1-7--progress-level-7-ranged-weapons/5](/compendium/guide-weapons.html#table-1-7--progress-level-7-ranged-weapons) | Check magazine and attack estimates. Track actual attacks and expenditure separately (Future Tech pp. 20–21). | needle-fire |
+| [weapons#table-1-7--progress-level-7-ranged-weapons/8](/compendium/guide-weapons.html#table-1-7--progress-level-7-ranged-weapons) | Check launcher proficiency, extension, hit and damage. Discard manually (Future Tech p. 20). | antitank |
+| [weapons#table-1-8--progress-level-7-melee-weapons/1](/compendium/guide-weapons.html#table-1-8--progress-level-7-melee-weapons) | One gauntlet at a time. Apply bonus only to a qualifying unarmed hit (Future Tech pp. 21–22). | power-cestus |
+| [weapons#table-1-9--progress-level-7-ammunition-types/1](/compendium/guide-weapons.html#table-1-9--progress-level-7-ammunition-types) | Confirm material and hit. Track expenditure and apply delayed rolls separately (Future Tech pp. 20–21) | nano-delay |
+| [weapons#table-1-9--progress-level-7-ammunition-types/2](/compendium/guide-weapons.html#table-1-9--progress-level-7-ammunition-types) | Confirm material and hit. Track expenditure and apply delayed rolls separately (Future Tech pp. 20–21) | nano-delay |
+| [weapons#nanoround/1](/compendium/guide-weapons.html#nanoround) | Confirm material and hit. Track expenditure and apply delayed rolls separately (Future Tech pp. 20–21) | nano-delay |
+| [weapons#nanoround-programming-settings/1](/compendium/guide-weapons.html#nanoround-programming-settings) | Display the programmed damage and roll duration. GM resolves paired values and targets (Future Tech p. 21). | nano-delay |
+| [weapons#nanoround-programming-settings/2](/compendium/guide-weapons.html#nanoround-programming-settings) | Display the programmed damage and roll duration. GM resolves paired values and targets (Future Tech p. 21). | nano-delay |
+| [weapons#nanoround-programming-settings/3](/compendium/guide-weapons.html#nanoround-programming-settings) | Display the programmed damage and roll duration. GM resolves paired values and targets (Future Tech p. 21). | nano-delay |
+| [weapons#nanoround-programming-settings/4](/compendium/guide-weapons.html#nanoround-programming-settings) | Display the programmed damage and roll duration. GM resolves paired values and targets (Future Tech p. 21). | nano-delay |
+| [weapons#nanoround-programming-settings/5](/compendium/guide-weapons.html#nanoround-programming-settings) | Display the programmed damage and roll duration. GM resolves paired values and targets (Future Tech p. 21). | nano-delay |
+| [weapons#needle-pistol/1](/compendium/guide-weapons.html#needle-pistol) | Estimate a burst or area attack. GM confirms rifle area. Record expenditure separately (Future Tech p. 21) | needle-fire |
+| [weapons#needle-rifle/1](/compendium/guide-weapons.html#needle-rifle) | Estimate a burst or area attack. GM confirms rifle area. Record expenditure separately (Future Tech p. 21) | needle-fire |
+| [weapons#power-cestus/1](/compendium/guide-weapons.html#power-cestus) | Confirm a qualifying hit and record each gauntlet separately (Future Tech p. 22) | power-cestus |
+| [weapons#render-rifle/1](/compendium/guide-weapons.html#render-rifle) | Enter target save. Resolve slashing damage and apply ability damage separately (Future Tech p. 22) | render-hit |
+| [weapons#zero-point-energy-battery--weapon-gadget/1](/compendium/guide-weapons.html#zero-point-energy-battery--weapon-gadget) | Check pack compatibility and record calculated changes manually (Future Tech p. 22) | zero-point |
 
 ## Named regression scenarios
 
@@ -221,6 +294,19 @@ The 490a cases address the audit of commit `490a0a5`. Each row identifies the pa
 
 | Case | Subject and path | Source | Implementation | Regression |
 |---|---|---|---|---|
+| xp-cap | XP award limit · Cap 5,000 plus 6,000 XP to 9,999 | Core 40 | [advancement.js](../packages/rules/advancement.js) | [advancement.test.js](../apps/web/src/advancement.test.js) |
+| xp-benefits | Level benefits · Check all 20 rows, Super Mutant and Deathclaw adjustments | Core 19, 40–42, Fallout 6, 9 | [advancement.js](../packages/rules/advancement.js) | [advancement.test.js](../apps/web/src/advancement.test.js) |
+| xp-apply | Level application · Stage and apply one capped level and reload | Core 19, 40–42 | [level-up.js](../packages/rules/level-up.js) | [progression.test.jsx](../apps/web/src/views/progression.test.jsx) |
+| pl7-firearms | Plasma and rail weapons · Issue, load, attack, restore and return partial reserves | Future 69, 73–74 · FUTURE-37 | [pl7-firearms.js](../packages/rules/pl7-firearms.js) | [pl7-firearms.test.jsx](../apps/web/src/pl7-firearms.test.jsx) |
+| grav-glob | Grav-glob gun · Check weight, critical attachment and removal | Future Tech 19–20 | [tech-weapons.js](../packages/rules/tech-weapons.js) | [tech-weapons.test.jsx](../apps/web/src/tech-weapons.test.jsx) |
+| antitank | Light antitank pistol · Check extension, proficiency, range, hardness and burst | Future Tech 20, Core 83 | [tech-weapons.js](../packages/rules/tech-weapons.js) | [tech-weapons.test.jsx](../apps/web/src/tech-weapons.test.jsx) |
+| power-cestus | Power cestus · Gate lethal bonus damage on feat and hit | Future Tech 22 | [tech-weapons.js](../packages/rules/tech-weapons.js) | [tech-weapons.test.jsx](../apps/web/src/tech-weapons.test.jsx) |
+| render-hit | Render rifle · Separate Reflex and Constitution damage | Future Tech 22 | [tech-weapons.js](../packages/rules/tech-weapons.js) | [tech-weapons.test.jsx](../apps/web/src/tech-weapons.test.jsx) |
+| zero-point | Zero-point battery · Check power pack eligibility, clip and price | Future Tech 22 | [tech-weapons.js](../packages/rules/tech-weapons.js) | [tech-weapons.test.jsx](../apps/web/src/tech-weapons.test.jsx) |
+| nano-delay | Nanorounds · Calculate purchase DC and delayed duration for one material | Future Tech 20–21 · FUTURE-23 | [special-ammunition.js](../packages/rules/special-ammunition.js) | [special-ammunition.test.jsx](../apps/web/src/special-ammunition.test.jsx) |
+| needle-fire | Needle weapons · Check autofire area, jam, Burst Fire and remaining magazine | Future Tech 20–21, Core 80–82, 149–150 | [special-ammunition.js](../packages/rules/special-ammunition.js) | [special-ammunition.test.jsx](../apps/web/src/special-ammunition.test.jsx) |
+| rest-preview | Ordinary rest · Preview capped healing using actual level after eligibility checks | Core 142–143 · CORE-22 CORE-60 CORE-63 | [rest-preview.js](../packages/rules/rest-preview.js) | [rest-preview.test.jsx](../apps/web/src/rest-preview.test.jsx) |
+| field-treatment | Field treatment · Preview medical care after table confirmation | Core 75–76, 142–143 | [field-treatment.js](../packages/rules/field-treatment.js) | [field-treatment.test.jsx](../apps/web/src/field-treatment.test.jsx) |
 | unable-to-act | Incapacitation · Block actions while dead or unconscious | Core 132,142–143 | [injury-recovery.js](../packages/rules/injury-recovery.js) | [total-defense.test.jsx](../apps/web/src/total-defense.test.jsx) |
 | fatal-stabilization | Dying · A failed save at −9 HP ends recovery | Core 142–143 | [injury-recovery.js](../packages/rules/injury-recovery.js) | [injury-recovery.test.jsx](../apps/web/src/injury-recovery.test.jsx) |
 | damage-pools | Damage application · Mitigation, temporary HP and separate radiation damage | Core 142–143, Future 81–82 | [damage.js](../packages/rules/damage.js) | [damage.test.jsx](../apps/web/src/views/damage.test.jsx) |
@@ -277,7 +363,7 @@ The 490a cases address the audit of commit `490a0a5`. Each row identifies the pa
 | hunter-group | Set Ambush · Roll once per creature for a group damage trap | Fallout 41 · FALLOUT-33 | [hunter-traps.js](../packages/rules/hunter-traps.js) | [hunter-traps.test.jsx](../apps/web/src/hunter-traps.test.jsx) |
 | trailblazing | Trailblazing · Gate the class, take 10 or roll Survival and adjust journey time | Past 35 · PAST-01 | [trailblazing.js](../packages/rules/trailblazing.js) | [explorer-workflows.test.jsx](../apps/web/src/explorer-workflows.test.jsx) |
 | mastercraft-grades | Mastercrafter · Preview grade costs and reload all three Craft and purchase DCs | Future 13 · FUTURE-97 | [workshop.js](../packages/rules/workshop.js) | [workshop.test.jsx](../apps/web/src/workshop.test.jsx) |
-| fire-modes | Fire modes · Resolve firing options and area attacks | Core 149 · CORE-65 | [firearms.js](../packages/rules/firearms.js) | [fire-modes.test.jsx](../apps/web/src/fire-modes.test.jsx) |
+| fire-modes | Fire modes · Resolve firing options and area attacks | Core 80–82, 149–150, Fallout 46–47, Future 64 · CORE-65 FUTURE-35 | [firearms.js](../packages/rules/firearms.js) | [fire-modes.test.jsx](../apps/web/src/fire-modes.test.jsx) |
 | firearm-range | Quick Attacks · Range, adjacency and firing modes | Core 96–98,149 | [attack-options.js](../packages/rules/attack-options.js) | [firearm-profiles.test.jsx](../apps/web/src/firearm-profiles.test.jsx) |
 | class-eligibility | Entry checks · Prerequisite coverage across 46 advanced and prestige classes | Core 40–42 and campaign classes | [class-entry.js](../packages/compendium/class-entry.js) | [class-entry.test.js](../apps/web/src/class-entry.test.js) |
 | class-awards | Action points · Compare level 3 and 4 awards and class exceptions | Core 20–35 and campaign classes | [advancement.js](../packages/rules/advancement.js) | [review-classes.test.js](../apps/web/src/review-classes.test.js) |
@@ -409,7 +495,7 @@ Each entry corresponds to the same ID in the campaign decisions. The local repor
 | CORE-19 | manual | Price vehicle repairs by the inclusive damage bands |  |  |
 | CORE-20 | manual | Account for movement and opportunity attacks when standing |  |  |
 | CORE-21 | partial | Apply pair penalties and iterative attack reductions separately | [paired-attacks.js](../packages/rules/paired-attacks.js) | [paired-attacks.test.jsx](../apps/web/src/paired-attacks.test.jsx) |
-| CORE-22 | manual | Track strenuous actions and complete bed rest separately from ordinary movement |  |  |
+| CORE-22 | partial | Track strenuous activity and record capped rest HP after confirming elapsed time | [rest-preview.js](../packages/rules/rest-preview.js) | [rest-preview.test.jsx](../apps/web/src/rest-preview.test.jsx) |
 | CORE-23 | manual | Compare grapple size categories before starting a hold |  |  |
 | CORE-24 | manual | Resolve an eight-foot vehicle gap in the lower DC band |  |  |
 | CORE-25 | partial | Roll Improved Iron Fist and retain the bonus through the round | [core-activations.js](../packages/rules/core-activations.js) | [core-activations.test.js](../apps/web/src/core-activations.test.js) |
@@ -532,7 +618,7 @@ Each entry corresponds to the same ID in the campaign decisions. The local repor
 | FUTURE-20 | partial | Verify odd level Defense. Elapsed time rounding remains manual | [supplement-activations.js](../packages/rules/supplement-activations.js) | [supplement-activations.test.js](../apps/web/src/supplement-activations.test.js) |
 | FUTURE-21 | GM | Choose Fallout Barter or opposed Wealth once per transaction |  |  |
 | FUTURE-22 | reference only | Apply the Ranger escort missile and communication loadout |  |  |
-| FUTURE-23 | manual | Apply the nanoround purchase DC modifier |  |  |
+| FUTURE-23 | partial | Add +4 to base ammunition purchase DC and confirm material | [special-ammunition.js](../packages/rules/special-ammunition.js) | [special-ammunition.test.jsx](../apps/web/src/special-ammunition.test.jsx) |
 | FUTURE-24 | GM | Decide access to the Celebrity package before applying its Wealth floor |  |  |
 | FUTURE-25 | reference only | Resolve Displacement Wand self-use and melee touch attacks |  |  |
 | FUTURE-26 | reference only | Hellgel remains PL 8 despite its corrected license (Future Tech p. 25, FUTURE-26) | [future-tech-player-advanced-gear.json](../rules/converted/future-tech-player-advanced-gear.json) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
@@ -544,9 +630,9 @@ Each entry corresponds to the same ID in the campaign decisions. The local repor
 | FUTURE-32 | reference only | Read explosive columns in radius, save and range order |  |  |
 | FUTURE-33 | manual | Resolve concussion grenade radius and nonlethal damage |  |  |
 | FUTURE-34 | manual | Keep EMP equipment effects separate from the damage save |  |  |
-| FUTURE-35 | manual | Expense two rounds for the OICW burst setting |  |  |
+| FUTURE-35 | partial | Spend two rounds on the OICW setting. Confirm the weapon configuration. | [firearms.js](../packages/rules/firearms.js) | [fire-modes.test.jsx](../apps/web/src/fire-modes.test.jsx) |
 | FUTURE-36 | partial | Confirm immunity and sequential saves per target. Track stun separately (Future pp. 73–74, FUTURE-36) | [future-grenades.js](../packages/rules/future-grenades.js) | [future-grenades.test.jsx](../apps/web/src/future-grenades.test.jsx) |
-| FUTURE-37 | GM | PL 7 plasma pistol approval uses Licensed (+1), DC 17 and standard power packs (Future pp. 73–74, FUTURE-37) | [future-player-gear-pl7-8.json](../rules/converted/future-player-gear-pl7-8.json) | [review-gear.test.js](../apps/web/src/review-gear.test.js) |
+| FUTURE-37 | partial | PL 7 plasma pistol uses Licensed (+1), DC 17 and standard power packs | [pl7-firearms.js](../packages/rules/pl7-firearms.js) | [pl7-firearms.test.jsx](../apps/web/src/pl7-firearms.test.jsx) |
 | FUTURE-38 | partial | Advance once per round. Confirm exposure, organic material and saves at each turn start (Future pp. 73–74, FUTURE-38) | [future-grenades.js](../packages/rules/future-grenades.js) | [future-grenades.test.jsx](../apps/web/src/future-grenades.test.jsx) |
 | FUTURE-39 | partial | Use one highest Hide bonus on approved PL 7 armor | [prototype-armor.js](../packages/rules/prototype-armor.js) | [prototype-armor.test.jsx](../apps/web/src/prototype-armor.test.jsx) |
 | FUTURE-40 | partial | Confirm PL 7 ranged eligibility, settle trade and apply firing Listen DC only (Future p. 74, FUTURE-40) | [sound-suppressor.js](../packages/rules/sound-suppressor.js) | [sound-suppressor.test.jsx](../apps/web/src/sound-suppressor.test.jsx) |

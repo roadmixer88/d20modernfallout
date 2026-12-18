@@ -3,6 +3,7 @@ import { CustomCondition, DeleteCondition } from './custom-condition.jsx'
 import { conditionTargets, otherStats } from './condition-targets.js'
 import { Addiction } from './addiction.jsx'
 import { InjuryRecovery } from './injury-recovery.jsx'
+import { RestPreview } from './rest-preview.jsx'
 import { QuickSkills } from './quick-skills.jsx'
 import { activeTemporaryPools, damageReduction } from '../../../../packages/rules/damage.js'
 import { EditField } from '../components/edit-field.jsx'
@@ -252,6 +253,7 @@ export function Overview({ combatChoices, onCombatChange, situationalAbilities, 
           <OverviewRow stat={['Current HP', character.hp]}>
             <EditField field="hp" label="Current HP" value={character.hp} type="number" required onEdit={onEdit} />
           </OverviewRow>
+          <RestPreview character={character} />
           <InjuryRecovery key={character.id} {...{ character, activeArmor, onRoll, latestRoll, onResolveRoll, onRecovery }} />
           {carrying(character, activeArmor).overloaded && <p role="status">Over capacity. Store or drop gear before attacking.</p>}
           {activeTemporaryPools(character).map(condition =>
