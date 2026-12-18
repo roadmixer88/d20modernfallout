@@ -1,4 +1,5 @@
 import { featCount } from './passives.js'
+import { generalFeats } from '../compendium/feat-options.js'
 import { characterSkills, levelSkillOptions } from '../compendium/skills.js'
 import { getAbilityCheck } from './ability-check.js'
 import { skillCheckEffects } from './class-effects.js'
@@ -13,6 +14,30 @@ const bonuses = (targets, amount, type) => targets.map(target => effect(target, 
 const combatLimit = { period: 'combat', uses: 1 }
 const source = page => 'Fallout d20 Rules.pdf · PDF ' + page
 const slug = name => name.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+// FALLOUT-36, Fallout d20 Rules PDF p. 17. Count from acquisition, so a
+// harvest taken a day late still leaves six days to the next crop.
+const { intervalDays, firstHarvestDelayDays, fruitDice } = generalFeats.find(row => row.name === 'Bonsai').harvest
+const crops = days => days < firstHarvestDelayDays ? 0 : 1 + Math.floor((days - firstHarvestDelayDays) / intervalDays)
+
+function bonsaiTrees(sheet) {
+  const count = featCount(sheet, 'Bonsai')
+  return Array.from({ length: count }, (_, index) => {
+    const id = 'fallout.perk.bonsai' + (index ? '-' + (index + 1) : '')
+    const key = 'growth:' + id
+    const name = count > 1 ? 'Bonsai · Tree ' + (index + 1) : 'Bonsai'
+    return { id, name, key, days: sheet.abilityUses?.[key] ?? 0 }
+  })
+}
+
+export function growBonsai(sheet, uses, days) {
+  const trees = bonsaiTrees(sheet)
+  for (const key of Object.keys(uses)) {
+    if (key.startsWith('week:fallout.perk.bonsai')) delete uses[key] // Retire legacy weekly limits.
+    if (/^(growth|harvest):fallout\.perk\.bonsai/.test(key) && !trees.some(tree => tree.id === key.split(':')[1])) delete uses[key]
+  }
+  for (const tree of trees) uses[tree.key] = tree.days + days
+}
 
 // Fallout d20 Rules PDF pp. 20–21, FALLOUT-26. The player confirms a whole
 // fruit has been eaten. The outcome is not visible until the d12 is rolled.
@@ -68,8 +93,6 @@ export function falloutActivations(character) {
     'roll', [effect('skill.move-silently.check', 2)])
   if (feat('Harmless')) add('Perk', '18', 'Harmless', 'Pick a pocket with Sleight of Hand.',
     'roll', [effect('skill.sleight-of-hand.check', 2)])
-  if (feat('Hide of Scars')) add('Perk', '18', 'Hide of Scars', 'Reduce incoming damage other than fire.',
-    'damage', [effect('stat.damage-reduction', 5)])
   if (feat('Living Anatomy')) add('Perk', '18', 'Living Anatomy', 'Against a living target only.',
     'roll', [effect('damage.roll', 2)])
   if (feat('Loner')) add('Perk', '18', 'Loner', 'While away from allies. End when you rejoin them.',
@@ -84,8 +107,14 @@ export function falloutActivations(character) {
     'roll', bonuses(['ability.STR.check', 'ability.DEX.check'], 2, 'stability'))
   if (feat('Stunt Man')) add('Perk', '20', 'Stunt Man', 'Reduce incoming damage from a fall or explosion.',
     'damage', [effect('stat.damage-reduction', 1)], { effectDice: '1d6' })
-  if (feat('Bonsai')) add('Perk', '17 · FALLOUT-36', 'Bonsai', 'Harvest one tree after seven in-game days.',
-    'instant', [], { outcomeDice: [{ label: 'Fruit harvested', dice: '1d4' }], limit: { period: 'week', uses: feat('Bonsai') } })
+  for (const { id, name, days } of bonsaiTrees(character)) {
+    const remaining = firstHarvestDelayDays + crops(days) * intervalDays - days
+    const next = 'Next harvest in ' + remaining + (remaining === 1 ? ' day.' : ' days.')
+    add('Perk', '17 · FALLOUT-36', name, 'Roll ' + fruitDice + ' once per harvest. Unclaimed harvests accumulate every seven in-game days. ' + next,
+      'instant', [], { id, outcomeDice: [{ label: 'Fruit harvested', dice: fruitDice }], clocks: ['day', 'week'],
+        disabled: days < firstHarvestDelayDays ? 'The first crop is still growing.' : undefined,
+        limit: { period: 'harvest', uses: crops(days) } })
+  }
   if (feat('Way of the Fruit')) add('Perk', '20–21 · FALLOUT-26', 'Way of the Fruit',
     'Use after eating a whole fruit. Roll 1d12 for the outcome. End a timed effect when its stated duration elapses.',
     'instant', [], { fruit: true, disabled: maximumHp(character) == null || !Number.isSafeInteger(character.hp)
@@ -180,7 +209,7 @@ export function falloutActivations(character) {
       add(owner, page, name + ' · ' + mode + (all ? ' · All' : ''), description + ' Grant +' + n + ' to ' + (attack ? 'attacks.' : 'Defense.'),
         'round', [effect(attack ? 'attack.roll' : 'defense.total', n, attack ? 'competence' : 'dodge')],
         { group: 'fallout.' + slug(owner) + '.tactics', rounds: Math.floor(n / 2),
-          recipient: all ? 'either' : 'ally', includeSelf: all, maxTargets: all ? 99 : 1 })
+          recipient: all ? 'either' : 'ally', includeSelf: all, fullRound: all, maxTargets: all ? 99 : 1 })
     }
   }
 
@@ -240,10 +269,10 @@ export function falloutActivations(character) {
   if (shaman >= 2) add('Shaman', '38–39', 'Herbal Expert', 'Gain +2 on the next herbal Craft (pharmaceutical) or Treat Injury check.',
     'roll', bonuses(['craft-pharmaceutical', 'treat-injury'].map(skillTarget), 2, 'circumstance'))
   if (shaman >= 4) add('Shaman', '38–39', 'Inspire', 'Full-round action. Grant +2 morale to skill checks and saving throws.',
-    'round', bonuses(['skill.check', 'save.all'], 2, 'morale'), { recipient: 'either', maxTargets: shaman >= 7 ? 2 : 1, rounds: Math.floor(shaman / 2) })
+    'round', bonuses(['skill.check', 'save.all'], 2, 'morale'), { fullRound: true, recipient: 'either', maxTargets: shaman >= 7 ? 2 : 1, rounds: Math.floor(shaman / 2) })
   if (shaman >= 5) add('Shaman', '39 · FALLOUT-32', 'Herbal Master',
     'After a successful Treat Injury check to restore HP, spend one Healing Powder for 1d8 extra healing. Once per patient per 24 hours.',
-    'instant', [], { recipient: 'either', requiresItem: 'Healing Powder', patientLimit: true, healDice: '1d8' })
+    'instant', [], { recipient: 'either', requiresItem: 'Healing Powder', chemical: true, patientLimit: true, healDice: '1d8' })
   if (shaman >= 8) {
     const heal = ranks('Knowledge (theology and philosophy)')
     add('Shaman', '38–39', 'Spirit Healing', 'Restore HP equal to your Knowledge (theology and philosophy) ranks.',
@@ -260,10 +289,10 @@ export function falloutActivations(character) {
     if (n < minimum) continue
     const amount = owner === 'Hunter/Warrior' && n >= 7 ? 4 : 2
     add(owner, page, 'Hunting Call', 'Full-round action. Gain +' + amount + ' on one hunting Survival check outside combat.',
-      'roll', [effect(skillTarget('survival'), amount, 'circumstance')])
+      'roll', [effect(skillTarget('survival'), amount, 'circumstance')], { fullRound: true })
     add(owner, page, owner === 'Hunter/Warrior' ? 'War Cry' : 'Growl',
       'Full-round action. Gain +' + amount + ' on saves and damage rolls for half your class level in rounds.',
-      'round', bonuses(['save.all', 'damage.roll'], amount), { rounds: Math.floor(n / 2), limit: combatLimit })
+      'round', bonuses(['save.all', 'damage.roll'], amount), { fullRound: true, rounds: Math.floor(n / 2), limit: combatLimit })
   }
 
   const den = level('Den Mother')

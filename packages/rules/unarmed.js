@@ -2,20 +2,51 @@ import { classRollEffects } from './class-effects.js'
 import { conditionEffects } from './conditions.js'
 import { featCount, hasMutation } from './passives.js'
 import { checkModifier } from './dice.js'
+import { getAbilityCheck } from './ability-check.js'
 
-// D20 Future PDF pp. 206, 209. Each attack can repeat on a full attack.
+// D20 Future PDF pp. 204–210. Each attack can repeat on a full attack.
 const naturalMutations = [
   ['Fangs', 'Bite', 'Piercing', 206],
   ['Tail', 'Slam', 'Bludgeoning', 209],
   ['Tentacle', 'Slam', 'Bludgeoning', 209],
+  ['Claws', 'Claw', 'Slashing', 205],
+  ['Great Horns', 'Gore', 'Piercing', 207],
+  ['Stinger', 'Sting', 'Piercing', 209],
 ]
+
+// Apocalypse pp. 95–96. Extra dice are separate damage, never multiplied.
+export function mutationBonuses(character, name, bite) {
+  const has = (development, mutation) => character.specialAbilities?.some(row =>
+    row.development === development && row.mutation === mutation)
+  const bonus = []
+  if (has('Damaging Mutation', name)) bonus.push({ name: 'Damaging Mutation', extra: '1d6' })
+  if (bite && hasMutation(character, 'Acidic Saliva')) {
+    bonus.push({ name: 'Acidic Saliva', extra: '1d4' })
+    if (has('Damaging Mutation', 'Acidic Saliva')) bonus.push({ name: 'Damaging Mutation · Acidic Saliva', extra: '1d6' })
+  }
+  let injury
+  // Future pp. 209–210, Core Table 2-5. Target saves belong to the GM.
+  if (name === 'Stinger') {
+    const dc = 13 + Number(has('Focus Mutation', name))
+    injury = `Injury poison · Fortitude DC ${dc} · 1d6 Strength, then paralysis for 2d6 minutes.`
+  }
+  if (bite && hasMutation(character, 'Venomous Bite')) {
+    const con = getAbilityCheck(character, 'CON').modifier
+    const dc = Number.isInteger(character.level) && con != null
+      ? 10 + Math.floor(character.level / 2) + con + Number(has('Focus Mutation', 'Venomous Bite'))
+      : '10 + half level + Constitution modifier'
+    injury = `Venomous Bite · Fortitude DC ${dc} · 1d4 Constitution initially and again on a failed secondary save.`
+  }
+  return { focus: has('Focus Mutation', name), bonus, injury }
+}
 
 export function mutationAttacks(character, species) {
   const damage = { small: '1d4', large: '1d8' }[species?.size] ?? '1d6'
   return naturalMutations.filter(([name]) => hasMutation(character, name)).map(([name, form, type, page]) => {
     const reachFeet = name === 'Tentacle' ? 10 : species?.reachFeet ?? 5
+    if (name === 'Great Horns' && character.mutations.some(m => m.name === name && m.option === 'Curved')) type = 'Bludgeoning'
     return {
-      id: 'natural-' + name.toLowerCase(), name, attackType: 'Melee', damage, damageAbility: 'STR',
+      id: 'natural-' + name.toLowerCase().replaceAll(' ', '-'), name, attackType: 'Melee', damage, damageAbility: 'STR',
       reachFeet, repeatableNatural: true, source: 'D20 Future.pdf · PDF p. ' + page,
       details: [['Natural attack', form], ['Damage type', type], ['Reach', reachFeet + ' ft'],
         ['Provokes an attack of opportunity', 'No']],

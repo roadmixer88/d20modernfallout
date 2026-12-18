@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { pendingAttack } from '../../../../packages/rules/injury-recovery.js'
 import { useCatalog } from '../catalog.js'
 import { Disclosure } from '../components/disclosure.jsx'
 import { RollButton } from '../components/rolls.jsx'
@@ -71,7 +72,7 @@ export function Combat({ situationalAbilities, character, onRoll: sheetRoll, loa
       <div className="stats">{character.combat.map(stat => {
         const [type, recorded] = stat
         const attack = attackCheck(character, species, activeArmor, type, recorded)
-        const actions = onRoll && <RollButton onRoll={onRoll} label={`${type} attack`} {...attack} />
+        const actions = onRoll && !pendingAttack(character) && <RollButton onRoll={onRoll} label={`${type} attack`} {...attack} />
         return <Total key={type} stat={liveCombatStat(stat, attack)} actions={actions} />
       })}</div>
       <h3 id="attacks" tabIndex={-1}>Attacks and weapons</h3>

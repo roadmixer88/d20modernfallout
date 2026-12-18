@@ -18,6 +18,27 @@ export function parseStartingFeat(value) {
   return match ? { feat: featsByName.get(normalize(match[1])), option: normalize(match[2]) } : {}
 }
 
+// Core pp. 83–84, 90. A prerequisite may require a specific weapon or group.
+// Creation stores choices in parentheses and level-up uses a separate option.
+function rememberFeat(known, id, option) {
+  if (!id) return
+  known.add(id)
+  if (option) known.add(id + ':' + normalize(option))
+}
+
+export function recordedFeatKeys(feats) {
+  const known = new Set()
+  for (const entry of feats) {
+    const parsed = parseStartingFeat(entry.name)
+    rememberFeat(known, entry.id ?? parsed.feat?.id, entry.option || parsed.option)
+  }
+  return known
+}
+
+export function recordedFeatParameter(feat, character) {
+  return parameterFor(feat, character, recordedFeatKeys(character.feats))
+}
+
 function weaponProficiencies(known, { species, option, feat }) {
   const proficiencies = new Set()
   if (feat.id === 'core.feat.weapon-focus') {
@@ -203,9 +224,16 @@ function resolveSelections({ feats, occupation, character, featAllowed, excludeI
   const selections = feats.flatMap(([name, source], index) => index === excludeIndex
     ? [] : [{ name, source, ...parseStartingFeat(name) }])
   const isSelected = item => ['Starting feat', 'Good Natured', occupation].includes(item.source)
-  const known = new Set(selections.filter(item => !isSelected(item))
-    .map(item => item.feat?.id).filter(Boolean))
-  const seen = new Map([...known].map(id => [id, { count: 1, options: new Set() }]))
+  const known = new Set()
+  const seen = new Map()
+  for (const item of selections) {
+    if (isSelected(item) || !item.feat) continue
+    rememberFeat(known, item.feat.id, item.option)
+    const previous = seen.get(item.feat.id) ?? { count: 0, options: new Set() }
+    previous.count++
+    if (item.option) previous.options.add(item.option)
+    seen.set(item.feat.id, previous)
+  }
   const problems = []
   const pending = selections.filter(item => {
     if (!isSelected(item)) return false
@@ -219,8 +247,7 @@ function resolveSelections({ feats, occupation, character, featAllowed, excludeI
     const index = pending.findIndex(item => meetsFeat(item, character, known))
     if (index === -1) break
     const { feat, option } = pending[index]
-    known.add(feat.id)
-    if (option) known.add(feat.id + ':' + option)
+    rememberFeat(known, feat.id, option)
     pending.splice(index, 1)
   }
   return { known, seen, problems, pending }

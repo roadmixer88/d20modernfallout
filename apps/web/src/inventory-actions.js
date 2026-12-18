@@ -71,10 +71,8 @@ export function inventoryActions({ character, equipment, catalog, consumables, r
     if (isDefending(character)) return { ok: false, message: 'Only movement is allowed during Total Defense.' }
     const item = character.inventory.find(item => item.id === id)
     const profile = item && consumableProfile(item, consumables)
+    if (item?.carryStatus === 'stored') return { ok: false, message: 'Retrieve this item first.' }
     if (!profile || !item.quantity) return { ok: false, message: 'No units of this consumable are available.' }
-    if (profile.kind === 'chem' && character.specialAbilities?.some(({ name }) => name === 'Rabid')) {
-      return { ok: false, message: 'Chems have no effect on this character because of Rabid.' }
-    }
     const { conditions, hp, error, message } = takeDose(character, profile, recordRoll, recoveryId, herbal)
     if (error) return { ok: false, message: error }
     const result = saveInventory(character.inventory.map(row => row.id === id
@@ -87,6 +85,7 @@ export function inventoryActions({ character, equipment, catalog, consumables, r
     const messageBlocked = combatActionBlock(character)
     if (messageBlocked) return { ok: false, message: messageBlocked }
     const entry = equipment[kind]?.find(entry => entry.item.id === id)
+    if (entry?.item.carryStatus === 'stored') return { ok: false, message: 'Retrieve this item first.' }
     if (!entry || entry.blocked || entry.item.quantity === 0) return { ok: false, message: 'This item cannot be equipped.' }
     const equipped = equipmentSelection(character)
     if (kind === 'armor') equipped.armorId = entry.equipped ? null : id

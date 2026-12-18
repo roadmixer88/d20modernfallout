@@ -12,7 +12,7 @@ For options chosen at character creation, see [Fallout traits](fallout-player-tr
 | 17 | Powered Melee Weapon Proficiency | — | Removes the −4 nonproficiency penalty when attacking with powered melee weapons. |
 | 17 | Adrenaline Rush | Str below 17 | +1 Strength below half maximum HP. |
 | 17 | Better Criticals | BAB +6, Dex 13, unavailable to mutants | Add 1d6 damage on confirmed critical hits. Do not multiply it. |
-| 17 | Bonsai | Ghoul, Knowledge (earth and life sciences) 5 ranks, Craft (chemical) 4 ranks | The tree produces 1d4 fruits every 7 in-game days, starting 7 days after taking Bonsai. Roll once per tree per harvest. The interval is an approved campaign ruling. |
+| 17 | Bonsai | Ghoul, Knowledge (earth and life sciences) 5 ranks, Craft (chemical) 4 ranks | The tree produces 1d4 fruits every 7 in-game days, starting 7 days after taking Bonsai. Roll once per tree per harvest. In 2277, unrolled harvests accumulate. After two weeks without harvesting, roll twice for each tree. |
 | 17 | Bracing | BAB +6, Con 13 | Count as one size larger for firing guns from a standing position. |
 | 17 | Brutish Hulk | Deathclaw, Str 16, Con 9 | Fallout doubles HP gained on leveling. In 2277 double only the Hit Die roll on later levels, add Constitution once, apply the minimum of 1, then add other bonuses once. |
 | 17 | Cancerous Growth | Ghoul, Str below 14 | +2 HP from natural healing and regenerate broken limbs. |

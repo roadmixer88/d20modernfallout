@@ -92,7 +92,7 @@ export function supplementActivations(character) {
   }
   if (ruins.level >= 2) {
     ruins.add('resolve', 'Resolve', 'Apply to a save against fear. Resist intimidation already includes this bonus.',
-      [effect('save.all', ruins.half, 'morale')])
+      [effect('save.fear', ruins.half, 'morale')])
     ruins.add('skilled-searcher', 'Skilled Searcher', 'Actively search for traps or secret doors.', [skill('search', ruins.half)])
   }
   if (ruins.level >= 4) {
@@ -128,7 +128,7 @@ export function supplementActivations(character) {
       const name = mastery ? 'Tactical Mastery' : 'Tactical Expertise'
       const action = mastery ? 'Attack action.' : 'Full-round action.'
       const description = action + ' Allies must see, hear and understand you. Roll Knowledge (tactics) against DC 15 + the number of allies.'
-      const options = { ...oneRound, recipient: 'ally', maxTargets: 99, group: 'future.field-officer.tactics',
+      const options = { ...oneRound, fullRound: !mastery, recipient: 'ally', maxTargets: 99, group: 'future.field-officer.tactics',
         disabled: rep ? undefined : 'Requires a positive Reputation bonus.',
         check: { skill: 'knowledge-tactics', dc: 15, perTarget: 1 } }
       officer.add('tactical-expertise-attack', name + ' · Attack', description, [effect('attack.roll', rep, 'competence')], options)

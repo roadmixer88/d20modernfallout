@@ -1,7 +1,7 @@
 import { startingFeats, startingTraits } from '../compendium/character-creation.js'
 import { generalFeats } from '../compendium/feat-options.js'
 import { classEntry } from './class-entry.js'
-import { parseStartingFeat, prerequisiteChecks } from './starting-feats.js'
+import { parseStartingFeat, prerequisiteChecks, recordedFeatKeys } from './starting-feats.js'
 import { checkModifier } from './dice.js'
 import { signedModifier } from './skill-check.js'
 import { startingTraitOptions } from '../compendium/trait-options.js'
@@ -151,7 +151,7 @@ export function checkDependencies(before, after, exchange, state, option, draft)
   }
   if (!exchange.verify && !exchange.lost && !exchange.traded && !exchange.scores.some(([, n]) => n < 0)) return
   function checks(sheet) {
-    const known = new Set(sheet.feats.map(f => f.id ?? parseStartingFeat(f.name).feat?.id))
+    const known = recordedFeatKeys(sheet.feats)
     const scores = Object.fromEntries(sheet.abilities.map(a => [a.key, a.score +
       Number(!!state.next.abilityIncreaseNumber && draft.increase === a.key)]))
     if ([...heroes].some(hero => hero.name === 'Chieftain')) scores.WIS += 2

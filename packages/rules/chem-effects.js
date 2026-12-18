@@ -26,10 +26,20 @@ export function psychoticApplies(character, profile) {
   return profile?.id === 'drugs.drug.psycho' && featCount(character, 'Psychotic') > 0
 }
 
+// Fallout p. 16. Check the recipient even when a Shaman supplies the powder.
+export function chemBlock(character) {
+  if (character.specialAbilities?.some(item => (item.name ?? item) === 'Rabid')) {
+    return 'Chems have no effect on this character because of Rabid.'
+  }
+}
+
 // Fallout pp. 30–31, FALLOUT-53. The starting trait does not grant the class feature.
+const glowingOne = character => character.classes?.some(c => c.name === 'Glowing One' && c.levels >= 7)
+export const chemicalHealing = (character, amount) => glowingOne(character) ? Math.floor(amount * 3 / 4) : amount
+
 export function reducedChemHealing(character, profile) {
   return profile?.kind === 'chem' && profile.instantEffects?.some(effect => effect.target === 'hp.current')
-    && character.classes?.some(c => c.name === 'Glowing One' && c.levels >= 7)
+    && glowingOne(character)
 }
 
 export function changeConditions(character, conditions, hp = character.hp) {
@@ -149,6 +159,8 @@ function activeDose(character, profile) {
 }
 
 export function takeDose(character, profile, roll, recoveryId, herbal) {
+  const blocked = profile.kind === 'chem' && chemBlock(character)
+  if (blocked) return { error: blocked }
   // Core pp. 142, 182. Even a temporary Constitution boost can raise HP.
   if (injuryStatus(character)?.phase === 'dead') return { error: 'A dose cannot restore a dead character.' }
   let conditions = character.conditions ?? []
@@ -217,7 +229,7 @@ export function takeDose(character, profile, roll, recoveryId, herbal) {
       dose.temporaryHp = amount
       messages.push(profile.name + ' active for ' + dose.durationMinutes + ' minutes. Rolled ' + amount + ' temporary HP.')
     } else {
-      const healing = reducedChemHealing(character, profile) ? Math.floor(amount * 3 / 4) : amount
+      const healing = profile.kind === 'chem' ? chemicalHealing(character, amount) : amount
       const healed = Math.max(0, Math.min(healing, maximum - state.hp))
       state.hp += healed
       messages.push('Restored ' + healed + ' HP.')

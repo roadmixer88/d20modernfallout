@@ -13,12 +13,13 @@ import { defenseTotal } from '../defense.js'
 import { QuickAttacks } from './quick-attacks.jsx'
 import { getAbilityCheck } from '../../../../packages/rules/ability-check.js'
 import { resistIntimidation } from '../../../../packages/rules/resist-intimidation.js'
-import { maximumHitPoints, saveAbilities, savingThrow } from '../../../../packages/rules/character-totals.js'
+import { maximumHitPoints, saveAbilities, saveTargets, savingThrow } from '../../../../packages/rules/character-totals.js'
 import { abilityRollRows, conditionActive, conditionRows, d20ConditionRows, withdrawalSuppressed } from '../../../../packages/rules/conditions.js'
 import { checkModifier } from '../../../../packages/rules/dice.js'
 import { passiveStatRows, withoutPassiveDuplicates } from '../../../../packages/rules/passives.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { startingTraits } from '../../../../packages/compendium/character-creation.js'
+import { carrying, loadSpeed } from '../../../../packages/rules/carrying.js'
 
 function SavingThrow({ character, stat, onRoll, activeArmor }) {
   const [name] = stat
@@ -26,14 +27,16 @@ function SavingThrow({ character, stat, onRoll, activeArmor }) {
   const displayedStat = modifier !== null
     ? [name, signedModifier(modifier), rows.map(([label, amount], index) => [label, signedModifier(amount), index])]
     : stat
-  const hazards = onRoll && name === 'Fortitude' ? [
+  const contexts = name === 'Fortitude' ? [
     ['radiation', 'Radiation'], ['poison', 'Poison'], ['disease', 'Disease'], ['airborne', 'Airborne pathogens'],
     ['electrical', 'Electrical damage'],
-  ].flatMap(([against, label]) => {
+  ] : name === 'Reflex' ? [['exterior', 'Falling from a vehicle']] : []
+  contexts.push(['fear', 'Fear'])
+  const hazards = onRoll ? contexts.flatMap(([against, label]) => {
     const save = savingThrow(character, name, { activeArmor, against })
     if (save.modifier === modifier && save.rows.length === rows.length) return []
-    return [<RollButton key={against} onRoll={onRoll} label={`Fortitude versus ${label.toLowerCase()}`}
-      {...save} targets={['save.all', 'save.fortitude', 'save.' + against]}>
+    return [<RollButton key={against} onRoll={onRoll} label={`${name} versus ${label.toLowerCase()}`}
+      {...save} targets={saveTargets(name, against)}>
       {label} {signedModifier(save.modifier)}
     </RollButton>]
   }) : []
@@ -106,13 +109,19 @@ function playTotal(character, stat, activeArmor) {
   const details = []
   let speed = Number(/^([0-9]+) ft$/.exec(value)?.[1])
   if (!Number.isSafeInteger(speed)) return stat
-  if (speed === 30 && activeArmor?.speedFeet < 30) {
+  const load = carrying(character, activeArmor)
+  const limited = load.overloaded && load.weight > 2 * load.thresholds[2] ? 0 : loadSpeed(speed, load.level)
+  if (Number.isFinite(activeArmor?.speedFeet) && activeArmor.speedFeet < speed) {
     speed = activeArmor.speedFeet
     details.push([`Speed in ${activeArmor.name}`, `${speed} ft`])
   }
   const effects = conditionRows(character, ['movement.speed'])
   speed += sumRows(effects)
   details.push(...effects.map(([source, amount], index) => [source, `${signedModifier(amount)} ft`, index]))
+  if (load.level && speed > limited) {
+    speed = limited
+    details.push([load.overloaded ? 'Overloaded · stagger only' : 'Encumbrance', speed + ' ft'])
+  }
   return details.length ? [label, `${Math.max(0, speed)} ft`, [['Base speed', value], ...details]] : stat
 }
 
@@ -237,6 +246,7 @@ export function Overview({ combatChoices, onCombatChange, situationalAbilities, 
             <EditField field="hp" label="Current HP" value={character.hp} type="number" required onEdit={onEdit} />
           </OverviewRow>
           <InjuryRecovery key={character.id} {...{ character, activeArmor, onRoll, latestRoll, onResolveRoll, onRecovery }} />
+          {carrying(character, activeArmor).overloaded && <p role="status">Over capacity. Store or drop gear before attacking.</p>}
           {activeTemporaryPools(character).map(condition =>
             <OverviewRow key={condition.id} stat={[`Temporary HP (${condition.name})`, condition.temporaryHp]}>
               <p>Deduct damage here first. Apply any excess to Current HP.</p>
@@ -293,7 +303,7 @@ export function Overview({ combatChoices, onCombatChange, situationalAbilities, 
         </div>
         <h3>Saving throws</h3>
         <div className="overview-rows">{saves.map(stat => (
-          <SavingThrow key={stat[0]} character={character} stat={stat} onRoll={onRoll} activeArmor={activeArmor} />
+          <SavingThrow key={stat[0]} character={{ ...character, combatChoices }} stat={stat} onRoll={onRoll} activeArmor={activeArmor} />
         ))}</div>
         {onRoll && <Weather key={character.id} character={{ ...character, combatChoices }} activeArmor={activeArmor} onRoll={onRoll} />}
         <h3>Level checks</h3>

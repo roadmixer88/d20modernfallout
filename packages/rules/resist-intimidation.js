@@ -15,7 +15,7 @@ export function resistIntimidation(character, activeArmor) {
   function morale(sourceId, name, value) {
     automatic.set(name.toLowerCase(), value)
     conditions.push({ sourceId, name, kind: 'ability',
-      effects: [{ op: 'add', target: 'save.will', value, bonusType: 'morale' }] })
+      effects: [{ op: 'add', target: 'save.will.fear', value, bonusType: 'morale' }] })
   }
   const explorer = levels('future.class.explorer', 'Ruins Explorer')
   if (explorer >= 2) morale('future.rule.explorer-resolve', 'Resolve', Math.floor(explorer / 2))
@@ -33,7 +33,7 @@ export function resistIntimidation(character, activeArmor) {
     else conditions.push({ ...condition, effects: condition.effects?.filter(effect =>
       !(effect.op === 'add' && effect.value === value && ['save.all', 'save.will'].includes(effect.target))) })
   }
-  const will = savingThrow({ ...character, conditions }, 'Will', { activeArmor })
+  const will = savingThrow({ ...character, conditions }, 'Will', { activeArmor, against: 'fear' })
   if (will.modifier === null || !Number.isSafeInteger(character.level)) return { modifier: null, rows: [] }
   const rows = [['Character level', character.level], ...will.rows]
   if (confident) rows.push(['Confident', 2])

@@ -4,7 +4,7 @@ import { abilityModifier } from './character-creation.js'
 import { previewFeats } from './feat-preview.js'
 import { applyExchange, checkDependencies, mutate } from './mutate.js'
 import { previewTalents } from './talent-preview.js'
-import { featSpecialization, parseStartingFeat, startingFeatDetails } from './starting-feats.js'
+import { featSpecialization, parseStartingFeat, recordedFeatParameter } from './starting-feats.js'
 
 function selectable(item) {
   if (item.status !== 'review') return item
@@ -54,11 +54,7 @@ function featParameter(selected, character, option) {
   }
   const { feat } = parseStartingFeat(selected.name)
   if (!feat || !featSpecialization(feat)) return {}
-  const { parameter } = startingFeatDetails(selected.name, {
-    feats: character.feats.map(f => [f.name, 'Recorded']),
-    character: { ...character, stats: { scores: {} }, purchases: [] },
-    featAllowed: () => true,
-  })
+  const parameter = recordedFeatParameter(feat, character)
   return parameter ? { specialization: parameter.label, choices: parameter.options, count: parameter.count } : {}
 }
 

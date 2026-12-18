@@ -127,17 +127,19 @@ export function resolveEvolutionary(character, grants, draft, catalog) {
   if ((award || level >= 2) && character.mutationsEnabled !== false) {
     changes.mutationPoints -= acquire('mutationPurchase', 'Buy one mutation or bank points', bank)
   }
+  // Future pp. 204, 206, 210. Removing Fangs can invalidate a retained
+  // mutation even if the player buys no replacement (Apocalypse pp. 95–96).
+  const names = new Set([...held, ...added, ...drawbacks].map(nameOf))
+  if ((added.length || exchange) && (names.has('Acidic Saliva') || names.has('Venomous Bite')) &&
+      !names.has('Fangs') && character.species !== 'Deathclaw' && !character.naturalBite) {
+    if (incomplete) pick('naturalBite', 'Natural bite required', ['GM confirmed'])
+    else grants.errors.push('This mutation requires a natural bite.')
+  }
   if (added.length) {
-    const names = new Set([...held, ...added, ...drawbacks].map(nameOf))
     for (const [a, b] of conflicts) {
       if (names.has(a) && names.has(b) && added.some(item => item.name === a || item.name === b)) {
         grants.errors.push(a + ' and ' + b + ' are incompatible.')
       }
-    }
-    if (added.some(item => ['Acidic Saliva', 'Venomous Bite'].includes(item.name)) &&
-        !names.has('Fangs') && character.species !== 'Deathclaw' && !character.naturalBite) {
-      if (incomplete) pick('naturalBite', 'Natural bite required', ['GM confirmed'])
-      else grants.errors.push('This mutation requires a natural bite.')
     }
     if (added.some(item => ['Tail', 'Prehensile Tail'].includes(item.name))) {
       if (character.hasTail) grants.errors.push('A tail is already present.')

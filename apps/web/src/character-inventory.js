@@ -1,5 +1,7 @@
 import { customEquipment } from './custom-equipment.js'
 import { armorFits } from '../../../packages/rules/armor-fitting.js'
+import { carriedItems, unitWeight } from '../../../packages/rules/carrying.js'
+export { unitWeight }
 
 const stockTypes = new Set(['ingredient', 'SEC', 'MFC', 'ammunition', 'consumable'])
 
@@ -12,6 +14,11 @@ export function prepareInventoryRow(fields, existing) {
   const result = prepareItem(fields, existing)
   const { row } = result
   if (!row) return result
+  const carry = fields.carryStatus ?? existing?.carryStatus
+  delete row.carryStatus
+  const clothing = (!existing || existing.name === row.name) && !row.stockUnit && !row.equipment && !row.stockType && !row.customEquipment
+  if (carry === 'stored' || (carry === 'worn' && clothing) ||
+      (carry === 'in-use' && /^(backpack|mesh vest)$/i.test(row.name))) row.carryStatus = carry
   const fit = Object.hasOwn(fields, 'armorFit') ? fields.armorFit : existing?.armorFit
   delete row.armorFit
   if (armorFits.includes(fit?.type) && ['Deathclaw', 'Super Mutant'].includes(fit.species) &&
@@ -163,9 +170,10 @@ export function combineDoses(rows) {
       inventory.push(row)
       continue
     }
-    const index = stacks.get(row.catalogId)
+    const key = row.catalogId + ':' + (row.carryStatus ?? '')
+    const index = stacks.get(key)
     if (index === undefined) {
-      stacks.set(row.catalogId, inventory.length)
+      stacks.set(key, inventory.length)
       inventory.push(row)
       continue
     }
@@ -194,18 +202,12 @@ export function restoreInventory(saved, fallback) {
   return combineDoses(restored) ?? restored
 }
 
-export function unitWeight(weight) {
-  const match = /^(\d+(?:\.\d*)?|\.\d+)\s*(?:lbs?\.?)?$/i.exec(String(weight ?? '').trim())
-  return match && Number.isFinite(Number(match[1])) ? Number(match[1]) : null
-}
-
 export function weightSummary(inventory) {
   const breakdown = []
   let total = 0
   let unknown = 0
   let known = 0
-  for (const item of inventory) {
-    if (item.quantity === 0) continue
+  for (const item of carriedItems(inventory)) {
     const unit = unitWeight(item.weight)
     const weight = unit === null ? null : unit * (item.quantity ?? 1)
     if (weight === null || !Number.isFinite(weight)) {

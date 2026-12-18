@@ -1,15 +1,15 @@
 import { coreActivations } from './core-activations.js'
 import { effectTarget } from './conditions.js'
 import { hasJinx, jinxedFailure } from './jinxed.js'
-import { falloutActivations, rollFruit } from './fallout-activations.js'
+import { falloutActivations, growBonsai, rollFruit } from './fallout-activations.js'
 import { actionPointLimit } from './special-rolls.js'
 import { medicalBlocked, resolveMedical, passedSave } from './medical-activation.js'
 import { supplementActivations, matchingCondition } from './supplement-activations.js'
-import { changeConditions } from './chem-effects.js'
+import { changeConditions, chemBlock, chemicalHealing } from './chem-effects.js'
 import { maximumHp } from './character-totals.js'
 import { settleDelayedHit } from './damage.js'
 import { combatActionBlock, totalDefenseId } from './total-defense.js'
-import { injuryStatus } from './injury-recovery.js'
+import { actsAsDisabled, finishDisabledAction, injuryStatus, pendingAttack } from './injury-recovery.js'
 
 export const activeAbilities = sheet => (sheet.conditions ?? []).filter(row => row.kind === 'ability')
 const groupOf = ability => ability.group ?? ability.id
@@ -47,7 +47,7 @@ export function targetAllowed(actor, target, ability) {
 }
 
 function itemFor(actor, ability) {
-  return actor.inventory?.find(row => row.quantity > 0 &&
+  return actor.inventory?.find(row => row.quantity > 0 && row.carryStatus !== 'stored' &&
     (row.name === ability.requiresItem || (ability.requiresItem === 'Healing Powder' && row.catalogId === 'drugs.drug.healing-powder')))
 }
 
@@ -63,14 +63,29 @@ export function rollTargetCount(actor, id, roll) {
     message: 'Choose up to ' + count + (count === 1 ? ' ally.' : ' allies.') }
 }
 
+// Core pp. 132, 142. Tactical Aid for one other ally takes an attack
+// action. The group version, including the soldier, takes a full round.
+const fullRound = new Set(['extreme-effort', 'dead-aim', 'trick', 'coordinate', 'inspiration',
+  'flurry-of-blows', 'lightning-shot', 'blanket-protection', 'restore-hp', 'restore-hp-mastery',
+  'scientific-improvisation'].map(id => 'core.' + id))
+
+function fullRoundAbility(actor, ability, targets) {
+  if (ability.id.startsWith('core.tactical-aid-')) return targets.length > 1 || targets.includes(actor)
+  return fullRound.has(ability.id) || ability.medical === 'surgery' || ability.fullRound
+}
+
 export function blocked(actor, ability, targets) {
   const actionBlock = combatActionBlock(actor)
   if (actionBlock) return actionBlock
+  if (pendingAttack(actor)) return 'Finish the pending attack first.'
+  if (actsAsDisabled(actor) && fullRoundAbility(actor, ability, targets)) return 'No full-round actions while disabled.'
   if (ability.disabled) return ability.disabled
   if (ability.opportunity && (actor.abilityUses?.['round:opportunity'] ?? 0) >= ability.opportunity) {
     return 'No attacks of opportunity left this round.'
   }
-  if (ability.limit && used(actor, ability) >= ability.limit.uses) return 'No uses left this ' + ability.limit.period + '.'
+  if (ability.limit && used(actor, ability) >= ability.limit.uses) {
+    return ability.limit.period === 'harvest' ? 'No unclaimed harvests.' : 'No uses left this ' + ability.limit.period + '.'
+  }
   if (ability.cost && !(actor.actionPoints >= ability.cost)) return 'Not enough action points.'
   if (ability.cost && spentThisRound(actor) + ability.cost > actionPointLimit(actor)) return 'Action point limit reached this round.'
   if (ability.targetDice && !targetCount(actor, ability)) return 'Roll for the number of recipients first.'
@@ -85,6 +100,8 @@ export function blocked(actor, ability, targets) {
     if (reason) return reason
   }
   for (const target of targets) {
+    const blocked = ability.chemical && chemBlock(target)
+    if (blocked) return blocked
     if (ability.removeCondition && !matchingCondition(target, ability)) return 'No matching active condition.'
     if ((ability.heal != null || ability.healDice) && injuryStatus(target)?.phase === 'dead') return 'Ordinary healing cannot restore this patient.'
     if (!ability.fruit && activeAbilities(target).some(c => c.group === groupOf(ability))) return target.name + ' already has an active effect from this ability.'
@@ -202,7 +219,8 @@ export function activateAbility(actor, roster, request, { roll, resolveCheck, ch
     }
     if (ability.heal != null || ability.healDice) {
       const healing = ability.healDice ? roll({ label: name + ' · healing', dice: ability.healDice }) : ability.heal
-      const recovered = Math.max(0, Math.min(maximumHp(sheet) - sheet.hp, healing))
+      const amount = ability.chemical ? chemicalHealing(sheet, healing) : healing
+      const recovered = Math.max(0, Math.min(maximumHp(sheet) - sheet.hp, amount))
       sheet = { ...sheet, hp: sheet.hp + recovered }
       messages.push(sheet.name + ' recovered ' + recovered + ' HP.')
     }
@@ -246,6 +264,9 @@ export function consumeRoll(sheet, targets) {
 // Advance only the active sheet's game clock. Ordinary conditions, doses and
 // the other characters' rounds remain independent. Core PDF p. 141, Future p. 21.
 export function advanceAbilities(sheet, event, roll) {
+  if (pendingAttack(sheet) && ['round', 'combat', 'day', 'week'].includes(event.type)) {
+    sheet = finishDisabledAction(sheet, 'attack').updated
+  }
   const { type, id, prevent } = event
   if (type === 'start') {
     const error = combatActionBlock(sheet)
@@ -256,6 +277,7 @@ export function advanceAbilities(sheet, event, roll) {
   }
   const periods = { round: ['round'], combat: ['round', 'combat'], day: ['round', 'day', 'combat'], week: ['round', 'week', 'day', 'combat'] }[type]
   const uses = Object.fromEntries(Object.entries(sheet.abilityUses ?? {}).filter(([key]) => !periods?.includes(key.split(':')[0])))
+  if (type === 'day' || type === 'week') growBonsai(sheet, uses, type === 'week' ? 7 : 1)
   let actionPoints = sheet.actionPoints
   const conditions = []
   let delayedHit

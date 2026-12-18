@@ -1,12 +1,15 @@
 import React from 'react'
+import { hasProficiency } from '../../../../packages/rules/passives.js'
+import { actsAsDisabled, pendingAttack } from '../../../../packages/rules/injury-recovery.js'
 import { startingSpecies } from '../../../../packages/compendium/character-creation.js'
 import { getAbilityCheck } from '../../../../packages/rules/ability-check.js'
 import { conditionRows, d20ConditionRows } from '../../../../packages/rules/conditions.js'
 import { vehicleAdjustments } from '../../../../packages/rules/vehicle-speed.js'
+import { carrying } from '../../../../packages/rules/carrying.js'
 import { checkModifier, diceFormula } from '../../../../packages/rules/dice.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { combatStrengthCheck, meleeSmash } from '../../../../packages/rules/passive-combat.js'
-import { grappleBonuses, mutationAttacks, unarmedProfile } from '../../../../packages/rules/unarmed.js'
+import { grappleBonuses, mutationAttacks, mutationBonuses, unarmedProfile } from '../../../../packages/rules/unarmed.js'
 import { meleeTrades, namedOptions, improvisedAttack } from '../../../../packages/rules/attack-options.js'
 import { weaponRestriction } from '../../../../packages/rules/weapon-restrictions.js'
 import { oneHanderModifier } from '../../../../packages/rules/paired-attacks.js'
@@ -52,6 +55,9 @@ export function attackCheck(character, species, activeArmor, type, recorded, rec
   if (attackId) targets.push(namedTarget('attack', attackId))
   const conditions = type === 'Grapple' ? grappleBonuses(character, targets) : d20ConditionRows(character, targets)
   conditions.push(...vehicleAdjustments(character, true))
+  const load = carrying(character, activeArmor)
+  if (load.overloaded) return { modifier: null, rows, targets }
+  if (load.penalty) conditions.push(['Encumbrance', load.penalty])
   if (type === 'Melee') {
     const { power, expertise } = meleeTrades(character, character.combatChoices)
     if (power) conditions.push(['Power Attack', -power])
@@ -141,7 +147,7 @@ export function weaponProfile(character, species, activeArmor, weapon) {
   const attackBonus = weapon.attackModifier ?? summary.match(/([+−-]?\d+)\s+attack\b/i)?.[1]
   let damage = weapon.damage ?? summary.match(/(\d*d\d+(?:\s*[+−-]\s*\d+)?)\s+damage\b/i)?.[1]
   const attack = attackCheck(character, species, activeArmor, type, attackBonus, weapon.attackRows, weapon.id)
-  if (weapon.proficiency && character.created && !character.feats?.some(feat => feat.name === weapon.proficiency)) {
+  if (weapon.proficiency && character.created && !hasProficiency(character, weapon.proficiency)) {
     attack.rows.push(['Weapon nonproficiency', -4])
     if (attack.modifier !== null) attack.modifier -= 4
   }
@@ -150,6 +156,19 @@ export function weaponProfile(character, species, activeArmor, weapon) {
   const effects = namedOptions(character, activeArmor, weapon, type, damage,
     { ...choices, ability: choices?.abilities?.[weapon.id] }, species?.reachFeet)
   const hands = oneHanderModifier(character, weapon, species?.size)
+  if (weapon.repeatableNatural || weapon.id === 'natural-bite') {
+    const { focus, bonus, injury } = mutationBonuses(character, weapon.name, weapon.name === 'Fangs' || weapon.id === 'natural-bite')
+    if (injury) effects.injury = injury
+    if (focus) effects.attack.push(['Focus Mutation', 1])
+    if (bonus.length) effects.mutationDice = bonus
+    if (weapon.name === 'Tail' || weapon.name === 'Stinger') {
+      const other = weapon.name === 'Tail' ? 'Stinger' : 'Tail'
+      if (character.abilityUses?.['round:' + other]) {
+        effects.mutationBlock = other + ' already used this round.'
+        attack.modifier = damageRoll.modifier = null
+      } else attack.mutationUse = weapon.name
+    }
+  }
   if (hands && !attack.rows.some(([name, amount]) => name === 'One Hander' && checkModifier(amount) === hands)) {
     effects.attack.push(['One Hander', hands])
   }
@@ -174,7 +193,8 @@ export function weaponProfile(character, species, activeArmor, weapon) {
 export function weaponRolls(profile, character, onRoll, onChange, showTotals = false) {
   const { attack, damage, damageRoll, options } = profile
   const attackTotal = options.chooseHands ? 'pending' : signedModifier(attack.modifier)
-  const damageTotal = damageFormula(damage, damageRoll.modifier) + (options.extraDice ? ' + ' + options.extraDice : '')
+  const damageTotal = damageFormula(damage, damageRoll.modifier) + (options.extraDice ? ' + ' + options.extraDice : '') +
+    (options.mutationDice ?? []).map(die => ' + ' + die.extra).join('')
   const actions = onRoll && <>
     {profile.weapon.repeatableNatural && <small>{profile.weapon.reachFeet} ft reach · Does not provoke</small>}
     {options.chooseHands && <small>One Hander pending. Select this weapon in Full attack and choose its use.</small>}
@@ -227,7 +247,7 @@ export function Strike({ character, species, activeArmor, onRoll, onCombatChange
     type: 'Melee', options: { ...strike, automatic: strike.automatic ? 'Automatic' : null, heavy: strike.confirmations === 2,
       melee: true, light: true, substitutions: [], modes: [] }, attack: strike.attack, damageRoll: strike.damage, damage: '1d' + strike.sides }
   return <>
-    {onRoll && <PairedAttacks {...{ character, activeArmor, onRoll, onCombatChange }} profiles={[...profiles.filter(p => !p.options.beyond && !p.options.heldBlocked), unarmed]}
+    {onRoll && !actsAsDisabled(character) && !pendingAttack(character) && <PairedAttacks {...{ character, activeArmor, onRoll, onCombatChange }} profiles={[...profiles.filter(p => !p.options.beyond && !p.options.heldBlocked), unarmed]}
       context={context.pair} onChange={pair => onCombatChange({ ...context, pair, last: null })} />}
     <DefenseContext character={character} activeArmor={activeArmor} expertise={meleeTrades(character, context).expertise}
       context={context.defense} onChange={onCombatChange && (defense => onCombatChange({ ...context, defense }))} />

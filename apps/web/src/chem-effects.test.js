@@ -11,6 +11,12 @@ const profile = name => profiles.find(item => item.name === name)
 
 const flower = { ...sampleCharacter, feats: [{ name: 'Flower Child' }] }
 
+test.each([['Mentats', 20], ['Orange Mentats', 40]])('FALLOUT-02 %s addiction includes its exact cutoff (Drugs p. 1)', (name, cutoff) => {
+  const addicted = roll => takeDose(sampleCharacter, profile(name), () => roll).conditions.some(c => c.kind === 'addiction')
+  expect(addicted(cutoff)).toBe(true)
+  expect(addicted(cutoff + 1)).toBe(false)
+})
+
 test('Psychotic scales Psycho magnitudes without changing timing, risk or the next patient’s dose', () => {
   const hero = { ...sampleCharacter, species: 'Super Mutant', feats: [{ name: 'Psychotic' }] }
   const psycho = profile('Psycho')

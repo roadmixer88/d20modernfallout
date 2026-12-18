@@ -4,6 +4,7 @@ import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { RollButton } from '../components/rolls.jsx'
 import { equipmentLoadout, equipmentSelection } from '../equipment.js'
 import { AttackOptions } from './attack-options.jsx'
+import { pendingAttack } from '../../../../packages/rules/injury-recovery.js'
 import { attackCheck, namedAttacks, Strike, weaponProfile, weaponRolls } from './attack-profiles.jsx'
 import './quick-attacks.css'
 import { combatActionBlock } from '../../../../packages/rules/total-defense.js'
@@ -42,7 +43,7 @@ export function QuickAttacks({ character, equipment, onRoll, onNavigate, combatC
         {expanded ? 'Show fewer attacks' : 'Show all attacks'}
       </button>
     )}
-    {!attacks.length && !loading && <>
+    {!attacks.length && !loading && !pendingAttack(character) && <>
       <div className="quick-attack-actions">{character.combat.map(([type, recorded]) => {
         const attack = attackCheck(character, species, activeArmor, type, recorded)
         return <RollButton key={type} onRoll={onRoll} label={`${type} attack`} {...attack}>

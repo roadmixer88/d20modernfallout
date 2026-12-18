@@ -120,6 +120,16 @@ Open [the sheet](http://127.0.0.1:3001/), [the Field Manual](http://127.0.0.1:30
 
 `npm run verify` builds the sheet and manual, checks the startup JavaScript budget and deferred screens, compares the bundled rules data with the full records and runs the test suite. The GitHub Actions workflow runs the same command after `npm ci` on pushes and pull requests.
 
+### Rules regression workflow
+
+1. Find the guide, ruling ID and workflow in the [coverage matrix](docs/rules-coverage.md). Run `npm run coverage:rules` to build the full passage index locally. Without test results, named scenarios remain unverified.
+2. For a discrepancy, record the PDF page and approved interpretation. Reproduce it with a failing test at the normal sheet entry point. Include the boundary, a counterexample and a save/reload case when state persists. Exercise every affected path, including preview and actual roll.
+3. Share the calculation in `packages/rules`. Link the case in [rules-scenarios.js](scripts/rules-scenarios.js) using a stable title fragment. Review heading routes in [rules-workflows.js](scripts/rules-workflows.js) and decision mappings in [rules-adjudications.js](scripts/rules-adjudications.js). Keep uncertain behavior visible in the [backlog](docs/rules-backlog.md).
+4. After reviewing changes to guides or mappings, use `npm run coverage:update` and inspect the matrix and inventory diff. Changes to the [class table baseline](apps/web/src/campaign-progression-baseline.js) require checking the relevant source rows independently. These projections exercise arithmetic across species, including combinations that may be ineligible at creation.
+5. Run `npm run coverage:baseline` for intentional test additions, renames or replacements. Review every removal in `docs/regression-cases.json`. Run `npm run verify` before merging. It rejects source drift, missing mappings for rulings, missing suites, skipped tests and changes to the inventory of test names. It never refreshes the baseline.
+
+The local `reports/rules-coverage.csv` links passages, rulings and named scenarios. A passing run verifies the stated examples. Test names alone cannot detect weakened assertions, so review the assertions and the baseline together. Browser workflows in Vitest use a simulated DOM. Check real-device behavior separately for changes involving layout, storage origins or browser permissions.
+
 ### Local HTTPS on one Node process
 
 On Windows, use PowerShell 7.4 or later. From the project root, run the first command once to generate a local certificate. Skip generation if you already have the certificate and key.

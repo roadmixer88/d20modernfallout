@@ -138,3 +138,11 @@ export function namedOptions(hero, armor, item, type, dice, choices = {}, reach 
   return { attack, damage, dice, substitutions, automatic, threat, heavy, finesse, focused, modes, mode, extraDice,
     beyond, increment, sunder, heldBlocked, fastShot, fastShotBlock, melee, ranged, increased: melee && levels(hero, 'Glowing One') >= 5 }
 }
+
+// Fallout PDF p. 16, FALLOUT-08. The player confirms a kill and the next
+// foe's reach. Recompute the highest attack with the current hand penalties.
+export function rabidAttack(character, highest) {
+  if (character.species !== 'Deathclaw' || character.combatChoices?.object || highest?.modifier == null ||
+      !character.specialAbilities?.some(item => (item.name ?? item) === 'Rabid')) return null
+  return { ...highest, label: 'Rabid', dice: '1d20', cleave: false, scourge: false }
+}

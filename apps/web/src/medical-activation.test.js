@@ -7,8 +7,10 @@ import { activationCheck } from './ability-activation.js'
 test.each([
   [false, false, false, -8], [true, false, false, -4], [false, true, false, -4],
   [false, false, true, -4], [true, false, true, 0], [true, true, false, 0],
+  [false, 'stored', false, -8], [false, 'stored', true, -4],
 ])('Surgery feat %s, carried kit %s, external kit %s (Core pp. 75–76)', (feat, carried, externalKit, penalty) => {
-  const actor = { ...medic, feats: feat ? medic.feats : [], inventory: carried ? medic.inventory : [] }
+  const inventory = carried === 'stored' ? [{ ...medic.inventory[0], carryStatus: 'stored' }] : carried ? medic.inventory : []
+  const actor = { ...medic, feats: feat ? medic.feats : [], inventory }
   const rolls = []
   activateAbility(actor, [patient], { id: 'core.surgery', targets: [patient.id], externalKit }, {
     resolveCheck: activationCheck, roll: spec => { rolls.push(spec); return 1 },

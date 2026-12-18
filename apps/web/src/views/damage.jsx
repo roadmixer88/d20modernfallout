@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { applyDamage, damageReduction, delayDamage, delayRounds, massiveDamageThreshold, radiationDamage,
   reflexDamage, saveSucceeded, setRadiationDamage, temporaryHitPoints } from '../../../../packages/rules/damage.js'
-import { savingThrow } from '../../../../packages/rules/character-totals.js'
+import { saveTargets, savingThrow } from '../../../../packages/rules/character-totals.js'
 
 export function Damage({ character, activeArmor, onDamageChange, onDelayDamage, onRoll, latestRoll, onResolveRoll }) {
   const [type, setType] = useState('physical')
@@ -24,10 +24,11 @@ export function Damage({ character, activeArmor, onDamageChange, onDelayDamage, 
   const check = current && `${pending.name} ${latestRoll.result} vs DC ${pending.dc} · ${success ? 'Success' : 'Failure'}`
 
   function rollSave(name, dc, amount) {
-    const save = savingThrow(character, name, { activeArmor })
+    const against = name === 'Fortitude' ? massive?.against : undefined
+    const save = savingThrow(character, name, { activeArmor, against })
     if (save.modifier == null) return setStatus('No ' + name + ' modifier recorded. Resolve this save manually.')
     const result = onRoll({ label: name + ' vs DC ' + dc, dice: '1d20', ...save,
-      targets: ['save.all', 'save.' + name.toLowerCase(), 'damage.' + name] })
+      targets: [...saveTargets(name, against), 'damage.' + name] })
     if (result == null) return setStatus('Unable to roll ' + name + '.')
     setPending({ name, dc, amount, previous: latestRoll?.id })
     setStatus('')
@@ -103,7 +104,9 @@ export function Damage({ character, activeArmor, onDamageChange, onDelayDamage, 
           <label>Damage type
             <select name="damageType" value={type} disabled={Boolean(reflex)} onChange={event => setType(event.target.value)}>
               <option value="physical">Physical weapon</option>
-              <option value="energy">Energy, electrical or laser</option>
+              <option value="energy">Energy or laser</option>
+              <option value="electrical">Electrical</option>
+              <option value="fire">Fire hit against armor</option>
               <option value="armor">Other hit against armor</option>
               <option value="internal">Internal damage</option>
             </select>

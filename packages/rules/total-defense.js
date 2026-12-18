@@ -1,4 +1,4 @@
-import { injuryActionBlock, reconcileInjury } from './injury-recovery.js'
+import { injuryActionBlock, pendingAttack, reconcileInjury } from './injury-recovery.js'
 
 // CORE-58. Core PDF pp. 76, 136, 138 and Fallout PDF p. 91.
 export const totalDefenseId = 'core.total-defense'
@@ -31,6 +31,7 @@ export function masterDefenderBonus(level) {
 }
 
 export function startTotalDefense(sheet) {
+  if (pendingAttack(sheet)) return { error: 'Finish the pending attack first.' }
   const error = injuryActionBlock(sheet)
   if (error) return { error }
   if (isDefending(sheet)) return { error: 'Total Defense is already active.' }

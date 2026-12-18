@@ -71,7 +71,7 @@ export function classRollEffects(character, name) {
   const damage = []
   const matches = value => value && value.toLowerCase() === name?.toLowerCase()
   const features = character.specialAbilities ?? []
-  const selected = label => features.find(f => f.name.toLowerCase() === label && matches(f.option))
+  const selected = label => features.find(f => f.name?.toLowerCase() === label && matches(f.option))
   const focus = selected('weapon focus')
   const feat = character.feats?.some(f => (f.name === 'Weapon Focus' && matches(f.option)) ||
     matches(f.name.match(/^Weapon Focus \((.+)\)$/)?.[1]))

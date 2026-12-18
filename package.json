@@ -19,7 +19,10 @@
     "start:api": "node apps/api/server.js",
     "validate:equipment": "node scripts/validate-equipment.js",
     "test": "vitest run",
-    "verify": "npm run build && node scripts/check-web-startup.js && node scripts/check-web-projection.js && npm test -- --maxWorkers=4"
+    "coverage:update": "npm run build:compendium && node scripts/rules-coverage.js --update",
+    "coverage:rules": "npm run build:compendium && node scripts/rules-coverage.js",
+    "coverage:baseline": "npm run build:compendium && node scripts/verify-rules.js --update-tests",
+    "verify": "npm run build && node scripts/check-web-startup.js && node scripts/check-web-projection.js && node scripts/verify-rules.js"
   },
   "dependencies": {
     "react": "^19.2.0",

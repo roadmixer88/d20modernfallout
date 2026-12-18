@@ -1,4 +1,5 @@
 import { checkModifier } from './dice.js'
+import { actsAsDisabled, injuryActionBlock } from './injury-recovery.js'
 import { combatStrengthCheck } from './passive-combat.js'
 import { featCount } from './passives.js'
 import { conditionActive } from './conditions.js'
@@ -96,6 +97,8 @@ function withExtraAttack(character, hands, armor) {
 }
 
 export function fullAttack(character, primary, off, armor) {
+  const blocked = injuryActionBlock(character)
+  if (blocked || actsAsDisabled(character)) return { error: blocked || 'No full attack while disabled.' }
   // FALLOUT-54 applies even when an imported hand choice says otherwise.
   if (off && (isLongarm(primary.weapon) || isLongarm(off.weapon))) {
     return { error: 'Longarms and shotguns require both hands. Use one as the primary weapon with no off-hand weapon.' }

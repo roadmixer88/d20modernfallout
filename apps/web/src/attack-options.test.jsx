@@ -133,6 +133,50 @@ test('improvised damage follows size and class without changing hand use (Core p
   expect(namedOptions(actor, null, improved, 'Melee', improved.damage).attack).toEqual([])
 })
 
+test.each([['Human', true, 12, false], ['Deathclaw', false, 12, false], ['Deathclaw', true, 1, false], ['Deathclaw', true, 12, true]])(
+  'FALLOUT-08 Rabid without Cleave for species %s with trait %s and natural %i', (species, trait, die, eligible) => {
+    const actor = { ...hero(), species, specialAbilities: trait ? ['Rabid'] : [], inventory: [], attacks: [] }
+    const onRoll = vi.fn(spec => spec.onNatural?.(die))
+    const sheet = render(<QuickAttacks character={actor} onRoll={onRoll} />)
+    click(sheet.querySelector('[aria-label="Roll Primary · Unarmed strike attack 1"]'))
+    click(sheet.querySelector('[aria-label="Roll Primary · Unarmed strike damage"]'))
+    expect(sheet.textContent.includes('Rabid ·')).toBe(eligible)
+  })
+
+test.each(['Cleave', 'Great Cleave'])('FALLOUT-08 Rabid and %s share one follow-up per hit, including chained kills', feat => {
+  const actor = { ...hero(feat), species: 'Deathclaw', specialAbilities: [{ name: 'Rabid' }],
+    created: true, attacks: [], inventory: [], combat: [['Melee', '+8']], saves: [['Base Attack Bonus', '+6']] }
+  const random = vi.spyOn(Math, 'random').mockReturnValue(.5)
+  try {
+    saveCharacter(localStorage, actor)
+    const sheet = render(<CharacterSheet />)
+    const button = label => [...sheet.querySelectorAll('button')].find(b => b.textContent.startsWith(label + ' ·'))
+    const roll = label => click(sheet.querySelector('[aria-label="Roll Primary · Unarmed strike ' + label + '"]'))
+    roll('attack 2')
+    expect(button('Rabid')).toBeUndefined()
+    roll('damage')
+    expect(button(feat)).toBeTruthy()
+    expect(button('Rabid')).toBeTruthy()
+    click(button('Rabid'))
+    expect(sheet.querySelector('.roll-entry').textContent).toContain('Result 19Rabid') // 11 + 8, not 11 + 3
+    expect(button(feat)).toBeUndefined()
+    expect(button('Rabid')).toBeUndefined()
+    roll('damage')
+    expect(button('Rabid')).toBeTruthy()
+    click(button('Rabid'))
+    expect(button(feat)).toBeUndefined()
+    roll('damage')
+    click(button(feat))
+    expect(button('Rabid')).toBeUndefined()
+    roll('damage')
+    expect(Boolean(button(feat))).toBe(feat === 'Great Cleave')
+    expect(button('Rabid')).toBeTruthy()
+    render(<CharacterSheet key="reload" />)
+    expect(button('Rabid')).toBeUndefined()
+    expect(Boolean(loadCharacter(localStorage).abilityUses?.['round:cleave'])).toBe(feat === 'Cleave')
+  } finally { random.mockRestore() }
+})
+
 test('Cleave offers the same attack after damage and respects the spent round (CORE-11)', () => {
   const actor = hero('Cleave')
   const onRoll = vi.fn(spec => spec.onNatural?.(13))

@@ -9,8 +9,9 @@ export function Weather({ character, activeArmor, onRoll }) {
   const [result, setResult] = useState('')
   const [movement, setMovement] = useState('half')
   const [temperature, setTemperature] = useState(false)
+  const [extremeCold, setExtremeCold] = useState(false)
   const [shared, setShared] = useState(0)
-  const save = weatherSave(character, { activeArmor, total: Number(result), movement, temperature, shared })
+  const save = weatherSave(character, { activeArmor, total: Number(result), movement, temperature, extremeCold, shared })
   const survival = activationCheck(character, { skill: 'survival' }, activeArmor)
   function rollSurvival() {
     let recorded = false
@@ -31,7 +32,8 @@ export function Weather({ character, activeArmor, onRoll }) {
         <option value="half">Moving up to half speed</option>
         <option value="fast">Moving faster</option>
       </select></label>
-      <label><input type="checkbox" checked={temperature} onChange={e => setTemperature(e.target.checked)} /> Heat or cold</label>
+      <label><input type="checkbox" checked={temperature || extremeCold} disabled={extremeCold} onChange={e => setTemperature(e.target.checked)} /> Heat or cold</label>
+      <label><input type="checkbox" checked={extremeCold} onChange={e => setExtremeCold(e.target.checked)} /> Extreme cold</label>
       <label>Protection from an ally<select value={shared} onChange={e => setShared(Number(e.target.value))}>
         <option value="0">None</option><option value="2">+2</option><option value="4">+4</option>
       </select></label>

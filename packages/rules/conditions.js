@@ -60,6 +60,8 @@ function stackEffects(matches) {
 
 // Resolve older saved effects consistently for roll bonuses and consumption.
 export function effectTarget(condition, effect) {
+  if (condition.sourceId === 'future.rule.explorer-resolve' && effect.target === 'save.all') return 'save.fear'
+  if (condition.sourceId === 'core.fearless' && effect.target === 'save.will') return 'save.will.fear'
   if (condition.sourceId === 'fallout.perk.snake-eater' && effect.target === 'save.fortitude') return 'save.poison'
   if (effect.target === 'skill.check' && effect.scope?.skill) return `skill.${effect.scope.skill}.check`
   return effect.target

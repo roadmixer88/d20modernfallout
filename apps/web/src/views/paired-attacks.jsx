@@ -15,12 +15,13 @@ function Hand({ hand, onRoll, character, onCombatChange }) {
   const amount = dice && damageRoll.modifier != null ? dice.adjustment + damageRoll.modifier : null
   const formula = amount == null ? 'unavailable' : dice.count + 'd' + dice.sides + (amount ? signedModifier(amount) : '')
   const options = { modes: [], substitutions: [], threat: 20, ...profile.options }
-  const roll = { ...profile, weapon: { ...profile.weapon, name }, options, damageRoll,
+  const roll = { ...profile, weapon: { ...profile.weapon, name }, options, damageRoll, highest: attacks[0],
     rollKey: 'hand-' + label + '-' + profile.key }
   const renderAttack = strike => attacks.map((attack, i) => {
     const extra = i === 1 && hand.extra
     const number = hand.extra && i > 1 ? i : i + 1
-    return <RollButton key={i} onRoll={strike} label={name + ' ' + (extra || 'attack ' + number)} {...attack}>
+    const rollAttack = strike && (spec => strike(i === 0 && label === 'Primary' && options.forceCritical ? { ...spec, knockout: true } : spec))
+    return <RollButton key={i} onRoll={rollAttack} label={name + ' ' + (extra || 'attack ' + number)} {...attack}>
       {extra || 'Attack ' + number} {attack.modifier == null ? 'unavailable' : signedModifier(attack.modifier)}
     </RollButton>
   })
@@ -28,7 +29,8 @@ function Hand({ hand, onRoll, character, onCombatChange }) {
     <strong>{name}</strong>
     <div className="quick-attack-actions">
       <NamedActions profile={roll} character={character} onRoll={onRoll} onChange={onCombatChange}
-        showTotals renderAttack={renderAttack} damageTotal={formula + (options.extraDice ? ' + ' + options.extraDice : '')} />
+        showTotals renderAttack={renderAttack} damageTotal={formula + (options.extraDice ? ' + ' + options.extraDice : '') +
+          (options.mutationDice ?? []).map(die => ' + ' + die.extra).join('')} />
     </div>
   </div>
 }

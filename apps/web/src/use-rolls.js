@@ -1,4 +1,6 @@
 import { useRef, useState } from 'react'
+import { carrying } from '../../../packages/rules/carrying.js'
+import { actsAsDisabled, finishDisabledAction, pendingAttack, reserveAttack } from '../../../packages/rules/injury-recovery.js'
 import { rollDice } from '../../../packages/rules/dice.js'
 import { hasJinx, jinxedFailure } from '../../../packages/rules/jinxed.js'
 import { applySpecialRoll, rollWithTraits, transferPoints } from '../../../packages/rules/special-rolls.js'
@@ -81,6 +83,14 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
   }
 
   function handleAbility(event) {
+    if (event.type === 'finish-disabled') {
+      const result = finishDisabledAction(character, event.action)
+      if (!result.error) {
+        resolveRoll()
+        resetTurn()
+      }
+      return saveAbility(result)
+    }
     if (event.type === 'total-defense') {
       const result = startTotalDefense(character)
       if (!result.error) {
@@ -118,10 +128,13 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
 
   function sheetRoll(spec) {
     const { targets = [] } = spec
+    const attack = targets.includes('attack.roll') && !spec.confirmation
+    if (attack && (pendingAttack(character) || carrying(character, equipment?.activeArmor).overloaded)) return
     if (spec.fastShot && character.abilityUses?.['round:fast-shot']) return
     if (combatActionBlock(character) && targets.some(target => target.startsWith('attack.') || target === 'damage.roll')) return
     if (targets.includes('damage.roll')) {
       const extras = spec.extraDice ? [{ extra: spec.extraDice, name: spec.extraName ?? 'Streetfighting' }] : []
+      extras.push(...(spec.mutationDice ?? []))
       for (const row of activeAbilities(character)) {
         if (!row.extraDamageDice || (row.duration === 'roll' && !row.effects.some(e => targets.includes(e.target)))) continue
         extras.push({ extra: row.extraDamageDice + 'd6', name: row.name })
@@ -136,6 +149,8 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
     const result = recordRoll({ ...spec, interactive: true })
     if (result != null) {
       let updated = consumeRoll(character, targets)
+      if (attack && actsAsDisabled(character)) updated = reserveAttack(updated)
+      if (spec.mutationUse) updated = { ...updated, abilityUses: { ...updated.abilityUses, ['round:' + spec.mutationUse]: 1 } }
       if (spec.fastShot) updated = { ...updated, abilityUses: { ...updated.abilityUses, 'round:fast-shot': 1 } }
       if (spec.scourge) updated = { ...updated, abilityUses: { ...updated.abilityUses, 'round:scourge': 1 } }
       if (spec.cleave) updated = { ...updated, abilityUses: { ...updated.abilityUses, 'round:cleave': 1 } }

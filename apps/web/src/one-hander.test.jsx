@@ -12,6 +12,15 @@ import { weaponProfile } from './views/attack-profiles.jsx'
 const actor = { ...sampleCharacter, created: true, id: 'hander',
   specialAbilities: [{ name: 'One Hander' }], feats: [{ name: 'Personal Firearms Proficiency' }] }
 
+test.each([['Chain', 5], ['Whip', 1], ['legacy', 5]])('490a-M1 combat checks the specialized proficiency option %s', (option, expected) => {
+  const name = 'Exotic Melee Weapon Proficiency'
+  const proficiency = name + ' (Chain)'
+  const feat = option === 'legacy' ? { name: proficiency } : { name, option }
+  const hero = { ...actor, specialAbilities: [], feats: [feat, { name: 'Weapon Focus', option: 'Chain' }] }
+  const weapon = { id: 'chain', name: 'Chain', proficiency, attackType: 'Melee', damage: '1d6' }
+  expect(weaponProfile(hero, { size: 'medium' }, null, weapon).attack.modifier).toBe(expected)
+})
+
 test.each([['browning-high-power', 1], ['m1-garand', -1]])('One Hander changes %s attacks once, leaving damage intact (Fallout pp. 15, 62–63)', (id, bonus) => {
   const weapon = { ...STARTING_GEAR_ITEMS[id], id }
   const profile = hero => weaponProfile(hero, { size: 'medium' }, null, weapon)

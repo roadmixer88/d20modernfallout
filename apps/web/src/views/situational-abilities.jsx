@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { hasJinx } from '../../../../packages/rules/jinxed.js'
+import { actsAsDisabled, pendingAttack } from '../../../../packages/rules/injury-recovery.js'
 import { effectTarget } from '../../../../packages/rules/conditions.js'
 import { combatActionBlock, totalDefenseBonus, totalDefenseId } from '../../../../packages/rules/total-defense.js'
 import { actionPointLimit, trustRecipients } from '../../../../packages/rules/special-rolls.js'
@@ -48,6 +49,7 @@ function AbilityForm({ character, roster, equipment, ability, labels, act }) {
     Number(amount) < input.min || Number(amount) > input.max)) ||
     (ability.changeSpecies && (!option.trim() || option.trim().toLowerCase() === ability.currentSpecies?.toLowerCase()))
   const { limit, check } = ability
+  const remaining = limit && limit.uses - used(character, ability)
   const reason = (!eligible.length && 'No eligible allies saved in this browser.') ||
     blocked(character, ability, targets) || (ability.choice && !options.length && 'No eligible ' + ability.choice + ' available.')
   const dice = ability.effectDice ?? (ability.actionDice && 'Best of ' + ability.actionDice + 'd6')
@@ -56,7 +58,8 @@ function AbilityForm({ character, roster, equipment, ability, labels, act }) {
     <strong>{[ability.plan ? 'Duration varies by check' : duration(ability),
       ability.cost ? ability.cost + ' AP' : null,
       ability.opportunity && (ability.opportunity - (character.abilityUses?.['round:opportunity'] ?? 0)) + ' opportunities left this round',
-      limit && (limit.uses - used(character, ability)) + ' of ' + limit.uses + ' left this ' + limit.period,
+      limit?.period === 'harvest' ? remaining + (remaining === 1 ? ' harvest available' : ' harvests available') :
+        limit && remaining + ' of ' + limit.uses + ' left this ' + limit.period,
       check && check.dc != null && 'DC ' + (check.dc + (ability.choice === 'craft' ? Number(amount) : targets.length * (check.perTarget ?? 0))),
       ability.plan ? null : dice ? '+' + dice : effects(ability, labels)].filter(Boolean).join(' · ')}</strong>
     {ability.medical === 'surgery' && <>
@@ -133,15 +136,22 @@ export function SituationalAbilities({ hasTurn, character, roster, equipment, on
   const abilities = availableAbilities(character)
   const active = activeAbilities(character)
   const periods = Object.keys(character.abilityUses ?? {}).map(key => key.split(':')[0])
+  periods.push(...abilities.flatMap(ability => ability.clocks ?? []))
   if (hasTurn && !periods.includes('round')) periods.push('round')
   const officers = trustRecipients(character, roster)
   if (character.conditions?.some(row => recoveryKinds.includes(row.kind)) && !periods.includes('day')) periods.push('day')
-  const actionBlock = combatActionBlock(character)
+  const actionBlock = combatActionBlock(character) || (pendingAttack(character) && 'Roll any confirmation and damage before finishing your attack.')
   const labels = new Map(conditionTargets(character, equipment).map(item => [item.target, item.label]))
   const ability = abilities.find(item => item.id === selected) ??
     abilities.find(item => item.id !== 'core.surgery' || item.carriedKit || !item.check.bonus) ?? abilities[0]
   const act = event => report(onAction(event))
   return <div className="situational">
+    {pendingAttack(character)
+      ? <button type="button" onClick={() => act({ type: 'finish-disabled', action: 'attack' })}>Finish attack · −1 HP</button>
+      : !actionBlock && actsAsDisabled(character) && <>
+        <button type="button" onClick={() => act({ type: 'finish-disabled', action: 'move' })}>Finish move</button>
+        <button type="button" onClick={() => act({ type: 'finish-disabled', action: 'strenuous' })}>Finish strenuous action · −1 HP</button>
+      </>}
     {onNearbyJinx && !hasJinx(character) && <label>
       <input type="checkbox" checked={nearbyJinx} onChange={event => onNearbyJinx(event.target.checked)} />
       Within 30 ft of someone with Jinxed
@@ -176,7 +186,8 @@ export function SituationalAbilities({ hasTurn, character, roster, equipment, on
         onClick={() => act({ type: 'end', id: row.id, prevent: true })}>End without fatigue · 1 AP</button>}
     </div>)}
     {periods.some(period => period === 'day' || period === 'week') &&
-      <small>Starting a new day or week ends active abilities and resets uses on this sheet.</small>}
+      <small>Starting a new day or week ends active abilities and resets uses for that period.
+        {abilities.some(item => item.limit?.period === 'harvest') && ' Unclaimed Bonsai harvests carry over.'}</small>}
     <div className="ability-clock">
       {(periods.includes('round') || active.some(row => row.duration === 'round')) && <button type="button" onClick={() => act({ type: 'round' })}>Next round</button>}
       {(character.initiativeCount != null || periods.includes('combat') || active.some(row => row.duration === 'combat')) &&

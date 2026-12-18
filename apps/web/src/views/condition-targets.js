@@ -32,6 +32,8 @@ export function conditionTargets(character, equipment) {
       'save.disease': 'Fortitude versus non-airborne disease only',
       'save.airborne': 'Fortitude versus airborne pathogens only',
       'save.electrical': 'Fortitude when taking electrical damage only',
+      'save.fear': 'Saves against fear only',
+      'save.will.fear': 'Will against fear only',
     }),
     ...choices('Ability scores', { 'ability.all.score': 'All ability scores' }),
     ...character.abilities.map(({ name }) => ({

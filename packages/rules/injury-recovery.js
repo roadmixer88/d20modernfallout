@@ -25,10 +25,38 @@ export function injuryStatus(character) {
 }
 
 // Core PDF pp. 132, 142–143. Required saves and care from others remain available.
+export function actsAsDisabled(character) {
+  const status = injuryStatus(character)
+  return Boolean(status?.conscious || ['disabled', 'awake', 'healing'].includes(status?.phase))
+}
+
+// CORE-22, CORE-63. Reserve at the attack roll. Confirmation and damage
+// belong to that same action. Complete once, even across save/reload.
+const pendingKey = 'round:disabled-attack'
+const spentKey = 'round:disabled-action'
+export const pendingAttack = character => Boolean(character.abilityUses?.[pendingKey])
+export function reserveAttack(character) {
+  return { ...character, abilityUses: { ...character.abilityUses, [pendingKey]: 1 } }
+}
+
+export function finishDisabledAction(character, action) {
+  const pending = pendingAttack(character)
+  if (pending ? action !== 'attack' : !['move', 'strenuous'].includes(action) ||
+      !actsAsDisabled(character) || injuryActionBlock(character)) {
+    return { error: 'No disabled action available.' }
+  }
+  const uses = { ...character.abilityUses, [spentKey]: 1 }
+  delete uses[pendingKey]
+  const cost = action === 'move' ? 0 : 1
+  const updated = { ...character, hp: character.hp - cost, abilityUses: uses }
+  return { updated: reconcileInjury(character, updated), message: cost ? 'Action complete · −1 HP.' : 'Move complete.' }
+}
+
 export function injuryActionBlock(character) {
   const status = injuryStatus(character)
   if (status?.phase === 'dead') return 'A dead character cannot act.'
   if (status?.phase === 'stable' || (status?.phase === 'dying' && !status.conscious)) return 'An unconscious character cannot act.'
+  if (character.abilityUses?.[spentKey]) return 'You already used your disabled action this round.'
 }
 
 // Core pp. 142–143, 182. Expiring effects can restore the maximum but

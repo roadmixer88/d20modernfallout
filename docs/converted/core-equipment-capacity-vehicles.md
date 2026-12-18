@@ -4,6 +4,10 @@ Source: D20 Modern - Core Rulebook.pdf, physical pages 122–128, printed pages 
 
 ## Carrying Capacity
 
+**In 2277** count the weight you actually carry. Exclude stored gear and clothing you are wearing. If an item lacks a weight, apply the load established by known weights and treat that total as a minimum. Keep fractional thresholds, including Small Frame’s ×0.8 adjustment. A weight above the light limit immediately counts as at least medium.
+
+For speeds missing from the tables, use two-thirds speed under a medium load and half speed under a heavy load, rounding down to the nearest 5 feet. Use a slower armor limit if applicable. Above maximum, shed weight before attacking. You lose your positive Dexterity bonus to Defense and can only stagger 5 feet as a full-round action with up to twice the maximum load (FALLOUT-56).
+
 ### Table 4-11 — Carrying Capacity
 
 Source: PDF page 122, printed page 121.

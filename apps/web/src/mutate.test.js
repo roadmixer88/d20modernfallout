@@ -9,7 +9,7 @@ function advance(remove, add, sheet = {}, choices = {}) {
   const hero = { ...sampleCharacter, species: 'Human', level: 8, effectiveLevel: 8, xp: 60000,
     classes: [{ name: 'Strong', levels: 8 }], talents: [], specialAbilities: [{ name: remove }], ...sheet }
   const draft = { classId: 'core.class.strong-hero', hpRoll: 4, profession: 3,
-    talent: { id: 'core.talent.melee-smash' }, general: { id: 'fallout.feat.mutate' },
+    talent: { id: 'core.talent.melee-smash' }, general: choices.general ?? { id: 'fallout.feat.mutate' },
     exchange: { remove, add, ...choices }, traitFeat: choices.feat }
   const catalog = progressionCatalog(hero, listCampaignRules())
   const { budget } = levelUp(hero, catalog, draft)
@@ -17,6 +17,38 @@ function advance(remove, add, sheet = {}, choices = {}) {
 }
 const granted = (name, source) => ({ name, details: [['Source', source]] })
 const play = (hero, name) => hero.play.find(row => row[0] === name)[1]
+
+// Core pp. 83–84, 90. Fallout pp. 16, 19 and FALLOUT-51.
+function chainHero(legacy) {
+  const weaponFeat = (name, option) => legacy ? granted(name + ' (' + option + ')', 'Starting feat')
+    : { ...granted(name, 'Starting feat'), option }
+  const proficiency = 'Exotic Melee Weapon Proficiency'
+  return { species: 'Ghoul', feats: [
+    weaponFeat(proficiency, 'Chain'), weaponFeat(proficiency, 'Kama'),
+  ] }
+}
+
+test.each([false, true])('490a-H1 Mutate blocks lost Chain proficiency even with GM confirmation (legacy %s)', legacy => {
+  const ghoul = chainHero(legacy)
+  ghoul.feats.push({ name: 'Weapon Focus (Chain)' }, { name: 'Weapon Finesse', option: 'Chain' })
+  const apply = weapon => advance('Fear the Reaper', 'Kamikaze', ghoul,
+    { confirmed: true, bonus: 'Exotic Melee Weapon Proficiency (' + weapon + ')' })
+  const result = apply('Chain')
+  expect(result.errors.join()).toContain('Weapon Focus')
+  expect(result.errors.join()).toContain('Weapon Finesse')
+  expect(result.character).toBeNull()
+  expect(apply('Kama').errors).toEqual([])
+})
+
+test.each([false, true])('490a-M1 level-up offers and awards Weapon Focus only for proficient exotic weapons (legacy %s)', legacy => {
+  const ghoul = chainHero(legacy)
+  const apply = option => advance('Jinxed', '', ghoul, { general: { id: 'core.feat.weapon-focus', option, confirmed: true } })
+  const result = apply('Chain')
+  expect(result.slots.find(s => s.key === 'general').choices).toContain('Chain')
+  expect(result.errors).toEqual([])
+  expect(result.character.feats.at(-1)).toMatchObject({ name: 'Weapon Focus', option: 'Chain' })
+  expect(apply('Three-section staff').character).toBeNull()
+})
 
 test('Mutate needs an owned trait, a distinct eligible replacement and any required choices', () => {
   expect(advance('Jinxed', 'Kamikaze', { specialAbilities: [] }).errors.join()).toContain('starting trait')

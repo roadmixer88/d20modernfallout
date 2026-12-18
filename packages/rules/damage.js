@@ -84,7 +84,8 @@ export function delayDamage(character, amount, physical, activeArmor) {
   if (!Number.isSafeInteger(loss) || loss <= 0) return { error: 'No HP loss to delay. Use Take damage to apply protection.' }
   const row = {
     id: 'core.delay-damage', kind: 'ability', name: 'Delay Damage', group: 'core.delay-damage',
-    duration: 'round', rounds, effects: [], delayedHit: { loss, damage, massive: physical && meetsThreshold(character, damage) },
+    duration: 'round', rounds, effects: [], delayedHit: { loss, damage, massive: physical && meetsThreshold(character, damage),
+      ...(physical === 'electrical' && { electrical: true }) },
     description: loss + ' HP loss pending. DR and temporary HP already applied.',
   }
   return {
@@ -98,7 +99,7 @@ export function delayDamage(character, amount, physical, activeArmor) {
 // Select a single reduction per hit. Internal HP damage bypasses armor.
 export function damageReduction(character, activeArmor, physical) {
   const weapon = physical === true
-  const energy = physical === 'energy'
+  const energy = physical === 'energy' || physical === 'electrical'
   // Fallout PDF pp. 30–31. Glowing One 8 grants DR 4.
   let reduction = character.classes?.some(c => c.name === 'Glowing One' && c.levels >= 8) ? 4 : 0
   // Fallout PDF p. 20, Core PDF p. 25. Use the highest applicable flat
@@ -107,7 +108,7 @@ export function damageReduction(character, activeArmor, physical) {
   const tough = toughReduction(character)
   if (hide) reduction = Math.max(reduction, 3)
   if (weapon) reduction = Math.max(reduction, tough)
-  if (weapon || energy || physical === 'armor') {
+  if (weapon || energy || physical === 'armor' || physical === 'fire') {
     // Fallout d20 Rules, PDF pp. 74–75, Tables 5-17 through 5-19.
     if (Number.isSafeInteger(activeArmor?.dr)) reduction = Math.max(reduction, activeArmor.dr)
     if (energy && activeArmor?.name === 'Tesla Armor') reduction = Math.max(reduction, 10)
@@ -121,12 +122,21 @@ export function damageReduction(character, activeArmor, physical) {
       }
     }
   }
+  // Fallout p. 18. This perk is always on. Older saves can also have
+  // the former single-use activation prepared for the next hit.
+  let scars = featCount(character, 'Hide of Scars') > 0
   for (const [source, amount] of conditionRows(character, ['stat.damage-reduction'])) {
     const name = source?.trim().toLowerCase()
+    // FALLOUT-55. Smart Survival and Hide of Scars are additional benefits.
+    if (name === 'hide of scars' && amount === 5) {
+      scars = true
+      continue
+    }
     if (hide && name === 'tough hide' && amount === 3) continue
     if (tough && name === 'damage reduction ' + tough + '/—' && amount === tough) continue
     reduction += amount
   }
+  if (scars && physical !== 'fire') reduction += 5
   return Math.max(0, reduction)
 }
 
@@ -178,23 +188,24 @@ export function applyNetDamage(character, damage, combatHit = false) {
   }
   conditions = conditions.filter(row => row.kind !== 'ability' || row.duration !== 'damage')
   hp -= remaining
-  if (combatHit && massiveDamageSave(character, damage, hp)) conditions.push(massiveCheck(damage))
+  if (combatHit && massiveDamageSave(character, damage, hp)) conditions.push(massiveCheck(damage, combatHit === 'electrical'))
   return { hp, conditions }
 }
 
 // Preserve a pending massive damage check across navigation and reload.
-function massiveCheck(damage) {
+function massiveCheck(damage, electrical) {
   return { kind: 'massive-damage', id: crypto.randomUUID(), name: 'Massive damage',
+    ...(electrical && { against: 'electrical' }),
     description: 'Resolve a DC 15 Fortitude save in Combat for a hit dealing ' + damage + ' damage.', effects: [] }
 }
 
-export function settleDelayedHit(character, { loss, damage, massive }) {
+export function settleDelayedHit(character, { loss, damage, massive, electrical }) {
   const hp = character.hp - loss
   if (!Number.isSafeInteger(loss) || loss <= 0 || !Number.isSafeInteger(hp)) {
     return { error: 'Check current HP before resolving delayed damage.' }
   }
   const check = massive && hp > 0
-  const conditions = check ? [...character.conditions, massiveCheck(damage)] : character.conditions
+  const conditions = check ? [...character.conditions, massiveCheck(damage, electrical)] : character.conditions
   return { updated: { ...character, hp, conditions },
     message: 'Delay Damage ended · ' + loss + ' HP lost.' + (check ? ' Resolve massive damage in Combat.' : '') }
 }

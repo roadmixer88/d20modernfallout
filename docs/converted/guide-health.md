@@ -167,6 +167,8 @@ Prices come from Fallout, in local currency. A missing price does not imply free
 
 **Psychotic in 2277.** Psycho gives +6 Strength and Dexterity, −6 Intelligence and DR 10. Withdrawal gives −1 Strength and Dexterity. Keep the usual addiction chance and timing (Fallout pp. 19, 52–53).
 
+**Damage reduction in 2277.** Use the highest ordinary reduction per hit. Add Hide of Scars once for nonfire damage and Smart Survival once when you spend the action point. With Psycho and Smart Survival, a hit for 12 deals 2 damage (Core p. 177, Fallout pp. 18, 52–53, FALLOUT-55).
+
 ### Chem variants by source
 
 **When penalties begin.** In *Fallout d20 Rules* (pp. 52–53), the penalties follow the dose even without addiction. After Burner wears off after 1 hour, Jet after about 5 hours, Psycho after 6 hours, and Buffout and standard Mentats after 24 hours. *Drugs in the Wasteland* (p. 1) lists these penalties under withdrawal, triggered when an addicted character misses the next dose.

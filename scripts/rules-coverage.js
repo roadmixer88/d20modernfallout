@@ -1,0 +1,132 @@
+// Inventory the same rendered material players read, including merged articles.
+// A paragraph, list item or table row can contain several mechanics. Never infer
+// that testing one workflow verifies a whole paragraph, heading or book.
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { JSDOM } from 'jsdom'
+import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { scenarios, guides } from './rules-scenarios.js'
+import { adjudications } from './rules-adjudications.js'
+import { workflows } from './rules-workflows.js'
+import { coverageSummary } from './coverage-summary.js'
+
+const root = fileURLToPath(new URL('../', import.meta.url))
+const read = path => readFileSync(resolve(root, path), 'utf8').replaceAll('\r','')
+const digest = value => createHash('sha256').update(value).digest('hex').slice(0, 20)
+const output = resolve(root, 'reports')
+mkdirSync(output, {recursive: true})
+const snapshot = 'docs/rules-inventory.json'
+const inventory = {}
+const rows = []
+const anchors = new Set()
+const ids = new Set()
+const errors = []
+const statuses = ['partial','manual','GM','reference only','unimplemented','unverified']
+const run = process.argv.includes('--results') ? JSON.parse(read('reports/vitest.json')).testResults : null
+const results = new Map(run?.map(suite=>[suite.name.replaceAll('\\','/'),suite.assertionResults]))
+function tests(file) {
+  return results.get(resolve(root,file).replaceAll('\\','/')) ?? []
+}
+function checkMapping(key, [state, reason, code, suite]) {
+  if (!statuses.includes(state) || !reason || (state === 'partial' && !(code && suite))) errors.push('Invalid coverage mapping ' + key)
+  for (const path of [code, suite]) if (path && !existsSync(resolve(root,path))) errors.push('Missing ' + path)
+  if (run && suite && !tests(suite).some(t => t.status === 'passed')) errors.push('Suite not run ' + suite)
+}
+for (const [guide, pattern, ...mapping] of workflows) {
+  if (!guides[guide] || !(pattern instanceof RegExp) || pattern.global) errors.push('Invalid workflow ' + guide)
+  checkMapping(guide + pattern, mapping)
+}
+const folder = 'apps/web/public/compendium/'
+const actual = readdirSync(resolve(root, folder)).filter(f => /^guide-.*\.html$/.test(f)).sort()
+if (actual.length !== 17 || actual.some(f => !guides[f.slice(6,-5)])) throw Error('Check guide inventory and build the compendium first.')
+const clean = text => text.replace(/\s+/g, ' ').trim()
+for (const file of actual) {
+  const name = file.slice(6,-5)
+  const html = read(folder + file)
+  const body = html.slice(html.indexOf('<h1 ')).split(/<aside class="related"|<nav class="pagination"|<\/main>/)[0]
+  const section = JSDOM.fragment(body)
+  let anchor, title, ordinal, mapping
+  const stack = []
+  const routes = workflows.filter(([guide]) => name === guide)
+  const headings = []
+  const start = rows.length
+  for (const el of section.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,tbody tr,dt,dd')) {
+    if (el.closest('nav,aside,figure')) continue
+    if (/^H[1-6]$/.test(el.tagName)) {
+      anchor = name + '#' + el.id
+      anchors.add(anchor)
+      title = clean(el.textContent)
+      headings.push(title)
+      stack.length = Number(el.tagName[1]) - 1
+      stack.push(title)
+      mapping = undefined
+      for (const heading of [...stack].reverse()) {
+        const route = heading && routes.find(([,pattern]) => pattern.test(heading))
+        if (route) { mapping = route.slice(2); break }
+      }
+      ordinal = 0
+      continue
+    }
+    if (!anchor || el.matches('p.source') || el.closest('td') || el.parentElement?.closest('li')) continue
+    const text = clean(el.tagName === 'TR' ? [...el.cells].map(c=>c.textContent).join(' | ') : el.textContent)
+    if (!text) continue
+    rows.push([anchor + '/' + ++ordinal, name, title, text,
+      ...(mapping ?? ['unverified', guides[name], '', '']), file + '#' + anchor.split('#')[1]])
+  }
+  if (rows.length === start) throw Error('Empty source ' + file)
+  for (const [,pattern] of routes) {
+    if (!headings.some(heading => pattern.test(heading))) errors.push('Unmatched guide heading ' + name + ' ' + pattern)
+  }
+  const items = rows.slice(start)
+  inventory[name] = { passages: items.length, hash: digest(clean(section.textContent)),
+    ...Object.fromEntries(statuses.map(state => [state,items.filter(row=>row[4] === state).length])) }
+}
+const rulings = new Map()
+for (const line of read('docs/rules-adjudication-questions.md').split('\n')) {
+  const match = /^\| ([A-Z]+-\d+\w*) \| (.*?) \| (.*) \|$/.exec(line)
+  if (!match) continue
+  const [,id,title,body] = match
+  if (rulings.has(id)) throw Error('Duplicate ruling ' + id)
+  rulings.set(id, [title,body])
+}
+if (!rulings.size) throw Error('No rulings found')
+inventory.adjudications = Object.fromEntries([...rulings].map(([id,row])=>[id,digest(row.join('|'))]))
+const byRuling = new Map()
+for (const [id, guide, subject, path, source, module, file, pattern = id, decision = ''] of scenarios) {
+  if (ids.has(id)) errors.push('Duplicate case ' + id)
+  ids.add(id)
+  if (!guides[guide] || !path || !source || !subject) errors.push('Incomplete case ' + id)
+  const test = 'apps/web/src/' + file
+  for (const f of [module, test]) if (!existsSync(resolve(root,f))) errors.push('Missing ' + f)
+  if (!read(test).includes(pattern)) errors.push('Test missing ' + pattern)
+  const matches = tests(test).filter(t=>t.fullName.includes(pattern))
+  if (run && (!matches.length || matches.some(t=>t.status !== 'passed'))) errors.push('Missing or unsuccessful regression ' + id)
+  for (const key of decision.split(' ').filter(Boolean)) {
+    if (!rulings.has(key)) errors.push('Unknown ruling ' + key)
+    if (!byRuling.has(key)) byRuling.set(key, [])
+    byRuling.get(key).push(id)
+  }
+  rows.push([id,guide,subject,source + ' ' + decision,run && matches.length && matches.every(t=>t.status==='passed') ? 'tested' : 'unverified',path,module,test + ' / ' + pattern,''])
+}
+for (const id of Object.keys(adjudications)) if (!rulings.has(id)) errors.push('Obsolete ruling ' + id)
+for (const [id,[title,body]] of rulings) {
+  if (!adjudications[id]) { errors.push('Unclassified ruling ' + id); continue }
+  checkMapping(id,adjudications[id])
+  const [status,reason,code,test] = adjudications[id]
+  const cases = byRuling.get(id) ?? []
+  rows.push([id,'adjudication',title,body,status,[reason,...cases].join(' · '),code,test,'docs/rules-adjudication-questions.md'])
+}
+const encoded = JSON.stringify(inventory,null,2)+'\n'
+const index = 'docs/rules-coverage.md'
+const summary = coverageSummary(inventory,guides,scenarios,adjudications,statuses)
+if (process.argv.includes('--update') && !errors.length) writeFileSync(resolve(root,index),summary)
+if (!existsSync(resolve(root,index)) || read(index) !== summary) errors.push('Review the matrix and run npm run coverage:update.')
+if (process.argv.includes('--update') && !errors.length) writeFileSync(resolve(root,snapshot),encoded)
+if (!existsSync(resolve(root,snapshot)) || read(snapshot) !== encoded) errors.push('Guides or adjudications changed. Review related cases then run npm run coverage:update and inspect the diff.')
+const csv = [['ID','Guide','Subject','Source or rule text','Status','Workflow or case IDs','Implementation','Test / name includes','Guide link'], ...rows]
+const quote = s => '"' + (/^[=+@-]/.test(s) ? "'" : '') + s.replaceAll('"','""') + '"'
+writeFileSync(resolve(output,'rules-coverage.csv'),'\ufeff'+csv.map(row=>row.map(quote).join(',')).join('\r\n'))
+console.log(actual.length + ' guides, ' + anchors.size + ' headings, ' + (rows.length-ids.size-rulings.size) + ' passages, ' +
+  rulings.size + ' rulings, ' + ids.size + ' cases. See reports/rules-coverage.csv')
+if (errors.length) throw Error(errors.join('\n'))

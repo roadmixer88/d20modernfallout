@@ -1,6 +1,7 @@
 import { VehicleSpeed } from './vehicle-speed.jsx'
+import { pendingAttack } from '../../../../packages/rules/injury-recovery.js'
 import React from 'react'
-import { adjacentTarget, isLongarm, meleeTrades, objectSizes, improvisedAttack } from '../../../../packages/rules/attack-options.js'
+import { adjacentTarget, isLongarm, meleeTrades, objectSizes, improvisedAttack, rabidAttack } from '../../../../packages/rules/attack-options.js'
 import { featCount } from '../../../../packages/rules/passives.js'
 import { diceFormula } from '../../../../packages/rules/dice.js'
 import { unarmedConfirmation, unarmedHit } from '../../../../packages/rules/unarmed.js'
@@ -63,16 +64,22 @@ export function AttackOptions({ character, onCombatChange, attacks, species }) {
 
 // CORE-11 and Fallout PDF pp. 31–32, 37–38. The player declares the
 // other character's outcome. Keep the attack's original modifier.
-export function FollowUp({ character, attack, onStrike, ranged, onRoll }) {
-  if (!attack || !onStrike) return null
+export function FollowUp({ character, attack, highest, onStrike, ranged, onRoll }) {
+  if (!attack || !onStrike || pendingAttack(character)) return null
   const capstone = name => character.classes?.some(c => c.name === name && c.levels >= 10)
   const great = !ranged && featCount(character, 'Great Cleave') > 0
   const eligible = ranged ? capstone('Scourge of the Wastes') : featCount(character, 'Cleave') > 0
   const key = ranged ? 'scourge' : 'cleave'
   const label = ranged ? 'Scourge' : great ? 'Great Cleave' : 'Cleave'
   const ranks = character.skills?.find(skill => skill.name === 'Intimidate')?.ranks ?? 0
+  const rabid = rabidAttack(character, highest)
+  const canFollow = great || (eligible && !character.abilityUses?.['round:' + key])
   return <>
-    {(great || (eligible && !character.abilityUses?.['round:' + key])) &&
+    {rabid && canFollow && <small>Choose one bonus attack for this hit.</small>}
+    {rabid && <button type="button" onClick={() => onStrike(rabid)}>
+      Rabid · killed a foe, another in reach
+    </button>}
+    {canFollow &&
       <button type="button" title={'After a drop below 0 HP or massive damage knockout, without moving. ' +
         (ranged ? 'Another target within one range increment.' : 'Another adjacent opponent.')}
         onClick={() => onStrike({ ...attack, label, cleave: !great && !ranged, scourge: ranged })}>
@@ -96,7 +103,8 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
   const last = state.last?.id === rollKey ? state.last : null
   const threat = last?.threat
   const checks = options.automatic ? 0 : options.heavy ? 2 : 1
-  const confirmed = last?.confirmed || (threat && options.automatic && last.hit !== false)
+  const knockout = last?.attack?.knockout && last.hit !== false
+  const confirmed = last?.confirmed || knockout || (threat && options.automatic && last.hit !== false)
   const factor = options.criticalFactor ?? 2
   const copies = 1 + (confirmed ? factor - 1 : 0) + Number(!!options.sunder)
   const formula = diceFormula(damage)
@@ -118,7 +126,7 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
   } })
   function confirm() {
     const roll = unarmedConfirmation(character, last.attack)
-    onRoll({ ...roll, cleave: false, scourge: false, label: name + ' critical confirmation', dice: '1d20', onNatural: (die, failed, total, { weapon: publish = update } = {}) => {
+    onRoll({ ...roll, confirmation: true, cleave: false, scourge: false, label: name + ' critical confirmation', dice: '1d20', onNatural: (die, failed, total, { weapon: publish = update } = {}) => {
       const hit = !failed && unarmedHit(die, roll.modifier, state.target, total)
       const passed = last.checks + 1
       publish({ last: { ...last, checks: passed, failed: hit === false,
@@ -127,22 +135,29 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
   }
   function deal(spec) {
     onRoll({ ...spec, strengthDamage: weapon.damageAbility === 'STR', critical: !!confirmed, copies, multiplier: options.increased ? 1.5 : undefined,
+      ...(options.mutationDice && { mutationDice: options.mutationDice }),
+      ...(attack.mutationUse && { mutationUse: attack.mutationUse }),
       extraDice: useStreet ? '1d4' : options.extraDice, extraName: useStreet ? 'Streetfighting' : options.mode })
     update({ last: null, street: null, mode: '',
+      ...(last?.attack?.knockout && { unarmed: { ...state.unarmed, choices: { ...state.unarmed?.choices, knockout: false } } }),
       cleave: last?.hit !== false && last?.attack ? { rollKey, attack: last.attack } : null })
   }
   return <>
-    {renderAttack ? renderAttack(options.beyond ? undefined : strike) : <RollButton onRoll={options.beyond ? undefined : strike} label={name + ' attack'} {...attack}>
+    {renderAttack ? renderAttack(options.beyond ? undefined : strike) : <RollButton onRoll={options.beyond ? undefined : strike} label={name + ' attack'} {...attack} modifier={pendingAttack(character) ? null : attack.modifier}>
       {showTotals ? 'Attack ' + attackTotal : 'Attack'}
     </RollButton>}
     <RollButton onRoll={deal} label={name + ' damage'} dice={dice ?? null}
       {...damageRoll} modifier={modifier} rows={rows} minimum={1}>
       {confirmed ? 'Critical damage' : showTotals ? 'Damage ' + damageTotal : 'Damage'}
     </RollButton>
-    {state.cleave?.rollKey === rollKey && <FollowUp character={character} attack={state.cleave.attack} onStrike={strike} ranged={options.ranged} onRoll={onRoll} />}
+    {state.cleave?.rollKey === rollKey && <FollowUp character={character} attack={state.cleave.attack}
+      highest={profile.highest ?? attack} onStrike={strike} ranged={options.ranged} onRoll={onRoll} />}
     {options.beyond && <small>Beyond range</small>}
+    {options.mutationBlock && <small>{options.mutationBlock}</small>}
+    {options.injury && <small>{options.injury}</small>}
+    {knockout && <small>Knockout Punch · automatic nonlethal critical on a hit</small>}
     {options.fastShot && !renderAttack && !options.beyond && <>
-      <button type="button" disabled={!!options.fastShotBlock || attack.modifier == null}
+      <button type="button" disabled={pendingAttack(character) || !!options.fastShotBlock || attack.modifier == null}
         aria-label={'Fast Shot · ' + name} onClick={() => strike({ ...attack, label: 'Fast Shot · ' + name, dice: '1d20' }, true)}>
         Fast Shot
       </button>

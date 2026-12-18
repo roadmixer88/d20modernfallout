@@ -14,6 +14,20 @@ const feature = (sheet, name) => supplementActivations(sheet).find(a => a.name =
 const activate = (sheet, name) => activateAbility(sheet, [], { id: feature(sheet, name).id }, {})
 const round = sheet => advanceAbilities(sheet, { type: 'round' }).updated
 
+test.each([[3,1],[5,2]])('FUTURE-08 Ambassador %i rounds Open Arms down and respects stronger competence (Future p. 18)', (level, amount) => {
+  const target = 'skill.diplomacy.check'
+  const sheet = activate(hero('Ambassador', level), 'Open Arms').updated
+  expect(conditionTotal(sheet, target)).toBe(amount)
+  const stronger = { kind: 'custom', name: 'Credentials', effects: [{ op: 'add', target, value: 3, bonusType: 'competence' }] }
+  expect(conditionTotal({ ...sheet, conditions: [...sheet.conditions, stronger] }, target)).toBe(3)
+})
+
+test('FUTURE-20 Field Officer 5 gets two Defense for one round (Future p. 27)', () => {
+  const sheet = activate(hero('Field Officer', 5), 'Uncanny Survival').updated
+  expect(conditionTotal(sheet, 'defense.total')).toBe(2)
+  expect(conditionTotal(round(sheet), 'defense.total')).toBe(0)
+})
+
 test('supplement modes point to distinct, published features and use catalog skill IDs', () => {
   const rules = listCampaignRules()
   const classes = rules.filter(r => /^(future|past|apocalypse)\.class\./.test(r.id))
@@ -57,7 +71,7 @@ test('Future PDF pp. 25–26 and Past PDF pp. 35–36 keep the two Explorers dis
   expect(feature(ruins, 'Explorer Lore').check).toEqual({ ability: 'INT', bonus: 7 })
   expect(activate(ruins, 'Extra Step').updated.actionPoints).toBe(ruins.actionPoints - 1)
   expect(activate(hero('Ruins Explorer', 10), 'Extra Step').updated.actionPoints).toBe(ruins.actionPoints)
-  expect(savingThrow(activate(ruins, 'Resolve').updated, 'Will').modifier).toBe(3)
+  expect(savingThrow(activate(ruins, 'Resolve').updated, 'Will', { against: 'fear' }).modifier).toBe(3)
 })
 
 test('Apocalypse PDF pp. 62–63 · Mishap Sense stacks with Trap Sense only for the matching roll', () => {

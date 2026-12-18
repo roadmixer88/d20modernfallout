@@ -59,7 +59,7 @@ test('uses temporary scores and manual modifiers while honoring untrained restri
   expect(sheet.querySelector('[aria-label="Roll Sleight of Hand"]')).toBeNull()
 })
 
-test.each([Skills, QuickSkills])('half ranks keep untrained restrictions and exceptions in %s (Core pp. 45–49, 71, 73, 76)', View => {
+test.each([['Skills', Skills], ['QuickSkills', QuickSkills]])('half ranks keep untrained restrictions and exceptions in %s (Core pp. 45–49, 71, 73, 76)', (_, View) => {
   const favoriteSkills = ['Tumble', 'Repair', 'Sleight of Hand']
   const onRoll = vi.fn()
   const show = (ranks, feats = []) => render(<View favoriteSkills={favoriteSkills} onRoll={onRoll}

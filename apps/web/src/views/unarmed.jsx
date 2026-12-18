@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { pendingAttack } from '../../../../packages/rules/injury-recovery.js'
 import { FollowUp } from './attack-options.jsx'
 import { unarmedConfirmation, unarmedDamage, unarmedHit, unarmedProfile } from '../../../../packages/rules/unarmed.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
@@ -44,7 +45,7 @@ export function Unarmed({ character, attack, damage, onRoll, streetSpent, unarme
   }
   function confirm() {
     const roll = unarmedConfirmation(character, last.attack)
-    onRoll({ ...roll, dice: '1d20', label: 'Unarmed critical confirmation',
+    onRoll({ ...roll, confirmation: true, dice: '1d20', label: 'Unarmed critical confirmation',
       onNatural: (die, failed, total, { unarmed: publish = update } = {}) => {
         const checks = last.checks + 1
         const hit = !failed && unarmedHit(die, roll.modifier, defense, total)
@@ -86,8 +87,8 @@ export function Unarmed({ character, attack, damage, onRoll, streetSpent, unarme
       </label>}
       {onRoll && <div className="quick-attack-actions">
         <button type="button" className="roll-button" aria-label="Roll Unarmed attack"
-          disabled={profile.attack.modifier == null} onClick={strike}>Attack {signedModifier(profile.attack.modifier)}</button>
-        <FollowUp onRoll={onRoll} character={character} attack={state.cleave} onStrike={strike} />
+          disabled={pendingAttack(character) || profile.attack.modifier == null} onClick={strike}>Attack {signedModifier(profile.attack.modifier)}</button>
+        <FollowUp onRoll={onRoll} character={character} attack={state.cleave} highest={profile.attack} onStrike={strike} />
         {last?.threat && last.success !== false && !critical && last.checks < confirmations &&
           <button type="button" className="roll-button" aria-label="Roll Unarmed critical confirmation"
             onClick={confirm}>Confirm {last.checks + 1}/{confirmations}</button>}

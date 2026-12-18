@@ -1,0 +1,32 @@
+// Keep the reviewable index in source control. The CSV carries the full text
+// and current run status without putting thousands of passages into this file.
+export function coverageSummary(inventory, guides, scenarios, decisions, statuses) {
+  const lines = [
+    '# Rules coverage matrix', '',
+    'This index maps the 2277 compendium to the sheet. Counts describe passages, not individual rules or a percentage of correctness. A single passage can contain several exceptions. Only a passing named scenario earns **tested** status in the [local report](../reports/rules-coverage.csv) after `npm run verify`.', '',
+    '**Partial** identifies a related implementation and test suite. **Manual** means a player tracks the result. **GM** requires adjudication. **Reference only** covers material outside the sheet workflow. **Unimplemented** indicates a known missing behavior. **Unverified** needs further review. Section classifications inherit from the nearest mapped heading. They are triage notes and do not establish campaign rulings.', '',
+    'See the [review backlog](rules-backlog.md), [campaign decisions](rules-adjudication-questions.md) and [verification workflow](../README.md#rules-regression-workflow). Regenerate this index with `npm run coverage:update`.', '',
+    '## Rendered guides', '',
+    '| Guide | Passages | ' + statuses.join(' | ') + ' | Scenarios |',
+    '|---|' + '---:|'.repeat(statuses.length + 2),
+  ]
+  for (const [guide, label] of Object.entries(guides)) {
+    const item = inventory[guide]
+    lines.push('| [' + guide + '](/compendium/guide-' + guide + '.html) · ' + label + ' | ' + item.passages + ' | ' +
+      statuses.map(state => item[state]).join(' | ') + ' | ' + scenarios.filter(s => s[1] === guide).length + ' |')
+  }
+  lines.push('', '## Named regression scenarios', '',
+    'The 490a cases address the audit of commit `490a0a5`. Each row identifies the path exercised and its source. The [scenario definitions](../scripts/rules-scenarios.js) specify which test titles must pass. The [test inventory](regression-cases.json) also protects each individual test and parameter case across the suite.', '',
+    '| Case | Subject and path | Source | Implementation | Regression |', '|---|---|---|---|---|')
+  const link = path => '[' + path.split('/').at(-1) + '](../' + path + ')'
+  for (const [id,,subject,path,source,module,file,,decision] of scenarios) {
+    lines.push('| ' + id + ' | ' + subject + ' · ' + path + ' | ' + [source,decision].filter(Boolean).join(' · ') + ' | ' +
+      link(module) + ' | ' + link('apps/web/src/' + file) + ' |')
+  }
+  lines.push('', '## Adjudications', '', 'Each entry corresponds to the same ID in the campaign decisions. The local report includes the full ruling.', '',
+    '| Decision | Status | Scope | Implementation | Related suite |', '|---|---|---|---|---|')
+  for (const [id,[status,reason,code,test]] of Object.entries(decisions)) {
+    lines.push('| ' + id + ' | ' + status + ' | ' + reason.replaceAll('|','\\|') + ' | ' + (code ? link(code) : '') + ' | ' + (test ? link(test) : '') + ' |')
+  }
+  return lines.join('\n') + '\n'
+}

@@ -4,6 +4,7 @@ import { listCampaignRules } from '../../../packages/compendium/campaign-rules.j
 import { resolveEvolutionary } from '../../../packages/rules/evolutionary.js'
 import { advancedFeatures } from '../../../packages/rules/advanced-features.js'
 import { sampleCharacter } from './sample.js'
+import { loadCharacter, saveCharacter } from './character-storage.js'
 import { defenseTotal } from './defense.js'
 import { savingThrow } from '../../../packages/rules/character-totals.js'
 import { massiveDamageThreshold, applyDamage } from '../../../packages/rules/damage.js'
@@ -131,6 +132,51 @@ function resolve(features = {}, changes = {}, levels = 5) {
   const updated = resolveEvolutionary(sheet, grants, draft, catalog)
   return { updated, ...grants }
 }
+
+test.each([['Skeletal Reinforcement', 5], ['Enlarged Form', 6]])('FUTURE-91 Neutrad Dependency costs six MP against %s (Future p. 207)', (name, cost) => {
+  const result = resolve({
+    'apocalypse.rule.evolutionary-development': 'Re-Evolution',
+    removeMutation1: '1. ' + name + ' · ' + cost + ' MP', removeDrawback: '1. Neutrad Dependency · 6 MP',
+  }, { mutations: [{ name }], drawbacks: [{ name: 'Neutrad Dependency' }] }, 7)
+  if (cost === 5) expect(result.errors.join()).toContain('exceeds the Re-Evolution allowance')
+  else {
+    expect(result.errors).toEqual([])
+    expect(result.updated.drawbacks).toEqual([])
+  }
+})
+
+test('FUTURE-92 removing one four-point Ability Decay preserves its sibling on reload (Future p. 204)', () => {
+  const drawbacks = ['STR','CON'].map(option => ({ name: 'Ability Decay', option }))
+  const result = resolve({
+    'apocalypse.rule.evolutionary-development': 'Re-Evolution',
+    removeMutation1: '1. Elasticity · 4 MP', removeDrawback: '2. Ability Decay · 4 MP',
+  }, { drawbacks }, 7)
+  expect(result.errors).toEqual([])
+  const data = new Map()
+  const storage = { getItem: key => data.get(key) ?? null, setItem: (key, value) => data.set(key, value) }
+  saveCharacter(storage, { ...character, created: true, id: 'decay', ...result.updated })
+  expect(loadCharacter(storage).drawbacks).toEqual([drawbacks[0]])
+})
+
+test.each(['Acidic Saliva', 'Venomous Bite'])('490a-H2 Re-Evolution cannot leave %s without a natural bite', name => {
+  // Future pp. 204, 206, 210. Apocalypse pp. 95–96.
+  const hero = { species: 'Human', mutations: [{ name: 'Fangs' }], mutationPoints: 4 }
+  const cost = name === 'Acidic Saliva' ? 1 : 4
+  const bought = resolve({ mutationPurchase: name + ' · ' + cost + ' MP' }, hero, 6)
+  expect(bought.errors).toEqual([])
+  const sheet = { ...hero, ...bought.updated }
+  const exchange = { 'apocalypse.rule.evolutionary-development': 'Re-Evolution', removeMutation1: '1. Fangs · 1 MP' }
+  const replace = { ...exchange, replacement1: 'Leaper · 1 MP' }
+  expect(resolve(replace, sheet, 7).errors.join()).toContain('requires a natural bite')
+  expect(resolve(exchange, sheet, 7).errors.join()).toContain('requires a natural bite')
+  expect(resolve(replace, { ...sheet, naturalBite: true }, 7).errors).toEqual([])
+  expect(resolve(replace, { ...sheet, species: 'Deathclaw' }, 7).errors).toEqual([])
+  expect(resolve({ ...exchange, replacement1: 'Fangs · 1 MP' }, sheet, 7).errors).toEqual([])
+  const legacy = { ...sheet, mutationHistoryIncomplete: true }
+  expect(resolve(exchange, legacy, 7).errors.join()).toContain('Natural bite required')
+  expect(resolve({ ...exchange, naturalBite: 'GM confirmed' }, legacy, 7).errors).toEqual([])
+  expect(resolve({ ...exchange, removeMutation2: '1. ' + name + ' · ' + cost + ' MP' }, sheet, 7).errors).toEqual([])
+})
 
 // D20 Apocalypse PDF pp. 95–96. Each new character level allows one optional
 // purchase, including a basic class level taken after Additional Mutation.

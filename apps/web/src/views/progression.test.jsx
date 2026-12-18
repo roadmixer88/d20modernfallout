@@ -64,6 +64,17 @@ test('records capped XP, stages and applies a level once, then restores the shee
   expect(sheet.querySelector('.level-draft')).toBeNull()
 })
 
+test('490a-M1 progression shows Chain only when its specific proficiency was recorded', () => {
+  const character = { ...sampleCharacter, species: 'Ghoul', level: 8, effectiveLevel: 8, xp: 36000, talents: [],
+    classes: [{ name: 'Strong', levels: 8 }], feats: [{ name: 'Exotic Melee Weapon Proficiency', option: 'Chain' }] }
+  const sheet = render(<Progression character={character} onSaveProgression={vi.fn()} />)
+  choose(sheet, 'core.class.strong-hero')
+  click(sheet.querySelector('.level-award input[aria-label="Weapon Focus"]'))
+  const options = Array.from(sheet.querySelectorAll('.level-draft .level-fields select option'), o => o.value)
+  expect(options).toContain('Chain')
+  expect(options).not.toContain('Kama')
+})
+
 test('Mutate stages the exchange and saves the selected trait only after review', () => {
   const save = vi.fn(() => 'Saved.')
   const character = { ...sampleCharacter, level: 8, effectiveLevel: 8, xp: 36000, talents: [],

@@ -1,6 +1,7 @@
 import { maximumHp, getAbilityCheck } from './ability-check.js'
 import { d20ConditionRows } from './conditions.js'
 import { checkModifier } from './dice.js'
+import { vehicleAdjustments } from './vehicle-speed.js'
 import { activeSaveDrawbacks, featCount, hasMutation, immuneHazards, passiveStatRows, withoutPassiveDuplicates } from './passives.js'
 export { maximumHp, maximumHitPoints } from './ability-check.js'
 
@@ -21,6 +22,14 @@ export function maximumHpChange(before, after) {
 export const saveAbilities = Object.freeze({ Fortitude: 'CON', Reflex: 'DEX', Will: 'WIS' })
 const sum = rows => rows.reduce((total, [, amount]) => total + amount, 0)
 
+// Use the same scoped targets for calculation and consuming a prepared save.
+export function saveTargets(name, against) {
+  const targets = ['save.' + name.toLowerCase(), 'save.all']
+  if (against) targets.push('save.' + against)
+  if (against === 'fear' && name === 'Will') targets.push('save.will.fear')
+  return targets
+}
+
 export function savingThrow(character, name, { activeArmor, radiation = false, against } = {}) {
   const [, recorded, details] = character.saves?.find(([label]) => label === name) ?? []
   const base = checkModifier(recorded)
@@ -37,9 +46,10 @@ export function savingThrow(character, name, { activeArmor, radiation = false, a
 
   const dieHard = dieHardActive(character)
   if (dieHard && !rows.some(([label]) => label === 'Die Hard')) rows.push(['Die Hard', 5])
-  const targets = ['save.' + name.toLowerCase(), 'save.all']
-  const hazard = name === 'Fortitude' && (radiation ? 'radiation' : against)
-  if (hazard) targets.push('save.' + hazard)
+  let hazard = name === 'Fortitude' && (radiation ? 'radiation' : against)
+  if (against === 'fear' || (name === 'Reflex' && against === 'exterior')) hazard = against
+  const targets = saveTargets(name, hazard)
+  if (hazard === 'exterior') rows.push(...vehicleAdjustments(character))
   if (hazard === 'radiation') targets.push('save.fortitude.bonusFromRadX')
   // Apply context before stacking. FALLOUT-23 caps Rad-X within conditionEffects.
   const conditions = d20ConditionRows(character, targets, scope => hazard && scope.against === hazard)

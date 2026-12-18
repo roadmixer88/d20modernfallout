@@ -1,4 +1,5 @@
 import { getAbilityCheck } from './ability-check.js'
+import { carrying } from './carrying.js'
 import { baseDefenseRows } from './character-creation.js'
 import { conditionEffects, conditionActive } from './conditions.js'
 import { checkModifier } from './dice.js'
@@ -127,9 +128,10 @@ export function resolveDefense(character, stat, activeArmor, classes, origin, co
     .filter(effect => !(losesDex && effect.bonusType === 'dodge' && effect.value > 0))
     .map(({ source, value }) => [source, value])
     .filter(row => !bonuses.some(bonus => matches(row, bonus))))
-  const cap = checkModifier(activeArmor?.maxDexBonus)
-  if (cap !== null && dexterity.modifier !== null && dexterity.modifier > cap) {
-    rows.push([`Maximum Dexterity bonus (${activeArmor.name})`, cap - dexterity.modifier])
+  const armorCap = checkModifier(activeArmor?.maxDexBonus) ?? Infinity
+  const cap = Math.min(armorCap, carrying(character, activeArmor).dexCap ?? Infinity)
+  if (dexterity.modifier !== null && dexterity.modifier > cap) {
+    rows.push([`Maximum Dexterity bonus (${cap < armorCap ? 'Encumbrance' : activeArmor.name})`, cap - dexterity.modifier])
   }
   if (losesDex && dexterity.modifier !== null) {
     const applied = Math.min(cap ?? Infinity, dexterity.modifier)

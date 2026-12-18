@@ -1,6 +1,14 @@
 import { checkModifier } from './dice.js'
 import { signedModifier } from './skill-check.js'
 
+// Existing saves can store a specialization in the label or as a separate option.
+export function hasProficiency(character, proficiency) {
+  const required = proficiency?.trim().toLowerCase()
+  return Boolean(required && character.feats?.some(({ name, option }) =>
+    name?.trim().toLowerCase() === required ||
+    (option && (name + ' (' + option + ')').trim().toLowerCase() === required)))
+}
+
 export const hasMutation = (character, name) =>
   character.mutations?.some(item => (item.name ?? item) === name) ?? false
 

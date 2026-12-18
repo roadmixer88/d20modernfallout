@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react'
 import { useCatalog } from '../catalog.js'
 import { combatActionBlock, isDefending } from '../../../../packages/rules/total-defense.js'
 import { armorProtection } from '../../../../packages/rules/armor-fitting.js'
+import { carrying } from '../../../../packages/rules/carrying.js'
 import { injuryStatus } from '../../../../packages/rules/injury-recovery.js'
 import { addictionChance, psychoticApplies, reducedChemHealing } from '../../../../packages/rules/chem-effects.js'
 import { Disclosure } from '../components/disclosure.jsx'
@@ -235,7 +236,8 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
     return [{ item, profile }]
   })
   const generalInventory = character.inventory.filter(item => !classified.has(item))
-  const { unknown } = weightSummary(character.inventory)
+  const load = carrying(character, loadout.activeArmor)
+  const { unknown } = load
 
   function saveCustom(customEquipment) {
     const result = editor.item ? onEditInventory(editor.item.id, { customEquipment }) : onAddInventory({ customEquipment })
@@ -289,13 +291,14 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
     const perItem = unitWeight(weight)
     const mass = perItem == null ? quantity > 0 && 'Weight missing'
       : quantity > 1 ? `${formatWeight(perItem)} each · ${formatWeight(perItem * quantity)} total` : formatWeight(perItem * quantity)
-    const summary = [entry?.equipped && 'Equipped', item.customEquipment && 'Custom',
+    const stored = item.carryStatus === 'stored'
+    const summary = [stored && 'Stored', item.carryStatus === 'worn' && 'Worn clothing', entry?.equipped && 'Equipped', item.customEquipment && 'Custom',
       item.catalogId?.startsWith('homebrew.') && 'Catalog linked', units, mass]
       .filter(Boolean).join(' · ')
     const target = entry?.legacyId ?? item.equipment ?? `inventory-${id}`
     const action = entry?.equipped ? 'Unequip' : 'Equip'
     const equipAction = entry && onToggleEquipment && (
-      <button type="button" aria-label={`${action} ${name}`} disabled={equipBlocked || quantity === 0 || Boolean(entry.blocked)}
+      <button type="button" aria-label={`${action} ${name}`} disabled={stored || equipBlocked || quantity === 0 || Boolean(entry.blocked)}
         onClick={() => {
           const result = onToggleEquipment(id, kind)
           setEquipStatus(result.message || (result.ok ? `${name} ${entry.equipped ? 'unequipped' : 'equipped'}.` : 'Equipment could not be changed.'))
@@ -305,7 +308,7 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
     )
     const treatment = consumable?.conditionAction === 'recover'
     const useAction = consumable && !treatment && onUseConsumable && (
-      <button type="button" aria-label={`Use ${name}`} disabled={dead || defending || quantity === 0} onClick={() => useItem(item)}>
+      <button type="button" aria-label={`Use ${name}`} disabled={stored || dead || defending || quantity === 0} onClick={() => useItem(item)}>
         Use
       </button>
     )
@@ -352,7 +355,7 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
         </div>}
         {consumable?.id === 'drugs.drug.healing-powder' && onUseConsumable && <>
           <p>After a successful Treat Injury check by a Herbal Master, restore 1d8 HP without the penalty. Once per patient per 24 hours.</p>
-          <button type="button" disabled={dead || defending || !quantity || current.some(c => c.kind === 'herbal')}
+          <button type="button" disabled={stored || dead || defending || !quantity || current.some(c => c.kind === 'herbal')}
             onClick={() => useItem(item, undefined, true)}>Use with Herbal Master</button>
         </>}
         {treatment && onUseConsumable && (
@@ -366,10 +369,24 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
                 {treatments.map(condition => <option key={condition.id} value={condition.id}>{condition.name}</option>)}
               </select>
             </label>
-            <button type="submit" disabled={dead || defending || quantity === 0}>Use {name}</button>
+            <button type="submit" disabled={stored || dead || defending || quantity === 0}>Use {name}</button>
           </form> : <p>Track an addiction or withdrawal before using {name}.</p>
         )}
         {onEditInventory && <InventoryEditor item={item} record={record} onEdit={onEditInventory} onRemove={removeItem} />}
+        {onEditInventory && <label>Carry status
+          <select aria-label={'Carry status for ' + name} value={item.carryStatus ?? 'carried'}
+            disabled={entry?.equipped} onChange={event => {
+              const result = onEditInventory(id, { carryStatus: event.target.value })
+              setEquipStatus(result.message ?? '')
+            }}>
+            <option value="carried">Carried</option>
+            <option value="stored">Stored elsewhere</option>
+            {!entry && !item.stockType && !item.stockUnit && !item.equipment &&
+              <option value="worn">Worn clothing</option>}
+            {/^(backpack|mesh vest)$/i.test(name) && <option value="in-use">In use for carrying</option>}
+          </select>
+          {entry?.equipped && <small>Unequip before storing.</small>}
+        </label>}
       </Disclosure>
     )
   }
@@ -384,6 +401,14 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
       {defending && <p>Only movement is allowed during Total Defense. Advance to the next round before equipping or using gear.</p>}
       <div className="gear-weight" aria-live="polite">
         <Total stat={character.carriedWeight} />
+        {load.thresholds && <div>
+          <strong>{unknown ? 'Minimum load · ' : 'Load · '}{load.label}</strong>
+          <p>Carrying Strength {load.strength} · Light up to {load.thresholds[0]} lb · Medium up to {load.thresholds[1]} lb · Maximum {load.thresholds[2]} lb</p>
+          {load.overloaded ? <p>Over capacity. Store or drop gear before attacking.
+            {load.weight <= load.thresholds[2] * 2 && ' You may stagger 5 ft as a full-round action.'}</p>
+            : load.level > 0 && <p>{load.penalty} on attacks and affected skills. Maximum Dexterity bonus to Defense +{load.dexCap}.
+              {load.level === 2 && ' Run up to three times speed.'}</p>}
+        </div>}
         {unknown > 0 && <p>{unknown} {unknown === 1 ? 'entry is' : 'entries are'} missing weight. Expand each marked item to enter its weight.</p>}
       </div>
       {editor && <CustomEquipmentDialog {...editor} catalog={catalog} parseImport={parseEquipment}

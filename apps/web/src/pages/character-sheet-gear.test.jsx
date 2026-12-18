@@ -437,7 +437,7 @@ test('refreshes inactive roster members and keeps new capacity on stacked and de
   expect(sheet.querySelector('[aria-label="Unequip Cloud shell"]')).toBeTruthy()
   await act(async () => render(<CharacterSheet key="again" loadCatalog={load} />))
   openGear(sheet)
-  expect(sheet.querySelectorAll('[aria-label$=" Sunbeam"]')).toHaveLength(2)
+  expect(sheet.querySelectorAll('[aria-label="Equip Sunbeam"], [aria-label="Unequip Sunbeam"]')).toHaveLength(2)
   expect(sheet.querySelector('[aria-label="Unequip Sunbeam"]')).toBeTruthy()
   expect(JSON.parse(localStorage.getItem(key)).characters[1].equipped).toEqual(selected)
 })

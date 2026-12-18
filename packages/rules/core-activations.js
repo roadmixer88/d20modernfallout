@@ -221,7 +221,7 @@ function advancedActivations({ character, levels, mod, add, talent }) {
     [skill('spot', 4, 'circumstance')], once)
   const daredevil = levels('Daredevil')
   if (daredevil) add('fearless', 'Fearless', 173, 'Apply to a Will save against fear. Resist intimidation already includes this bonus.',
-    [effect('save.will', 4, 'morale')], once)
+    [effect('save.will.fear', 4, 'morale')], once)
   if (daredevil >= 5) {
     const stats = ['Strength', 'Dexterity', 'Constitution']
     const modes = daredevil >= 8 ? stats.map(exclude => stats.filter(s => s !== exclude)) : stats.map(s => [s])
@@ -276,7 +276,8 @@ function advancedActivations({ character, levels, mod, add, talent }) {
       [], { ...treatment, take10: true })
   }
   const surgery = character.feats?.some(f => f.name === 'Surgery' || f.id === 'core.feat.surgery')
-  const kit = character.inventory?.some(item => item.name?.toLowerCase() === 'surgery kit' && (item.quantity ?? 1) > 0)
+  const kit = character.inventory?.some(item => item.carryStatus !== 'stored' &&
+    item.name?.toLowerCase() === 'surgery kit' && (item.quantity ?? 1) > 0)
   {
     const bonus = (expert ? medic : 0) + touch
     const operation = { medical: 'surgery', carriedKit: Boolean(kit), recipient: 'ally', duration: 'instant', healingBonus: bonus, healingDie: healer ? 12 : 6 }

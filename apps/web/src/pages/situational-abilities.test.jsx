@@ -5,7 +5,7 @@ import { changeValue, click, render } from '../test-dom.js'
 import { loadCharacter, saveCharacter, savedCharacters } from '../character-storage.js'
 import { sampleCharacter } from '../sample.js'
 import { CharacterSheet } from './test-sheet.jsx'
-import { activeAbilities, activateAbility } from '../../../../packages/rules/activations.js'
+import { activeAbilities, activateAbility, advanceAbilities } from '../../../../packages/rules/activations.js'
 import { conditionRows } from '../../../../packages/rules/conditions.js'
 import { applyDamage } from '../../../../packages/rules/damage.js'
 import { savingThrow } from '../../../../packages/rules/character-totals.js'
@@ -18,6 +18,89 @@ function choose(root, id) {
   click(root.querySelector('.situational summary'))
   changeValue(root.querySelector('[aria-label="Situational ability"]'), id)
 }
+
+const bonsai = { ...sampleCharacter, created: true, id: 'bonsai', species: 'Ghoul', feats: [{ name: 'Bonsai' }] }
+const harvest = 'fallout.perk.bonsai'
+
+test('FALLOUT-36 Bonsai waits seven days from acquisition and produces one 1d4 roll each week (Fallout p. 17)', () => {
+  const roll = vi.fn(() => 3)
+  const pick = hero => activateAbility(hero, [], { id: harvest }, { roll })
+  const advance = (hero, type) => advanceAbilities(hero, { type }, roll).updated
+  let hero = advance(advance(bonsai, 'round'), 'combat')
+  for (let day = 0; day < 7; day++) {
+    expect(pick(hero).error).toBeTruthy()
+    hero = advance(hero, 'day')
+  }
+  expect(roll).not.toHaveBeenCalled()
+  hero = pick(hero).updated
+  expect(roll).toHaveBeenCalledWith({ label: 'Bonsai · Fruit harvested', dice: '1d4' })
+  for (let day = 7; day < 14; day++) {
+    expect(pick(hero).error).toBeTruthy()
+    hero = advance(hero, 'day')
+  }
+  hero = pick(hero).updated
+  expect(roll).toHaveBeenCalledTimes(2)
+  hero = pick(advance(hero, 'week')).updated
+  expect(pick(hero).error).toBeTruthy()
+  expect(roll).toHaveBeenCalledTimes(3)
+})
+
+test('FALLOUT-36 legacy multiple trees mature independently on their own seventh day', () => {
+  // Standard creation allows one Bonsai. Exercise extra grants on a saved sheet.
+  const roll = vi.fn(() => 1)
+  let hero = bonsai
+  const days = n => {
+    for (let i = 0; i < n; i++) hero = advanceAbilities(hero, { type: 'day' }, roll).updated
+  }
+  const pick = id => activateAbility(hero, [], { id }, { roll })
+  const second = harvest + '-2'
+  days(3)
+  hero = { ...hero, feats: [...hero.feats, { name: 'Bonsai' }] }
+  days(4)
+  saveCharacter(localStorage, hero)
+  hero = loadCharacter(localStorage)
+  hero = pick(harvest).updated
+  expect(pick(harvest).error).toBeTruthy()
+  expect(pick(second).error).toBeTruthy()
+  days(3)
+  hero = pick(second).updated
+  expect(pick(second).error).toBeTruthy()
+  expect(pick(harvest).error).toBeTruthy()
+  days(4)
+  hero = pick(harvest).updated
+  expect(pick(second).error).toBeTruthy()
+  expect(roll).toHaveBeenCalledTimes(3)
+})
+
+test('FALLOUT-36 the sheet starts legacy Bonsai saves at day zero and banks every weekly harvest across reloads', () => {
+  saveCharacter(localStorage, { ...bonsai, abilityUses: { ['week:' + harvest]: 1 } })
+  const open = key => {
+    const root = sheet(key)
+    choose(root, harvest)
+    return root
+  }
+  let root = open(1)
+  const pick = () => button(root, 'Activate Bonsai')
+  expect(pick().disabled).toBe(true)
+  expect(root.querySelector('.ability-form').textContent).toContain('7 days')
+  click(button(root, 'New day'))
+  root = open(2)
+  expect(root.querySelector('.ability-form').textContent).toContain('6 days')
+  click(button(root, 'New week'))
+  click(button(root, 'New week'))
+  click(button(root, 'New week'))
+  expect(root.querySelector('.ability-form').textContent).toContain('3 harvests available')
+  expect(pick().disabled).toBe(false)
+  click(pick())
+  expect(root.querySelector('.situational [role="status"]').textContent).toMatch(/Fruit harvested [1-4]/)
+  root = open(3)
+  expect(root.querySelector('.ability-form').textContent).toContain('2 harvests available')
+  click(pick())
+  expect(root.querySelector('.ability-form').textContent).toContain('1 harvest available')
+  click(pick())
+  expect(pick().disabled).toBe(true)
+  expect(root.querySelector('.ability-form').textContent).toContain('6 days')
+})
 
 test.each([1, 2])('Snake Eater ×%i survives unrelated saves and is spent only on poison (Fallout pp. 15, 20)', count => {
   saveCharacter(localStorage, { ...sampleCharacter, created: true, id: 'snake',

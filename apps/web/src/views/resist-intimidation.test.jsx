@@ -17,7 +17,7 @@ const explorer = {
 
 test('FUTURE-94 and CORE-12 apply once on the defensive check, including with Resolve activated', () => {
   const active = activateAbility(explorer, [], { id: 'future.rule.explorer-resolve' }, {}).updated
-  expect(savingThrow(active, 'Will').modifier).toBe(savingThrow(explorer, 'Will').modifier + 2)
+  expect(savingThrow(active, 'Will', { against: 'fear' }).modifier).toBe(savingThrow(explorer, 'Will').modifier + 2)
   for (const hero of [explorer, active]) {
     const { rows, targets, modifier } = resistIntimidation(hero)
     expect(modifier).toBe(7 + 1 + 2 + 2)

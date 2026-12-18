@@ -1,4 +1,5 @@
 import { inventoryProfiles } from '../../../packages/compendium/inventory-profiles.js'
+import { hasProficiency } from '../../../packages/rules/passives.js'
 import { startingSpecies } from '../../../packages/compendium/character-creation.js'
 import { STARTING_GEAR_ITEMS } from '../../../packages/compendium/starting-equipment.js'
 import { armorCheckPenalty } from '../../../packages/rules/passive-combat.js'
@@ -32,7 +33,7 @@ function isLinked(item, profile) {
 }
 
 export function equipmentSelection(character, inventory = character.inventory) {
-  const owned = (inventory ?? []).filter(item => item.quantity !== 0 && item.id)
+  const owned = (inventory ?? []).filter(item => item.quantity !== 0 && item.id && item.carryStatus !== 'stored')
   const saved = character.equipped
   const weaponIds = Array.isArray(saved?.weaponIds)
     ? owned.filter(item => saved.weaponIds.includes(item.id)).map(item => item.id)
@@ -81,7 +82,7 @@ export function equipmentLoadout(character, catalogItems = []) {
 
 function armorEffects(character, { item, profile, legacyId, fitting }) {
   const legacyArmor = character.armor?.find(armor => armor.id === legacyId)
-  const proficient = Boolean(profile.proficiency && character.feats?.some(feat => nameKey(feat.name) === nameKey(profile.proficiency))
+  const proficient = Boolean(hasProficiency(character, profile.proficiency)
     || legacyArmor?.details?.some(([label, value]) => label === 'Proficient' && value === 'Yes'))
   const powered = profile.category === 'powered'
   const protection = fitting?.stripped ? {} : armorProtection(profile)

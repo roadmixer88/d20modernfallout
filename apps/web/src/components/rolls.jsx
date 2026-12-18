@@ -7,12 +7,12 @@ import { manualRollModifiers } from '../../../../packages/rules/conditions.js'
 import { Breakdown } from './totals.jsx'
 import { Disclosure } from './disclosure.jsx'
 
-export function RollButton({ onRoll, label, dice = '1d20', modifier = 0, rows = [], minimum, targets, children = 'Roll' }) {
+export function RollButton({ onRoll, label, dice = '1d20', modifier = 0, rows = [], minimum, targets, mutationUse, children = 'Roll' }) {
   if (!onRoll) return null
   const available = diceFormula(dice) && checkModifier(modifier) !== null
   return (
     <button className="roll-button" type="button" aria-label={`Roll ${label}`} disabled={!available}
-      onClick={() => onRoll({ label, dice, modifier, rows, minimum, ...(targets && { targets }) })}>
+      onClick={() => onRoll({ label, dice, modifier, rows, minimum, ...(targets && { targets }), ...(mutationUse && { mutationUse }) })}>
       {children}
     </button>
   )
