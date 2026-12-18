@@ -123,7 +123,7 @@ export function namedOptions(hero, armor, item, type, dice, choices = {}, reach 
       }
     }
   }
-  if (ranged && choices.intoMelee && !shot?.area) attack.push(has('Precise Shot') ? ['Precise Shot', 0] : ['Target in melee', -4])
+  if (ranged && choices.intoMelee && !choices.clearShot && !shot?.area) attack.push(has('Precise Shot') ? ['Precise Shot', 0] : ['Target in melee', -4])
   const substitutions = []
   if (!hero.conditions?.some(row => row.sourceId === 'core.exploit-weakness')) {
     const base = melee ? combatStrengthCheck(hero, armor, true).modifier : getAbilityCheck(hero, 'DEX', armor).modifier

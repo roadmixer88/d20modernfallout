@@ -229,11 +229,27 @@ export function linkEquipment(item, profile) {
   return applyCatalogProfile(row, profile)
 }
 
+const expandedWattz = 'campaign.firearm.wattz-2000-expanded-capacity'
+
+export function refreshableGear(id) {
+  return id === expandedWattz || id?.startsWith('homebrew.')
+}
+
 export function refreshCatalogGear(character, profiles, notices = []) {
   let changed = false
   const inventory = character.inventory.map(item => {
     const profile = profiles.get(item.catalogId)
-    if (!profile || item.customEquipment || item.stockType || !item.catalogId.startsWith('homebrew.')) return item
+    if (!profile || item.customEquipment || item.stockType || !refreshableGear(item.catalogId)) return item
+    // Older Fallout p. 65 entries already recorded the cell and capacity.
+    // Only restore eligibility to equip, preserving even an unknown load.
+    if (item.catalogId === expandedWattz) {
+      if (item.stockUnit !== 'item' || item.quantity !== 1 || item.futureLoad ||
+          profile.stockUnit !== 'weapon' || profile.magazineType !== 'cell' ||
+          item.ammunition !== 'MFC' || item.ammunition !== profile.ammunition ||
+          item.capacity !== 24 || item.capacity !== profile.magazineCapacity) return item
+      changed = true
+      return { ...item, stockUnit: 'weapon' }
+    }
     if (!['weapon', 'armor'].includes(profile.stockUnit)) return item
     if (item.stockUnit && item.stockUnit !== profile.stockUnit) return item
 

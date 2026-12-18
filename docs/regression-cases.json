@@ -7,6 +7,10 @@
     "Action spending · Second Wind shares the round limit and never adds a roll boost (CORE-04)",
     "Action spending · only unresolved rolled checks qualify before the outcome is known (Core p. 37)"
   ],
+  "apps/web/src/action-timing.test.jsx": [
+    "Action timing · compare threatened movement, withdrawal, running and firing in place",
+    "Action timing · split a task, trade remaining attacks and check special timing"
+  ],
   "apps/web/src/advanced-features.test.js": [
     "Community Support follows allegiance and the final Evolutionary level grants Development plus 4 MP",
     "Explorers, Technosavant and Engineer apply distinct grants and prevent duplicates",
@@ -33,6 +37,13 @@
     "abandon an allegiance and restore the remaining list (created true)",
     "creation checks the adjusted scores, pledge limit and priority order",
     "level-up counts new pledges even when replacing abandoned allegiances"
+  ],
+  "apps/web/src/ammo-review.test.jsx": [
+    "Ammo review · expanded Wattz range and separate MFC and SEC stocks (Fallout 55, 59, 65)",
+    "Ammo review · feed and loader costs with Quick Reload false (Core 87, 136)",
+    "Ammo review · feed and loader costs with Quick Reload true (Core 87, 136)",
+    "Ammo review · invalid saved magazine type leaves reload timing unspecified",
+    "Ammo review · legacy expanded Wattz keeps unknown and partial loads (Fallout 65)"
   ],
   "apps/web/src/apocalypse-ammo.test.js": [
     "Apocalypse loads · Tire shredder consumes one cartridge and four bolts atomically across carried stacks",
@@ -272,6 +283,16 @@
     "same-class application leaves talent and specialization intact and all rows omit talent effects",
     "species Hit Dice and origin restrictions apply even without a class choice"
   ],
+  "apps/web/src/combat-math.test.jsx": [
+    "Combat math · Medium unarmed strike deals 1d3 plus Strength nonlethal by default",
+    "Combat math · STR 14 two-handed false random 0 gives 3 damage",
+    "Combat math · STR 14 two-handed true random 0 gives 4 damage",
+    "Combat math · STR 6 two-handed false random 0 gives 1 damage",
+    "Combat math · STR 6 two-handed true random 0.99 gives 4 damage",
+    "Combat math · confirmed club hit rolls twice and repeats Strength",
+    "Combat math · natural 1 overrides Reflex DC 1",
+    "Combat math · natural 20 overrides Reflex DC 50"
+  ],
   "apps/web/src/combat-resources.test.jsx": [
     "Combat resources · Automatic suppression persists through hero switches and reload until next round",
     "Combat resources · Semiautomatic suppression persists through hero switches and reload until next round",
@@ -345,6 +366,9 @@
     "CORE-26 Investigator 3 uses INT and waives only the melee nonlethal penalty from level 4 (Core pp. 59–60, 182–184)",
     "CORE-26 Investigator 4 uses INT and waives only the melee nonlethal penalty from level 4 (Core pp. 59–60, 182–184)"
   ],
+  "apps/web/src/coup-de-grace.test.jsx": [
+    "Coup review · helplessness, immunity, adjacency and survivor save (Core PDF 147)"
+  ],
   "apps/web/src/cover.test.jsx": [
     "Cover review · an intervening creature is struck only when its Defense is exceeded",
     "Cover review · independent degrees, blocked attacks and guessed squares",
@@ -398,6 +422,16 @@
     "Defensive turn · 5 Tumble ranks, melee trades, ranged attack and round reset",
     "Defensive turn · Master Defender stacks in qualifying armor (Future PDF p. 21)"
   ],
+  "apps/web/src/device-check.test.jsx": [
+    "Device review · Cautious checks training separately for each skill",
+    "Device review · Cautious requires one rank even with Jack of All Trades at 0",
+    "Device review · Cautious requires one rank even with Jack of All Trades at 0.5",
+    "Device review · Cautious requires one rank even with Jack of All Trades at 1",
+    "Device review · Jack of All Trades permits an untrained check (Future 13)",
+    "Device review · all ten difficulty rows, training, precision, kit and secret results",
+    "Device review · half a rank does not permit a trained check",
+    "Device review · release gun, vehicle kit, trap, restraints and pinned technology"
+  ],
   "apps/web/src/disarm.test.jsx": [
     "Disarm review · Improved Disarm and every object size against a held ranged weapon",
     "Disarm review · opposed size differences and grip, counter-disarm and worn items"
@@ -407,6 +441,9 @@
     "Encounter review · hazard intervals, DC boundaries and count adjustments (Core 206–208)",
     "Scene notes · keep a new draft across tabs, cancel replacement and reload a saved handoff",
     "XP table · every award, dash and EL zero, including half-up averages (CORE-30)"
+  ],
+  "apps/web/src/escape-check.test.jsx": [
+    "Escape review · approved rope DC, restraints and pin timing from Skills"
   ],
   "apps/web/src/evolutionary.test.js": [
     "490a-H2 Re-Evolution cannot leave Acidic Saliva without a natural bite",
@@ -728,6 +765,10 @@
     "Surgery feat true, carried kit false, external kit true (Core pp. 75–76)",
     "Surgery feat true, carried kit true, external kit false (Core pp. 75–76)",
     "Surgery rolls time and patient-level healing, caps fatigue and enforces independent patient clocks (Core pp. 75–76, 182)"
+  ],
+  "apps/web/src/modifier-review.test.jsx": [
+    "Modifier review · Uncanny Dodge retains Defense against unseen attacks until immobilized (Core 24, 145)",
+    "Modifier review · unseen attacks deny Dexterity and dodge but only invisibility grants +2 (Core 133, 145)"
   ],
   "apps/web/src/movement.test.jsx": [
     "Movement review · Run, Blind-Fight, armor and encumbrance limits",
@@ -1149,6 +1190,9 @@
     "Requisitions · every restriction and expedited market wait (Core pp. 94–95)",
     "Requisitions · license and market are alternatives in Gear"
   ],
+  "apps/web/src/resource-access.test.jsx": [
+    "Resource access · every facility distinguishes the hero bonus from personnel checks and time (Core 214)"
+  ],
   "apps/web/src/rest-preview.test.jsx": [
     "Rest preview · actual fifth level heals five or ten without editing Current HP (CORE-22)",
     "Rest preview · capped totals and eligibility before and after stabilization (Core p. 143)"
@@ -1257,6 +1301,9 @@
     "old tabs can still load immutable chunks while unversioned content stays current",
     "sheet and manual revalidate on the same origin and preserve the manual query",
     "the combined host keeps JSON routing and rejects non-GET requests before dispatch"
+  ],
+  "apps/web/src/size-review.test.jsx": [
+    "Size review · independent creature attack and Defense previews preserve recorded totals"
   ],
   "apps/web/src/skill-options.test.js": [
     "a half rank is saved without previewing a trained Tumble check (Core pp. 45–49, 76)",
@@ -1490,6 +1537,9 @@
   "apps/web/src/valuation.test.jsx": [
     "Valuation · Core 205 covers all 49 ceilings and each gap above them",
     "Valuation · Gear estimates an unlisted purchase without spending Wealth or adding stock"
+  ],
+  "apps/web/src/vehicle-scale.test.jsx": [
+    "Vehicle scale · preview attack distances on foot and between vehicles without changing speed"
   ],
   "apps/web/src/views/campaign.test.jsx": [
     "shows allegiances, literacy status and editable notes"

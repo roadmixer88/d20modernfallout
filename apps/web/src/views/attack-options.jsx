@@ -23,6 +23,7 @@ export function AttackOptions({ character, onCombatChange, attacks, species }) {
   const fastShot = character.specialAbilities?.some(row => row.name === 'Fast Shot')
   const longarm = attacks.some(isLongarm)
   const set = (key, value) => onCombatChange({ ...choices, [key]: value, last: null,
+    ...(['target', 'intoMelee'].includes(key) && { clearShot: false }),
     ...(key === 'target' && { targetArmor: '' }), ...(key === 'distance' && { adjacent: undefined }) })
   const number = (label, key, value, max) => <label>{label}
     <input type="number" min="0" max={max} value={value} onChange={e => set(key, e.target.value)} />
@@ -35,7 +36,7 @@ export function AttackOptions({ character, onCombatChange, attacks, species }) {
     usesDistance && choices.distance !== '' && choices.distance != null && choices.distance + ' ft',
     longarm && adjacentTarget(choices) && 'Adjacent',
     choices.fightingDefensively && 'Fighting defensively', choices.prone && 'Attacking prone', choices.higherGround && 'Higher ground', choices.flanking && 'Flanking',
-    choices.intoMelee && 'Into melee', choices.nonlethal && 'Nonlethal', choices.object && (sunder ? 'Sunder' : 'Held object'),
+    choices.unseenAttacker && 'Invisible', choices.intoMelee && (choices.clearShot ? 'Clear shot' : 'Into melee'), choices.nonlethal && 'Nonlethal', choices.object && (sunder ? 'Sunder' : 'Held object'),
     choices.speed, choices.size && 'Improvised · ' + choices.size, choices.mode].filter(Boolean)
   return <details className="attack-options">
     <summary>Attack options{summary.length > 0 && ' · ' + summary.join(' · ')}</summary>
@@ -53,8 +54,15 @@ export function AttackOptions({ character, onCombatChange, attacks, species }) {
       {usesDistance && number('Distance (ft)', 'distance', choices.distance ?? '')}
       {longarm && <label><input type="checkbox" checked={adjacentTarget(choices)}
         onChange={e => set('adjacent', e.target.checked)} /> Adjacent target (−4 with longarms)</label>}
+      <label><input type="checkbox" checked={!!choices.unseenAttacker}
+        onChange={e => set('unseenAttacker', e.target.checked)} /> Invisible to target (+2 melee and ranged)</label>
       {ranged && <label><input type="checkbox" checked={!!choices.intoMelee}
-        onChange={e => set('intoMelee', e.target.checked)} /> Target in melee</label>}
+        onChange={e => set('intoMelee', e.target.checked)} /> Target in melee with ally</label>}
+      {ranged && choices.intoMelee && <>
+        <label><input type="checkbox" checked={!!choices.clearShot}
+          onChange={e => set('clearShot', e.target.checked)} /> Target part at least 10 ft from nearest ally</label>
+        <p>Check line of sight, range and cover separately. Adjacent enemies usually engage. An immobilized foe counts only while under attack.</p>
+      </>}
       <VehicleSpeed choices={choices} onChange={onCombatChange} />
       {!!sizes.length && <label>Improvised attack<select value={sizes.includes(choices.size) ? choices.size : ''}
         onChange={e => onCombatChange({ ...choices, size: e.target.value, thrown, last: null })}>

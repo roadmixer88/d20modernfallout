@@ -85,6 +85,7 @@ export function passiveSkillEffects(character, skill) {
   const held = sources.filter(source => hasMutation(character, source))
   if (held.length) add(held.find(source => recordedBonus(character, skill, source)) ?? held[0], bonus, 'mutation')
   for (const [feat, amount] of skillFeats.get(name) ?? []) {
+    if (feat === 'Cautious' && !(skill.ranks >= 1)) continue
     if (featCount(character, feat)) add(feat, amount)
   }
   if (name === 'Profession') add('Windfall', featCount(character, 'Windfall'))

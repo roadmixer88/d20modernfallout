@@ -59,12 +59,14 @@ export function defenseSituation(character, context = {}) {
   const unflankable = talent('Uncanny Dodge 2')
   const uncanny = unflankable || talent('Uncanny Dodge 1')
   const [melee, ranged, denied] = positions[context.position] ?? [0, 0, false]
-  const surprised = context.flatFooted || context.hidden
+  const surprised = context.flatFooted || context.hidden || context.invisible
   const losesDex = denied || Boolean(surprised && !uncanny)
   const fortune = character.conditions?.some(condition =>
     condition.sourceId === 'future.rule.swindler-fortunes-favor' && conditionActive(condition))
   const adjustments = []
   const attack = []
+  // Core p. 145. Uncanny Dodge preserves Dexterity but does not cancel the attack bonus.
+  if (context.invisible) attack.push(['Invisible attacker', 2])
   if (context.ranged ? ranged : melee) adjustments.push([context.position, context.ranged ? ranged : melee])
   // Core PDF pp. 82–83, 87, 89–90. Future PDF p. 31, FUTURE-19.
   if (!losesDex) {
@@ -83,7 +85,7 @@ export function defenseSituation(character, context = {}) {
   }
   if (!context.ranged && context.flanked) attack.push([unflankable ? 'Uncanny Dodge 2 prevents flanking' : 'Flanking', unflankable ? 0 : 2])
   if (context.ranged && context.engaged) {
-    if (!context.precise) attack.push(['Firing into melee', -4])
+    if (!context.precise && !context.clearShot) attack.push(['Firing into melee', -4])
     if (featCount(character, 'Elusive Target')) attack.push(['Elusive Target', -4])
   }
   if (context.unbalance && featCount(character, 'Unbalance Opponent')) {

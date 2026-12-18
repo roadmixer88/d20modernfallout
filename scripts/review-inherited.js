@@ -44,6 +44,37 @@ const fall = 'health#smoke-strangulation-falling-and-poison/'
 const vacuum = 'space#vacuum/'
 const pl6 = 'weapons#table-3-8--progress-level-6-explosives-and-splash-weapons/'
 const checks = [
+  [group('skills#escape-artist-dexterity', 7), 'Use CORE-06 for ropes. Confirm fit, armor, opposition and actual escape (Core 61, 117–119, 153–155).',
+    'grapple', 'escape-check', 'escape-check grapple-check'],
+  [['feats#cautious/1'], 'Check training for each skill. Confirm recorded bonuses and exceptions (Core 59–60, 82, Future 13).',
+    'passive-skills', 'device-check', 'device-check'],
+  [group('skills#disable-device-intelligence', 13).slice(2).concat('skills#expanded-skills/3',
+    [3, 15, 16, 18, 19, 35, 36, 37, 38].map(n => 'equipment#professional-equipment/' + n)),
+    'Check training, kit, access, DC and timing. GM rolls secretly and decides consequences (Core 59–60, 82, 117–119, Future 11, 13).',
+    'device-check', 'device-check', 'device-check trap-precision'],
+  [group('health#resource-access-guidelines', 14).concat('health#resource-access-lighting-and-environmental-exposure/1'),
+    'Select facility and performer. GM confirms access, time and actual outcome (Core 214).',
+    'resource-access', 'resource-access', 'facility-check'],
+  [[ammo + 1, ammo + 4, ammo + 5, 'weapons#energy-weapons-and-power-cells/2', 'weapons#energy-weapons-and-power-cells/7',
+    'weapons#table-5-6--energy-longarms/3'], 'Confirm feed, prepared loader, compatible reserves, aim and availability (Core 82–87, 96–101, 136, Fallout 55, 59, 65).',
+    'quick-reload', 'ammo-review', 'ammo-check attack-position CORE-17 combat-resources'],
+  [group('combat#table-5-1--size-modifiers', 9).concat('combat#combat-sequence-and-attack-rolls/1'),
+    'Preview separate pre-size values. Confirm recorded bonuses and sequence manually (Core 129–130).',
+    'size-review', 'size-review', 'size-check attack-resolution'],
+  [group('combat#combat-modifiers', 9).filter(id => !id.endsWith('/2')).concat('combat#defense-and-saving-throws/1'),
+    'Confirm perception, position and applicable exceptions before using situational Defense (Core 24, 133, 145–147).',
+    'defense', 'modifier-review', 'invisible-check opening-defense attack-position defender-posture shot-check'],
+  [group('combat#turns-damage-and-critical-hits', 3).concat('combat#table-5-1--size-modifiers/10',
+    'combat#unarmed-and-ranged-attacks/3', 'combat#defense-and-saving-throws/2'),
+    'Check damage, confirmation and save results. Resolve target traits, provocation and HP changes separately (Core 130–134, 137).',
+    'unarmed', 'combat-math', 'combat-math attack-resolution action-cost'],
+  [['combat#coup-de-grace/1'], 'GM confirms eligibility, damage, survival and final effects (Core 133, 142–143, 147).',
+    'coup-de-grace', 'coup-de-grace', 'coup-check'],
+  [['combat#unarmed-and-ranged-attacks/4', 'combat#cover/1', 'combat#cover-1/1', 'combat#concealment-and-firing-into-melee/1', 'combat#combat-situations/1'],
+    'Confirm sight, engagement, distance and intervening cover. GM resolves geometry and who is hit (Core 137, 145–148).',
+    'attack-options', 'position-review', 'shot-check attack-position cover-check flank-check'],
+  [['combat#multiple-grapplers-and-vehicle-scale/2'], 'Confirm roles and map scale before using range. Track positions separately (Core 155–157).',
+    'vehicle-speed', 'vehicle-scale', 'vehicle-scale speed'],
   [[blast + 1, blast + 3, area + 1], 'Confirm landing, square, cover and affected targets before individual saves (Core 106, 149–150, Fallout 18).',
     'thrown-explosive', 'blast-review', 'blast-grid throw-range throw-action area-quarter cover-check'],
   [[area + 2, pl6 + 1, pl6 + 2, pl6 + 3, pl6 + 4, 'weapons#concussion-grenade/1', 'weapons#emp-grenade/1',
@@ -299,6 +330,8 @@ const checks = [
     'future-grenades', 'future-grenades', scenario + ' throw-range throw-action']),
 ]
 
+const timingRows = ['combat#defense-movement-and-full-round-actions/5', 'combat#defense-movement-and-full-round-actions/8',
+  'combat#miscellaneous-actions/1', 'combat#injury-movement-and-initiative/1', 'combat#examples-of-provoking-attacks/1']
 const actionRows = group('combat#table-5-2--actions-in-combat', 56)
   .concat(group('combat#choose-actions-for-your-turn', 6), timing + 2)
 
@@ -306,8 +339,13 @@ const sceneRows = [scene + 1, scene + 2, scene + 3, scene + 5, scene + 6, outcom
 
 export const additionalEvidence = Object.fromEntries(checks.flatMap(([ids, , , , scenarios]) =>
   ids.map(id => [id, scenarios])).concat(actionRows.map(id => [id, 'action-cost']),
+    timingRows.map(id => [id, 'action-timing action-cost movement-plan opportunity-budget']),
     sceneRows.map(id => [id, 'scene-note initiative-order encounter-level party-xp adventure-reward'])))
 export default [
+  [timingRows, 'partial', 'Check timing, step restrictions and provocation. GM confirms map and special exceptions (Core 138–140).',
+    'apps/web/src/views/action-reference.jsx', 'apps/web/src/action-timing.test.jsx'],
+  [['combat#combat-modifiers/2', ...group('combat#unarmed-and-ranged-attacks', 2)], 'reference only',
+    'Table heading and optional practices for faster play (Core 137, 145).', '', ''],
   [sceneRows, 'partial', 'Use a session log template. GM decides transitions, access, deadlines and rewards. Record actual changes separately.',
     'apps/web/src/views/notebook.jsx', 'apps/web/src/encounter.test.jsx'],
   [[area + 7, blast + 2, blast + 4, scene + 7, orders + 7, visibility + 7, outcome + 7, pl6 + 5],

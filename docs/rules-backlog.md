@@ -342,7 +342,27 @@ This pass adds 113 reviews. Across both cohorts **1,150 reviewed** include 718 p
 
 This pass adds 156 individual reviews. Across both cohorts **1,306 reviewed** include 866 partial, 23 GM and 417 reference only. **11,194 inherited** remain. Simulated Edge checks at 360, 768 and 1,280 pixels found no horizontal overflow in the expanded Combat and Campaign panels. EMP direct damage and attachment effects remained distinct, five level-5 heroes at EL 6 received a preview of 420 XP each, and a saved scene survived reload. Human playtesting remains open.
 
-**Next pass · milestone 87.** Review skills#disable-device-intelligence/3–13 and health#resource-access-guidelines. Check individual DCs, tool requirements and elapsed time. Then return to combat#ranged-weapons-firing-modes-and-ammunition/1,4,5 and remaining attack modifiers.
+### Milestones 87–90 · Devices and facilities
+
+**device-check** covers both difficulty tables, access, tool penalties, steel and zip-tie cuffs, vehicle locks and pinned technology. CORE-26 keeps Intelligence as the default. The GM authorizes manual precision, makes the secret check and resolves consequences. Jack of All Trades permits an untrained attempt. Cautious needs one rank in the relevant skill (Core PDF pp. 57–60, 82, 117–119 and Future pp. 11, 13).
+
+**facility-check** distinguishes all 14 personnel modifiers and times from the bonus for using equipment yourself. Confirm availability with the GM. Supply a personnel d20 or a hero check total and record actual time separately (Core PDF p. 214).
+
+### Milestones 91–93 · Reloading and energy weapons
+
+**ammo-check** covers Quick Reload and feed timing, Far Shot at the expanded rifle’s 150-foot increment and separate SEC and MFC reserves. The Wattz 2000 Expanded Capacity now equips as a 24-charge MFC longarm. Catalog refresh recognizes matching single legacy items, preserves unknown or partial loads and leaves stacks and custom stock alone. Confirm prepared loaders and equipment access (CORE-14, CORE-17, FALLOUT-19, Core PDF pp. 82–84, 87, 96–101, 136 and Fallout pp. 55, 59, 65).
+
+### Milestones 94–100 · Attack and Defense
+
+**size-check** previews all nine modifiers on supplied pre-size totals. **invisible-check** and **shot-check** cover the +2 attack bonus, Dexterity exceptions and the 10-foot exception for firing into melee. Confirm visibility, cover and engagement separately. **combat-math** checks minimum damage, Strength, critical hits, unarmed strikes and natural Reflex results. **coup-check** uses confirmed eligibility and supplied damage to preview a survivor’s Fortitude save. The GM resolves the target’s actual state (Core PDF pp. 24, 129–134, 137, 142–148).
+
+### Milestones 101–104 · Turn actions, vehicle scale and escape
+
+**action-timing** covers splitting a full-round action, exchanging remaining attacks for a move, provocation and special timing. **vehicle-scale** compares 5-foot and 50-foot squares and the same-square chase exception. Transfer range to the attack manually. **escape-check** uses CORE-06 to resolve the printed rope conflict in favor of the binder’s Dexterity check +10. Use Combat for opposed escape and confirm active opposition, fit and elapsed time (Core PDF pp. 61, 117–119, 138–140, 153–156).
+
+The pass adds 87 partial and three reference decisions. Across both cohorts **1,396 reviewed** include 953 partial, 23 GM and 420 reference only. **11,104 inherited** remain, with none in the Combat guide. Simulated Edge checks at 360, 768 and 1,280 pixels showed no horizontal overflow in expanded Combat and Skills panels. They checked size, a DC 23 survival save, facility totals and reset, a 20-foot chase range, rope DC 22 from a binder check of 12 and lock DC 50. Human playtesting remains open.
+
+**Next pass · milestone 105.** Review skills#balance-dexterity and skills#climb-strength with armor, surface conditions, speed and fall outcomes. Then continue inherited skill checks and health procedures.
 
 ### Regression coverage for partial passages
 

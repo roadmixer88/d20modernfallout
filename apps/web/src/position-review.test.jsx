@@ -51,6 +51,11 @@ test('Position review · defender posture, lost Dexterity and flanking are separ
     expect(total()).toBe(base + ranged)
     expect(field(root, 'Attacking prone').checked).toBe(false)
   }
+  const toggle = text => click([...panel.querySelectorAll('label')].find(l => l.textContent.includes(text)).querySelector('input'))
+  toggle('Another enemy')
+  expect(panel.closest('details').textContent).toContain('Firing into melee')
+  toggle('Target part')
+  expect(panel.closest('details').textContent).not.toContain('Firing into melee')
   changeValue(type, 'melee')
   click([...panel.querySelectorAll('label')].find(l => l.textContent.includes('Enemies flank')).querySelector('input'))
   expect(panel.closest('details').textContent).toContain('Enemy attack +2')
@@ -72,6 +77,15 @@ test('Position review · prone blocks bows but preserves crossbows and shooting 
   click(root.querySelector('[aria-label="Roll Crossbow attack"]'))
   const { rows } = onRoll.mock.calls[0][0]
   expect(rows).toContainEqual(['Target in melee', -4])
+  click(field(root, 'Target part'))
+  click(field(root, 'Invisible to target'))
+  click(root.querySelector('[aria-label="Roll Crossbow attack"]'))
+  const next = onRoll.mock.calls[1][0].rows
+  expect(next).not.toContainEqual(['Target in melee', -4])
+  expect(next).toContainEqual(['Invisible attacker', 2])
+  click(field(root, 'Target in melee'))
+  click(field(root, 'Target in melee'))
+  expect(field(root, 'Target part').checked).toBe(false)
   expect(rows.some(([name]) => /prone/i.test(name))).toBe(false)
 })
 

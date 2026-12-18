@@ -1,6 +1,6 @@
 # Resume the d20 Modern Fallout rules review
 
-Copy the prompt below into a new Codex conversation. Commit `84ddad3` contains milestones 53–66. Continue from the branch tip and preserve any uncommitted review work.
+Copy the prompt below into a new Codex conversation. Commit `ae1f9d0` contains milestones 67–86. Continue from the branch tip and preserve any uncommitted review work.
 
 ```text
 Continue development of the d20 Modern Fallout character sheet,
@@ -44,19 +44,19 @@ Read these files before beginning:
 
 CURRENT VERIFIED BASELINE
 
-Milestones 1–66 are committed through 84ddad3.
+Milestones 1–86 are committed through ae1f9d0.
 Check Git status for the review and commit state of later work.
 
 - 17 guides, 12,500 passages and 258 rulings through FUTURE-102
-- 242 named scenarios
-- 1,251 tests across 187 test files
-- Startup JavaScript 248,066 gzip bytes, budget 252,885
+- 253 named scenarios
+- 1,281 tests across 197 test files
+- Startup JavaScript 248,959 gzip bytes, budget 252,885
 
 The original 566 unverified passages consolidated into 560.
 Those 560 now have 160 partial, 17 GM and 383 reference only decisions.
-The first 746 inherited reviews add 706 partial, 6 GM and 34 reference
-only. All 866 partial passages have scenario links.
-Use reports/inherited-passages.csv for the remaining 11,194.
+The first 836 inherited reviews add 793 partial, 6 GM and 37 reference
+only. All 953 partial passages have scenario links.
+Use reports/inherited-passages.csv for the remaining 11,104.
 Regenerate local reports with npm run verify if needed.
 
 RECENTLY COMPLETED WORK
@@ -140,20 +140,28 @@ RECENTLY COMPLETED WORK
 82–86. Fire, food and water checks, light sources, GM precision
     checks and weather timing (Core 59–60, 75, 83, 214).
 
+87–90. Disable Device tasks, Cautious training and facility access
+    (Core 57–60, 82, 117–119, 214, Future 11, 13, CORE-26).
+91–93. Reload timing and expanded Wattz legacy inventory, range
+    and MFC accounting (Core 82–87, 136, Fallout 55, 59, 65).
+94–100. Size, invisibility, damage, saves, coup de grace and
+    firing into melee (Core 24, 129–137, 142–148).
+101–104. Turn timing, chase scale and Escape Artist including
+    CORE-06 (Core 61, 138–140, 153–156). No inherited Combat
+    passages remain. Partial coverage still requires GM input.
+
 The backlog records evidence, remaining manual work and limits.
 Do not reopen settled decisions without a genuine conflict.
 
-NEXT TASK — MILESTONE 87
+NEXT TASK — MILESTONE 105
 
-Review skills#disable-device-intelligence/3–13 and
-health#resource-access-guidelines. Check individual DCs, tool
-requirements and elapsed time. Continue with the remaining
-combat#ranged-weapons-firing-modes-and-ammunition/1,4,5
-and attack modifiers. Preserve GM control of secret checks.
+Review skills#balance-dexterity and skills#climb-strength. Check
+surface, armor, movement, failure and fall interactions. Then
+continue the inherited skill and health procedures.
 
 REMAINING ROADMAP
 
-1. Continue inherited health, combat and advancement checks.
+1. Continue inherited skills, health and advancement checks.
    Check special attacks and resources through turn changes,
    character switches and reload.
 2. Preserve GM control of the needle rifle area and paired
@@ -201,7 +209,7 @@ REGRESSION AND REVIEW REQUIREMENTS
 
 IMPORTANT PERFORMANCE CONSTRAINT
 
-4,819 gzip bytes remain in the existing startup budget.
+3,926 gzip bytes remain in the existing startup budget.
 Address performance proactively through appropriate lazy loading,
 data projection or other maintainable optimizations. Do not silently
 increase the budget or weaken existing checks.
@@ -222,5 +230,5 @@ Do not merge into main, publish or deploy.
 Leave each completed milestone ready for my review and commit
 instruction.
 
-Begin with milestone 87.
+Begin with milestone 105.
 ```

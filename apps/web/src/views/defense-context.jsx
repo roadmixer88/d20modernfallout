@@ -16,7 +16,7 @@ export function DefenseContext({ character, activeArmor, expertise = 0, context,
   const { losesDex, retained, fortune, attack } = defenseSituation(character, options)
   const [, total, rows] = defenseTotal(character, stat, activeArmor, options)
   const change = onChange ?? setLocal
-  const set = (key, value) => change({ ...values, [key]: value })
+  const set = (key, value) => change({ ...values, [key]: value, ...(['engaged', 'ranged'].includes(key) && { clearShot: false }) })
   const has = name => featCount(character, name) > 0
   const toggle = (key, label, disabled = false) => (
     <label><input type="checkbox" checked={!!values[key]} disabled={disabled}
@@ -42,8 +42,11 @@ export function DefenseContext({ character, activeArmor, expertise = 0, context,
       {toggle('touch', 'Touch attack')}
       {toggle('flatFooted', 'Flat-footed')}
       {toggle('hidden', 'Hidden attacker')}
+      {toggle('invisible', 'Invisible attacker (+2 to enemy attack)')}
+      {values.invisible && <p>Confirm the attacker remains unseen after applying special senses.</p>}
       {!values.ranged && toggle('flanked', 'Enemies flank me')}
       {values.ranged && toggle('engaged', 'Another enemy fires into my melee')}
+      {values.ranged && values.engaged && toggle('clearShot', 'Target part at least 10 ft from nearest ally of attacker')}
       {values.ranged && values.engaged && toggle('precise', 'Attacker has Precise Shot')}
       {has('Dodge') && toggle('dodge', 'My designated Dodge opponent', losesDex || fortune)}
       {has('Vehicle Dodge') && toggle('vehicle', 'Driving against my Vehicle Dodge target', losesDex)}
@@ -57,7 +60,7 @@ export function DefenseContext({ character, activeArmor, expertise = 0, context,
       Standing takes a move action and {values.position === 'Prone' ? 'provokes an attack of opportunity.' : 'does not provoke.'}
       {has('Flexible') && ' Flexible allows standing and moving up to 10 feet in that action, subject to speed and normal provocation.'}
     </p>}
-    {values.position === 'Helpless' && <p>Helpless Defense is 5 plus size. Confirm helplessness separately from surprise.</p>}
+    {values.position === 'Helpless' && <p>Helpless Defense is 5 plus size. Use for paralyzed, sleeping or bound defenders. Confirm helplessness separately from surprise.</p>}
     {losesDex && <p>Dexterity and dodge bonuses are unavailable.</p>}
     {retained && <p>Uncanny Dodge retains Dexterity and dodge bonuses.</p>}
     {fortune && has('Dodge') && <p>Fortune’s Favor replaces Dodge while active.</p>}

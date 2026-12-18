@@ -60,6 +60,7 @@ export function attackCheck(character, species, activeArmor, type, recorded, rec
   const load = carrying(character, activeArmor)
   if (load.overloaded) return { modifier: null, rows, targets }
   if ((type === 'Melee' || type === 'Ranged') && fightingDefensively(character)) conditions.push(['Fighting defensively', -4])
+  if ((type === 'Melee' || type === 'Ranged') && character.combatChoices?.unseenAttacker) conditions.push(['Invisible attacker', 2])
   if (load.penalty) conditions.push(['Encumbrance', load.penalty])
   if (type === 'Melee') {
     const { power, expertise } = meleeTrades(character, character.combatChoices)

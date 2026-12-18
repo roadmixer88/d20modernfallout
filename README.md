@@ -38,7 +38,9 @@ In **Campaign & notes**, choose **+ Scene note** for a Session Log template. Sav
 
 Open **Encounter level and XP** to add independent obstacles faced together. Select threat and circumstances or supply a GM-approved EL. Enter one effective level per participant, separated by commas or spaces. Review the proposed shares, then use **Progression → Record XP** once per participant. The preview leaves XP and Wealth unchanged.
 
-In **Overview → Weather exposure**, supply prior checks and confirm clothing modifiers. For **Skills → Disable Device**, use Intelligence unless the GM approves Dexterity for manual precision. Give the modifier to the GM for a secret check. Rolls made on the sheet appear in history.
+In **Overview → Weather exposure**, supply prior checks and confirm clothing modifiers. For **Skills → Disable Device**, use Intelligence unless the GM approves Dexterity for manual precision. Give the modifier to the GM for a secret check. Rolls made on the sheet appear in history. Expand **Task DC, tools and time** for a private preview without rolling. Use **Escape Artist → Restraints and escape time** for the approved rope DC and **Facility access** to choose between your own check and a staff roll.
+
+In **Combat**, enter attack and Defense totals before size in **Creature size modifiers**. The preview leaves the recorded sheet unchanged. In **Attack options**, confirm invisibility and whether the targeted part is at least 10 feet from the nearest ally when firing into melee. Clear these choices when circumstances change. Selecting an onboard speed opens a vehicle scale guide. Copy the displayed range into the attack distance field.
 
 ## Purchases and requisitions
 

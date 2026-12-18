@@ -20,6 +20,8 @@ import { InitiativeOrder } from './initiative-order.jsx'
 import { AttackOptions } from './attack-options.jsx'
 import { KnockoutBlow } from './knockout-blow.jsx'
 import { AidAnother } from './aid-another.jsx'
+import { SizeReview } from './size-review.jsx'
+import { CoupDeGrace } from './coup-de-grace.jsx'
 import { Senses } from './senses.jsx'
 import { BurstEffect } from './burst-effect.jsx'
 import { ThrownExplosive } from './thrown-explosive.jsx'
@@ -84,6 +86,7 @@ export function Combat({ recordRoll, situationalAbilities, character, roster, hi
       {situationalAbilities}
       {sheetRoll && <InitiativeOrder save={onSaveTiming} resolveRoll={onResolveRoll} character={savedCharacter} roster={roster} activeArmor={activeArmor} onRoll={sheetRoll} />}
       <ActionReference />
+      <SizeReview character={character} species={species} />
       <Senses character={character} />
       <Movement key={'movement-' + character.id} character={character} activeArmor={activeArmor} />
       {recordRoll && <Cover key={'cover-' + character.id} character={character} recordRoll={recordRoll} />}
@@ -92,6 +95,7 @@ export function Combat({ recordRoll, situationalAbilities, character, roster, hi
         <summary>Special attacks</summary>
         <KnockoutBlow {...{ character, species, activeArmor, profiles, onRoll, onCombatChange, history }} />
         <AidAnother {...{ character, roster, species, activeArmor, onRoll, onCombatChange, history, latestRoll, onResolveRoll }} />
+        <CoupDeGrace character={character} />
         <Grapple key={character.id} character={character} species={species} />
         <ObjectDamage />
         <Disarm character={character} species={species} />

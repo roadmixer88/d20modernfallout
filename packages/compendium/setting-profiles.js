@@ -213,6 +213,12 @@ function gameProfiles() {
       ...row, ...magazine(capacity), rateOfFire: rate, rangeIncrementFeet: rangeFeet,
       special: specialRule(name, row.damage),
     })
+    // FALLOUT-19, Fallout p. 65. Same training and cell as the regular
+    // Wattz 2000, with its own capacity from Table 5-6.
+    if (name === 'Wattz 2000 Expanded Capacity') {
+      Object.assign(item, { stockUnit: 'weapon', attackType: 'Ranged', weaponGroup: 'longarm',
+        magazineType: 'cell', proficiency: 'Exotic Weapon Proficiency (Energy Weapons)' })
+    }
     if (name === '40mm Grenade') {
       item.price = select(table(13).rows, 'ammunition', '40mm grenade').price
       item.source = { ...item.source, pdfPages: [...record.source.pdfPages, ...table(13).source.pdfPages] }

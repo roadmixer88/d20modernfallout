@@ -3,6 +3,9 @@ import { skillAbilityChecks } from '../../../../packages/compendium/skills.js'
 import { SkillModifiers } from './skill-modifiers.jsx'
 import { VehicleSpeed } from './vehicle-speed.jsx'
 import { Trailblazing } from './trailblazing.jsx'
+import { ResourceAccess } from './resource-access.jsx'
+import { EscapeCheck } from './escape-check.jsx'
+import { DeviceCheck } from './device-check.jsx'
 import { Barter } from './barter.jsx'
 import { UrbanTracking } from './urban-tracking.jsx'
 import { HunterTraps } from './HunterTraps.jsx'
@@ -61,6 +64,8 @@ export function Skills({ roster, latestRoll, resolveRoll, recordRoll, onSaveWork
         {matches.map(row => <SkillRow key={row.skill.id} {...row} onRoll={onRoll}
           removalFocus={filter === 'favorites' ? searchInput : null}
           onToggleFavorite={onToggleFavorite}>
+          {row.skill.id === 'core.skill.disable-device' && <DeviceCheck key={character.id} skill={row.skill} totals={row.totals} />}
+          {row.skill.name === 'Escape Artist' && <EscapeCheck key={character.id} />}
           {row.skill.name === 'Barter' && <Barter key={character.id} />}
           {onSaveSkillModifiers && <SkillModifiers skill={row.skill} entries={row.totals.entries}
             onSave={updated => onSaveSkillModifiers(row.skill.id, updated)} />}
@@ -78,6 +83,7 @@ export function Skills({ roster, latestRoll, resolveRoll, recordRoll, onSaveWork
         {matches.length} skill{matches.length === 1 ? '' : 's'} found.
         {abilityChecks.length > 0 && ` ${abilityChecks.length} untrained ability checks found.`}
       </span>
+      <ResourceAccess key={'facility-' + character.id} character={character} />
     </section>
   )
 }
