@@ -114,6 +114,12 @@ test('Workshop Craft Cybernetics · ceiling and Wealth loss, failed purchase ret
   const cyber = { ...plan, feat: workshops[0], purchase: 32 }
   expect(workshopStep(hero, { ...cyber, pl: 8 }).error).toBeTruthy()
   const first = workshopStep(hero, cyber).updated
+  const penalized = { ...first, conditions: [{ name: 'Penalty', effects: [
+    { op: 'add', target: 'stat.wealth', value: -1 }, { op: 'add', target: 'roll.d20', value: -4 },
+  ] }] }
+  const attempt = workshopStep(penalized, { ...buy, take: 20 }, vi.fn()).updated
+  expect(attempt.workshop.project.retry).toBe(true)
+  expect(wealthBonus(attempt)).toBe(16)
   const failed = workshopStep(first, buy, fixed(31)).updated
   expect(wealthBonus(failed)).toBe(16)
   expect(workshopStep(failed, buy).error).toContain('shopping')

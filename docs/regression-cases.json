@@ -632,6 +632,10 @@
     "490a-H6 storing a stack removes its weight and survives reload",
     "490a-H6 worn clothing loses the exemption when renamed as armor"
   ],
+  "apps/web/src/market.test.jsx": [
+    "Market preview · Gear compares custom, market and robot design costs without spending Wealth",
+    "Market preview · mastercraft and individual PL prices stay separate from permission"
+  ],
   "apps/web/src/medical-activation.test.js": [
     "Defensive Roll checks massive damage after halving 22 damage (Core pp. 24, 142, 174)",
     "Defensive Roll checks massive damage after halving 24 damage (Core pp. 24, 142, 174)",
@@ -1042,6 +1046,11 @@
     "Recognition · GM confirms observer, recognition at 25 and encounter adjustments without changing the hero",
     "Recognition · active Reputation effects count once and missing Reputation prevents a check"
   ],
+  "apps/web/src/requisitions.test.jsx": [
+    "Requisitions · CORE-15 adds five before actual level, gates stock and authorization, and checks delivery",
+    "Requisitions · every restriction and expedited market wait (Core pp. 94–95)",
+    "Requisitions · license and market are alternatives in Gear"
+  ],
   "apps/web/src/rest-preview.test.jsx": [
     "Rest preview · actual fifth level heals five or ten without editing Current HP (CORE-22)",
     "Rest preview · capped totals and eligibility before and after stabilization (Core p. 143)"
@@ -1194,6 +1203,18 @@
     "all four playable species expose sourced level-one comparisons before any scores are entered",
     "large species show size effects, special rolls and the campaign Deathclaw feat ruling"
   ],
+  "apps/web/src/starting-access.test.jsx": [
+    "Starting access · Beastlord grants free supplies and preserves separate reloads",
+    "Starting access · Deathclaw grants free supplies and preserves separate reloads",
+    "Starting access · Ghoul grants free supplies and preserves separate reloads",
+    "Starting access · Paramilitary grants free supplies and preserves separate reloads",
+    "Starting access · Reaver grants free supplies and preserves separate reloads",
+    "Starting access · Reaver requires established PL 6 stock before rolling and restores issued energy cells in Gear",
+    "Starting access · Super Mutant grants free supplies and preserves separate reloads",
+    "Starting access · Tribal grants free supplies and preserves separate reloads",
+    "Starting access · Vault Dweller grants free supplies and preserves separate reloads",
+    "Starting access · Wastelander grants free supplies and preserves separate reloads"
+  ],
   "apps/web/src/starting-equipment.test.js": [
     "gates the Tribal firearm roll and Reaver energy rolls on eligible stock",
     "uses the Paramilitary category roll and keeps each weapon and its spare reloads separate",
@@ -1289,6 +1310,10 @@
     "dead and unconscious heroes cannot start actions (Core pp. 132, 142–143) {\"hp\":-4,\"injuryRecovery\":{\"phase\":\"stable\",\"tended\":true}}",
     "dead and unconscious heroes cannot start actions (Core pp. 132, 142–143) {\"hp\":-5}",
     "dead and unconscious heroes cannot start actions (Core pp. 132, 142–143) {\"hp\":10,\"temporary\":{\"CON\":0}}"
+  ],
+  "apps/web/src/trade-reference.test.jsx": [
+    "Faction reference · 16 communities match the campaign and never grant access",
+    "Wealth reference · all brackets and 20 level benchmarks are descriptive only"
   ],
   "apps/web/src/unarmed.test.jsx": [
     "Brawl replaces the nonlethal die and martial arts removes the lethal penalty (Core pp. 81–82, 85, 137, 168)",
@@ -1453,6 +1478,14 @@
     "quick checks show four ranked defaults or the first four available favorites in saved order",
     "quick search stays in place for repeated rolls and restores favorites when cleared",
     "uses temporary scores and manual modifiers while honoring untrained restrictions"
+  ],
+  "apps/web/src/wealth-exchange.test.jsx": [
+    "Adventure rewards · all twenty levels, combined floor, equal split and one assigned remainder",
+    "On-hand objects · during play check applies −10 with permission and never spends Wealth",
+    "Wealth exchange · automatic threshold, zero Wealth, marginal costs and reduced sale values",
+    "Wealth exchange · effective eligibility, d20 modifiers and recorded balance remain separate",
+    "Wealth exchange · fixed prices stay separate, a failed purchase costs nothing and the approved retry persists once",
+    "Wealth exchange · malformed Wealth values cannot replace the sample on the next save"
   ],
   "apps/web/src/weapon-restrictions.test.jsx": [
     "Deathclaws retain their natural attacks without standalone or improvised weapons (Fallout PDF p. 9)",

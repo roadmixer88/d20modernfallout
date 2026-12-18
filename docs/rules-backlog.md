@@ -246,7 +246,29 @@ Skills → Barter uses one selected method. **barter-preview** checks all five m
 
 Milestones 25–33 add 52 individual reviews. Across all cohorts, **747 reviewed** include 338 partial, 17 GM and 392 reference only. **11,753 inherited** remain.
 
-**Next pass · milestone 34.** Review campaign equipment permissions and trade#choose-one-transaction/1–2, /4–5. Check starting packages, local purchases, requisitions and abstract Wealth independently. Keep the optional replacement economy separate.
+### Milestone 34 · Starting equipment and permissions
+
+**starting-access** exercises all nine approved packages in creation, checks free issue, loaded rounds and separate spare reloads, and restores the Reaver energy weapon in Gear. PL 6 requires a confirmed source. **starting-wealth** covers Profession and Windfall independently. Confirm actual stock, training, eligibility and GM grants manually (Fallout 9–14, Core 71, 90, 92, Future 6–8, FALLOUT-11).
+
+### Milestones 35–36 · Purchases and sales
+
+Gear → Purchases and requisitions separates local currency totals from abstract Wealth. **wealth-exchange** checks the zero-Wealth threshold, automatic purchases, every loss band, a failed purchase and assisted retry, both sale routes and restoration. Confirm shopping time, helper cost, legality and physical transfers separately. **workshop-wealth** checks component purchases with the same bands. Conditions affecting Wealth apply before comparing the DC. General d20 effects apply to the check. Only the permanent delta updates the saved balance. Protect malformed balances and breakdowns before restoring original-level Rowan. **profession-gain** checks advancement separately (Core 71, 92–95).
+
+### Milestones 37–39 · Licenses, requisitions and special purchases
+
+**trade-license** covers all four restrictions, separate fees and the alternative market premium and expedited wait. **faction-issue** requires authorization and stock. The approved example is 12 + level 5 + 5 = 22 against DC 19. Resolve adjustments before entering the final total. Confirm delivery, issue or loan and returns manually (Core 94–95, CORE-15). **market-preview** keeps mastercraft price, optional PL comparison and the robot ceiling separate. The robot estimate is a GM reference. PL comparisons do not authorize stock above the campaign ceiling (Core 91–95, Future 6, Future Tech 85).
+
+### Milestones 40–41 · Adventure awards and on-hand objects
+
+**adventure-reward** checks all 20 Table 7-3 levels, halves a combined level with rounding down and a minimum lookup of 1, and applies one approved share with an optional remainder point (Core 205, CORE-29). The GM determines combined level and distributes any remainder. **on-hand** checks DC 10 or below with the −10 penalty during play. Confirm plausibility with the GM. No Wealth is spent (Core 93–94).
+
+### Milestones 42–43 · Faction and Wealth references
+
+**faction-reference** compares all 16 communities to the approved 2277 table. Changing communities clears the pending request, including stock and authorization (Future 6–8). **wealth-reference** checks seven financial brackets and 20 actual-level benchmarks. These are comparisons only. The printed sequence begins +7, +5 (Core 39, 205).
+
+This pass adds 120 individual reviews. Across both cohorts **867 reviewed** include 455 partial, 17 GM and 395 reference only. **11,633 inherited** remain. Headless Edge exercised the eight Gear methods at widths 360 and 1,280 without horizontal overflow. A DC 11 purchase from Wealth 3 persisted at 2 after reload. These were simulated checks. Human touch testing and production migration remain open.
+
+**Next pass · milestone 44.** Review combat#start-a-combat-round/1–4 and combat#resolve-one-attack/1–7. Check surprise, flat-footed Defense, initiative ties and Bruiser before moving to position, range, cover and concealment.
 
 ### Regression coverage for partial passages
 

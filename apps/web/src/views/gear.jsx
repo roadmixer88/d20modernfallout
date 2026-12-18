@@ -14,6 +14,7 @@ import { armorProtection } from '../../../../packages/rules/armor-fitting.js'
 import { Pl7Firearms, Pl7Reload } from './pl7-firearms.jsx'
 import { SpecialAmmunition } from './special-ammunition.jsx'
 import { TechWeapons } from './tech-weapons.jsx'
+import { Transactions } from './transactions.jsx'
 import { CarrierLoad } from './carrier-load.jsx'
 import { SoundSuppressor } from './sound-suppressor.jsx'
 import { FutureGrenades, GrenadeUse } from './future-grenades.jsx'
@@ -228,7 +229,7 @@ function InventoryEditor({ item, record, onEdit, onRemove }) {
   )
 }
 
-export function Gear({ character, recordRoll, onNavigate, loadCatalog, onAddInventory, onEditInventory, onRemoveInventory, onLinkInventory,
+export function Gear({ character, recordRoll, onRoll, onSaveTrade, onNavigate, loadCatalog, onAddInventory, onEditInventory, onRemoveInventory, onLinkInventory,
   equipment, onToggleEquipment, consumables, onUseConsumable, onAddWithdrawal, onUsePrototype, onReloadWeapon }) {
   const localCatalog = useCatalog(equipment ? undefined : loadCatalog)
   const catalog = equipment?.catalog ?? localCatalog
@@ -460,6 +461,7 @@ export function Gear({ character, recordRoll, onNavigate, loadCatalog, onAddInve
         {unknown > 0 && <p>{unknown} {unknown === 1 ? 'entry is' : 'entries are'} missing weight. Expand each marked item to enter its weight.</p>}
       </div>
       <CarrierLoad key={'cargo-' + character.id} inventory={character.inventory} />
+      {onSaveTrade && <Transactions key={'trade-' + character.id} {...{ character, onRoll, recordRoll, onSaveTrade }} />}
       {editor && <CustomEquipmentDialog {...editor} catalog={catalog} parseImport={parseEquipment}
         onSave={saveCustom} onClose={() => setEditor(null)} />}
       {linking && <LinkEquipmentDialog item={linking} catalog={catalog} onLink={confirmLink}

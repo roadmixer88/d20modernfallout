@@ -1,3 +1,4 @@
+import { checkModifier } from '../../../packages/rules/dice.js'
 import { livingAnatomyRanks, restorePassives } from '../../../packages/rules/passives.js'
 import { sampleCharacter } from './sample.js'
 import { clearFatalAttack } from '../../../packages/rules/injury-recovery.js'
@@ -93,6 +94,9 @@ function validRows(saved) {
   return validResources(saved) && rows('mutations', namedTrait) && rows('drawbacks', namedTrait)
     && namedLists.every(key => rows(key, item => typeof item?.name === 'string' && item.name.trim() && details(item.details)))
     && tableLists.every(key => rows(key, row => Array.isArray(row) && typeof row[0] === 'string' && details(row[2])))
+    && rows('saves', ([label, value, breakdown]) => label !== 'Wealth' ||
+      (value === null || checkModifier(value) !== null) &&
+      (!breakdown || breakdown.every(([source, amount]) => typeof source === 'string' && checkModifier(amount) !== null)))
     && rows('abilities', ability => typeof ability.key === 'string')
     && rows('conditions', condition => condition && typeof condition === 'object' &&
       (condition.kind !== 'custom' && condition.effects == null ||
@@ -313,6 +317,12 @@ function loadSample(storage, versions) {
       if (saved?.[key] !== undefined) character[key] = saved[key]
     }
     if ((saved?.workshop || saved?.salvaged) && progress?.saves) character.saves = progress.saves
+    // At Rowan's original level only restore the recorded Wealth row. Other
+    // unadvanced totals continue to follow the current sample defaults.
+    const wealth = progress?.saves?.find(row => row[0] === 'Wealth')
+    if (wealth && progress.level === sampleCharacter.level) {
+      character.saves = character.saves.map(row => row[0] === 'Wealth' ? wealth : row)
+    }
     if (Number.isSafeInteger(saved?.cyberneticAttachments)) character.cyberneticAttachments = saved.cyberneticAttachments
     if (saved?.abilityUses) character.abilityUses = saved.abilityUses
     if (saved?.hunterTraps) character.hunterTraps = saved.hunterTraps

@@ -1,6 +1,6 @@
 # Resume the d20 Modern Fallout rules review
 
-Copy the prompt below into a new Codex conversation. Commit `92a77fe` contains milestones 19–24. Continue from the branch tip and preserve any uncommitted review work.
+Copy the prompt below into a new Codex conversation. Commit `96d8264` contains milestones 25–33. Continue from the branch tip and preserve any uncommitted review work.
 
 ```text
 Continue development of the d20 Modern Fallout character sheet,
@@ -44,19 +44,19 @@ Read these files before beginning:
 
 CURRENT VERIFIED BASELINE
 
-Milestones 1–24 are committed through 92a77fe.
+Milestones 1–33 are committed through 96d8264.
 Check Git status for the review and commit state of later work.
 
 - 17 guides, 12,500 passages and 258 rulings through FUTURE-102
-- 194 named scenarios
-- 1,159 tests across 157 test files
-- Startup JavaScript 245,294 gzip bytes, budget 252,885
+- 206 named scenarios
+- 1,182 tests across 162 test files
+- Startup JavaScript 245,424 gzip bytes, budget 252,885
 
 The original 566 unverified passages consolidated into 560.
 Those 560 now have 160 partial, 17 GM and 383 reference only decisions.
-The first 187 inherited reviews add 178 partial and nine reference
-only. All 338 partial passages have scenario links.
-Use reports/inherited-passages.csv for the remaining 11,753.
+The first 307 inherited reviews add 295 partial and twelve reference
+only. All 455 partial passages have scenario links.
+Use reports/inherited-passages.csv for the remaining 11,633.
 Regenerate local reports with npm run verify if needed.
 
 RECENTLY COMPLETED WORK
@@ -101,15 +101,25 @@ RECENTLY COMPLETED WORK
 32–33. Skills → Barter estimates Fallout prices, merchant attitudes
     or opposed Wealth (Fallout 22, Apocalypse 23, Future 57).
 
+34–36. Starting packages and Gear transactions. Local quotes stay
+    separate from saved Wealth purchases and sales (Core 92–95).
+37–39. License and market routes, authorized faction issues and
+    special purchase comparisons (Core 94–95, Future 6, Future Tech 85).
+40–41. GM-approved reward shares and on-hand checks (Core 93–94,
+    205, CORE-29).
+42–43. Faction technology lookup and descriptive Wealth benchmarks.
+    Switching communities clears the previous authorization.
+
 The backlog records evidence, remaining manual work and limits.
 Do not reopen settled decisions without a genuine conflict.
 
-NEXT TASK — MILESTONE 34
+NEXT TASK — MILESTONE 44
 
-Start with campaign#campaign-technology-and-faction-access/1 and
-trade#choose-one-transaction/1–2, /4–5. Verify starting packages,
-permissions, local prices, requisitions and abstract Wealth. Keep
-GM stock decisions and the optional replacement economy explicit.
+Review combat#start-a-combat-round/1–4 and combat#resolve-one-attack/1–7.
+Check surprise and flat-footed Defense, initiative ordering and ties,
+Bruiser, new arrivals, round durations, attacks and critical confirmation.
+Then review position, range, cover and concealment. Return later to
+trade#table-7-1-purchase-dcs and verify unlisted item valuation.
 
 REMAINING ROADMAP
 
@@ -161,7 +171,7 @@ REGRESSION AND REVIEW REQUIREMENTS
 
 IMPORTANT PERFORMANCE CONSTRAINT
 
-7,591 gzip bytes remain in the existing startup budget.
+7,461 gzip bytes remain in the existing startup budget.
 Address performance proactively through appropriate lazy loading,
 data projection or other maintainable optimizations. Do not silently
 increase the budget or weaken existing checks.
@@ -182,5 +192,5 @@ Do not merge into main, publish or deploy.
 Leave each completed milestone ready for my review and commit
 instruction.
 
-Begin with milestone 34.
+Begin with milestone 44.
 ```

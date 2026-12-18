@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { characterSkills } from '../../../../packages/compendium/skills.js'
-import { workshops, improvements, complexities, crafts, workshopStep, partsCost, xpFloor, wealthBonus, craftReserve, mastercraftGrades } from '../../../../packages/rules/workshop.js'
+import { availableWealth } from '../../../../packages/rules/wealth.js'
+import { workshops, improvements, complexities, crafts, workshopStep, partsCost, xpFloor, craftReserve, mastercraftGrades } from '../../../../packages/rules/workshop.js'
 import { featCount } from '../../../../packages/rules/passives.js'
 import { checkModifier } from '../../../../packages/rules/dice.js'
 import { skillTotals } from '../skill-totals.js'
@@ -64,7 +65,7 @@ export function Workshop({ character, activeArmor, onSaveWork, onRoll }) {
   const check = skill && skillTotals(character, skill, activeArmor).check
   const modifier = checkModifier(check?.total)
   const kit = skill && skill.name !== crafts[2]
-  const wealth = wealthBonus(character)
+  const wealth = availableWealth(character)
   const reserve = craftReserve(character)
   function dispatch(action) {
     const { updated, error } = workshopStep(character, action, onRoll, activeArmor)

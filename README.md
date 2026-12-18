@@ -20,6 +20,17 @@ Use one tab per character when possible. The sheet checks the latest saved recor
 
 Copy any changes you want to keep before reloading or closing that tab. Reload to see the latest saved version and reapply your changes there. Browser storage cannot lock simultaneous writes across tabs.
 
+## Purchases and requisitions
+
+Open **Gear → Purchases and requisitions**. Confirm stock, permissions and the payment method with the GM.
+
+- **Fixed local price** multiplies the agreed price by quantity. Record the currency payment separately. For negotiation, use **Skills → Barter**.
+- **Buy with Wealth** and **Sell for Wealth** preview a transaction. Confirm the result with **Apply Wealth change** to update the current hero’s recorded balance. Temporary modifiers affect eligibility and checks. Record any helper cost on that hero’s sheet. A license fee and the licensed purchase are separate transactions. A black market purchase uses the adjusted item DC instead.
+- **Faction requisition** requires authorization and stock. Selecting a community shows its technology and clears the previous request. After any roll adjustments, enter the final check total for delivery timing.
+- **Special purchases** estimates custom and market adjustments. **On-hand object** checks for an existing mundane item during play. **Adventure reward** divides a GM-approved award and applies only this hero’s share.
+
+Add or remove physical items separately in Gear. Use **Campaign & notes** for loan terms, return dates and payments. Only applied Wealth changes persist from the calculator. A session-only warning means the browser could not save the change.
+
 ## Trade estimates
 
 In **Skills**, expand **Barter**. The Fallout check takes 20 minutes. Roll once per side, resolve any adjustments and enter both final totals with the asking price. The preview keeps fractional prices exact. Confirm special percentage benefits and settlement with the GM.

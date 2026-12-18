@@ -1,10 +1,9 @@
+import { availableWealth, wealthChange, adjustWealth, wealthCheck } from './wealth.js'
 import { levelBenefits } from '../compendium/advancement.js'
 import { startingSpecies } from '../compendium/character-creation.js'
 import { getAbilityCheck } from './ability-check.js'
 import { consumeRoll } from './activations.js'
-import { checkModifier } from './dice.js'
 import { featCount } from './passives.js'
-import { signedModifier } from './skill-check.js'
 import { combatActionBlock } from './total-defense.js'
 
 export const workshops = ['Craft Cybernetics', 'Mastercrafter', 'Thrifty Mechanic']
@@ -16,7 +15,7 @@ export const complexities = ['Simple', 'Moderate', 'Complex', 'Advanced']
 export const crafts = ['Craft (electronic)', 'Craft (mechanical)', 'Craft (structural)']
 const whole = n => Number.isSafeInteger(n) && n >= 0
 const error = message => ({ error: message })
-export const wealthBonus = character => checkModifier(character.saves.find(row => row[0] === 'Wealth')?.[1])
+export { wealthBonus } from './wealth.js'
 
 // Future pp. 21–22. Unspent XP expires at the next level. Only another
 // Engineer level provides a new reserve. Confirm older saves' balance once.
@@ -102,7 +101,7 @@ export function workshopStep(character, action, roll, armor) {
   }
   const die = (label, dice, modifier = 0) => roll({ label, dice, modifier, rows: modifier ? [['Bonus', modifier]] : [] })
   if (job.stage === 'purchase') {
-    const wealth = wealthBonus(character)
+    const wealth = availableWealth(character)
     const dc = job.purchase
     if (!whole(wealth)) return error('Record a Wealth bonus first.')
     if (!wealth && dc >= 10) return error('At Wealth +0 the purchase DC must be below 10.')
@@ -110,13 +109,16 @@ export function workshopStep(character, action, roll, armor) {
     const take = action.take ?? 0
     if (![0,10,20].includes(take) || (take && !wealth)) return error('Taking 10 or 20 is unavailable.')
     const gap = dc - wealth
-    if (gap > 0 && (take ? take + wealth : die('Components · Wealth DC ' + dc, '1d20', wealth)) < dc) {
+    const check = wealthCheck(character)
+    if (gap > 0 && !check) return error('Check the Wealth modifier.')
+    if (gap > 0 && (take ? take + check.modifier : roll({ label: 'Components · Wealth DC ' + dc, dice: '1d20', ...check })) < dc) {
       return save({ ...job, retry: true }, 'Purchase failed. Repeat shopping time before retrying.')
     }
-    const loss = Number(dc >= 15) + (gap > 10 ? die('Components · Wealth loss', gap > 15 ? '2d6' : '1d6') : Number(gap > 0))
-    const next = Math.max(0, wealth - loss)
-    const saves = character.saves.map(row => row[0] === 'Wealth' ?
-      ['Wealth', signedModifier(next), [...(row[2] ?? [['Previous Wealth', row[1]]]), [job.name + ' components', signedModifier(next - wealth)]]] : row)
+    const { fixed, dice } = wealthChange(wealth, dc)
+    const loss = fixed + (dice ? die('Components · Wealth loss', dice) : 0)
+    const updated = adjustWealth(character, -loss, job.name + ' components')
+    const { saves } = updated
+    const next = availableWealth(updated)
     return save({ ...job, stage: 'craft', retry: false }, 'Components acquired. Wealth ' + wealth + ' → ' + next + '.', { ...character, saves })
   }
   if (job.stage === 'parts') {
