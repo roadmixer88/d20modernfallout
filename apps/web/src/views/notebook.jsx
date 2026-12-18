@@ -3,6 +3,22 @@ import { categories, notesFor } from '../notebook.js'
 import './notebook.css'
 
 const empty = { title: '', body: '', category: 'General', pinned: false }
+const scene = { ...empty, category: 'Session Log', body: `Objective and site
+
+Participants, awareness, factions and available gear
+
+Procedure, scale, positions and initiative
+
+Triggers, elapsed time and next deadlines
+
+Active areas, affected creatures, saves and remaining durations
+
+Resources, injuries, obligations and unresolved threats
+
+Outcome and handoff
+
+XP recipients, payments, salvage and outstanding rewards
+` }
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' })
 
 function nameOf(note) {
@@ -58,6 +74,7 @@ export function Notebook({ character, drafts, onSave }) {
   function open(note) {
     if (dirty && !window.confirm('Discard unsaved changes to this note?')) return
     show(note)
+    if (note === scene) drafts?.remember({ draft: note })
     title.current.focus()
   }
 
@@ -96,6 +113,7 @@ export function Notebook({ character, drafts, onSave }) {
       <div className="note-bar">
         <h3 id="notes-heading">Notes</h3>
         <button type="button" onClick={() => open(empty)}>+ New note</button>
+        <button type="button" onClick={() => open(scene)}>+ Scene note</button>
       </div>
       <div className="note-layout">
         <div className="note-index">

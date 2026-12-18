@@ -33,7 +33,58 @@ const special = 'combat#grappling-disarming-and-other-special-maneuvers/'
 const trip = 'combat#overrun-trip-and-disarm/'
 const barriers = 'combat#barriers-destructible-objects-and-equipment-objectives/'
 const grid = 'combat#using-a-grid/'
+const area = 'combat#area-effects-traps-and-environmental-hazards/'
+const blast = 'combat#blast-radius-and-scatter/'
+const scene = 'combat#encounter-setup-and-scene-transitions/'
+const orders = 'combat#allied-support-orders-and-communication/'
+const visibility = 'combat#visibility-special-senses-and-detection/'
+const outcome = 'campaign#encounter-outcomes-rewards-and-aftermath/'
+const light = 'health#table-7-9-light-sources/'
+const fall = 'health#smoke-strangulation-falling-and-poison/'
+const vacuum = 'space#vacuum/'
+const pl6 = 'weapons#table-3-8--progress-level-6-explosives-and-splash-weapons/'
 const checks = [
+  [[blast + 1, blast + 3, area + 1], 'Confirm landing, square, cover and affected targets before individual saves (Core 106, 149–150, Fallout 18).',
+    'thrown-explosive', 'blast-review', 'blast-grid throw-range throw-action area-quarter cover-check'],
+  [[area + 2, pl6 + 1, pl6 + 2, pl6 + 3, pl6 + 4, 'weapons#concussion-grenade/1', 'weapons#emp-grenade/1',
+    'weapons#fireflush-grenade/1', 'weapons#tangler-grenade/1', 'weapons#tangler-gun/1'],
+    'Check confirmed hits and per-target results. Record expenditure, damage, shutdown and durations separately (Future 67, 69).',
+    'burst-effect', 'burst-effect', 'burst-effects survival-clock nonlethal-hit'],
+  [[area + 3, area + 5, light + 9, fall + 1, vacuum + 1, vacuum + 2, vacuum + 4, 'space#thin-atmosphere/1', 'space#thick-atmosphere/1'],
+    'Keep independent clocks. GM confirms exposure, transitions and consequences (Core 214–215, Future 84–85).',
+    'exposure', 'exposure', 'exposure-check cloud-rounds radiation-workflow fall-check'],
+  [[area + 4, ...group('skills#disable-device-intelligence', 2)], 'Check training and GM precision choice. GM resolves secret checks, triggers, kit and access (Core 59–60, Fallout 41).',
+    'skill-check', 'trap-review', 'trap-precision hunter-profiles hunter-tracking hunter-group'],
+  [[area + 6], 'Record area, expiry and targets in a scene note. Confirm individual effects and follow-up timing (Future 73–74).',
+    'future-grenades', 'future-grenades', 'scene-note cloud-rounds stun-targets'],
+  [[fall + 3, fall + 4, 'health#terrain-vertical-movement-and-falls/3', 'space#low-gravity-environments/3',
+    ...group('health#table-7-10-damage-from-falling-objects', 9), 'health#table-7-10-damage-from-falling-objects/11'],
+    'Check gravity, distance, size, saves and pin eligibility. Resolve escape and apply damage separately (Core 215, Future 82–83).',
+    'falls', 'falls', 'fall-check exposure-check'],
+  [[...group('combat#visibility-special-senses-and-detection', 6), ...group('health#table-7-9-light-sources', 5),
+    'combat#concealment/1', 'health#moreau-senses/1', 'machines#class-ix-sensor-system/1', 'machines#nerve-web-sensor-system/1',
+    'equipment#sound-suppressor-equipment/1', 'equipment#sound-suppressor-equipment/3'],
+    'GM confirms grants, lighting, range, awareness and remaining concealment. Track power and actual time separately (Core 146–147, 214, 227–229, Future 75–77, 186).',
+    'senses', 'senses', 'senses-check cover-check'],
+  [[orders + 1], 'Confirm ally, opponent and next-turn benefit (Core 149).', 'attack-options', 'aid-another', 'melee-aid aid-oath'],
+  [[orders + 2, orders + 3, orders + 4, orders + 5, orders + 6, 'classes#class-features-12/4', 'classes#class-features-12/6',
+    'classes#table-3-13-raider-ringleader/5', 'classes#table-3-13-raider-ringleader/8'],
+    'Check Rule Through Fear grants and morale overlap. Confirm allies, hearing, language, relay, orders and crew duties manually (Fallout 37–38).',
+    'fallout-activations', 'orders-review', 'orders-review action-cost'],
+  [[scene + 4, 'campaign#creatures-npcs-and-encounter-composition/5', ...group('advancement#encounter-level-inputs-for-hero-awards', 3),
+    ...group('advancement#table-7-4-hazard-crs', 7), ...group('advancement#table-7-5-crs-for-skill-checks', 7),
+    ...group('advancement#table-7-6-cr-adjustment', 5), 'advancement#threat-and-circumstances/1', ...group('advancement#table-7-7-encounter-types', 3)],
+    'GM selects independent obstacles, threat and circumstances. Preview EL before awarding XP (Core 206–208).',
+    'encounter', 'encounter', 'encounter-level'],
+  [[outcome + 2, 'advancement#experience-point-awards/1', ...group('advancement#table-7-8-experience-point-awards-el-110', 18),
+    ...group('advancement#table-7-8-experience-point-awards-el-1120', 19)],
+    'Preview shares for participating effective levels. Confirm eligibility and record XP once per participant (Core 208–210, CORE-30).',
+    'encounter', 'encounter', 'party-xp encounter-level'],
+  [[outcome + 4], 'Confirm the distinct payment and combined EL before recording the share (Core 205).', 'wealth', 'wealth-exchange', 'adventure-reward'],
+  [[light + 7, light + 8, 'feats#endurance/1'], 'Confirm fire and resource checks and track actual consumption and harm separately (Core 83, 214).',
+    'survival', 'survival', 'survival-clock explorer-endurance exposure-check'],
+  [[light + 6], 'Confirm prior checks, clothing and other equipment bonuses. Apply damage and fatigue separately (Core 75, 83, 214).',
+    'weather', 'weather-review', 'weather-clock CORE-59'],
   [[moves + 6, grid + 2, grid + 7, 'combat#moving-on-the-grid/1'],
     'Count straight and alternating diagonal steps. Confirm direct route, reach and actions, then apply charge modifiers manually (Core 138, 144).',
     'movement', 'movement', 'grid-range'],
@@ -251,9 +302,16 @@ const checks = [
 const actionRows = group('combat#table-5-2--actions-in-combat', 56)
   .concat(group('combat#choose-actions-for-your-turn', 6), timing + 2)
 
+const sceneRows = [scene + 1, scene + 2, scene + 3, scene + 5, scene + 6, outcome + 1, outcome + 3, outcome + 5, outcome + 6]
+
 export const additionalEvidence = Object.fromEntries(checks.flatMap(([ids, , , , scenarios]) =>
-  ids.map(id => [id, scenarios])).concat(actionRows.map(id => [id, 'action-cost'])))
+  ids.map(id => [id, scenarios])).concat(actionRows.map(id => [id, 'action-cost']),
+    sceneRows.map(id => [id, 'scene-note initiative-order encounter-level party-xp adventure-reward'])))
 export default [
+  [sceneRows, 'partial', 'Use a session log template. GM decides transitions, access, deadlines and rewards. Record actual changes separately.',
+    'apps/web/src/views/notebook.jsx', 'apps/web/src/encounter.test.jsx'],
+  [[area + 7, blast + 2, blast + 4, scene + 7, orders + 7, visibility + 7, outcome + 7, pl6 + 5],
+    'reference only', 'Heading or navigation to individual procedures, diagrams and equipment profiles.', '', ''],
   [[grid + 1, grid + 3, grid + 4, grid + 5, grid + 6], 'reference only', 'Map scale and miniature conventions for physical play (Core 144).', '', ''],
   [[ready + 7, retreat + 7, special + 7, barriers + 7], 'reference only', 'Navigation to combat procedures and campaign equipment.', '', ''],
   [[retreat + 2, retreat + 3, retreat + 5, retreat + 6], 'GM', 'Decide pursuit, morale, surrender terms, reinforcements and scene closure.', '', ''],

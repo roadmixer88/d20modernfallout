@@ -318,7 +318,31 @@ Supply the requested totals. Confirm reach, touch attacks, provocation, availabl
 
 This pass adds 113 reviews. Across both cohorts **1,150 reviewed** include 718 partial, 23 GM and 409 reference only. **11,350 inherited** remain. Simulated Edge checks at 360, 768 and 1,280 pixels found no horizontal overflow with the new panels open. A readied trigger and initiative survived reload. A 70-point hit left a steel door at 60/120 HP with break DC 33. Human playtesting remains open.
 
-**Next pass · milestone 67.** Review combat#area-effects-traps-and-environmental-hazards/1–7 and combat#blast-radius-and-scatter. Check per-target saves, multiple effects, duration, reload and shared resource accounting. Continue with scene setup, sensors and communication.
+### Milestones 67–69 · Scatter and grenade effects
+
+**blast-grid**, **throw-range** and **throw-action** check the four burst diagrams, landing corners and the grid boundary after a throw (Core PDF pp. 106, 149–150). **burst-effects** covers PL 6 concussion immunity and the approved 10-foot radius, EMP direct damage versus shutdown and stun, Fireflush and cumulative Tangler hits (Future pp. 67, 69, FUTURE-33/34). Changing the EMP attachment count clears the previous damage and saves. Use confirmed hits for Tangler. Confirm landing, saves and equipment exceptions, spend stock once and apply the effects separately. **cloud-rounds** and **stun-targets** retain their separate PL 7 timing and save sequences (Future pp. 73–74).
+
+### Milestones 70–72 · Exposure and falls
+
+**exposure-check** tracks consecutive choking pairs, breath rounds, independent vacuum pressure checks and abnormal air. **fall-check** covers gravity, Tumble, falling objects, pinning and the 20d6 total cap (Core pp. 83, 214–215, Future pp. 82–85, CORE-32, FUTURE-52/53/54). These are temporary previews. Confirm consequences, escape checks and effects separately. Save elapsed time, affected targets and remaining deadlines in the scene note before leaving Campaign.
+
+### Milestones 73–76 · Perception and orders
+
+**senses-check** separates presence from location, applies verified sight and scent ranges, and checks the equipment noise and camouflage rules (Core pp. 146–147, 214, 227–229, Future pp. 75–77, 186, FUTURE-39/40/84). The GM confirms senses, actual lighting, wind, equipment access and obstacles. **orders-review** checks Rule Through Fear at both grants, eligible recipients, overlapping morale, AP and expiry after reload (Fallout pp. 37–38, FALLOUT-31). Confirm hearing, relay, language and crew requirements per feature. **melee-aid** and **aid-oath** cover melee assistance separately (Core p. 149).
+
+### Milestones 77–81 · Scene transitions, encounter levels and XP
+
+- **scene-note** protects unsaved notes and restores the saved Session Log template. The player records procedure, time, affected targets, open objectives and rewards. The GM decides transitions and consequences.
+- **encounter-level** checks hazard intervals and adjustments, skill DCs, independent obstacle counts, threat and opposition advantage (Core pp. 206–208). The GM selects obstacles faced together and can override the derived EL.
+- **party-xp** checks every cell and dash in both parts of Table 7-8. Use participating effective levels, average with halves up and halve the EL 1 total for EL 0 where available. Round individual shares down (Core pp. 208–210, CORE-30). The calculator awards nothing automatically. Record XP in Progression and apply any Wealth payment separately in Gear (Core p. 205, CORE-29).
+
+### Milestones 82–86 · Survival, lighting, traps and temperature
+
+**survival-clock** covers ignition, recurring saves, extinguishing and separate food and water clocks. **senses-check** includes all four Table 7-9 sources and the approved directional flashlight (Core pp. 83, 119–121, 214, CORE-31). **trap-precision** preserves training and Intelligence by default, with a Dexterity alternative for GM-approved precision checks (Core pp. 59–60, CORE-26). Sheet rolls appear in history. Use the displayed modifier separately for secret checks. Hunter traps retain their own state and activation rules (Fallout p. 41). **weather-clock** checks intervals, prior checks, clothing and exposure damage (Core pp. 75, 83, 214, CORE-59). Confirm overlapping equipment bonuses manually.
+
+This pass adds 156 individual reviews. Across both cohorts **1,306 reviewed** include 866 partial, 23 GM and 417 reference only. **11,194 inherited** remain. Simulated Edge checks at 360, 768 and 1,280 pixels found no horizontal overflow in the expanded Combat and Campaign panels. EMP direct damage and attachment effects remained distinct, five level-5 heroes at EL 6 received a preview of 420 XP each, and a saved scene survived reload. Human playtesting remains open.
+
+**Next pass · milestone 87.** Review skills#disable-device-intelligence/3–13 and health#resource-access-guidelines. Check individual DCs, tool requirements and elapsed time. Then return to combat#ranged-weapons-firing-modes-and-ammunition/1,4,5 and remaining attack modifiers.
 
 ### Regression coverage for partial passages
 

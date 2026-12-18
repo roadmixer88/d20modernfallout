@@ -4,7 +4,7 @@ import { pendingAttack } from '../../../../packages/rules/injury-recovery.js'
 import { combatActionBlock } from '../../../../packages/rules/total-defense.js'
 import { carrying } from '../../../../packages/rules/carrying.js'
 import { weaponRestriction, objectSizes } from '../../../../packages/rules/weapon-restrictions.js'
-import { throwPlan, landingDie, landingOffset } from '../../../../packages/rules/thrown-explosive.js'
+import { burstSquare, throwPlan, landingDie, landingOffset } from '../../../../packages/rules/thrown-explosive.js'
 
 function location(sides, roll) {
   const { east, north } = landingOffset(sides, roll)
@@ -60,7 +60,31 @@ export function ThrownExplosive({ character, species, activeArmor, onRoll, onCom
           onClick={start}>{plan?.near ? 'Throw and roll corner' : 'Roll explosive attack'}</button>
         {choices.landing && <p role="status">Last landing · {choices.landing}</p>}
       </>}
+      <BurstSquare />
       <small><a href="/compendium/guide-combat.html#helping-allies-and-attacking-an-area" target="_blank" rel="noreferrer">Core pp. 149–150</a></small>
     </div>
+  </details>
+}
+
+function BurstSquare() {
+  const [radius, setRadius] = useState('')
+  const [across, setAcross] = useState('1')
+  const [along, setAlong] = useState('1')
+  const check = burstSquare(Number(radius), Number(across), Number(along))
+  return <details className="burst-square">
+    <summary>Check a square against a burst</summary>
+    <p>From the final landing corner, count rows and columns in any direction.
+      The four touching squares are each column 1, row 1. Check each occupied square separately.</p>
+    <div className="gear-fields">
+      <label>Burst radius (ft)<input type="number" min="1" value={radius} onChange={e => setRadius(e.target.value)} /></label>
+      <label>Column<input type="number" min="1" value={across} onChange={e => setAcross(e.target.value)} /></label>
+      <label>Row<input type="number" min="1" value={along} onChange={e => setAlong(e.target.value)} /></label>
+    </div>
+    <p role="status">{check ? 'Far corner ' + check.distance + ' ft · ' +
+      (check.inside ? 'Inside burst' : 'Outside burst') : 'Enter positive whole feet and square counts.'}</p>
+    <p>Planted bursts use their placement without an attack roll. Apply the listed save and immunities per target.
+      Splash weapons use a ranged touch attack for direct damage and splash others within 5 ft.
+      On a miss or a square target, use splash only around the landing point.</p>
+    <small>Core pp. 106, 149–150 · Preview only</small>
   </details>
 }

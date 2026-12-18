@@ -1,3 +1,4 @@
+import { gridDistance } from './movement.js'
 import { featCount } from './passives.js'
 import { specialAttackHit } from './special-attack.js'
 
@@ -25,4 +26,11 @@ export function landingDie(scatter, entry) {
 export function landingOffset(sides, roll) {
   const [x, y] = offsets[sides][roll - 1]
   return { east: x * 2.5, north: y * 2.5 }
+}
+
+// Core PDF pp. 106, 150. Measure to the far corner, including the target square.
+export function burstSquare(radius, column, row) {
+  if (![radius, column, row].every(n => Number.isSafeInteger(n) && n > 0)) return
+  const distance = gridDistance(Math.abs(column - row), Math.min(column, row))
+  if (distance != null) return { distance, inside: distance <= radius }
 }

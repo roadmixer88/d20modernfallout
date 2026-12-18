@@ -29,6 +29,16 @@ Copy any changes you want to keep before reloading or closing that tab. Reload t
 - **Turn actions and provocation** shows action costs and the campaign exception for standing from prone. Check threatened squares with the GM. Set the attacker's posture separately from the defender's position.
 - **Cover and concealment** uses the target's Defense before cover and the final attack result. Resolve location, saves and damage separately.
 - In **Nonlethal damage**, enter one hit after reductions. Finish the save and any duration roll before leaving Combat. Track the resulting condition manually. The check leaves HP unchanged.
+- **Visibility and detection** compares ordinary lighting with a confirmed sense, range and equipment. Use the light source timer to check remaining minutes. The GM confirms actual illumination and location.
+- Under **Special attacks → Thrown explosive**, check a square against the burst after resolving the landing. **PL 6 grenade effects** previews one target at a time. Enter final saves separately and spend the grenade once in Gear.
+
+## Encounters and exposure
+
+In **Campaign & notes**, choose **+ Scene note** for a Session Log template. Save it to keep objectives, area effects, deadlines, elapsed time and rewards on the current hero. The exposure, fall and survival previews reset when you leave Campaign. Record lasting changes separately.
+
+Open **Encounter level and XP** to add independent obstacles faced together. Select threat and circumstances or supply a GM-approved EL. Enter one effective level per participant, separated by commas or spaces. Review the proposed shares, then use **Progression → Record XP** once per participant. The preview leaves XP and Wealth unchanged.
+
+In **Overview → Weather exposure**, supply prior checks and confirm clothing modifiers. For **Skills → Disable Device**, use Intelligence unless the GM approves Dexterity for manual precision. Give the modifier to the GM for a secret check. Rolls made on the sheet appear in history.
 
 ## Purchases and requisitions
 

@@ -62,6 +62,11 @@ export function SkillRow({ skill, totals, armorRules, favorite, onToggleFavorite
             <RollButton onRoll={onRoll} targets={targets} label="Spot (living creature within 30 ft)"
               modifier={livingSpot.total} rows={livingSpot.rollRows}>Roll Spot with chem bonus</RollButton>
           </div>}
+          {totals.precision && <div>
+            <p>Use INT by default. For manual precision the GM may choose DEX. Sheet rolls appear in history. Give the modifier to the GM for a secret roll.</p>
+            <RollButton onRoll={onRoll} targets={targets} label="Disable Device (DEX)"
+              modifier={totals.precision.total} rows={totals.precision.rollRows}>GM · DEX {totals.precision.total}</RollButton>
+          </div>}
           {children}
         </div>
       </details>

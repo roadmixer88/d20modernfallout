@@ -20,6 +20,8 @@ import { InitiativeOrder } from './initiative-order.jsx'
 import { AttackOptions } from './attack-options.jsx'
 import { KnockoutBlow } from './knockout-blow.jsx'
 import { AidAnother } from './aid-another.jsx'
+import { Senses } from './senses.jsx'
+import { BurstEffect } from './burst-effect.jsx'
 import { ThrownExplosive } from './thrown-explosive.jsx'
 import { attackCheck, namedAttacks, sourceLabel, Strike, weaponProfile, weaponRolls } from './attack-profiles.jsx'
 import { Damage } from './damage.jsx'
@@ -82,6 +84,7 @@ export function Combat({ recordRoll, situationalAbilities, character, roster, hi
       {situationalAbilities}
       {sheetRoll && <InitiativeOrder save={onSaveTiming} resolveRoll={onResolveRoll} character={savedCharacter} roster={roster} activeArmor={activeArmor} onRoll={sheetRoll} />}
       <ActionReference />
+      <Senses character={character} />
       <Movement key={'movement-' + character.id} character={character} activeArmor={activeArmor} />
       {recordRoll && <Cover key={'cover-' + character.id} character={character} recordRoll={recordRoll} />}
       {onRoll && <AttackOptions {...{ character, onCombatChange, attacks, species }} />}
@@ -93,6 +96,7 @@ export function Combat({ recordRoll, situationalAbilities, character, roster, hi
         <ObjectDamage />
         <Disarm character={character} species={species} />
         <Maneuvers {...{ character, species }} />
+        <BurstEffect {...{ character, activeArmor, recordRoll }} />
         <ThrownExplosive {...{ character, species, activeArmor, onRoll, onCombatChange, history, latestRoll }} />
       </details>}
       <div className="stats">{character.combat.map(stat => {

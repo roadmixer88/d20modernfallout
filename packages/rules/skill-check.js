@@ -1,5 +1,16 @@
 import { checkModifier } from './dice.js'
 
+// CORE-26, Core PDF pp. 59–60. Preserve unitemized bonuses in old totals.
+export function precisionSkill(skill, dexterity) {
+  if (skill.id !== 'core.skill.disable-device' || skill.ability !== 'INT') return
+  const dex = checkModifier(dexterity)
+  const intelligence = checkModifier(skill.abilityMod)
+  const total = checkModifier(skill.total)
+  if (dex === null || (total !== null && intelligence === null)) return
+  return { ...skill, ability: 'DEX', abilityMod: dex,
+    total: total === null ? undefined : total - intelligence + dex }
+}
+
 export function signedModifier(value) {
   if (value == null) return 'Not recorded'
   return value < 0 ? `−${Math.abs(value)}` : `+${value}`

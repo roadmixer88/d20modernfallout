@@ -113,9 +113,17 @@
     "Barter preview · roll on Skills, compare final totals and clear between heroes",
     "Trade alternatives · choose one attitude or opposed Wealth without applying Fallout discounts"
   ],
+  "apps/web/src/blast-review.test.jsx": [
+    "Blast review · after landing, include far edge and exclude near edge without rolling again",
+    "Blast review · all four Core PDF p. 106 burst diagrams in each quadrant"
+  ],
   "apps/web/src/brain-buster.test.jsx": [
     "Brain buster · Gear saves the primary die and Full attack rolls each end with light off-hand penalties",
     "Brain buster · profile recognizes both ends and rejects name-only imitations (Apocalypse p. 25)"
+  ],
+  "apps/web/src/burst-effect.test.jsx": [
+    "Burst effects · EMP separates shutdown, Reflex, stun and attachment damage (Future 67, 69)",
+    "Burst effects · concussion immunity and radius, Fireflush and cumulative tangler hits"
   ],
   "apps/web/src/campaign-progression.test.js": [
     "Campaign fixtures enumerate every playable species, published class and class level",
@@ -394,6 +402,12 @@
     "Disarm review · Improved Disarm and every object size against a held ranged weapon",
     "Disarm review · opposed size differences and grip, counter-disarm and worn items"
   ],
+  "apps/web/src/encounter.test.jsx": [
+    "Encounter review · Campaign preview keeps hazard and participant levels separate without recording XP",
+    "Encounter review · hazard intervals, DC boundaries and count adjustments (Core 206–208)",
+    "Scene notes · keep a new draft across tabs, cancel replacement and reload a saved handoff",
+    "XP table · every award, dash and EL zero, including half-up averages (CORE-30)"
+  ],
   "apps/web/src/evolutionary.test.js": [
     "490a-H2 Re-Evolution cannot leave Acidic Saliva without a natural bite",
     "490a-H2 Re-Evolution cannot leave Venomous Bite without a natural bite",
@@ -447,6 +461,12 @@
     "Trailblazing in Skills spends a one-check bonus once and rolls after reload (Past p. 35)",
     "Trailblazing keeps the latest check through late adjustments and storage warnings"
   ],
+  "apps/web/src/exposure.test.jsx": [
+    "Exposure review · Endurance applies to holding breath, excluding pressure and smoke",
+    "Exposure review · breathable abnormal air uses hourly saves and one hour of normal air clears fatigue",
+    "Exposure review · consecutive smoke pairs and reset on success or exit",
+    "Exposure review · ordinary breath allowance, vacuum pressure and independent timing"
+  ],
   "apps/web/src/fallout-activations.test.js": [
     "Fallout PDF pp. 21–22 uses current Strength and only the strongest Hellfire and Brimstone tier",
     "Fallout PDF pp. 24–25 Command Aura charges once for allies and Knight retainers together",
@@ -467,6 +487,10 @@
     "campaign corrections and upgrades use the published text and class-specific replacement IDs",
     "each Fallout class row either resolves to a sourced feature or defers its bonus feat to the award picker",
     "skill choices require distinct class specialties (Fallout pp. 23, 25–26, 29–30, 37)"
+  ],
+  "apps/web/src/falls.test.jsx": [
+    "Falls review · Tumble changes effective distance and save before gravity cap",
+    "Falls review · object sizes, initial damage cap and failed save pin boundary"
   ],
   "apps/web/src/feat-actions.test.jsx": [
     "Mounted Combat Ride 15 must beat 15 and consumes the reaction even on a tie (Apocalypse p. 59)",
@@ -786,6 +810,10 @@
     "One Hander considers light and explicitly two-handed weapons, excluding natural and unarmed attacks",
     "Overview, Combat and full attacks share One Hander use one for legacy weapons",
     "Overview, Combat and full attacks share One Hander use two for legacy weapons"
+  ],
+  "apps/web/src/orders-review.test.jsx": [
+    "Orders review · Rule Through Fear level boundaries (Fallout pp. 37–38, FALLOUT-31)",
+    "Orders review · heard allies only, morale overlap and independent clocks after reload"
   ],
   "apps/web/src/pages/campaign-notebook.test.jsx": [
     "keeps each draft across navigation and roster switches, confirms discard and deletion",
@@ -1201,6 +1229,12 @@
     "Sense Mutation · feat, full round and range gate a living-target Spot check and target lock survives reload",
     "Sense Mutation · mastery permits taking 10 during activity but retains the Spot penalty"
   ],
+  "apps/web/src/senses.test.jsx": [
+    "Senses review · Table 7-9 durations and the CORE-31 flashlight beam",
+    "Senses review · darkness, light and independent concealment (Core 146–147, 214)",
+    "Senses review · equipment operating noise and highest Hide bonus (FUTURE-39/40)",
+    "Senses review · presence, pinpointing and robot sensors (Future 186, FUTURE-84)"
+  ],
   "apps/web/src/sheet-entry.test.jsx": [
     "trusted contexts with UUID support open the sheet",
     "without a supported browser, secure context false, leave saves untouched",
@@ -1345,6 +1379,10 @@
     "Future PDF pp. 31–35 · target and damage modes remain situational",
     "supplement modes point to distinct, published features and use catalog skill IDs"
   ],
+  "apps/web/src/survival.test.jsx": [
+    "Survival review · independent resource clocks and Endurance",
+    "Survival review · initial and recurring fire checks, retry and water"
+  ],
   "apps/web/src/talent-preview.test.js": [
     "FUTURE-93 counts Ruins Explorer 8 as Evasion for prerequisites only",
     "checks alternatives, restricted membership and Infiltrator equivalence",
@@ -1384,6 +1422,10 @@
   "apps/web/src/trade-reference.test.jsx": [
     "Faction reference · 16 communities match the campaign and never grant access",
     "Wealth reference · all brackets and 20 level benchmarks are descriptive only"
+  ],
+  "apps/web/src/trap-review.test.jsx": [
+    "Trap review · GM precision option preserves training and default INT at 0.5 ranks",
+    "Trap review · GM precision option preserves training and default INT at 3 ranks"
   ],
   "apps/web/src/unarmed.test.jsx": [
     "Brawl replaces the nonlethal die and martial arts removes the lethal penalty (Core pp. 81–82, 85, 137, 168)",
@@ -1565,6 +1607,9 @@
     "Deathclaws retain their natural attacks without standalone or improvised weapons (Fallout PDF p. 9)",
     "Super Mutant weapon minimums apply to saved equipment and condition options (Fallout PDF pp. 13–14)",
     "the sheet checks legacy weapon details and applies the higher size minimum when throwing"
+  ],
+  "apps/web/src/weather-review.test.jsx": [
+    "Weather review · personal clothing and recurring heat or cold checks (Core PDF p. 214)"
   ],
   "apps/web/src/weather.test.jsx": [
     "Weather uses one Survival bonus per person and shares only the severe weather benefit (Core pp. 75, 214)"

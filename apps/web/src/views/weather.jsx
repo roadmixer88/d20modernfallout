@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { enduranceCheck, weatherSave } from '../../../../packages/rules/weather.js'
+import { enduranceCheck, weatherInterval, weatherSave } from '../../../../packages/rules/weather.js'
 import { featCount } from '../../../../packages/rules/passives.js'
 import { combatActionBlock } from '../../../../packages/rules/total-defense.js'
 import { activationCheck } from '../ability-activation.js'
@@ -12,7 +12,12 @@ export function Weather({ character, activeArmor, onRoll }) {
   const [temperature, setTemperature] = useState(false)
   const [extremeCold, setExtremeCold] = useState(false)
   const [shared, setShared] = useState(0)
-  const save = weatherSave(character, { activeArmor, total: Number(result), movement, temperature, extremeCold, shared })
+  const [climate, setClimate] = useState('Heat')
+  const [heavy, setHeavy] = useState(false)
+  const [prior, setPrior] = useState('0')
+  const clock = weatherInterval(prior === '' ? NaN : Number(prior), extremeCold || climate === 'Searing heat')
+  const save = weatherSave(character, { activeArmor, total: Number(result), movement, temperature, extremeCold, shared,
+    cold: climate === 'Cold', heavy })
   const survival = activationCheck(character, { skill: 'survival' }, activeArmor)
   function rollSurvival() {
     let recorded = false
@@ -38,10 +43,19 @@ export function Weather({ character, activeArmor, onRoll }) {
       <label>Protection from an ally<select value={shared} onChange={e => setShared(Number(e.target.value))}>
         <option value="0">None</option><option value="2">+2</option><option value="4">+4</option>
       </select></label>
+      {(temperature || extremeCold) && <>
+        {!extremeCold && <label>Exposure type<select name="climate" value={climate} onChange={e => setClimate(e.target.value)}>
+          <option>Heat</option><option>Cold</option><option>Searing heat</option>
+        </select></label>}
+        <label>Prior checks this exposure<input name="priorWeather" type="number" min="0" value={prior} onChange={e => setPrior(e.target.value)} /></label>
+        <label><input type="checkbox" checked={heavy} onChange={e => setHeavy(e.target.checked)} /> Heavy clothing or armor (−4 heat, +4 equipment against cold)</label>
+        <p role="status">{clock ? 'Every ' + clock.interval + ' · Fortitude DC ' + clock.dc + ' · Failure deals ' + clock.damage : 'Enter a nonnegative whole number of checks.'}</p>
+        <small>Update the count after each check. Exposure damage causes fatigue and cannot heal until exposure ends or is counteracted.</small>
+      </>}
       <strong>Survival bonus +{save.bonus} to this save</strong>
       {save.shareCount > 0 && <p>Share +{save.shareBonus} with up to {save.shareCount} {save.shareCount === 1 ? 'ally' : 'allies'}.</p>}
       <RollButton onRoll={onRoll} label="Fortitude against weather" {...save}>Roll Fortitude against weather</RollButton>
-      <small>Core PDF pp. 75, 214 · Apply clothing and other exposure modifiers separately.</small>
+      <small>Core PDF pp. 75, 83, 214 · Omit clothing if already included. Confirm overlapping equipment bonuses with the GM.</small>
     </div>
   </Disclosure>
   {!!featCount(character, 'Endurance') && <Disclosure label="Endurance">

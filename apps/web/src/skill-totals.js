@@ -1,6 +1,6 @@
 import { vehicleAdjustments } from '../../../packages/rules/vehicle-speed.js'
 import { loadSkillPenalty } from '../../../packages/rules/carrying.js'
-import { skillCheck } from '../../../packages/rules/skill-check.js'
+import { precisionSkill, skillCheck } from '../../../packages/rules/skill-check.js'
 import { skillCheckEffects, skillMastery } from '../../../packages/rules/class-effects.js'
 import { getAbilityCheck } from '../../../packages/rules/ability-check.js'
 import { conditionEffects } from '../../../packages/rules/conditions.js'
@@ -72,5 +72,8 @@ export function skillTotals(character, skill, activeArmor, armorRules = armorSki
   const livingSpot = hasLivingSpot
     ? skillCheck(skill, manual, adjustments, skillBonuses(character, skill, true).bonuses)
     : null
-  return { entries, manual, adjustments, check, fastMount, livingSpot, mastery: skillMastery(character, skill.name) }
+  const alternate = skill.id === 'core.skill.disable-device' &&
+    precisionSkill(skill, character.abilities?.find(row => row.key === 'DEX')?.mod)
+  const precision = alternate && skillTotals(character, alternate, activeArmor, armorRules, situational).check
+  return { entries, manual, adjustments, check, fastMount, livingSpot, precision, mastery: skillMastery(character, skill.name) }
 }
