@@ -8,6 +8,13 @@ export function activeOath(character) {
     .find(name => name && character.allegiances?.includes(name))
 }
 
+// Core pp. 29, 149 and Future p. 14. Oathbound replaces the base bonus.
+export function aidBonus(character, sharedOath) {
+  const improved = character.talents?.filter(t => t.name === 'Improved Aid Another' ||
+    t.id === 'core.talent.improved-aid-another').length ?? 0
+  return (sharedOath && activeOath(character) ? 3 : 2) + improved
+}
+
 export function updateOaths(character, allegiances, breakOath = false) {
   const primary = activeOath(character)
   const broken = primary && (breakOath || !allegiances.includes(primary))

@@ -15,8 +15,8 @@ See the [review backlog](rules-backlog.md), [campaign decisions](rules-adjudicat
 | [advancement](/compendium/guide-advancement.html) · Progression and level review | 152 | 88 | 0 | 64 | 0 | 0 | 0 | 4 |
 | [classes](/compendium/guide-classes.html) · Class entry, awards and activations | 2019 | 1220 | 64 | 22 | 713 | 0 | 0 | 22 |
 | [skills](/compendium/guide-skills.html) · Skill list, quick skills and checks | 775 | 563 | 50 | 162 | 0 | 0 | 0 | 3 |
-| [feats](/compendium/guide-feats.html) · Creation, advancement and feat effects | 564 | 414 | 71 | 21 | 58 | 0 | 0 | 31 |
-| [combat](/compendium/guide-combat.html) · Combat, Overview and round tracking | 332 | 184 | 68 | 80 | 0 | 0 | 0 | 9 |
+| [feats](/compendium/guide-feats.html) · Creation, advancement and feat effects | 564 | 425 | 60 | 21 | 58 | 0 | 0 | 37 |
+| [combat](/compendium/guide-combat.html) · Combat, Overview and round tracking | 332 | 187 | 65 | 80 | 0 | 0 | 0 | 15 |
 | [weapons](/compendium/guide-weapons.html) · Gear, attacks and full attacks | 877 | 414 | 288 | 151 | 24 | 0 | 0 | 7 |
 | [equipment](/compendium/guide-equipment.html) · Catalog, inventory and use | 1112 | 73 | 664 | 375 | 0 | 0 | 0 | 1 |
 | [armor](/compendium/guide-armor.html) · Gear, Defense, hazard saves and damage | 219 | 43 | 76 | 66 | 34 | 0 | 0 | 5 |
@@ -38,14 +38,14 @@ The review started with 566 unclassified passages at `0e5875b`. Four outdated no
 | campaign | 37 | 0 | 1 | 11 | 25 | 0 | 0 |
 | characters | 14 | 5 | 5 | 1 | 3 | 0 | 0 |
 | classes | 305 | 26 | 0 | 4 | 275 | 0 | 0 |
-| combat | 5 | 2 | 3 | 0 | 0 | 0 | 0 |
-| feats | 97 | 28 | 11 | 0 | 58 | 0 | 0 |
+| combat | 5 | 5 | 0 | 0 | 0 | 0 | 0 |
+| feats | 97 | 39 | 0 | 0 | 58 | 0 | 0 |
 | weapons | 75 | 2 | 36 | 13 | 24 | 0 | 0 |
-| Total | 560 | 69 | 66 | 30 | 395 | 0 | 0 |
+| Total | 560 | 83 | 52 | 30 | 395 | 0 | 0 |
 
 ## Evidence for partially automated passages
 
-Each of these 69 passages names the scenarios that must pass in a fresh verification run. Match the IDs below to the [scenario table](#named-regression-scenarios). The CSV reports their result in **Scenario evidence** and keeps **Status** partial so manual steps and external decisions stay visible.
+Each of these 83 passages names the scenarios that must pass in a fresh verification run. Match the IDs below to the [scenario table](#named-regression-scenarios). The CSV reports their result in **Scenario evidence** and keeps **Status** partial so manual steps and external decisions stay visible.
 
 | Passage | Supported workflow and limits | Required scenarios |
 |---|---|---|
@@ -87,7 +87,10 @@ Each of these 69 passages names the scenarios that must pass in a fresh verifica
 | [classes#explorer-skill-mastery/1](/compendium/guide-classes.html#explorer-skill-mastery) | Past pp. 35–36. Check selection count, distinct class skills and taking 10 under stress after reload. | explorer-mastery explorer-stress |
 | [classes#explorer-sidekick/1](/compendium/guide-classes.html#explorer-sidekick) | Past pp. 35–36, PAST-02. Grant Sidekick at ten. Check leader score, level cap and replacement timing. The GM runs the follower. | explorer-sidekick |
 | [combat#attacks-defense-and-firing-modes/1](/compendium/guide-combat.html#attacks-defense-and-firing-modes) | Choose a target, distance and firing mode. Check range, tracked ammunition and suppression cost. Players confirm target outcomes. | fire-modes firearm-range |
+| [combat#knockout-blow/1](/compendium/guide-combat.html#knockout-blow) | Core pp. 108, 142, 148, CORE-26. Combat checks size-adjusted Defense, conversion and automatic critical damage. Confirm eligibility, reach and action cost. Resolve provocation and the target’s save separately. | knockout-blow knockout-conversion |
+| [combat#helping-allies-and-attacking-an-area/1](/compendium/guide-combat.html#helping-allies-and-attacking-an-area) | Core pp. 29, 149 and Future p. 14. Combat checks melee aid against Defense 10 and calculates the selected bonus. Confirm position and apply the benefit once against the named opponent on the ally’s next turn. | melee-aid aid-oath |
 | [combat#helping-allies-and-attacking-an-area/2](/compendium/guide-combat.html#helping-allies-and-attacking-an-area) | Core p. 149 and CORE-65. Apply firing mode and ammunition rules to area attacks. Resolve individual saves and untracked loads at the table. | fire-modes |
+| [combat#helping-allies-and-attacking-an-area/3](/compendium/guide-combat.html#helping-allies-and-attacking-an-area) | Core pp. 149–150. Combat checks range, rolls against Defense 10 beyond the first increment and locates the landing corner. Supply the printed increment and distance, spend stock once in Gear and resolve the burst and individual saves separately. | throw-range throw-action |
 | [feats#feats-perks-and-traits/1](/compendium/guide-feats.html#feats-perks-and-traits) | Fallout pp. 15–16. Check two distinct eligible traits separately from feats. | trait-selections |
 | [feats#armor-proficiency/1](/compendium/guide-feats.html#armor-proficiency) | Core pp. 80–81. Equip armor and apply its proficiency-dependent bonus and penalties. | armor-proficiency |
 | [feats#armor-proficiency/2](/compendium/guide-feats.html#armor-proficiency) | Core pp. 80–81. Require earlier armor proficiencies. | armor-sequence |
@@ -103,6 +106,15 @@ Each of these 69 passages names the scenarios that must pass in a fresh verifica
 | [feats#feats-from-craft-cybernetics-to-mastercrafter/10](/compendium/guide-feats.html#feats-from-craft-cybernetics-to-mastercrafter) | Future p. 13, FUTURE-97. Workshop applies grade to Craft DC, purchase DC and XP. Confirm the item and base costs and apply the completed improvement manually. | mastercraft-grades mastercrafter |
 | [feats#feats-from-nerve-pinch-to-starship-battle-run/1](/compendium/guide-feats.html#feats-from-nerve-pinch-to-starship-battle-run) | Future p. 14. Check Tracer eligibility and replace damage with paralysis. Confirm anatomy, interruption and target save at the table. | pinch feat-minima imported-gates |
 | [feats#feats-from-nerve-pinch-to-starship-battle-run/2](/compendium/guide-feats.html#feats-from-nerve-pinch-to-starship-battle-run) | Future p. 14. Track primary and broken oaths, aid for eligible allies and attacks. Players confirm enemy allegiance. | oath |
+| [feats#feats-from-nerve-pinch-to-starship-battle-run/4](/compendium/guide-feats.html#feats-from-nerve-pinch-to-starship-battle-run) | Future pp. 14, 33. Skills checks Search, records destroyed targets and awards Wealth once. Confirm time, identity and previous salvage outside this roster. | salvage-table salvage-tech salvage-wealth salvage-roll |
+| [feats#feats-from-nerve-pinch-to-starship-battle-run/5](/compendium/guide-feats.html#feats-from-nerve-pinch-to-starship-battle-run) | Future pp. 14, 33. Skills checks Search, records destroyed targets and awards Wealth once. Confirm time, identity and previous salvage outside this roster. | salvage-table salvage-tech salvage-wealth salvage-roll |
+| [feats#feats-from-nerve-pinch-to-starship-battle-run/6](/compendium/guide-feats.html#feats-from-nerve-pinch-to-starship-battle-run) | Future pp. 14, 33. Skills checks Search, records destroyed targets and awards Wealth once. Confirm time, identity and previous salvage outside this roster. | salvage-table salvage-tech salvage-wealth salvage-roll |
+| [feats#feats-from-nerve-pinch-to-starship-battle-run/7](/compendium/guide-feats.html#feats-from-nerve-pinch-to-starship-battle-run) | Future pp. 14, 33. Skills checks Search, records destroyed targets and awards Wealth once. Confirm time, identity and previous salvage outside this roster. | salvage-table salvage-tech salvage-wealth salvage-roll |
+| [feats#feats-from-nerve-pinch-to-starship-battle-run/14](/compendium/guide-feats.html#feats-from-nerve-pinch-to-starship-battle-run) | Future pp. 14, 33. Skills checks Search, records destroyed targets and awards Wealth once. Confirm time, identity and previous salvage outside this roster. | salvage-table salvage-tech salvage-wealth salvage-roll |
+| [feats#feats-from-nerve-pinch-to-starship-battle-run/15](/compendium/guide-feats.html#feats-from-nerve-pinch-to-starship-battle-run) | Future pp. 14, 33. Skills checks Search, records destroyed targets and awards Wealth once. Confirm time, identity and previous salvage outside this roster. | salvage-table salvage-tech salvage-wealth salvage-roll |
+| [feats#feats-from-nerve-pinch-to-starship-battle-run/16](/compendium/guide-feats.html#feats-from-nerve-pinch-to-starship-battle-run) | Future pp. 14, 33. Skills checks Search, records destroyed targets and awards Wealth once. Confirm time, identity and previous salvage outside this roster. | salvage-table salvage-tech salvage-wealth salvage-roll |
+| [feats#feats-from-nerve-pinch-to-starship-battle-run/17](/compendium/guide-feats.html#feats-from-nerve-pinch-to-starship-battle-run) | Future pp. 14, 33. Skills checks Search, records destroyed targets and awards Wealth once. Confirm time, identity and previous salvage outside this roster. | salvage-table salvage-tech salvage-wealth salvage-roll |
+| [feats#feats-from-nerve-pinch-to-starship-battle-run/18](/compendium/guide-feats.html#feats-from-nerve-pinch-to-starship-battle-run) | Future pp. 14, 33. Skills checks Search, records destroyed targets and awards Wealth once. Confirm time, identity and previous salvage outside this roster. | salvage-table salvage-tech salvage-wealth salvage-roll |
 | [feats#ultra-immune-system/1](/compendium/guide-feats.html#ultra-immune-system) | Future p. 16. Check Constitution 13, apply the hazard bonus and record drain as temporary damage. Players adjust recovery over time. | feat-minima |
 | [feats#ultra-immune-system/2](/compendium/guide-feats.html#ultra-immune-system) | Future p. 16. Check Constitution 13, apply the hazard bonus and record drain as temporary damage. Players adjust recovery over time. | ultra-save ultra-drain |
 | [feats#adjudication-notes/1](/compendium/guide-feats.html#adjudication-notes) | Future p. 13 and FUTURE-02. Check Craft and science ranks. Use the workshop for project time and costs with GM-supplied project details. | FUTURE-02 |
@@ -112,10 +124,12 @@ Each of these 69 passages names the scenarios that must pass in a fresh verifica
 | [feats#mutation-damage-boost/1](/compendium/guide-feats.html#mutation-damage-boost) | Apocalypse p. 59. Spend before attacking, including misses. Track each mutation independently. Resolve unlisted attacks at the table. | APOCALYPSE-13 |
 | [feats#mutation-immunity/1](/compendium/guide-feats.html#mutation-immunity) | Apocalypse p. 59. Block later purchases and Re-Evolution replacements with Mutation Immunity. | immunity mutation-gates |
 | [feats#rad-soaker/1](/compendium/guide-feats.html#rad-soaker) | Apocalypse p. 59. Check Great Fortitude and show the exposure reduction by the radiation save. Determine intensity at the table. | exposure soaker imported-gates |
+| [feats#sense-mutation/1](/compendium/guide-feats.html#sense-mutation) | Apocalypse pp. 59–60, Core p. 74. Skills checks range, opposed Spot margins and retry timing. Confirm the action, subject, GM opposition and elapsed days. GM controls disclosure. | sense-mutation |
 | [feats#shrewd-bargainer/1](/compendium/guide-feats.html#shrewd-bargainer) | Apocalypse p. 60. Apply Shrewd Bargainer to a chosen Diplomacy check when bartering. | salvage skill-gates |
 | [feats#thrifty-mechanic/1](/compendium/guide-feats.html#thrifty-mechanic) | Apocalypse p. 60. Check Repair ranks and calculate reduced parts costs from the supplied project requirement. | thrifty-mechanic skill-gates |
 | [feats#historical-feat-availability-and-surgery/1](/compendium/guide-feats.html#historical-feat-availability-and-surgery) | Past pp. 17–20 and CORE-62. Apply both missing Surgery penalties. Historical technology restrictions depend on the selected era. | surgery |
 | [feats#sidekick/1](/compendium/guide-feats.html#sidekick) | Past pp. 20, 36. Check the leader score, follower level cap and replacement timing. The GM runs the follower. | explorer-sidekick |
+| [feats#quick-reload-with-historical-weapons/1](/compendium/guide-feats.html#quick-reload-with-historical-weapons) | Past p. 19. Gear and Combat show reload timing for recognized historical weapons. Spend actions and update ammunition manually. | historical-reload |
 | [weapons#gauss-rifle/1](/compendium/guide-weapons.html#gauss-rifle) | Confirm a hit and enter the target save. Apply double robot damage independently of shutdown (Future Tech pp. 19–20, FUTURE-28). | prototype-resolution prototype-weapons |
 | [weapons#plasma-grenade/1](/compendium/guide-weapons.html#plasma-grenade) | Confirm the landing and target saves. Use a shared five-foot burst roll and spend the grenade (Future Tech pp. 20–21, FUTURE-27). | prototype-resolution prototype-spend prototype-weapons |
 
@@ -125,6 +139,18 @@ The 490a cases address the audit of commit `490a0a5`. Each row identifies the pa
 
 | Case | Subject and path | Source | Implementation | Regression |
 |---|---|---|---|---|
+| knockout-blow | Knockout Blow · Check full-round eligibility, size, AP adjustments and automatic critical damage | Core 142,148 · FALLOUT-41 | [knockout-blow.js](../packages/rules/knockout-blow.js) | [knockout-blow.test.jsx](../apps/web/src/knockout-blow.test.jsx) |
+| knockout-conversion | Nonlethal Force · Check native nonlethal profiles, lethal conversion and Investigator waiver | Core 108,148,182–184 · CORE-26 | [knockout-blow.js](../packages/rules/knockout-blow.js) | [knockout-blow.test.jsx](../apps/web/src/knockout-blow.test.jsx) |
+| melee-aid | Aid Another · Check Defense 10, disabled action, scoped choice and adjusted roll | Core 149 | [aid-another.jsx](../apps/web/src/views/aid-another.jsx) | [aid-another.test.jsx](../apps/web/src/aid-another.test.jsx) |
+| aid-oath | Improved Aid Another · Use the shared oath base and add each talent once | Core 29, Future 14 | [allegiances.js](../packages/rules/allegiances.js) | [aid-another.test.jsx](../apps/web/src/aid-another.test.jsx) |
+| throw-range | Thrown explosive · Check Far Shot, range bands and the three landing diagrams | Core 149–150 | [thrown-explosive.js](../packages/rules/thrown-explosive.js) | [thrown-explosive.test.jsx](../apps/web/src/thrown-explosive.test.jsx) |
+| throw-action | Thrown explosive · Distinguish close throws from ranged attacks, adjust with AP and resolve scatter | Core 142,149–150 | [thrown-explosive.jsx](../apps/web/src/views/thrown-explosive.jsx) | [thrown-explosive.test.jsx](../apps/web/src/thrown-explosive.test.jsx) |
+| salvage-table | Salvage · Check all eight machine profiles and exact Search thresholds | Future 14 | [salvage.js](../packages/rules/salvage.js) | [salvage.test.jsx](../apps/web/src/salvage.test.jsx) |
+| salvage-tech | Technosavant · Stack Skilled Salvager competence once and halve salvage time at level 8 | Future 33 | [salvage.js](../packages/rules/salvage.js) | [salvage.test.jsx](../apps/web/src/salvage.test.jsx) |
+| salvage-wealth | Salvage · Retry after fresh work, take 10 or 20 and prevent duplicate awards | Future 14, Core 73 | [salvage.js](../packages/rules/salvage.js) | [salvage.test.jsx](../apps/web/src/salvage.test.jsx) |
+| salvage-roll | Salvage · Resolve an adjusted Search check and persist Wealth on the sample | Future 14 | [salvage.js](../packages/rules/salvage.js) | [salvage.test.jsx](../apps/web/src/salvage.test.jsx) |
+| sense-mutation | Sense Mutation · Resolve opposed Spot, disclosure tiers, adjustments and retry blocks | Apocalypse 59–60, Core 74 | [sense-mutation.js](../packages/rules/sense-mutation.js) | [sense-mutation.test.jsx](../apps/web/src/sense-mutation.test.jsx) |
+| historical-reload | Quick Reload · Show weapon-specific actions in Gear and Combat across reload | Past 19 | [quick-reload.js](../packages/rules/quick-reload.js) | [quick-reload.test.jsx](../apps/web/src/quick-reload.test.jsx) |
 | hunter-profiles | Hunter traps · Class level gates and all six trap profiles | Fallout 41 · FALLOUT-33 | [hunter-traps.js](../packages/rules/hunter-traps.js) | [hunter-traps.test.jsx](../apps/web/src/hunter-traps.test.jsx) |
 | hunter-tracking | Hunter traps · Record, trigger, disable and reload independent traps | Fallout 41 · FALLOUT-33 | [hunter-traps.js](../packages/rules/hunter-traps.js) | [hunter-traps.test.jsx](../apps/web/src/hunter-traps.test.jsx) |
 | hunter-group | Set Ambush · Roll once per creature for a group damage trap | Fallout 41 · FALLOUT-33 | [hunter-traps.js](../packages/rules/hunter-traps.js) | [hunter-traps.test.jsx](../apps/web/src/hunter-traps.test.jsx) |

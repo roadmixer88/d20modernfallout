@@ -4,12 +4,14 @@ import { SkillModifiers } from './skill-modifiers.jsx'
 import { VehicleSpeed } from './vehicle-speed.jsx'
 import { Trailblazing } from './trailblazing.jsx'
 import { HunterTraps } from './HunterTraps.jsx'
+import { SenseMutation } from './sense-mutation.jsx'
+import { Salvage } from './salvage.jsx'
 import { AbilityChecks, SkillRow, skillRows } from './skill-rows.jsx'
 
 import { CyberSurgery } from './cyber-surgery.jsx'
 import { Workshop } from './workshop.jsx'
 
-export function Skills({ recordRoll, onSaveWork, situationalAbilities, character, combatChoices, onCombatChange, favoriteSkills = [], onToggleFavorite, query = '', filter = 'all', onSearch, onFilter, onSaveSkillModifiers, onRoll, skillsLocation, activeArmor }) {
+export function Skills({ roster, latestRoll, resolveRoll, recordRoll, onSaveWork, situationalAbilities, character, combatChoices, onCombatChange, favoriteSkills = [], onToggleFavorite, query = '', filter = 'all', onSearch, onFilter, onSaveSkillModifiers, onRoll, skillsLocation, activeArmor }) {
   const heading = useRef(null)
   const searchInput = useRef(null)
   useLayoutEffect(() => {
@@ -27,6 +29,8 @@ export function Skills({ recordRoll, onSaveWork, situationalAbilities, character
     <section className="panel" aria-labelledby="section-heading">
       <h2 id="section-heading" tabIndex={-1} ref={heading}>Skills</h2>
       {situationalAbilities}
+      {onSaveWork && <Salvage key={'salvage-' + character.id} {...{ character, roster, activeArmor, combatChoices, onRoll, onSaveWork, latestRoll, resolveRoll }} />}
+      {onSaveWork && <SenseMutation key={'sense-' + character.id} {...{ character, activeArmor, combatChoices, onRoll, onSaveWork, latestRoll, resolveRoll }} />}
       {onSaveWork && <Trailblazing key={'travel-' + character.id} {...{ character, activeArmor, onRoll, onSaveWork }} />}
       <VehicleSpeed choices={combatChoices} onChange={onCombatChange} />
       {onSaveWork && <HunterTraps key={'traps-' + character.id} character={character} save={onSaveWork} roll={recordRoll} />}

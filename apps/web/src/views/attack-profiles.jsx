@@ -100,7 +100,7 @@ function naturalAttacks(species) {
   }))
 }
 
-function damageCheck(character, activeArmor, weapon, type, damage) {
+export function damageCheck(character, activeArmor, weapon, type, damage) {
   const ability = weapon.damageAbility === 'STR' ? combatStrengthCheck(character, activeArmor)
     : weapon.damageAbility && getAbilityCheck(character, weapon.damageAbility, activeArmor)
   const legacyStrength = !weapon.damage && type === 'Melee' ? combatStrengthCheck(character, activeArmor) : undefined

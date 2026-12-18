@@ -1,5 +1,6 @@
 import { livingAnatomyRanks, restorePassives } from '../../../packages/rules/passives.js'
 import { sampleCharacter } from './sample.js'
+import { wreckKey } from '../../../packages/rules/salvage-identity.js'
 import { restoreNotebook } from './notebook.js'
 import { carriedWeight, prepareInventoryRow, refreshCatalogGear, restoreInventory } from './character-inventory.js'
 
@@ -71,6 +72,11 @@ const namedLists = ['abilities', 'classes', 'skills', 'feats', 'talents', 'speci
 const tableLists = ['play', 'saves', 'combat']
 const sheetLists = ['abilities', 'classes', 'skills', 'attacks', 'inventory', 'languages', 'allegiances', ...tableLists]
 
+function validSalvage(row) {
+  return typeof row?.name === 'string' && row.name.trim() && typeof row.type === 'string' &&
+    Number.isSafeInteger(row.total) && Number.isSafeInteger(row.minutes) && row.minutes > 0
+}
+
 function validRows(saved) {
   const rows = (key, valid) => saved[key] === undefined || Array.isArray(saved[key]) && saved[key].every(valid)
   const details = value => value == null || Array.isArray(value) && value.every(Array.isArray)
@@ -85,6 +91,11 @@ function validRows(saved) {
     && (saved.rankCaps === undefined || validRankCaps(saved.rankCaps))
     && rows('favoriteSkills', name => typeof name === 'string')
     && rows('allegiances', name => typeof name === 'string')
+    && rows('salvaged', validSalvage)
+    && (saved.salvageCheck === undefined || validSalvage(saved.salvageCheck))
+    && (saved.salvageMessage === undefined || typeof saved.salvageMessage === 'string')
+    && (saved.senseMutation === undefined || (typeof saved.senseMutation?.subject === 'string' &&
+      Number.isSafeInteger(saved.senseMutation.total)))
     && rows('hunterTraps', trap => typeof trap?.name === 'string' && trap.name.trim() &&
       typeof trap.profile === 'string' && ['active', 'disabled', 'triggered'].includes(trap.status) &&
       (trap.status !== 'triggered' || (Number.isInteger(trap.count) && Array.isArray(trap.damage) &&
@@ -281,10 +292,10 @@ function loadSample(storage, versions) {
     }
     inventory = saved?.inventory
     if (Number.isSafeInteger(saved?.initiativeCount)) character.initiativeCount = saved.initiativeCount
-    if (saved?.workshop) {
-      character.workshop = saved.workshop
-      if (progress?.saves) character.saves = progress.saves
+    for (const key of ['workshop', 'salvaged', 'salvageCheck', 'salvageMessage', 'senseMutation']) {
+      if (saved?.[key] !== undefined) character[key] = saved[key]
     }
+    if ((saved?.workshop || saved?.salvaged) && progress?.saves) character.saves = progress.saves
     if (Number.isSafeInteger(saved?.cyberneticAttachments)) character.cyberneticAttachments = saved.cyberneticAttachments
     if (saved?.abilityUses) character.abilityUses = saved.abilityUses
     if (saved?.hunterTraps) character.hunterTraps = saved.hunterTraps
@@ -330,6 +341,10 @@ export function saveCharacter(storage, character, others = [], blocked = {}, ver
         else if (member === character || versions) roster.push(member)
         else return conflict
       }
+      // Different tabs may have awarded the same wreck to different heroes.
+      // Per-character versions alone cannot detect that conflict.
+      const wrecks = roster.flatMap(member => member.salvaged?.map(row => wreckKey(row.name)) ?? [])
+      if (new Set(wrecks).size !== wrecks.length) return conflict
       storage.setItem(createdKey, JSON.stringify({ ...saved, activeId: character.id, characters: roster }))
       for (const member of changes) versions?.set(member.id, JSON.stringify(member))
       return 'Saved.'
@@ -349,6 +364,10 @@ export function saveCharacter(storage, character, others = [], blocked = {}, ver
       conditions: character.conditions,
       workshop: character.workshop,
       hunterTraps: character.hunterTraps,
+      salvaged: character.salvaged,
+      salvageCheck: character.salvageCheck,
+      salvageMessage: character.salvageMessage,
+      senseMutation: character.senseMutation,
       cyberneticAttachments: character.cyberneticAttachments,
       abilityUses: character.abilityUses,
       initiativeCount: character.initiativeCount,

@@ -52,8 +52,8 @@
   "combat": {
     "passages": 332,
     "hash": "9314a10dd23d5f1f1338",
-    "partial": 184,
-    "manual": 68,
+    "partial": 187,
+    "manual": 65,
     "GM": 80,
     "reference only": 0,
     "unimplemented": 0,
@@ -72,8 +72,8 @@
   "feats": {
     "passages": 564,
     "hash": "d54a10d9955031c59f29",
-    "partial": 414,
-    "manual": 71,
+    "partial": 425,
+    "manual": 60,
     "GM": 21,
     "reference only": 58,
     "unimplemented": 0,

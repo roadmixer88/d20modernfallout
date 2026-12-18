@@ -22,7 +22,7 @@ Resolved under CORE-64 (Core pp. 33–34). Academic and Dilettante offer a new s
 
 ### Manual review checkpoint from 61eefd9
 
-The initial inventory contained 77 individual manual passages. The first implementation pass moved 11 to partial. The original 58 partial passages retain their evidence. The [generated matrix](rules-coverage.md#individual-passage-reviews) and the reviewed CSV are the current counts and exact passage IDs.
+The initial inventory contained 77 individual manual passages. The first implementation pass at `751f2a8` moved 11 to partial. The second pass moved the 11 remaining Feats passages to partial. The third covered the three individual Combat passages. The original 58 partial passages retain their evidence. The [generated matrix](rules-coverage.md#individual-passage-reviews) and the reviewed CSV give current counts and exact passage IDs.
 
 | Completed passages | Executable scenarios | Remaining player or GM steps |
 | --- | --- | --- |
@@ -30,12 +30,30 @@ The initial inventory contained 77 individual manual passages. The first impleme
 | Classes · explorer-trailblazing/1 · Past p. 35, PAST-01 | explorer-grants, trailblazing | In Skills, confirm travel conditions and normal duration. Roll Survival or take 10. The calculator consumes applicable one-check bonuses. Its estimate is temporary. Record actual time, companions and supplies separately. |
 | Feats · feats-from-craft-cybernetics-to-mastercrafter/8–10 · Future p. 13, FUTURE-97 | mastercraft-grades, mastercrafter | Workshop already applied the three DC increases. It now shows both DC adjustments before starting. Confirm the object, skill, base values and any existing improvement. Apply the result to the item once. |
 
-Resume with **Salvage**. Filter `reports/reviewed-passages.csv` by Status = manual. These 66 rows have been inventoried and still need a second pass. Keep the same IDs as each group moves into executable coverage. For a row that stays manual after review, record its ID and reason here so it leaves this queue.
+### Feat workflows reviewed after 751f2a8
+
+| Completed passages | Executable scenarios | Remaining player or GM steps |
+| --- | --- | --- |
+| Feats · feats-from-nerve-pinch-to-starship-battle-run/4–7 and /14–18 · Future pp. 14, 33, Core p. 73 | salvage-table, salvage-tech, salvage-wealth, salvage-roll | In Skills, identify the destroyed machine, confirm available time and prior attempts, then resolve Search. Use one unique wreck name across the roster. Confirm other devices, removed characters and the separate sample with the GM. The Wealth gain includes the value of recovered parts. Apply no second sale or trade credit. Mecha and starships stay reference only. |
+| Feats · sense-mutation/1 · Apocalypse pp. 59–60, Core p. 74 | sense-mutation | Confirm the subject, distance, species and full round. Enter the opponent's Disguise total or use the GM's private ruling. The GM reveals any mutations. Advance the sheet's day or week only after the appropriate elapsed time. |
+| Feats · quick-reload-with-historical-weapons/1 · Past p. 19 | historical-reload | Gear and Combat show the action cost for recognized names. Confirm custom weapons and spend the action and ammunition at the table. Update loaded rounds in Gear. |
+
+Salvage and Sense Mutation save pending results. Spend action points before resolving, replacing the latest roll or reloading the page. The result survives a reload but interactive roll history is session-only. A stale roster conflict leaves a session-only change. Reload and check the recorded wreck before continuing.
+
+### Combat workflows
+
+In **Combat → Special attacks**, adjust the attack with action points before making another roll. Finish the maneuver before clearing combat choices, switching characters, ending the turn or reloading. The sheet saves spent points, one-use effects and disabled actions. The current attack, landing and aid reminder are temporary.
+
+| Completed passages | Executable scenarios | Remaining player or GM steps |
+| --- | --- | --- |
+| Combat · knockout-blow/1 · Core pp. 88, 108, 132, 142, 148, Fallout p. 19, CORE-26, FALLOUT-41 | knockout-blow, knockout-conversion | Confirm reach, helplessness, vulnerability and the full round. Resolve provocation. Use the automatic critical damage button before another damage roll. Compare the nonlethal result to the target’s Constitution and resolve Fortitude and duration separately. |
+| Combat · helping-allies-and-attacking-an-area/1 · Core pp. 29, 149, Future p. 14 | melee-aid, aid-oath | Confirm melee position and identify the ally and opponent. After success choose attack or Defense. Apply the displayed circumstance bonus on the ally’s next turn against that opponent only. Improved Aid Another and qualifying Oathbound are included. Avoid granting the benefit a second time through an activation. |
+| Combat · helping-allies-and-attacking-an-area/3 · Core pp. 149–150, Fallout pp. 9, 13–14 | throw-range, throw-action | Supply the printed increment, distance and any required weapon size. Combat checks Far Shot and locates the landing corner. Spend one explosive in Gear, using the dedicated action for a prototype. Confirm burst coverage, saves and target effects separately. |
+
+Resume with **Armor**. Filter `reports/reviewed-passages.csv` by Status = manual. These 52 rows have been inventoried and still need a second pass. Keep the same IDs as each group moves into executable coverage. For a row that stays manual after review, record its ID and reason here so it leaves this queue.
 
 | Queue | Rows | Next checks |
 | --- | ---: | --- |
-| Feats | 11 | Future p. 14, Salvage /4–7 and /14–18 under feats-from-nerve-pinch-to-starship-battle-run. Verify elapsed time, Search DC, one success per target and Wealth persistence independently of Salvager. Then Sense Mutation and historical Quick Reload. |
-| Combat | 3 | Knockout Blow, ordinary Aid Another and thrown explosive targeting. Check action costs and automatic critical or scatter exceptions. |
 | Armor | 10 | Scratch-built and historical armor, shield hand use, Silent Suit, Space Combat Suit, Chameleonic Surface and Gravlight Systems. Check fitted armor, highest applicable bonus and speed caps. |
 | Weapons | 36 | Start with Apocalypse ammunition and combined cartridge costs. Check named prototypes, ammunition effects, gadgets and range or firing restrictions against approved availability. |
 | Campaign and Characters | 6 | Observer-specific recognition, age and physical details, and cargo transfers. Preserve manual aging and separate base scores. |
@@ -48,7 +66,7 @@ The [evidence table](rules-coverage.md#evidence-for-partially-automated-passages
 
 ### Remaining table procedures
 
-- **Combat.** Core pp. 148–149. Confirm helplessness and critical immunity before Knockout Blow. Resolve ordinary Aid Another against the chosen opponent and apply the bonus to the ally's next turn. Confirm scatter and individual area saves. Combat tracks known loads and suppression expenditure. Resolve the target’s Will save and movement at the table. Track unknown loads manually (CORE-65, Core pp. 80–82, 149–150 and Fallout pp. 46–47).
+- **Combat.** See the special attacks table above. Combat also tracks known loads and suppression expenditure. Resolve the target’s Will save and movement at the table. Track unknown loads manually (CORE-65, Core pp. 80–82, 149–150 and Fallout pp. 46–47).
 - **Equipment.** Advanced prototypes require approval. Use Gear to resolve the Gauss rifle or plasma grenade once. Supply the ranged touch result or landing and the target saves, then apply the displayed damage or shutdown to the targets (Future Tech pp. 19–21). Confirm access, suit fit and helmet pairing.
 - **Workshop.** In Skills, confirm access, elapsed time and matching parts on hand. Deduct spent parts and apply completed improvements to the chosen item. Verify that Mastercrafter retries retain paid XP and Craft Cybernetics retries retain components (Future p. 13, FUTURE-97).
 - **Cybernetics.** Record each patient’s counted attachments, fatigue and injury. Apply excess negative levels and electrical vulnerability on the patient. Use one injury per operation (Future pp. 13, 193–194, FUTURE-96).

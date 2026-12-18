@@ -33,7 +33,7 @@ export function activationCheck(actor, check, armor) {
   } else if (check.skill) {
     const skill = characterSkills(actor).find(s => s.id.split('.').at(-1) === check.skill)
     if (!skill) return
-    const result = skillTotals(actor, skill, armor).check
+    const result = skillTotals(actor, skill, armor, undefined, check.bonuses).check
     modifier = checkModifier(result.total)
     rows = result.rollRows
     targets = ['skill.check', 'skill.' + check.skill + '.check']

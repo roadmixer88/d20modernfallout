@@ -4,6 +4,7 @@ import { combatActionBlock, isDefending } from '../../../../packages/rules/total
 import { armorProtection } from '../../../../packages/rules/armor-fitting.js'
 import { gaussId, plasmaId } from '../../../../packages/rules/prototype-gear.js'
 import { PrototypeGear } from './prototype-gear.jsx'
+import { ReloadTime } from './reload-time.jsx'
 import { carrying } from '../../../../packages/rules/carrying.js'
 import { injuryStatus } from '../../../../packages/rules/injury-recovery.js'
 import { addictionChance, psychoticApplies, reducedChemHealing } from '../../../../packages/rules/chem-effects.js'
@@ -348,6 +349,7 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
         {capacity != null && (
           <p>{item.loaded ?? '?'}/{capacity} {ammunition && `${ammunition} `}rounds loaded</p>
         )}
+        <ReloadTime character={character} weapon={record ?? item} />
         {record && <EquipmentDetails item={record} />}
         {onUsePrototype && [gaussId, plasmaId].includes(item.catalogId) &&
           <PrototypeGear character={character} armor={loadout.activeArmor} item={item} onUse={onUsePrototype} />}

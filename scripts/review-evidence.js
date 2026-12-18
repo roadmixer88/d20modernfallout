@@ -1,6 +1,20 @@
 // Every individually reviewed partial passage names the scenarios required to
 // verify its supported behavior. Keep the remaining limits in review-*.js.
 export const evidence = {
+  'combat#knockout-blow/1': 'knockout-blow knockout-conversion',
+  'combat#helping-allies-and-attacking-an-area/1': 'melee-aid aid-oath',
+  'combat#helping-allies-and-attacking-an-area/3': 'throw-range throw-action',
+  'feats#feats-from-nerve-pinch-to-starship-battle-run/4': 'salvage-table salvage-tech salvage-wealth salvage-roll',
+  'feats#feats-from-nerve-pinch-to-starship-battle-run/5': 'salvage-table salvage-tech salvage-wealth salvage-roll',
+  'feats#feats-from-nerve-pinch-to-starship-battle-run/6': 'salvage-table salvage-tech salvage-wealth salvage-roll',
+  'feats#feats-from-nerve-pinch-to-starship-battle-run/7': 'salvage-table salvage-tech salvage-wealth salvage-roll',
+  'feats#feats-from-nerve-pinch-to-starship-battle-run/14': 'salvage-table salvage-tech salvage-wealth salvage-roll',
+  'feats#feats-from-nerve-pinch-to-starship-battle-run/15': 'salvage-table salvage-tech salvage-wealth salvage-roll',
+  'feats#feats-from-nerve-pinch-to-starship-battle-run/16': 'salvage-table salvage-tech salvage-wealth salvage-roll',
+  'feats#feats-from-nerve-pinch-to-starship-battle-run/17': 'salvage-table salvage-tech salvage-wealth salvage-roll',
+  'feats#feats-from-nerve-pinch-to-starship-battle-run/18': 'salvage-table salvage-tech salvage-wealth salvage-roll',
+  'feats#sense-mutation/1': 'sense-mutation',
+  'feats#quick-reload-with-historical-weapons/1': 'historical-reload',
   'classes#hunter-trap-lookup/1': 'hunter-profiles hunter-tracking',
   'classes#hunter-trap-lookup/2': 'hunter-profiles hunter-tracking',
   'classes#hunter-trap-lookup/3': 'hunter-profiles hunter-tracking',

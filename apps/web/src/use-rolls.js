@@ -63,12 +63,20 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
   function modifyRoll(id) {
     const result = applySpecialRoll(character, roster, history[0], id)
     if (result.error) return result.error
+    const natural = result.entry.roll.dice[0]
+    const failed = jinxedFailure(result.entry.exposed, natural)
+    // A pending skill check survives switching characters. The history entry
+    // keeps only its field name, never a callback tied to a former sheet.
+    const field = result.entry.pendingField
+    if (field) {
+      if (!character[field]) return 'This check has already been resolved.'
+      result.updated = { ...result.updated, [field]: { ...character[field], total: result.entry.result, failed } }
+    }
     if (latestCheck.current?.id === result.entry.id) {
-      const natural = result.entry.roll.dice[0]
       // Retain the original roll inputs, but patch only the result that still
       // belongs to this attack. A target change clears its own last result.
       const unarmed = combatChoices?.unarmed
-      latestCheck.current.onNatural(natural, jinxedFailure(result.entry.exposed, natural), result.entry.result, {
+      latestCheck.current.onNatural(natural, failed, result.entry.result, {
         weapon: ({ last }) => {
           if (combatChoices?.last) onCombatChange({ ...combatChoices, last })
         },
@@ -131,12 +139,13 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
 
   function sheetRoll(spec) {
     const { targets = [] } = spec
-    const attack = targets.includes('attack.roll') && !spec.confirmation
+    // A close throw spends the attack action without an attack check.
+    const attack = spec.attackAction || (targets.includes('attack.roll') && !spec.confirmation)
     const boost = attack && spec.boost && mutationBoosts(character).find(row => row.name === spec.boost && row.remaining)
     if (attack && spec.boost && !boost) return
     if ((attack || spec.shot?.suppress) && (pendingAttack(character) || carrying(character, equipment?.activeArmor).overloaded)) return
     if (spec.fastShot && character.abilityUses?.['round:fast-shot']) return
-    if (combatActionBlock(character) && targets.some(target => target.startsWith('attack.') || target === 'damage.roll')) return
+    if (combatActionBlock(character) && (attack || targets.some(target => target.startsWith('attack.') || target === 'damage.roll'))) return
     const fired = fireWeapon(character, !spec.confirmation && spec.shot)
     if (!fired) return
     if (spec.shot?.suppress) {
@@ -159,9 +168,14 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
             { extraDice: dice, name }]] }
       }
     }
-    const result = recordRoll({ ...spec, interactive: true })
+    let failed
+    const result = recordRoll({ ...spec, interactive: true,
+      onNatural: spec.pendingField ? (_, jinx) => { failed = jinx } : spec.onNatural })
     if (result != null) {
       let updated = consumeRoll(fired, targets)
+      // Save pending skill outcomes with their spent effects, just as later
+      // adjustments save the revised total with the points used to buy it.
+      if (spec.pendingField) updated = { ...updated, [spec.pendingField]: { ...spec.pendingData, total: result, failed } }
       if (attack && actsAsDisabled(character)) updated = reserveAttack(updated)
       if (boost) updated = { ...updated, abilityUses: { ...updated.abilityUses, [boost.key]: boost.used + 1 } }
       if (spec.mutationUse) updated = { ...updated, abilityUses: { ...updated.abilityUses, ['round:' + spec.mutationUse]: 1 } }
@@ -180,7 +194,7 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
     return result
   }
 
-  function recordRoll({ label, dice, modifier, rows = [], minimum, targets, interactive = false, onNatural, critical, multiplier, copies, strengthDamage }) {
+  function recordRoll({ label, dice, modifier, rows = [], minimum, targets, interactive = false, onNatural, pendingField, critical, multiplier, copies, strengthDamage }) {
     const outcome = rollWithTraits(character, { dice, modifier, rows, targets, critical, multiplier, copies })
     const roll = outcome?.roll
     if (!roll) return
@@ -188,11 +202,12 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
       targets?.some(target => target === 'skill.check' || target === 'attack.roll')
     const entry = {
       id: ++rollId.current, label, roll, rows: outcome.rows, minimum, targets, critical, multiplier, copies, resolved: !interactive,
-      exposed,
+      exposed, pendingField,
       result: minimum == null ? roll.total : Math.max(minimum, roll.total),
     }
-    onNatural?.(roll.dice[0], jinxedFailure(exposed, roll.dice[0]), entry.result)
-    latestCheck.current = interactive && onNatural ? { id: entry.id, onNatural } : null
+    const failed = jinxedFailure(exposed, roll.dice[0])
+    onNatural?.(roll.dice[0], failed, entry.result)
+    latestCheck.current = interactive && onNatural && !pendingField ? { id: entry.id, onNatural } : null
     if (strengthDamage && character.classes?.some(c => c.name === 'Dreadnought' && c.levels >= 5)) {
       entry.knockdown = true
     }

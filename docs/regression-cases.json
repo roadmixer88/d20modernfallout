@@ -14,6 +14,12 @@
     "observes CORE-02, class limits, iterative attacks, inconsistent saves and the end of Table 1-2",
     "uses ECL for XP only and observes the Deathclaw Hit Die and real-level feat timing"
   ],
+  "apps/web/src/aid-another.test.jsx": [
+    "Melee Aid Another · Defense 10 exactly, one-use bonus, opponent and benefit stay scoped (Core p. 149)",
+    "Melee Aid Another · choosing a prior benefit leaves a newer attack open for AP",
+    "Melee Aid Another · shared Oathbound replaces the base once and adds each Improved Aid talent (Future p. 14, Core p. 29)",
+    "Melee Aid Another · spend AP on a miss and preserve the disabled action across reload"
+  ],
   "apps/web/src/allegiances.test.jsx": [
     "abandon an allegiance and restore the remaining list (created false)",
     "abandon an allegiance and restore the remaining list (created true)",
@@ -478,6 +484,15 @@
     "Jinxed Surgery retains the natural 3 even above DC (Fallout p. 15, Core pp. 75–76)",
     "nearby Jinxed exposure affects hits only while selected and preserves history (Fallout p. 15)"
   ],
+  "apps/web/src/knockout-blow.test.jsx": [
+    "Knockout Blow · AP changes a miss to an automatic nonlethal critical against a helpless target (Core p. 148)",
+    "Knockout Blow · Investigator waiver, natural dice, Jinx and critical flat modifiers",
+    "Knockout Blow · Silent Death adds one unarmed copy and Streetfighting adds one die per round (Fallout p. 19, Core pp. 88, 132)",
+    "Knockout Blow · Streetfighting allows a light weapon without multiplying the extra die",
+    "Knockout Blow · disabled heroes cannot spend a full round",
+    "Knockout Blow · lethal conversion, native nonlethal weapons, critical damage and changed targets (CORE-26)",
+    "Knockout Blow · removing an improvised weapon invalidates the prior hit even if restored"
+  ],
   "apps/web/src/level-awards.test.js": [
     "Savant needs a distinct eligible skill even with existing grants (Core pp. 27–28)",
     "skill purchases satisfy prerequisites and cannot be bypassed by confirmation (Apocalypse p. 59)",
@@ -856,6 +871,11 @@
     "old saves credit only missing starting sources and retain non-feat adjustments",
     "starting feats affect creation, Overview rolls, and repeated loads once (Core pp. 85–88)"
   ],
+  "apps/web/src/quick-reload.test.jsx": [
+    "Historical Quick Reload applies to named weapons only (Past p. 19)",
+    "Historical Quick Reload in Gear and Combat preserves manual loads across reload (Past p. 19)",
+    "Historical Quick Reload shows ordinary costs without the feat in Gear (Past p. 19)"
+  ],
   "apps/web/src/read-only-api.test.js": [
     "health and catalog reads work and every route rejects writes before dispatch"
   ],
@@ -919,6 +939,20 @@
     "FUTURE-28 robot damage survives a successful shutdown save (Future Tech p. 19)",
     "FUTURE-36 through FUTURE-38 align the PL 7 table and individual entries (Future pp. 73–74)",
     "FUTURE-39 and FUTURE-40 distinguish the seal and noise conditions (Future pp. 75–76)"
+  ],
+  "apps/web/src/salvage.test.jsx": [
+    "Salvage feat · AP adjustment and one-use bonus persist on an advanced sample",
+    "Salvage feat · AP after switching characters updates the correct pending check",
+    "Salvage feat · Technosavant competence competes once and level 8 halves time (Future p. 33)",
+    "Salvage feat · eight machine profiles and Search boundaries (Future p. 14)",
+    "Salvage feat · retry in a stale tab cannot credit another hero for the same wreck",
+    "Salvage feat · retry requires fresh time and one award survives reload and roster changes"
+  ],
+  "apps/web/src/sense-mutation.test.jsx": [
+    "Sense Mutation · AP changes the pending Spot total before finalization and consumes one-use bonuses once",
+    "Sense Mutation · disclosure margins, Jinx, tied key scores and distance (Apocalypse pp. 59–60, Core p. 74)",
+    "Sense Mutation · feat, full round and range gate a living-target Spot check and target lock survives reload",
+    "Sense Mutation · mastery permits taking 10 during activity but retains the Spot penalty"
   ],
   "apps/web/src/sheet-entry.test.jsx": [
     "trusted contexts with UUID support open the sheet",
@@ -1023,6 +1057,17 @@
     "every published talent belongs to one basic class and only appears on its talent rows",
     "matches saved names and IDs, and explains only the missing prerequisites",
     "repeatable talents and purchased language ranks respect saved data"
+  ],
+  "apps/web/src/thrown-explosive.test.jsx": [
+    "Thrown explosive · Super Mutant needs a Large ranged weapon",
+    "Thrown explosive · an intervening roll preserves the original scatter result",
+    "Thrown explosive · delayed landing honors AP and spends one attack bonus",
+    "Thrown explosive · disabled long throw resolves scatter at 30 ft",
+    "Thrown explosive · disabled long throw resolves scatter at 31 ft",
+    "Thrown explosive · near throw reserves disabled action without spending an attack bonus",
+    "Thrown explosive · range penalties, Far Shot and diagram boundaries (Core pp. 149–150)",
+    "Thrown explosive · species weapon limits apply at 10 ft (Fallout pp. 9, 13–14)",
+    "Thrown explosive · species weapon limits apply at 15 ft (Fallout pp. 9, 13–14)"
   ],
   "apps/web/src/total-defense.test.jsx": [
     "Total Defense adds Master Defender only in qualifying armor (Future PDF p. 21)",

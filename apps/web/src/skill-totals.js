@@ -46,14 +46,14 @@ function skillBonuses(character, skill, livingTarget = false) {
   return { bonuses, hasLivingSpot }
 }
 
-export function skillTotals(character, skill, activeArmor, armorRules = armorSkillRules(skill, activeArmor)) {
+export function skillTotals(character, skill, activeArmor, armorRules = armorSkillRules(skill, activeArmor), situational = []) {
   const entries = character.skillModifiers?.[skill.id] ?? []
   const ability = getAbilityCheck(character, skill.ability, activeArmor)
   const adjustments = [...ability.rows.slice(1), ...armorRules.modifiers,
     ...loadSkillPenalty(character, skill, activeArmor), ...vehicleAdjustments(character)]
   const { bonuses, hasLivingSpot } = skillBonuses(character, skill)
   const manual = entries.filter(entry => entry.source !== 'Occupation competence bonus')
-  const check = skillCheck(skill, manual, adjustments, bonuses)
+  const check = skillCheck(skill, manual, adjustments, [...bonuses, ...situational])
   const fastMount = armorRules.fastMountPenalty ? skillCheck(skill, manual, [
     ...adjustments, [`Armor penalty (${activeArmor.name})`, armorRules.fastMountPenalty],
   ], bonuses) : null

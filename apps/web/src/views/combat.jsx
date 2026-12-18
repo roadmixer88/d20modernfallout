@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { pendingAttack } from '../../../../packages/rules/injury-recovery.js'
 import { useCatalog } from '../catalog.js'
 import { Disclosure } from '../components/disclosure.jsx'
+import { ReloadTime } from './reload-time.jsx'
 import { RollButton } from '../components/rolls.jsx'
 import { Breakdown, Total } from '../components/totals.jsx'
 import { startingSpecies } from '../../../../packages/compendium/character-creation.js'
@@ -9,6 +10,9 @@ import { checkModifier } from '../../../../packages/rules/dice.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { equipmentLoadout } from '../equipment.js'
 import { AttackOptions } from './attack-options.jsx'
+import { KnockoutBlow } from './knockout-blow.jsx'
+import { AidAnother } from './aid-another.jsx'
+import { ThrownExplosive } from './thrown-explosive.jsx'
 import { attackCheck, namedAttacks, sourceLabel, Strike, weaponProfile, weaponRolls } from './attack-profiles.jsx'
 import { Damage } from './damage.jsx'
 import { combatActionBlock } from '../../../../packages/rules/total-defense.js'
@@ -50,7 +54,7 @@ function ActiveArmor({ activeArmor, profile }) {
   </Disclosure>
 }
 
-export function Combat({ situationalAbilities, character, onRoll: sheetRoll, loadCatalog, equipment, onDamageChange,
+export function Combat({ situationalAbilities, character, roster, history, onRoll: sheetRoll, loadCatalog, equipment, onDamageChange,
   latestRoll, onDelayDamage, onResolveRoll, combatChoices, onCombatChange }) {
   const savedCharacter = character
   const onRoll = combatActionBlock(character) ? undefined : sheetRoll
@@ -69,6 +73,12 @@ export function Combat({ situationalAbilities, character, onRoll: sheetRoll, loa
       <h2 id="section-heading" tabIndex={-1}>Combat</h2>
       {situationalAbilities}
       {onRoll && <AttackOptions {...{ character, onCombatChange, attacks, species }} />}
+      {sheetRoll && <details className="special-attacks" key={character.id}>
+        <summary>Special attacks</summary>
+        <KnockoutBlow {...{ character, species, activeArmor, profiles, onRoll, onCombatChange, history }} />
+        <AidAnother {...{ character, roster, species, activeArmor, onRoll, onCombatChange, history, latestRoll, onResolveRoll }} />
+        <ThrownExplosive {...{ character, species, activeArmor, onRoll, onCombatChange, history, latestRoll }} />
+      </details>}
       <div className="stats">{character.combat.map(stat => {
         const [type, recorded] = stat
         const attack = attackCheck(character, species, activeArmor, type, recorded)
@@ -79,6 +89,7 @@ export function Combat({ situationalAbilities, character, onRoll: sheetRoll, loa
       {profiles.length ? profiles.map(profile => (
         <Disclosure key={profile.weapon.inventoryId ?? profile.weapon.id} id={`equipment-${profile.weapon.id}`} label={profile.weapon.name}
           {...weaponRolls(profile, character, onRoll, onCombatChange)}>
+          <ReloadTime character={character} weapon={profile.weapon} />
           <Breakdown rows={profile.weapon.details ?? []} source={profile.weapon.source} />
         </Disclosure>
       )) : <p>None recorded.</p>}

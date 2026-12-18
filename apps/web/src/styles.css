@@ -195,7 +195,14 @@ main :is(.stats, .abilities) > .with-roll-actions { margin: 0; }
 .gear-weight p { margin: 0; padding: .65rem; font-size: .9rem; }
 .gear-add { margin-top: 1rem; }
 .gear-form { margin-block: .65rem; }
-.hunter-traps, .trailblazing, .workshop { margin-block: .75rem; overflow-wrap: anywhere; }
+.hunter-traps, .trailblazing, .workshop, .salvage, .sense-mutation { margin-block: .75rem; overflow-wrap: anywhere; }
+.salvage .ability-form select, .sense-mutation .ability-form select { display: block; width: 100%; }
+.salvage .ability-form div label { display: flex; align-items: center; gap: .5rem; }
+.special-attacks { margin-block: .8rem; overflow-wrap: anywhere; }
+.special-attacks > details { margin-left: .75rem; padding-block: .35rem; border-bottom: 1px solid var(--border); }
+.special-attacks .ability-form select { display: block; width: 100%; }
+.special-attacks .ability-form p { margin: .2rem 0; }
+.special-attacks [role=status] button { margin: .25rem; }
 .hunter-traps fieldset { min-width: 0; margin-block: .75rem; }
 :is(.hunter-traps, .workshop) .gear-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; }
 :is(.hunter-traps, .workshop) :is(select, input:not([type=checkbox])) { display: block; width: 100%; }

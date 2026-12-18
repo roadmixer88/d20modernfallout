@@ -19,6 +19,18 @@ const classReview = 'review-classes.test.js'
 const featReview = 'review-feats.test.js'
 const featActions = 'feat-actions.test.jsx'
 export const scenarios = [
+  ['knockout-blow','combat','Knockout Blow','Check full-round eligibility, size, AP adjustments and automatic critical damage','Core 142,148',rules+'knockout-blow.js','knockout-blow.test.jsx','Knockout Blow ·','FALLOUT-41'],
+  ['knockout-conversion','combat','Nonlethal Force','Check native nonlethal profiles, lethal conversion and Investigator waiver','Core 108,148,182–184',rules+'knockout-blow.js','knockout-blow.test.jsx','Knockout Blow · Investigator waiver','CORE-26'],
+  ['melee-aid','combat','Aid Another','Check Defense 10, disabled action, scoped choice and adjusted roll','Core 149',views+'aid-another.jsx','aid-another.test.jsx','Melee Aid Another ·'],
+  ['aid-oath','combat','Improved Aid Another','Use the shared oath base and add each talent once','Core 29, Future 14',rules+'allegiances.js','aid-another.test.jsx','Melee Aid Another · shared Oathbound'],
+  ['throw-range','combat','Thrown explosive','Check Far Shot, range bands and the three landing diagrams','Core 149–150',rules+'thrown-explosive.js','thrown-explosive.test.jsx','Thrown explosive · range penalties'],
+  ['throw-action','combat','Thrown explosive','Distinguish close throws from ranged attacks, adjust with AP and resolve scatter','Core 142,149–150',views+'thrown-explosive.jsx','thrown-explosive.test.jsx','Thrown explosive ·'],
+  ['salvage-table','feats','Salvage','Check all eight machine profiles and exact Search thresholds','Future 14',rules+'salvage.js','salvage.test.jsx','Salvage feat · eight'],
+  ['salvage-tech','feats','Technosavant','Stack Skilled Salvager competence once and halve salvage time at level 8','Future 33',rules+'salvage.js','salvage.test.jsx','Salvage feat · Technosavant'],
+  ['salvage-wealth','feats','Salvage','Retry after fresh work, take 10 or 20 and prevent duplicate awards','Future 14, Core 73',rules+'salvage.js','salvage.test.jsx','Salvage feat · retry'],
+  ['salvage-roll','feats','Salvage','Resolve an adjusted Search check and persist Wealth on the sample','Future 14',rules+'salvage.js','salvage.test.jsx','Salvage feat · AP'],
+  ['sense-mutation','feats','Sense Mutation','Resolve opposed Spot, disclosure tiers, adjustments and retry blocks','Apocalypse 59–60, Core 74',rules+'sense-mutation.js','sense-mutation.test.jsx','Sense Mutation ·'],
+  ['historical-reload','feats','Quick Reload','Show weapon-specific actions in Gear and Combat across reload','Past 19',rules+'quick-reload.js','quick-reload.test.jsx','Historical Quick Reload'],
   ['hunter-profiles','classes','Hunter traps','Class level gates and all six trap profiles','Fallout 41',rules+'hunter-traps.js','hunter-traps.test.jsx','Hunter traps · profiles','FALLOUT-33'],
   ['hunter-tracking','classes','Hunter traps','Record, trigger, disable and reload independent traps','Fallout 41',rules+'hunter-traps.js','hunter-traps.test.jsx','Hunter traps · setup and resolution','FALLOUT-33'],
   ['hunter-group','classes','Set Ambush','Roll once per creature for a group damage trap','Fallout 41',rules+'hunter-traps.js','hunter-traps.test.jsx','Hunter traps · group damage','FALLOUT-33'],
