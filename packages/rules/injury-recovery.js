@@ -39,7 +39,18 @@ export function reserveAttack(character) {
   return { ...character, abilityUses: { ...character.abilityUses, [pendingKey]: 1 } }
 }
 
+// Core pp. 142–143. A dead hero cannot finish an interrupted attack.
+// Do not carry its outstanding cost into a subsequent revival.
+export function clearFatalAttack(character) {
+  if (!pendingAttack(character) || injuryStatus(character)?.phase !== 'dead') return character
+  const abilityUses = { ...character.abilityUses, [spentKey]: 1 }
+  delete abilityUses[pendingKey]
+  return { ...character, abilityUses }
+}
+
 export function finishDisabledAction(character, action) {
+  const interrupted = clearFatalAttack(character)
+  if (interrupted !== character && action === 'attack') return { updated: interrupted, message: 'Attack interrupted by death.' }
   const pending = pendingAttack(character)
   if (pending ? action !== 'attack' : !['move', 'strenuous'].includes(action) ||
       !actsAsDisabled(character) || injuryActionBlock(character)) {
@@ -70,6 +81,7 @@ export function preserveDeath(previous, update) {
 // An injury workflow ends at positive HP. A new hit cannot inherit a
 // previous stabilization. A failed daily check explicitly retains wakefulness.
 export function reconcileInjury(previous, next) {
+  next = clearFatalAttack(next)
   if (!next.injuryRecovery || next.injuryRecovery.phase === 'dead') return next
   if (next.hp > 0 || next.hp <= -10) {
     return { ...next, injuryRecovery: undefined }

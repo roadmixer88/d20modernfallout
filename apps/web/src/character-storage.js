@@ -1,5 +1,6 @@
 import { livingAnatomyRanks, restorePassives } from '../../../packages/rules/passives.js'
 import { sampleCharacter } from './sample.js'
+import { clearFatalAttack } from '../../../packages/rules/injury-recovery.js'
 import { wreckKey } from '../../../packages/rules/salvage-identity.js'
 import { restoreNotebook } from './notebook.js'
 import { carriedWeight, prepareInventoryRow, refreshCatalogGear, restoreInventory } from './character-inventory.js'
@@ -256,10 +257,10 @@ export function refreshStoredGear(storage, profiles, blocked = {}, versions) {
 function restoreCreatedCharacter(created) {
   normalizeOrigin(created)
   const inventory = restoreInventory(created.inventory, [])
-  return { ...restorePassives(created), inventory, carriedWeight: carriedWeight(inventory),
+  return clearFatalAttack({ ...restorePassives(created), inventory, carriedWeight: carriedWeight(inventory),
     notebook: restoreNotebook(created.notebook),
     favoriteSkills: restoreFavorites(created.favoriteSkills),
-    skillModifiers: created.skillModifiers ?? {} }
+    skillModifiers: created.skillModifiers ?? {} })
 }
 
 export function loadCharacter(storage) {
@@ -321,7 +322,7 @@ function loadSample(storage, versions) {
   character.inventory = restoreInventory(inventory, character.inventory)
   character.carriedWeight = carriedWeight(character.inventory)
   character.skills = livingAnatomyRanks(character)
-  return { character, blocked }
+  return { character: clearFatalAttack(character), blocked }
 }
 
 export function saveCharacter(storage, character, others = [], blocked = {}, versions) {

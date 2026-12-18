@@ -273,5 +273,8 @@ export function levelUp(character, catalog, draft) {
     }],
   }
   applyTotals(character, updated, state, option, training, hpGain, wealthGain, featureWealth, exchange, feats)
+  if (!Number.isSafeInteger(updated.actionPoints) || !Number.isSafeInteger(updated.hp)) {
+    return { ...review, errors: ['Check current HP and action points. The new total is too large to save.'], character: null }
+  }
   return { ...review, character: updateOaths(updated, updated.allegiances) }
 }

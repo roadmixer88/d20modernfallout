@@ -30,7 +30,7 @@ test('Class review uses total level for AP and preserves Swindler and Lawbringer
   for (const [name, rate] of Object.entries(humanRates)) {
     expect(previewLevel(actor, catalog, state, option(name)).skillPoints, name).toBe(rate + 2)
   }
-  // Compare actual levels 3 and 4 on a level-adjusted character. Project
+  // Compare actual levels 3 and 4 on a Ghoul. Project
   // awards in isolation from prerequisites, as in the level preview.
   for (const level of [2, 3]) {
     const hero = progressionHero('Ghoul', [{ name: 'Strong', levels: level }])
@@ -44,6 +44,20 @@ test('Class review uses total level for AP and preserves Swindler and Lawbringer
       expect(preview.actionPoints, name).toBe(base + level - 1)
       if (humanRates[name]) expect(preview.skillPoints, name).toBe(humanRates[name] - 1 + 2)
       if (name === 'Expedition Explorer') expect(preview.skillPoints).toBe(9)
+    }
+  }
+})
+
+test('Action awards · multiclass levels five and six ignore species adjustment', () => {
+  for (const [level, half] of [[4, 2], [5, 3]]) {
+    const hero = progressionHero('Super Mutant', [{ name: 'Strong', levels: 2 }, { name: 'Fast', levels: level - 2 }])
+    const data = progressionCatalog(hero, listCampaignRules())
+    const current = progressionState(hero, data)
+    expect(current.options).toHaveLength(52)
+    for (const entry of current.options) {
+      const name = entry.hero.name
+      const base = entry.hero.basic ? 5 : ['Swindler', 'Lawbringer'].includes(name) ? 7 : 6
+      expect(previewLevel(hero, data, current, entry).actionPoints, name).toBe(base + half)
     }
   }
 })

@@ -1,9 +1,10 @@
 import React from 'react'
+import { Radiation } from './radiation.jsx'
 import { Notebook } from './notebook.jsx'
 import { Reputation } from './reputation.jsx'
 import { activeOath, oathName } from '../../../../packages/rules/allegiances.js'
 
-export function Campaign({ character, noteDrafts, onSaveNotebook, onAbandon, onBreakOath }) {
+export function Campaign({ character, activeArmor, onRoll, recordRoll, noteDrafts, onSaveNotebook, onAbandon, onBreakOath }) {
   const oath = activeOath(character)
   const broken = character.feats?.filter(row => row.oathBroken).map(oathName) ?? []
   return (
@@ -34,6 +35,7 @@ export function Campaign({ character, noteDrafts, onSaveNotebook, onAbandon, onB
       <ul>{character.languages.length ? character.languages.map(({ name, literate, spoken }) => (
         <li key={name}>{name} · {spoken === false ? 'Reads and writes only' : literate == null ? 'Literacy not recorded' : literate ? 'Reads and writes' : 'Speaks only'}</li>
       )) : <li>None recorded.</li>}</ul>
+      <Radiation key={'radiation-' + character.id} character={character} activeArmor={activeArmor} onRoll={onRoll} recordRoll={recordRoll} />
       <Notebook character={character} drafts={noteDrafts} onSave={onSaveNotebook} />
     </section>
   )

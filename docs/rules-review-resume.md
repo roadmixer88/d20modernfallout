@@ -1,6 +1,6 @@
 # Resume the d20 Modern Fallout rules review
 
-Copy the prompt below into a new Codex conversation. Commit `dde16d9` contains milestones 8–12. Continue from the branch tip and preserve any uncommitted review work.
+Copy the prompt below into a new Codex conversation. Commit `c3dc042` contains milestones 13–18. Continue from the branch tip and preserve any uncommitted review work.
 
 ```text
 Continue development of the d20 Modern Fallout character sheet,
@@ -44,19 +44,19 @@ Read these files before beginning:
 
 CURRENT VERIFIED BASELINE
 
-Milestones 1–12 are committed through dde16d9.
+Milestones 1–18 are committed through c3dc042.
 Check Git status for the review and commit state of later work.
 
 - 17 guides, 12,500 passages and 258 rulings through FUTURE-102
-- 173 named scenarios
-- 1,105 tests across 145 test files
-- Startup JavaScript 244,968 gzip bytes, budget 252,885
+- 182 named scenarios
+- 1,128 tests across 150 test files
+- Startup JavaScript 245,082 gzip bytes, budget 252,885
 
 The original 566 unverified passages consolidated into 560.
 Those 560 now have 160 partial, 17 GM and 383 reference only decisions.
-The first 81 inherited reviews add 76 partial and five reference
-only. All 236 partial passages have scenario links.
-Use reports/inherited-passages.csv for the remaining 11,859.
+The first 135 inherited reviews add 129 partial and six reference
+only. All 289 partial passages have scenario links.
+Use reports/inherited-passages.csv for the remaining 11,805.
 Regenerate local reports with npm run verify if needed.
 
 RECENTLY COMPLETED WORK
@@ -80,21 +80,32 @@ RECENTLY COMPLETED WORK
 18. Inherited firing modes and advancement, including XP caps,
     all 20 benefit rows and effective level exceptions.
 
+19. Actual-level AP awards, carryover and spending, including
+    feature limits, reload and overflow checks (Core 37, 174).
+20. Disabled attacks preserve costs through healing and clear
+    unfinished attacks on death (Core 142–143).
+21–22. Campaign & notes previews exposure and sickness, including
+    cover, protections, incubation rolls and damage (Core 216,
+    395–396, Future 81–82, Fallout 30, 46–47).
+23. Manual poison and disease reminders with scoped modifiers.
+24. Residual zones, flash and creature presets (Apocalypse 14–15,
+    Fallout 15–16, 80–82, 86, 90, Future Tech 76).
+
 The backlog records evidence, remaining manual work and limits.
 Do not reopen settled decisions without a genuine conflict.
 
-NEXT TASK — MILESTONE 19
+NEXT TASK — MILESTONE 25
 
-Review advancement#gain-and-spend-action-points/1–6. Check
-multiclass awards and carryover, eligible checks, timing and
-per-round limits, Daredevil Action Boost, and feature activations.
-Verify through advancement, combat, turn changes and save/reload.
+Review health#radiation-sickness/8 and health#poison-and-disease/1,
+/5–6. Verify treatment, immunity, recovery and named exceptions.
+Check RadAway, Treat Injury and campaign access to advanced care.
+Keep reminders and manual deadlines distinct from automatic saves.
 
 REMAINING ROADMAP
 
 1. Continue inherited health, combat and advancement checks.
-   Review pending attacks interrupted by HP changes, reloads
-   and turn transitions. Check radiation, disease and timers.
+   Check special attacks and resources through turn changes,
+   character switches and reload.
 2. Preserve GM control of the needle rifle area and paired
    nanoround damage unless the user clarifies those details.
    Review other partial workflows for outstanding manual work.
@@ -141,7 +152,7 @@ REGRESSION AND REVIEW REQUIREMENTS
 
 IMPORTANT PERFORMANCE CONSTRAINT
 
-7,917 gzip bytes remain in the existing startup budget.
+7,803 gzip bytes remain in the existing startup budget.
 Address performance proactively through appropriate lazy loading,
 data projection or other maintainable optimizations. Do not silently
 increase the budget or weaken existing checks.
@@ -162,5 +173,5 @@ Do not merge into main, publish or deploy.
 Leave each completed milestone ready for my review and commit
 instruction.
 
-Begin with milestone 19.
+Begin with milestone 25.
 ```

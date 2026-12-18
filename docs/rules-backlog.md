@@ -194,7 +194,29 @@ Reviewed combat#burst-fire-autofire-and-suppression/1–8 and advancement#check-
 
 Across milestones 13–18, 57 inherited passages received individual decisions, including weapon tables, nanoround settings and field treatment. Combined coverage is **641 reviewed** (236 partial, 17 GM, 388 reference only), with **11,859 inherited**. All partial rows require executable evidence. The startup bundle uses only the eight Fallout equipment tables needed by starting and inventory profiles. The server and catalog retain the complete source.
 
-**Next pass · milestone 19.** Start with advancement#gain-and-spend-action-points/1–6. Check multiclass awards, carryover, roll timing, round limits, Action Boost and feature spending against the relevant book and campaign decisions. Then review pending attack recovery across HP changes, reload and turn transitions. Continue exposure and disease timing after these ordinary play checks.
+### Milestone 19 · Action points
+
+**action-awards** checks 52 class projections at actual levels five and six on a multiclass Super Mutant. **xp-apply** checks that four saved points plus a seven-point award leave eleven, with seven in the advancement history. Level application rejects unsafe HP and AP totals before they can be lost on reload. **action-dice**, **action-spending** and **action-boost** check eligibility, Second Wind, shared limits, the Daredevil exception and the separate feat. Declare timing before the GM reveals the result (Core 20–32, 36–42, 165–167, 174, Fallout 23, Apocalypse 61–63, Past 35–36, Future 12, 24–26, 30–31, CORE-04).
+
+### Milestone 20 · Pending attacks
+
+**pending-recovery** checks disabled attacks after healing, unconsciousness, restoration and round changes (Core 142–143). Charge the completed attack once. The books do not specify interruption by death. The sheet clears the unfinished attack on death without an extra HP loss and retains the spent action through a same-round correction.
+
+### Milestones 21–22 · Exposure and sickness
+
+Campaign & notes → Radiation exposure uses the 2277 table, rounding total rounds up before qualifying cover and personal reductions. **radiation-rules** covers 40 cells, all disputed entries, the moderate source, five sickness profiles and Glowing One damage immunity. **radiation-workflow** checks a 12-round high source behind hardness 19, Fortitude DC 18, minimum incubation and damage rolls, and a new pinned deadline beside an older note. The player totals visits within 24 hours, confirms avoidance, saves and overlaps, updates total radiation Constitution damage in Combat and tracks buildup. Start daily saves one day after initial damage. Two consecutive successes end ordinary disease. A failure resets the streak even at zero damage. See Core 216, 395–396, Fallout 30, 46–47, 73–75, Future 81–82 and Apocalypse 14–15 (FUTURE-56, APOCALYPSE-01, FALLOUT-17/29).
+
+### Milestone 23 · Hazard deadlines
+
+**hazard-timers** checks manual reminders and targeted caregiver modifiers through a round and reload. Confirm immunity, profile, treatment, elapsed time and daily outcomes. Poison usually requires a second save after a minute even on initial success. Disease damage follows incubation after failed exposure (Core 75–76, 215–216, Future 16). The sheet does not advance an exposure calendar.
+
+### Milestone 24 · Fallout zones and attacks
+
+**fallout-presets** and **fallout-sheet** distinguish 16 residual area entries from three one-round flash sources, with no crater flash option (Apocalypse 14–15). Choose the era and zone. The GM supplies local contamination, proximity and creature triggers. Verify ordinary versus golden gecko, other bites, Glowing One proximity and all ten Irradiate results (Fallout 15–16, 80–82, 86, 90, FALLOUT-07). Resolve Radiation Beam direct damage separately from its DC 18 low exposure (Future Tech 76, FUTURE-69).
+
+These six milestones add 54 individual reviews. The combined **695 reviewed** include 289 partial, 17 GM and 389 reference only. **11,805 inherited** remain.
+
+**Next pass · milestone 25.** Review health#radiation-sickness/8 and health#poison-and-disease/1, /5–6. Check treatment eligibility, ordinary recovery, named profile exceptions and manual reminders. Then return to combat and publication readiness.
 
 ### Regression coverage for partial passages
 

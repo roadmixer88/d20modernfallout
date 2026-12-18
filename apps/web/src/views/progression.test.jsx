@@ -56,6 +56,7 @@ test('records capped XP, stages and applies a level once, then restores the shee
   const saved = loadCharacter(localStorage)
   expect(saved.allegiances).toEqual(['Minutemen', 'Settlement council'])
   expect(saved).toMatchObject({ level: 4, xp: 9999, actionPoints: 11, hp: 24 })
+  expect(saved.advancementHistory.at(-1)).toMatchObject({ level: 4, actionPoints: 7 })
   expect(saved.talents.at(-1).name).toBe('Improved Extreme Effort')
   expect(saved.skills.find(skill => skill.name === 'Jump').ranks).toBe(3)
   expect(saved.languages).toContainEqual({ name: 'Spanish', spoken: true, literate: true, trained: true })

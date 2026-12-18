@@ -137,3 +137,13 @@ test('a Dexterity modifier increase updates both totals and detailed rows on leg
   expect(savingThrow(character, 'Reflex').modifier).toBe(5)
   expect(character.skills.find(s => s.name === 'Tumble')).toMatchObject({ abilityMod: '+3', total: '+4' })
 })
+
+test('Level application refuses HP and action point totals that cannot round-trip through storage', () => {
+  for (const key of ['hp', 'actionPoints']) {
+    const result = apply({ ...rowan, [key]: Number.MAX_SAFE_INTEGER }, draft)
+    expect(result.character).toBeNull()
+    expect(result.errors.join(' ')).toContain('too large to save')
+  }
+  const safe = apply({ ...rowan, actionPoints: Number.MAX_SAFE_INTEGER - 7 }, draft)
+  expect(safe.character.actionPoints).toBe(Number.MAX_SAFE_INTEGER)
+})

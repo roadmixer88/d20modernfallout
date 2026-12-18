@@ -22,6 +22,10 @@ Copy any changes you want to keep before reloading or closing that tab. Reload t
 
 ## Campaign notebook
 
+Under **Campaign & notes**, open **Radiation exposure** to preview a hazard. Add up visits over 24 hours and enter the total rounds and qualifying cover hardness. For a flash, select the zone. For residual fallout, choose both the era and zone. For attacks, use the named trigger or known exposure degree.
+
+Roll Fortitude and confirm the outcome before rolling incubation or damage. The preview resets when you leave the section. Choose **+ New note** to save the exposure time, next save and damage due. Update the total Constitution damage once in **Combat**. The sheet leaves elapsed time and recovery to the table.
+
 Open **Campaign & notes** to search the active character's plain-text notes by title or content. Filter by category or choose **Pin note** and **Save** to keep an entry at the top. Within each group the most recently saved notes appear first. Existing notes appear as **Campaign notes**.
 
 Choose **+ New note** to start an entry. Leave the title blank to use the first line. Each character keeps a draft while you switch sections or characters. Choose **Save** before refreshing or closing the page. Saved notes stay in this browser.

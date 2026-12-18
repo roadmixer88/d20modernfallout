@@ -12,7 +12,7 @@ See the [review backlog](rules-backlog.md), [campaign decisions](rules-adjudicat
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | [campaign](/compendium/guide-campaign.html) · Campaign selection and permissions | 182 | 39 | 0 | 75 | 68 | 0 | 0 | 2 |
 | [characters](/compendium/guide-characters.html) · Create, save and reload | 568 | 414 | 46 | 46 | 62 | 0 | 0 | 9 |
-| [advancement](/compendium/guide-advancement.html) · Progression and level review | 152 | 88 | 0 | 64 | 0 | 0 | 0 | 7 |
+| [advancement](/compendium/guide-advancement.html) · Progression and level review | 152 | 88 | 0 | 64 | 0 | 0 | 0 | 10 |
 | [classes](/compendium/guide-classes.html) · Class entry, awards and activations | 2019 | 1220 | 64 | 22 | 713 | 0 | 0 | 22 |
 | [skills](/compendium/guide-skills.html) · Skill list, quick skills and checks | 775 | 563 | 50 | 162 | 0 | 0 | 0 | 3 |
 | [feats](/compendium/guide-feats.html) · Creation, advancement and feat effects | 564 | 437 | 60 | 21 | 46 | 0 | 0 | 38 |
@@ -21,7 +21,7 @@ See the [review backlog](rules-backlog.md), [campaign decisions](rules-adjudicat
 | [equipment](/compendium/guide-equipment.html) · Catalog, inventory and use | 1112 | 73 | 664 | 375 | 0 | 0 | 0 | 1 |
 | [armor](/compendium/guide-armor.html) · Gear, Defense, hazard saves and damage | 219 | 53 | 66 | 66 | 34 | 0 | 0 | 12 |
 | [trade](/compendium/guide-trade.html) · Barter, Wealth and negotiation | 228 | 22 | 159 | 47 | 0 | 0 | 0 | 0 |
-| [health](/compendium/guide-health.html) · Exposure, conditions, treatment and recovery | 385 | 243 | 51 | 90 | 1 | 0 | 0 | 20 |
+| [health](/compendium/guide-health.html) · Exposure, conditions, treatment and recovery | 385 | 254 | 51 | 78 | 2 | 0 | 0 | 26 |
 | [mutations](/compendium/guide-mutations.html) · Eligibility, purchases, exchanges and effects | 440 | 255 | 153 | 21 | 11 | 0 | 0 | 6 |
 | [vehicles](/compendium/guide-vehicles.html) · Onboard actions and chases | 651 | 31 | 526 | 94 | 0 | 0 | 0 | 2 |
 | [machines](/compendium/guide-machines.html) · Implants, robots and mecha | 1223 | 0 | 703 | 346 | 174 | 0 | 0 | 0 |
@@ -34,20 +34,20 @@ The review started with 566 unclassified passages at `0e5875b`. Four outdated no
 
 | Guide | Reviewed | partial | manual | GM | reference only | unimplemented | unverified |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| advancement | 24 | 24 | 0 | 0 | 0 | 0 | 0 |
+| advancement | 30 | 30 | 0 | 0 | 0 | 0 | 0 |
 | armor | 27 | 16 | 0 | 1 | 10 | 0 | 0 |
 | campaign | 37 | 6 | 0 | 6 | 25 | 0 | 0 |
 | characters | 24 | 20 | 0 | 1 | 3 | 0 | 0 |
 | classes | 306 | 27 | 0 | 4 | 275 | 0 | 0 |
 | combat | 13 | 12 | 0 | 0 | 1 | 0 | 0 |
 | feats | 97 | 51 | 0 | 0 | 46 | 0 | 0 |
-| health | 15 | 14 | 0 | 0 | 1 | 0 | 0 |
+| health | 63 | 61 | 0 | 0 | 2 | 0 | 0 |
 | weapons | 98 | 66 | 0 | 5 | 27 | 0 | 0 |
-| Total | 641 | 236 | 0 | 17 | 388 | 0 | 0 |
+| Total | 695 | 289 | 0 | 17 | 389 | 0 | 0 |
 
 ## Evidence for partially automated passages
 
-Each of these 236 passages names the scenarios that must pass in a fresh verification run. Match the IDs below to the [scenario table](#named-regression-scenarios). The CSV reports their result in **Scenario evidence** and keeps **Status** partial so manual steps and external decisions stay visible.
+Each of these 289 passages names the scenarios that must pass in a fresh verification run. Match the IDs below to the [scenario table](#named-regression-scenarios). The CSV reports their result in **Scenario evidence** and keeps **Status** partial so manual steps and external decisions stay visible.
 
 | Passage | Supported workflow and limits | Required scenarios |
 |---|---|---|
@@ -75,6 +75,12 @@ Each of these 236 passages names the scenarios that must pass in a fresh verific
 | [advancement#check-xp-and-level-benefits/22](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
 | [advancement#check-xp-and-level-benefits/23](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
 | [advancement#check-xp-and-level-benefits/24](/compendium/guide-advancement.html#check-xp-and-level-benefits) | Use effective level for XP and actual level for ranks, feats and increases. Confirm choices on advancement (Core pp. 19, 40–42, Fallout p. 6). | xp-benefits xp-apply |
+| [advancement#gain-and-spend-action-points/1](/compendium/guide-advancement.html#gain-and-spend-action-points) | Check actual level awards and carryover on application. Confirm class eligibility separately (Core 37, 40–42, Future 30–31). | action-awards class-awards xp-apply |
+| [advancement#gain-and-spend-action-points/2](/compendium/guide-advancement.html#gain-and-spend-action-points) | Check actual level awards and carryover on application. Confirm class eligibility separately (Core 37, 40–42, Future 30–31). | action-awards class-awards xp-apply |
+| [advancement#gain-and-spend-action-points/3](/compendium/guide-advancement.html#gain-and-spend-action-points) | Check actual level awards and carryover on application. Confirm class eligibility separately (Core 37, 40–42, Future 30–31). | action-awards class-awards xp-apply |
+| [advancement#gain-and-spend-action-points/4](/compendium/guide-advancement.html#gain-and-spend-action-points) | Check actual level awards and carryover on application. Confirm class eligibility separately (Core 37, 40–42, Future 30–31). | action-awards class-awards xp-apply |
+| [advancement#gain-and-spend-action-points/5](/compendium/guide-advancement.html#gain-and-spend-action-points) | Declare spending before the GM reveals the outcome (Core 37, 174, Future 12). | action-dice action-spending action-boost |
+| [advancement#gain-and-spend-action-points/6](/compendium/guide-advancement.html#gain-and-spend-action-points) | Confirm timing and any feature exceptions. Second Wind shares the allowance (CORE-04). | action-spending |
 | [armor#armor-and-protective-equipment/1](/compendium/guide-armor.html#armor-and-protective-equipment) | Plan pieces, quality, penalties and caps. Record completed suits and apply effects manually (Fallout pp. 75–77, FALLOUT-16, FALLOUT-57) | scratch-armor |
 | [armor#armor-and-protective-equipment/2](/compendium/guide-armor.html#armor-and-protective-equipment) | Check PL 4, 5 and 6 suit profiles in Gear. Local supply, faction access and manufacturing remain GM decisions (Fallout pp. 74–75, campaign availability) | armor-supply prototype-armor |
 | [armor#armor-and-protective-equipment/3](/compendium/guide-armor.html#armor-and-protective-equipment) | Check PL 4, 5 and 6 suit profiles in Gear. Local supply, faction access and manufacturing remain GM decisions (Fallout pp. 74–75, campaign availability) | armor-supply prototype-armor |
@@ -207,17 +213,64 @@ Each of these 236 passages names the scenarios that must pass in a fresh verific
 | [feats#historical-feat-availability-and-surgery/1](/compendium/guide-feats.html#historical-feat-availability-and-surgery) | Past pp. 17–20 and CORE-62. Apply both missing Surgery penalties. Historical technology restrictions depend on the selected era. | surgery |
 | [feats#sidekick/1](/compendium/guide-feats.html#sidekick) | Past pp. 20, 36. Check the leader score, follower level cap and replacement timing. The GM runs the follower. | explorer-sidekick |
 | [feats#quick-reload-with-historical-weapons/1](/compendium/guide-feats.html#quick-reload-with-historical-weapons) | Past p. 19. Gear and Combat show reload timing for recognized historical weapons. Spend actions and update ammunition manually. | historical-reload |
+| [health#radiation-exposure/1](/compendium/guide-health.html#radiation-exposure) | Enter accumulated rounds, source or attack and qualifying hardness. Track buildup and deadlines manually (Core 395–396, Future 81–82, Future Tech 76). | radiation-rules radiation-workflow debris-exposure fallout-presets |
+| [health#radiation-exposure/2](/compendium/guide-health.html#radiation-exposure) | Enter accumulated rounds, source or attack and qualifying hardness. Track buildup and deadlines manually (Core 395–396, Future 81–82, Future Tech 76). | radiation-rules radiation-workflow debris-exposure fallout-presets |
+| [health#radiation-exposure/3](/compendium/guide-health.html#radiation-exposure) | Enter accumulated rounds, source or attack and qualifying hardness. Track buildup and deadlines manually (Core 395–396, Future 81–82, Future Tech 76). | radiation-rules radiation-workflow debris-exposure fallout-presets |
+| [health#radiation-exposure/4](/compendium/guide-health.html#radiation-exposure) | Enter accumulated rounds, source or attack and qualifying hardness. Track buildup and deadlines manually (Core 395–396, Future 81–82, Future Tech 76). | radiation-rules radiation-workflow debris-exposure fallout-presets |
+| [health#radiation-exposure/5](/compendium/guide-health.html#radiation-exposure) | Enter accumulated rounds, source or attack and qualifying hardness. Track buildup and deadlines manually (Core 395–396, Future 81–82, Future Tech 76). | radiation-rules radiation-workflow debris-exposure fallout-presets |
+| [health#radiation-exposure/6](/compendium/guide-health.html#radiation-exposure) | Enter accumulated rounds, source or attack and qualifying hardness. Track buildup and deadlines manually (Core 395–396, Future 81–82, Future Tech 76). | radiation-rules radiation-workflow debris-exposure fallout-presets |
+| [health#radiation-exposure/7](/compendium/guide-health.html#radiation-exposure) | Enter accumulated rounds, source or attack and qualifying hardness. Track buildup and deadlines manually (Core 395–396, Future 81–82, Future Tech 76). | radiation-rules radiation-workflow debris-exposure fallout-presets |
+| [health#radiation-exposure/8](/compendium/guide-health.html#radiation-exposure) | Enter accumulated rounds, source or attack and qualifying hardness. Track buildup and deadlines manually (Core 395–396, Future 81–82, Future Tech 76). | radiation-rules radiation-workflow debris-exposure fallout-presets |
+| [health#radiation-exposure/9](/compendium/guide-health.html#radiation-exposure) | Enter accumulated rounds, source or attack and qualifying hardness. Track buildup and deadlines manually (Core 395–396, Future 81–82, Future Tech 76). | radiation-rules radiation-workflow debris-exposure fallout-presets |
+| [health#radiation-exposure/10](/compendium/guide-health.html#radiation-exposure) | Enter accumulated rounds, source or attack and qualifying hardness. Track buildup and deadlines manually (Core 395–396, Future 81–82, Future Tech 76). | radiation-rules radiation-workflow debris-exposure fallout-presets |
+| [health#radiation-exposure/11](/compendium/guide-health.html#radiation-exposure) | Enter accumulated rounds, source or attack and qualifying hardness. Track buildup and deadlines manually (Core 395–396, Future 81–82, Future Tech 76). | radiation-rules radiation-workflow debris-exposure fallout-presets |
+| [health#radiation-exposure/12](/compendium/guide-health.html#radiation-exposure) | Enter accumulated rounds, source or attack and qualifying hardness. Track buildup and deadlines manually (Core 395–396, Future 81–82, Future Tech 76). | radiation-rules radiation-workflow debris-exposure fallout-presets |
+| [health#radiation-exposure/13](/compendium/guide-health.html#radiation-exposure) | Enter accumulated rounds, source or attack and qualifying hardness. Track buildup and deadlines manually (Core 395–396, Future 81–82, Future Tech 76). | radiation-rules radiation-workflow debris-exposure fallout-presets |
+| [health#radiation-exposure/14](/compendium/guide-health.html#radiation-exposure) | Enter accumulated rounds, source or attack and qualifying hardness. Track buildup and deadlines manually (Core 395–396, Future 81–82, Future Tech 76). | radiation-rules radiation-workflow debris-exposure fallout-presets |
+| [health#where-the-radiation-tables-differ/1](/compendium/guide-health.html#where-the-radiation-tables-differ) | Check other editions against the 2277 result. Only campaign values drive rolls (FUTURE-56). | radiation-rules radiation-workflow |
+| [health#where-the-radiation-tables-differ/2](/compendium/guide-health.html#where-the-radiation-tables-differ) | Check other editions against the 2277 result. Only campaign values drive rolls (FUTURE-56). | radiation-rules radiation-workflow |
+| [health#where-the-radiation-tables-differ/3](/compendium/guide-health.html#where-the-radiation-tables-differ) | Check other editions against the 2277 result. Only campaign values drive rolls (FUTURE-56). | radiation-rules radiation-workflow |
+| [health#where-the-radiation-tables-differ/4](/compendium/guide-health.html#where-the-radiation-tables-differ) | Check other editions against the 2277 result. Only campaign values drive rolls (FUTURE-56). | radiation-rules radiation-workflow |
+| [health#where-the-radiation-tables-differ/5](/compendium/guide-health.html#where-the-radiation-tables-differ) | Check other editions against the 2277 result. Only campaign values drive rolls (FUTURE-56). | radiation-rules radiation-workflow |
+| [health#where-the-radiation-tables-differ/6](/compendium/guide-health.html#where-the-radiation-tables-differ) | Check other editions against the 2277 result. Only campaign values drive rolls (FUTURE-56). | radiation-rules radiation-workflow |
+| [health#where-the-radiation-tables-differ/7](/compendium/guide-health.html#where-the-radiation-tables-differ) | Check other editions against the 2277 result. Only campaign values drive rolls (FUTURE-56). | radiation-rules radiation-workflow |
+| [health#fallout-zones-and-creature-attacks/2](/compendium/guide-health.html#fallout-zones-and-creature-attacks) | Declare era, zone and cover. Confirm local contamination and active clouds separately (Apocalypse 14–15). | fallout-presets fallout-sheet radiation-rules |
+| [health#fallout-zones-and-creature-attacks/3](/compendium/guide-health.html#fallout-zones-and-creature-attacks) | Declare era, zone and cover. Confirm local contamination and active clouds separately (Apocalypse 14–15). | fallout-presets fallout-sheet radiation-rules |
+| [health#fallout-zones-and-creature-attacks/4](/compendium/guide-health.html#fallout-zones-and-creature-attacks) | Declare era, zone and cover. Confirm local contamination and active clouds separately (Apocalypse 14–15). | fallout-presets fallout-sheet radiation-rules |
+| [health#fallout-zones-and-creature-attacks/5](/compendium/guide-health.html#fallout-zones-and-creature-attacks) | Declare era, zone and cover. Confirm local contamination and active clouds separately (Apocalypse 14–15). | fallout-presets fallout-sheet radiation-rules |
+| [health#fallout-zones-and-creature-attacks/6](/compendium/guide-health.html#fallout-zones-and-creature-attacks) | Declare era, zone and cover. Confirm local contamination and active clouds separately (Apocalypse 14–15). | fallout-presets fallout-sheet radiation-rules |
+| [health#fallout-zones-and-creature-attacks/7](/compendium/guide-health.html#fallout-zones-and-creature-attacks) | Declare era, zone and cover. Confirm local contamination and active clouds separately (Apocalypse 14–15). | fallout-presets fallout-sheet radiation-rules |
+| [health#fallout-zones-and-creature-attacks/8](/compendium/guide-health.html#fallout-zones-and-creature-attacks) | Confirm proximity or attack trigger. Resolve other effects separately (Fallout 15–16, 80–82, 86, 90). | fallout-presets fallout-sheet |
+| [health#fallout-zones-and-creature-attacks/9](/compendium/guide-health.html#fallout-zones-and-creature-attacks) | Confirm proximity or attack trigger. Resolve other effects separately (Fallout 15–16, 80–82, 86, 90). | fallout-presets fallout-sheet |
+| [health#fallout-zones-and-creature-attacks/10](/compendium/guide-health.html#fallout-zones-and-creature-attacks) | Confirm proximity or attack trigger. Resolve other effects separately (Fallout 15–16, 80–82, 86, 90). | fallout-presets fallout-sheet |
+| [health#fallout-zones-and-creature-attacks/11](/compendium/guide-health.html#fallout-zones-and-creature-attacks) | Confirm proximity or attack trigger. Resolve other effects separately (Fallout 15–16, 80–82, 86, 90). | fallout-presets fallout-sheet |
+| [health#fallout-zones-and-creature-attacks/12](/compendium/guide-health.html#fallout-zones-and-creature-attacks) | Separate direct beam damage from the fixed save and low sickness (Future Tech 76, FUTURE-69). | radiation-rules radiation-workflow |
+| [health#radiation-sickness/1](/compendium/guide-health.html#radiation-sickness) | Roll incubation and clamped damage. Record damage, deadlines, daily saves and recovery manually (Core 216, Future 81–82). | radiation-rules radiation-workflow damage-pools |
+| [health#radiation-sickness/2](/compendium/guide-health.html#radiation-sickness) | Roll incubation and clamped damage. Record damage, deadlines, daily saves and recovery manually (Core 216, Future 81–82). | radiation-rules radiation-workflow damage-pools |
+| [health#radiation-sickness/3](/compendium/guide-health.html#radiation-sickness) | Roll incubation and clamped damage. Record damage, deadlines, daily saves and recovery manually (Core 216, Future 81–82). | radiation-rules radiation-workflow damage-pools |
+| [health#radiation-sickness/4](/compendium/guide-health.html#radiation-sickness) | Roll incubation and clamped damage. Record damage, deadlines, daily saves and recovery manually (Core 216, Future 81–82). | radiation-rules radiation-workflow damage-pools |
+| [health#radiation-sickness/5](/compendium/guide-health.html#radiation-sickness) | Roll incubation and clamped damage. Record damage, deadlines, daily saves and recovery manually (Core 216, Future 81–82). | radiation-rules radiation-workflow damage-pools |
+| [health#radiation-sickness/6](/compendium/guide-health.html#radiation-sickness) | Roll incubation and clamped damage. Record damage, deadlines, daily saves and recovery manually (Core 216, Future 81–82). | radiation-rules radiation-workflow damage-pools |
+| [health#radiation-sickness/7](/compendium/guide-health.html#radiation-sickness) | Apply equipped protection and check damage immunity. Track buildup separately (Fallout 30, 73–75). | radiation-rules radiation-workflow helmet rad-x-doses |
+| [health#poison-and-disease/2](/compendium/guide-health.html#poison-and-disease) | Enter follow-up reminders and caregiver modifiers manually. Confirm profile, treatment and daily outcomes (Core 75–76, 215–216). | hazard-timers |
+| [health#poison-and-disease/3](/compendium/guide-health.html#poison-and-disease) | Enter follow-up reminders and caregiver modifiers manually. Confirm profile, treatment and daily outcomes (Core 75–76, 215–216). | hazard-timers |
+| [health#poison-and-disease/4](/compendium/guide-health.html#poison-and-disease) | Enter follow-up reminders and caregiver modifiers manually. Confirm profile, treatment and daily outcomes (Core 75–76, 215–216). | hazard-timers |
+| [health#poison-disease-and-radiation-exposure/1](/compendium/guide-health.html#poison-disease-and-radiation-exposure) | Enter follow-up reminders and caregiver modifiers manually. Confirm profile, treatment and daily outcomes (Core 75–76, 215–216). | hazard-timers |
+| [health#poison-disease-and-radiation-exposure/2](/compendium/guide-health.html#poison-disease-and-radiation-exposure) | Enter follow-up reminders and caregiver modifiers manually. Confirm profile, treatment and daily outcomes (Core 75–76, 215–216). | hazard-timers |
+| [health#poison-disease-and-radiation-exposure/3](/compendium/guide-health.html#poison-disease-and-radiation-exposure) | Enter accumulated rounds, source or attack and qualifying hardness. Track buildup and deadlines manually (Core 395–396, Future 81–82, Future Tech 76). | radiation-rules radiation-workflow debris-exposure fallout-presets |
+| [health#poison-disease-and-radiation-exposure/4](/compendium/guide-health.html#poison-disease-and-radiation-exposure) | Enter accumulated rounds, source or attack and qualifying hardness. Track buildup and deadlines manually (Core 395–396, Future 81–82, Future Tech 76). | radiation-rules radiation-workflow debris-exposure fallout-presets |
+| [health#poison-disease-and-radiation-exposure/5](/compendium/guide-health.html#poison-disease-and-radiation-exposure) | Enter follow-up reminders and caregiver modifiers manually. Confirm profile, treatment and daily outcomes (Core 75–76, 215–216). | hazard-timers |
 | [health#field-treatment-and-healing/1](/compendium/guide-health.html#field-treatment-and-healing) | Confirm kit, checks, elapsed time and patient limits. Apply the preview once (Core pp. 75–76, 143). | field-treatment CORE-60 CORE-63 |
 | [health#field-treatment-and-healing/2](/compendium/guide-health.html#field-treatment-and-healing) | Confirm kit, checks, elapsed time and patient limits. Apply the preview once (Core pp. 75–76, 143). | field-treatment CORE-60 CORE-63 |
 | [health#field-treatment-and-healing/3](/compendium/guide-health.html#field-treatment-and-healing) | Preview capped ordinary healing. Handle special bonuses, temporary ability damage and recording separately (Core p. 143). | rest-preview field-treatment |
 | [health#field-treatment-and-healing/4](/compendium/guide-health.html#field-treatment-and-healing) | Preview capped ordinary healing. Handle special bonuses, temporary ability damage and recording separately (Core p. 143). | rest-preview field-treatment |
 | [health#field-treatment-and-healing/5](/compendium/guide-health.html#field-treatment-and-healing) | Confirm kit, checks, elapsed time and patient limits. Apply the preview once (Core pp. 75–76, 143). | field-treatment CORE-60 CORE-63 |
 | [health#field-treatment-and-healing/6](/compendium/guide-health.html#field-treatment-and-healing) | Preview capped ordinary healing. Handle special bonuses, temporary ability damage and recording separately (Core p. 143). | rest-preview field-treatment |
-| [health#disabled-at-0-hit-points/1](/compendium/guide-health.html#disabled-at-0-hit-points) | Identify strenuous actions and finish a pending attack once (Core pp. 142–143). | 490a-H5 reload-disabled CORE-63 |
-| [health#dying-and-dead/1](/compendium/guide-health.html#dying-and-dead) | Advance checks manually. Remain Conscious does not waive stabilization (Core pp. 26, 142–143). | CORE-60 CORE-63 unable-to-act fatal-stabilization death |
+| [health#disabled-at-0-hit-points/1](/compendium/guide-health.html#disabled-at-0-hit-points) | Identify strenuous actions and finish a pending attack once (Core pp. 142–143). | 490a-H5 reload-disabled CORE-63 pending-recovery |
+| [health#dying-and-dead/1](/compendium/guide-health.html#dying-and-dead) | Advance checks manually. Remain Conscious does not waive stabilization (Core pp. 26, 142–143). | CORE-60 CORE-63 unable-to-act fatal-stabilization death pending-recovery |
 | [health#injury-recovery-and-persistent-character-effects/1](/compendium/guide-health.html#injury-recovery-and-persistent-character-effects) | Check damage, HP pools and recovery separately. Confirm in-game timing (Core pp. 142–143). | 490a-H5 CORE-60 CORE-63 damage-pools healing |
 | [health#injury-recovery-and-persistent-character-effects/2](/compendium/guide-health.html#injury-recovery-and-persistent-character-effects) | Check natural healing eligibility and capped doses. Preview ordinary rest and track care limits separately (CORE-22). | CORE-60 healing rest-preview field-treatment |
-| [health#injury-recovery-and-persistent-character-effects/3](/compendium/guide-health.html#injury-recovery-and-persistent-character-effects) | Exposure examples and damage tracking only. Confirm overlaps, incubation and progression separately (Future pp. 81–82). | debris-exposure exposure soaker FALLOUT-46 damage-pools |
+| [health#injury-recovery-and-persistent-character-effects/3](/compendium/guide-health.html#injury-recovery-and-persistent-character-effects) | Preview exposure and roll incubation. Confirm overlaps, record damage and track progression separately (Future pp. 81–82). | radiation-rules radiation-workflow debris-exposure exposure soaker FALLOUT-46 damage-pools |
 | [health#injury-recovery-and-persistent-character-effects/4](/compendium/guide-health.html#injury-recovery-and-persistent-character-effects) | Track individual doses, withdrawal and recovery. Confirm elapsed days and treatment (DRUGS-02). | daily-recovery withdrawal-relief FALLOUT-45 psycho |
 | [health#injury-recovery-and-persistent-character-effects/5](/compendium/guide-health.html#injury-recovery-and-persistent-character-effects) | Specific drain conversion and dose effects only. Track disease, poison and save schedules separately. | ultra-drain psycho |
 | [health#injury-recovery-and-persistent-character-effects/6](/compendium/guide-health.html#injury-recovery-and-persistent-character-effects) | Rad-X stacking and withdrawal suppression are tested examples. Confirm elapsed time and other overlaps separately. | rad-x-doses withdrawal-relief FALLOUT-45 |
@@ -296,6 +349,15 @@ The 490a cases address the audit of commit `490a0a5`. Each row identifies the pa
 |---|---|---|---|---|
 | xp-cap | XP award limit · Cap 5,000 plus 6,000 XP to 9,999 | Core 40 | [advancement.js](../packages/rules/advancement.js) | [advancement.test.js](../apps/web/src/advancement.test.js) |
 | xp-benefits | Level benefits · Check all 20 rows, Super Mutant and Deathclaw adjustments | Core 19, 40–42, Fallout 6, 9 | [advancement.js](../packages/rules/advancement.js) | [advancement.test.js](../apps/web/src/advancement.test.js) |
+| action-awards | Action point awards · Compare 52 multiclass awards at actual levels five and six | Core 20–32, 40–42 • Future 30–31 | [advancement.js](../packages/rules/advancement.js) | [review-classes.test.js](../apps/web/src/review-classes.test.js) |
+| action-spending | Action points · Spend on a feature or a check and track the shared round allowance through reload | Core 26,37,174 • Future 12 · CORE-04 | [special-rolls.js](../packages/rules/special-rolls.js) | [action-spending.test.jsx](../apps/web/src/action-spending.test.jsx) |
+| action-dice | Action dice · Use actual level for the highest die | Core 37 | [special-rolls.js](../packages/rules/special-rolls.js) | [special-rolls.test.js](../apps/web/src/special-rolls.test.js) |
+| pending-recovery | Disabled attack · Recover a pending attack across HP changes, death, reload and turn changes | Core 142–143 · CORE-22 CORE-60 CORE-63 | [injury-recovery.js](../packages/rules/injury-recovery.js) | [pending-recovery.test.jsx](../apps/web/src/pending-recovery.test.jsx) |
+| radiation-rules | Radiation tables · Check 40 campaign cells, disputed entries, immunity and sickness profiles | Core 395–396 • Future 81–82 • Fallout 30,46–47 • Apocalypse 14–15 · FUTURE-56 APOCALYPSE-01 FALLOUT-29 | [radiation.js](../packages/rules/radiation.js) | [radiation.test.js](../apps/web/src/radiation.test.js) |
+| radiation-workflow | Campaign exposure · Roll after cover, separate beam effects and save a pinned deadline | Core 216,395–396 • Future 81–82 • Future Tech 76 · FUTURE-69 FUTURE-56 | [radiation.jsx](../apps/web/src/views/radiation.jsx) | [radiation-workflow.test.jsx](../apps/web/src/radiation-workflow.test.jsx) |
+| fallout-presets | Fallout and creatures · Check all 16 residual zones, three flash zones, nearby exposure, bite groups and ten Irradiate rolls | Apocalypse 14–15 • Fallout 15–16,80–82,86,90 · FALLOUT-07 FUTURE-56 | [radiation.js](../packages/rules/radiation.js) | [radiation.test.js](../apps/web/src/radiation.test.js) |
+| fallout-sheet | Exposure triggers · Choose an era and switch from residual to flash and creature exposures | Apocalypse 14–15 • Fallout 80–82,86,90 | [radiation.jsx](../apps/web/src/views/radiation.jsx) | [radiation-workflow.test.jsx](../apps/web/src/radiation-workflow.test.jsx) |
+| hazard-timers | Poison and disease · Restore manually entered deadlines and targeted care modifiers after advancing a round | Core 75–76,215–216 • Future 16 | [character-totals.js](../packages/rules/character-totals.js) | [hazard-timers.test.jsx](../apps/web/src/hazard-timers.test.jsx) |
 | xp-apply | Level application · Stage and apply one capped level and reload | Core 19, 40–42 | [level-up.js](../packages/rules/level-up.js) | [progression.test.jsx](../apps/web/src/views/progression.test.jsx) |
 | pl7-firearms | Plasma and rail weapons · Issue, load, attack, restore and return partial reserves | Future 69, 73–74 · FUTURE-37 | [pl7-firearms.js](../packages/rules/pl7-firearms.js) | [pl7-firearms.test.jsx](../apps/web/src/pl7-firearms.test.jsx) |
 | grav-glob | Grav-glob gun · Check weight, critical attachment and removal | Future Tech 19–20 | [tech-weapons.js](../packages/rules/tech-weapons.js) | [tech-weapons.test.jsx](../apps/web/src/tech-weapons.test.jsx) |
@@ -545,7 +607,7 @@ Each entry corresponds to the same ID in the campaign decisions. The local repor
 | FALLOUT-04 | partial | Resolve critical threat changes and extra confirmation checks | [unarmed.js](../packages/rules/unarmed.js) | [unarmed.test.jsx](../apps/web/src/unarmed.test.jsx) |
 | FALLOUT-05 | partial | Check retained natural dice on exposed attacks and skills | [jinxed.js](../packages/rules/jinxed.js) | [jinxed.test.jsx](../apps/web/src/jinxed.test.jsx) |
 | FALLOUT-06 | partial | Cap addiction risk and separate timed penalties from benefits | [chem-effects.js](../packages/rules/chem-effects.js) | [chem-effects.test.js](../apps/web/src/chem-effects.test.js) |
-| FALLOUT-07 | GM | Track nearby radiation exposure and identify Vat Skin observers |  |  |
+| FALLOUT-07 | partial | Preview nearby trait exposure. Confirm proximity and Vat Skin observers manually | [radiation.js](../packages/rules/radiation.js) | [radiation.test.js](../apps/web/src/radiation.test.js) |
 | FALLOUT-08 | partial | Exercise chained Rabid follow-ups and share one choice per hit with Cleave or Great Cleave | [attack-options.jsx](../apps/web/src/views/attack-options.jsx) | [attack-options.test.jsx](../apps/web/src/attack-options.test.jsx) |
 | FALLOUT-09 | manual | Enter the final Intelligence score after resolving the species percentile and adjustment at the table | [character-creation.jsx](../apps/web/src/pages/character-creation.jsx) |  |
 | FALLOUT-10 | partial | Build a starting hero and calculate ability and HP totals | [character-creation.js](../apps/web/src/character-creation.js) | [character-creation.test.jsx](../apps/web/src/pages/character-creation.test.jsx) |
@@ -568,7 +630,7 @@ Each entry corresponds to the same ID in the campaign decisions. The local repor
 | FALLOUT-26 | partial | Roll the Way of the Fruit outcome after consumption | [fallout-activations.js](../packages/rules/fallout-activations.js) | [specialized-activations.test.js](../apps/web/src/specialized-activations.test.js) |
 | FALLOUT-27 | manual | Apply Scribe work time and upgrades to the selected item |  |  |
 | FALLOUT-28 | partial | Check the inherited second Weapon Focus for distinct Peacekeeper selections | [fallout-features.js](../packages/rules/fallout-features.js) | [fallout-features.test.js](../apps/web/src/fallout-features.test.js) |
-| FALLOUT-29 | manual | Distinguish severe radiation damage from buildup before entering the total |  |  |
+| FALLOUT-29 | partial | Preview damage immunity while retaining exposure for manual buildup | [radiation.js](../packages/rules/radiation.js) | [radiation.test.js](../apps/web/src/radiation.test.js) |
 | FALLOUT-30 | manual | Creation limits are described in the class record. Apply value and tool kit limits at the table | [setting-options.js](../packages/compendium/setting-options.js) |  |
 | FALLOUT-31 | partial | Apply Rule Through Fear to eligible allies | [fallout-activations.js](../packages/rules/fallout-activations.js) | [fallout-activations.test.js](../apps/web/src/fallout-activations.test.js) |
 | FALLOUT-32 | partial | Spend powder and track the Herbal Master patient limit | [fallout-activations.js](../packages/rules/fallout-activations.js) | [fallout-activations.test.js](../apps/web/src/fallout-activations.test.js) |
@@ -651,7 +713,7 @@ Each entry corresponds to the same ID in the campaign decisions. The local repor
 | FUTURE-53 | manual | Track vacuum Constitution checks separately from suffocation |  |  |
 | FUTURE-54 | manual | Change falling damage dice by gravity while preserving the cap |  |  |
 | FUTURE-55 | manual | Apply Zero-G Training skill exceptions in zero gravity |  |  |
-| FUTURE-56 | GM | Select radiation exposure from Core with separate Future sources |  |  |
+| FUTURE-56 | partial | Apply campaign table and incubation to declared exposure | [radiation.js](../packages/rules/radiation.js) | [radiation.test.js](../apps/web/src/radiation.test.js) |
 | FUTURE-57 | manual | Track the Medifreeze delay before resuming dying checks |  |  |
 | FUTURE-58 | GM | Determine Biofabricator bypass and shutdown outcomes |  |  |
 | FUTURE-59 | manual | Track the Colossal Dependent interval |  |  |
@@ -664,7 +726,7 @@ Each entry corresponds to the same ID in the campaign decisions. The local repor
 | FUTURE-66 | reference only | Apply Mass Shields to the listed attack types |  |  |
 | FUTURE-67 | reference only | Use the four corrected mecha weapon damage expressions |  |  |
 | FUTURE-68 | reference only | Apply Shock Tether and Venom prices, range and restrictions |  |  |
-| FUTURE-69 | reference only | Separate Radiation Beam save DC from sickness severity |  |  |
+| FUTURE-69 | partial | Preview the fixed DC and low sickness separately from direct damage | [radiation.js](../packages/rules/radiation.js) | [radiation.test.js](../apps/web/src/radiation.test.js) |
 | FUTURE-70 | reference only | Use the corrected near-light travel speed |  |  |
 | FUTURE-71 | reference only | Base time dilation on the stated percentage |  |  |
 | FUTURE-72 | reference only | Allocate starship moves and attacks under ship actions |  |  |
@@ -698,7 +760,7 @@ Each entry corresponds to the same ID in the campaign decisions. The local repor
 | FUTURE-100 | partial | Split rod damage before resistance with odd points to bludgeoning | [concussion.js](../packages/rules/concussion.js) | [gravity-weapons.test.jsx](../apps/web/src/gravity-weapons.test.jsx) |
 | FUTURE-101 | partial | Use the GM-confirmed distance to the solid surface for impact | [concussion.js](../packages/rules/concussion.js) | [concussion.test.jsx](../apps/web/src/concussion.test.jsx) |
 | FUTURE-102 | partial | Offer standard attacks only for rifle and snare after prototype approval | [attack-options.js](../packages/rules/attack-options.js) | [gravity-weapons.test.jsx](../apps/web/src/gravity-weapons.test.jsx) |
-| APOCALYPSE-01 | GM | Determine total cover and remaining radiation exposure |  |  |
+| APOCALYPSE-01 | partial | Apply declared qualifying total cover before personal protection | [radiation.js](../packages/rules/radiation.js) | [radiation.test.js](../apps/web/src/radiation.test.js) |
 | APOCALYPSE-02 | partial | Grant Lawbringer goods at entry and after allegiance review | [advanced-features.js](../packages/rules/advanced-features.js) | [advanced-features.test.js](../apps/web/src/advanced-features.test.js) |
 | APOCALYPSE-03 | partial | Grant Development and MP at Evolutionary level ten | [advanced-features.js](../packages/rules/advanced-features.js) | [advanced-features.test.js](../apps/web/src/advanced-features.test.js) |
 | APOCALYPSE-04 | partial | Compare all ten Salvager Defense and Reputation values and multiclass projections with the baseline | [campaign-rules.js](../packages/compendium/campaign-rules.js) | [campaign-progression.test.js](../apps/web/src/campaign-progression.test.js) |

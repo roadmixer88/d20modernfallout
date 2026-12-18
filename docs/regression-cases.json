@@ -1,4 +1,9 @@
 {
+  "apps/web/src/action-spending.test.jsx": [
+    "Action spending · Daredevil 4 allows a feature and a boosted check in one round (Core pp. 37, 174)",
+    "Action spending · Second Wind shares the round limit and never adds a roll boost (CORE-04)",
+    "Action spending · only unresolved rolled checks qualify before the outcome is known (Core p. 37)"
+  ],
   "apps/web/src/advanced-features.test.js": [
     "Community Support follows allegiance and the final Evolutionary level grants Development plus 4 MP",
     "Explorers, Technosavant and Engineer apply distinct grants and prevent duplicates",
@@ -529,6 +534,10 @@
     "Gravity weapons · rod splits the final critical total, giving odd damage to bludgeoning",
     "Gravity weapons · standard firing only even with feats, no invented ammunition (FUTURE-102)"
   ],
+  "apps/web/src/hazard-timers.test.jsx": [
+    "Hazard timers · manually recorded disease follow-up survives a round and reload",
+    "Hazard timers · manually recorded poison follow-up survives a round and reload"
+  ],
   "apps/web/src/historical-armor.test.jsx": [
     "Historical armor · eight portable presets match Table 2-11 (Past p. 28)",
     "Historical armor · equip, reload and apply speed, Dex and penalty (proficient false)",
@@ -576,6 +585,7 @@
     "two awards need independent qualification in at least one order (Core pp. 19, 21–22, 77–78, 82)"
   ],
   "apps/web/src/level-up.test.js": [
+    "Level application refuses HP and action point totals that cannot round-trip through storage",
     "Smarty Pants permits full ranks at creation and when advancing in another class",
     "a Dexterity modifier increase updates both totals and detailed rows on legacy sheets",
     "a created character gains Robust once and receives later Tough levels plus Toughness",
@@ -947,6 +957,13 @@
     "old saves credit only missing starting sources and retain non-feat adjustments",
     "starting feats affect creation, Overview rolls, and repeated loads once (Core pp. 85–88)"
   ],
+  "apps/web/src/pending-recovery.test.jsx": [
+    "Pending recovery · death cancels outstanding cost but not the spent action after GM correction",
+    "Pending recovery · interrupted at -3 HP charges once even across reload (CORE-22)",
+    "Pending recovery · interrupted at -9 HP charges once even across reload (CORE-22)",
+    "Pending recovery · interrupted at 5 HP charges once even across reload (CORE-22)",
+    "Pending recovery · legacy Constitution death clears the pending attack only"
+  ],
   "apps/web/src/pl7-firearms.test.jsx": [
     "PL7 firearms · Table 3–11, FUTURE-37 and legacy names",
     "PL7 firearms · changing reserves resets readiness and stored supplies retain their designation",
@@ -969,6 +986,21 @@
     "Historical Quick Reload in Gear and Combat preserves manual loads across reload (Past p. 19)",
     "Historical Quick Reload shows ordinary costs without the feat in Gear (Past p. 19)"
   ],
+  "apps/web/src/radiation-workflow.test.jsx": [
+    "Fallout presets · choose an era, switch to a one-round flash and roll a fresh creature attack",
+    "Radiation workflow · attacks bypass cover, separate beam damage and compare existing sickness",
+    "Radiation workflow · total cover, incubation, damage and a pinned deadline survive the handoff"
+  ],
+  "apps/web/src/radiation.test.js": [
+    "Fallout presets · residual areas, flash sources, nearby traits and creature triggers",
+    "Radiation rules · 2277 retains all five disputed Core and Fallout entries before cover",
+    "Radiation rules · Radiation Beam separates direct damage and fixed save from low sickness",
+    "Radiation rules · accumulated rounds round up before qualifying total cover and feats",
+    "Radiation rules · all 40 campaign cells at the upper duration bounds",
+    "Radiation rules · direct degrees bypass time and cover with incubation and zero minimum damage",
+    "Radiation rules · moderate reactor and irradiated debris agree across duration boundaries",
+    "Radiation rules · only higher exposure worsens sickness and Ignore Radiation preserves buildup"
+  ],
   "apps/web/src/read-only-api.test.js": [
     "health and catalog reads work and every route rejects writes before dispatch"
   ],
@@ -988,6 +1020,7 @@
     "Rest preview · capped totals and eligibility before and after stabilization (Core p. 143)"
   ],
   "apps/web/src/review-classes.test.js": [
+    "Action awards · multiclass levels five and six ignore species adjustment",
     "Class review Engineer requires electronic Craft at six ranks (Future pp. 21–22, FUTURE-09)",
     "Class review Expedition Explorer chooses five distinct skills at INT 14 and gains Sidekick at ten (Past pp. 35–36)",
     "Class review Expedition Explorer entry and bonus lists stay separate from Ruins Explorer (Past pp. 35–36)",
