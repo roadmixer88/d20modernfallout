@@ -1,5 +1,6 @@
 import { basicClasses } from '../compendium/character-creation.js'
 import { damagingMutations } from './mutation-damage.js'
+import { activeOath, oathName } from './allegiances.js'
 import { levelSkillOptions } from '../compendium/skills.js'
 import { abilityModifier } from './character-creation.js'
 import { previewFeats } from './feat-preview.js'
@@ -48,7 +49,9 @@ function featParameter(selected, character, option) {
   if (selected.id === 'core.feat.wild-talent') return { specialization: 'GM-approved power' }
   const imported = option.hero.advancement?.bonusFeats?.find(f => f.id === selected.id)
   if (imported?.selection?.uniqueBy === 'allegiance') {
-    return { specialization: 'Allegiance', choices: character.allegiances }
+    const previous = character.feats.map(oathName).filter(Boolean).map(name => name.toLowerCase())
+    return { specialization: 'Allegiance', choices: activeOath(character) ? [] :
+      character.allegiances?.filter(name => !previous.includes(name.toLowerCase())) }
   }
   if (imported?.selection?.uniqueBy === 'mutation') {
     return { specialization: 'Mutation', choices: damagingMutations(character.mutations) }

@@ -24,6 +24,13 @@ export function coverageSummary(inventory, guides, scenarios, decisions, statuse
     lines.push('| ' + guide + ' | ' + entries.length + ' | ' +
       statuses.map(state => entries.filter(row => row[4] === state).length).join(' | ') + ' |')
   }
+  const linked = reviewedRows.filter(row => row[4] === 'partial')
+  lines.push('', '## Evidence for partially automated passages', '',
+    'Each of these ' + linked.length + ' passages names the scenarios that must pass in a fresh verification run. Match the IDs below to the [scenario table](#named-regression-scenarios). The CSV reports their result in **Scenario evidence** and keeps **Status** partial so manual steps and external decisions stay visible.', '',
+    '| Passage | Supported workflow and limits | Required scenarios |', '|---|---|---|')
+  for (const row of linked) {
+    lines.push('| [' + row[0] + '](/compendium/' + row[8] + ') | ' + row[5].replaceAll('|','\\|') + ' | ' + row[9] + ' |')
+  }
   lines.push('', '## Named regression scenarios', '',
     'The 490a cases address the audit of commit `490a0a5`. Each row identifies the path exercised and its source. The [scenario definitions](../scripts/rules-scenarios.js) specify which test titles must pass. The [test inventory](regression-cases.json) also protects each individual test and parameter case across the suite.', '',
     '| Case | Subject and path | Source | Implementation | Regression |', '|---|---|---|---|---|')

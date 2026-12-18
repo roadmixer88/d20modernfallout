@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
-import { weatherSave } from '../../../../packages/rules/weather.js'
+import { enduranceCheck, weatherSave } from '../../../../packages/rules/weather.js'
+import { featCount } from '../../../../packages/rules/passives.js'
 import { combatActionBlock } from '../../../../packages/rules/total-defense.js'
 import { activationCheck } from '../ability-activation.js'
 import { RollButton } from '../components/rolls.jsx'
@@ -22,7 +23,7 @@ export function Weather({ character, activeArmor, onRoll }) {
       } })
     if (!recorded) setResult(total ?? '')
   }
-  return <Disclosure label="Weather exposure">
+  return <><Disclosure label="Weather exposure">
     <div className="ability-form">
       <p>Roll Survival against DC 15 or enter the final check total. Use only the highest Survival bonus here. Leave it out of manual modifiers.</p>
       <label>Survival total<input type="number" value={result} onChange={e => setResult(e.target.value)} /></label>
@@ -43,4 +44,19 @@ export function Weather({ character, activeArmor, onRoll }) {
       <small>Core PDF pp. 75, 214 · Apply clothing and other exposure modifiers separately.</small>
     </div>
   </Disclosure>
+  {!!featCount(character, 'Endurance') && <Disclosure label="Endurance">
+    <div className="ability-form">
+      <p>Use these checks only for the listed circumstances. For heat and cold use Weather exposure above.</p>
+      {[
+        ['Swim to avoid hourly fatigue', { skill: 'swim' }],
+        ['Constitution to keep running, hold breath or resist starvation and thirst', { ability: 'CON' }],
+        ['Fortitude against suffocation or drowning', { save: 'Fortitude' }],
+      ].map(([label, spec]) => {
+        const check = enduranceCheck(character, activationCheck(character, spec, activeArmor))
+        return check && <RollButton key={label} onRoll={onRoll} label={label} {...check}>Roll {label}</RollButton>
+      })}
+      <small>Core p. 83 · Sleep in light or medium armor without fatigue.</small>
+    </div>
+  </Disclosure>}
+  </>
 }

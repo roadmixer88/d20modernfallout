@@ -1,4 +1,5 @@
 import React from 'react'
+import { nervePinchDC } from '../../../../packages/rules/feat-actions.js'
 import { hasProficiency } from '../../../../packages/rules/passives.js'
 import { actsAsDisabled, pendingAttack } from '../../../../packages/rules/injury-recovery.js'
 import { startingSpecies } from '../../../../packages/compendium/character-creation.js'
@@ -79,7 +80,7 @@ function inventoryAttacks(weapons, species) {
       summary: damage ? `${damage} base damage` : 'Damage unavailable',
       details: [['Attack type', attackType], ['Base damage', damage], ['Damage type', damageType],
         ['Critical threat', critical], ['Proficiency', proficiency]],
-      ...profile, inventoryId: item.id, quantity: item.quantity,
+      ...profile, inventoryId: item.id, quantity: item.quantity, capacity: item.capacity,
       id: legacyId ?? item.equipment ?? `inventory-${item.id}`, name: item.name, source: sourceLabel(profile.source),
     }
   })
@@ -247,7 +248,7 @@ export function Strike({ character, species, activeArmor, onRoll, onCombatChange
   const damage = damageCheck(character, activeArmor, { id: 'unarmed', damageAbility: 'STR' }, 'Melee', '1d3')
   const strike = unarmedProfile(character, attack, damage, context.unarmed?.choices)
   const unarmed = { weapon: { id: 'unarmed', name: 'Unarmed strike', damageAbility: 'STR' },
-    type: 'Melee', options: { ...strike, automatic: strike.automatic ? 'Automatic' : null, heavy: strike.confirmations === 2,
+    type: 'Melee', options: { ...strike, pinchDC: nervePinchDC(character, activeArmor), automatic: strike.automatic ? 'Automatic' : null, heavy: strike.confirmations === 2,
       melee: true, light: true, substitutions: [], modes: [] }, attack: strike.attack, damageRoll: strike.damage, damage: '1d' + strike.sides }
   return <>
     {onRoll && !actsAsDisabled(character) && !pendingAttack(character) && <PairedAttacks {...{ character, activeArmor, onRoll, onCombatChange }} profiles={[...profiles.filter(p => !p.options.beyond && !p.options.heldBlocked), unarmed]}

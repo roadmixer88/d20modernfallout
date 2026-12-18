@@ -37,8 +37,8 @@ export default [
   partial(['explorer-sweep'], 'Past pp. 35–36, PAST-01. Activate the +4 circumstance Spot bonus at encounter start, granted at class level 1.', 'supplement-activations','supplement-activations.test.js'),
   partial(['explorer-bonus-feat'], 'Past pp. 35–36. Check both bonus levels and the Expedition Explorer feat list, including conventional Aircraft Operation.', 'level-awards'),
   partial(['explorer-uncanny-dodge'], 'Past pp. 35–36. Grant or upgrade Uncanny Dodge without Evasion and test Defense when immobilized, surprised or flanked.', 'defense'),
-  partial(['explorer-skill-mastery'], 'Past pp. 35–36. Check selection count and distinct class skills. Taking 10 under stress is situational.', 'advanced-features'),
-  partial(['explorer-sidekick'], 'Past p. 35, PAST-02. Grant Sidekick at level 10. Track the companion and any replacement manually.', 'advanced-features'),
+  partial(['explorer-skill-mastery'], 'Past pp. 35–36. Check selection count, distinct class skills and taking 10 under stress after reload.', 'advanced-features'),
+  partial(['explorer-sidekick'], 'Past pp. 35–36, PAST-02. Grant Sidekick at ten. Check leader score, level cap and replacement timing. The GM runs the follower.', 'sidekick','explorer-workflows.test.jsx'),
 
   directed('GM','Past pp. 37–60. Check approval for historical class imports, ship borrowing and era restrictions.', 'age-of-adventure','by-hook-or-by-crook'),
   reference('Past pp. 37–60. Historical class exclusions apply only to Age of Adventure.', 'age-of-adventure-campaign-class-profile'),

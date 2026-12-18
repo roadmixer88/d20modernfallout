@@ -14,6 +14,7 @@ import core from './review-core.js'
 import classes from './review-classes.js'
 import feats from './review-feats.js'
 import gear from './review-gear.js'
+import { evidence } from './review-evidence.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const read = path => readFileSync(resolve(root, path), 'utf8').replaceAll('\r','')
@@ -118,13 +119,14 @@ for (const line of read('docs/rules-adjudication-questions.md').split('\n')) {
 if (!rulings.size) throw Error('No rulings found')
 inventory.adjudications = Object.fromEntries([...rulings].map(([id,row])=>[id,digest(row.join('|'))]))
 const byRuling = new Map()
+const checkedCases = new Map()
 for (const [id, guide, subject, path, source, module, file, pattern = id, decision = ''] of scenarios) {
   if (ids.has(id)) errors.push('Duplicate case ' + id)
   ids.add(id)
   if (!guides[guide] || !path || !source || !subject) errors.push('Incomplete case ' + id)
   const test = 'apps/web/src/' + file
   for (const f of [module, test]) if (!existsSync(resolve(root,f))) errors.push('Missing ' + f)
-  if (!read(test).includes(pattern)) errors.push('Test missing ' + pattern)
+  if (!existsSync(resolve(root,test)) || !read(test).includes(pattern)) errors.push('Test missing ' + pattern)
   const matches = tests(test).filter(t=>t.fullName.includes(pattern))
   if (run && (!matches.length || matches.some(t=>t.status !== 'passed'))) errors.push('Missing or unsuccessful regression ' + id)
   for (const key of decision.split(' ').filter(Boolean)) {
@@ -133,6 +135,25 @@ for (const [id, guide, subject, path, source, module, file, pattern = id, decisi
     byRuling.get(key).push(id)
   }
   rows.push([id,guide,subject,source + ' ' + decision,run && matches.length && matches.every(t=>t.status==='passed') ? 'tested' : 'unverified',path,module,test + ' / ' + pattern,''])
+  checkedCases.set(id, rows.at(-1))
+}
+// Keep applicability separate from evidence. A passing scenario exercises
+// the described workflow, while the rest of the passage may need a GM.
+for (const id of Object.keys(evidence)) {
+  if (reviews.get(id)?.[0] !== 'partial') errors.push('Stale partial passage link ' + id)
+}
+for (const row of reviewedRows) {
+  if (row[4] !== 'partial') continue
+  const id = row[0]
+  const cases = evidence[id]?.split(' ').filter(Boolean) ?? []
+  if (!cases.length || new Set(cases).size !== cases.length) errors.push('Missing or duplicate passage evidence ' + id)
+  for (const key of cases) if (!checkedCases.has(key)) errors.push('Unknown scenario ' + key + ' for ' + id)
+  const checked = cases.map(key => checkedCases.get(key)).filter(Boolean)
+  const passed = checked.length && checked.every(entry => entry[4] === 'tested')
+  if (run && !passed) errors.push('Unverified workflow for ' + id)
+  row[6] = [...new Set(checked.map(entry => entry[6]))].join(' | ')
+  row[7] = checked.map(entry => entry[7]).join(' | ')
+  row.push(cases.join(' '), passed ? 'tested' : 'unverified')
 }
 for (const id of Object.keys(adjudications)) if (!rulings.has(id)) errors.push('Obsolete ruling ' + id)
 for (const [id,[title,body]] of rulings) {
@@ -149,10 +170,10 @@ if (process.argv.includes('--update') && !errors.length) writeFileSync(resolve(r
 if (!existsSync(resolve(root,index)) || read(index) !== summary) errors.push('Review the matrix and run npm run coverage:update.')
 if (process.argv.includes('--update') && !errors.length) writeFileSync(resolve(root,snapshot),encoded)
 if (!existsSync(resolve(root,snapshot)) || read(snapshot) !== encoded) errors.push('Guides or adjudications changed. Review related cases then run npm run coverage:update and inspect the diff.')
-const header = ['ID','Guide','Subject','Source or rule text','Status','Workflow or case IDs','Implementation','Test / name includes','Guide link']
+const header = ['ID','Guide','Subject','Source or rule text','Status','Workflow or case IDs','Implementation','Test / name includes','Guide link','Regression cases','Scenario evidence']
 const quote = s => '"' + (/^[=+@-]/.test(s) ? "'" : '') + s.replaceAll('"','""') + '"'
 for (const [filename, entries] of [['rules-coverage.csv', rows], ['reviewed-passages.csv', reviewedRows]]) {
-  writeFileSync(resolve(output, filename),'\ufeff'+[header,...entries].map(row=>row.map(quote).join(',')).join('\r\n'))
+  writeFileSync(resolve(output, filename),'\ufeff'+[header,...entries].map(row=>header.map((_,i)=>quote(row[i] ?? '')).join(',')).join('\r\n'))
 }
 console.log(actual.length + ' guides, ' + anchors.size + ' headings, ' + (rows.length-ids.size-rulings.size) + ' passages, ' +
   rulings.size + ' rulings, ' + ids.size + ' cases. See reports/rules-coverage.csv')

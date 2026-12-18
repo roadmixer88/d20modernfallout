@@ -1,6 +1,8 @@
 import { VehicleSpeed } from './vehicle-speed.jsx'
-import { pendingAttack } from '../../../../packages/rules/injury-recovery.js'
+import { remainingRounds } from '../../../../packages/rules/firearms.js'
+import { actsAsDisabled, pendingAttack } from '../../../../packages/rules/injury-recovery.js'
 import React from 'react'
+import { NervePinch } from './feat-actions.jsx'
 import { adjacentTarget, isLongarm, meleeTrades, objectSizes, improvisedAttack, rabidAttack } from '../../../../packages/rules/attack-options.js'
 import { featCount } from '../../../../packages/rules/passives.js'
 import { diceFormula } from '../../../../packages/rules/dice.js'
@@ -101,6 +103,11 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
   const update = patch => onChange({ ...state, ...patch })
   const rollKey = profile.rollKey ?? id
   const last = state.last?.id === rollKey ? state.last : null
+  const { shot } = options
+  const loaded = remainingRounds(character, shot)
+  const empty = loaded < shot?.rounds
+  const suppress = shot?.suppress
+  const inRange = state.distance !== '' && state.distance >= 0 && options.increment > 0 && state.distance < 2 * options.increment
   const threat = last?.threat
   const checks = options.automatic ? 0 : options.heavy ? 2 : 1
   const knockout = last?.attack?.knockout && last.hit !== false
@@ -122,9 +129,9 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
   const useStreet = street && state.street === id && !spent
   const boost = options.boosts?.find(row => row.remaining && state.boost === row.name)?.name
   const boosted = last?.boost && last.hit !== false
-  const strike = (spec, fastShot = false) => onRoll({ ...spec, boost, ...(fastShot && { fastShot }), onNatural: (die, failed, total, { weapon: publish = update } = {}) => {
-    const hit = !failed && unarmedHit(die, spec.modifier, spec.cleave != null ? '' : state.target, total)
-    publish({ boost: null, cleave: null, ...(spec.cleave != null && { target: '' }), last: { id: rollKey, attack: spec, boost, hit, threat: hit !== false && die >= options.threat, checks: 0 } })
+  const strike = (spec, fastShot = false) => onRoll({ ...spec, shot, boost, ...(fastShot && { fastShot }), onNatural: (die, failed, total, { weapon: publish = update } = {}) => {
+    const hit = !failed && unarmedHit(die, spec.modifier, shot?.area ? 10 : spec.cleave != null ? '' : state.target, total)
+    publish({ boost: null, cleave: null, ...(spec.cleave != null && { target: '' }), last: { id: rollKey, attack: spec, boost, hit, threat: !shot?.area && hit !== false && die >= options.threat, checks: 0 } })
   } })
   function confirm() {
     const roll = unarmedConfirmation(character, last.attack)
@@ -145,15 +152,21 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
       cleave: last?.hit !== false && last?.attack ? { rollKey, attack: last.attack } : null })
   }
   return <>
-    {renderAttack ? renderAttack(options.beyond ? undefined : strike) : <RollButton onRoll={options.beyond ? undefined : strike} label={name + ' attack'} {...attack} modifier={pendingAttack(character) ? null : attack.modifier}>
+    {shot && <small>{shot.rounds} round{shot.rounds > 1 ? 's' : ''} · {loaded == null ? 'Track ammunition manually' : loaded + ' loaded'}{empty && ' · Reload in Gear'} {shot.effect}</small>}
+    {suppress ? renderAttack ? <small>Use suppression as a separate full-round action.</small> :
+      <button type="button" disabled={!onRoll || empty || !inRange || pendingAttack(character) || actsAsDisabled(character) || attack.modifier == null}
+        onClick={() => onRoll({ shot })}>Suppress · full round{!inRange && ' · Set distance within first two increments'}</button>
+      : renderAttack ? renderAttack(options.beyond || empty ? undefined : strike) : <RollButton onRoll={options.beyond || empty ? undefined : strike} label={name + ' attack'} {...attack} modifier={pendingAttack(character) ? null : attack.modifier}>
       {showTotals ? 'Attack ' + attackTotal : 'Attack'}
     </RollButton>}
-    <RollButton onRoll={deal} label={name + ' damage'} dice={dice ?? null}
-      {...damageRoll} modifier={modifier} rows={rows} minimum={1}>
+    <RollButton onRoll={suppress || (shot?.area && !last?.hit) ? undefined : deal} label={name + ' damage'} dice={dice ?? null}
+      {...damageRoll} modifier={last?.pinched ? null : modifier} rows={rows} minimum={1}>
       {confirmed ? 'Critical damage' : showTotals ? 'Damage ' + damageTotal : 'Damage'}
     </RollButton>
-    {state.cleave?.rollKey === rollKey && <FollowUp character={character} attack={state.cleave.attack}
+    <NervePinch dc={options.pinchDC} last={last} onRoll={onRoll} onResolve={() => update({ last: { id: rollKey, pinched: true }, cleave: null, street: null })} />
+    {!suppress && state.cleave?.rollKey === rollKey && <FollowUp character={character} attack={state.cleave.attack}
       highest={profile.highest ?? attack} onStrike={strike} ranged={options.ranged} onRoll={onRoll} />}
+    {shot?.area && last && <small>{last.hit ? 'Area hit · roll damage once' : 'Area missed'}</small>}
     {options.beyond && <small>Beyond range</small>}
     {options.boosts?.map(row => <label key={row.name}>
       <input type="checkbox" aria-label={'Boost ' + name + ' damage' + (options.boosts.length > 1 ? ' with ' + row.name : '')}
@@ -165,7 +178,7 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
     {options.mutationBlock && <small>{options.mutationBlock}</small>}
     {options.injury && <small>{options.injury}</small>}
     {knockout && <small>Knockout Punch · automatic nonlethal critical on a hit</small>}
-    {options.fastShot && !renderAttack && !options.beyond && <>
+    {options.fastShot && !suppress && !shot?.area && !empty && !renderAttack && !options.beyond && <>
       <button type="button" disabled={pendingAttack(character) || !!options.fastShotBlock || attack.modifier == null}
         aria-label={'Fast Shot · ' + name} onClick={() => strike({ ...attack, label: 'Fast Shot · ' + name, dice: '1d20' }, true)}>
         Fast Shot
@@ -189,10 +202,12 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
           onChange={e => update({ item: id, mode: e.target.value, last: null })}>
           <option value="">Standard</option>{options.modes.map(mode => <option key={mode}>{mode}</option>)}
         </select></label>}
+        {shot?.burst && weapon.burstSize !== 3 && <label><input type="checkbox" checked={state.threeRound === id}
+          onChange={e => update({ threeRound: e.target.checked ? id : null })} /> Weapon has a three-round burst setting</label>}
         {street && <label><input type="checkbox" disabled={spent} checked={!!useStreet}
           onChange={e => update({ street: e.target.checked ? id : null })} /> Streetfighting {spent ? '· Used this round' : '+1d4'}</label>}
-        <label><input type="checkbox" checked={!!confirmed} disabled={!!(threat && options.automatic)}
-          onChange={e => update({ last: { ...last, id: rollKey, confirmed: e.target.checked } })} /> Confirmed critical</label>
+        {!shot?.area && !suppress && <label><input type="checkbox" checked={!!confirmed} disabled={!!(threat && options.automatic)}
+          onChange={e => update({ last: { ...last, id: rollKey, confirmed: e.target.checked } })} /> Confirmed critical</label>}
         {options.increased && <small>Increased Damage · +50% of base damage</small>}
         {options.automatic && <small>{options.automatic} · automatic confirmation on hit</small>}
       </div>

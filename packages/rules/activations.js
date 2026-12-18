@@ -42,6 +42,7 @@ export function availableAbilities(character) {
 export function targetAllowed(actor, target, ability) {
   const self = actor.id === target.id
   return (ability.recipient === 'either' || (ability.recipient === 'ally' ? !self : self)) &&
+    (!ability.allegiance || target.allegiances?.some(name => name.trim().toLowerCase() === ability.allegiance.trim().toLowerCase())) &&
     (!ability.targetClass || target.classes.some(c => c.name === ability.targetClass)) &&
     (!ability.targetSpecies || target.species === ability.targetSpecies)
 }
@@ -168,7 +169,8 @@ export function activateAbility(actor, roster, request, { roll, resolveCheck, ch
       spec.modifier -= 4
       spec.rows = [...(spec.rows ?? []), ['Missing surgery kit', -4]]
     }
-    const dc = check.dc == null ? null : check.dc + targets.length * (check.perTarget ?? 0)
+    const mounted = ability.id === 'apocalypse.feat.mounted-combat'
+    const dc = mounted ? request.input + 1 : check.dc == null ? null : check.dc + targets.length * (check.perTarget ?? 0)
     const take10 = check.take10 || ability.take10
     let natural
     total = take10 ? 10 + spec.modifier : roll({ ...spec, dice: '1d20', label: name + (dc == null ? '' : ' · DC ' + dc),
@@ -176,6 +178,7 @@ export function activateAbility(actor, roster, request, { roll, resolveCheck, ch
     failedByJinx = check.skill && !take10 && jinxedFailure(hasJinx(actor, nearbyJinx), natural ?? total - spec.modifier)
     updated = consumeRoll(updated, spec.targets)
     messages.push('Check ' + total + (dc == null ? '.' : ' vs DC ' + dc + '.'))
+    if (mounted) messages.push(!failedByJinx && total >= dc ? 'Hit negated.' : 'The mount is hit.')
     if (failedByJinx) {
       messages.push('Jinxed · automatic failure.')
       if (!ability.medical) return { updated, others: [], message: messages.join(' ') }

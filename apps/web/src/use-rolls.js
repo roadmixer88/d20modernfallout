@@ -11,6 +11,8 @@ import { carriedWeight } from './character-inventory.js'
 import { equipmentLoadout } from './equipment.js'
 import { combatActionBlock, startTotalDefense } from '../../../packages/rules/total-defense.js'
 
+import { fireWeapon } from '../../../packages/rules/firearms.js'
+
 export function useRolls({ character, roster, equipment, catalog, persist, setCreationStatus }) {
   const [rolls, setRolls] = useState(() => new Map())
   const rollId = useRef(0)
@@ -132,9 +134,17 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
     const attack = targets.includes('attack.roll') && !spec.confirmation
     const boost = attack && spec.boost && mutationBoosts(character).find(row => row.name === spec.boost && row.remaining)
     if (attack && spec.boost && !boost) return
-    if (attack && (pendingAttack(character) || carrying(character, equipment?.activeArmor).overloaded)) return
+    if ((attack || spec.shot?.suppress) && (pendingAttack(character) || carrying(character, equipment?.activeArmor).overloaded)) return
     if (spec.fastShot && character.abilityUses?.['round:fast-shot']) return
     if (combatActionBlock(character) && targets.some(target => target.startsWith('attack.') || target === 'damage.roll')) return
+    const fired = fireWeapon(character, !spec.confirmation && spec.shot)
+    if (!fired) return
+    if (spec.shot?.suppress) {
+      if (combatActionBlock(character) || actsAsDisabled(character)) return
+      const status = persist({ ...fired, abilityUses: { ...fired.abilityUses, 'round:suppression': 1 } })
+      setCreationStatus(status === 'Saved.' ? spec.shot.effect : status)
+      return
+    }
     if (targets.includes('damage.roll')) {
       const extras = spec.extraDice ? [{ extra: spec.extraDice, name: spec.extraName ?? 'Streetfighting' }] : []
       extras.push(...(spec.mutationDice ?? []))
@@ -151,7 +161,7 @@ export function useRolls({ character, roster, equipment, catalog, persist, setCr
     }
     const result = recordRoll({ ...spec, interactive: true })
     if (result != null) {
-      let updated = consumeRoll(character, targets)
+      let updated = consumeRoll(fired, targets)
       if (attack && actsAsDisabled(character)) updated = reserveAttack(updated)
       if (boost) updated = { ...updated, abilityUses: { ...updated.abilityUses, [boost.key]: boost.used + 1 } }
       if (spec.mutationUse) updated = { ...updated, abilityUses: { ...updated.abilityUses, ['round:' + spec.mutationUse]: 1 } }

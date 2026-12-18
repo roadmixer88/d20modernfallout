@@ -29,9 +29,9 @@ export default [
   entry([...academic(2,3), ...academic(5)], 'partial', 'Core p. 33. Require age 23, three eligible skills, competence on overlaps and +3 Wealth.', 'packages/rules/occupation-options.js', creation),
   entry(academic(4), 'partial', 'Core pp. 33–34 and CORE-64. Grant a named language capability per occupation choice. Only purchased ranks qualify for Linguist. Arcane lore remains reference only.', 'packages/rules/languages.js', 'apps/web/src/occupation-languages.test.jsx'),
   entry(['characters#apocalypse-player-characters-character-options/1'], 'reference only', 'Atomic Sunrise and Plague World introduce optional campaign-specific choices.'),
-  entry(['combat#attacks-defense-and-firing-modes/1'], 'partial', 'Select a target and mode. Quick Attacks applies range and firing options. Area resolution and suppression remain manual.', 'packages/rules/attack-options.js','apps/web/src/firearm-profiles.test.jsx'),
+  entry(['combat#attacks-defense-and-firing-modes/1'], 'partial', 'Choose a target, distance and firing mode. Check range, tracked ammunition and suppression cost. Players confirm target outcomes.', 'packages/rules/firearms.js','apps/web/src/fire-modes.test.jsx'),
   entry(['combat#knockout-blow/1'], 'manual', 'Core p. 148. Confirm helplessness and critical vulnerability, spend a full round, resolve provocation, roll against size-adjusted Defense 5 and apply an automatic critical on a hit. Distinct from Knockout Punch.'),
   entry(area(1), 'manual', 'Core p. 149. Resolve melee aid against Defense 10 and apply +2 to the chosen ally against that opponent next turn. The Improved Aid Another talent has its own controls.'),
-  entry(area(2), 'partial', 'Core p. 149. Check ordinary firearm proficiency separately. Area autofire still requires checking Advanced Firearms Proficiency, ammunition and saves at the table.', 'apps/web/src/views/attack-profiles.jsx','apps/web/src/one-hander.test.jsx'),
+  entry(area(2), 'partial', 'Core p. 149 and CORE-65. Apply firing mode and ammunition rules to area attacks. Resolve individual saves and untracked loads at the table.', 'packages/rules/firearms.js','apps/web/src/fire-modes.test.jsx'),
   entry(area(3), 'manual', 'Core p. 149. Roll a d4 for the corner within one increment. Beyond it target Defense 10 without a proficiency penalty.'),
 ]

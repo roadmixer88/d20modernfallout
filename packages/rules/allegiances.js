@@ -1,3 +1,26 @@
+// Future p. 14. The choice can be recorded in the label on imported heroes.
+export function oathName(feat) {
+  return feat.name === 'Oathbound' ? feat.option : /^Oathbound \((.+)\)$/.exec(feat.name)?.[1]
+}
+
+export function activeOath(character) {
+  return character.feats?.filter(f => !f.oathBroken).map(oathName)
+    .find(name => name && character.allegiances?.includes(name))
+}
+
+export function updateOaths(character, allegiances, breakOath = false) {
+  const primary = activeOath(character)
+  const broken = primary && (breakOath || !allegiances.includes(primary))
+  const next = { ...character, allegiances }
+  if (broken) {
+    next.feats = character.feats.map(feat => oathName(feat) === primary ? { ...feat, oathBroken: true } : feat)
+    if (character.conditions) next.conditions = character.conditions.filter(row => row.sourceId !== 'future.feat.oathbound-attack')
+  }
+  const oath = activeOath(next)
+  if (oath) next.allegiances = [oath, ...allegiances.filter(name => name !== oath)]
+  return next
+}
+
 // Core PDF pp. 38–39. Order records priority. Only a new pledge needs the
 // ability check, so a later score loss never prevents abandoning an allegiance.
 export function reviewAllegiances(text, scores, existing) {

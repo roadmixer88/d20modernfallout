@@ -5,6 +5,7 @@ import { startingSpecies } from '../compendium/character-creation.js'
 import { masterDefenderBonus } from './total-defense.js'
 import { featCount } from './passives.js'
 import { mutationBoosts } from './unarmed.js'
+import { activeOath } from './allegiances.js'
 
 const effect = (target, value, bonusType) => bonusType ? { target, value, bonusType } : { target, value }
 const skill = (id, value, type) => effect('skill.' + id + '.check', value, type)
@@ -41,6 +42,31 @@ export function supplementActivations(character) {
   }
 
   const ambassador = from('future.class.ambassador', 'Ambassador', future, 'p. 18')
+  const allegiance = activeOath(character)
+  if (allegiance) {
+    result.push({
+      id: 'future.feat.oathbound-attack', name: 'Oathbound · Opponent', source: future + ' · PDF p. 14',
+      description: 'Make an attack against an opponent who does not share ' + allegiance + '.',
+      duration: 'roll', effects: [effect('attack.roll', 1)],
+    })
+    // Future p. 14 replaces the base +2. Core p. 29 adds one per talent.
+    const improved = character.talents?.filter(t => t.name === 'Improved Aid Another' || t.id === 'core.talent.improved-aid-another').length ?? 0
+    for (const [label, target] of [['Attack','attack.roll'], ['Defense','defense.total'], ['Skill','$choice']]) {
+      result.push({
+        id: 'future.feat.oathbound-aid-' + label.toLowerCase(), name: 'Oathbound · Aid ' + label,
+        source: future + ' · PDF p. 14 and Core p. 29', recipient: 'ally', allegiance,
+        group: 'core.improved-aid-another', description: 'After successful aid, choose an ally who shares ' + allegiance + '.',
+        ...(label === 'Skill' ? { duration: 'roll', choice: 'skill' } : oneRound),
+        effects: [effect(target, 3 + improved, 'circumstance')],
+      })
+    }
+  }
+  if (featCount(character, 'Mounted Combat')) result.push({
+    id: 'apocalypse.feat.mounted-combat', name: 'Mounted Combat', source: apocalypse + ' · PDF p. 59',
+    description: 'When your mount is hit, roll Ride to beat the attack total. A tie leaves the hit in place.',
+    input: { label: 'Attack total against mount', min: Number.MIN_SAFE_INTEGER, max: Number.MAX_SAFE_INTEGER - 1 },
+    check: { skill: 'ride' }, duration: 'instant', effects: [], limit: { period: 'round', uses: 1 },
+  })
   if (ambassador.level >= 2) ambassador.add('open-arms', 'Open Arms',
     'Use Diplomacy with a party that recognizes your credentials while you maintain allegiance.',
     [skill('diplomacy', ambassador.half, 'competence')]) // FUTURE-08

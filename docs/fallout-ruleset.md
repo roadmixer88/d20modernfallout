@@ -722,7 +722,7 @@ Source: *d20 Modern Core Rulebook*, PDF pp. 61 and 149–156, *Fallout d20 Rules
 | Reloading | Use the weapon's listed feed and reload rules. Core reloads using a box magazine or speed loader normally take a move action. An internal magazine normally takes a full-round action to reload. Apply listed feat and weapon exceptions. |
 | Ammunition and cells | Record ammunition type, rounds or charges loaded, and compatible reserves. Track special loads and uncommon calibers separately. Keep SEC and MFC separate. The expanded Wattz 2000 uses MFC and has 24 shots per full charge. |
 
-Check that the weapon has enough compatible ammunition for the selected attack or fire mode, and deduct the listed expenditure once when used. Carry the remaining loaded count between turns and encounters. A spare reload in a starting package uses the selected weapon's approved capacity.
+Check that the weapon has enough compatible ammunition for the selected attack or fire mode, and deduct the listed expenditure once when used. Spend rounds even on a miss. Confirmation and damage consume no additional ammunition. When no loaded count is recorded, track the expenditure manually (CORE-65). Carry the remaining loaded count between turns and encounters. A spare reload in a starting package uses the selected weapon's approved capacity.
 
 [Core combat actions](converted/core-combat-actions.md) · [Core firearm modes](converted/core-special-attacks-objects.md) · [Fallout suppression](converted/fallout-player-combat.md#suppressing-or-covering-fire)
 

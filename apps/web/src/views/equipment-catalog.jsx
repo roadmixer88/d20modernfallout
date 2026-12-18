@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { Disclosure } from '../components/disclosure.jsx'
 import { CatalogBrowser, ReferenceText } from './catalog-browser.jsx'
 import { equipmentName } from '../../../../packages/compendium/custom-equipment.js'
+import { gaussId, plasmaId } from '../../../../packages/rules/prototype-gear.js'
 
 export { equipmentName }
 
@@ -195,6 +196,8 @@ function gearHint(item) {
   if (item.stockUnit === 'reference') return 'Reference only · Check campaign access with the GM'
   if (item.stockUnit === 'finished-dose') return item.conditionAction === 'tracking-only'
     ? 'Finished doses · Resolve effects manually' : 'Finished doses only'
+  if (item.id === gaussId) return 'One unloaded rifle per row · Resolve hits in Gear'
+  if (item.id === plasmaId) return 'Resolve each burst in Gear'
   if (item.stockUnit === 'item') return 'Inventory only · Resolve special rules manually'
   return item.magazineCapacity != null ? 'One unloaded item per row' : 'Equip separately in Gear'
 }

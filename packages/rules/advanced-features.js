@@ -137,7 +137,7 @@ export function advancedFeatures(character, state, option, draft = {}) {
       case 'past.rule.explorer-bonus-language': {
         const name = choose(id, 'Bonus language')
         const writing = choose(id + '-writing', 'Written form', ['Has a written form', 'Spoken only'])
-        if (name && character.languages?.some(l => (l.name ?? l).toLowerCase() === name.toLowerCase())) {
+        if (name && character.languages?.some(l => l.spoken !== false && (l.name ?? l).trim().toLowerCase() === name.toLowerCase())) {
           result.errors.push('Choose a language you do not already speak.')
         } else if (name && writing) result.languages.push({ name, literate: writing === 'Has a written form' })
         feature.option = name

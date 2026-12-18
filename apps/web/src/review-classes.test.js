@@ -24,6 +24,12 @@ test('Class review excludes alternate campaign paths from advancement (Future 37
 })
 
 test('Class review uses total level for AP and preserves Swindler and Lawbringer exceptions', () => {
+  // Future pp. 17–36. The first rate already includes the human point.
+  const humanRates = { Ambassador: 5, Dreadnought: 3, Engineer: 7, 'Ruins Explorer': 7,
+    'Field Officer': 5, Swindler: 7, Technosavant: 7, Tracer: 5 }
+  for (const [name, rate] of Object.entries(humanRates)) {
+    expect(previewLevel(actor, catalog, state, option(name)).skillPoints, name).toBe(rate + 2)
+  }
   // Compare actual levels 3 and 4 on a level-adjusted character. Project
   // awards in isolation from prerequisites, as in the level preview.
   for (const level of [2, 3]) {
@@ -34,7 +40,10 @@ test('Class review uses total level for AP and preserves Swindler and Lawbringer
     for (const entry of current.options) {
       const name = entry.hero.name
       const base = entry.hero.basic ? 5 : ['Swindler','Lawbringer'].includes(name) ? 7 : 6
-      expect(previewLevel(hero, data, current, entry).actionPoints, name).toBe(base + level - 1)
+      const preview = previewLevel(hero, data, current, entry)
+      expect(preview.actionPoints, name).toBe(base + level - 1)
+      if (humanRates[name]) expect(preview.skillPoints, name).toBe(humanRates[name] - 1 + 2)
+      if (name === 'Expedition Explorer') expect(preview.skillPoints).toBe(9)
     }
   }
 })

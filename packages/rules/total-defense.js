@@ -8,6 +8,7 @@ export const isDefending = sheet => sheet.conditions?.some(row =>
 export function combatActionBlock(sheet) {
   const injury = injuryActionBlock(sheet)
   if (injury) return injury
+  if (sheet.abilityUses?.['round:suppression']) return 'Suppressing fire used your full round.'
   if (isDefending(sheet)) return sheet.hp <= 0
     ? 'Total Defense uses your one disabled action this round.'
     : 'Only movement is allowed during Total Defense. Moving can still provoke attacks of opportunity.'
@@ -32,7 +33,7 @@ export function masterDefenderBonus(level) {
 
 export function startTotalDefense(sheet) {
   if (pendingAttack(sheet)) return { error: 'Finish the pending attack first.' }
-  const error = injuryActionBlock(sheet)
+  const error = !isDefending(sheet) && combatActionBlock(sheet)
   if (error) return { error }
   if (isDefending(sheet)) return { error: 'Total Defense is already active.' }
   const condition = {

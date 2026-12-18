@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
 import { pendingAttack } from '../../../../packages/rules/injury-recovery.js'
 import { FollowUp } from './attack-options.jsx'
+import { NervePinch } from './feat-actions.jsx'
+import { nervePinchDC } from '../../../../packages/rules/feat-actions.js'
 import { unarmedConfirmation, unarmedDamage, unarmedHit, unarmedProfile } from '../../../../packages/rules/unarmed.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
 
@@ -18,7 +20,7 @@ function formula({ dice, modifier, extraDice, multiplier }) {
     (extraDice ? ' + ' + extraDice : '')
 }
 
-export function Unarmed({ character, attack, damage, onRoll, streetSpent, unarmedState, onUnarmedChange }) {
+export function Unarmed({ character, activeArmor, attack, damage, onRoll, streetSpent, unarmedState, onUnarmedChange }) {
   const [local, setLocal] = useState({})
   const state = onUnarmedChange ? unarmedState ?? {} : local
   const { choices = {}, defense = '', last } = state
@@ -89,11 +91,13 @@ export function Unarmed({ character, attack, damage, onRoll, streetSpent, unarme
         <button type="button" className="roll-button" aria-label="Roll Unarmed attack"
           disabled={pendingAttack(character) || profile.attack.modifier == null} onClick={strike}>Attack {signedModifier(profile.attack.modifier)}</button>
         <FollowUp onRoll={onRoll} character={character} attack={state.cleave} highest={profile.attack} onStrike={strike} />
+        <NervePinch dc={nervePinchDC(character, activeArmor)} last={last} onRoll={onRoll}
+          onResolve={() => update({ last: { pinched: true }, cleave: null, choices: { ...choices, knockout: false, confirmed: false, street: false } })} />
         {last?.threat && last.success !== false && !critical && last.checks < confirmations &&
           <button type="button" className="roll-button" aria-label="Roll Unarmed critical confirmation"
             onClick={confirm}>Confirm {last.checks + 1}/{confirmations}</button>}
         <button type="button" className="roll-button" aria-label="Roll Unarmed damage"
-          disabled={result.modifier == null} onClick={rollDamage}>Damage {formula(result)}</button>
+          disabled={result.modifier == null || last?.pinched} onClick={rollDamage}>Damage {formula(result)}</button>
       </div>}
     </div>
   </details>

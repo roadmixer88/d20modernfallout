@@ -1,9 +1,17 @@
 import { savingThrow } from './character-totals.js'
-import { hasMutation, withoutPassiveDuplicates } from './passives.js'
+import { featCount, hasMutation, withoutPassiveDuplicates } from './passives.js'
+
+// Core p. 83. Endurance is personal and distinct from shared Survival.
+export function enduranceCheck(character, check) {
+  if (!check || check.modifier == null || !featCount(character, 'Endurance')) return check
+  const bonus = withoutPassiveDuplicates([['Endurance', 4]], check.rows)
+  return bonus.length ? { ...check, modifier: check.modifier + 4, rows: [...check.rows, ...bonus] } : check
+}
 
 // Core PDF pp. 75, 214 and CORE-59. Only the severe weather benefit is shareable.
 export function weatherSave(character, { activeArmor, total, movement, temperature, extremeCold, shared }) {
-  const save = savingThrow(character, 'Fortitude', { activeArmor })
+  const base = savingThrow(character, 'Fortitude', { activeArmor })
+  const save = temperature || extremeCold ? enduranceCheck(character, base) : base
   const passed = Number.isInteger(total) && total >= 15
   const shareBonus = passed ? ({ stationary: 4, half: 2 }[movement] ?? 0) : 0
   const shareCount = shareBonus ? total - 15 : 0

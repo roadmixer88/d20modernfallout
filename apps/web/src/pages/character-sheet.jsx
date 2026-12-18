@@ -1,4 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react'
+import { updateOaths } from '../../../../packages/rules/allegiances.js'
 import { CharacterHeader } from '../components/character-header.jsx'
 import { SheetBrand } from '../components/sheet-brand.jsx'
 import { RosterControls } from '../components/roster-controls.jsx'
@@ -167,7 +168,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
           onSaveCondition: inventory.saveCustomCondition, onDismissCondition: inventory.dismissCondition,
           onAddictionEvent: inventory.handleAddiction, onUpdateTemporaryHp: inventory.updateTemporaryHp }
       case 'skills':
-        return { ...rolls, ...skills, combatChoices, onCombatChange, situationalAbilities, skillsLocation: location,
+        return { ...rolls, ...skills, recordRoll, onSaveWork: persist, combatChoices, onCombatChange, situationalAbilities, skillsLocation: location,
           query, filter, onSearch: setQuery, onFilter: setFilter, onSaveSkillModifiers: saveSkillModifiers }
       case 'combat':
         return { ...rolls, ...combat, situationalAbilities, loadCatalog, latestRoll: history[0],
@@ -177,16 +178,15 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
           onAddInventory: inventory.addInventory, onEditInventory: inventory.editInventory,
           onRemoveInventory: inventory.removeInventory, onLinkInventory: inventory.linkInventory,
           onToggleEquipment: inventory.toggleEquipment, onUseConsumable: inventory.useConsumable,
-          onAddWithdrawal: inventory.addWithdrawal }
+          onAddWithdrawal: inventory.addWithdrawal, onUsePrototype: inventory.usePrototype }
       case 'catalog':
         return { character, equipment: loadout, onAddInventory: inventory.addInventory, onNavigate: navigate }
       case 'progression':
         return { ...rolls, onSaveProgression: persist, rulesCatalog }
       case 'campaign':
         return { character, noteDrafts, onSaveNotebook: saveNotebook,
-          onAbandon: index => setCreationStatus(persist({
-            ...character, allegiances: character.allegiances.filter((_, i) => i !== index),
-          })) }
+          onBreakOath: () => setCreationStatus(persist(updateOaths(character, character.allegiances, true))),
+          onAbandon: index => setCreationStatus(persist(updateOaths(character, character.allegiances.filter((_, i) => i !== index)))) }
       case 'rules':
         return { rulesCatalog }
     }

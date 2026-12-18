@@ -12,7 +12,7 @@ Replacements restore lost function. Enhancements grant or improve abilities. Onl
 
 ### Building, repairing, installing and removing cybernetics
 
-Craft Cybernetics is required to build an attachment. Repair a disabled or damaged attachment in ten hours with Repair DC 25. Use electrical and mechanical tool kits; take −4 per missing kit. Installing or removing an attachment requires Treat Injury; Cybernetic Surgery avoids the normal check penalty. Improper removal deals 1d4 permanent Constitution drain.
+Craft Cybernetics is required to build an attachment. Repair a disabled or damaged attachment in ten hours with Repair DC 25. Use electrical and mechanical tool kits; take −4 per missing kit. Installing or removing an attachment requires Treat Injury; Cybernetic Surgery avoids the normal check penalty. Future assigns 1d4 permanent Constitution drain for improper removal. In 2277 this applies to unsurgical removal. For a failed operation use the [Cybernetic Surgery thresholds](future-player-opening.md#feats-from-craft-cybernetics-to-mastercrafter) once (FUTURE-96).
 
 ### Cybernetic vulnerabilities
 

@@ -295,6 +295,13 @@
     "invalid files and unsupported values cannot populate the sheet",
     "linking accepts only a matching homebrew unit and keeps a depleted row independent of its source"
   ],
+  "apps/web/src/cyber-surgery.test.jsx": [
+    "Cybernetic surgery applies Super Cybersurgeon once as competence (Future p. 33)",
+    "Cybernetic surgery counts repeated Cybertaker selections and saves only attachment count through Skills",
+    "Cybernetic surgery resolves fatigue and a single injury tier (Future pp. 13, 16, 193–194)",
+    "Cybernetic surgery rolls time, check and a single patient injury with updated roll totals",
+    "Cybernetic surgery stacks kit and training penalties, including stored equipment (Future p. 13)"
+  ],
   "apps/web/src/defense-context.test.jsx": [
     "Fortune’s Favor replaces only Dodge, retaining other dodge bonuses (Future p. 31, FUTURE-19)",
     "Overview and Combat share incoming attack choices without changing stored Defense",
@@ -348,6 +355,12 @@
     "banks MP or spends it once with approved campaign costs",
     "validates conflicts, missing history, and the unlocked power tier"
   ],
+  "apps/web/src/explorer-workflows.test.jsx": [
+    "Explorer workflow Endurance applies only to listed checks and never increases shared protection (Core p. 83)",
+    "Explorer workflow Sidekick uses leader score, level cap, and departure timing across reloads (Past pp. 19–20, 35–36)",
+    "Explorer workflow adds speech to literacy but rejects known speech (Past pp. 35–36)",
+    "Explorer workflow keeps Take 10 under stress on selected class skills only after reload (Past p. 36)"
+  ],
   "apps/web/src/fallout-activations.test.js": [
     "Fallout PDF pp. 21–22 uses current Strength and only the strongest Hellfire and Brimstone tier",
     "Fallout PDF pp. 24–25 Command Aura charges once for allies and Knight retainers together",
@@ -368,6 +381,18 @@
     "campaign corrections and upgrades use the published text and class-specific replacement IDs",
     "each Fallout class row either resolves to a sourced feature or defers its bonus feat to the award picker",
     "skill choices require distinct class specialties (Fallout pp. 23, 25–26, 29–30, 37)"
+  ],
+  "apps/web/src/feat-actions.test.jsx": [
+    "Mounted Combat Ride 15 must beat 15 and consumes the reaction even on a tie (Apocalypse p. 59)",
+    "Mounted Combat Ride 16 must beat 15 and consumes the reaction even on a tie (Apocalypse p. 59)",
+    "Mounted Combat uses the sheet Ride check and prevents another attempt until the next round (Apocalypse p. 59)",
+    "Nerve Pinch replaces damage on Primary · Unarmed strike attack 1 for a failed Fortitude save (Future p. 14)",
+    "Nerve Pinch replaces damage on Unarmed attack for a failed Fortitude save (Future p. 14)",
+    "Oathbound can be broken permanently without abandoning the allegiance (Future p. 14)",
+    "Oathbound can only be taken again for a different oath once broken (Future p. 14)",
+    "Oathbound promotes the oath and grants +3 aid plus Improved Aid Another only to allies who share it (Future p. 14, Core p. 29)",
+    "Rad Soaker reduces source intensity once and uses the greater reduction with Radiation Resistance (Apocalypse p. 59, Future pp. 81–82)",
+    "Ultra Immune System converts drain into recoverable damage on the saved sheet (Future p. 16)"
   ],
   "apps/web/src/feat-preview.test.js": [
     "FUTURE-95 Soldier checks powered armor with [\"light\",\"medium\"]",
@@ -395,6 +420,14 @@
     "section links and inter-book references resolve to unique targets",
     "topic guides connect the original variants without publishing them in Fallout only"
   ],
+  "apps/web/src/fire-modes.test.jsx": [
+    "Fire modes allow critical confirmation and damage after firing the last round",
+    "Fire modes distinguish OICW, untrained burst, area fire and suppression",
+    "Fire modes limit suppression by distance, charge five rounds and use the full round",
+    "Fire modes resolve Strafe against Defense 10 and preserve untracked loads",
+    "Fire modes separate ordinary and advanced firearm proficiency penalties",
+    "Fire modes spend a burst once on a miss and block another when the magazine is short"
+  ],
   "apps/web/src/firearm-profiles.test.jsx": [
     "Core pp. 96–98 and FALLOUT-14 apply to longarms only, including shotguns",
     "FALLOUT-43 reduces only extra handgun and longarm increments, including shotguns",
@@ -402,6 +435,20 @@
     "Quick Attacks restores Sharpshooter eligibility for a legacy longarm without guessing from ammo",
     "issued and catalog firearms resolve the same group, size, rate and range",
     "old linked and standalone attacks gain missing stats without changing saved values"
+  ],
+  "apps/web/src/gear-resolution.test.jsx": [
+    "Armor supply bands and matching helmets persist per suit (Fallout pp. 73–75)",
+    "Core pp. 80–81 and CORE-10 armor Defense and skill penalties after equipping with proficiency false",
+    "Core pp. 80–81 and CORE-10 armor Defense and skill penalties after equipping with proficiency true",
+    "Core pp. 80–81 creation rejects missing prerequisite armor proficiencies for light and heavy",
+    "Core pp. 80–81 creation rejects missing prerequisite armor proficiencies for light and medium",
+    "Core pp. 80–81 creation rejects missing prerequisite armor proficiencies for medium and heavy",
+    "FUTURE-27 and FUTURE-28 resolve a shared burst and separate shutdown from damage across reload",
+    "FUTURE-27 stored gear, Total Defense and overload block spending. A disabled attack costs one HP.",
+    "FUTURE-95 Soldier powered armor award checks both prerequisites with [\"light\",\"medium\"]",
+    "FUTURE-95 Soldier powered armor award checks both prerequisites with [\"light\"]",
+    "FUTURE-95 Soldier powered armor award checks both prerequisites with [\"medium\"]",
+    "FUTURE-95 Soldier powered armor award checks both prerequisites with []"
   ],
   "apps/web/src/injury-recovery.test.jsx": [
     "Buffout withdrawal expiry preserves death at -7 starting HP (Core p. 142, Fallout p. 52)",
@@ -841,6 +888,7 @@
     "Imported Thrifty Mechanic uses Repair ranks at the class bonus picker (Apocalypse pp. 59–60)",
     "Imported bonus eligibility for Road Warrior and Rad Soaker (Apocalypse p. 59, Future p. 14)",
     "Imported bonus eligibility for Tracer and Nerve Pinch (Apocalypse p. 59, Future p. 14)",
+    "Imported feat thresholds at CON 13 and BAB +4 (Future pp. 14, 16 and Apocalypse p. 59)",
     "Mutation Damage Boost only allows HP damage from \"Acidic Saliva\" (Apocalypse p. 59, Future pp. 204–210)",
     "Mutation Damage Boost only allows HP damage from \"Claws\" (Apocalypse p. 59, Future pp. 204–210)",
     "Mutation Damage Boost only allows HP damage from \"Fangs\" (Apocalypse p. 59, Future pp. 204–210)",
@@ -1144,5 +1192,12 @@
   ],
   "apps/web/src/weather.test.jsx": [
     "Weather uses one Survival bonus per person and shares only the severe weather benefit (Core pp. 75, 214)"
+  ],
+  "apps/web/src/workshop.test.jsx": [
+    "Workshop Craft Cybernetics · GM access, two DC 30 checks, 24-hour retry and paid components survive reload (Future p. 13)",
+    "Workshop Craft Cybernetics · ceiling and Wealth loss, failed purchase retry (Future p. 13, Core pp. 92–95)",
+    "Workshop Mastercrafter · Engineer 5 halves time and spends only the confirmed reserve balance (Future pp. 21–22)",
+    "Workshop Mastercrafter · level floor, prepaid XP and fresh materials on retry (Future p. 13)",
+    "Workshop Thrifty Mechanic · matching parts, expenditure floor and acquisition before retry (Apocalypse pp. 30, 60)"
   ]
 }

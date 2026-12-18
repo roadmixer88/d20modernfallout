@@ -14,6 +14,8 @@ export function prepareInventoryRow(fields, existing) {
   const result = prepareItem(fields, existing)
   const { row } = result
   if (!row) return result
+  // Editing a note or storage location must not turn an unknown load into zero.
+  if (existing?.capacity != null && existing.loaded == null && fields.loaded == null) delete row.loaded
   const carry = fields.carryStatus ?? existing?.carryStatus
   delete row.carryStatus
   const clothing = (!existing || existing.name === row.name) && !row.stockUnit && !row.equipment && !row.stockType && !row.customEquipment
@@ -115,7 +117,7 @@ function applyCatalogProfile(item, profile) {
   else delete next.ammunition
   if (profile.magazineCapacity != null) {
     next.capacity = profile.magazineCapacity
-    next.loaded = item.quantity === 0 ? 0 : Math.min(item.loaded ?? 0, next.capacity)
+    if (item.loaded != null || item.capacity == null) next.loaded = item.quantity === 0 ? 0 : Math.min(item.loaded ?? 0, next.capacity)
   } else {
     delete next.capacity
     delete next.loaded
@@ -194,6 +196,8 @@ export function restoreInventory(saved, fallback) {
     if (!entry || typeof entry !== 'object') return []
     const { row } = prepareInventoryRow(entry)
     if (!row) return []
+    // Legacy records may specify capacity without ever recording a load (CORE-65).
+    if (entry.loaded == null) delete row.loaded
     let id = typeof entry.id === 'string' && entry.id.trim() ? entry.id : `legacy-${index}`
     while (ids.has(id)) id += '-copy'
     ids.add(id)

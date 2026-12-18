@@ -72,7 +72,8 @@ function AbilityForm({ character, roster, equipment, ability, labels, act }) {
     {input && <label>{input.label}
       <input type="number" min={input.min} max={input.max} step="1" value={amount}
         onChange={event => setAmount(event.target.value)} />
-      <small>{input.max >= Number.MAX_SAFE_INTEGER - 5 ? 'At least ' + input.min : input.min + ' to ' + input.max}</small>
+      <small>{input.min === Number.MIN_SAFE_INTEGER ? 'Enter the final attack roll, including modifiers.'
+        : input.max >= Number.MAX_SAFE_INTEGER - 5 ? 'At least ' + input.min : input.min + ' to ' + input.max}</small>
     </label>}
     {ability.changeSpecies && <label>Previously encountered, GM-approved species
       <input value={option} list="known-species" onChange={event => setOption(event.target.value)} />

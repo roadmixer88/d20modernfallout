@@ -2,6 +2,7 @@ import { generalFeats, permanentRestrictions } from '../compendium/feat-options.
 import { featLimit, featSpecialization, parseStartingFeat, prerequisiteChecks } from './starting-feats.js'
 import { activeSaveDrawbacks, hasMutation } from './passives.js'
 import { heldTraits } from './mutate.js'
+import { activeOath, oathName } from './allegiances.js'
 
 const byId = new Map(generalFeats.map(feat => [feat.id, feat]))
 const byName = new Map(generalFeats.map(feat => [feat.name, feat]))
@@ -91,8 +92,15 @@ export function previewFeats(character, state, option, increase) {
     }
     const specialization = featSpecialization(feat)
     if (specialization) review.push('Check ' + (count ? 'a different ' : 'an eligible ') + specialization.toLowerCase() + '.')
+    if (feat.selection?.uniqueBy === 'allegiance' && activeOath(character)) {
+      return status('blocked', 'The current oath must be broken before choosing a different allegiance.')
+    }
     if (count && feat.selection?.uniqueBy === 'allegiance') {
-      needsData('Confirm the previous oath was broken and the new allegiance is different.')
+      const prior = character.feats.filter(row => oathName(row))
+      if (!prior.length || prior.some(row => !row.oathBroken)) needsData('Confirm the previous oath was broken and the new allegiance is different.')
+      else if (!character.allegiances?.some(name => !prior.some(row => oathName(row).toLowerCase() === name.toLowerCase()))) {
+        return status('blocked', 'Choose a different allegiance after breaking the previous oath.')
+      }
     } else if (count && feat.selection?.uniqueBy === 'mutation') {
       review.push('Confirm a different eligible ' + feat.selection.uniqueBy + '.')
     }

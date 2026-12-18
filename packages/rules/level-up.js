@@ -1,5 +1,5 @@
 import { combatStrength } from './passive-combat.js'
-import { reviewAllegiances } from './allegiances.js'
+import { reviewAllegiances, updateOaths } from './allegiances.js'
 import { creditStats, livingAnatomyRanks, passiveStatRows, restorePassives } from './passives.js'
 import { applyExchange, exchangeSkillModifiers } from './mutate.js'
 import { previewLevel, professionGain, progressionState, recordExperience } from './advancement.js'
@@ -235,7 +235,7 @@ export function levelUp(character, catalog, draft) {
     const scores = Object.fromEntries(abilities.map(({ key, score }) => [key, score]))
     const pledge = reviewAllegiances(draft.allegiance, scores, character.allegiances ?? [])
     if (pledge.error) errors.push(pledge.error)
-    else promoted.allegiances = pledge.names
+    else Object.assign(promoted, updateOaths(promoted, pledge.names))
   }
   const awards = levelAwards({ ...promoted, skills: training.skills }, state, option, draft, training.rows)
   const { exchange } = awards
@@ -273,5 +273,5 @@ export function levelUp(character, catalog, draft) {
     }],
   }
   applyTotals(character, updated, state, option, training, hpGain, wealthGain, featureWealth, exchange, feats)
-  return { ...review, character: updated }
+  return { ...review, character: updateOaths(updated, updated.allegiances) }
 }

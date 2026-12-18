@@ -1,12 +1,21 @@
 import React from 'react'
 import { Notebook } from './notebook.jsx'
+import { activeOath, oathName } from '../../../../packages/rules/allegiances.js'
 
-export function Campaign({ character, noteDrafts, onSaveNotebook, onAbandon }) {
+export function Campaign({ character, noteDrafts, onSaveNotebook, onAbandon, onBreakOath }) {
+  const oath = activeOath(character)
+  const broken = character.feats?.filter(row => row.oathBroken).map(oathName) ?? []
   return (
     <section className="panel" aria-labelledby="section-heading">
       <h2 id="section-heading" tabIndex={-1}>Campaign &amp; notes</h2>
       <p>{character.campaign ?? 'Not recorded'}</p>
       <h3>Allegiances</h3>
+      {oath && <details>
+        <summary>Primary oath · {oath}</summary>
+        <p>Breaking or abandoning this oath permanently ends its benefits. You can keep the allegiance after breaking the oath.</p>
+        {onBreakOath && <button type="button" onClick={onBreakOath}>Break oath to {oath}</button>}
+      </details>}
+      {broken.length > 0 && <p>Broken oaths · {broken.join(', ')}</p>}
       {character.allegiances.length > 3 && <p role="alert">
         This character has more than three allegiances. Review which to abandon with your GM.
       </p>}

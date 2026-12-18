@@ -2,6 +2,8 @@ import React, { useRef, useState } from 'react'
 import { useCatalog } from '../catalog.js'
 import { combatActionBlock, isDefending } from '../../../../packages/rules/total-defense.js'
 import { armorProtection } from '../../../../packages/rules/armor-fitting.js'
+import { gaussId, plasmaId } from '../../../../packages/rules/prototype-gear.js'
+import { PrototypeGear } from './prototype-gear.jsx'
 import { carrying } from '../../../../packages/rules/carrying.js'
 import { injuryStatus } from '../../../../packages/rules/injury-recovery.js'
 import { addictionChance, psychoticApplies, reducedChemHealing } from '../../../../packages/rules/chem-effects.js'
@@ -71,7 +73,8 @@ function CustomFields({ item = {} }) {
 function readInventoryForm(form) {
   const fields = Object.fromEntries(new FormData(form))
   if ('quantity' in fields) fields.quantity = Number(fields.quantity)
-  if ('loaded' in fields) fields.loaded = Number(fields.loaded)
+  if (fields.loaded === '') delete fields.loaded
+  else if ('loaded' in fields) fields.loaded = Number(fields.loaded)
   if ('localWeight' in fields) {
     fields.weight = fields.localWeight === '' ? '' : `${fields.localWeight} lb`
     fields.localWeight = true
@@ -180,8 +183,8 @@ function InventoryEditor({ item, record, onEdit, onRemove }) {
         {item.capacity != null && item.quantity !== 0 && (
           <label>
             Loaded rounds
-            <input key={`${item.capacity}:${item.loaded}`} name="loaded" defaultValue={item.loaded ?? 0} type="number" min="0" max={item.capacity}
-              step="1" required />
+            <input key={`${item.capacity}:${item.loaded}`} name="loaded" defaultValue={item.loaded ?? ''} placeholder="Unknown" type="number" min="0" max={item.capacity}
+              step="1" required={item.loaded != null} />
           </label>
         )}
       </div>
@@ -207,7 +210,7 @@ function InventoryEditor({ item, record, onEdit, onRemove }) {
 }
 
 export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEditInventory, onRemoveInventory, onLinkInventory,
-  equipment, onToggleEquipment, consumables, onUseConsumable, onAddWithdrawal }) {
+  equipment, onToggleEquipment, consumables, onUseConsumable, onAddWithdrawal, onUsePrototype }) {
   const localCatalog = useCatalog(equipment ? undefined : loadCatalog)
   const catalog = equipment?.catalog ?? localCatalog
   const loadout = equipment ?? equipmentLoadout(character, catalog.items)
@@ -343,9 +346,11 @@ export function Gear({ character, onNavigate, loadCatalog, onAddInventory, onEdi
         {consumable?.effect && !record && <p>{consumable.effect}</p>}
         {!record && !item.catalogId && !consumable?.effect && <p>{note || 'Not recorded'}</p>}
         {capacity != null && (
-          <p>{item.loaded ?? 0}/{capacity} {ammunition && `${ammunition} `}rounds loaded</p>
+          <p>{item.loaded ?? '?'}/{capacity} {ammunition && `${ammunition} `}rounds loaded</p>
         )}
         {record && <EquipmentDetails item={record} />}
+        {onUsePrototype && [gaussId, plasmaId].includes(item.catalogId) &&
+          <PrototypeGear character={character} armor={loadout.activeArmor} item={item} onUse={onUsePrototype} />}
         {item.customEquipment && <div className="edit-controls">
           {onEditInventory && <button type="button" aria-haspopup="dialog"
             onClick={() => setEditor({ kind: item.stockUnit, item })}>Edit custom item</button>}

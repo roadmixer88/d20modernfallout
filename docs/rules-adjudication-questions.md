@@ -70,6 +70,7 @@ Use this list for the adjudication session after conversion. PDF page numbers ar
 | CORE-62 | Can a character attempt Surgery without a kit or the feat? | **Resolved.** Apply −4 for each missing requirement, for −8 when both are absent. A borrowed or clinic kit counts. *d20 Modern Core Rulebook*, PDF pp. 75–76. |
 | CORE-63 | Does Remain Conscious waive stabilization checks? | **Resolved.** Keep the DC 20 Fortitude check each round until stabilized. While conscious the hero may act as disabled and skips wake-up checks after stabilization. Choosing unconsciousness restores the normal wake-up procedure. *d20 Modern Core Rulebook*, PDF pp. 26, 142–143. |
 | CORE-64 | What does a new language choice from an occupation grant? | **Resolved.** Academic offers one Speak Language and one Read/Write Language choice. Dilettante offers Speak Language only. Each choice uses one occupation slot and grants the named capability for free. Speaking and literacy can be chosen separately for the same language. Grant no competence bonus or purchased rank. Only paid training counts toward Linguist (CORE-05). *Core*, PDF pp. 27, 33–34, 71, 74. |
+| CORE-65 | When does a firearm spend ammunition? | **Resolved.** Require the full cost when a load is recorded. Deduct it once when firing, hit or miss. Confirmation and damage spend nothing. Keep untracked weapons available with a manual reminder. *Core*, pp. 80–82, 149–150 and *Fallout*, pp. 46–47. |
 
 ## Fallout and other supplements
 
@@ -226,6 +227,8 @@ Use this list for the adjudication session after conversion. PDF page numbers ar
 | FUTURE-93 | Does Explorer’s Evasion qualify as Evasion for prerequisites? | **Resolved.** Count Ruins Explorer’s level 8 feature as Evasion for prerequisites, including Fast Hero talent prerequisites. This does not spend or grant a Fast Hero talent slot. *D20 Future*, PDF pp. 24–26. [Reviewed rules](converted/future-player-classes-part-1.md#explorer) |
 | FUTURE-94 | Does Resolve apply to the level check to resist Intimidate? | **Resolved.** Yes. Apply the Explorer’s morale bonus to that defensive level check as well as saves against fear. Roll 1d20 + level or Hit Dice + the full Will modifier against fear, including the base save and Wisdom. Count Resolve and Confident once each. *d20 Modern Core Rulebook*, PDF pp. 65–66 and 82. *D20 Future*, PDF p. 25. |
 | FUTURE-95 | Can a Soldier take powered armor proficiency as a bonus feat? | **Resolved.** Add Armor Proficiency (powered) to the Core Soldier bonus list. Require both light and medium proficiency. Use Fallout effects under FALLOUT-35 and keep equipment access separate. *Core*, pp. 166–167, *Future*, p. 12 and *Fallout*, p. 17. |
+| FUTURE-96 | Does a failed cybernetic removal cause a second injury? | **Resolved.** On installation or removal, a miss by 5–9 deals 1d4 temporary CON damage and a miss by 10 or more deals 1d4 drain. Unsurgical removal deals 1d4 drain. Apply only one injury. Ultra Immune System converts drain to temporary damage. *Future*, pp. 13, 193–194. |
+| FUTURE-97 | When is Mastercrafter XP spent again? | **Resolved.** Pay 250 XP per point once per project before the first Craft check. A failed attempt requires new materials and another double work period. A new project has its own XP cost. *Future*, p. 13 and *Core*, pp. 54–56. |
 
 ## Apocalypse
 

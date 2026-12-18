@@ -13,13 +13,13 @@ See the [review backlog](rules-backlog.md), [campaign decisions](rules-adjudicat
 | [campaign](/compendium/guide-campaign.html) · Campaign selection and permissions | 182 | 33 | 1 | 80 | 68 | 0 | 0 | 1 |
 | [characters](/compendium/guide-characters.html) · Create, save and reload | 568 | 399 | 61 | 46 | 62 | 0 | 0 | 6 |
 | [advancement](/compendium/guide-advancement.html) · Progression and level review | 152 | 88 | 0 | 64 | 0 | 0 | 0 | 4 |
-| [classes](/compendium/guide-classes.html) · Class entry, awards and activations | 2019 | 1212 | 72 | 22 | 713 | 0 | 0 | 7 |
+| [classes](/compendium/guide-classes.html) · Class entry, awards and activations | 2019 | 1212 | 72 | 22 | 713 | 0 | 0 | 18 |
 | [skills](/compendium/guide-skills.html) · Skill list, quick skills and checks | 775 | 563 | 50 | 162 | 0 | 0 | 0 | 3 |
-| [feats](/compendium/guide-feats.html) · Creation, advancement and feat effects | 564 | 411 | 74 | 21 | 58 | 0 | 0 | 8 |
-| [combat](/compendium/guide-combat.html) · Combat, Overview and round tracking | 332 | 184 | 68 | 80 | 0 | 0 | 0 | 7 |
-| [weapons](/compendium/guide-weapons.html) · Gear, attacks and full attacks | 877 | 414 | 288 | 151 | 24 | 0 | 0 | 5 |
+| [feats](/compendium/guide-feats.html) · Creation, advancement and feat effects | 564 | 411 | 74 | 21 | 58 | 0 | 0 | 30 |
+| [combat](/compendium/guide-combat.html) · Combat, Overview and round tracking | 332 | 184 | 68 | 80 | 0 | 0 | 0 | 9 |
+| [weapons](/compendium/guide-weapons.html) · Gear, attacks and full attacks | 877 | 414 | 288 | 151 | 24 | 0 | 0 | 7 |
 | [equipment](/compendium/guide-equipment.html) · Catalog, inventory and use | 1112 | 73 | 664 | 375 | 0 | 0 | 0 | 1 |
-| [armor](/compendium/guide-armor.html) · Gear, Defense, hazard saves and damage | 219 | 43 | 76 | 66 | 34 | 0 | 0 | 4 |
+| [armor](/compendium/guide-armor.html) · Gear, Defense, hazard saves and damage | 219 | 43 | 76 | 66 | 34 | 0 | 0 | 5 |
 | [trade](/compendium/guide-trade.html) · Barter, Wealth and negotiation | 228 | 22 | 159 | 47 | 0 | 0 | 0 | 0 |
 | [health](/compendium/guide-health.html) · Exposure, conditions, treatment and recovery | 385 | 244 | 51 | 90 | 0 | 0 | 0 | 12 |
 | [mutations](/compendium/guide-mutations.html) · Eligibility, purchases, exchanges and effects | 440 | 255 | 153 | 21 | 11 | 0 | 0 | 6 |
@@ -43,12 +43,115 @@ The review started with 566 unclassified passages at `0e5875b`. Four outdated no
 | weapons | 75 | 2 | 36 | 13 | 24 | 0 | 0 |
 | Total | 560 | 58 | 77 | 30 | 395 | 0 | 0 |
 
+## Evidence for partially automated passages
+
+Each of these 58 passages names the scenarios that must pass in a fresh verification run. Match the IDs below to the [scenario table](#named-regression-scenarios). The CSV reports their result in **Scenario evidence** and keeps **Status** partial so manual steps and external decisions stay visible.
+
+| Passage | Supported workflow and limits | Required scenarios |
+|---|---|---|
+| [armor#armor-and-protective-equipment/2](/compendium/guide-armor.html#armor-and-protective-equipment) | Check PL 4, 5 and 6 suit profiles in Gear. Local supply, faction access and manufacturing remain GM decisions (Fallout pp. 74–75, campaign availability) | armor-supply prototype-armor |
+| [armor#armor-and-protective-equipment/3](/compendium/guide-armor.html#armor-and-protective-equipment) | Check PL 4, 5 and 6 suit profiles in Gear. Local supply, faction access and manufacturing remain GM decisions (Fallout pp. 74–75, campaign availability) | armor-supply prototype-armor |
+| [armor#armor-and-protective-equipment/4](/compendium/guide-armor.html#armor-and-protective-equipment) | Check PL 4, 5 and 6 suit profiles in Gear. Local supply, faction access and manufacturing remain GM decisions (Fallout pp. 74–75, campaign availability) | armor-supply prototype-armor |
+| [armor#armor-and-protective-equipment/5](/compendium/guide-armor.html#armor-and-protective-equipment) | Check PL 4, 5 and 6 suit profiles in Gear. Local supply, faction access and manufacturing remain GM decisions (Fallout pp. 74–75, campaign availability) | armor-supply prototype-armor |
+| [armor#armor-and-protective-equipment/6](/compendium/guide-armor.html#armor-and-protective-equipment) | Check PL 4, 5 and 6 suit profiles in Gear. Local supply, faction access and manufacturing remain GM decisions (Fallout pp. 74–75, campaign availability) | armor-supply prototype-armor |
+| [armor#armor-and-protective-equipment/8](/compendium/guide-armor.html#armor-and-protective-equipment) | Fit matching helmets per suit and apply +5 to the two protected hazards. Record spare parts separately (Fallout pp. 73–75) | armor-supply helmet |
+| [characters#age-physical-details-and-carrying-capacity/4](/compendium/guide-characters.html#age-physical-details-and-carrying-capacity) | Core p. 122 and FALLOUT-56. Compare actual weight with fractional thresholds including Small Frame. | 490a-H6 |
+| [characters#academic/2](/compendium/guide-characters.html#academic) | Core p. 33. Require age 23, three eligible skills, competence on overlaps and +3 Wealth. | academic |
+| [characters#academic/3](/compendium/guide-characters.html#academic) | Core p. 33. Require age 23, three eligible skills, competence on overlaps and +3 Wealth. | academic |
+| [characters#academic/4](/compendium/guide-characters.html#academic) | Core pp. 33–34 and CORE-64. Grant a named language capability per occupation choice. Only purchased ranks qualify for Linguist. Arcane lore remains reference only. | CORE-64 linguist-training |
+| [characters#academic/5](/compendium/guide-characters.html#academic) | Core p. 33. Require age 23, three eligible skills, competence on overlaps and +3 Wealth. | academic |
+| [classes#classes-talents-and-prestige-paths/1](/compendium/guide-classes.html#classes-talents-and-prestige-paths) | Check eligibility before applying new class benefits. Core pp. 40–42 and Fallout prestige classes. | class-eligibility class-review |
+| [classes#action-points-by-class/1](/compendium/guide-classes.html#action-points-by-class) | Compare action point awards at total levels 3 and 4 across all selectable classes, including Swindler. Core pp. 20–35 and Future pp. 17–36. | class-awards |
+| [classes#action-points-by-class/2](/compendium/guide-classes.html#action-points-by-class) | Compare action point awards at total levels 3 and 4 across all selectable classes, including Swindler. Core pp. 20–35 and Future pp. 17–36. | class-awards |
+| [classes#action-points-by-class/3](/compendium/guide-classes.html#action-points-by-class) | Compare action point awards at total levels 3 and 4 across all selectable classes, including Swindler. Core pp. 20–35 and Future pp. 17–36. | class-awards |
+| [classes#action-points-by-class/5](/compendium/guide-classes.html#action-points-by-class) | Compare action point awards at total levels 3 and 4 across all selectable classes, including Swindler. Core pp. 20–35 and Future pp. 17–36. | class-awards |
+| [classes#prestige-classes/1](/compendium/guide-classes.html#prestige-classes) | Check eligibility before applying new class benefits. Core pp. 40–42 and Fallout prestige classes. | class-eligibility class-review |
+| [classes#ambassador-through-explorer/1](/compendium/guide-classes.html#ambassador-through-explorer) | Compare action point awards at total levels 3 and 4 across all selectable classes, including Swindler. Core pp. 20–35 and Future pp. 17–36. | class-awards |
+| [classes#field-officer-through-xenophile/1](/compendium/guide-classes.html#field-officer-through-xenophile) | Compare action point awards at total levels 3 and 4 across all selectable classes, including Swindler. Core pp. 20–35 and Future pp. 17–36. | class-awards |
+| [classes#explorer-advanced-class/1](/compendium/guide-classes.html#explorer-advanced-class) | Past pp. 35–36. Check entry with and without Guide using Spot 4 and Survival 6. Skill selection is exercised at level 7. | explorer-entry explorer-mastery |
+| [classes#explorer-advanced-class/2](/compendium/guide-classes.html#explorer-advanced-class) | Past pp. 35–36. Check entry with and without Guide using Spot 4 and Survival 6. Skill selection is exercised at level 7. | explorer-entry explorer-mastery |
+| [classes#explorer-track/1](/compendium/guide-classes.html#explorer-track) | Past pp. 35–36. Award feats and record spoken and written language choices. | explorer-grants explorer-language |
+| [classes#explorer-sweep/1](/compendium/guide-classes.html#explorer-sweep) | Past pp. 35–36, PAST-01. Activate the +4 circumstance Spot bonus at encounter start, granted at class level 1. | explorer-sweep explorer-language |
+| [classes#explorer-endurance/1](/compendium/guide-classes.html#explorer-endurance) | Past pp. 35–36. Award feats and record spoken and written language choices. | explorer-grants explorer-endurance |
+| [classes#explorer-bonus-language/1](/compendium/guide-classes.html#explorer-bonus-language) | Past pp. 35–36. Award feats and record spoken and written language choices. | explorer-grants explorer-language |
+| [classes#explorer-bonus-feat/1](/compendium/guide-classes.html#explorer-bonus-feat) | Past pp. 35–36. Check both bonus levels and the Expedition Explorer feat list, including conventional Aircraft Operation. | explorer-entry |
+| [classes#explorer-uncanny-dodge/1](/compendium/guide-classes.html#explorer-uncanny-dodge) | Past pp. 35–36. Grant or upgrade Uncanny Dodge without Evasion and test Defense when immobilized, surprised or flanked. | explorer-dodge |
+| [classes#explorer-skill-mastery/1](/compendium/guide-classes.html#explorer-skill-mastery) | Past pp. 35–36. Check selection count, distinct class skills and taking 10 under stress after reload. | explorer-mastery explorer-stress |
+| [classes#explorer-sidekick/1](/compendium/guide-classes.html#explorer-sidekick) | Past pp. 35–36, PAST-02. Grant Sidekick at ten. Check leader score, level cap and replacement timing. The GM runs the follower. | explorer-sidekick |
+| [combat#attacks-defense-and-firing-modes/1](/compendium/guide-combat.html#attacks-defense-and-firing-modes) | Choose a target, distance and firing mode. Check range, tracked ammunition and suppression cost. Players confirm target outcomes. | fire-modes firearm-range |
+| [combat#helping-allies-and-attacking-an-area/2](/compendium/guide-combat.html#helping-allies-and-attacking-an-area) | Core p. 149 and CORE-65. Apply firing mode and ammunition rules to area attacks. Resolve individual saves and untracked loads at the table. | fire-modes |
+| [feats#feats-perks-and-traits/1](/compendium/guide-feats.html#feats-perks-and-traits) | Fallout pp. 15–16. Check two distinct eligible traits separately from feats. | trait-selections |
+| [feats#armor-proficiency/1](/compendium/guide-feats.html#armor-proficiency) | Core pp. 80–81. Equip armor and apply its proficiency-dependent bonus and penalties. | armor-proficiency |
+| [feats#armor-proficiency/2](/compendium/guide-feats.html#armor-proficiency) | Core pp. 80–81. Require earlier armor proficiencies. | armor-sequence |
+| [feats#feats-from-action-boost-to-charismatic-plus/1](/compendium/guide-feats.html#feats-from-action-boost-to-charismatic-plus) | Future p. 12. Replace action dice with d8s independently of Daredevil. | action-boost |
+| [feats#feats-from-action-boost-to-charismatic-plus/3](/compendium/guide-feats.html#feats-from-action-boost-to-charismatic-plus) | Future p. 12 and FUTURE-95. Soldier can select campaign powered proficiency with light and medium training. | FUTURE-95 powered-bonus |
+| [feats#feats-from-craft-cybernetics-to-mastercrafter/1](/compendium/guide-feats.html#feats-from-craft-cybernetics-to-mastercrafter) | Future p. 13 and FUTURE-02. Check Craft and science ranks. Use the workshop for project time and costs with GM-supplied project details. | FUTURE-02 craft-cybernetics |
+| [feats#feats-from-craft-cybernetics-to-mastercrafter/2](/compendium/guide-feats.html#feats-from-craft-cybernetics-to-mastercrafter) | Future p. 13. Check Technosavant eligibility and resolve surgery, injury and fatigue. Track the patient separately. | cyber-surgery cyber-eligibility |
+| [feats#feats-from-craft-cybernetics-to-mastercrafter/3](/compendium/guide-feats.html#feats-from-craft-cybernetics-to-mastercrafter) | Future p. 13. Check repeat eligibility and safe capacity. Players supply the installed count. | cyber-surgery cyber-eligibility |
+| [feats#feats-from-craft-cybernetics-to-mastercrafter/6](/compendium/guide-feats.html#feats-from-craft-cybernetics-to-mastercrafter) | Future p. 13. Permit untrained checks without granting ranks or bypassing origin restrictions. | jack |
+| [feats#feats-from-craft-cybernetics-to-mastercrafter/7](/compendium/guide-feats.html#feats-from-craft-cybernetics-to-mastercrafter) | Future p. 13 and FUTURE-02. Check Craft and science ranks. Use the workshop for project time and costs with GM-supplied project details. | FUTURE-02 mastercrafter |
+| [feats#feats-from-nerve-pinch-to-starship-battle-run/1](/compendium/guide-feats.html#feats-from-nerve-pinch-to-starship-battle-run) | Future p. 14. Check Tracer eligibility and replace damage with paralysis. Confirm anatomy, interruption and target save at the table. | pinch feat-minima imported-gates |
+| [feats#feats-from-nerve-pinch-to-starship-battle-run/2](/compendium/guide-feats.html#feats-from-nerve-pinch-to-starship-battle-run) | Future p. 14. Track primary and broken oaths, aid for eligible allies and attacks. Players confirm enemy allegiance. | oath |
+| [feats#ultra-immune-system/1](/compendium/guide-feats.html#ultra-immune-system) | Future p. 16. Check Constitution 13, apply the hazard bonus and record drain as temporary damage. Players adjust recovery over time. | feat-minima |
+| [feats#ultra-immune-system/2](/compendium/guide-feats.html#ultra-immune-system) | Future p. 16. Check Constitution 13, apply the hazard bonus and record drain as temporary damage. Players adjust recovery over time. | ultra-save ultra-drain |
+| [feats#adjudication-notes/1](/compendium/guide-feats.html#adjudication-notes) | Future p. 13 and FUTURE-02. Check Craft and science ranks. Use the workshop for project time and costs with GM-supplied project details. | FUTURE-02 |
+| [feats#expert-scrounger/1](/compendium/guide-feats.html#expert-scrounger) | Apocalypse p. 59. Activate Expert Scrounger for a Search check when scavenging. | salvage |
+| [feats#fight-with-anything/1](/compendium/guide-feats.html#fight-with-anything) | Apocalypse p. 59. Remove the improvised attack penalty with Fight with Anything. | improvised feat-minima |
+| [feats#mounted-combat/1](/compendium/guide-feats.html#mounted-combat) | Apocalypse p. 59. Check Ride for Lawbringer selection. Enter the attack total and resolve the once-per-round reaction. | mounted skill-gates |
+| [feats#mutation-damage-boost/1](/compendium/guide-feats.html#mutation-damage-boost) | Apocalypse p. 59. Spend before attacking, including misses. Track each mutation independently. Resolve unlisted attacks at the table. | APOCALYPSE-13 |
+| [feats#mutation-immunity/1](/compendium/guide-feats.html#mutation-immunity) | Apocalypse p. 59. Block later purchases and Re-Evolution replacements with Mutation Immunity. | immunity mutation-gates |
+| [feats#rad-soaker/1](/compendium/guide-feats.html#rad-soaker) | Apocalypse p. 59. Check Great Fortitude and show the exposure reduction by the radiation save. Determine intensity at the table. | exposure soaker imported-gates |
+| [feats#shrewd-bargainer/1](/compendium/guide-feats.html#shrewd-bargainer) | Apocalypse p. 60. Apply Shrewd Bargainer to a chosen Diplomacy check when bartering. | salvage skill-gates |
+| [feats#thrifty-mechanic/1](/compendium/guide-feats.html#thrifty-mechanic) | Apocalypse p. 60. Check Repair ranks and calculate reduced parts costs from the supplied project requirement. | thrifty-mechanic skill-gates |
+| [feats#historical-feat-availability-and-surgery/1](/compendium/guide-feats.html#historical-feat-availability-and-surgery) | Past pp. 17–20 and CORE-62. Apply both missing Surgery penalties. Historical technology restrictions depend on the selected era. | surgery |
+| [feats#sidekick/1](/compendium/guide-feats.html#sidekick) | Past pp. 20, 36. Check the leader score, follower level cap and replacement timing. The GM runs the follower. | explorer-sidekick |
+| [weapons#gauss-rifle/1](/compendium/guide-weapons.html#gauss-rifle) | Confirm a hit and enter the target save. Apply double robot damage independently of shutdown (Future Tech pp. 19–20, FUTURE-28). | prototype-resolution prototype-weapons |
+| [weapons#plasma-grenade/1](/compendium/guide-weapons.html#plasma-grenade) | Confirm the landing and target saves. Use a shared five-foot burst roll and spend the grenade (Future Tech pp. 20–21, FUTURE-27). | prototype-resolution prototype-spend prototype-weapons |
+
 ## Named regression scenarios
 
 The 490a cases address the audit of commit `490a0a5`. Each row identifies the path exercised and its source. The [scenario definitions](../scripts/rules-scenarios.js) specify which test titles must pass. The [test inventory](regression-cases.json) also protects each individual test and parameter case across the suite.
 
 | Case | Subject and path | Source | Implementation | Regression |
 |---|---|---|---|---|
+| fire-modes | Fire modes · Resolve firing options and area attacks | Core 149 · CORE-65 | [firearms.js](../packages/rules/firearms.js) | [fire-modes.test.jsx](../apps/web/src/fire-modes.test.jsx) |
+| firearm-range | Quick Attacks · Range, adjacency and firing modes | Core 96–98,149 | [attack-options.js](../packages/rules/attack-options.js) | [firearm-profiles.test.jsx](../apps/web/src/firearm-profiles.test.jsx) |
+| class-eligibility | Entry checks · Prerequisite coverage across 46 advanced and prestige classes | Core 40–42 and campaign classes | [class-entry.js](../packages/compendium/class-entry.js) | [class-entry.test.js](../apps/web/src/class-entry.test.js) |
+| class-awards | Action points · Compare level 3 and 4 awards and class exceptions | Core 20–35 and campaign classes | [advancement.js](../packages/rules/advancement.js) | [review-classes.test.js](../apps/web/src/review-classes.test.js) |
+| explorer-entry | Expedition Explorer · Entry, class skills and bonus feat lists | Past 35–36 | [class-entry.js](../packages/rules/class-entry.js) | [review-classes.test.js](../apps/web/src/review-classes.test.js) |
+| explorer-grants | Track and Endurance · Grant the features and language option at their class levels | Past 35–36 | [advanced-features.js](../packages/rules/advanced-features.js) | [advanced-features.test.js](../apps/web/src/advanced-features.test.js) |
+| explorer-dodge | Uncanny Dodge · Upgrade and Defense exceptions | Past 35–36 | [defense.js](../packages/rules/defense.js) | [review-classes.test.js](../apps/web/src/review-classes.test.js) |
+| explorer-mastery | Skill Mastery · Select distinct class skills and grant Sidekick | Past 35–36 | [advanced-features.js](../packages/rules/advanced-features.js) | [review-classes.test.js](../apps/web/src/review-classes.test.js) |
+| explorer-sweep | Sweep · Distinguish Expedition and Ruins Explorer activations | Past 35–36 · PAST-01 | [supplement-activations.js](../packages/rules/supplement-activations.js) | [supplement-activations.test.js](../apps/web/src/supplement-activations.test.js) |
+| explorer-stress | Skill Mastery · Take 10 under stress after reload | Past 36 | [class-effects.js](../packages/rules/class-effects.js) | [explorer-workflows.test.jsx](../apps/web/src/explorer-workflows.test.jsx) |
+| explorer-language | Explorer grants · Track, Sweep +4 Spot and bonus language eligibility | Past 35–36 | [languages.js](../packages/rules/languages.js) | [explorer-workflows.test.jsx](../apps/web/src/explorer-workflows.test.jsx) |
+| explorer-endurance | Endurance · Apply to listed checks and exclude shared protection | Core 83 | [weather.js](../packages/rules/weather.js) | [explorer-workflows.test.jsx](../apps/web/src/explorer-workflows.test.jsx) |
+| explorer-sidekick | Sidekick · Leader score, level cap and replacement timing across reload | Past 19–20,35–36 · PAST-02 | [sidekick.js](../packages/rules/sidekick.js) | [explorer-workflows.test.jsx](../apps/web/src/explorer-workflows.test.jsx) |
+| trait-selections | Starting traits · Distinct traits per species | Fallout 15–16 | [character-creation.js](../apps/web/src/character-creation.js) | [starting-traits.test.js](../apps/web/src/starting-traits.test.js) |
+| armor-proficiency | Armor proficiency · Equipped Defense and skill penalties by proficiency | Core 80–81 · CORE-10 | [equipment.js](../apps/web/src/equipment.js) | [gear-resolution.test.jsx](../apps/web/src/gear-resolution.test.jsx) |
+| armor-sequence | Armor training · Reject skipped prerequisites at creation | Core 80–81 | [starting-feats.js](../packages/rules/starting-feats.js) | [gear-resolution.test.jsx](../apps/web/src/gear-resolution.test.jsx) |
+| powered-bonus | Soldier powered training · Light and medium prerequisites on a level award | Future 12 · FUTURE-95 | [level-awards.js](../packages/rules/level-awards.js) | [gear-resolution.test.jsx](../apps/web/src/gear-resolution.test.jsx) |
+| action-boost | Action Boost · Separate the feat from the Daredevil feature | Core 174 • Future 12 | [special-rolls.js](../packages/rules/special-rolls.js) | [special-rolls.test.js](../apps/web/src/special-rolls.test.js) |
+| craft-cybernetics | Craft Cybernetics · Availability, component cost, dual checks and retry | Future 13 | [workshop.js](../packages/rules/workshop.js) | [workshop.test.jsx](../apps/web/src/workshop.test.jsx) |
+| mastercrafter | Mastercrafter · XP floor and prepayment, retry and Engineer reserve | Future 13,21–22 · FUTURE-97 | [workshop.js](../packages/rules/workshop.js) | [workshop.test.jsx](../apps/web/src/workshop.test.jsx) |
+| thrifty-mechanic | Thrifty Mechanic · Parts cost, one-part floor and retry | Apocalypse 30,60 | [workshop.js](../packages/rules/workshop.js) | [workshop.test.jsx](../apps/web/src/workshop.test.jsx) |
+| cyber-surgery | Cybernetic surgery · Procedure, fatigue and attachment capacity | Future 13 · FUTURE-96 | [cyber-surgery.js](../packages/rules/cyber-surgery.js) | [cyber-surgery.test.jsx](../apps/web/src/cyber-surgery.test.jsx) |
+| cyber-eligibility | Technosavant · Prerequisites and repeat selection | Future 13 | [feat-preview.js](../packages/rules/feat-preview.js) | [feat-preview.test.js](../apps/web/src/feat-preview.test.js) |
+| jack | Jack of All Trades · Untrained checks, rank restrictions and origin bans | Future 13 | [skills.js](../packages/compendium/skills.js) | [passive-skills.test.jsx](../apps/web/src/passive-skills.test.jsx) |
+| feat-minima | Imported prerequisites · Constitution 13 and base attack +4 boundaries | Future 14,16 • Apocalypse 59 | [feat-preview.js](../packages/rules/feat-preview.js) | [review-feats.test.js](../apps/web/src/review-feats.test.js) |
+| imported-gates | Required feats · Check Combat Martial Arts and Great Fortitude | Future 14 • Apocalypse 59 | [feat-preview.js](../packages/rules/feat-preview.js) | [review-feats.test.js](../apps/web/src/review-feats.test.js) |
+| skill-gates | Required training · Ride, Repair and Diplomacy rank boundaries | Apocalypse 59–60 | [feat-preview.js](../packages/rules/feat-preview.js) | [review-feats.test.js](../apps/web/src/review-feats.test.js) |
+| mutation-gates | Mutation eligibility · Differentiate missing, known and conflicting mutations | Apocalypse 59 | [starting-feats.js](../packages/rules/starting-feats.js) | [feat-preview.test.js](../apps/web/src/feat-preview.test.js) |
+| pinch | Nerve Pinch · Replace unarmed damage with paralysis after a failed target save | Future 14 | [feat-actions.js](../packages/rules/feat-actions.js) | [feat-actions.test.jsx](../apps/web/src/feat-actions.test.jsx) |
+| oath | Oathbound · Primary pledge, aid, attacks, permanent loss and reselection | Future 14 • Core 29 | [allegiances.js](../packages/rules/allegiances.js) | [feat-actions.test.jsx](../apps/web/src/feat-actions.test.jsx) |
+| ultra-save | Ultra Immune System · Hazard-specific Fortitude bonus | Future 16,210 | [character-totals.js](../packages/rules/character-totals.js) | [situational-abilities.test.jsx](../apps/web/src/pages/situational-abilities.test.jsx) |
+| ultra-drain | Ultra Immune System · Convert drain to recoverable damage and save | Future 16 | [feat-actions.js](../packages/rules/feat-actions.js) | [feat-actions.test.jsx](../apps/web/src/feat-actions.test.jsx) |
+| improvised | Fight with Anything · Remove the improvised penalty | Apocalypse 59 | [attack-options.js](../packages/rules/attack-options.js) | [review-feats.test.js](../apps/web/src/review-feats.test.js) |
+| mounted | Mounted Combat · Ride must beat the attack, including tie and reload checks | Apocalypse 59 | [activations.js](../packages/rules/activations.js) | [feat-actions.test.jsx](../apps/web/src/feat-actions.test.jsx) |
+| exposure | Rad Soaker · Reduce exposure once and respect the greater protection | Apocalypse 59 • Future 81–82 | [feat-actions.js](../packages/rules/feat-actions.js) | [feat-actions.test.jsx](../apps/web/src/feat-actions.test.jsx) |
+| armor-supply | Supply and helmets · Suit availability and per-suit equipment across reload | Fallout 73–75 | [inventory-profiles.js](../packages/compendium/inventory-profiles.js) | [gear-resolution.test.jsx](../apps/web/src/gear-resolution.test.jsx) |
+| prototype-resolution | Prototype weapons · Plasma burst and Gauss damage versus shutdown across reload | Future Tech 19–21 · FUTURE-27 FUTURE-28 | [prototype-gear.js](../packages/rules/prototype-gear.js) | [gear-resolution.test.jsx](../apps/web/src/gear-resolution.test.jsx) |
+| prototype-spend | Prototype expenditure · Stored gear, disabled action and attack blocks | Future Tech 20–21 · FUTURE-27 | [inventory-actions.js](../apps/web/src/inventory-actions.js) | [gear-resolution.test.jsx](../apps/web/src/gear-resolution.test.jsx) |
 | manual-aging | Manual aging · Changing age leaves base scores intact | Core 36 · FUTURE-88 | [character-creation.jsx](../apps/web/src/pages/character-creation.jsx) | [review-core.test.jsx](../apps/web/src/review-core.test.jsx) |
 | academic | Academic · Minimum age, skill overlap and Wealth | Core 33 | [occupation-options.js](../packages/rules/occupation-options.js) | [review-core.test.jsx](../apps/web/src/review-core.test.jsx) |
 | CORE-64 | Occupation languages · Free named capabilities, paid ranks and Linguist | Core 27,33–34,71,74 · CORE-64 CORE-05 | [languages.js](../packages/rules/languages.js) | [occupation-languages.test.jsx](../apps/web/src/occupation-languages.test.jsx) |
@@ -186,6 +289,7 @@ Each entry corresponds to the same ID in the campaign decisions. The local repor
 | CORE-62 | partial | Combine missing kit and missing feat penalties for Surgery | [medical-activation.js](../packages/rules/medical-activation.js) | [medical-activation.test.js](../apps/web/src/medical-activation.test.js) |
 | CORE-63 | partial | Continue stabilization while conscious and preserve the unconscious option | [injury-recovery.js](../packages/rules/injury-recovery.js) | [injury-recovery.test.jsx](../apps/web/src/injury-recovery.test.jsx) |
 | CORE-64 | partial | Separate free occupation languages from purchased training and Linguist prerequisites | [languages.js](../packages/rules/languages.js) | [occupation-languages.test.jsx](../apps/web/src/occupation-languages.test.jsx) |
+| CORE-65 | partial | Deduct loaded ammunition once, preserve unknown loads and block shortages | [firearms.js](../packages/rules/firearms.js) | [fire-modes.test.jsx](../apps/web/src/fire-modes.test.jsx) |
 | FALLOUT-01 | partial | Resolve individual reuse intervals and withdrawal events in Gear and Overview | [chem-effects.js](../packages/rules/chem-effects.js) | [character-sheet-consumables.test.jsx](../apps/web/src/pages/character-sheet-consumables.test.jsx) |
 | FALLOUT-02 | partial | Exercise both Mentats profiles through dose expiry and check both addiction cutoffs | [inventory-profiles.js](../packages/compendium/inventory-profiles.js) | [character-sheet-consumables.test.jsx](../apps/web/src/pages/character-sheet-consumables.test.jsx) |
 | FALLOUT-03 | manual | Place Bruisers last and order ties at the table |  |  |
@@ -337,6 +441,8 @@ Each entry corresponds to the same ID in the campaign decisions. The local repor
 | FUTURE-93 | partial | Count Ruins Explorer Evasion toward talent prerequisites | [talent-preview.js](../packages/rules/talent-preview.js) | [talent-preview.test.js](../apps/web/src/talent-preview.test.js) |
 | FUTURE-94 | partial | Apply Resolve to the defensive level check | [resist-intimidation.js](../packages/rules/resist-intimidation.js) | [resist-intimidation.test.jsx](../apps/web/src/views/resist-intimidation.test.jsx) |
 | FUTURE-95 | partial | Check both prerequisites for Soldier powered armor proficiency | [advanced-bonus-feats.js](../packages/compendium/advanced-bonus-feats.js) | [feat-preview.test.js](../apps/web/src/feat-preview.test.js) |
+| FUTURE-96 | partial | Resolve one cybernetic injury per operation | [cyber-surgery.js](../packages/rules/cyber-surgery.js) | [cyber-surgery.test.jsx](../apps/web/src/cyber-surgery.test.jsx) |
+| FUTURE-97 | partial | Pay Mastercrafter XP once per project | [workshop.js](../packages/rules/workshop.js) | [workshop.test.jsx](../apps/web/src/workshop.test.jsx) |
 | APOCALYPSE-01 | GM | Determine total cover and remaining radiation exposure |  |  |
 | APOCALYPSE-02 | partial | Grant Lawbringer goods at entry and after allegiance review | [advanced-features.js](../packages/rules/advanced-features.js) | [advanced-features.test.js](../apps/web/src/advanced-features.test.js) |
 | APOCALYPSE-03 | partial | Grant Development and MP at Evolutionary level ten | [advanced-features.js](../packages/rules/advanced-features.js) | [advanced-features.test.js](../apps/web/src/advanced-features.test.js) |

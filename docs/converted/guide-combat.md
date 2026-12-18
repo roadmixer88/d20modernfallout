@@ -96,7 +96,7 @@ Source: *d20 Modern Core Rulebook*, PDF pp. 145–147, Tables 5-6 and 5-7. *Fall
 
 ## Burst Fire, autofire and suppression
 
-Check the weapon’s available modes and loaded ammunition. Deduct the listed cost once. A spare reload does not count as loaded ammunition.
+Check the weapon’s available modes and loaded ammunition. In 2277, a tracked weapon needs enough rounds for the selected mode. Deduct them when firing, even on a miss. Confirmation and damage cost no further ammunition. Track unknown loads manually (CORE-65). A spare reload does not count as loaded ammunition.
 
 | Mode | Target and cost | Resolution |
 | --- | --- | --- |

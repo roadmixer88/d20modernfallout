@@ -1,5 +1,6 @@
 import { checkModifier, diceFormula } from './dice.js'
 import { featCount } from './passives.js'
+import { firePlan } from './firearms.js'
 import { classRollEffects } from './class-effects.js'
 import { getAbilityCheck } from './ability-check.js'
 import { combatStrengthCheck } from './passive-combat.js'
@@ -78,9 +79,14 @@ export function namedOptions(hero, armor, item, type, dice, choices = {}, reach 
   if (firearm && rates.includes('S') && has('Double Tap')) modes.push('Double Tap')
   if (firearm && rates.includes('A') && has('Burst Fire')) modes.push('Burst Fire')
   if (ranged && formula?.count > 1 && has('Skip Shot')) modes.push('Skip Shot')
+  const gun = ranged && (item.kind === 'firearm' || isLongarm(item) || item.weaponGroup === 'handgun' ||
+    (!item.kind && firearm))
+  const shot = gun || (ranged && (item.magazineCapacity || item.capacity || rates.includes('A') || rates.includes('S')))
+    ? firePlan(item, rates, has, choices, modes) : undefined
   const mode = modes.includes(choices.mode) && choices.item === item.id ? choices.mode : ''
   const bonusDice = mode === 'Double Tap' ? 1 : mode === 'Burst Fire' ? 2 : 0
-  if (mode) attack.push([mode, mode === 'Burst Fire' && !braced ? -4 : -2])
+  if (bonusDice || mode === 'Skip Shot') attack.push([mode, mode === 'Burst Fire' && !braced ? -4 : -2])
+  if (shot?.area && !has('Advanced Firearms Proficiency')) attack.push(['Autofire without advanced proficiency', -4])
   if (mode === 'Skip Shot') dice = dice.replace(/^\d+/, String(formula.count - 1))
   const extraDice = bonusDice && formula ? bonusDice + 'd' + formula.sides : undefined
   const distance = choices.distance === '' ? NaN : Number(choices.distance)
@@ -104,7 +110,7 @@ export function namedOptions(hero, armor, item, type, dice, choices = {}, reach 
       }
     }
   }
-  if (ranged && choices.intoMelee) attack.push(has('Precise Shot') ? ['Precise Shot', 0] : ['Target in melee', -4])
+  if (ranged && choices.intoMelee && !shot?.area) attack.push(has('Precise Shot') ? ['Precise Shot', 0] : ['Target in melee', -4])
   const substitutions = []
   if (!hero.conditions?.some(row => row.sourceId === 'core.exploit-weakness')) {
     const base = melee ? combatStrengthCheck(hero, armor, true).modifier : getAbilityCheck(hero, 'DEX', armor).modifier
@@ -124,8 +130,6 @@ export function namedOptions(hero, armor, item, type, dice, choices = {}, reach 
     ['Nonlethal Force', 0] : ['Nonlethal attack', -4])
   // Fallout PDF p. 15. Fast Shot bars a firearm shot at a held item,
   // even without Sunder. A carried item need not be in the target's hands.
-  const gun = ranged && (item.kind === 'firearm' || isLongarm(item) || item.weaponGroup === 'handgun' ||
-    (!item.kind && firearm))
   const fastShot = gun && !!feature(hero, 'Fast Shot')
   const heldBlocked = fastShot && choices.object === 'held'
   // Core p. 140 and Fallout p. 15. Keep the extra shot separate from the
@@ -135,7 +139,7 @@ export function namedOptions(hero, armor, item, type, dice, choices = {}, reach 
     !(distance >= 0 && distance <= reach) ? 'Set distance within melee reach (' + reach + ' ft).' : undefined
   const sunder = !heldBlocked && has('Sunder') && ['held', 'carried', 'object'].includes(choices.object)
   if (sunder && choices.object !== 'object') attack.push(['Sunder', 4])
-  return { attack, damage, dice, substitutions, automatic, threat, heavy, finesse, focused, modes, mode, extraDice,
+  return { attack, damage, dice, substitutions, automatic, threat, heavy, finesse, focused, modes, mode, extraDice, shot,
     beyond, increment, sunder, heldBlocked, fastShot, fastShotBlock, melee, ranged, increased: melee && levels(hero, 'Glowing One') >= 5 }
 }
 

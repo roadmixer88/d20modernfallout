@@ -6,6 +6,8 @@ import { fetchRulesCatalog } from '../rules-catalog.js'
 import { progressionCatalog } from '../../../../packages/compendium/advancement.js'
 import { progressionState, recordExperience } from '../../../../packages/rules/advancement.js'
 import { LevelPreview } from './level-preview.jsx'
+import { Sidekick } from './sidekick.jsx'
+import { sidekickGrant } from '../../../../packages/rules/sidekick.js'
 import './progression.css'
 
 function entries(rows = []) {
@@ -67,6 +69,7 @@ export function Progression({ character, rulesCatalog, loadRules = fetchRulesCat
   const rules = useSharedCatalog(rulesCatalog, loadRules, includeAdvanced)
   const catalog = useMemo(() => progressionCatalog(character, rules.items), [character, rules.items])
   const state = progressionState(character, catalog)
+  const grant = sidekickGrant(character)
   const { effective, remaining, threshold, benefits } = state
   const fx = Object.groupBy(character.fx ?? [], fxGroup)
   function requestAdvanced(event) {
@@ -98,6 +101,7 @@ export function Progression({ character, rulesCatalog, loadRules = fetchRulesCat
         {onSaveProgression && <Experience key={character.level} character={character} catalog={catalog} save={save} />}
       </div>}
       {notice && <p role="status" className="level-change">{notice}</p>}
+      {grant && <Sidekick key={character.id} character={character} grant={grant} save={onSaveProgression && save} />}
       {character.mutationPoints != null && <p>Banked mutation points · {character.mutationPoints}</p>}
       <LevelPreview key={(character.id ?? 'sample') + character.level} character={character} catalog={catalog}
         state={state} advanced={advanced} onRoll={onRoll} save={onSaveProgression && save} />

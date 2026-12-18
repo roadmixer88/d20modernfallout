@@ -277,6 +277,11 @@ function loadSample(storage, versions) {
     }
     inventory = saved?.inventory
     if (Number.isSafeInteger(saved?.initiativeCount)) character.initiativeCount = saved.initiativeCount
+    if (saved?.workshop) {
+      character.workshop = saved.workshop
+      if (progress?.saves) character.saves = progress.saves
+    }
+    if (Number.isSafeInteger(saved?.cyberneticAttachments)) character.cyberneticAttachments = saved.cyberneticAttachments
     if (saved?.abilityUses) character.abilityUses = saved.abilityUses
     if (Array.isArray(saved?.conditions)) character.conditions = saved.conditions
     if (saved?.equipped && typeof saved.equipped === 'object') character.equipped = saved.equipped
@@ -337,6 +342,8 @@ export function saveCharacter(storage, character, others = [], blocked = {}, ver
       inventory: character.inventory,
       equipped: character.equipped,
       conditions: character.conditions,
+      workshop: character.workshop,
+      cyberneticAttachments: character.cyberneticAttachments,
       abilityUses: character.abilityUses,
       initiativeCount: character.initiativeCount,
       skillModifiers: character.skillModifiers,

@@ -4,7 +4,10 @@ import { SkillModifiers } from './skill-modifiers.jsx'
 import { VehicleSpeed } from './vehicle-speed.jsx'
 import { AbilityChecks, SkillRow, skillRows } from './skill-rows.jsx'
 
-export function Skills({ situationalAbilities, character, combatChoices, onCombatChange, favoriteSkills = [], onToggleFavorite, query = '', filter = 'all', onSearch, onFilter, onSaveSkillModifiers, onRoll, skillsLocation, activeArmor }) {
+import { CyberSurgery } from './cyber-surgery.jsx'
+import { Workshop } from './workshop.jsx'
+
+export function Skills({ recordRoll, onSaveWork, situationalAbilities, character, combatChoices, onCombatChange, favoriteSkills = [], onToggleFavorite, query = '', filter = 'all', onSearch, onFilter, onSaveSkillModifiers, onRoll, skillsLocation, activeArmor }) {
   const heading = useRef(null)
   const searchInput = useRef(null)
   useLayoutEffect(() => {
@@ -54,6 +57,10 @@ export function Skills({ situationalAbilities, character, combatChoices, onComba
           {filter === 'favorites' && !search ? 'No favorite skills yet. Star a skill in All skills to add it here.' : 'No skills match.'}
         </p>}
       </div>
+      {onSaveWork && <React.Fragment key={character.id}>
+        <Workshop {...{ character, onSaveWork, activeArmor }} onRoll={recordRoll} />
+        <CyberSurgery {...{ character, onSaveWork, onRoll, activeArmor }} />
+      </React.Fragment>}
       <AbilityChecks abilityChecks={abilityChecks} character={character} activeArmor={activeArmor} onRoll={onRoll} />
       <span className="sr-only" role="status">
         {matches.length} skill{matches.length === 1 ? '' : 's'} found.

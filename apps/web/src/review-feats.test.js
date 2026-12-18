@@ -81,13 +81,24 @@ test('Mutation Damage Boost spends on a miss, adds one die on a hit and tracks e
     expect(boost('Fangs').disabled).toBe(false)
   } finally { random.mockRestore() }
 })
-function preview(className, name, changes) {
+function preview(className, name, changes, attack = 5) {
   const hero = catalog.classes.find(row => row.name === className)
-  const option = { hero, row: { feature: 'Bonus feat' }, projected: { attack: 5 } }
+  const option = { hero, row: { feature: 'Bonus feat' }, projected: { attack } }
   const state = { held: [], next: { level: 12, featNumbers: [], classSkillMaxRanks: 15 } }
   const actor = { ...sampleCharacter, species: 'Human', feats: [], ...changes }
   return previewFeats(actor, state, option).bonus.find(row => row.name === name).status
 }
+
+test('Imported feat thresholds at CON 13 and BAB +4 (Future pp. 14, 16 and Apocalypse p. 59)', () => {
+  const constitution = score => preview('Dreadnought', 'Ultra Immune System', { abilities: [{ key: 'CON', score }] })
+  expect(constitution(12)).toBe('blocked')
+  expect(constitution(13)).toBe('available')
+  for (const [hero, feat] of [['Salvager', 'Fight with Anything'], ['Tracer', 'Nerve Pinch']]) {
+    const character = { feats: [{ name: 'Combat Martial Arts' }] }
+    expect(preview(hero, feat, character, 3)).toBe('blocked')
+    expect(preview(hero, feat, character, 4)).toBe('available')
+  }
+})
 
 test.each([
   [10,10,5,'available','available'], [9,10,5,'review','available'],

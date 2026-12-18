@@ -16,7 +16,8 @@ import { resistIntimidation } from '../../../../packages/rules/resist-intimidati
 import { maximumHitPoints, saveAbilities, saveTargets, savingThrow } from '../../../../packages/rules/character-totals.js'
 import { abilityRollRows, conditionActive, conditionRows, d20ConditionRows, withdrawalSuppressed } from '../../../../packages/rules/conditions.js'
 import { checkModifier } from '../../../../packages/rules/dice.js'
-import { featCount, passiveStatRows, withoutPassiveDuplicates } from '../../../../packages/rules/passives.js'
+import { featCount, hasMutation, passiveStatRows, withoutPassiveDuplicates } from '../../../../packages/rules/passives.js'
+import { RadiationExposure, ConvertDrain } from './feat-actions.jsx'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
 import { startingTraits } from '../../../../packages/compendium/character-creation.js'
 import { carrying, loadSpeed } from '../../../../packages/rules/carrying.js'
@@ -33,15 +34,17 @@ function SavingThrow({ character, stat, onRoll, activeArmor }) {
   ] : name === 'Reflex' ? [['exterior', 'Falling from a vehicle']] : []
   contexts.push(['fear', 'Fear'])
   const soaker = name === 'Fortitude' && featCount(character, 'Rad Soaker') > 0
+  const showExposure = soaker || (name === 'Fortitude' && hasMutation(character, 'Radiation Resistance'))
   const hazards = onRoll ? contexts.flatMap(([against, label]) => {
     const save = savingThrow(character, name, { activeArmor, against })
-    if (save.modifier === modifier && save.rows.length === rows.length && !(soaker && against === 'radiation')) return []
+    if (save.modifier === modifier && save.rows.length === rows.length && !(showExposure && against === 'radiation')) return []
     return [<RollButton key={against} onRoll={onRoll} label={`${name} versus ${label.toLowerCase()}`}
       {...save} targets={saveTargets(name, against)}>
       {label} {signedModifier(save.modifier)}
     </RollButton>]
   }) : []
   if (onRoll && soaker) hazards.unshift(<small key="rad-soaker">Rad Soaker · Reduce radiation exposure by one degree before saving. Mild exposure has no effect. Does not stack with Radiation Resistance from Apocalypse.</small>)
+  if (onRoll && showExposure) hazards.unshift(<RadiationExposure key="degree" character={character} />)
   if (onRoll && name === 'Fortitude' && activeArmor?.avoidance) {
     const chance = activeArmor.avoidance
     hazards.unshift(<RollButton key="avoid" onRoll={onRoll} dice="1d100" targets={['roll.exposure']}
@@ -150,6 +153,8 @@ function Conditions({ character, equipment, onSave, onDismiss, onEvent }) {
       <h3 id="conditions-heading">Conditions</h3>
       {onSave && <CustomCondition targets={targets} onSave={draft => saveDraft(draft)} />}
     </div>
+    {onSave && (featCount(character, 'Ultra Immune System') > 0 || hasMutation(character, 'Ultra Immune System')) &&
+      <ConvertDrain character={character} onSave={saveDraft} />}
     {conditions.some(condition => condition.durationMinutes != null || condition.durationText) &&
       <p>Resolve each dose when its in-game duration ends. Doses appear in the order taken.</p>}
     {message && <p role="status">{message}</p>}

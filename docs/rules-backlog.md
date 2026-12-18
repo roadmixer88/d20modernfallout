@@ -20,10 +20,17 @@ The [matrix](rules-coverage.md#individual-passage-reviews) counts current passag
 
 Resolved under CORE-64 (Core pp. 33–34). Academic and Dilettante offer a new spoken language. Academic also offers literacy. Check that each uses one occupation choice and no skill points. When combining a free capability and paid training in the same language, only the paid rank counts toward Linguist (CORE-05).
 
+### Regression coverage for the 58 partial passages
+
+The [evidence table](rules-coverage.md#evidence-for-partially-automated-passages) connects each passage to named scenarios. A fresh verification run requires every linked scenario to pass. Use the **Scenario evidence** column to check the result. **Partial** describes how much the sheet handles, including where the player supplies facts about another character, equipment or campaign time.
+
 ### Remaining table procedures
 
-- **Combat.** Core pp. 148–149. Confirm helplessness and critical immunity before Knockout Blow. Resolve ordinary Aid Another against the chosen opponent and apply the bonus to the ally's next turn. Check thrown explosive scatter, area saves, suppression and ammunition separately from individual attacks.
-- **Equipment.** Advanced prototypes require approval. Target saves, gadget conditions, material restrictions and consumable use still need table resolution even where the catalog supplies damage or a DC.
+- **Combat.** Core pp. 148–149. Confirm helplessness and critical immunity before Knockout Blow. Resolve ordinary Aid Another against the chosen opponent and apply the bonus to the ally's next turn. Confirm scatter and individual area saves. Combat tracks known loads and suppression expenditure. Resolve the target’s Will save and movement at the table. Track unknown loads manually (CORE-65, Core pp. 80–82, 149–150 and Fallout pp. 46–47).
+- **Equipment.** Advanced prototypes require approval. Use Gear to resolve the Gauss rifle or plasma grenade once. Supply the ranged touch result or landing and the target saves, then apply the displayed damage or shutdown to the targets (Future Tech pp. 19–21). Confirm access, suit fit and helmet pairing.
+- **Workshop.** In Skills, confirm access, elapsed time and matching parts on hand. Deduct spent parts and apply completed improvements to the chosen item. Verify that Mastercrafter retries retain paid XP and Craft Cybernetics retries retain components (Future p. 13, FUTURE-97).
+- **Cybernetics.** Record each patient’s counted attachments, fatigue and injury. Apply excess negative levels and electrical vulnerability on the patient. Use one injury per operation (Future pp. 13, 193–194, FUTURE-96).
+- **Expedition Explorer.** Confirm recruitment circumstances and elapsed replacement time in Progression. Manage the follower’s own sheet separately (Past pp. 19–20, 35–36).
 - **Character and campaign.** Core pp. 36, 38–39. Players track aging manually. The GM evaluates recognition, local circumstances and faction access. Apply recognition modifiers only against the relevant observer.
 - **Feats.** Determine radiation intensity before using a hazard save. Apply Rad Soaker once. Confirm situational prerequisites such as allegiance, salvage targets and scavenging. When a mutation has no dedicated attack, track its boost use and resolve the attack at the table.
 
@@ -64,4 +71,4 @@ The sheet relies on the player or GM to identify strenuous actions, resolve pois
 | FALLOUT-21 · Fallout pp. 62–63, 70 | The SIG Sauer 14mm profile in `packages/compendium/setting-profiles.js` reads 2d8−1. Check the equipped roll separately from manual Super Mutant longarm adaptation at 75% of price, one week, DC 20. |
 | FALLOUT-30 · Fallout p. 37 | Master Tech rows list Creation at levels 8 and 10. `packages/compendium/setting-options.js` describes the manual limits. Check no grant at 7, ceilings of 2,000 and 5,000 respectively, or 2,500 and 6,250 with a relevant kit. |
 | APOCALYPSE-04 · Apocalypse p. 62, Core p. 179 | `campaign-progression.test.js` checks all Salvager projections. Keep displayed Defense 1/1/2/2/3/3/4/4/5/5 and Reputation 0/0/1/1/1/2/2/2/3/3 aligned with the corrected rows. |
-| PAST-02 · Past p. 35 | The same projections check Expedition Explorer 10 Defense +7 and Reputation +5. Verify Sidekick survives advancement and reload separately. |
+| PAST-02 · Past p. 35 | The same projections check Expedition Explorer 10 Defense +7 and Reputation +5. The Explorer workflow suite checks Sidekick recruitment, persistence and replacement. |

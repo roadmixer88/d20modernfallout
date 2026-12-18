@@ -5,11 +5,11 @@ const longarms = equipment.records.find(record => record.id === 'fallout.table.a
 const armorTables = [['5-17', 'light'], ['5-18', 'medium'], ['5-19', 'powered']]
 // Campaign access groups, Fallout campaign ruleset, Armor and protective equipment.
 function armorAccess(name) {
-  if (/^(Leather|Metal)/.test(name)) return [4, 'Community workshops, local trade or salvage']
-  if (/^(Combat|Brotherhood)/.test(name)) return [5, 'Faction issue or military salvage']
+  if (/^(Leather|Metal)/.test(name)) return [4, 'Community workshops, local trade or salvage. Finished metal suits and higher-quality work are less common than basic leather.']
+  if (/^(Combat|Brotherhood)/.test(name)) return [5, 'Faction issue or military salvage. Specialist dealers may have standard Combat Armor. Combat Armor Mk II is scarce. Brotherhood Armor usually comes from Brotherhood issue or salvage.']
   if (name === 'Environmental Armor') return [5, 'Industrial, emergency-service or vault stock and salvage']
   if (/^(Environmental|Tesla)/.test(name)) return [6, 'Specialist factions, vaults or rare research and industrial salvage']
-  return [6, 'Faction issue, vault stock or rare military salvage']
+  return [6, 'Faction issue, vault stock or rare military salvage. The Brotherhood can field preserved suits. Manufacture requires suitable facilities. Hardened and Advanced suits are scarcer than standard Power Armor.']
 }
 
 const armor = armorTables.flatMap(([tableId, category]) => {

@@ -67,6 +67,7 @@ export const adjudications = {
   'CORE-62': ['partial', 'Combine missing kit and missing feat penalties for Surgery', 'packages/rules/medical-activation.js', 'apps/web/src/medical-activation.test.js'],
   'CORE-63': ['partial', 'Continue stabilization while conscious and preserve the unconscious option', 'packages/rules/injury-recovery.js', 'apps/web/src/injury-recovery.test.jsx'],
   'CORE-64': ['partial', 'Separate free occupation languages from purchased training and Linguist prerequisites', 'packages/rules/languages.js', 'apps/web/src/occupation-languages.test.jsx'],
+  'CORE-65': ['partial', 'Deduct loaded ammunition once, preserve unknown loads and block shortages', 'packages/rules/firearms.js', 'apps/web/src/fire-modes.test.jsx'],
   // FALLOUT
   'FALLOUT-01': ['partial', 'Resolve individual reuse intervals and withdrawal events in Gear and Overview', 'packages/rules/chem-effects.js', 'apps/web/src/pages/character-sheet-consumables.test.jsx'],
   'FALLOUT-02': ['partial', 'Exercise both Mentats profiles through dose expiry and check both addiction cutoffs', 'packages/compendium/inventory-profiles.js', 'apps/web/src/pages/character-sheet-consumables.test.jsx'],
@@ -220,6 +221,8 @@ export const adjudications = {
   'FUTURE-93': ['partial', 'Count Ruins Explorer Evasion toward talent prerequisites', 'packages/rules/talent-preview.js', 'apps/web/src/talent-preview.test.js'],
   'FUTURE-94': ['partial', 'Apply Resolve to the defensive level check', 'packages/rules/resist-intimidation.js', 'apps/web/src/views/resist-intimidation.test.jsx'],
   'FUTURE-95': ['partial', 'Check both prerequisites for Soldier powered armor proficiency', 'packages/compendium/advanced-bonus-feats.js', 'apps/web/src/feat-preview.test.js'],
+  'FUTURE-96': ['partial', 'Resolve one cybernetic injury per operation', 'packages/rules/cyber-surgery.js', 'apps/web/src/cyber-surgery.test.jsx'],
+  'FUTURE-97': ['partial', 'Pay Mastercrafter XP once per project', 'packages/rules/workshop.js', 'apps/web/src/workshop.test.jsx'],
   // APOCALYPSE
   'APOCALYPSE-01': ['GM', 'Determine total cover and remaining radiation exposure', '', ''],
   'APOCALYPSE-02': ['partial', 'Grant Lawbringer goods at entry and after allegiance review', 'packages/rules/advanced-features.js', 'apps/web/src/advanced-features.test.js'],

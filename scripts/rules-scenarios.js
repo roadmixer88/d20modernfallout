@@ -13,7 +13,50 @@ const rules = 'packages/rules/'
 const views = 'apps/web/src/views/'
 const fight = 'mutation-attacks.test.jsx'
 const hazards = 'pages/hazard-workflows.test.jsx'
+const explorer = 'explorer-workflows.test.jsx'
+const gear = 'gear-resolution.test.jsx'
+const classReview = 'review-classes.test.js'
+const featReview = 'review-feats.test.js'
+const featActions = 'feat-actions.test.jsx'
 export const scenarios = [
+  ['fire-modes','combat','Fire modes','Resolve firing options and area attacks','Core 149',rules+'firearms.js','fire-modes.test.jsx','Fire modes','CORE-65'],
+  ['firearm-range','combat','Quick Attacks','Range, adjacency and firing modes','Core 96–98,149',rules+'attack-options.js','firearm-profiles.test.jsx','Quick Attacks applies distance'],
+  ['class-eligibility','classes','Entry checks','Prerequisite coverage across 46 advanced and prestige classes','Core 40–42 and campaign classes','packages/compendium/class-entry.js','class-entry.test.js','all 46 published classes'],
+  ['class-awards','classes','Action points','Compare level 3 and 4 awards and class exceptions','Core 20–35 and campaign classes',rules+'advancement.js',classReview,'Class review uses total level for AP'],
+  ['explorer-entry','classes','Expedition Explorer','Entry, class skills and bonus feat lists','Past 35–36',rules+'class-entry.js',classReview,'Class review Expedition Explorer entry'],
+  ['explorer-grants','classes','Track and Endurance','Grant the features and language option at their class levels','Past 35–36',rules+'advanced-features.js','advanced-features.test.js','Explorers, Technosavant and Engineer'],
+  ['explorer-dodge','classes','Uncanny Dodge','Upgrade and Defense exceptions','Past 35–36',rules+'defense.js',classReview,'Class review Expedition Explorer grants and upgrades'],
+  ['explorer-mastery','classes','Skill Mastery','Select distinct class skills and grant Sidekick','Past 35–36',rules+'advanced-features.js',classReview,'Class review Expedition Explorer chooses'],
+  ['explorer-sweep','classes','Sweep','Distinguish Expedition and Ruins Explorer activations','Past 35–36',rules+'supplement-activations.js','supplement-activations.test.js','keep the two Explorers distinct','PAST-01'],
+  ['explorer-stress','classes','Skill Mastery','Take 10 under stress after reload','Past 36',rules+'class-effects.js',explorer,'Explorer workflow keeps Take 10'],
+  ['explorer-language','classes','Explorer grants','Track, Sweep +4 Spot and bonus language eligibility','Past 35–36',rules+'languages.js',explorer,'Explorer workflow adds speech'],
+  ['explorer-endurance','classes','Endurance','Apply to listed checks and exclude shared protection','Core 83',rules+'weather.js',explorer,'Explorer workflow Endurance'],
+  ['explorer-sidekick','classes','Sidekick','Leader score, level cap and replacement timing across reload','Past 19–20,35–36',rules+'sidekick.js',explorer,'Explorer workflow Sidekick','PAST-02'],
+  ['trait-selections','feats','Starting traits','Distinct traits per species','Fallout 15–16','apps/web/src/character-creation.js','starting-traits.test.js','allows zero, one or two distinct eligible starting traits'],
+  ['armor-proficiency','feats','Armor proficiency','Equipped Defense and skill penalties by proficiency','Core 80–81','apps/web/src/equipment.js',gear,'CORE-10 armor Defense','CORE-10'],
+  ['armor-sequence','feats','Armor training','Reject skipped prerequisites at creation','Core 80–81',rules+'starting-feats.js',gear,'creation rejects missing prerequisite'],
+  ['powered-bonus','feats','Soldier powered training','Light and medium prerequisites on a level award','Future 12',rules+'level-awards.js',gear,'FUTURE-95 Soldier powered armor award','FUTURE-95'],
+  ['action-boost','feats','Action Boost','Separate the feat from the Daredevil feature','Core 174 • Future 12',rules+'special-rolls.js','special-rolls.test.js','Daredevil Action Boost and the feat'],
+  ['craft-cybernetics','feats','Craft Cybernetics','Availability, component cost, dual checks and retry','Future 13',rules+'workshop.js','workshop.test.jsx','Craft Cybernetics ·'],
+  ['mastercrafter','feats','Mastercrafter','XP floor and prepayment, retry and Engineer reserve','Future 13,21–22',rules+'workshop.js','workshop.test.jsx','Mastercrafter ·','FUTURE-97'],
+  ['thrifty-mechanic','feats','Thrifty Mechanic','Parts cost, one-part floor and retry','Apocalypse 30,60',rules+'workshop.js','workshop.test.jsx','Thrifty Mechanic ·'],
+  ['cyber-surgery','feats','Cybernetic surgery','Procedure, fatigue and attachment capacity','Future 13',rules+'cyber-surgery.js','cyber-surgery.test.jsx','Cybernetic surgery','FUTURE-96'],
+  ['cyber-eligibility','feats','Technosavant','Prerequisites and repeat selection','Future 13',rules+'feat-preview.js','feat-preview.test.js','imported checks use level'],
+  ['jack','feats','Jack of All Trades','Untrained checks, rank restrictions and origin bans','Future 13','packages/compendium/skills.js','passive-skills.test.jsx','Jack of All Trades opens checks'],
+  ['feat-minima','feats','Imported prerequisites','Constitution 13 and base attack +4 boundaries','Future 14,16 • Apocalypse 59',rules+'feat-preview.js',featReview,'Imported feat thresholds'],
+  ['imported-gates','feats','Required feats','Check Combat Martial Arts and Great Fortitude','Future 14 • Apocalypse 59',rules+'feat-preview.js',featReview,'Imported bonus eligibility'],
+  ['skill-gates','feats','Required training','Ride, Repair and Diplomacy rank boundaries','Apocalypse 59–60',rules+'feat-preview.js',featReview,'ranks at the class bonus picker'],
+  ['mutation-gates','feats','Mutation eligibility','Differentiate missing, known and conflicting mutations','Apocalypse 59',rules+'starting-feats.js','feat-preview.test.js','missing records, explicit absence'],
+  ['pinch','feats','Nerve Pinch','Replace unarmed damage with paralysis after a failed target save','Future 14',rules+'feat-actions.js',featActions,'Nerve Pinch replaces damage'],
+  ['oath','feats','Oathbound','Primary pledge, aid, attacks, permanent loss and reselection','Future 14 • Core 29',rules+'allegiances.js',featActions,'Oathbound'],
+  ['ultra-save','feats','Ultra Immune System','Hazard-specific Fortitude bonus','Future 16,210',rules+'character-totals.js','pages/situational-abilities.test.jsx','immune changes affect only applicable'],
+  ['ultra-drain','feats','Ultra Immune System','Convert drain to recoverable damage and save','Future 16',rules+'feat-actions.js',featActions,'Ultra Immune System converts drain'],
+  ['improvised','feats','Fight with Anything','Remove the improvised penalty','Apocalypse 59',rules+'attack-options.js',featReview,'Fight with Anything removes'],
+  ['mounted','feats','Mounted Combat','Ride must beat the attack, including tie and reload checks','Apocalypse 59',rules+'activations.js',featActions,'Mounted Combat'],
+  ['exposure','feats','Rad Soaker','Reduce exposure once and respect the greater protection','Apocalypse 59 • Future 81–82',rules+'feat-actions.js',featActions,'Rad Soaker reduces source intensity'],
+  ['armor-supply','armor','Supply and helmets','Suit availability and per-suit equipment across reload','Fallout 73–75','packages/compendium/inventory-profiles.js',gear,'Armor supply bands'],
+  ['prototype-resolution','weapons','Prototype weapons','Plasma burst and Gauss damage versus shutdown across reload','Future Tech 19–21',rules+'prototype-gear.js',gear,'FUTURE-27 and FUTURE-28','FUTURE-27 FUTURE-28'],
+  ['prototype-spend','weapons','Prototype expenditure','Stored gear, disabled action and attack blocks','Future Tech 20–21','apps/web/src/inventory-actions.js',gear,'FUTURE-27 stored gear','FUTURE-27'],
   ['manual-aging','characters','Manual aging','Changing age leaves base scores intact','Core 36', 'apps/web/src/pages/character-creation.jsx','review-core.test.jsx','Manual aging guidance','FUTURE-88'],
   ['academic','characters','Academic','Minimum age, skill overlap and Wealth','Core 33',rules+'occupation-options.js','review-core.test.jsx','Academic checks age'],
   ['CORE-64','characters','Occupation languages','Free named capabilities, paid ranks and Linguist','Core 27,33–34,71,74',rules+'languages.js','occupation-languages.test.jsx','Occupation language','CORE-64 CORE-05'],
