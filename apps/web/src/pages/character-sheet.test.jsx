@@ -119,6 +119,10 @@ test('opens and focuses an equipped item from Gear and closes it with the summar
   click(item.querySelector('summary'))
   expect(item.open).toBe(false)
   expect(document.activeElement).toBe(item.querySelector('summary'))
+  click(tab(sheet, 'Gear'))
+  const returned = summary(sheet, 'Leather jacket')
+  expect(returned.parentElement.open).toBe(true)
+  expect(document.activeElement).toBe(returned)
 })
 
 test('restores saved HP, temporary scores and notes after remounting', () => {

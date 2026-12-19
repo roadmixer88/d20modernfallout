@@ -1,5 +1,4 @@
 import React, { useState } from 'react'
-import { Disclosure } from '../components/disclosure.jsx'
 import { CatalogBrowser, ReferenceText } from './catalog-browser.jsx'
 import { equipmentName } from '../../../../packages/compendium/custom-equipment.js'
 import { gaussId, plasmaId } from '../../../../packages/rules/prototype-gear.js'
@@ -89,7 +88,7 @@ export function EquipmentCatalog({ catalog, onAdd }) {
   const selected = items.find(item => item.id === selectedId)
 
   return (
-    <Disclosure label="Equipment catalog">
+    <section className="gear-catalog" aria-label="Equipment catalog">
       {catalog.status === 'loading' && <p role="status">Loading equipment catalog…</p>}
       {catalog.status === 'error' && (
         <>
@@ -127,7 +126,7 @@ export function EquipmentCatalog({ catalog, onAdd }) {
           )}
         </>
       ) : <p role="status">No equipment is published.</p>)}
-    </Disclosure>
+    </section>
   )
 }
 

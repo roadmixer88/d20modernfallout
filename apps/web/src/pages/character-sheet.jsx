@@ -55,8 +55,8 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
   useLayoutEffect(() => {
     if (!View || creating || !location.target || !sheet.current) return
     if (location.section === 'skills' && !['section', 'create-character'].includes(location.target)) return
-    const destination = sheet.current.querySelector(`[id="${location.target}"]`)
-      ?? sheet.current.querySelector('#section-heading')
+    const match = document.getElementById(location.target)
+    const destination = sheet.current.contains(match) ? match : sheet.current.querySelector('#section-heading')
     if (destination?.matches('details')) {
       destination.open = true
       destination.querySelector('summary').focus()
@@ -65,10 +65,13 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     }
   }, [location, creating, View])
 
-  function navigate(section, target = 'section-heading') {
+  function navigate(section, target = 'section-heading', gearReturnTarget) {
     historyReturnY.current = null
     if (fullHistory) setHistoryView('expanded')
-    setLocation({ section, target })
+    if (section === 'gear' && location.section === 'combat' && location.gearReturnTarget) {
+      target = location.gearReturnTarget
+    }
+    setLocation({ section, target, gearReturnTarget })
   }
 
   function searchFromPreview(value) {

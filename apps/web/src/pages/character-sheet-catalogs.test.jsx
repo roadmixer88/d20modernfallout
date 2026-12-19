@@ -176,7 +176,8 @@ test('Combat shows a linked gear request, retry and refreshed equipment', async 
 test('browses from Gear, adds separate rows and leaves equipment choices unchanged', async () => {
   const sheet = await open('gear', vi.fn().mockResolvedValue(response(equipment)))
   const before = [...sheet.querySelectorAll('[aria-label^="Unequip "]')].map(node => node.ariaLabel)
-  click(button(sheet, 'Browse equipment catalog'))
+  click(button(sheet, 'Add item'))
+  click(button(sheet, 'Browse full catalog'))
   expect(document.activeElement.textContent).toBe('Equipment catalog')
   const search = sheet.querySelector('input[type="search"]')
   const category = sheet.querySelector('.catalog select')

@@ -229,6 +229,55 @@ function InventoryEditor({ item, record, onEdit, onRemove }) {
   )
 }
 
+function AddItem({ catalog, loadCatalog, onAddInventory, onNavigate, onCustom, character, feedback, setFeedback }) {
+  const [open, setOpen] = useState(false)
+  const trigger = useRef(null)
+  function closePanel() {
+    setOpen(false)
+    trigger.current.focus()
+  }
+
+  return <>
+    <div className="gear-toolbar">
+      <h2 id="section-heading" tabIndex={-1}>Gear</h2>
+      <button type="button" className="gear-add-toggle" ref={trigger} aria-expanded={open}
+        aria-controls="gear-add-panel" onClick={open ? closePanel : () => setOpen(true)}>
+        {open ? 'Close' : 'Add item'}
+      </button>
+    </div>
+    <div className="gear-add" id="gear-add-panel" hidden={!open} onKeyDown={event => {
+      if (event.key === 'Escape' && !event.defaultPrevented) closePanel()
+    }}>
+      {loadCatalog && <EquipmentCatalog catalog={catalog} onAdd={onAddInventory} />}
+      <div className="gear-add-actions">
+        {onNavigate && <button type="button" onClick={() => onNavigate('catalog')}>Browse full catalog</button>}
+        {['weapon', 'armor'].map(kind => <button type="button" key={kind} aria-haspopup="dialog"
+          onClick={() => onCustom({ kind })}>Add custom {kind}</button>)}
+      </div>
+      <p className="status gear-equip-status" role="status">{feedback}</p>
+      <FreeFormItem onAdd={onAddInventory} />
+      <Disclosure label="Specialist weapons">
+        <ApocalypseGear onAdd={onAddInventory} />
+        <FutureGear onAdd={onAddInventory} />
+        <Pl7Firearms onAdd={onAddInventory} />
+        <FutureGrenades onAdd={onAddInventory} />
+        <GravityWeapons onAdd={onAddInventory} />
+        <BrainBuster onAdd={onAddInventory} />
+      </Disclosure>
+      <Disclosure label="Specialist armor">
+        <button type="button" onClick={() => {
+          const result = onAddInventory({ name: 'Improvised shield', weight: '7 lb', note: 'Apocalypse p. 27 · 3 TU' })
+          setFeedback(result.message || (result.ok ? 'Shield added. Open it under Inventory to hold it.' : 'Could not record shield.'))
+        }}>Record acquired improvised shield (7 lb · 3 TU)</button>
+        <PrototypeArmor character={character} onAdd={onAddInventory} />
+        <HistoricalArmor character={character} onAdd={onAddInventory} />
+        <ScratchArmor onAdd={onAddInventory} />
+      </Disclosure>
+      <button type="button" className="gear-add-close" onClick={closePanel}>Close and return to inventory</button>
+    </div>
+  </>
+}
+
 export function Gear({ character, recordRoll, onRoll, onSaveTrade, onNavigate, loadCatalog, onAddInventory, onEditInventory, onRemoveInventory, onLinkInventory,
   equipment, onToggleEquipment, consumables, onUseConsumable, onAddWithdrawal, onUsePrototype, onReloadWeapon }) {
   const localCatalog = useCatalog(equipment ? undefined : loadCatalog)
@@ -236,8 +285,9 @@ export function Gear({ character, recordRoll, onRoll, onSaveTrade, onNavigate, l
   const loadout = equipment ?? equipmentLoadout(character, catalog.items)
   const heading = useRef(null)
   const [removalStatus, setRemovalStatus] = useState('')
-  const [equipStatus, setEquipStatus] = useState('')
-  const [useStatus, setUseStatus] = useState('')
+  const [addStatus, setAddStatus] = useState('')
+  const [rowStatus, setRowStatus] = useState(null)
+  const [withdrawalStatus, setWithdrawalStatus] = useState('')
   const [editor, setEditor] = useState(null)
   const [linking, setLinking] = useState(null)
   const profiles = consumables ?? consumableProfiles(catalog.items)
@@ -264,13 +314,16 @@ export function Gear({ character, recordRoll, onRoll, onSaveTrade, onNavigate, l
 
   function saveCustom(customEquipment) {
     const result = editor.item ? onEditInventory(editor.item.id, { customEquipment }) : onAddInventory({ customEquipment })
-    if (result.ok) setEquipStatus(result.message || `${customEquipment.name} ${editor.item ? 'updated' : 'added'}.`)
+    if (result.ok) {
+      if (editor.item) setRowStatus({ id: editor.item.id, message: result.message || customEquipment.name + ' updated.' })
+      else setAddStatus(result.message || customEquipment.name + ' added.')
+    }
     return result
   }
 
   function confirmLink(catalogId) {
     const result = onLinkInventory(linking.id, catalogId)
-    if (result.ok) setEquipStatus(result.message || `${linking.name} linked to ${catalogItems.get(catalogId).name}.`)
+    if (result.ok) setRowStatus({ id: linking.id, message: result.message || `${linking.name} linked to ${catalogItems.get(catalogId).name}.` })
     return result
   }
 
@@ -278,9 +331,6 @@ export function Gear({ character, recordRoll, onRoll, onSaveTrade, onNavigate, l
     const { value } = weightSummary(items)
     return <div className="gear-heading">
       <h3 ref={kind === 'inventory' ? heading : null} tabIndex={-1}>{label}</h3>
-      {onAddInventory && ['armor', 'weapon'].includes(kind) &&
-        <button type="button" aria-label={`Add custom ${kind}`} title={`Add custom ${kind}`} aria-haspopup="dialog"
-          onClick={() => setEditor({ kind })}>+</button>}
       {items.length > 0 && <span>{value}</span>}
     </div>
   }
@@ -296,7 +346,7 @@ export function Gear({ character, recordRoll, onRoll, onSaveTrade, onNavigate, l
 
   function useItem(item, recoveryId, herbal) {
     const result = onUseConsumable(item.id, recoveryId, herbal)
-    setUseStatus(result.message || (result.ok ? `Used ${item.name}.` : 'Consumable could not be used.'))
+    setRowStatus({ id: item.id, message: result.message || (result.ok ? `Used ${item.name}.` : 'Consumable could not be used.') })
   }
 
   function inventoryRow(item, entry, kind, consumable) {
@@ -321,6 +371,7 @@ export function Gear({ character, recordRoll, onRoll, onSaveTrade, onNavigate, l
       item.pl7Weapon?.designation, item.pl7Supply?.designation,
       units, mass, incompleteLoad(item) && 'Ammo weight unknown']
       .filter(Boolean).join(' · ')
+    const setEquipStatus = message => setRowStatus({ id, message })
     const target = entry?.legacyId ?? item.equipment ?? `inventory-${id}`
     const action = entry?.equipped ? 'Unequip' : 'Equip'
     const equipAction = entry && onToggleEquipment && (
@@ -338,10 +389,10 @@ export function Gear({ character, recordRoll, onRoll, onSaveTrade, onNavigate, l
         Use
       </button>
     )
-    return (
-      <Disclosure key={id ?? name} id={id && `gear-row-${id}`} label={name} summary={summary} actions={equipAction || useAction}>
+    const row = (
+      <Disclosure id={id && `gear-row-${id}`} label={name} summary={summary} actions={equipAction || useAction}>
         {entry?.equipped && (
-          <button type="button" onClick={() => onNavigate('combat', `equipment-${target}`)}>
+          <button type="button" onClick={() => onNavigate('combat', `equipment-${target}`, `gear-row-${id}`)}>
             View equipped details
           </button>
         )}
@@ -438,21 +489,28 @@ export function Gear({ character, recordRoll, onRoll, onSaveTrade, onNavigate, l
         </label>}
       </Disclosure>
     )
+    return <React.Fragment key={id ?? name}>
+      {row}
+      {rowStatus && rowStatus.id === id && <p className="status gear-equip-status" role="status">{rowStatus.message}</p>}
+    </React.Fragment>
   }
 
   return (
     <section className="panel" aria-labelledby="section-heading">
-      <div className="gear-toolbar">
-        <h2 id="section-heading" tabIndex={-1}>Gear</h2>
-        {onNavigate && onAddInventory && <button type="button" onClick={() => onNavigate('catalog')}>Browse equipment catalog</button>}
-      </div>
+      {onAddInventory
+        ? <AddItem key={character.id} {...{ catalog, loadCatalog, onAddInventory, onNavigate, character }}
+          onCustom={setEditor} feedback={addStatus} setFeedback={setAddStatus} />
+        : <h2 id="section-heading" tabIndex={-1}>Gear</h2>}
       {dead && <p>Consumables are unavailable while dead. Ordinary healing cannot restore this character.</p>}
       {defending && <p>Only movement is allowed during Total Defense. Advance to the next round before equipping or using gear.</p>}
       <div className="gear-weight" aria-live="polite">
         <Total stat={character.carriedWeight} />
         {load.thresholds && <div>
           <strong>{unknown ? 'Minimum load · ' : 'Load · '}{load.label}</strong>
-          <p>Carrying Strength {load.strength} · Light up to {load.thresholds[0]} lb · Medium up to {load.thresholds[1]} lb · Maximum {load.thresholds[2]} lb</p>
+          <details className="gear-thresholds">
+            <summary><span>Load thresholds</span></summary>
+            <p>Carrying Strength {load.strength} · Light up to {load.thresholds[0]} lb · Medium up to {load.thresholds[1]} lb · Maximum {load.thresholds[2]} lb</p>
+          </details>
           {load.overloaded ? <p>Over capacity. Store or drop gear before attacking.
             {load.weight <= load.thresholds[2] * 2 && ' You may stagger 5 ft as a full-round action.'}</p>
             : load.level > 0 && <p>{load.penalty} on attacks and affected skills. Maximum Dexterity bonus to Defense +{load.dexCap}.
@@ -460,8 +518,6 @@ export function Gear({ character, recordRoll, onRoll, onSaveTrade, onNavigate, l
         </div>}
         {unknown > 0 && <p>{unknown} {unknown === 1 ? 'entry is' : 'entries are'} missing weight. Expand each marked item to enter its weight.</p>}
       </div>
-      <CarrierLoad key={'cargo-' + character.id} inventory={character.inventory} />
-      {onSaveTrade && <Transactions key={'trade-' + character.id} {...{ character, onRoll, recordRoll, onSaveTrade }} />}
       {editor && <CustomEquipmentDialog {...editor} catalog={catalog} parseImport={parseEquipment}
         onSave={saveCustom} onClose={() => setEditor(null)} />}
       {linking && <LinkEquipmentDialog item={linking} catalog={catalog} onLink={confirmLink}
@@ -470,55 +526,43 @@ export function Gear({ character, recordRoll, onRoll, onSaveTrade, onNavigate, l
           setLinking(null)
         }} />}
       {groupHeading('Weapons', loadout.weapons.map(entry => entry.item), 'weapon')}
-      {onAddInventory && <ApocalypseGear key={character.id} onAdd={onAddInventory} />}
-      {onAddInventory && <FutureGear key={'future-' + character.id} onAdd={onAddInventory} />}
-      {onAddInventory && <Pl7Firearms key={'pl7-' + character.id} onAdd={onAddInventory} />}
-      {recordRoll && <SpecialAmmunition key={'special-ammo-' + character.id} character={character} recordRoll={recordRoll} />}
-      {recordRoll && <TechWeapons key={'tech-' + character.id} character={character} recordRoll={recordRoll} />}
-      <SoundSuppressor key={'suppressor-' + character.id} />
-      {onAddInventory && <FutureGrenades key={'grenades-' + character.id} onAdd={onAddInventory} />}
-      {onAddInventory && <GravityWeapons key={'weapons-' + character.id} onAdd={onAddInventory} />}
-      {onAddInventory && <BrainBuster key={'brain-' + character.id} onAdd={onAddInventory} />}
       {loadout.weapons.length ? loadout.weapons.map(entry => inventoryRow(entry.item, entry, 'weapons')) : <p>No weapons recorded.</p>}
       {groupHeading('Armor', loadout.armor.map(entry => entry.item), 'armor')}
-      {onAddInventory && <button type="button" onClick={() => {
-        const result = onAddInventory({ name: 'Improvised shield', weight: '7 lb', note: 'Apocalypse p. 27 · 3 TU' })
-        setEquipStatus(result.message || (result.ok ? 'Shield added. Open it under Inventory to hold it.' : 'Could not record shield.'))
-      }}>Record acquired improvised shield (7 lb · 3 TU)</button>}
-      {onAddInventory && <PrototypeArmor key={'prototype-' + character.id} character={character} onAdd={onAddInventory} />}
-      {onAddInventory && <HistoricalArmor key={'past-' + character.id} character={character} onAdd={onAddInventory} />}
-      {onAddInventory && <ScratchArmor key={'scratch-' + character.id} onAdd={onAddInventory} />}
       {loadout.armor.length ? loadout.armor.map(entry => inventoryRow(entry.item, entry, 'armor')) : <p>No armor recorded.</p>}
-      <p className="status gear-equip-status" role="status">{equipStatus}</p>
       {groupHeading('Consumables', supplies.map(entry => entry.item))}
       {supplies.length ? supplies.map(({ item, profile }) => inventoryRow(item, null, null, profile)) : <p>No consumables recorded.</p>}
-      {onAddWithdrawal && withdrawalProfiles.length > 0 && <Disclosure label="Record existing withdrawal">
-        <p>Manual entry adds both an addiction and its withdrawal. Use this only for an unrecorded addiction after a missed dose. For tracked addictions, start withdrawal in Overview.</p>
-        <form className="gear-form" onSubmit={event => {
-          event.preventDefault()
-          const result = onAddWithdrawal(new FormData(event.currentTarget).get('withdrawal'))
-          setUseStatus(result.message || 'Withdrawal added to Conditions.')
-          if (result.ok) event.currentTarget.reset()
-        }}>
-          <label>Chem
-            <select name="withdrawal" defaultValue="" required>
-              <option value="" disabled>Choose a chem</option>
-              {withdrawalProfiles.map(profile => <option key={profile.id} value={profile.id}>{profile.name}</option>)}
-            </select>
-          </label>
-          <button type="submit">Record addiction and withdrawal</button>
-        </form>
-      </Disclosure>}
-      <p className="status gear-equip-status" role="status">{useStatus}</p>
       {groupHeading('Inventory', generalInventory, 'inventory')}
       {removalStatus && <p className="status" role="status">{removalStatus}</p>}
       {generalInventory.length ? generalInventory.map(item => inventoryRow(item)) : <p>No other inventory recorded.</p>}
-      {onAddInventory && (
-        <div className="gear-add">
-          {loadCatalog && <EquipmentCatalog catalog={catalog} onAdd={onAddInventory} />}
-          <FreeFormItem onAdd={onAddInventory} />
-        </div>
-      )}
+      <div className="gear-secondary">
+        <Disclosure label="Trade and cargo">
+          <CarrierLoad key={'cargo-' + character.id} inventory={character.inventory} />
+          {onSaveTrade && <Transactions key={'trade-' + character.id} {...{ character, onRoll, recordRoll, onSaveTrade }} />}
+        </Disclosure>
+        <Disclosure label="Weapon tools">
+          {recordRoll && <SpecialAmmunition key={'special-ammo-' + character.id} character={character} recordRoll={recordRoll} />}
+          {recordRoll && <TechWeapons key={'tech-' + character.id} character={character} recordRoll={recordRoll} />}
+          <SoundSuppressor key={'suppressor-' + character.id} />
+        </Disclosure>
+        {onAddWithdrawal && withdrawalProfiles.length > 0 && <Disclosure label="Record existing withdrawal">
+          <p>Manual entry adds both an addiction and its withdrawal. Use this only for an unrecorded addiction after a missed dose. For tracked addictions, start withdrawal in Overview.</p>
+          <form className="gear-form" onSubmit={event => {
+            event.preventDefault()
+            const result = onAddWithdrawal(new FormData(event.currentTarget).get('withdrawal'))
+            setWithdrawalStatus(result.message || 'Withdrawal added to Conditions.')
+            if (result.ok) event.currentTarget.reset()
+          }}>
+            <label>Chem
+              <select name="withdrawal" defaultValue="" required>
+                <option value="" disabled>Choose a chem</option>
+                {withdrawalProfiles.map(profile => <option key={profile.id} value={profile.id}>{profile.name}</option>)}
+              </select>
+            </label>
+            <button type="submit">Record addiction and withdrawal</button>
+          </form>
+        </Disclosure>}
+        <p className="status gear-equip-status" role="status">{withdrawalStatus}</p>
+      </div>
     </section>
   )
 }

@@ -9,7 +9,7 @@ The main Codex conversation is the **build coordinator**. It translates approved
 | `developer` | Implementation across React, Node, shared rules, and compendium data in the assigned area | Changed files, run commands, checks, fixture or seed instructions, and known gaps for QA and end-user testing |
 | `senior_engineer` | Read-only code quality review of a change or module, including architecture, maintainability, and test coverage | Findings ordered by impact with file and line, triggering scenario, consequence, suggested fix or test, and remaining risks |
 | `qa_reviewer` | Independent verification of acceptance criteria, correctness, and regressions | Findings with severity, reproduction, expected and actual behavior, evidence, and unverified criteria |
-| `end_user_tester` | Task-based playtesting of the running application from a player or GM perspective | Task outcomes, observed friction, recovery attempts, evidence, and scenarios that could not be exercised |
+| `end_user_tester` | Simulates a regular tabletop gamer who knows d20 play and critically evaluates the running app without insider knowledge. Takes the GM role when assigned. | Task outcomes, recurring friction, useful shortcuts, recovery attempts, evidence, and scenarios that could not be exercised |
 | `d20_modern_rules_specialist` | Compendium lookup, cross-book comparisons, Fallout overrides, and calculation reviews | Cited answers, patterns and exceptions, recommendations, worked cases, and decisions for the user |
 | `pdf_conversion` | Local PDF extraction, OCR, and comparison against the source | Reviewed Markdown, source and page references, and flagged passages for rules review |
 

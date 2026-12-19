@@ -49,10 +49,51 @@ function openGear(sheet) {
 }
 
 async function openCatalog(sheet) {
-  const picker = disclosure(sheet, 'Equipment catalog')
-  await act(async () => click(picker.querySelector('summary')))
-  return picker
+  await act(async () => click(button(sheet, 'Add item')))
+  return sheet.querySelector('.gear-catalog')
 }
+
+test('owned gear precedes tools and Add item preserves search and keyboard focus', async () => {
+  const sheet = render(<CharacterSheet loadCatalog={async () => catalog} />)
+  await act(async () => openGear(sheet))
+  const toggle = button(sheet, 'Add item')
+  const panel = document.getElementById(toggle.getAttribute('aria-controls'))
+  expect(toggle.getAttribute('aria-expanded')).toBe('false')
+  expect(panel.hidden).toBe(true)
+  const headings = [...sheet.querySelectorAll('.gear-heading')]
+  expect(headings.map(row => row.querySelector('h3').textContent))
+    .toEqual(['Weapons', 'Armor', 'Consumables', 'Inventory'])
+  for (const [index, item] of ['Club', 'Leather jacket', 'Field rations'].entries()) {
+    expect(headings[index].nextElementSibling.contains(disclosure(sheet, item))).toBe(true)
+  }
+  const secondary = sheet.querySelector('.gear-secondary')
+  expect(headings[3].compareDocumentPosition(secondary) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  expect(secondary.querySelector('details[open]')).toBeNull()
+  const picker = await openCatalog(sheet)
+  expect(panel.hidden).toBe(false)
+  const search = field(picker, 'Search equipment')
+  changeValue(search, 'Med-X')
+  search.focus()
+  act(() => search.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })))
+  expect(panel.hidden).toBe(true)
+  expect(document.activeElement).toBe(toggle)
+  click(toggle)
+  expect(field(panel, 'Search equipment').value).toBe('Med-X')
+  expect(toggle.textContent).toBe('Close')
+  click(toggle)
+  expect(panel.hidden).toBe(true)
+  expect(toggle.textContent).toBe('Add item')
+  click(toggle)
+  const custom = disclosure(panel, 'Add free-form item')
+  click(custom.querySelector('summary'))
+  changeValue(field(custom, 'Item name'), 'Chalk')
+  click(button(panel, 'Close and return to inventory'))
+  expect(panel.hidden).toBe(true)
+  expect(document.activeElement).toBe(toggle)
+  click(toggle)
+  expect(field(panel, 'Search equipment').value).toBe('Med-X')
+  expect(field(panel, 'Item name').value).toBe('Chalk')
+})
 
 test('adds both rifle profiles and separate dose and ingredient stocks, then reloads them without the API', async () => {
   const fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ items: catalog }) })
@@ -186,7 +227,7 @@ test('equips armor and weapons, updates Defense and roll actions, and restores t
   expect(defense()).toBe('15')
 
   await go('Gear')
-  expect([...sheet.querySelectorAll('main h3')].slice(0, 4).map(node => node.textContent))
+  expect([...sheet.querySelectorAll('.gear-heading h3')].map(node => node.textContent))
     .toEqual(['Weapons', 'Armor', 'Consumables', 'Inventory'])
   click(named('Unequip Club'))
   const picker = await openCatalog(sheet)
@@ -307,7 +348,9 @@ test('custom gear stays equipped offline and edits preserve the inventory identi
   const named = label => sheet.querySelector('[aria-label="' + label + '"]')
   await go('Gear')
   const add = (kind, template, name) => {
-    click(named('Add custom ' + kind))
+    const toggle = sheet.querySelector('.gear-add-toggle')
+    if (toggle.getAttribute('aria-expanded') === 'false') click(toggle)
+    click(button(sheet, 'Add custom ' + kind))
     const dialog = sheet.querySelector('dialog')
     changeValue(field(dialog, 'Catalog template'), template.id)
     changeValue(field(dialog, 'Item name'), name)

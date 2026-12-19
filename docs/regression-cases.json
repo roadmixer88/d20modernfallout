@@ -999,6 +999,7 @@
     "handles loading, an HTTP failure, retry and a catalog search with no results",
     "links only the chosen equipped custom stack and follows later GM revisions by ID",
     "missing catalog weights can be set locally, cleared and restored with their stack totals",
+    "owned gear precedes tools and Add item preserves search and keyboard focus",
     "refreshes inactive roster members and keeps new capacity on stacked and depleted rows across reloads",
     "removed fields clear stale values, preserve local estimates and leave personal custom copies alone",
     "retries a missing catalog and explicitly links a renamed weapon with a capacity warning",

@@ -188,12 +188,33 @@ main :is(.stats, .abilities) > .with-roll-actions { margin: 0; }
 .gear-toolbar { justify-content: space-between; margin-bottom: .85rem; }
 .gear-toolbar h2, .gear-heading h3 { margin: 0; }
 .gear-heading { margin: 1.35rem 0 .55rem; }
-.gear-heading button { min-width: 2.75rem; font-size: 1.3rem; color: var(--accent); }
 .gear-heading span { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+.gear-add-toggle {
+  background: var(--fill); color: var(--on-fill); border-color: var(--accent);
+  font-weight: 650; padding-inline: 1rem;
+}
+.gear-add-toggle[aria-expanded="true"] { background: var(--paper); color: var(--accent); }
+.gear-add-close { display: block; margin: .75rem 0 0 auto; color: var(--accent); font-weight: 650; }
 .gear-weight { background: var(--paper); border-radius: .35rem; }
+.gear-weight > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; }
+.gear-weight > div > strong { padding: .65rem; }
+.gear-weight > div > p, .gear-thresholds[open] { flex-basis: 100%; }
 .gear-weight strong, .gear-weight p { color: var(--accent); }
 .gear-weight p { margin: 0; padding: .65rem; font-size: .9rem; }
-.gear-add { margin-top: 1rem; }
+.gear-thresholds { border: 0; }
+.gear-thresholds > summary { justify-content: flex-start; color: var(--muted); font-size: .9rem; }
+.gear-add {
+  margin-bottom: 1rem; padding: clamp(.65rem, 2vw, 1rem); background: var(--paper);
+  border: 1px solid var(--accent); border-radius: .4rem; overflow-wrap: anywhere;
+}
+.gear-add-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .75rem; }
+.gear-add-actions button { flex: 1 1 11rem; }
+.gear-secondary { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+:is(.gear-add, .gear-secondary) :is(button, select, input, textarea) { max-width: 100%; }
+@media (max-width: 34rem) {
+  details[id^="gear-row-"] > summary { display: grid; grid-template-columns: auto minmax(0, 1fr); row-gap: .2rem; }
+  details[id^="gear-row-"] > summary strong { grid-column: 2; font-size: .9rem; color: var(--muted); }
+}
 .gear-form { margin-block: .65rem; }
 .hunter-traps, .trailblazing, .workshop, .salvage, .sense-mutation { margin-block: .75rem; overflow-wrap: anywhere; }
 .salvage .ability-form select, .sense-mutation .ability-form select { display: block; width: 100%; }

@@ -17,7 +17,7 @@ test('shows carried weight, linked equipment and free-form inventory', () => {
   expect(weight.querySelector('strong').textContent).toBe('9 lb')
   jacket.open = true
   click(jacket.querySelector('button'))
-  expect(onNavigate).toHaveBeenCalledWith('combat', 'equipment-jacket')
+  expect(onNavigate).toHaveBeenCalledWith('combat', 'equipment-jacket', 'gear-row-legacy-1')
   expect(rations.querySelector('summary span').textContent).toBe('Field rations')
   expect(rations.querySelector('p').textContent).toBe('Free-form entry')
 })
