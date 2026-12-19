@@ -17,7 +17,7 @@ export function QuickAttacks({ character, equipment, onRoll, onNavigate, combatC
   const species = startingSpecies.find(species => species.name === character.species)
   const { weapons, activeArmor, catalog } = equipment ?? equipmentLoadout(character)
   const combatLink = onNavigate && <button type="button" className="text-button quick-combat-link"
-    onClick={() => onNavigate('combat')}>Open Combat</button>
+    onClick={() => onNavigate('combat', 'attack-setup')}>Open Combat</button>
   if (combatActionBlock(character)) {
     return <>
       <Strike {...{ character, species, activeArmor, onCombatChange }} profiles={[]} />

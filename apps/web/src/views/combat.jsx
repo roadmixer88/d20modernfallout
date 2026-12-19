@@ -66,7 +66,7 @@ function ActiveArmor({ activeArmor, profile }) {
   </Disclosure>
 }
 
-export function Combat({ recordRoll, situationalAbilities, character, roster, history, onRoll: sheetRoll, loadCatalog, equipment, onDamageChange,
+export function Combat({ onNavigate, recordRoll, situationalAbilities, character, roster, history, onRoll: sheetRoll, loadCatalog, equipment, onDamageChange,
   latestRoll, onSaveTiming, onDelayDamage, onResolveRoll, combatChoices, onCombatChange }) {
   const savedCharacter = character
   const block = combatActionBlock(character)
@@ -86,7 +86,7 @@ export function Combat({ recordRoll, situationalAbilities, character, roster, hi
       <h2 id="section-heading" tabIndex={-1}>Combat</h2>
       {sheetRoll && <InitiativeOrder save={onSaveTiming} resolveRoll={onResolveRoll} character={savedCharacter} roster={roster} activeArmor={activeArmor} onRoll={sheetRoll} />}
       {situationalAbilities ?? (block && <p className="combat-restriction" role="status">{block}</p>)}
-      {onRoll && <AttackOptions grouped {...{ character, onCombatChange, attacks, species }} />}
+      {onRoll && <AttackOptions {...{ character, onCombatChange, attacks, species }} />}
       <h3 id="attacks" tabIndex={-1}>Attacks and weapons</h3>
       {profiles.length ? profiles.map(profile => (
         <Disclosure key={profile.weapon.inventoryId ?? profile.weapon.id} id={`equipment-${profile.weapon.id}`} label={profile.weapon.name}
@@ -94,7 +94,8 @@ export function Combat({ recordRoll, situationalAbilities, character, roster, hi
           <ReloadTime character={character} weapon={profile.weapon} />
           <Breakdown rows={profile.weapon.details ?? []} source={profile.weapon.source} />
         </Disclosure>
-      )) : <p>None recorded.</p>}
+      )) : <p>No attacks equipped. {onNavigate && catalog.status !== 'loading' &&
+        <button type="button" className="text-button" onClick={() => onNavigate('gear')}>Equip in Gear</button>}</p>}
       {loadCatalog && catalog.status === 'loading' && <p role="status">Loading inventory equipment…</p>}
       {loadCatalog && catalog.status === 'error' && (
         <p>Inventory equipment unavailable. <button type="button" onClick={catalog.retry}>Retry catalog</button></p>

@@ -7,6 +7,7 @@ import { namedOptions } from '../../../packages/rules/attack-options.js'
 import { equipmentLoadout, withWeaponStats } from './equipment.js'
 import { sampleCharacter } from './sample.js'
 import { changeValue, click, render } from './test-dom.js'
+import { Combat } from './views/combat.jsx'
 import { QuickAttacks } from './views/quick-attacks.jsx'
 
 const pump = STARTING_GEAR_ITEMS['mossberg-pump']
@@ -58,22 +59,31 @@ test('FALLOUT-43 reduces only extra handgun and longarm increments, including sh
   }
 })
 
+function AttackSetup({ character, onRoll }) {
+  const [combatChoices, onCombatChange] = React.useState({})
+  const props = { character, onRoll, combatChoices, onCombatChange }
+  return <>
+    <Combat {...props} />
+    <QuickAttacks {...props} />
+  </>
+}
+
 test('Quick Attacks restores Sharpshooter eligibility for a legacy longarm without guessing from ammo', () => {
   const attacks = [{ id: 'saved', name: pump.name, damage: '2d8' },
     { id: 'other', name: 'Unclassified', attackType: 'Ranged', rangeIncrementFeet: 30, ammunition: '12-gauge', damage: '2d8' }]
   const onRoll = vi.fn()
-  const root = render(<QuickAttacks character={{ ...actor, inventory: [], attacks, feats: [{ name: 'Sharpshooter' }] }} onRoll={onRoll} />)
+  const root = render(<AttackSetup character={{ ...actor, inventory: [], attacks, feats: [{ name: 'Sharpshooter' }] }} onRoll={onRoll} />)
   changeValue([...root.querySelectorAll('label')].find(l => l.textContent.includes('Distance')).querySelector('input'), '210')
-  for (const { name } of attacks) click(root.querySelector(`[aria-label="Roll ${name} attack"]`))
+  for (const { name } of attacks) click(root.querySelector(`.quick-attacks [aria-label="Roll ${name} attack"]`))
   expect(onRoll.mock.calls[0][0].rows).toContainEqual(['Sharpshooter', 2])
   expect(onRoll.mock.calls[1][0].rows.flat()).not.toContain('Sharpshooter')
 })
 
 test('Quick Attacks applies distance, adjacency override, firing modes and maximum range', () => {
   const onRoll = vi.fn()
-  const root = render(<QuickAttacks character={actor} onRoll={onRoll} />)
+  const root = render(<AttackSetup character={actor} onRoll={onRoll} />)
   const field = text => [...root.querySelectorAll('label')].find(l => l.textContent.includes(text)).querySelector('input')
-  const button = action => root.querySelector('[aria-label="Roll Mossberg pump shotgun ' + action + '"]')
+  const button = action => root.querySelector('.quick-attacks [aria-label="Roll Mossberg pump shotgun ' + action + '"]')
   expect(root.textContent).toContain('Double Tap')
   changeValue(field('Distance'), '5')
   expect(field('Adjacent target').checked).toBe(true)

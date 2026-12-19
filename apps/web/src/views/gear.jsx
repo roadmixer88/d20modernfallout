@@ -283,8 +283,8 @@ export function Gear({ character, recordRoll, onRoll, onSaveTrade, onNavigate, l
   const localCatalog = useCatalog(equipment ? undefined : loadCatalog)
   const catalog = equipment?.catalog ?? localCatalog
   const loadout = equipment ?? equipmentLoadout(character, catalog.items)
-  const heading = useRef(null)
-  const [removalStatus, setRemovalStatus] = useState('')
+  const headings = useRef({})
+  const [removalStatus, setRemovalStatus] = useState(null)
   const [addStatus, setAddStatus] = useState('')
   const [rowStatus, setRowStatus] = useState(null)
   const [withdrawalStatus, setWithdrawalStatus] = useState('')
@@ -329,24 +329,29 @@ export function Gear({ character, recordRoll, onRoll, onSaveTrade, onNavigate, l
 
   function groupHeading(label, items, kind) {
     const { value } = weightSummary(items)
-    return <div className="gear-heading">
-      <h3 ref={kind === 'inventory' ? heading : null} tabIndex={-1}>{label}</h3>
-      {items.length > 0 && <span>{value}</span>}
-    </div>
+    return <>
+      <div className="gear-heading">
+        <h3 ref={node => { headings.current[kind] = node }} tabIndex={-1}>{label}</h3>
+        {items.length > 0 && <span>{value}</span>}
+      </div>
+      {removalStatus?.kind === kind && <p className="status" role="status">{removalStatus.message}</p>}
+    </>
   }
 
-  function removeItem(id) {
+  function removeItem(item, kind) {
+    const { id } = item
     const result = onRemoveInventory(id)
     if (result.ok) {
-      setRemovalStatus(result.message || 'Item removed.')
-      heading.current.focus()
+      setRemovalStatus({ kind, message: result.message || item.name + ' removed.' })
+      headings.current[kind].focus()
     }
     return result
   }
 
   function useItem(item, recoveryId, herbal) {
     const result = onUseConsumable(item.id, recoveryId, herbal)
-    setRowStatus({ id: item.id, message: result.message || (result.ok ? `Used ${item.name}.` : 'Consumable could not be used.') })
+    setRowStatus({ id: item.id, undoItem: result.undoItem,
+      message: result.message || (result.ok ? `Used ${item.name}.` : 'Consumable could not be used.') })
   }
 
   function inventoryRow(item, entry, kind, consumable) {
@@ -393,7 +398,7 @@ export function Gear({ character, recordRoll, onRoll, onSaveTrade, onNavigate, l
       <Disclosure id={id && `gear-row-${id}`} label={name} summary={summary} actions={equipAction || useAction}>
         {entry?.equipped && (
           <button type="button" onClick={() => onNavigate('combat', `equipment-${target}`, `gear-row-${id}`)}>
-            View equipped details
+            View in Combat
           </button>
         )}
         {entry?.blocked && <p>{entry.blocked}</p>}
@@ -472,7 +477,8 @@ export function Gear({ character, recordRoll, onRoll, onSaveTrade, onNavigate, l
             <button type="submit" disabled={stored || dead || defending || quantity === 0}>Use {name}</button>
           </form> : <p>Track an addiction or withdrawal before using {name}.</p>
         )}
-        {onEditInventory && <InventoryEditor item={item} record={record} onEdit={onEditInventory} onRemove={removeItem} />}
+        {onEditInventory && <InventoryEditor item={item} record={record} onEdit={onEditInventory}
+          onRemove={() => removeItem(item, kind ?? (consumable ? 'consumables' : 'inventory'))} />}
         {onEditInventory && <label>Carry status
           <select aria-label={'Carry status for ' + name} value={item.carryStatus ?? 'carried'}
             disabled={entry?.equipped} onChange={event => {
@@ -491,7 +497,14 @@ export function Gear({ character, recordRoll, onRoll, onSaveTrade, onNavigate, l
     )
     return <React.Fragment key={id ?? name}>
       {row}
-      {rowStatus && rowStatus.id === id && <p className="status gear-equip-status" role="status">{rowStatus.message}</p>}
+      {rowStatus && rowStatus.id === id && <p className="status gear-equip-status" role="status">
+        {rowStatus.message}
+        {rowStatus.undoItem === item && onEditInventory && <button type="button" onClick={() => {
+          const result = onEditInventory(id, { quantity: quantity + 1 })
+          setEquipStatus(result.message || (result.ok ? `${name} restored.` : 'Could not restore item.'))
+          document.getElementById(`gear-row-${id}`)?.querySelector('summary')?.focus()
+        }}>Undo</button>}
+      </p>}
     </React.Fragment>
   }
 
@@ -525,14 +538,13 @@ export function Gear({ character, recordRoll, onRoll, onSaveTrade, onNavigate, l
           if (linked) document.getElementById(`gear-row-${linking.id}`)?.querySelector('summary')?.focus()
           setLinking(null)
         }} />}
-      {groupHeading('Weapons', loadout.weapons.map(entry => entry.item), 'weapon')}
+      {groupHeading('Weapons', loadout.weapons.map(entry => entry.item), 'weapons')}
       {loadout.weapons.length ? loadout.weapons.map(entry => inventoryRow(entry.item, entry, 'weapons')) : <p>No weapons recorded.</p>}
       {groupHeading('Armor', loadout.armor.map(entry => entry.item), 'armor')}
       {loadout.armor.length ? loadout.armor.map(entry => inventoryRow(entry.item, entry, 'armor')) : <p>No armor recorded.</p>}
-      {groupHeading('Consumables', supplies.map(entry => entry.item))}
+      {groupHeading('Consumables', supplies.map(entry => entry.item), 'consumables')}
       {supplies.length ? supplies.map(({ item, profile }) => inventoryRow(item, null, null, profile)) : <p>No consumables recorded.</p>}
       {groupHeading('Inventory', generalInventory, 'inventory')}
-      {removalStatus && <p className="status" role="status">{removalStatus}</p>}
       {generalInventory.length ? generalInventory.map(item => inventoryRow(item)) : <p>No other inventory recorded.</p>}
       <div className="gear-secondary">
         <Disclosure label="Trade and cargo">

@@ -7,7 +7,7 @@ import { equipmentLoadout } from './equipment.js'
 import { sampleCharacter } from './sample.js'
 import { changeValue, click, render } from './test-dom.js'
 import { namedAttacks } from './views/attack-profiles.jsx'
-import { QuickAttacks } from './views/quick-attacks.jsx'
+import { Combat } from './views/combat.jsx'
 
 const mutant = startingSpecies.find(s => s.name === 'Super Mutant')
 const hero = { ...sampleCharacter, species: mutant.name, inventory: [], attacks: [] }
@@ -27,7 +27,7 @@ test('Super Mutant weapon minimums apply to saved equipment and condition option
 test('the sheet checks legacy weapon details and applies the higher size minimum when throwing', () => {
   const attacks = ['Small', 'Medium'].map(size => ({ id: size, name: size + ' tool', damage: '1d6',
     details: [['Size', size], ['Range', 'Melee']] }))
-  const root = render(<QuickAttacks character={{ ...hero, attacks }} onRoll={vi.fn()} />)
+  const root = render(<Combat character={{ ...hero, attacks }} onRoll={vi.fn()} />)
   expect(root.textContent).toContain('Medium tool')
   expect(root.textContent).not.toContain('Small tool')
   const selector = [...root.querySelectorAll('select')].find(el => el.parentElement.textContent.includes('Improvised attack'))
@@ -39,6 +39,7 @@ test('the sheet checks legacy weapon details and applies the higher size minimum
   expect(improvisedAttack(hero, mutant, 'Medium', true)).toBeNull()
   changeValue(selector, 'Large')
   click(thrown)
+  expect(root.querySelector('#attack-setup summary').textContent).toContain('Thrown improvised · Large')
   expect(sizes()).toEqual(['', 'Large', 'Huge'])
   expect(root.textContent).toContain('Improvised (Large)')
   changeValue(selector, '')

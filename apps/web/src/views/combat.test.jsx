@@ -67,7 +67,7 @@ test('Quick Rolls expands and collapses natural attacks in place', () => {
   const character = { ...sampleCharacter, species: 'Deathclaw', attacks: [], inventory: [] }
   const sheet = render(<QuickAttacks character={character} onRoll={vi.fn()} />)
   const toggle = sheet.querySelector('[aria-expanded]')
-  expect(sheet.querySelector('.quick-attacks > .attack-options:last-child')).toBeTruthy()
+  expect(sheet.querySelector('.quick-attacks > .quick-combat-options:last-child')).toBeTruthy()
   expect(sheet.querySelectorAll('.quick-attacks > .quick-attack')).toHaveLength(2)
   click(toggle)
   expect(toggle.getAttribute('aria-expanded')).toBe('true')
@@ -86,7 +86,11 @@ test('Quick Rolls offers generic attacks and Gear when unequipped, with separate
   click([...sheet.querySelectorAll('button')].find(node => node.textContent === 'Equip in Gear'))
   expect(onNavigate).toHaveBeenCalledWith('gear')
   click(sheet.querySelector('.quick-combat-link'))
-  expect(onNavigate).toHaveBeenCalledWith('combat')
+  expect(onNavigate).toHaveBeenCalledWith('combat', 'attack-setup')
+  onNavigate.mockClear()
+  render(<Combat {...{ character, onRoll, onNavigate }} />)
+  click([...sheet.querySelectorAll('button')].find(button => button.textContent === 'Equip in Gear'))
+  expect(onNavigate).toHaveBeenCalledWith('gear')
   const linked = { ...character, inventory: [{ id: 'item', catalogId: 'homebrew.test' }], equipped: { weaponIds: ['item'] } }
   const retry = vi.fn()
   const show = status => render(<QuickAttacks character={linked} onRoll={onRoll} onNavigate={onNavigate}
@@ -109,7 +113,7 @@ test('shows attack contributions, equipment targets and armor proficiency', () =
   const proficiency = [...armor.querySelectorAll('dt')].find(label => label.textContent === 'Proficient')
   expect(proficiency.nextElementSibling.textContent).toBe('Yes')
   render(<Combat character={{ ...character, equipped: { weaponIds: [], armorId: null } }} />)
-  expect(sheet.querySelector('#attacks').nextElementSibling.textContent).toBe('None recorded.')
+  expect(sheet.querySelector('#attacks').nextElementSibling.textContent.trim()).toBe('No attacks equipped.')
   expect(sheet.querySelector('#armor').nextElementSibling.textContent).toBe('No armor equipped.')
 })
 

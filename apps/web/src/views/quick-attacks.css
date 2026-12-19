@@ -3,7 +3,9 @@
 .quick-combat-link { font-weight: 600; }
 .quick-strike { margin-bottom: .6rem; }
 .quick-strike + div { border-top: 1px solid var(--border); }
-.quick-attacks > .attack-options { margin-top: .5rem; }
+.quick-attacks > .quick-combat-options { margin-top: .5rem; }
+.quick-modifiers { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin-block: .5rem; font-size: .9rem; }
+.quick-modifiers span { flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; }
 .attack-options { flex: 1 0 100%; min-width: 0; font-size: .9rem; }
 .attack-options > div {
   display: grid;

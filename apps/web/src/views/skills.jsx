@@ -71,6 +71,22 @@ export function Skills({ nearbyJinx, roster, latestRoll, resolveRoll, recordRoll
     ? skillAbilityChecks(character).filter(check => check.name.toLowerCase().includes(search))
     : []
 
+  // Keep shortcuts above long lists and active effects visible before a roll.
+  const resultsFirst = (search || filter !== 'all') && matches.length + abilityChecks.length <= 4 && !status && !project
+  const shortcuts = (
+    <div className="skill-shortcuts">
+      <button type="button" aria-controls="skill-activities" onClick={() => openActivity(field)}>
+        Field activities
+        <small>Abilities, vehicles and tracking</small>
+        {status && <strong>{status}</strong>}
+      </button>
+      <button type="button" aria-controls="skill-facilities" onClick={() => openActivity(facilities)}>
+        Workshop and facilities
+        <small>Projects, surgery and access</small>
+        {project && <strong>{project}</strong>}
+      </button>
+    </div>
+  )
   return (
     <section className="panel skills-panel" aria-labelledby="section-heading">
       <h2 id="section-heading" tabIndex={-1} ref={heading}>Skills</h2>
@@ -94,18 +110,7 @@ export function Skills({ nearbyJinx, roster, latestRoll, resolveRoll, recordRoll
         onFilter('all')
         searchInput.current.focus()
       }}>Clear search and filter</button>}
-      <div className="skill-shortcuts">
-        <button type="button" aria-controls="skill-activities" onClick={() => openActivity(field)}>
-          Field activities
-          <small>Abilities, vehicles and tracking</small>
-          {status && <strong>{status}</strong>}
-        </button>
-        <button type="button" aria-controls="skill-facilities" onClick={() => openActivity(facilities)}>
-          Workshop and facilities
-          <small>Projects, surgery and access</small>
-          {project && <strong>{project}</strong>}
-        </button>
-      </div>
+      {!resultsFirst && shortcuts}
       <span className="sr-only" role="status">
         {matches.length} skill{matches.length === 1 ? '' : 's'} found.
         {abilityChecks.length > 0 && ` ${abilityChecks.length} untrained ability checks found.`}
@@ -132,6 +137,7 @@ export function Skills({ nearbyJinx, roster, latestRoll, resolveRoll, recordRoll
         </p>}
       </div>
       <AbilityChecks abilityChecks={abilityChecks} character={character} activeArmor={activeArmor} onRoll={onRoll} />
+      {resultsFirst && shortcuts}
       <details id="skill-activities" className="skill-activities" ref={field} key={'field-' + character.id}>
         <summary><span>Field activities</span>{status && <strong>{status}</strong>}</summary>
         {situationalAbilities}

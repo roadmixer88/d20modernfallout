@@ -75,10 +75,11 @@ export function inventoryActions({ character, equipment, catalog, consumables, r
     if (!profile || !item.quantity) return { ok: false, message: 'No units of this consumable are available.' }
     const { conditions, hp, error, message } = takeDose(character, profile, recordRoll, recoveryId, herbal)
     if (error) return { ok: false, message: error }
-    const result = saveInventory(character.inventory.map(row => row.id === id
-      ? { ...row, quantity: row.quantity - 1 }
-      : row), { conditions, hp })
-    return { ...result, message: result.message ?? message }
+    const used = { ...item, quantity: item.quantity - 1 }
+    const result = saveInventory(character.inventory.map(row => row === item ? used : row), { conditions, hp })
+    // A subsequent edit replaces the row, invalidating the undo offer.
+    const undoItem = profile.conditionAction === 'tracking-only' ? used : null
+    return { ...result, undoItem, message: result.message ?? message }
   }
 
   function toggleEquipment(id, kind) {

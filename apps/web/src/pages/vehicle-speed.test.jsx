@@ -12,9 +12,11 @@ test('onboard speed follows the hero between attacks, quick checks and Skills (C
   const speed = () => [...root.querySelectorAll('select')].find(select => select.textContent.includes('All-out'))
   const roll = label => click(root.querySelector('[aria-label="Roll ' + label + '"]'))
   const drive = () => root.querySelector('[aria-label="Roll Drive"]').closest('.skill-row').querySelector('summary b').textContent
-  changeValue(root.querySelector('#preview-query'), 'Drive')
   for (const [choice, total] of [['Stationary', '+2'], ['Alley', '+2'], ['Street', '+1'], ['Highway', '+0'], ['All-out', '−2']]) {
+    changeValue(root.querySelector('#section'), 'combat')
     changeValue(speed(), choice)
+    changeValue(root.querySelector('#section'), 'overview')
+    changeValue(root.querySelector('#preview-query'), 'Drive')
     expect(drive()).toBe(total)
   }
   roll('Drive')

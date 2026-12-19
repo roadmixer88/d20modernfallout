@@ -83,8 +83,10 @@ test.each([['one', '+5'], ['two', '+3']])('Fast Shot waits for One Hander use %s
   saveCharacter(localStorage, { ...actor, specialAbilities: [...actor.specialAbilities, { name: 'Fast Shot' }],
     attacks: [weapon], inventory: [] })
   const root = render(<CharacterSheet />)
+  click(root.querySelector('.quick-combat-link'))
   const distance = [...root.querySelectorAll('.attack-options label')].find(l => l.textContent.startsWith('Distance'))
   changeValue(distance.querySelector('input'), '5')
+  changeValue(root.querySelector('#section'), 'overview')
   const shot = () => root.querySelector('[aria-label="Fast Shot · Legacy firearm"]')
   const used = () => loadCharacter(localStorage).abilityUses?.['round:fast-shot']
   expect(shot().disabled).toBe(true)

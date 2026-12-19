@@ -3,6 +3,7 @@ import React from 'react'
 import { expect, test, vi } from 'vitest'
 import { sampleCharacter } from './sample.js'
 import { changeValue, click, render } from './test-dom.js'
+import { Combat } from './views/combat.jsx'
 import { QuickAttacks } from './views/quick-attacks.jsx'
 import { CharacterSheet } from './pages/test-sheet.jsx'
 import { saveCharacter, loadCharacter } from './character-storage.js'
@@ -34,6 +35,7 @@ test('Fast Shot grants one firearm roll across weapons, separate from ordinary o
   expect(activate(actor, 'opportunity').error).toContain('opportunity')
   saveCharacter(localStorage, actor)
   const sheet = render(<CharacterSheet />)
+  changeValue(sheet.querySelector('#section'), 'combat')
   const byLabel = label => sheet.querySelector('[aria-label="' + label + '"]')
   const field = text => [...sheet.querySelectorAll('.attack-options label')].find(l => l.textContent.startsWith(text)).querySelector('input,select')
   changeValue(field('Distance'), '5')
@@ -54,7 +56,7 @@ test('Fast Shot grants one firearm roll across weapons, separate from ordinary o
 test('Power Attack and Combat Expertise cap independently at BAB on the sheet (Core pp. 82, 87)', () => {
   const actor = hero('Power Attack', 'Combat Expertise')
   const onRoll = vi.fn()
-  const root = render(<QuickAttacks character={actor} onRoll={onRoll} />)
+  const root = render(<Combat character={actor} onRoll={onRoll} />)
   click(root.querySelector('.attack-options summary'))
   const trade = name => [...root.querySelectorAll('.attack-options label')]
     .find(label => label.textContent.startsWith(name)).querySelector('input')

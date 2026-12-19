@@ -107,7 +107,9 @@ test('490a-M5 Resolve and Fearless stay prepared until a matching fear save', ()
 
 test('490a-V1 Exterior rider Reflex uses speed without changing ordinary saves', () => {
   const root = open({})
+  changeValue(root.querySelector('#section'), 'combat')
   changeValue([...root.querySelectorAll('select')].find(s => s.textContent.includes('All-out')), 'Highway')
+  changeValue(root.querySelector('#section'), 'overview')
   const rider = root.querySelector('[aria-label="Roll Reflex versus falling from a vehicle"]')
   expect(rider?.textContent).toContain('+1')
   click(rider)

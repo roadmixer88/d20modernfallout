@@ -21,6 +21,18 @@ test('exposes labeled search, filters and advancement rank caps', () => {
   expect(caps.open).toBe(false)
   click(caps.querySelector('summary'))
   expect(caps.textContent).toContain('Class 6 / Cross-class 3')
+  const firstGroup = () => sheet.querySelector('.skill-shortcuts, .skill-list').className
+  expect(firstGroup()).toBe('skill-shortcuts')
+  render(<Skills character={sampleCharacter} query="surv" />)
+  expect(firstGroup()).toBe('skill-list')
+  const shortcut = sheet.querySelector('[aria-controls="skill-activities"]')
+  click(shortcut)
+  expect(document.activeElement).toBe(sheet.querySelector('#skill-activities > summary'))
+  click(sheet.querySelector('#skill-activities .skill-return'))
+  expect(document.activeElement).toBe(sheet.querySelector('#skill-search'))
+  render(<Skills character={sampleCharacter} query="surv" combatChoices={{ speed: 'Highway' }} />)
+  expect(firstGroup()).toBe('skill-shortcuts')
+  expect(sheet.querySelector('.skill-shortcuts').textContent).toContain('Highway')
 })
 
 test('counts supplied effects once and explains typed effects excluded from the modifier', () => {

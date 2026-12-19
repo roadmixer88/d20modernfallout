@@ -66,6 +66,15 @@ test('owned gear precedes tools and Add item preserves search and keyboard focus
   for (const [index, item] of ['Club', 'Leather jacket', 'Field rations'].entries()) {
     expect(headings[index].nextElementSibling.contains(disclosure(sheet, item))).toBe(true)
   }
+  expect(button(disclosure(sheet, 'Club'), 'View in Combat')).toBeTruthy()
+  const ration = sheet.querySelector('[aria-label="Use Field rations"]')
+  click(ration)
+  expect(ration.disabled).toBe(true)
+  click(button(sheet, 'Undo'))
+  expect(ration.disabled).toBe(false)
+  expect(savedInventory().find(item => item.name === 'Field rations').quantity).toBe(1)
+  expect(button(sheet, 'Undo')).toBeUndefined()
+  expect(document.activeElement).toBe(disclosure(sheet, 'Field rations').querySelector('summary'))
   const secondary = sheet.querySelector('.gear-secondary')
   expect(headings[3].compareDocumentPosition(secondary) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   expect(secondary.querySelector('details[open]')).toBeNull()
@@ -261,6 +270,7 @@ test('equips armor and weapons, updates Defense and roll actions, and restores t
   click(club.querySelector('summary'))
   click(button(club, 'Remove item'))
   click(button(club, 'Confirm removal'))
+  expect(document.activeElement.textContent).toBe('Weapons')
   await go('Overview')
   expect(defense()).toBe('14')
   await go('Combat')
@@ -290,6 +300,7 @@ test('uses consumables and tracks, suppresses, treats and dismisses withdrawal c
   }
   expect(savedInventory().find(item => item.id === berryMentats.id).quantity).toBe(0)
   expect(sheet.querySelector('[aria-label="Use Berry Mentats"]').disabled).toBe(true)
+  expect(button(sheet, 'Undo')).toBeUndefined()
   const random = vi.spyOn(Math, 'random').mockReturnValue(0)
   try {
     use('Stimpack')

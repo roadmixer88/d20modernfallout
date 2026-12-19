@@ -12,7 +12,7 @@ import { diceFormula } from '../../../../packages/rules/dice.js'
 import { unarmedConfirmation, unarmedHit } from '../../../../packages/rules/unarmed.js'
 import { RollButton } from '../components/rolls.jsx'
 
-export function AttackOptions({ children, grouped = false, character, onCombatChange, attacks, species }) {
+export function AttackOptions({ children, character, onCombatChange, attacks, species }) {
   const choices = character.combatChoices ?? {}
   const { maxPower, maxExpertise, power, expertise } = meleeTrades(character, choices)
   const ranged = attacks.some(item => item.attackType === 'Ranged')
@@ -51,7 +51,18 @@ export function AttackOptions({ children, grouped = false, character, onCombatCh
     longarm && adjacentTarget(choices) && 'Adjacent',
     choices.fightingDefensively && 'Fighting defensively', choices.prone && 'Attacking prone', choices.higherGround && 'Higher ground', choices.flanking && 'Flanking',
     choices.unseenAttacker && 'Invisible', choices.intoMelee && (choices.clearShot ? 'Clear shot' : 'Into melee'), choices.nonlethal && 'Nonlethal', choices.object && (sunder ? 'Sunder' : 'Held object'),
-    choices.speed, choices.size && 'Improvised · ' + choices.size, choices.mode].filter(Boolean)
+    choices.speed, choices.size && (thrown ? 'Thrown improvised · ' : 'Improvised · ') + choices.size, choices.mode].filter(Boolean)
+  const clear = <button type="button" onClick={() => onCombatChange({})}>Clear combat choices</button>
+  if (children) return <>
+    {summary.length > 0 && <div className="quick-modifiers">
+      <span>Target and modifiers · {summary.join(' · ')}</span>
+      {clear}
+    </div>}
+    <details className="quick-combat-options" ref={panel}>
+      <summary><span>Full attack, defense and unarmed strike</span></summary>
+      <section className="quick-strike" aria-label="Full attack, defense and unarmed strike">{children}</section>
+    </details>
+  </>
   const style = <>
     {!!maxPower && number('Power Attack (max ' + maxPower + ')', 'power', power, maxPower)}
     {!!maxExpertise && number('Combat Expertise (max ' + maxExpertise + ')', 'expertise', expertise, maxExpertise)}
@@ -107,28 +118,21 @@ export function AttackOptions({ children, grouped = false, character, onCombatCh
   const targetArmor = <>
     {plasma && number('Armor included in Defense (plasma-coated only)', 'targetArmor', choices.targetArmor ?? '')}
   </>
-  const clear = <button type="button" onClick={() => onCombatChange({})}>Clear combat choices</button>
-  const label = children ? 'Full attack and tactics' : grouped ? 'Target and modifiers' : 'Attack options'
-  return <details className={children ? 'attack-options quick-combat-options' : 'attack-options'} ref={panel}>
-    <summary><span>{label}</span>{summary.length > 0 && ' · ' + summary.join(' · ')}</summary>
-    {children && <section className="quick-strike" aria-label="Full attack, defense and unarmed strike">{children}</section>}
-    {grouped ? <>
-      <fieldset className="attack-choice-group">
-        <legend>Target</legend>
-        {targetDefense}{targetArmor}{distance}
-      </fieldset>
-      <fieldset className="attack-choice-group">
-        <legend>Position</legend>
-        {visibility}{position}{vehicle}
-      </fieldset>
-      <fieldset className="attack-choice-group">
-        <legend>Attack style</legend>
-        {style}{improvised}
-      </fieldset>
-      {clear}
-    </> : <div>
-      {style}{distance}{visibility}{vehicle}{improvised}{targetDefense}{position}{targetArmor}{clear}
-    </div>}
+  return <details className="attack-options" id="attack-setup">
+    <summary><span>Target and modifiers</span>{summary.length > 0 && ' · ' + summary.join(' · ')}</summary>
+    <fieldset className="attack-choice-group">
+      <legend>Target</legend>
+      {targetDefense}{targetArmor}{distance}
+    </fieldset>
+    <fieldset className="attack-choice-group">
+      <legend>Position</legend>
+      {visibility}{position}{vehicle}
+    </fieldset>
+    <fieldset className="attack-choice-group">
+      <legend>Attack style</legend>
+      {style}{improvised}
+    </fieldset>
+    {clear}
     <small>These choices carry between Overview and Combat until cleared or the round advances.</small>
   </details>
 }

@@ -2,7 +2,7 @@
 import React from 'react'
 import { expect, test, vi } from 'vitest'
 import { CharacterSheet } from './pages/test-sheet.jsx'
-import { QuickAttacks } from './views/quick-attacks.jsx'
+import { Combat } from './views/combat.jsx'
 import { sampleCharacter } from './sample.js'
 import { saveCharacter } from './character-storage.js'
 import { click, changeValue, render } from './test-dom.js'
@@ -16,10 +16,12 @@ test('Position review · attacker prone and higher ground adjust melee only acro
   saveCharacter(localStorage, hero)
   const root = render(<CharacterSheet />)
   const attack = () => root.querySelector('[aria-label="Roll Unarmed attack"]')
-  click(root.querySelector('.attack-options summary'))
+  changeValue(root.querySelector('#section'), 'combat')
+  click(root.querySelector('#attack-setup summary'))
   click(field(root, 'Attacking prone'))
   click(field(root, 'Higher ground'))
   click(field(root, 'Flanking confirmed'))
+  changeValue(root.querySelector('#section'), 'overview')
   click(attack())
   const latest = () => root.querySelector('.roll-entry').textContent
   expect(latest()).toMatch(/Attacking prone.4/)
@@ -38,6 +40,7 @@ test('Position review · attacker prone and higher ground adjust melee only acro
 test('Position review · defender posture, lost Dexterity and flanking are separate from attacker choices', () => {
   saveCharacter(localStorage, hero)
   const root = render(<CharacterSheet />)
+  changeValue(root.querySelector('#section'), 'combat')
   const panel = root.querySelector('.defense-context')
   click(panel.closest('details').querySelector('summary'))
   const [type, position] = panel.querySelectorAll('select')
@@ -65,9 +68,8 @@ test('Position review · prone blocks bows but preserves crossbows and shooting 
   const onRoll = vi.fn()
   const attacks = ['Compound bow', 'Crossbow'].map(name => ({ id: name, name, attackType: 'Ranged', damage: '1d8', rangeIncrementFeet: 40 }))
   attacks.push({ ...attacks[0], id: "rock", name: "Improvised", thrown: true })
-  const root = render(<QuickAttacks character={{ ...hero, attacks }} onRoll={onRoll} />)
+  const root = render(<Combat character={{ ...hero, attacks }} onRoll={onRoll} />)
   const bow = () => root.querySelector('[aria-label="Roll Compound bow attack"]')
-  click([...root.querySelectorAll('button')].find(b => b.textContent === 'Show all attacks'))
   expect(root.querySelector('[aria-label="Roll Improvised attack"]')).toBeTruthy()
   expect(bow()).toBeTruthy()
   click(field(root, 'Attacking prone'))

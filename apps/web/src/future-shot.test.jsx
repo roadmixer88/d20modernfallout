@@ -86,6 +86,7 @@ test('Future shot · Seeker adds one on a ranged roll and consumes a Double Tap 
 
 test('Future shot · suppression updates remaining weight immediately and spends the last five rounds', async () => {
   const { root } = open('Seeker', 5)
+  await go(root, 'combat')
   changeValue(label(root, 'Attack mode').querySelector('select'), 'Semiautomatic suppression')
   changeValue(label(root, 'Distance (ft)').querySelector('input'), '20')
   click([...root.querySelectorAll('button')].find(el => el.textContent.includes('Suppress ·')))

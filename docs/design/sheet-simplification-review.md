@@ -73,6 +73,13 @@ Current and maximum HP sit together. Injury decisions and pending actions stay v
 
 The simulated player starred and rolled Survival, rolled Initiative and a Club attack, added Fog, and found both recovery previews and Full attack. The player found the two options labels easy to confuse, so the shared controls now say Full attack and tactics. A separate browser check covered desktop and 375 px layouts and a phone-width Initiative roll.
 
+## Cross-tab consistency pass
+
+- Set targets and shared attack modifiers in Combat. Overview shows active choices and a clear action alongside quick rolls. Pending follow-ups remain available.
+- Both attack lists offer Equip in Gear when empty. View in Combat opens the equipped item, and returning to Gear restores the row.
+- Gear removal returns focus and feedback to the original category. Undo restores one unit for tracking-only supplies while the unchanged row still has its use message. Healing, treatment and other effects have no Undo.
+- Skills puts up to four filtered results above activity shortcuts. Active effects, current projects and longer lists keep shortcuts near search.
+
 ## Checks for the refactor
 
 - On a phone and by keyboard, reach an owned weapon, skill search and equipped attack without crossing unrelated configuration controls. Check both a new character and one with an extensive inventory.
