@@ -59,7 +59,9 @@ export function Workshop({ character, activeArmor, onSaveWork, onRoll }) {
   const available = workshops.filter(name => featCount(character, name))
   const { project: job, message } = character.workshop ?? {}
   const [notice, setNotice] = useState('')
-  if (!available.length && !job) return null
+  if (!available.length && !job) return <p className="source">
+    To start a workshop project, you need {new Intl.ListFormat('en', { type: 'disjunction' }).format(workshops)}.
+  </p>
   const parts = job?.stage === 'parts' && partsCost(character, job.skill, job.complexity, activeArmor)
   const skill = job?.stage === 'craft' && characterSkills(character).find(s => s.name === job.skill)
   const check = skill && skillTotals(character, skill, activeArmor).check

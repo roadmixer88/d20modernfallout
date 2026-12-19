@@ -17,7 +17,10 @@ test('exposes labeled search, filters and advancement rank caps', () => {
   changeValue(filter, 'armor')
   expect(onSearch).toHaveBeenCalledWith('Search')
   expect(onFilter).toHaveBeenCalledWith('armor')
-  expect(sheet.textContent).toContain('Class 6 / Cross-class 3')
+  const caps = sheet.querySelector('.skill-caps')
+  expect(caps.open).toBe(false)
+  click(caps.querySelector('summary'))
+  expect(caps.textContent).toContain('Class 6 / Cross-class 3')
 })
 
 test('counts supplied effects once and explains typed effects excluded from the modifier', () => {

@@ -1,3 +1,25 @@
+.skills-panel .filters { gap: .65rem; align-items: end; }
+.skills-panel .filters > div:first-child { flex: 3 1 15rem; }
+.skills-panel .filters > div:nth-child(2) { flex: 1 1 9rem; }
+.skill-shortcuts {
+  display: flex; flex-wrap: wrap; gap: .4rem .8rem; margin-block: .55rem;
+}
+.skill-shortcuts > button {
+  flex: 1 1 8rem; text-align: left; padding: .35rem .5rem; overflow-wrap: anywhere;
+  font-weight: 600; color: var(--accent); background: var(--paper); border-color: transparent;
+}
+.skill-shortcuts > button:hover { border-color: var(--border); }
+.skill-shortcuts > button small { display: block; color: var(--muted); font-weight: 400; }
+.skill-shortcuts strong { display: block; color: var(--ink); font-size: .9rem; }
+.skills-panel > :is(.skill-activities, .skill-facilities, .skill-caps) {
+  margin-top: .65rem; overflow-wrap: anywhere;
+}
+.skills-panel > details[open] { padding: 0 .65rem .65rem; }
+.skills-panel > details[open] > summary { padding-inline: 0; }
+.skills-panel > details > label { margin-top: .65rem; }
+.skills-panel > details > label > select { display: block; margin-top: .3rem; width: 100%; }
+.skills-panel :is(.skill-activities, .skill-facilities) :is(input, select, button, textarea) { max-width: 100%; }
+.skill-return { color: var(--accent); margin-top: .65rem; }
 .quick-skills form {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

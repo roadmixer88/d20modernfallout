@@ -15,7 +15,7 @@ async function openSkills(button) {
 }
 
 function summary(sheet, label) {
-  return [...sheet.querySelectorAll('summary')].find(node => node.querySelector('span').textContent === label)
+  return [...sheet.querySelectorAll('summary')].find(node => node.querySelector('span')?.textContent === label)
 }
 
 function overviewRow(sheet, label) {
@@ -96,6 +96,24 @@ test('carries overview search into Skills and retains filters during navigation'
   expect(document.activeElement).toBe(search)
   expect(summary(sheet, 'Tumble')).toBeDefined()
   expect(summary(sheet, 'Survival')).toBeUndefined()
+  const panel = sheet.querySelector('.skills-panel')
+  expect(panel.querySelector('input, select, button, summary')).toBe(search)
+  const results = panel.querySelector('.skill-list')
+  const shortcuts = panel.querySelectorAll('.skill-shortcuts > button')
+  expect(shortcuts).toHaveLength(2)
+  for (const [index, selector] of ['.skill-activities', '.skill-facilities'].entries()) {
+    const activity = panel.querySelector(selector)
+    expect(results.compareDocumentPosition(activity) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(activity.open).toBe(false)
+    click(shortcuts[index])
+    expect(activity.open).toBe(true)
+    if (selector === '.skill-facilities') expect(activity.textContent).toContain('To start a workshop project')
+    expect(document.activeElement).toBe(activity.querySelector('summary'))
+    click(activity.querySelector('.skill-return'))
+    expect(activity.open).toBe(false)
+    expect(document.activeElement).toBe(search)
+    expect(search.value).toBe('tumble')
+  }
   changeValue(filter, 'armor')
   changeValue(search, 'Search')
   expect(sheet.textContent).toContain('No skills match.')
@@ -105,6 +123,10 @@ test('carries overview search into Skills and retains filters during navigation'
   expect(document.activeElement).toBe(selector)
   expect(sheet.querySelector('#skill-search').value).toBe('Search')
   expect(sheet.querySelector('#skill-filter').value).toBe('armor')
+  click([...sheet.querySelectorAll('button')].find(button => button.textContent === 'Clear search and filter'))
+  expect(sheet.querySelector('#skill-filter').value).toBe('all')
+  expect(document.activeElement).toBe(sheet.querySelector('#skill-search'))
+  expect(document.activeElement.value).toBe('')
 })
 
 test('opens and focuses an equipped item from Gear and closes it with the summary', () => {

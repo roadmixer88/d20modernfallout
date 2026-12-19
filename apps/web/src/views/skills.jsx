@@ -1,5 +1,10 @@
 import React, { useLayoutEffect, useRef } from 'react'
 import { skillAbilityChecks } from '../../../../packages/compendium/skills.js'
+import { activeAbilities } from '../../../../packages/rules/activations.js'
+import { hasJinx } from '../../../../packages/rules/jinxed.js'
+import { pendingAttack } from '../../../../packages/rules/injury-recovery.js'
+import { combatActionBlock } from '../../../../packages/rules/total-defense.js'
+import { vehicleAdjustments } from '../../../../packages/rules/vehicle-speed.js'
 import { SkillModifiers } from './skill-modifiers.jsx'
 import { VehicleSpeed } from './vehicle-speed.jsx'
 import { Trailblazing } from './trailblazing.jsx'
@@ -22,13 +27,43 @@ import { AbilityChecks, SkillRow, skillRows } from './skill-rows.jsx'
 import { CyberSurgery } from './cyber-surgery.jsx'
 import { Workshop } from './workshop.jsx'
 
-export function Skills({ roster, latestRoll, resolveRoll, recordRoll, onSaveWork, situationalAbilities, character, combatChoices, onCombatChange, favoriteSkills = [], onToggleFavorite, query = '', filter = 'all', onSearch, onFilter, onSaveSkillModifiers, onRoll, skillsLocation, activeArmor }) {
+function activityStatus(character, combatChoices, nearbyJinx) {
+  const penalty = vehicleAdjustments({ ...character, combatChoices })[0]?.[1]
+  const traps = character.hunterTraps?.filter(trap => trap.status === 'active').length
+  return [
+    combatActionBlock(character),
+    pendingAttack(character) && 'Finish attack',
+    character.salvageCheck && 'Salvage pending',
+    character.senseMutation && 'Sense Mutation pending',
+    combatChoices?.speed && 'Vehicle · ' + combatChoices.speed + (penalty ? ' (' + penalty + ')' : ''),
+    hasJinx(character, nearbyJinx) && 'Jinxed',
+    traps && traps + (traps === 1 ? ' active trap' : ' active traps'),
+    ...activeAbilities(character).map(row => row.name),
+  ].filter(Boolean).join(' · ')
+}
+
+function openActivity(ref) {
+  ref.current.open = true
+  ref.current.querySelector('summary').focus()
+  ref.current.scrollIntoView?.({ block: 'start' })
+}
+
+export function Skills({ nearbyJinx, roster, latestRoll, resolveRoll, recordRoll, onSaveWork, situationalAbilities, character, combatChoices, onCombatChange, favoriteSkills = [], onToggleFavorite, query = '', filter = 'all', onSearch, onFilter, onSaveSkillModifiers, onRoll, skillsLocation, activeArmor }) {
+  const field = useRef(null)
+  const facilities = useRef(null)
+  const status = activityStatus(character, combatChoices, nearbyJinx)
+  const project = character.workshop?.project?.name
   const heading = useRef(null)
   const searchInput = useRef(null)
   useLayoutEffect(() => {
     if (skillsLocation?.target === 'section-heading') heading.current.focus()
     if (skillsLocation?.target === 'skill-search') searchInput.current.focus()
   }, [skillsLocation])
+  function backToSkills(ref) {
+    ref.current.open = false
+    searchInput.current.focus()
+  }
+
   const { class: classCap, crossClass } = character.rankCaps
   const search = query.trim().toLowerCase()
   const matches = skillRows({ ...character, combatChoices }, activeArmor, search, filter, favoriteSkills)
@@ -37,15 +72,8 @@ export function Skills({ roster, latestRoll, resolveRoll, recordRoll, onSaveWork
     : []
 
   return (
-    <section className="panel" aria-labelledby="section-heading">
+    <section className="panel skills-panel" aria-labelledby="section-heading">
       <h2 id="section-heading" tabIndex={-1} ref={heading}>Skills</h2>
-      {situationalAbilities}
-      <UrbanTracking key={'urban-' + character.id} character={{ ...character, combatChoices }} activeArmor={activeArmor} onRoll={onRoll} />
-      {onSaveWork && <Salvage key={'salvage-' + character.id} {...{ character, roster, activeArmor, combatChoices, onRoll, onSaveWork, latestRoll, resolveRoll }} />}
-      {onSaveWork && <SenseMutation key={'sense-' + character.id} {...{ character, activeArmor, combatChoices, onRoll, onSaveWork, latestRoll, resolveRoll }} />}
-      {onSaveWork && <Trailblazing key={'travel-' + character.id} {...{ character, activeArmor, onRoll, onSaveWork }} />}
-      <VehicleSpeed choices={combatChoices} onChange={onCombatChange} />
-      {onSaveWork && <HunterTraps key={'traps-' + character.id} character={character} save={onSaveWork} roll={recordRoll} />}
       <div className="filters">
         <div>
           <label htmlFor="skill-search">Search skills</label>
@@ -61,11 +89,23 @@ export function Skills({ roster, latestRoll, resolveRoll, recordRoll, onSaveWork
           </select>
         </div>
       </div>
-      {(query || filter !== 'all') && <button type="button" onClick={() => {
+      {(query || filter !== 'all') && <button type="button" className="text-button" onClick={() => {
         onSearch('')
         onFilter('all')
+        searchInput.current.focus()
       }}>Clear search and filter</button>}
-      <p>Advancement rank caps · Class {classCap} / Cross-class {crossClass}</p>
+      <div className="skill-shortcuts">
+        <button type="button" aria-controls="skill-activities" onClick={() => openActivity(field)}>
+          Field activities
+          <small>Abilities, vehicles and tracking</small>
+          {status && <strong>{status}</strong>}
+        </button>
+        <button type="button" aria-controls="skill-facilities" onClick={() => openActivity(facilities)}>
+          Workshop and facilities
+          <small>Projects, surgery and access</small>
+          {project && <strong>{project}</strong>}
+        </button>
+      </div>
       <span className="sr-only" role="status">
         {matches.length} skill{matches.length === 1 ? '' : 's'} found.
         {abilityChecks.length > 0 && ` ${abilityChecks.length} untrained ability checks found.`}
@@ -91,12 +131,31 @@ export function Skills({ roster, latestRoll, resolveRoll, recordRoll, onSaveWork
           {filter === 'favorites' && !search ? 'No favorite skills yet. Star a skill in All skills to add it here.' : 'No skills match.'}
         </p>}
       </div>
-      {onSaveWork && <React.Fragment key={character.id}>
-        <Workshop {...{ character, onSaveWork, activeArmor }} onRoll={recordRoll} />
-        <CyberSurgery {...{ character, onSaveWork, onRoll, activeArmor }} />
-      </React.Fragment>}
       <AbilityChecks abilityChecks={abilityChecks} character={character} activeArmor={activeArmor} onRoll={onRoll} />
-      <ResourceAccess key={'facility-' + character.id} character={character} />
+      <details id="skill-activities" className="skill-activities" ref={field} key={'field-' + character.id}>
+        <summary><span>Field activities</span>{status && <strong>{status}</strong>}</summary>
+        {situationalAbilities}
+        <UrbanTracking key={'urban-' + character.id} character={{ ...character, combatChoices }} activeArmor={activeArmor} onRoll={onRoll} />
+        {onSaveWork && <Salvage key={'salvage-' + character.id} {...{ character, roster, activeArmor, combatChoices, onRoll, onSaveWork, latestRoll, resolveRoll }} />}
+        {onSaveWork && <SenseMutation key={'sense-' + character.id} {...{ character, activeArmor, combatChoices, onRoll, onSaveWork, latestRoll, resolveRoll }} />}
+        {onSaveWork && <Trailblazing key={'travel-' + character.id} {...{ character, activeArmor, onRoll, onSaveWork }} />}
+        <VehicleSpeed choices={combatChoices} onChange={onCombatChange} />
+        {onSaveWork && <HunterTraps key={'traps-' + character.id} character={character} save={onSaveWork} roll={recordRoll} />}
+        <button type="button" className="skill-return" onClick={() => backToSkills(field)}>Back to skills</button>
+      </details>
+      <details id="skill-facilities" className="skill-facilities" ref={facilities} key={'facilities-' + character.id}>
+        <summary><span>Workshop and facilities</span>{project && <strong>{project}</strong>}</summary>
+        {onSaveWork && <React.Fragment key={character.id}>
+          <Workshop {...{ character, onSaveWork, activeArmor }} onRoll={recordRoll} />
+          <CyberSurgery {...{ character, onSaveWork, onRoll, activeArmor }} />
+        </React.Fragment>}
+        <ResourceAccess key={'facility-' + character.id} character={character} />
+        <button type="button" className="skill-return" onClick={() => backToSkills(facilities)}>Back to skills</button>
+      </details>
+      <details className="skill-caps">
+        <summary><span>Advancement rank caps</span></summary>
+        <p>Class {classCap} / Cross-class {crossClass}</p>
+      </details>
     </section>
   )
 }

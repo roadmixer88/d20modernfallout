@@ -61,6 +61,12 @@ Equipped attacks and damage rolls precede generic rolls, special attacks and ref
 
 The simulated tester found the Club rolls and initiative and verified that fighting defensively appeared in the summary and attack breakdown. The tester found three similar option labels confusing. The revised labels are **Abilities and effects**, **Target and modifiers** and **Weapon settings**. Browser checks covered the sample weapon rolls and the 375-pixel layout, including a fix for wrapping weapon names.
 
+## Skills follow-up
+
+Search and one filter come first. Favorite stars, totals and rolls stay on each skill row. Field activities and Workshop and facilities open below the results and matching ability checks. Their shortcuts show active effects, vehicle penalties, pending checks and the current project. Back to skills restores search focus without clearing the query or filter. Advancement rank caps remain available in a collapsed section.
+
+The simulated tester found, starred and rolled Survival, filtered to Favorites, checked the vehicle penalty and returned from both panels without losing the filter. Rowan had no eligible workshop projects, so the panel now names the feats that unlock them. Browser checks at desktop and 375-pixel widths covered the list layout. On mobile, setting Highway changed Rowan’s Survival total from +2 to +0 and the shortcut showed the −2 penalty after returning to search.
+
 ## Checks for the refactor
 
 - On a phone and by keyboard, reach an owned weapon, skill search and equipped attack without crossing unrelated configuration controls. Check both a new character and one with an extensive inventory.
