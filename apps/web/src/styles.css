@@ -68,6 +68,31 @@ h3 { margin: 1.4rem 0 .6rem; }
 }
 .panel, .overview-tools > .situational { border: 1px solid var(--border); border-radius: .55rem; padding: clamp(.8rem, 2vw, 1.35rem); background: var(--panel); min-width: 0; }
 .overview-rows { border-block-start: 1px solid var(--border); }
+.overview-hp {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 .5rem;
+}
+.overview-hp:has([aria-expanded="true"]), .overview-hp:has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.overview-hp .overview-row-summary strong { color: var(--accent); font-size: 1.3rem; }
+.overview-grid [aria-label="Injury and recovery"] {
+  margin-block: .65rem; padding: .75rem; border-left: .25rem solid var(--pencil); background: var(--paper);
+}
+.overview-grid [aria-label="Injury and recovery"] h3 { margin-top: 0; }
+.overview-grid :is(.overview-rest, .overview-check-tools) { margin-top: .75rem; }
+.overview-grid :is(.overview-rest, .overview-check-tools, .turn-options, .quick-combat-options)[open] {
+  padding: 0 .65rem .65rem; overflow-wrap: anywhere;
+}
+.overview-grid :is(.overview-rest, .overview-check-tools, .turn-options, .quick-combat-options)[open] > summary {
+  padding-inline: 0;
+}
+.overview-grid :is(.overview-rest, .overview-check-tools, .turn-options, .quick-combat-options) :is(input, select, button) {
+  max-width: 100%;
+}
+.overview-tools .turn-options > label { margin-block: .4rem; }
+.overview-tools .turn-options > button { margin-bottom: .5rem; }
 .overview-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; border-bottom: 1px solid var(--border); }
 .overview-row-summary {
   display: grid; grid-template-columns: 1rem minmax(0, 1fr) minmax(0, max-content);

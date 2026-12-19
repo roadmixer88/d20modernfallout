@@ -131,7 +131,7 @@ function TransferPoints({ officers, character, act }) {
   </details>
 }
 
-export function SituationalAbilities({ combatView, hasTurn, character, roster, equipment, onAction, nearbyJinx, onNearbyJinx }) {
+export function SituationalAbilities({ overview, combatView, hasTurn, character, roster, equipment, onAction, nearbyJinx, onNearbyJinx }) {
   const [selected, select] = useState('')
   const [message, report] = useState('')
   const abilities = availableAbilities(character)
@@ -167,6 +167,11 @@ export function SituationalAbilities({ combatView, hasTurn, character, roster, e
         {abilities.some(item => item.limit?.period === 'harvest') && ' Unclaimed Bonsai harvests carry over.'}</small>
   const resetButtons = ['day', 'week'].filter(period => periods.includes(period)).map(period =>
         <button key={period} type="button" onClick={() => act({ type: period })}>New {period}</button>)
+  const compact = overview || combatView
+  const totalDefense = <button type="button" onClick={() => act({ type: 'total-defense' })}
+        title={character.hp <= 0 ? 'Spend your one disabled action.' : 'Spend your attack action for one round. You may move but take no other actions.'}>
+        Total Defense · +{totalDefenseBonus(character)} dodge
+      </button>
   return <div className="situational">
     {pendingAttack(character)
       ? <button type="button" onClick={() => act({ type: 'finish-disabled', action: 'attack' })}>Finish attack · −1 HP</button>
@@ -174,16 +179,13 @@ export function SituationalAbilities({ combatView, hasTurn, character, roster, e
         <button type="button" onClick={() => act({ type: 'finish-disabled', action: 'move' })}>Finish move</button>
         <button type="button" onClick={() => act({ type: 'finish-disabled', action: 'strenuous' })}>Finish strenuous action · −1 HP</button>
       </>}
-    {!combatView && jinx}
+    {!compact && jinx}
     {hasJinx(character, nearbyJinx) && <small>Jinxed · Natural 1 or 2 fails attacks, confirmations and skill checks.</small>}
-    {actionBlock ? <p>{actionBlock}</p> :
-      <button type="button" onClick={() => act({ type: 'total-defense' })}
-        title={character.hp <= 0 ? 'Spend your one disabled action.' : 'Spend your attack action for one round. You may move but take no other actions.'}>
-        Total Defense · +{totalDefenseBonus(character)} dodge
-      </button>}
-    {combatView
-      ? (showJinx || canReset || (!actionBlock && (ability || officers.length > 0))) && <details className="turn-options">
+    {actionBlock ? <p>{actionBlock}</p> : !overview && totalDefense}
+    {compact
+      ? (showJinx || canReset || (!actionBlock && (overview || ability || officers.length > 0))) && <details className="turn-options">
         <summary><span>Abilities and effects</span></summary>
+        {overview && !actionBlock && totalDefense}
         {jinx}
         {abilitiesPanel}
         {resetHint}
@@ -204,12 +206,12 @@ export function SituationalAbilities({ combatView, hasTurn, character, roster, e
       {row.avoidFatigue && <button type="button" disabled={character.actionPoints < 1 || spentThisRound(character) >= actionPointLimit(character)}
         onClick={() => act({ type: 'end', id: row.id, prevent: true })}>End without fatigue · 1 AP</button>}
     </div>)}
-    {!combatView && resetHint}
+    {!compact && resetHint}
     <div className="ability-clock">
       {(character.initiativeCount != null || periods.includes('round') || active.some(row => row.duration === 'round')) && <button type="button" onClick={() => act({ type: 'round' })}>Next round</button>}
       {(character.initiativeCount != null || periods.includes('combat') || active.some(row => row.duration === 'combat')) &&
         <button type="button" onClick={() => act({ type: 'combat' })}>End combat</button>}
-      {!combatView && resetButtons}
+      {!compact && resetButtons}
     </div>
     <div role="status">{message}</div>
   </div>

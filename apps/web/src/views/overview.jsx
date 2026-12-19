@@ -114,8 +114,6 @@ function Conditions({ character, equipment, onSave, onDismiss, onEvent }) {
       <h3 id="conditions-heading">Conditions</h3>
       {onSave && <CustomCondition targets={targets} onSave={draft => saveDraft(draft)} />}
     </div>
-    {onSave && (featCount(character, 'Ultra Immune System') > 0 || hasMutation(character, 'Ultra Immune System')) &&
-      <ConvertDrain character={character} onSave={saveDraft} />}
     {conditions.some(condition => condition.durationMinutes != null || condition.durationText) &&
       <p>Resolve each dose when its in-game duration ends. Doses appear in the order taken.</p>}
     {message && <p role="status">{message}</p>}
@@ -185,12 +183,15 @@ function Conditions({ character, equipment, onSave, onDismiss, onEvent }) {
         </li>
       })}
     </ul> : !saved.length && <p>No active conditions.</p>}
+    {onSave && (featCount(character, 'Ultra Immune System') > 0 || hasMutation(character, 'Ultra Immune System')) &&
+      <ConvertDrain character={character} onSave={saveDraft} />}
   </section>
 }
 
 export function Overview({ combatChoices, onCombatChange, situationalAbilities, character, onNavigate, onEdit, onPreviewSearch, onRoll, activeArmor, equipment,
   latestRoll, onResolveRoll, onRecovery,
   favoriteSkills, onToggleFavorite, onSaveCondition, onDismissCondition, onAddictionEvent, onUpdateTemporaryHp }) {
+  const maximum = character.play.find(([label]) => label === 'Max HP')
   const physicalReduction = damageReduction(character, activeArmor, true)
   const saves = character.saves.filter(([name]) => Object.hasOwn(saveAbilities, name))
   const otherTotals = character.saves.filter(([name]) => !Object.hasOwn(saveAbilities, name))
@@ -210,19 +211,19 @@ export function Overview({ combatChoices, onCombatChange, situationalAbilities, 
         <h2 id="section-heading" tabIndex={-1}>Overview</h2>
         <h3>Play stats</h3>
         <div className="overview-rows">
-          <OverviewRow stat={['Current HP', character.hp]}>
-            <EditField field="hp" label="Current HP" value={character.hp} type="number" required onEdit={onEdit} />
-          </OverviewRow>
-          <RestPreview character={character} />
-          <InjuryRecovery key={character.id} {...{ character, activeArmor, onRoll, latestRoll, onResolveRoll, onRecovery }} />
-          {carrying(character, activeArmor).overloaded && <p role="status">Over capacity. Store or drop gear before attacking.</p>}
+          <div className="overview-hp">
+            <OverviewRow stat={['Current HP', character.hp]}>
+              <EditField field="hp" label="Current HP" value={character.hp} type="number" required onEdit={onEdit} />
+            </OverviewRow>
+            {maximum && <OverviewRow stat={playTotal(character, maximum, activeArmor)} />}
+          </div>
           {activeTemporaryPools(character).map(condition =>
             <OverviewRow key={condition.id} stat={[`Temporary HP (${condition.name})`, condition.temporaryHp]}>
               <p>Deduct damage here first. Apply any excess to Current HP.</p>
               <EditField field={`temp-hp-${condition.id}`} label="Remaining temporary HP" value={condition.temporaryHp}
                 type="number" required onEdit={(_, value) => onUpdateTemporaryHp(condition.id, value)} />
             </OverviewRow>)}
-          {character.play.map(stat => {
+          {character.play.filter(stat => stat !== maximum).map(stat => {
             const current = playTotal(character, stat, activeArmor)
             return <React.Fragment key={stat[0]}>
               <OverviewRow stat={current} actions={onRoll && !character.initiativePlan?.ready && !character.initiativePlan?.replacesTurn && stat[0] === 'Initiative' &&
@@ -235,7 +236,10 @@ export function Overview({ combatChoices, onCombatChange, situationalAbilities, 
             <EditField field="actionPoints" label="Action Points" value={character.actionPoints}
               type="number" required onEdit={onEdit} />
           </OverviewRow>
+          <InjuryRecovery key={character.id} {...{ character, activeArmor, onRoll, latestRoll, onResolveRoll, onRecovery }} />
+          {carrying(character, activeArmor).overloaded && <p role="status">Over capacity. Store or drop gear before attacking.</p>}
         </div>
+        <RestPreview character={character} />
       </section>
       <aside key={`overview-tools-${character.id}`} className="overview-tools" aria-label="Rolls and situational abilities">
         <section className="panel quick-rolls" aria-labelledby="quick-rolls-heading">
@@ -274,15 +278,17 @@ export function Overview({ combatChoices, onCombatChange, situationalAbilities, 
         <div className="overview-rows">{saves.map(stat => (
           <SavingThrow key={stat[0]} character={{ ...character, combatChoices }} stat={stat} onRoll={onRoll} activeArmor={activeArmor} />
         ))}</div>
-        {onRoll && <Weather key={character.id} character={{ ...character, combatChoices }} activeArmor={activeArmor} onRoll={onRoll} />}
-        <h3>Level checks</h3>
-        <div className="overview-rows">
-          <ResistIntimidation character={character} activeArmor={activeArmor} onRoll={onRoll} />
-        </div>
         {otherTotals.length > 0 && <>
           <h3>Other totals</h3>
           <div className="overview-rows">{otherTotals.map(stat => <OverviewRow key={stat[0]} stat={adjustedTotal(stat)} />)}</div>
         </>}
+        <details className="overview-check-tools">
+          <summary><span>Situational checks</span></summary>
+          {onRoll && <Weather key={character.id} character={{ ...character, combatChoices }} activeArmor={activeArmor} onRoll={onRoll} />}
+          <div className="overview-rows">
+            <ResistIntimidation character={character} activeArmor={activeArmor} onRoll={onRoll} />
+          </div>
+        </details>
       </section>
       <Conditions key={character.id} character={character} equipment={equipment} onSave={onSaveCondition} onDismiss={onDismissCondition} onEvent={onAddictionEvent} />
     </div>

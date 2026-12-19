@@ -10,6 +10,8 @@ const sheet = () => render(<CharacterSheet loadCatalog={async () => []} />)
 const actor = { ...sampleCharacter, id: 'hero', created: true, actionPoints: 2 }
 const button = (root, name) => [...root.querySelectorAll('button')].find(b => b.textContent === name)
 const roll = root => click(root.querySelector('[aria-label="Roll Dexterity"]'))
+const attackField = (root, name) => [...root.querySelectorAll('.attack-options label')]
+  .find(label => label.textContent.startsWith(name) && !label.closest('.unarmed-strike'))
 
 test('Hypersensitivity allows one Blind-Fight reroll on the custom percentile roll', () => {
   saveCharacter(localStorage, { ...actor, feats: [], mutations: [{ name: 'Hypersensitivity' }] })
@@ -49,7 +51,7 @@ test.each([false, true])('AP updates only the unarmed result after editing anoth
   if (prior) click(root.querySelector('[aria-label="Roll Club attack"]'))
   const strike = root.querySelector('.unarmed-strike')
   changeValue(strike.querySelector('input[type=number]'), '15')
-  const target = [...root.querySelectorAll('.attack-options label')].find(l => l.textContent.includes('Target Defense'))
+  const target = attackField(root, 'Target Defense')
   const random = vi.spyOn(Math, 'random').mockReturnValueOnce(.46).mockReturnValue(.99)
   try {
     click(strike.querySelector('[aria-label="Roll Unarmed attack"]'))
@@ -77,7 +79,7 @@ test('Action Trust can confirm a Club critical without another confirmation roll
   saveCharacter(localStorage, { ...actor, id: 'officer', name: 'Sky', classes: [{ name: 'Field Officer', levels: 10 }] })
   saveCharacter(localStorage, actor)
   const root = sheet()
-  const target = [...root.querySelectorAll('.attack-options label')].find(l => l.textContent.includes('Target Defense'))
+  const target = attackField(root, 'Target Defense')
   changeValue(target.querySelector('input'), '15')
   const random = vi.spyOn(Math, 'random').mockReturnValueOnce(.99).mockReturnValueOnce(.46).mockReturnValue(0)
   try {
@@ -95,7 +97,7 @@ test('turn choices follow the active sheet while roll history stays with each ch
   saveCharacter(localStorage, { ...actor, id: 'other' })
   saveCharacter(localStorage, actor)
   const root = sheet()
-  const speed = () => root.querySelector('.attack-options select')
+  const speed = () => attackField(root, 'Vehicle speed').querySelector('select')
   const hero = root.querySelector('.creation-entry select')
   const labels = () => [...root.querySelectorAll('.roll-entry .roll-label')].map(node => node.textContent)
   roll(root)

@@ -55,7 +55,11 @@ test('Power Attack and Combat Expertise cap independently at BAB on the sheet (C
   const actor = hero('Power Attack', 'Combat Expertise')
   const onRoll = vi.fn()
   const root = render(<QuickAttacks character={actor} onRoll={onRoll} />)
-  const [power, expertise] = root.querySelectorAll('.attack-options input[type="number"]')
+  click(root.querySelector('.attack-options summary'))
+  const trade = name => [...root.querySelectorAll('.attack-options label')]
+    .find(label => label.textContent.startsWith(name)).querySelector('input')
+  const power = trade('Power Attack')
+  const expertise = trade('Combat Expertise')
   changeValue(power, '7')
   changeValue(expertise, '1')
   expect(meleeTrades(actor, { power: 7, expertise: 1 })).toMatchObject({ power: 2, expertise: 1 })

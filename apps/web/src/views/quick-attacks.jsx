@@ -16,8 +16,13 @@ export function QuickAttacks({ character, equipment, onRoll, onNavigate, combatC
   const [expanded, setExpanded] = useState(false)
   const species = startingSpecies.find(species => species.name === character.species)
   const { weapons, activeArmor, catalog } = equipment ?? equipmentLoadout(character)
+  const combatLink = onNavigate && <button type="button" className="text-button quick-combat-link"
+    onClick={() => onNavigate('combat')}>Open Combat</button>
   if (combatActionBlock(character)) {
-    return <Strike {...{ character, species, activeArmor, onCombatChange }} profiles={[]} />
+    return <>
+      <Strike {...{ character, species, activeArmor, onCombatChange }} profiles={[]} />
+      {combatLink}
+    </>
   }
   const attacks = namedAttacks(character, species, weapons)
   const profiles = attacks.map(weapon => weaponProfile(character, species, activeArmor, weapon))
@@ -26,8 +31,12 @@ export function QuickAttacks({ character, equipment, onRoll, onNavigate, combatC
     item.catalogId && (item.id === armorId || weaponIds.includes(item.id)))
   const loading = needsCatalog && catalog?.status === 'loading'
 
+  const strike = <Strike {...{ character, species, activeArmor, onRoll, onCombatChange, profiles }} />
   return <section className="quick-attacks" aria-labelledby="quick-attacks-heading">
-    <h3 id="quick-attacks-heading">Attacks</h3>
+    <div className="quick-attack-heading">
+      <h3 id="quick-attacks-heading">Attacks</h3>
+      {combatLink}
+    </div>
     {loading && <p role="status">Loading equipped items…</p>}
     {needsCatalog && catalog?.status === 'error' && (
       <p>Some equipped items may be missing. <button type="button" onClick={catalog.retry}>Retry catalog</button></p>
@@ -52,7 +61,6 @@ export function QuickAttacks({ character, equipment, onRoll, onNavigate, combatC
       })}</div>
       <button type="button" className="text-button" onClick={() => onNavigate('gear')}>Equip in Gear</button>
     </>}
-    <Strike {...{ character, species, activeArmor, onRoll, onCombatChange, profiles }} />
-    {onRoll && <AttackOptions {...{ character, onCombatChange, attacks, species }} />}
+    {onRoll ? <AttackOptions {...{ character, onCombatChange, attacks, species }}>{strike}</AttackOptions> : strike}
   </section>
 }

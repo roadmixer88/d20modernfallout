@@ -83,8 +83,10 @@ test('Quick Rolls offers generic attacks and Gear when unequipped, with separate
   const sheet = render(<QuickAttacks {...{ character, onRoll, onNavigate }} />)
   click(sheet.querySelector('[aria-label="Roll Ranged attack"]'))
   expect(onRoll).toHaveBeenCalledWith(expect.objectContaining({ label: 'Ranged attack', modifier: 4 }))
-  click(sheet.querySelector('.text-button'))
+  click([...sheet.querySelectorAll('button')].find(node => node.textContent === 'Equip in Gear'))
   expect(onNavigate).toHaveBeenCalledWith('gear')
+  click(sheet.querySelector('.quick-combat-link'))
+  expect(onNavigate).toHaveBeenCalledWith('combat')
   const linked = { ...character, inventory: [{ id: 'item', catalogId: 'homebrew.test' }], equipped: { weaponIds: ['item'] } }
   const retry = vi.fn()
   const show = status => render(<QuickAttacks character={linked} onRoll={onRoll} onNavigate={onNavigate}

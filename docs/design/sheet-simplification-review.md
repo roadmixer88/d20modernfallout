@@ -67,6 +67,12 @@ Search and one filter come first. Favorite stars, totals and rolls stay on each 
 
 The simulated tester found, starred and rolled Survival, filtered to Favorites, checked the vehicle penalty and returned from both panels without losing the filter. Rowan had no eligible workshop projects, so the panel now names the feats that unlock them. Browser checks at desktop and 375-pixel widths covered the list layout. On mobile, setting Highway changed Rowan’s Survival total from +2 to +0 and the shortcut showed the −2 penalty after returning to search.
 
+## Overview follow-up
+
+Current and maximum HP sit together. Injury decisions and pending actions stay visible, while routine recovery sits under Rest and treatment. Quick Rolls keeps weapon attacks, damage and favorite skills accessible alongside a shortcut to Combat.
+
+The simulated player starred and rolled Survival, rolled Initiative and a Club attack, added Fog, and found both recovery previews and Full attack. The player found the two options labels easy to confuse, so the shared controls now say Full attack and tactics. A separate browser check covered desktop and 375 px layouts and a phone-width Initiative roll.
+
 ## Checks for the refactor
 
 - On a phone and by keyboard, reach an owned weapon, skill search and equipped attack without crossing unrelated configuration controls. Check both a new character and one with an extensive inventory.

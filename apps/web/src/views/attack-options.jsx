@@ -3,7 +3,7 @@ import { VehicleSpeed } from './vehicle-speed.jsx'
 import { remainingRounds } from '../../../../packages/rules/firearms.js'
 import { plasmaTarget } from '../../../../packages/rules/future-shot.js'
 import { actsAsDisabled, pendingAttack } from '../../../../packages/rules/injury-recovery.js'
-import React from 'react'
+import React, { useLayoutEffect, useRef } from 'react'
 import { NervePinch } from './feat-actions.jsx'
 import { GravitySnare } from './gravity-snare.jsx'
 import { adjacentTarget, isLongarm, meleeTrades, objectSizes, improvisedAttack, rabidAttack } from '../../../../packages/rules/attack-options.js'
@@ -12,7 +12,7 @@ import { diceFormula } from '../../../../packages/rules/dice.js'
 import { unarmedConfirmation, unarmedHit } from '../../../../packages/rules/unarmed.js'
 import { RollButton } from '../components/rolls.jsx'
 
-export function AttackOptions({ grouped = false, character, onCombatChange, attacks, species }) {
+export function AttackOptions({ children, grouped = false, character, onCombatChange, attacks, species }) {
   const choices = character.combatChoices ?? {}
   const { maxPower, maxExpertise, power, expertise } = meleeTrades(character, choices)
   const ranged = attacks.some(item => item.attackType === 'Ranged')
@@ -31,6 +31,17 @@ export function AttackOptions({ grouped = false, character, onCombatChange, atta
   const thrown = !!choices.size && !!choices.thrown
   const sizes = objectSizes.filter(size => improvisedAttack(character, species, size, thrown))
   const canThrow = !!improvisedAttack(character, species, choices.size, true)
+  const panel = useRef(null)
+  const paired = choices.last?.id?.startsWith('hand-') || choices.cleave?.rollKey?.startsWith('hand-')
+  const unarmed = !!(choices.unarmed?.last || choices.unarmed?.cleave)
+  const pending = pendingAttack(character)
+  useLayoutEffect(() => {
+    if (!children || !panel.current || !(pending || paired || unarmed)) return
+    panel.current.open = true
+    const strike = panel.current.querySelector('.quick-strike')
+    if (paired) strike.querySelector('.paired-attacks')?.closest('details')?.setAttribute('open', '')
+    if (unarmed) strike.querySelector('.unarmed-strike')?.setAttribute('open', '')
+  }, [!!children, paired, unarmed, pending])
   if (!onCombatChange) return null
   const summary = [
     choices.target !== '' && choices.target != null && 'Defense ' + choices.target,
@@ -97,8 +108,10 @@ export function AttackOptions({ grouped = false, character, onCombatChange, atta
     {plasma && number('Armor included in Defense (plasma-coated only)', 'targetArmor', choices.targetArmor ?? '')}
   </>
   const clear = <button type="button" onClick={() => onCombatChange({})}>Clear combat choices</button>
-  return <details className="attack-options">
-    <summary>{grouped ? 'Target and modifiers' : 'Attack options'}{summary.length > 0 && ' · ' + summary.join(' · ')}</summary>
+  const label = children ? 'Full attack and tactics' : grouped ? 'Target and modifiers' : 'Attack options'
+  return <details className={children ? 'attack-options quick-combat-options' : 'attack-options'} ref={panel}>
+    <summary><span>{label}</span>{summary.length > 0 && ' · ' + summary.join(' · ')}</summary>
+    {children && <section className="quick-strike" aria-label="Full attack, defense and unarmed strike">{children}</section>}
     {grouped ? <>
       <fieldset className="attack-choice-group">
         <legend>Target</legend>

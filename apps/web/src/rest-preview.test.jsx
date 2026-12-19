@@ -15,6 +15,7 @@ test('Rest preview · actual fifth level heals five or ten without editing Curre
   const before = loadCharacter(localStorage)
   const root = render(<CharacterSheet />)
   const panel = root.querySelector('.rest-preview')
+  click(root.querySelector('.overview-rest > summary'))
   click(panel.querySelector('summary'))
   expect(panel.textContent).toContain('8 hours of sleep → 15 HP')
   expect(panel.textContent).toContain('24 hours of complete bed rest → 20 HP')

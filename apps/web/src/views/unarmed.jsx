@@ -64,7 +64,7 @@ export function Unarmed({ character, activeArmor, attack, damage, onRoll, street
     <div className="disclosure-body">
       <p>{profile.trained && 'Counts as armed · '}Threat {threat < 20 ? threat + '–20' : '20'} · ×{criticalFactor}
         {automatic ? ' · Threats automatically confirm on a hit' : confirmations === 2 ? ' · Confirm twice' : ''}</p>
-      <label>Target Defense (optional)
+      <label>Unarmed target Defense (optional)
         <input type="number" step="1" value={defense} onChange={event => {
           update({ defense: event.target.value, last: null, choices: { ...choices, confirmed: false } })
         }} />

@@ -1,4 +1,8 @@
-.quick-attacks h3 { margin-top: 0; }
+.quick-attack-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+.quick-attack-heading h3 { margin: 0; }
+.quick-combat-link { font-weight: 600; }
+.quick-strike { margin-bottom: .6rem; }
+.quick-strike + div { border-top: 1px solid var(--border); }
 .quick-attacks > .attack-options { margin-top: .5rem; }
 .attack-options { flex: 1 0 100%; min-width: 0; font-size: .9rem; }
 .attack-options > div {
