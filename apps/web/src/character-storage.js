@@ -119,7 +119,7 @@ function validRows(saved) {
     && rows('inventory', item => item && prepareInventoryRow(item).row)
 }
 
-function validCharacter(record) {
+export function validCharacter(record) {
   return record?.created === true && typeof record.id === 'string' && record.id.trim()
     && typeof record.name === 'string' && record.name.trim()
     && record.rankCaps !== undefined && sheetLists.every(key => Array.isArray(record[key])) && validRows(record)
@@ -293,7 +293,7 @@ function restoreWholeRanks(character) {
   }
 }
 
-function restoreCreatedCharacter(created) {
+export function restoreCreatedCharacter(created) {
   restoreWholeRanks(created)
   if (created.initiativePlan) created.initiativePlan = restoreInitiativePlan(created.initiativePlan)
   normalizeOrigin(created)

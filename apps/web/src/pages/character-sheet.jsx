@@ -20,7 +20,7 @@ import { SituationalAbilities } from '../views/situational-abilities.jsx'
 
 export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetchEquipmentCatalog, initialScreens } = {}) {
   const { character, roster, persist, createCharacter, switchCharacter, removeCharacter,
-    refreshGear, creationStatus, setCreationStatus } = useRoster(storage)
+    refreshGear, creationStatus, setCreationStatus, importCharacter, hasPendingAllies } = useRoster(storage)
   const [location, setLocation] = useState({ section: 'overview' })
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('all')
@@ -136,6 +136,19 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     resetSection()
   }
 
+  function addFromFile(record) {
+    if (!character.created && noteDrafts.read()?.draft) {
+      return { ok: false, message: 'Finish the sample note before opening another character.' }
+    }
+    const result = importCharacter(record)
+    if (result.ok) {
+      resetTurn()
+      dismissGearNotice()
+      resetSection('section-heading')
+    }
+    return result
+  }
+
   function cancelCreation() {
     setCreating(false)
     navigate('overview')
@@ -200,6 +213,8 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     <div className={fullHistory ? 'sheet sheet-full-history' : 'sheet'} ref={sheet}>
       <CharacterHeader key={character.id} character={character} onNavigate={navigate} onEdit={edit} />
       <RosterControls character={character} roster={roster} status={creationStatus}
+        catalog={catalog} onImport={addFromFile} hasPendingAllies={hasPendingAllies}
+        getNoteDraft={() => Boolean(noteDrafts.read()?.draft)} onReturnToNotes={() => navigate('campaign', 'edit-notes')}
         onCreate={() => setCreating(true)} onSwitch={selectCharacter} onRemove={removeActive} />
       <SectionNav active={fullHistory ? '' : location.section} onNavigate={navigate} />
       {!fullHistory && gearNotice && <p role="status" className="status">{gearNotice}{' '}

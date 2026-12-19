@@ -14,6 +14,12 @@ The application has no writable HTTP endpoints. The Node API accepts only `GET` 
 
 Only the GM publishes catalog changes through deployment. The CLI's `--append` and `--update` commands edit the local working copy. They never contact the server. Deploy the reviewed files and restart the API to make changes available to players.
 
+## Character files
+
+Open **Character files** beside **Create character**. Choose **Download character** to save a JSON copy of the active sheet. Finish open edits first. The download includes applied session-only changes, custom gear and private notes in plain text. It excludes other characters, unfinished forms, roll history and temporary targeting choices. Each download captures one moment. Browser autosave continues separately.
+
+To restore a file or move to another browser, choose **Load character file**, review the character and warnings, then select **Add as new character**. The sheet saves a new roster entry and keeps existing characters. Check catalog-linked items if the destination uses a different catalog. Keep the original file until you have verified the new character after a reload.
+
 ## Editing in more than one tab
 
 Use one tab per character when possible. The sheet checks the latest saved records before writing. If another tab already changed or removed a character involved in an edit, the sheet keeps your edits in the current tab and shows a **Session only** warning. Switching characters does not overwrite the newer record.

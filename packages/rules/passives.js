@@ -102,7 +102,7 @@ export function livingAnatomyRanks(character) {
 }
 
 export function restorePassives(character) {
-  if (!character.created || character.passiveVersion || !Array.isArray(character.saves) ||
+  if (!character.created || character.sampleOrigin || character.passiveVersion || !Array.isArray(character.saves) ||
       !Array.isArray(character.skills)) return character
   // Old level awards already changed their totals. A label in a hand-maintained
   // breakdown also takes precedence over inferred missing starting credit.

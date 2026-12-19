@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { reconcileCombatState } from '../../../packages/rules/total-defense.js'
 import { preserveDeath } from '../../../packages/rules/injury-recovery.js'
+import { wreckKey } from '../../../packages/rules/salvage-identity.js'
 import { refreshCatalogGear } from './character-inventory.js'
 import {
   loadSheet, refreshStoredGear, removeSavedCharacter, saveCharacter, selectSavedCharacter, unsafeSave,
@@ -51,6 +52,32 @@ export function useRoster(storage) {
     setCreationStatus(persist(created))
   }
 
+  // Unlike an edit, an import must not enter the session until the write succeeds.
+  function importCharacter(record) {
+    if (!storage || blocked.roster || blocked.sample) {
+      return { ok: false, message: 'Browser storage is unavailable or unreadable. Check it before adding a character.' }
+    }
+    if (!character.created && pending.has(activeId)) {
+      return { ok: false, message: 'The sample has session-only edits. Download it first, then reload the sheet before importing.' }
+    }
+    if (!record.created || versions.has(record.id) || roster.some(member => member.id === record.id)) {
+      return { ok: false, message: 'Character ID already in use. Try adding the character again.' }
+    }
+    const claimed = new Set(roster.flatMap(member => member.salvaged?.map(row => wreckKey(row.name)) ?? []))
+    if (record.salvaged?.some(row => claimed.has(wreckKey(row.name)))) {
+      return { ok: false, message: 'A wreck in this file has already been salvaged by a roster member.' }
+    }
+    const next = new Map(versions)
+    const status = saveCharacter(storage, record, [], blocked, next)
+    if (status !== 'Saved.') {
+      return { ok: false, message: 'Character not added. Check browser storage, available space and roster conflicts.' }
+    }
+    setSession(session({ ...state, character: record, roster: [...roster, record], versions: next }))
+    const message = `Added ${record.name} to this browser.`
+    setCreationStatus(message)
+    return { ok: true, message }
+  }
+
   function switchCharacter(id) {
     if (!roster.some(member => member.id === id)) return false
     const status = versions.has(id) ? selectSavedCharacter(storage, id, blocked, versions) : unsaved
@@ -93,6 +120,7 @@ export function useRoster(storage) {
     return notices
   }
 
-  return { character, roster, persist, switchCharacter, createCharacter, removeCharacter, refreshGear,
+  return { character, roster, persist, switchCharacter, createCharacter, removeCharacter, refreshGear, importCharacter,
+    hasPendingAllies: pending.get(activeId)?.length > 1,
     creationStatus, setCreationStatus }
 }

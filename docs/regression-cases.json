@@ -199,6 +199,15 @@
     "Carrier load · partial ammunition weight and fractional boundaries",
     "Carrier load · transfer and retrieve a stack while checking one temporary manifest"
   ],
+  "apps/web/src/character-file.test.js": [
+    "character codec · bounds files before reading and accepts large applied notebooks",
+    "character codec · download releases temporary resources even when the click fails",
+    "character codec · filenames retain Unicode and remove unsafe characters without renaming the hero",
+    "character codec · portable envelope excludes roster, drafts, rolls and turn choices",
+    "character codec · preserves references and migrates ranks and totals on an independent copy",
+    "character codec · rejects malformed envelopes and broken nested records before preview",
+    "character codec · warns about external initiative and catalog links without discarding possessions"
+  ],
   "apps/web/src/character-storage.test.js": [
     "a failed read or quota error keeps the original roster intact",
     "accepts whole numbers, clears temporary values and rejects invalid edits",
@@ -313,6 +322,10 @@
   "apps/web/src/compendium-sync.test.js": [
     "FUTURE-15 requires the opposing check and the size-adjusted DC for a damaging sideswipe",
     "Past PDF pp. 35–36 and PAST-01 place Sweep at different levels"
+  ],
+  "apps/web/src/components/character-files.test.jsx": [
+    "Character files · download retry keeps local warnings and excludes live note drafts",
+    "Character files · preview, cancel, retry and confirm only one new character"
   ],
   "apps/web/src/components/character-header.test.jsx": [
     "renders identity as text, links to progression and selects the current occupation"
@@ -990,6 +1003,13 @@
     "daily recovery keeps progress on failure, resets on reuse and ends after five successes",
     "each Voodoo Plus dose loses its own temporary HP and causes its own crash",
     "food and drink decrement inventory without creating stat modifiers"
+  ],
+  "apps/web/src/pages/character-sheet-files.test.jsx": [
+    "character files · a created multiclass hero keeps advancement and gear through a browser transfer",
+    "character files · a failed write keeps the current sheet and retry adds a separate copy",
+    "character files · download includes applied session edits without exporting allies or changing the saved copy",
+    "character files · duplicate wreck claims cannot overwrite a saved roster",
+    "character files · sample keeps its illustrated attacks, saves and equipment through import and reload"
   ],
   "apps/web/src/pages/character-sheet-gear.test.jsx": [
     "a late catalog refresh updates linked gear, clamps the loaded count and preserves selections and offline rows",

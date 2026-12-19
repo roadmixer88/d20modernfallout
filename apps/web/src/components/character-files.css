@@ -1,0 +1,14 @@
+#character-files { flex: 1 0 100%; min-width: 0; }
+.character-file-panel {
+  padding: .8rem; border: 1px solid var(--border); border-radius: .4rem;
+  display: grid; gap: .7rem; overflow-wrap: anywhere;
+}
+.character-file-panel :is(h3, p) { margin: 0; }
+.character-file-panel .status:empty { margin: 0; height: 0; }
+.character-file-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.character-file-preview { display: grid; gap: .55rem; border-top: 1px solid var(--border); padding-top: .75rem; }
+.character-file-panel [role=alert] { color: var(--pencil); font-weight: 600; }
+@media (max-width: 36rem) {
+  .character-file-actions { flex-direction: column; }
+  .character-file-actions button { min-height: 44px; }
+}

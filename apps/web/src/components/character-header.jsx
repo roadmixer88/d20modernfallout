@@ -12,7 +12,7 @@ export function CharacterHeader({ character, onNavigate, onEdit }) {
       <div className="identity">
         <SheetBrand showManual />
         <h1>{name}</h1>
-        {character.created
+        {character.created && !character.sampleOrigin
           ? <p className="sample-label">{[character.species, character.background, character.origin].filter(Boolean).join(' · ')}</p>
           : <p className="sample-label">Sample character · Illustrative values</p>}
         <button type="button" className="text-button" onClick={() => onNavigate('progression')}>
@@ -24,7 +24,7 @@ export function CharacterHeader({ character, onNavigate, onEdit }) {
         <Disclosure label="Character details" summary={occupation}>
           <EditField field="name" label="Character name" value={name} required onEdit={onEdit} />
           <EditField field="player" label="Player" value={player} onEdit={onEdit} />
-          {character.created
+          {character.created && !character.sampleOrigin
             ? <p>Starting occupation · {occupation || 'None'}{character.age ? ' · Age ' + character.age : ''}</p>
             : <EditField field="occupation" label="Starting occupation" value={occupation}
               options={[...new Set([occupation, ...occupationOptions])]} onEdit={onEdit} />}

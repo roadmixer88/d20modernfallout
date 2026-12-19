@@ -154,7 +154,7 @@ export function weaponProfile(character, species, activeArmor, weapon) {
   const attackBonus = weapon.attackModifier ?? summary.match(/([+−-]?\d+)\s+attack\b/i)?.[1]
   let damage = weapon.damage ?? summary.match(/(\d*d\d+(?:\s*[+−-]\s*\d+)?)\s+damage\b/i)?.[1]
   const attack = attackCheck(character, species, activeArmor, type, attackBonus, weapon.attackRows, weapon.id)
-  if (weapon.proficiency && character.created && !hasProficiency(character, weapon.proficiency)) {
+  if (weapon.proficiency && character.created && !character.sampleOrigin && !hasProficiency(character, weapon.proficiency)) {
     attack.rows.push(['Weapon nonproficiency', -4])
     if (attack.modifier !== null) attack.modifier -= 4
   }

@@ -1,8 +1,26 @@
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { OptionDialog } from './option-dialog.jsx'
 
-export function RosterControls({ character, roster, status, onCreate, onSwitch, onRemove }) {
+export function RosterControls({ character, roster, status, onCreate, onSwitch, onRemove, ...fileProps }) {
   const [removing, setRemoving] = useState(false)
+  const [filesOpen, setFilesOpen] = useState(false)
+  const [Files, setFiles] = useState(null)
+  const [failed, setFailed] = useState(false)
+  const trigger = useRef(null)
+
+  function closeFiles() {
+    setFilesOpen(false)
+    trigger.current.focus()
+  }
+
+  function toggleFiles() {
+    if (filesOpen) return closeFiles()
+    setFilesOpen(true)
+    if (!Files) {
+      setFailed(false)
+      import('./character-files.jsx').then(module => setFiles(() => module.CharacterFiles), () => setFailed(true))
+    }
+  }
   const names = roster.map(row => row.name)
   function rosterLabel(index) {
     const name = names[index]
@@ -20,6 +38,8 @@ export function RosterControls({ character, roster, status, onCreate, onSwitch, 
       {roster.length > 1 && <label>Active character <select value={character.id ?? ''} onChange={event => onSwitch(event.target.value)}>
         {roster.map((record, index) => <option key={record.id} value={record.id}>{rosterLabel(index)}</option>)}
       </select></label>}
+      <button ref={trigger} type="button" aria-controls="character-files" aria-expanded={filesOpen}
+        onClick={toggleFiles}>Character files</button>
       {character.created && <button type="button" aria-haspopup="dialog" className="remove-character"
         onClick={() => setRemoving(true)}>Remove character</button>}
       {removing && <OptionDialog title="Remove saved character?" onFinish={finishRemoval}>
@@ -33,6 +53,13 @@ export function RosterControls({ character, roster, status, onCreate, onSwitch, 
         </div>}
       </OptionDialog>}
       {status && <span id="roster-status" className="status" role="status" tabIndex={-1}>{status}</span>}
+      <div id="character-files" hidden={!filesOpen} onKeyDown={event => {
+        if (event.key === 'Escape' && !event.defaultPrevented) closeFiles()
+      }}>
+        {filesOpen && (Files
+          ? <Files key={character.id} character={character} onDone={() => setFilesOpen(false)} {...fileProps} />
+          : <span role="status">{failed ? 'Could not load character files. Close and reopen to retry.' : 'Loading character files…'}</span>)}
+      </div>
     </div>
   )
 }
