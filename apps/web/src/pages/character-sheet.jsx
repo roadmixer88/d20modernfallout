@@ -159,7 +159,7 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
     const combat = { combatChoices, onCombatChange, equipment: loadout }
     const skills = { favoriteSkills: character.favoriteSkills ?? [], onToggleFavorite: toggleFavorite,
       activeArmor: equipment.activeArmor }
-    const situationalAbilities = <SituationalAbilities hasTurn={!!Object.keys(combatChoices ?? {}).length}
+    const situationalAbilities = <SituationalAbilities combatView={location.section === 'combat'} hasTurn={!!Object.keys(combatChoices ?? {}).length}
       nearbyJinx={nearbyJinx} onNearbyJinx={setNearbyJinx}
       character={character} roster={roster} equipment={equipment} onAction={handleAbility} />
 

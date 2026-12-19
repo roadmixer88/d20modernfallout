@@ -212,13 +212,44 @@ main :is(.stats, .abilities) > .with-roll-actions { margin: 0; }
 .gear-secondary { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); }
 :is(.gear-add, .gear-secondary) :is(button, select, input, textarea) { max-width: 100%; }
 @media (max-width: 34rem) {
-  details[id^="gear-row-"] > summary { display: grid; grid-template-columns: auto minmax(0, 1fr); row-gap: .2rem; }
-  details[id^="gear-row-"] > summary strong { grid-column: 2; font-size: .9rem; color: var(--muted); }
+  :is(details[id^="gear-row-"], .combat-panel details[id^="equipment-"]) > summary {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); row-gap: .2rem;
+  }
+  :is(details[id^="gear-row-"], .combat-panel details[id^="equipment-"]) > summary strong {
+    grid-column: 2; font-size: .9rem; color: var(--muted);
+  }
 }
 .gear-form { margin-block: .65rem; }
 .hunter-traps, .trailblazing, .workshop, .salvage, .sense-mutation { margin-block: .75rem; overflow-wrap: anywhere; }
 .salvage .ability-form select, .sense-mutation .ability-form select { display: block; width: 100%; }
 .salvage .ability-form div label { display: flex; align-items: center; gap: .5rem; }
+.combat-panel > .stats { margin-block: .85rem; }
+.combat-panel > .situational { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.combat-panel > .situational > :is(.ability-active, .ability-clock, [role=status]) { margin-top: 0; }
+.combat-panel .turn-options { flex: 1 1 10rem; }
+.combat-panel .turn-options[open], .combat-panel .ability-active { flex-basis: 100%; }
+.combat-panel .turn-options[open] { padding: 0 .65rem .65rem; }
+.combat-panel .turn-options > label { display: block; margin-bottom: .5rem; }
+.combat-panel .turn-options > summary, .combat-panel > .attack-options > summary, .combat-reference > summary, .special-attacks > summary,
+.combat-panel .nonlethal > summary { justify-content: flex-start; }
+.attack-choice-group {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .65rem; min-width: 0; padding: .7rem; margin: .5rem .65rem;
+  border: 1px solid var(--border); border-radius: .35rem;
+}
+.attack-choice-group legend { font-weight: 650; color: var(--accent); padding-inline: .3rem; }
+.combat-panel > .attack-options > button { margin: .65rem; }
+.combat-panel > .attack-options > small { display: block; margin: 0 .65rem .65rem; }
+.combat-panel > .with-roll-actions { grid-template-columns: minmax(0, 1fr) minmax(11rem, 36%); }
+.combat-panel > .with-roll-actions > .roll-actions { flex-wrap: wrap; padding: 0; min-width: 0; }
+.combat-panel > .with-roll-actions > .roll-actions > .roll-button { flex: 1 1 5rem; }
+.combat-panel > .with-roll-actions > .roll-actions > :not(button) { flex-basis: 100%; min-width: 0; }
+.combat-panel :is(.incoming-damage, .radiation-damage, .nonlethal) > :not(summary) { margin-inline: .65rem; }
+.combat-panel .combat-reference > details { margin: .5rem; }
+@media (max-width: 42rem) {
+  .combat-panel > .with-roll-actions { grid-template-columns: minmax(0, 1fr); }
+  .combat-panel :is(input, select, button) { max-width: 100%; }
+}
 .special-attacks { margin-block: .8rem; overflow-wrap: anywhere; }
 .special-attacks > details { margin-left: .75rem; padding-block: .35rem; border-bottom: 1px solid var(--border); }
 .special-attacks .ability-form select { display: block; width: 100%; }

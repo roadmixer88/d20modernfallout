@@ -94,46 +94,49 @@ export function Damage({ character, activeArmor, onDamageChange, onDelayDamage, 
   return (
     <>
       <h3>Damage</h3>
-      <p>Current HP {character.hp} · Temporary HP {temporary} · Applicable DR {reduction}</p>
-      {immune ? <p>Ignore Massive Damage · Glowing One</p> : threshold != null &&
-        <p>Massive damage threshold {threshold} · {rows.map(([label, value]) => label + ' ' + value).join(' + ')}</p>}
-      <form className="gear-form" onSubmit={takeDamage}>
-        <div className="gear-fields">
-          <label>Incoming damage
-            <input type="number" name="damage" required min="1" step="1" readOnly={Boolean(reflex)} />
-          </label>
-          <label>Damage type
-            <select name="damageType" value={type} disabled={Boolean(reflex)} onChange={event => setType(event.target.value)}>
-              <option value="physical">Physical weapon</option>
-              <option value="energy">Energy or laser</option>
-              <option value="electrical">Electrical</option>
-              <option value="fire">Fire hit against armor</option>
-              <option value="armor">Other hit against armor</option>
-              <option value="internal">Internal damage</option>
-            </select>
-          </label>
-          <label>Reflex for half
-            <select name="damageSave" value={mode} disabled={Boolean(reflex)} onChange={event => setMode(event.target.value)}>
-              <option value="none">No save or already adjusted</option>
-              {onRoll && <option value="area">Roll for area damage</option>}
-              {onRoll && <option value="other">Roll for other damage</option>}
-              <option value="area-saved">Succeeded against area damage</option>
-              <option value="saved">Succeeded against other damage</option>
-              <option value="failed">Failed</option>
-            </select>
-          </label>
-          {rollReflex && <label>Reflex DC
-            <input type="number" name="reflexDC" required min="1" step="1" readOnly={Boolean(reflex)} />
-          </label>}
-        </div>
-        {mode !== 'none' && <p className="source">Enter the full damage before the save and DR. Use Defensive Roll separately.</p>}
-        {reflex && <p role="status">{check} · {reflex.source} · {reflex.damage} before DR</p>}
-        <button type="submit" disabled={Boolean(massive)}>{rollReflex && !reflex ? 'Roll Reflex' : 'Take damage'}</button>
-        {onDelayDamage && rounds > 0 && !massive && (!rollReflex || reflex) &&
-          <button type="submit" value="delay">Delay damage · {rounds} rounds (once daily)</button>}
-        {reflex && <button type="button" onClick={() => { setPending(null); onResolveRoll?.() }}>Cancel hit</button>}
-        <p role="status" className="status">{status}</p>
-      </form>
+      <p>Current HP {character.hp}{temporary > 0 && <> · Temporary HP {temporary}</>} · Applicable DR {reduction}</p>
+      <details className="incoming-damage">
+        <summary><span>Incoming damage</span>{reflex && <strong>Reflex rolled · Finish hit</strong>}</summary>
+        {immune ? <p>Ignore Massive Damage · Glowing One</p> : threshold != null &&
+          <p>Massive damage threshold {threshold} · {rows.map(([label, value]) => label + ' ' + value).join(' + ')}</p>}
+        <form className="gear-form" onSubmit={takeDamage}>
+          <div className="gear-fields">
+            <label>Incoming damage
+              <input type="number" name="damage" required min="1" step="1" readOnly={Boolean(reflex)} />
+            </label>
+            <label>Damage type
+              <select name="damageType" value={type} disabled={Boolean(reflex)} onChange={event => setType(event.target.value)}>
+                <option value="physical">Physical weapon</option>
+                <option value="energy">Energy or laser</option>
+                <option value="electrical">Electrical</option>
+                <option value="fire">Fire hit against armor</option>
+                <option value="armor">Other hit against armor</option>
+                <option value="internal">Internal damage</option>
+              </select>
+            </label>
+            <label>Reflex for half
+              <select name="damageSave" value={mode} disabled={Boolean(reflex)} onChange={event => setMode(event.target.value)}>
+                <option value="none">No save or already adjusted</option>
+                {onRoll && <option value="area">Roll for area damage</option>}
+                {onRoll && <option value="other">Roll for other damage</option>}
+                <option value="area-saved">Succeeded against area damage</option>
+                <option value="saved">Succeeded against other damage</option>
+                <option value="failed">Failed</option>
+              </select>
+            </label>
+            {rollReflex && <label>Reflex DC
+              <input type="number" name="reflexDC" required min="1" step="1" readOnly={Boolean(reflex)} />
+            </label>}
+          </div>
+          {mode !== 'none' && <p className="source">Enter the full damage before the save and DR. Use Defensive Roll separately.</p>}
+          {reflex && <p role="status">{check} · {reflex.source} · {reflex.damage} before DR</p>}
+          <button type="submit" disabled={Boolean(massive)}>{rollReflex && !reflex ? 'Roll Reflex' : 'Take damage'}</button>
+          {onDelayDamage && rounds > 0 && !massive && (!rollReflex || reflex) &&
+            <button type="submit" value="delay">Delay damage · {rounds} rounds (once daily)</button>}
+          {reflex && <button type="button" onClick={() => { setPending(null); onResolveRoll?.() }}>Cancel hit</button>}
+        </form>
+      </details>
+      {status && <p role="status" className="status">{status}</p>}
       {massive && <div className="gear-form">
         <p>Massive damage · Fortitude DC 15. Failure reduces HP to −1.</p>
         {current && pending.name === 'Fortitude'
@@ -142,17 +145,19 @@ export function Damage({ character, activeArmor, onDamageChange, onDelayDamage, 
         <button type="button" onClick={() => finishMassive(true)}>Resolve manually</button>
       </div>}
       <Nonlethal key={character.id} {...{ character, activeArmor, onRoll, history, latestRoll, onResolveRoll }} />
-      <h3>Radiation damage</h3>
-      <form className="gear-form" onSubmit={saveRadiation}>
-        <div className="gear-fields">
-          <label>Total Constitution damage from radiation
-            <input key={radiation} type="number" name="radiationDamage" required min="0" step="1" defaultValue={radiation} />
-          </label>
-        </div>
-        <p className="source">Enter the total after resolving exposure and saves. Use 0 to clear.</p>
-        <button type="submit">Save radiation damage</button>
-        <p role="status" className="status">{radiationStatus}</p>
-      </form>
+      <details className="radiation-damage">
+        <summary><span>Radiation damage</span>{radiation > 0 && <strong>{radiation} CON damage</strong>}</summary>
+        <form className="gear-form" onSubmit={saveRadiation}>
+          <div className="gear-fields">
+            <label>Total Constitution damage from radiation
+              <input key={radiation} type="number" name="radiationDamage" required min="0" step="1" defaultValue={radiation} />
+            </label>
+          </div>
+          <p className="source">Enter the total after resolving exposure and saves. Use 0 to clear.</p>
+          <button type="submit">Save radiation damage</button>
+          <p role="status" className="status">{radiationStatus}</p>
+        </form>
+      </details>
     </>
   )
 }

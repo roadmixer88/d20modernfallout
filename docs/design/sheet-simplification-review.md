@@ -55,6 +55,12 @@ The simulated tester repeated the Rowan tasks in the rendered sheet with isolate
 
 The coordinator separately checked the production build in a browser at 1280 and 375 pixels wide and repeated the inventory actions at 375 pixels. The sample rows and add controls fit without horizontal scrolling. Automated tests cover Escape, retained catalog search, and returning to the selected item from Combat.
 
+## Combat follow-up
+
+Equipped attacks and damage rolls precede generic rolls, special attacks and reference material. Incoming, nonlethal and radiation damage have separate expandable controls. Pending massive damage saves remain visible, and the radiation summary shows recorded Constitution damage.
+
+The simulated tester found the Club rolls and initiative and verified that fighting defensively appeared in the summary and attack breakdown. The tester found three similar option labels confusing. The revised labels are **Abilities and effects**, **Target and modifiers** and **Weapon settings**. Browser checks covered the sample weapon rolls and the 375-pixel layout, including a fix for wrapping weapon names.
+
 ## Checks for the refactor
 
 - On a phone and by keyboard, reach an owned weapon, skill search and equipped attack without crossing unrelated configuration controls. Check both a new character and one with an extensive inventory.

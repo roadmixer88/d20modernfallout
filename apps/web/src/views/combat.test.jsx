@@ -27,6 +27,13 @@ test('custom conditions apply general, type and individual modifiers to the matc
   roll('Club damage')
   render(<Combat character={character} onRoll={onRoll} />)
   expect(sheet.querySelector('#equipment-club summary').textContent).toContain('+2 attack · Damage 1d6+3')
+  const weapon = sheet.querySelector('#equipment-club')
+  for (const selector of ['.stats', '.special-attacks', '.combat-reference']) {
+    expect(weapon.compareDocumentPosition(sheet.querySelector(selector)) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  }
+  expect(sheet.querySelector('.combat-reference').open).toBe(false)
+  expect([...sheet.querySelectorAll('.attack-choice-group legend')].map(el => el.textContent))
+    .toEqual(['Target', 'Position', 'Attack style'])
   roll('Club attack')
   roll('Club damage')
   roll('Melee attack')

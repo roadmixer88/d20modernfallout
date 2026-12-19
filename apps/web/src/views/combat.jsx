@@ -69,7 +69,8 @@ function ActiveArmor({ activeArmor, profile }) {
 export function Combat({ recordRoll, situationalAbilities, character, roster, history, onRoll: sheetRoll, loadCatalog, equipment, onDamageChange,
   latestRoll, onSaveTiming, onDelayDamage, onResolveRoll, combatChoices, onCombatChange }) {
   const savedCharacter = character
-  const onRoll = combatActionBlock(character) ? undefined : sheetRoll
+  const block = combatActionBlock(character)
+  const onRoll = block ? undefined : sheetRoll
   const [local, setLocal] = useState({})
   character = { ...character, combatChoices: onCombatChange ? combatChoices : local }
   onCombatChange ??= setLocal
@@ -81,34 +82,11 @@ export function Combat({ recordRoll, situationalAbilities, character, roster, hi
   const armorProfile = character.armor?.find(({ id }) => id === activeArmor?.legacyId)
     ?? armor.find(({ item }) => item.id === activeArmor?.id)?.profile
   return (
-    <section className="panel" aria-labelledby="section-heading">
+    <section className="panel combat-panel" aria-labelledby="section-heading">
       <h2 id="section-heading" tabIndex={-1}>Combat</h2>
-      {situationalAbilities}
       {sheetRoll && <InitiativeOrder save={onSaveTiming} resolveRoll={onResolveRoll} character={savedCharacter} roster={roster} activeArmor={activeArmor} onRoll={sheetRoll} />}
-      <ActionReference />
-      <SizeReview character={character} species={species} />
-      <Senses character={character} />
-      <Movement key={'movement-' + character.id} character={character} activeArmor={activeArmor} />
-      {recordRoll && <Cover key={'cover-' + character.id} character={character} recordRoll={recordRoll} />}
-      {onRoll && <AttackOptions {...{ character, onCombatChange, attacks, species }} />}
-      {sheetRoll && <details className="special-attacks" key={character.id}>
-        <summary>Special attacks</summary>
-        <KnockoutBlow {...{ character, species, activeArmor, profiles, onRoll, onCombatChange, history }} />
-        <AidAnother {...{ character, roster, species, activeArmor, onRoll, onCombatChange, history, latestRoll, onResolveRoll }} />
-        <CoupDeGrace character={character} />
-        <Grapple key={character.id} character={character} species={species} />
-        <ObjectDamage />
-        <Disarm character={character} species={species} />
-        <Maneuvers {...{ character, species }} />
-        <BurstEffect {...{ character, activeArmor, recordRoll }} />
-        <ThrownExplosive {...{ character, species, activeArmor, onRoll, onCombatChange, history, latestRoll }} />
-      </details>}
-      <div className="stats">{character.combat.map(stat => {
-        const [type, recorded] = stat
-        const attack = attackCheck(character, species, activeArmor, type, recorded)
-        const actions = onRoll && !pendingAttack(character) && <RollButton onRoll={onRoll} label={`${type} attack`} {...attack} />
-        return <Total key={type} stat={liveCombatStat(stat, attack)} actions={actions} />
-      })}</div>
+      {situationalAbilities ?? (block && <p className="combat-restriction" role="status">{block}</p>)}
+      {onRoll && <AttackOptions grouped {...{ character, onCombatChange, attacks, species }} />}
       <h3 id="attacks" tabIndex={-1}>Attacks and weapons</h3>
       {profiles.length ? profiles.map(profile => (
         <Disclosure key={profile.weapon.inventoryId ?? profile.weapon.id} id={`equipment-${profile.weapon.id}`} label={profile.weapon.name}
@@ -121,10 +99,36 @@ export function Combat({ recordRoll, situationalAbilities, character, roster, hi
       {loadCatalog && catalog.status === 'error' && (
         <p>Inventory equipment unavailable. <button type="button" onClick={catalog.retry}>Retry catalog</button></p>
       )}
+      <div className="stats">{character.combat.map(stat => {
+        const [type, recorded] = stat
+        const attack = attackCheck(character, species, activeArmor, type, recorded)
+        const actions = onRoll && !pendingAttack(character) && <RollButton onRoll={onRoll} label={`${type} attack`} {...attack} />
+        return <Total key={type} stat={liveCombatStat(stat, attack)} actions={actions} />
+      })}</div>
       <Strike {...{ character, species, activeArmor, onRoll, onCombatChange, profiles }} />
       <h3 id="armor" tabIndex={-1}>Armor and protective items</h3>
       {activeArmor ? <ActiveArmor activeArmor={activeArmor} profile={armorProfile} /> : <p>No armor equipped.</p>}
       {onDamageChange && <Damage history={history} onDelayDamage={onDelayDamage} latestRoll={latestRoll} onResolveRoll={onResolveRoll} onRoll={sheetRoll} character={savedCharacter} activeArmor={activeArmor} onDamageChange={onDamageChange} />}
+      {sheetRoll && <details className="special-attacks" key={character.id}>
+        <summary>Special attacks</summary>
+        <KnockoutBlow {...{ character, species, activeArmor, profiles, onRoll, onCombatChange, history }} />
+        <AidAnother {...{ character, roster, species, activeArmor, onRoll, onCombatChange, history, latestRoll, onResolveRoll }} />
+        <CoupDeGrace character={character} />
+        <Grapple key={character.id} character={character} species={species} />
+        <ObjectDamage />
+        <Disarm character={character} species={species} />
+        <Maneuvers {...{ character, species }} />
+        <BurstEffect {...{ character, activeArmor, recordRoll }} />
+        <ThrownExplosive {...{ character, species, activeArmor, onRoll, onCombatChange, history, latestRoll }} />
+      </details>}
+      <details className="combat-reference">
+        <summary>Movement and reference</summary>
+        <ActionReference />
+        <SizeReview character={character} species={species} />
+        <Senses character={character} />
+        <Movement key={'movement-' + character.id} character={character} activeArmor={activeArmor} />
+        {recordRoll && <Cover key={'cover-' + character.id} character={character} recordRoll={recordRoll} />}
+      </details>
     </section>
   )
 }

@@ -12,7 +12,7 @@ import { diceFormula } from '../../../../packages/rules/dice.js'
 import { unarmedConfirmation, unarmedHit } from '../../../../packages/rules/unarmed.js'
 import { RollButton } from '../components/rolls.jsx'
 
-export function AttackOptions({ character, onCombatChange, attacks, species }) {
+export function AttackOptions({ grouped = false, character, onCombatChange, attacks, species }) {
   const choices = character.combatChoices ?? {}
   const { maxPower, maxExpertise, power, expertise } = meleeTrades(character, choices)
   const ranged = attacks.some(item => item.attackType === 'Ranged')
@@ -32,56 +32,90 @@ export function AttackOptions({ character, onCombatChange, attacks, species }) {
   const sizes = objectSizes.filter(size => improvisedAttack(character, species, size, thrown))
   const canThrow = !!improvisedAttack(character, species, choices.size, true)
   if (!onCombatChange) return null
-  const summary = [power && 'Power Attack ' + power, expertise && 'Expertise ' + expertise,
+  const summary = [
+    choices.target !== '' && choices.target != null && 'Defense ' + choices.target,
+    plasma && choices.targetArmor !== '' && choices.targetArmor != null && 'Armor ' + choices.targetArmor,
+    power && 'Power Attack ' + power, expertise && 'Expertise ' + expertise,
     usesDistance && choices.distance !== '' && choices.distance != null && choices.distance + ' ft',
     longarm && adjacentTarget(choices) && 'Adjacent',
     choices.fightingDefensively && 'Fighting defensively', choices.prone && 'Attacking prone', choices.higherGround && 'Higher ground', choices.flanking && 'Flanking',
     choices.unseenAttacker && 'Invisible', choices.intoMelee && (choices.clearShot ? 'Clear shot' : 'Into melee'), choices.nonlethal && 'Nonlethal', choices.object && (sunder ? 'Sunder' : 'Held object'),
     choices.speed, choices.size && 'Improvised · ' + choices.size, choices.mode].filter(Boolean)
+  const style = <>
+    {!!maxPower && number('Power Attack (max ' + maxPower + ')', 'power', power, maxPower)}
+    {!!maxExpertise && number('Combat Expertise (max ' + maxExpertise + ')', 'expertise', expertise, maxExpertise)}
+    {melee && <label><input type="checkbox" checked={!!choices.nonlethal}
+      onChange={e => set('nonlethal', e.target.checked)} /> Nonlethal melee weapon attack</label>}
+    {(sunder || fastShot) && <label>{sunder ? 'Sunder' : 'Object target'}<select value={choices.object ?? ''} onChange={e => set('object', e.target.value)}>
+      <option value="">Off</option>
+      {sunder && <option value="object">Other object</option>}
+      {sunder && <option value="carried">Carried but not held</option>}
+      <option value="held">Held object or weapon</option>
+    </select></label>}
+  </>
+  const distance = <>
+    {usesDistance && number('Distance (ft)', 'distance', choices.distance ?? '')}
+    {longarm && <label><input type="checkbox" checked={adjacentTarget(choices)}
+      onChange={e => set('adjacent', e.target.checked)} /> Adjacent target (−4 with longarms)</label>}
+  </>
+  const visibility = <>
+    <label><input type="checkbox" checked={!!choices.unseenAttacker}
+      onChange={e => set('unseenAttacker', e.target.checked)} /> Invisible to target (+2 melee and ranged)</label>
+    {ranged && <label><input type="checkbox" checked={!!choices.intoMelee}
+      onChange={e => set('intoMelee', e.target.checked)} /> Target in melee with ally</label>}
+    {ranged && choices.intoMelee && <>
+      <label><input type="checkbox" checked={!!choices.clearShot}
+        onChange={e => set('clearShot', e.target.checked)} /> Target part at least 10 ft from nearest ally</label>
+      <p>Check line of sight, range and cover separately. Adjacent enemies usually engage. An immobilized foe counts only while under attack.</p>
+    </>}
+  </>
+  const vehicle = <>
+    <VehicleSpeed choices={choices} onChange={onCombatChange} />
+  </>
+  const improvised = <>
+    {!!sizes.length && <label>Improvised attack<select value={sizes.includes(choices.size) ? choices.size : ''}
+      onChange={e => onCombatChange({ ...choices, size: e.target.value, thrown, last: null })}>
+      <option value="">Off</option>{sizes.map(size => <option key={size}>{size}</option>)}
+    </select></label>}
+    {!!sizes.length && choices.size && <label><input type="checkbox" checked={thrown} disabled={!canThrow && !thrown}
+      onChange={e => set('thrown', e.target.checked)} /> Thrown{!canThrow && !thrown && ' (requires a larger weapon)'}</label>}
+  </>
+  const targetDefense = <>
+    {number('Target Defense (optional)', 'target', choices.target ?? '')}
+  </>
+  const position = <>
+    <label><input type="checkbox" checked={!!choices.prone}
+      onChange={e => set('prone', e.target.checked)} /> Attacking prone (−4 melee, no ranged bonus)</label>
+    <label><input type="checkbox" checked={!!choices.flanking}
+      onChange={e => set('flanking', e.target.checked)} /> Flanking confirmed (+2 melee with a threatening ally directly opposite)</label>
+    <label><input type="checkbox" checked={!!choices.higherGround}
+      onChange={e => set('higherGround', e.target.checked)} /> Higher ground (+1 melee)</label>
+    <label><input type="checkbox" checked={!!choices.fightingDefensively}
+      onChange={e => set('fightingDefensively', e.target.checked)} /> Fighting defensively (−4 attacks, +{defensiveDodge(character)} dodge this round)</label>
+  </>
+  const targetArmor = <>
+    {plasma && number('Armor included in Defense (plasma-coated only)', 'targetArmor', choices.targetArmor ?? '')}
+  </>
+  const clear = <button type="button" onClick={() => onCombatChange({})}>Clear combat choices</button>
   return <details className="attack-options">
-    <summary>Attack options{summary.length > 0 && ' · ' + summary.join(' · ')}</summary>
-    <div>
-      {!!maxPower && number('Power Attack (max ' + maxPower + ')', 'power', power, maxPower)}
-      {!!maxExpertise && number('Combat Expertise (max ' + maxExpertise + ')', 'expertise', expertise, maxExpertise)}
-      {melee && <label><input type="checkbox" checked={!!choices.nonlethal}
-        onChange={e => set('nonlethal', e.target.checked)} /> Nonlethal melee weapon attack</label>}
-      {(sunder || fastShot) && <label>{sunder ? 'Sunder' : 'Object target'}<select value={choices.object ?? ''} onChange={e => set('object', e.target.value)}>
-        <option value="">Off</option>
-        {sunder && <option value="object">Other object</option>}
-        {sunder && <option value="carried">Carried but not held</option>}
-        <option value="held">Held object or weapon</option>
-      </select></label>}
-      {usesDistance && number('Distance (ft)', 'distance', choices.distance ?? '')}
-      {longarm && <label><input type="checkbox" checked={adjacentTarget(choices)}
-        onChange={e => set('adjacent', e.target.checked)} /> Adjacent target (−4 with longarms)</label>}
-      <label><input type="checkbox" checked={!!choices.unseenAttacker}
-        onChange={e => set('unseenAttacker', e.target.checked)} /> Invisible to target (+2 melee and ranged)</label>
-      {ranged && <label><input type="checkbox" checked={!!choices.intoMelee}
-        onChange={e => set('intoMelee', e.target.checked)} /> Target in melee with ally</label>}
-      {ranged && choices.intoMelee && <>
-        <label><input type="checkbox" checked={!!choices.clearShot}
-          onChange={e => set('clearShot', e.target.checked)} /> Target part at least 10 ft from nearest ally</label>
-        <p>Check line of sight, range and cover separately. Adjacent enemies usually engage. An immobilized foe counts only while under attack.</p>
-      </>}
-      <VehicleSpeed choices={choices} onChange={onCombatChange} />
-      {!!sizes.length && <label>Improvised attack<select value={sizes.includes(choices.size) ? choices.size : ''}
-        onChange={e => onCombatChange({ ...choices, size: e.target.value, thrown, last: null })}>
-        <option value="">Off</option>{sizes.map(size => <option key={size}>{size}</option>)}
-      </select></label>}
-      {!!sizes.length && choices.size && <label><input type="checkbox" checked={thrown} disabled={!canThrow && !thrown}
-        onChange={e => set('thrown', e.target.checked)} /> Thrown{!canThrow && !thrown && ' (requires a larger weapon)'}</label>}
-      {number('Target Defense (optional)', 'target', choices.target ?? '')}
-      <label><input type="checkbox" checked={!!choices.prone}
-        onChange={e => set('prone', e.target.checked)} /> Attacking prone (−4 melee, no ranged bonus)</label>
-      <label><input type="checkbox" checked={!!choices.flanking}
-        onChange={e => set('flanking', e.target.checked)} /> Flanking confirmed (+2 melee with a threatening ally directly opposite)</label>
-      <label><input type="checkbox" checked={!!choices.higherGround}
-        onChange={e => set('higherGround', e.target.checked)} /> Higher ground (+1 melee)</label>
-      <label><input type="checkbox" checked={!!choices.fightingDefensively}
-        onChange={e => set('fightingDefensively', e.target.checked)} /> Fighting defensively (−4 attacks, +{defensiveDodge(character)} dodge this round)</label>
-      {plasma && number('Armor included in Defense (plasma-coated only)', 'targetArmor', choices.targetArmor ?? '')}
-      <button type="button" onClick={() => onCombatChange({})}>Clear combat choices</button>
-    </div>
+    <summary>{grouped ? 'Target and modifiers' : 'Attack options'}{summary.length > 0 && ' · ' + summary.join(' · ')}</summary>
+    {grouped ? <>
+      <fieldset className="attack-choice-group">
+        <legend>Target</legend>
+        {targetDefense}{targetArmor}{distance}
+      </fieldset>
+      <fieldset className="attack-choice-group">
+        <legend>Position</legend>
+        {visibility}{position}{vehicle}
+      </fieldset>
+      <fieldset className="attack-choice-group">
+        <legend>Attack style</legend>
+        {style}{improvised}
+      </fieldset>
+      {clear}
+    </> : <div>
+      {style}{distance}{visibility}{vehicle}{improvised}{targetDefense}{position}{targetArmor}{clear}
+    </div>}
     <small>These choices carry between Overview and Combat until cleared or the round advances.</small>
   </details>
 }
@@ -191,7 +225,7 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
     {weapon.apocalypse?.payload && <small>{weapon.apocalypse.payload} loaded</small>}
     {round && <small>{round} · {weapon.futureLoad.designation}</small>}
     {plasma && <small>{adjusted ? 'Plasma-coated Defense ' + adjusted.defense + ' · armor +' + adjusted.armor :
-      'Enter the included armor bonus in Attack options to adjust Defense. Use 0 for no armor.'}</small>}
+      'Enter the included armor bonus with Target Defense. Use 0 for no armor.'}</small>}
     {options.mode === 'Skip Shot' && <small>Use a solid, relatively smooth surface within 10 ft of the target.
       Enter Defense without cover up to nine-tenths. −2 attack and one fewer damage die.</small>}
     {last?.round && <small>Last shot · {last.round}{last.hit == null ? '' : last.hit ? ' · Hit' : ' · Miss'}</small>}
@@ -234,7 +268,7 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
     {threat && !confirmed && !last.failed && last.checks < checks &&
       <button type="button" onClick={confirm}>Confirm {name}{checks > 1 ? ' ' + (last.checks + 1) + '/2' : ''}</button>}
     <details className="attack-options">
-      <summary>Roll options{!snare && ' · ' + (options.threat === 20 ? '20' : options.threat + '–20') + ' ×' + factor}</summary>
+      <summary>{showTotals ? 'Roll options' : 'Weapon settings'}{!snare && ' · ' + (options.threat === 20 ? '20' : options.threat + '–20') + ' ×' + factor}</summary>
       <div>
         {options.increment > 0 && <small>Range increment · {options.increment} ft</small>}
         {!!options.substitutions.length && <label>Attack ability<select value={state.abilities?.[id] ?? 'best'}

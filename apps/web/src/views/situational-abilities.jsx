@@ -131,7 +131,7 @@ function TransferPoints({ officers, character, act }) {
   </details>
 }
 
-export function SituationalAbilities({ hasTurn, character, roster, equipment, onAction, nearbyJinx, onNearbyJinx }) {
+export function SituationalAbilities({ combatView, hasTurn, character, roster, equipment, onAction, nearbyJinx, onNearbyJinx }) {
   const [selected, select] = useState('')
   const [message, report] = useState('')
   const abilities = availableAbilities(character)
@@ -146,23 +146,13 @@ export function SituationalAbilities({ hasTurn, character, roster, equipment, on
   const ability = abilities.find(item => item.id === selected) ??
     abilities.find(item => item.id !== 'core.surgery' || item.carriedKit || !item.check.bonus) ?? abilities[0]
   const act = event => report(onAction(event))
-  return <div className="situational">
-    {pendingAttack(character)
-      ? <button type="button" onClick={() => act({ type: 'finish-disabled', action: 'attack' })}>Finish attack · −1 HP</button>
-      : !actionBlock && actsAsDisabled(character) && <>
-        <button type="button" onClick={() => act({ type: 'finish-disabled', action: 'move' })}>Finish move</button>
-        <button type="button" onClick={() => act({ type: 'finish-disabled', action: 'strenuous' })}>Finish strenuous action · −1 HP</button>
-      </>}
-    {onNearbyJinx && !hasJinx(character) && <label>
+  const showJinx = onNearbyJinx && !hasJinx(character)
+  const canReset = periods.some(period => period === 'day' || period === 'week')
+  const jinx = showJinx && <label>
       <input type="checkbox" checked={nearbyJinx} onChange={event => onNearbyJinx(event.target.checked)} />
       Within 30 ft of someone with Jinxed
-    </label>}
-    {hasJinx(character, nearbyJinx) && <small>Jinxed · Natural 1 or 2 fails attacks, confirmations and skill checks.</small>}
-    {actionBlock ? <p>{actionBlock}</p> :
-      <button type="button" onClick={() => act({ type: 'total-defense' })}
-        title={character.hp <= 0 ? 'Spend your one disabled action.' : 'Spend your attack action for one round. You may move but take no other actions.'}>
-        Total Defense · +{totalDefenseBonus(character)} dodge
-      </button>}
+    </label>
+  const abilitiesPanel = <>
     {ability && !actionBlock && <details>
       <summary><span>Situational abilities</span> ({abilities.length})</summary>
       <select aria-label="Situational ability" value={ability.id}
@@ -172,6 +162,34 @@ export function SituationalAbilities({ hasTurn, character, roster, equipment, on
       <AbilityForm key={ability.id + ':' + targetCount(character, ability)} {...{ character, roster, equipment, ability, labels, act }} />
     </details>}
     {!actionBlock && officers.length > 0 && <TransferPoints {...{ officers, character, act }} />}
+  </>
+  const resetHint = canReset && <small>Starting a new day or week ends active abilities and resets uses for that period.
+        {abilities.some(item => item.limit?.period === 'harvest') && ' Unclaimed Bonsai harvests carry over.'}</small>
+  const resetButtons = ['day', 'week'].filter(period => periods.includes(period)).map(period =>
+        <button key={period} type="button" onClick={() => act({ type: period })}>New {period}</button>)
+  return <div className="situational">
+    {pendingAttack(character)
+      ? <button type="button" onClick={() => act({ type: 'finish-disabled', action: 'attack' })}>Finish attack · −1 HP</button>
+      : !actionBlock && actsAsDisabled(character) && <>
+        <button type="button" onClick={() => act({ type: 'finish-disabled', action: 'move' })}>Finish move</button>
+        <button type="button" onClick={() => act({ type: 'finish-disabled', action: 'strenuous' })}>Finish strenuous action · −1 HP</button>
+      </>}
+    {!combatView && jinx}
+    {hasJinx(character, nearbyJinx) && <small>Jinxed · Natural 1 or 2 fails attacks, confirmations and skill checks.</small>}
+    {actionBlock ? <p>{actionBlock}</p> :
+      <button type="button" onClick={() => act({ type: 'total-defense' })}
+        title={character.hp <= 0 ? 'Spend your one disabled action.' : 'Spend your attack action for one round. You may move but take no other actions.'}>
+        Total Defense · +{totalDefenseBonus(character)} dodge
+      </button>}
+    {combatView
+      ? (showJinx || canReset || (!actionBlock && (ability || officers.length > 0))) && <details className="turn-options">
+        <summary><span>Abilities and effects</span></summary>
+        {jinx}
+        {abilitiesPanel}
+        {resetHint}
+        <div className="ability-clock">{resetButtons}</div>
+      </details>
+      : abilitiesPanel}
     {character.initiativeCount != null && <p>Current initiative <strong>{character.initiativeCount}</strong></p>}
     {spentThisRound(character) > 0 && <p>{spentThisRound(character)} of {actionPointLimit(character)} AP spent this round</p>}
     {active.map(row => <div className="ability-active" key={row.id}>
@@ -186,15 +204,12 @@ export function SituationalAbilities({ hasTurn, character, roster, equipment, on
       {row.avoidFatigue && <button type="button" disabled={character.actionPoints < 1 || spentThisRound(character) >= actionPointLimit(character)}
         onClick={() => act({ type: 'end', id: row.id, prevent: true })}>End without fatigue · 1 AP</button>}
     </div>)}
-    {periods.some(period => period === 'day' || period === 'week') &&
-      <small>Starting a new day or week ends active abilities and resets uses for that period.
-        {abilities.some(item => item.limit?.period === 'harvest') && ' Unclaimed Bonsai harvests carry over.'}</small>}
+    {!combatView && resetHint}
     <div className="ability-clock">
       {(character.initiativeCount != null || periods.includes('round') || active.some(row => row.duration === 'round')) && <button type="button" onClick={() => act({ type: 'round' })}>Next round</button>}
       {(character.initiativeCount != null || periods.includes('combat') || active.some(row => row.duration === 'combat')) &&
         <button type="button" onClick={() => act({ type: 'combat' })}>End combat</button>}
-      {['day', 'week'].filter(period => periods.includes(period)).map(period =>
-        <button key={period} type="button" onClick={() => act({ type: period })}>New {period}</button>)}
+      {!combatView && resetButtons}
     </div>
     <div role="status">{message}</div>
   </div>
