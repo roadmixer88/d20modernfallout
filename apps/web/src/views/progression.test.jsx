@@ -9,6 +9,24 @@ import { Progression } from './progression.jsx'
 import { loadCharacter } from '../character-storage.js'
 import { professionGain } from '../../../../packages/rules/advancement.js'
 
+test('shows missing benefits on older sheets and preserves recorded benefits', () => {
+  const character = { ...sampleCharacter,
+    feats: [{ name: 'Acrobatic', details: [['Source', 'Starting feat']] },
+      { name: 'Weapon Focus (Longsword)', details: [['Source', 'Starting feat']] }],
+    talents: [{ name: 'Extreme Effort', details: [['Class', 'Strong']] }],
+    specialAbilities: [{ name: 'Bruiser' }, { name: 'Kamikaze', details: [['Benefit', 'Recorded benefit']] }],
+  }
+  const sheet = render(<Progression character={character} />)
+  const entry = name => [...sheet.querySelectorAll('summary')].find(item => item.textContent === name).parentElement
+  expect(entry('Acrobatic').textContent).toContain('Starting feat')
+  expect(entry('Acrobatic').textContent).toContain('+2 on Jump and Tumble')
+  expect(entry('Weapon Focus (Longsword)').textContent).toContain('+1 on attack rolls')
+  expect(entry('Extreme Effort').textContent).toContain('Declare a full-round action')
+  expect(entry('Bruiser').textContent).toContain('Gain +1 Strength in combat')
+  expect(entry('Kamikaze').querySelectorAll('dd')).toHaveLength(1)
+  expect(entry('Kamikaze').textContent).toContain('Recorded benefit')
+})
+
 test('records capped XP, stages and applies a level once, then restores the sheet', () => {
   const sheet = render(<CharacterSheet loadCatalog={async () => []} />)
   const button = label => [...sheet.querySelectorAll('button')].find(b => b.textContent === label)
@@ -71,6 +89,7 @@ test('490a-M1 progression shows Chain only when its specific proficiency was rec
   const sheet = render(<Progression character={character} onSaveProgression={vi.fn()} />)
   choose(sheet, 'core.class.strong-hero')
   click(sheet.querySelector('.level-award input[aria-label="Weapon Focus"]'))
+  expect(sheet.querySelector('.level-award .level-fields select').closest('details').open).toBe(true)
   const options = Array.from(sheet.querySelectorAll('.level-draft .level-fields select option'), o => o.value)
   expect(options).toContain('Chain')
   expect(options).not.toContain('Kama')

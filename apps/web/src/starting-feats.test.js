@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
-import { startingFeatProblem } from '../../../packages/rules/starting-feats.js'
+import { startingFeats } from '../../../packages/compendium/character-creation.js'
+import { featSpecialization, startingFeatOption, startingFeatProblem } from '../../../packages/rules/starting-feats.js'
 
 const character = {
   species: 'Human', className: 'Strong',
@@ -15,6 +16,21 @@ function problem(feats, changes = {}, occupation) {
     occupation,
   })
 }
+
+test.each(startingFeats.filter(featSpecialization))('$name requires a complete specialization before applying', feat => {
+  const grants = ['Simple Weapons Proficiency', 'Personal Firearms Proficiency', 'Advanced Firearms Proficiency']
+    .map(name => [name, 'Class'])
+  const hero = { ...character, purchases: ['Drive', 'Pilot'].map(name => ({ name, ranks: 4, grantedRanks: 0 })) }
+  const inspect = value => startingFeatOption(value, { character: hero, feats: grants, featAllowed: () => true })
+  const initial = inspect(feat.name)
+  expect(initial.status).toBe('available')
+  expect(initial.canApply).toBe(false)
+  const { options, count } = initial.details.parameter
+  const selection = n => feat.name + ' (' + options.slice(0, n).join(', ') + ')'
+  if (count > 1) expect(inspect(selection(1)).canApply).toBe(false)
+  expect(inspect(selection(count)).canApply).toBe(true)
+  expect(problem([...grants, selection(count)], hero)).toBe('')
+})
 
 test('resolves feat chains in either order without counting unqualified feats', () => {
   expect(problem(['Cleave', 'power attack'])).toBe('')

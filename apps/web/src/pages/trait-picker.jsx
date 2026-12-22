@@ -3,6 +3,11 @@ import { CharacterOptions } from '../components/character-options.jsx'
 import { OptionDialog } from '../components/option-dialog.jsx'
 
 const limit = 2
+const followUps = {
+  'Tech Wizard': 'After applying traits, choose the skill Tech Wizard improves.',
+  'Good Natured': 'After applying traits, you can exchange Simple Weapons Proficiency if you have it.',
+  'Fear the Reaper': 'After applying traits, choose your extra feat in the Feats section.',
+}
 
 function TraitDialog({ options, initial, onFinish }) {
   const [staged, setStaged] = useState(initial)
@@ -13,6 +18,7 @@ function TraitDialog({ options, initial, onFinish }) {
     {apply => <>
       <CharacterOptions embedded title="Starting traits" effectLabel="Effects" options={options}
         selectedIds={selected.map(option => option?.id)} selectionLimit={limit}
+        renderFollowUp={({ name }) => followUps[name] && <p>{followUps[name]}</p>}
         onSelect={(option, checked) => checked ? setStaged([...staged, option.name]) : remove(option.name)} />
       <div className="trait-selection">
         <div className="trait-actions">

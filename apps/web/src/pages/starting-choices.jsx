@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { startingFeats } from '../../../../packages/compendium/character-creation.js'
-import { campaignFeatText } from '../../../../packages/compendium/feat-options.js'
+import { featBenefit } from '../choice-benefits.js'
 import { parseStartingFeat, startingFeatDetails, startingFeatOption } from '../../../../packages/rules/starting-feats.js'
 import { CharacterOptions } from '../components/character-options.jsx'
 import { OptionDialog } from '../components/option-dialog.jsx'
@@ -32,7 +32,6 @@ function FeatRequirements({ details }) {
     {!!unmet.length && <p className="creation-error">Missing or unavailable · {unmet.join(', ')}</p>}
     <details>
       <summary>Rules reference</summary>
-      <p>{campaignFeatText(feat)}</p>
       <p className="source">{feat.sourcePdf}, PDF {feat.source.pdfPages.length === 1 ? 'p.' : 'pp.'} {feat.source.pdfPages.join(', ')}</p>
     </details>
   </div>
@@ -53,6 +52,7 @@ function FeatPicker({ label, value, onChange, rules, exchange }) {
     <div>
       <strong>{label}</strong>
       <p>{value || (exchange ? retainClassFeat.name : 'No feat selected')}</p>
+      {current?.benefit && <p>{current.benefit}</p>}
       {value && <small className={pending || !current ? 'creation-error' : 'source'}>
         {!current ? 'Choose a listed feat.' : pending ? current.reason : 'Requirements met'}
       </small>}
@@ -120,6 +120,8 @@ function FeatBrowser({ label, value, rules, exchange, onFinish }) {
       {specializing
         ? <Specializations choice={choice} selected={selected} onChange={setStaged} purchases={rules.character.purchases} />
         : <CharacterOptions embedded compact={Boolean(exchange)} title={label} options={options} selectedId={choice?.id}
+          renderFollowUp={() => canSpecialize && <button type="button" className="feat-specialize"
+            onClick={() => setSpecializing(true)}>{selected.length ? 'Edit' : 'Choose'} specialization</button>}
           onSelect={item => setStaged(item === retainClassFeat ? '' : item.name)} />}
       <div ref={footer} className="feat-selection feat-actions">
         <div aria-live="polite">
@@ -129,11 +131,7 @@ function FeatBrowser({ label, value, rules, exchange, onFinish }) {
           {selected.length > 0 && <p>{selected.join(', ')}</p>}
         </div>
         <div className="feat-buttons">
-          {specializing
-            ? <button type="button" onClick={() => setSpecializing(false)}>Back to feats</button>
-            : canSpecialize && <button type="button" className="feat-specialize" onClick={() => setSpecializing(true)}>
-              {selected.length ? 'Edit' : 'Choose'} specialization
-            </button>}
+          {specializing && <button type="button" onClick={() => setSpecializing(false)}>Back to feats</button>}
           <button className="creation-primary" type="button" disabled={!choice?.canApply}
             onClick={apply}>Apply feat</button>
         </div>
@@ -164,6 +162,28 @@ export function StartingChoices({ draft, context, update, problems = {} }) {
 
   const exchangeIndex = feats.findIndex(([, source]) => source === 'Good Natured' || source === 'Class')
 
+  const needsFollowUp = context.talent?.choices?.length || ['Hellfire and Brimstone 1', 'Linguist'].includes(draft.talent)
+  const talentFollowUp = needsFollowUp && <>
+    <div className="creation-grid">
+      {context.talent?.choices?.[0]?.id === 'skill' && <SkillSpecialization draft={draft} context={context}
+        update={update} field="talentOption" problem={problems.talentOption} />}
+      {context.talent?.choices?.[0]?.id === 'gender' && <label>Gender affected by Charm
+        <input id="creation-talentOption" required aria-invalid={!!problems.talentOption}
+          aria-describedby={problems.talentOption ? 'creation-talentOption-error' : undefined}
+          value={draft.talentOption} onChange={event => set('talentOption')(event.target.value)} />
+      </label>}
+      {draft.talent === 'Hellfire and Brimstone 1' && <label>
+        <input id="creation-membershipConfirmed" type="checkbox" checked={draft.membershipConfirmed}
+          aria-describedby={problems.membershipConfirmed ? 'creation-membershipConfirmed-error' : undefined}
+          onChange={event => update({ membershipConfirmed: event.target.checked })} />
+        My GM confirmed membership in a qualifying religion or organization.
+      </label>}
+    </div>
+    {draft.talent === 'Linguist' && <p role="status">
+      {context.talentStatus === 'available' ? 'Linguist requirements met.' : 'Linguist training incomplete.'}
+      {' '}<a href="#creation-languages">Review language training</a>
+    </p>}
+  </>
   return <>
     <p><a href="#creation-feats">Feats · {pickedFeats} of {slots.length} selected</a></p>
     <ChoiceSection id="creation-traits" title="Traits" problem={problems.traits}>
@@ -183,6 +203,7 @@ export function StartingChoices({ draft, context, update, problems = {} }) {
       {!!grantedFeats.length && <ul aria-label="Granted and occupation feats">
         {grantedFeats.map(({ name, source, index }) => <li key={index}>
           {name} · {source}
+          <p>{featBenefit(name)}</p>
           {source === context.occupation?.name && <FeatRequirements details={detailsFor(name, index)} />}
         </li>)}
       </ul>}
@@ -200,24 +221,9 @@ export function StartingChoices({ draft, context, update, problems = {} }) {
       <p>You can adjust <a href="#creation-skills">skills and languages</a> before or after choosing a talent.</p>
       {context.heroClass && <CharacterOptions embedded title="Starting talent"
         description="Select one talent. Expand its name to check requirements, benefits and sources."
-        options={context.talentOptions} selectedId={context.talent?.id}
+        options={context.talentOptions} selectedId={context.talent?.id} renderFollowUp={() => talentFollowUp}
         onSelect={option => update({ talent: option.name, talentOption: '', membershipConfirmed: false })} />}
-      {context.talent && <p><strong>{draft.talent}</strong> · {context.talentOptions.find(item => item.id === context.talent.id)?.benefit}</p>}
-      <div className="creation-grid">
-        {context.talent?.choices?.[0]?.id === 'skill' && <SkillSpecialization draft={draft} context={context} update={update} field="talentOption" />}
-        {context.talent?.choices?.[0]?.id === 'gender' && <label>Gender affected by Charm
-          <input value={draft.talentOption} onChange={event => set('talentOption')(event.target.value)} />
-        </label>}
-        {draft.talent === 'Hellfire and Brimstone 1' && <label>
-          <input type="checkbox" checked={draft.membershipConfirmed}
-            onChange={event => update({ membershipConfirmed: event.target.checked })} />
-          My GM confirmed membership in a qualifying religion or organization.
-        </label>}
-      </div>
-      {draft.talent === 'Linguist' && <p role="status">
-        {context.talentStatus === 'available' ? 'Linguist requirements met.' : 'Linguist training incomplete.'}
-        {' '}<a href="#creation-languages">Review language training</a>
-      </p>}
+      {context.talent && !needsFollowUp && <p><strong>{draft.talent}</strong> · {context.talentOptions.find(item => item.id === context.talent.id)?.benefit}</p>}
     </ChoiceSection>
 
     <ChoiceSection id="creation-skills" title="Skills and languages" problem={problems.skills}>

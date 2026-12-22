@@ -1,3 +1,4 @@
+import { featBenefit, talentBenefit, traitBenefit, withBenefit } from '../choice-benefits.js'
 import React, { useMemo, useState } from 'react'
 import { Disclosure } from '../components/disclosure.jsx'
 import { Breakdown, Total } from '../components/totals.jsx'
@@ -10,10 +11,10 @@ import { Sidekick } from './sidekick.jsx'
 import { sidekickGrant } from '../../../../packages/rules/sidekick.js'
 import './progression.css'
 
-function entries(rows = []) {
+function entries(rows = [], benefit) {
   return rows.length ? rows.map(({ name, option, details = [] }, index) => (
     <Disclosure key={name + index} label={name} summary={option}>
-      {details.length > 0 && <Breakdown rows={details} />}
+      <Breakdown rows={withBenefit(details, benefit?.(name))} />
     </Disclosure>
   )) : <p>None recorded.</p>
 }
@@ -120,9 +121,9 @@ export function Progression({ character, rulesCatalog, loadRules = fetchRulesCat
           .map((s, index) => [s.name, s.ranks + ' ranks' + (s.classContext ? ' · ' + s.classContext : ''), index])} /> : <p>No ranks recorded.</p>}
       </Disclosure>}
       <div className="level-abilities">
-        <section><h3>Feats</h3>{entries(character.feats)}</section>
-        <section><h3>Talents</h3>{entries(character.talents)}</section>
-        <section><h3>Special abilities</h3>{entries(character.specialAbilities)}</section>
+        <section><h3>Feats</h3>{entries(character.feats, featBenefit)}</section>
+        <section><h3>Talents</h3>{entries(character.talents, talentBenefit)}</section>
+        <section><h3>Special abilities</h3>{entries(character.specialAbilities, traitBenefit)}</section>
         <section><h3>FX abilities</h3>
           {Object.keys(fx).length ? Object.entries(fx).map(([group, records]) =>
             <div key={group}><h4>{group}</h4>{entries(records)}</div>) : <p>None recorded.</p>}

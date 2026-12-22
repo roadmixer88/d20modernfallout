@@ -16,9 +16,9 @@ const reviewLabels = {
   choice: 'Pending choice',
 }
 
-function Option({ option, effectLabel, renderDetails }) {
+function Option({ option, effectLabel, renderDetails, followUp }) {
   const { name, status, reason, requirements, benefit, source } = option
-  return <details data-status={status}>
+  return <details data-status={status} open={Boolean(followUp)}>
     <summary>
       <span>
         {name}
@@ -28,6 +28,7 @@ function Option({ option, effectLabel, renderDetails }) {
       </span>
     </summary>
     <div className="disclosure-body">
+      {followUp}
       {requirements && <p><strong>Requirements</strong> · {requirements}</p>}
       {benefit && <p><strong>{effectLabel}</strong> · {benefit}</p>}
       {renderDetails?.(option)}
@@ -39,7 +40,7 @@ function Option({ option, effectLabel, renderDetails }) {
 
 // Custom controls support numeric allocations without implying radio or checkbox selection.
 export function CharacterOptions({ title, description, options, selectedId, selectedIds, selectionLimit,
-  onSelect, compact = false, embedded = false, effectLabel = 'Benefit', searchPrompt, renderDetails,
+  onSelect, compact = false, embedded = false, effectLabel = 'Benefit', searchPrompt, renderDetails, renderFollowUp,
   showAvailabilityFilter = true, renderControls, groupLabels = groups, emptyMessage = 'No option list is available for review.' }) {
   const [query, setQuery] = useState('')
   const [availableOnly, setAvailableOnly] = useState(false)
@@ -93,12 +94,14 @@ export function CharacterOptions({ title, description, options, selectedId, sele
                     checked={checked} disabled={disabled && !(multiple && checked)}
                     onChange={event => onSelect(option, event.target.checked)} />
                 </label>
-                <Option option={option} effectLabel={effectLabel} renderDetails={renderDetails} />
+                <Option option={option} effectLabel={effectLabel} renderDetails={renderDetails}
+                  followUp={checked && renderFollowUp?.(option)} />
               </div>
             })}
           </section>
         ))}
       </div>
+      {selected && !visible.includes(selected) && renderFollowUp?.(selected)}
     </>}
   </div>
   if (compact && !embedded) return <fieldset className="character-options compact-options">

@@ -1,3 +1,4 @@
+import { featBenefit, talentBenefit, traitBenefit, withBenefit } from './choice-benefits.js'
 import { creditStats, livingAnatomyRanks, passiveStatBonus, professionWealth } from '../../../packages/rules/passives.js'
 import { passiveDefenseRows } from '../../../packages/rules/defense.js'
 import { reviewAllegiances } from '../../../packages/rules/allegiances.js'
@@ -257,14 +258,21 @@ export function stepProblems(index, draft, context) {
   return problems
 }
 
-function startingTalentProblem(draft, context) {
-  if (!context.talent || !['available', 'conditional'].includes(context.talentStatus)) return 'Choose a starting talent for your class.'
-  if (draft.talent === 'Hellfire and Brimstone 1' && !draft.membershipConfirmed) return 'Confirm qualifying membership with your GM.'
-  if (context.talent?.choices?.length && !draft.talentOption.trim()) return 'Complete the starting talent choice.'
-  if (context.talent?.choices?.[0]?.id === 'skill' && !context.talentSkills.some(skill => skill.name === draft.talentOption)) {
-    return 'Choose an eligible skill for the starting talent.'
+function startingTalentProblems(draft, context) {
+  if (!context.talent || !['available', 'conditional'].includes(context.talentStatus)) {
+    return { talent: 'Choose a starting talent for your class.' }
   }
-  return ''
+  if (draft.talent === 'Hellfire and Brimstone 1' && !draft.membershipConfirmed) {
+    return { membershipConfirmed: 'Confirm qualifying membership with your GM for Hellfire and Brimstone 1.' }
+  }
+  const choice = context.talent.choices?.[0]
+  if (choice?.id === 'gender' && !draft.talentOption.trim()) {
+    return { talentOption: 'Enter the gender affected by ' + draft.talent + '.' }
+  }
+  if (choice?.id === 'skill' && !context.talentSkills.some(skill => skill.name === draft.talentOption)) {
+    return { talentOption: 'Choose an eligible skill for ' + draft.talent + '.' }
+  }
+  return {}
 }
 
 export function startingChoiceProblems(draft, context) {
@@ -281,8 +289,7 @@ export function startingChoiceProblems(draft, context) {
     && !context.activeTraits.some(trait => trait.name === 'Good Natured' && trait.option)) {
     problems.traits = 'Complete the Good Natured feat choice or keep Simple Weapons Proficiency.'
   }
-  const talentProblem = startingTalentProblem(draft, context)
-  if (talentProblem) problems.talent = talentProblem
+  Object.assign(problems, startingTalentProblems(draft, context))
   const invalidRank = purchases.find(invalidSkillPurchase)
   if (unavailableRanks.length) problems.skills = 'Remove assigned ranks from skills unavailable to this origin.'
   else if (invalidRank) problems.skills = 'Adjust purchased ranks for ' + invalidRank.name + ' to fit its current cap and cost.'
@@ -376,16 +383,15 @@ export function buildCharacter(draft, context) {
     startingGear: draft.startingGear,
     attacks: [], armor: [],
     feats: [...new Set(feats.map(([name]) => name))].map(name => ({
-      name, details: [['Source', feats.filter(entry => entry[0] === name).map(entry => entry[1]).join(', ')]],
+      name, details: withBenefit([['Source', feats.filter(entry => entry[0] === name).map(entry => entry[1]).join(', ')]], featBenefit(name)),
     })),
-    talents: [{ name: draft.talent, option: draft.talentOption || undefined, details: [
+    talents: [{ name: draft.talent, option: draft.talentOption || undefined, details: withBenefit([
       ['Class', draft.className],
       ...(draft.talent === 'Hellfire and Brimstone 1' ? [['Membership', 'Confirmed by GM']] : []),
-      ...(context.talent?.tier ? [['Benefit', context.talent.description]] : []),
-    ] }],
+    ], talentBenefit(draft.talent)) }],
     specialAbilities: context.activeTraits.map(({ name, option }) => ({
       name, option: name === 'Fear the Reaper' ? feats.filter(([, source]) => source === 'Starting feat').at(-1)?.[0] : option,
-      details: [['Source', 'Fallout starting trait']],
+      details: withBenefit([['Source', 'Fallout starting trait']], traitBenefit(name)),
     })),
     fx: [], notes: draft.notes,
     allegiances: pledge.names,

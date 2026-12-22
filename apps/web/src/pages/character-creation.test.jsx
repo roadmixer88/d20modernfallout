@@ -115,6 +115,7 @@ test('stages multi-part specializations, cancels edits and handles the optional 
   expect(dialog.querySelector('[aria-label="Alertness"]')).toBeNull()
   changeValue(search, 'builder')
   click(dialog.querySelector('[aria-label="Builder"]'))
+  expect(dialog.querySelector('.feat-specialize').closest('details').open).toBe(true)
   const apply = dialog.querySelector('.creation-primary')
   expect(apply.disabled).toBe(true)
   act(() => dialog.querySelector('[aria-label="Builder"]').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })))
@@ -138,6 +139,7 @@ test('stages multi-part specializations, cancels edits and handles the optional 
   expect(slots()).toHaveLength(2)
   click(page.querySelector('.trait-actions button'))
   click(page.querySelector('dialog [aria-label="Fear the Reaper"]'))
+  expect(page.querySelector('dialog [aria-label="Fear the Reaper"]').closest('.option-row').querySelector('details').open).toBe(true)
   click(page.querySelector('dialog .creation-primary'))
   expect(slots()[2].textContent).toContain('Builder (Craft Chemical, Craft Electronic)')
 })
@@ -631,6 +633,50 @@ test.each([
   expect(saved.feats.some(feat => feat.name === 'Toughness')).toBe(species === 'Ghoul')
 })
 
+test.each([
+  ['Charismatic', 'Charm'],
+  ['Smart', 'Savant'],
+  ['Smart', 'Smarty Pants 1'],
+  ['Dedicated', 'Skill Emphasis'],
+])('%s keeps %s selected and directs validation to its required choice', (className, talent) => {
+  const { page, button, choose, field, pickSpecies, pickClass } = startWizard()
+  choose('Character name', 'Ash')
+  choose('Age in years', 25)
+  pickSpecies('Deathclaw')
+  click(button('Continue'))
+  click([...page.querySelectorAll('[name="ability-method"]')][1])
+  for (const label of ['Strength', 'Dexterity', 'Constitution', 'Intelligence', 'Wisdom', 'Charisma']) choose(label, 12)
+  click(button('Continue'))
+  pickClass(className)
+  click(button('Continue'))
+  click(button('Continue'))
+  const radio = page.querySelector('[aria-label="' + talent + '"]')
+  click(radio)
+  const accordion = radio.closest('.option-row').querySelector('details')
+  expect(accordion.open).toBe(true)
+  expect(accordion.querySelector('#creation-talentOption')).toBeTruthy()
+  click(accordion.querySelector('summary'))
+  expect(accordion.open).toBe(false)
+  click(button('Continue'))
+  expect(radio.checked).toBe(true)
+  const link = page.querySelector('#creation-talentOption-error')
+  expect(link.textContent).toContain(talent === 'Charm' ? 'gender affected by Charm' : 'eligible skill for ' + talent)
+  click(link)
+  expect(accordion.open).toBe(true)
+  if (talent === 'Charm') {
+    expect(document.activeElement).toBe(field('Gender affected by Charm'))
+    choose('Gender affected by Charm', 'Women')
+  } else {
+    expect(document.activeElement).toBe(button('Choose talent skill'))
+    click(button('Choose talent skill'))
+    click(page.querySelector('dialog input[type=radio]:enabled'))
+    click(button('Apply skill'))
+  }
+  click(button('Continue'))
+  expect(page.querySelector('#creation-talentOption-error, #creation-talent-error')).toBeNull()
+  expect(radio.checked).toBe(true)
+})
+
 test('creates and restores a first-level character from the sheet', () => {
   const { page, button, field, choose, pickClass, stageSpecies, pickSpecies, stageBackground, pickBackground } = startWizard()
   choose('Character name', 'June Mercer')
@@ -855,6 +901,7 @@ test('creates and restores a first-level character from the sheet', () => {
   click(button('Return to review'))
   expect(page.textContent).toContain('Tech Wizard (Disable Device)')
   expect(page.textContent).toContain('Good Natured (Gearhead)')
+  expect(page.textContent).toContain('Gain +2 on Computer Use and Repair checks')
   click(button('Edit first class'))
   pickClass('Strong')
   click(button('Return to review'))
@@ -906,6 +953,9 @@ test('creates and restores a first-level character from the sheet', () => {
   expect(page.querySelector('h1').textContent).toBe('June Mercer')
   expect(page.textContent).not.toContain('Sample character')
   const saved = loadCharacter(localStorage)
+  for (const choice of [...saved.feats, ...saved.talents, ...saved.specialAbilities]) {
+    expect(choice.details, choice.name).toContainEqual(['Benefit', expect.stringMatching(/\S/)])
+  }
   expect(saved.specialAbilities).toMatchObject([
     { name: 'Tech Wizard', option: 'Disable Device' },
     { name: 'Good Natured', option: 'Gearhead' },
@@ -943,8 +993,11 @@ test('creates and restores a first-level character from the sheet', () => {
   click(button('Continue'))
   const talentSection = () => page.querySelector('[aria-labelledby="creation-talent"]')
   click(talentSection().querySelector('[aria-label="Hellfire and Brimstone 1"]'))
+  expect(talentSection().querySelector('#creation-membershipConfirmed').closest('details').open).toBe(true)
   click(button('Continue'))
   expect(error()).toContain('Confirm qualifying membership')
+  click(page.querySelector('#creation-membershipConfirmed-error'))
+  expect(document.activeElement).toBe(talentSection().querySelector('.creation-grid input[type=checkbox]'))
   click(talentSection().querySelector('.creation-grid input[type=checkbox]'))
   expect(error()).not.toContain('Confirm qualifying membership')
   click(button('Back'))

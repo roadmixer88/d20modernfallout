@@ -14,12 +14,7 @@ function Award({ slot, pick = {}, update }) {
     const next = Array.from({ length: count }, (_, i) => i === index ? value : values[i] ?? '')
     update({ id: pick.id, option: next.join(', ') })
   }
-  return <div>
-    <details className="level-award">
-      <summary><span>{title}</span><strong>{selected?.name ?? 'Choose one'}</strong></summary>
-      <CharacterOptions embedded title={title} options={options} selectedId={pick.id}
-        onSelect={({ id }) => update({ id })} />
-    </details>
+  const followUp = (specialization || selected?.status === 'conditional') && <>
     {selected && specialization && <div className="level-fields">
       {Array.from({ length: count }, (_, i) => <label key={i}>{specialization}{count > 1 && ' ' + (i + 1)}
         {choices ? <select value={values[i] ?? ''} onChange={e => specialize(i, e.target.value)}>
@@ -32,6 +27,13 @@ function Award({ slot, pick = {}, update }) {
       <input type="checkbox" checked={!!pick.confirmed} onChange={e => update({ ...pick, confirmed: e.target.checked })} />
       <span>GM confirmed eligibility for {selected.name}. {selected.reason}</span>
     </label>}
+  </>
+  return <div>
+    <details className="level-award">
+      <summary><span>{title}</span><strong>{selected?.name ?? 'Choose one'}</strong></summary>
+      <CharacterOptions embedded title={title} options={options} selectedId={pick.id}
+        renderFollowUp={() => followUp} onSelect={({ id }) => update({ id })} />
+    </details>
   </div>
 }
 

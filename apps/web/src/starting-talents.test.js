@@ -6,7 +6,8 @@ import { buildCharacter, creationContext, initialDraft, startingChoiceProblems }
 function setup(className, talent, changes = {}) {
   const draft = { ...initialDraft, className, talent, ...changes }
   const context = creationContext(draft)
-  return { ...context, problem: startingChoiceProblems(draft, context).talent ?? '', draft,
+  const errors = startingChoiceProblems(draft, context)
+  return { ...context, problem: errors.talent ?? errors.talentOption ?? errors.membershipConfirmed ?? '', draft,
     build: () => buildCharacter(draft, context) }
 }
 
@@ -26,7 +27,7 @@ test('each class offers its starting talents and blocks every higher tier', () =
 
 test('Smarty Pants grants permanent class costs, even with no ranks, without Skill Emphasis bonuses', () => {
   const smart = option => setup('Smart', 'Smarty Pants 1', { talentOption: option })
-  expect(smart('').problem).toContain('Complete')
+  expect(smart('').problem).toContain('Choose an eligible skill for Smarty Pants 1')
   expect(smart('Unknown').problem).toContain('eligible skill')
   const skill = smart('').talentSkills.find(s => s.classContext === 'Cross-class')
   const choice = smart(skill.name)
@@ -39,7 +40,8 @@ test('Smarty Pants grants permanent class costs, even with no ranks, without Ski
 })
 
 test('specializations and language training remain mandatory', () => {
-  expect(setup('Charismatic', 'Charm').problem).toBeTruthy()
+  const charm = setup('Charismatic', 'Charm', { talentOption: 'Women' })
+  expect(charm.build().talents[0]).toMatchObject({ name: 'Charm', option: 'Women' })
   expect(setup('Smart', 'Savant', { talentOption: 'Climb' }).problem).toBeTruthy()
   expect(setup('Smart', 'Savant', { talentOption: 'Search' }).build().skillModifiers['core.skill.search'][0].amount).toBe(1)
   expect(setup('Dedicated', 'Skill Emphasis', { talentOption: 'Search' }).build().skillModifiers['core.skill.search'][0].amount).toBe(3)

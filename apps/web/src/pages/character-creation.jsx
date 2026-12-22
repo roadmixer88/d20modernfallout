@@ -1,3 +1,4 @@
+import { featBenefit, talentBenefit, traitBenefit } from '../choice-benefits.js'
 import React, { useLayoutEffect, useRef, useState } from 'react'
 import { livingAnatomyGrant } from '../../../../packages/rules/passives.js'
 import { startingBackgrounds } from '../../../../packages/compendium/character-creation.js'
@@ -116,7 +117,10 @@ export function CharacterCreation({ onCancel, onCreate }) {
         <ul>{errorEntries.map(([target, message]) => <li key={target}>
           <a id={'creation-' + target + '-error'} href={'#creation-' + target} onClick={event => {
             event.preventDefault()
-            document.getElementById('creation-' + target)?.focus()
+            const control = document.getElementById('creation-' + target)
+            const accordion = control?.closest('details')
+            if (accordion) accordion.open = true
+            control?.focus()
           }}>{message}</a>
         </li>)}</ul>
       </div>}
@@ -221,9 +225,14 @@ export function CharacterCreation({ onCancel, onCreate }) {
             ['Occupation', <OccupationReview context={context} />],
             ['Starting choices', <>
               <p>Starting talent · {draft.talent || "Choose a talent"}{draft.talentOption && " · " + draft.talentOption}</p>
-              <p>Traits · {context.activeTraits.map(({ name, option }) => option ? name + ' (' + option + ')' : name).join(', ') || 'None'}</p>
+              <p>{talentBenefit(draft.talent)}</p>
+              <h4>Traits</h4>
+              {context.activeTraits.length ? <ul>{context.activeTraits.map(({ name, option }) =>
+                <li key={name}>{option ? name + ' (' + option + ')' : name}<p>{traitBenefit(name)}</p></li>)}</ul> : <p>None</p>}
               <h4>Feats</h4>
-              <ul>{context.feats.map(([name, source], index) => <li key={index}>{name} · {source === 'Starting feat' ? 'Chosen' : source}</li>)}</ul>
+              <ul>{context.feats.map(([name, source], index) => <li key={index}>
+                {name} · {source === 'Starting feat' ? 'Chosen' : source}<p>{featBenefit(name)}</p>
+              </li>)}</ul>
               <h4>Skill ranks</h4>
               {stats && <p>{skillSpent} of {stats.skillPoints} points spent</p>}
               <ul>{purchases.filter(skill => skill.ranks || skill.grantedRanks || skill.occupationBonus).map(skill =>

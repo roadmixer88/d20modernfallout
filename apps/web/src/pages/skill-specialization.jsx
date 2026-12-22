@@ -88,7 +88,7 @@ function SkillBrowser({ draft, context, field, source, onFinish }) {
   </OptionDialog>
 }
 
-export function SkillSpecialization({ draft, context, update, field }) {
+export function SkillSpecialization({ draft, context, update, field, problem }) {
   const [open, setOpen] = useState(false)
   const trigger = useRef(null)
   const value = draft[field]
@@ -101,7 +101,8 @@ export function SkillSpecialization({ draft, context, update, field }) {
       {field === 'reaverSkill' && <p>3 granted ranks in one Intelligence skill.</p>}
       {field === 'techWizardSkill' && <p>{source.description}</p>}
     </div>
-    <button type="button" ref={trigger} aria-haspopup="dialog" onClick={() => setOpen(true)}>
+    <button type="button" ref={trigger} aria-haspopup="dialog" onClick={() => setOpen(true)}
+      id={'creation-' + field} aria-describedby={problem ? 'creation-' + field + '-error' : undefined}>
       {value ? 'Change ' : 'Choose '}{labels[field]}
     </button>
     {open && <SkillBrowser draft={draft} context={context} field={field} source={source} onFinish={name => {
