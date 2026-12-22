@@ -60,7 +60,7 @@ test('each Explorer and each specialty use the correct list without pooling rank
 })
 
 // Fallout PDF pp. 29–30, 34–37, 42–44.
-test('traits, Reaver background and Deathclaw sex are independent checks', () => {
+test('traits and Reaver background are independent checks', () => {
   const ghoul = { species: 'Ghoul', skills: ranks(['Bluff', 'Knowledge (history)', 'Knowledge (streetwise)']) }
   expect(check('Old Ass Ghoul', ghoul).eligible).toBe(false)
   expect(check('Old Ass Ghoul', { ...ghoul, specialAbilities: [{ name: 'Fear the Reaper' }] }).eligible).toBe(true)
@@ -68,11 +68,18 @@ test('traits, Reaver background and Deathclaw sex are independent checks', () =>
     skills: ranks(['Bluff', 'Computer Use', 'Craft (mechanical)', 'Knowledge (technology)']) }
   expect(check('Cult of Tech', reaver).eligible).toBe(true)
   expect(check('Cult of Tech', { ...reaver, background: 'Tribal' }, { background: true }).eligible).toBe(false)
-  const den = { species: 'Deathclaw', skills: ranks(['Diplomacy', 'Intimidate']) }
-  const entry = (sheet, facts) => classEntry(sheet, { current: { attack: 4 } }, options['Den Mother'], facts)
-  expect(entry(den).checks.find(c => c.key === 'sex').met).toBeNull()
-  expect(entry(den, { sex: true }).eligible).toBe(true)
-  expect(entry({ ...den, sex: 'Male' }, { sex: true }).eligible).toBe(false)
+})
+
+test('Deathclaws can choose either path once regardless of gender or sex', () => {
+  const sheet = { species: 'Deathclaw', gender: 'Agender', sex: 'Male',
+    skills: ranks(['Diplomacy', 'Intimidate', 'Move Silently', 'Spot']) }
+  const entry = (name, classes, attack = 4) => classEntry({ ...sheet, classes }, { current: { attack } }, options[name])
+  for (const [chosen, other] of [['Den Leader', 'Pack Alpha'], ['Pack Alpha', 'Den Leader']]) {
+    expect(entry(chosen, []).eligible).toBe(true)
+    expect(entry(chosen, [], 3).eligible).toBe(false)
+    expect(entry(chosen, [{ id: options[other].hero.id, levels: 1 }]).eligible).toBe(false)
+  }
+  expect(entry('Pack Alpha', [{ name: 'Den Mother', levels: 2 }]).eligible).toBe(false)
 })
 
 // D20 Future PDF pp. 20–21 and 30–31. Duplicate talents do not count twice.

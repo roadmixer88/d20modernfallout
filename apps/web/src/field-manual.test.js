@@ -178,3 +178,42 @@ test('each subject has one distinct drawing placed on its assigned page', () => 
     drawings.add(svg)
   }
 })
+
+test('gender rulings appear at the point of use in both manual modes', () => {
+  for (const file of ['guide-characters.html', 'approved-creation.html']) {
+    expect(pages.get(file)).toContain('Agender, Genderfluid')
+    expect(pages.get(file)).toContain('All genders for half')
+  }
+  for (const file of ['guide-classes.html', 'approved-talents.html']) {
+    expect(pages.get(file)).toContain('Charm (Genderfluid)')
+    expect(pages.get(file).replace(/<[^>]+>/g, '')).toContain('Favor, Captivate and Ambassador')
+  }
+  for (const file of ['guide-skills.html', 'approved-skills.html']) {
+    expect(pages.get(file)).toContain('No penalty for sex or gender')
+  }
+  for (const file of ['guide-mutations.html', 'approved-powers.html']) {
+    expect(pages.get(file)).toContain('equally useful public clue')
+  }
+  const prestige = pages.get('approved-prestige.html')
+  expect(prestige).toContain('Den Leader')
+  expect(prestige).toContain('Pack Alpha')
+  expect(prestige).not.toMatch(/(?:Female|Male) Deathclaw/)
+})
+
+test('both manual indexes resolve campaign terminology and printed class names to stable anchors', () => {
+  for (const home of ['index.html', 'approved.html']) {
+    const entries = searchIndex(pages.get(home)).flatMap(([, file, headings]) =>
+      headings.map(([name, id, , terms]) => ({ file, id, name, terms })))
+    const approved = home === 'approved.html'
+    for (const [target, queries] of [
+      [approved ? 'core.talent.charm' : 'charm-talent-tree', ['Gender', 'Agender', 'Genderfluid', 'All genders']],
+      [approved ? 'campaign.guide.character-creation-at-a-glance' : 'character-creation-at-a-glance', ['Agender', 'Genderfluid']],
+      [approved ? 'fallout.class.den-mother' : 'den-mother', ['Den Leader', 'Den Mother']],
+      [approved ? 'fallout.class.alpha-male' : 'alpha-male', ['Pack Alpha', 'Alpha Male']],
+    ]) {
+      const entry = entries.find(item => item.id === target)
+      for (const query of queries) expect(entry.name + ' ' + entry.terms).toContain(query)
+      if (!approved) expect(pages.get(entry.file)).toContain('data-search="' + entry.terms + '"')
+    }
+  }
+})

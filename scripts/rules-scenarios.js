@@ -20,6 +20,9 @@ const featReview = 'review-feats.test.js'
 const featActions = 'feat-actions.test.jsx'
 const consumables = 'pages/character-sheet-consumables.test.jsx'
 export const scenarios = [
+  ['charm-coverage','classes','Charm specializations','Compare full and half bonuses across multiclass levels and prevent stacking','Core 31',rules+'core-activations.js','core-activations.test.js','Charm uses Charismatic levels'],
+  ['charm-restore','advancement','Legacy Charm choices','Restore an inactive choice with GM confirmation and reload the saved character','Core 31',rules+'gender.js','views/progression.test.jsx','restores legacy Charm option'],
+  ['deathclaw-paths','classes','Deathclaw paths','Check gender-independent eligibility and mutually exclusive advancement','Fallout 43–44',rules+'class-entry.js','class-entry.test.js','Deathclaws can choose either path'],
   ['xp-cap','advancement','XP award limit','Cap 5,000 plus 6,000 XP to 9,999','Core 40',rules+'advancement.js','advancement.test.js','advancing one class replaces'],
   ['xp-benefits','advancement','Level benefits','Check all 20 rows, Super Mutant and Deathclaw adjustments','Core 19, 40–42, Fallout 6, 9',rules+'advancement.js','advancement.test.js','uses ECL for XP only'],
   ['action-awards','advancement','Action point awards','Compare 52 multiclass awards at actual levels five and six','Core 20–32, 40–42 • Future 30–31',rules+'advancement.js',classReview,'Action awards ·'],

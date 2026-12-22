@@ -113,3 +113,18 @@ test('Healing Touch adds to Expert Healer after a successful medical kit check (
   expect(others[0].hp).toBe(19)
   expect(use(medic, 'restore-hp', [15, 9], others).error).toBeTruthy()
 })
+
+test.each([[1, 1], [3, 1], [4, 2], [10, 5]])('Charm uses Charismatic levels and one shared roll at level %i', (levels, half) => {
+  const actor = hero('Charismatic', levels)
+  actor.classes.push({ name: 'Strong', levels: 2 })
+  actor.level += 2
+  actor.talents = [' ALL  genders ', 'Genderfluid', 'Agender'].map(option => ({ name: 'Charm', option }))
+  const choices = coreActivations(actor).filter(a => a.group === 'core.charm')
+  expect(choices).toHaveLength(2)
+  expect(choices[0].description).toContain('Genderfluid / Agender')
+  for (const [id, value] of [['charm', levels], ['charm-all', half]]) {
+    const active = use(actor, id).updated
+    expect(activeAbilities(active)[0].effects).toContainEqual({ op: 'add', target: 'skill.diplomacy.check', value })
+    expect(use(active, id === 'charm' ? 'charm-all' : 'charm').error).toContain('already')
+  }
+})

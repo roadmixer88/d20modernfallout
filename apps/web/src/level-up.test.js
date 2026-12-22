@@ -16,6 +16,16 @@ const draft = {
 const apply = (sheet, choices) => levelUp(sheet, progressionCatalog(sheet), choices)
 const stat = (rows, name) => rows.find(([label]) => label === name)[1]
 
+test('a Charismatic level preserves earlier Charm selections and stores a new one', () => {
+  const hero = { ...rowan, classes: [{ name: 'Charismatic', levels: 2 }, { name: 'Smart', levels: 1 }],
+    talents: [{ name: 'Charm', option: 'Agender' }] }
+  const { character, errors } = apply(hero, { ...draft, classId: 'core.class.charismatic-hero',
+    talent: { id: 'core.talent.charm', option: 'All genders' },
+    purchases: { 'core.skill.bluff': 7, 'core.skill.diplomacy': 2 } })
+  expect(errors).toEqual([])
+  expect(character.talents.map(t => t.option)).toEqual(['Agender', 'All genders'])
+})
+
 // Core PDF pp. 19, 40–42. Preserve six missing HP and Rowan's personal saves.
 test('a single award updates the entire sheet and caps XP before the following threshold', () => {
   const before = structuredClone(rowan)

@@ -1,3 +1,4 @@
+import { genderBenefits } from './gender.js'
 import { progressionCatalog } from '../compendium/advancement.js'
 import { levelSkillOptions } from '../compendium/skills.js'
 import { getAbilityCheck } from './ability-check.js'
@@ -137,9 +138,15 @@ export function coreActivations(character) {
   }
   const charismatic = levels('Charismatic')
   if (charismatic && talent('Charm')) {
-    const gender = talent('Charm').option ?? 'the chosen gender'
-    add('charm', 'Charm', 31, 'Influence an NPC of ' + gender + ' whose attitude is indifferent or better.',
-      checks(s => s.ability === 'CHA', charismatic), once)
+    const benefits = genderBenefits(talents('Charm').map(t => t.option), charismatic)
+    for (const { specific, labels, bonus } of benefits) {
+      const id = specific ? 'charm' : 'charm-all'
+      const name = benefits.length === 1 ? 'Charm' : specific ? 'Charm (specific)' : 'Charm (all genders)'
+      const limit = !specific && benefits.length > 1 ? ' Use the higher specific bonus when it matches.' : ''
+      add(id, name, 31, labels.join(' / ') + ' · +' + bonus +
+        ' on a Charisma-based skill check to influence a matching NPC who is indifferent or friendlier.' + limit,
+        checks(s => s.ability === 'CHA', bonus), { ...once, group: 'core.charm' })
+    }
   }
   if (charismatic && talent('Favor')) {
     add('favor', 'Favor', 31, 'Ask the GM for the DC (10–30). No retries for the same request.', [],

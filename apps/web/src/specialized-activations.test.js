@@ -70,7 +70,7 @@ test('Fallout PDF pp. 34–37 inspiration rolls one recipient cap per activation
 })
 
 test('Fallout PDF pp. 38–39, 43–44 poison cures preserve unrelated effects and respect shared limits', () => {
-  const actor = hero('Den Mother', 1)
+  const actor = hero('Den Leader', 1)
   const patient = hero('Strong', 1, { id: 'ally', species: 'Deathclaw', hp: 3,
     conditions: [{ name: 'Poison', kind: 'custom', effects: [] }, { name: 'Poisoned', kind: 'withdrawal', effects: [] }] })
   const { updated, others } = use(actor, 'Healing Saliva · Cure Poison', { targets: [patient] })

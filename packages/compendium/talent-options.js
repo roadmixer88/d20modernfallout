@@ -1,3 +1,5 @@
+import { charmBenefit } from './gender.js'
+
 // Share campaign text between published entries and the offline class preview.
 const corrections = {
   'Second Wind': ['CORE-04', 'Spend 1 action point to restore up to your Constitution modifier in HP, capped at normal maximum HP. Partial healing is allowed.'],
@@ -7,7 +9,7 @@ const corrections = {
 export function talentText(record) {
   const [ruling, correction] = corrections[record.name] ?? []
   const tier = record.name.startsWith('Advanced') ? 3 : record.name.startsWith('Improved') ? 2 : 1
-  let benefit = correction ?? record.description
+  let benefit = record.id === 'core.talent.charm' ? charmBenefit : correction ?? record.description
   if (record.name.endsWith('Extreme Effort')) benefit = 'Declare a full-round action before a Strength or Strength-based skill check for +' + (2 * tier) + ' total.'
   if (record.name.endsWith('Ignore Hardness')) benefit = 'Ignore ' + tier + ' hardness when making a melee attack to break an object.'
   if (record.name.endsWith('Melee Smash')) benefit = 'Gain +' + tier + ' total melee damage.'

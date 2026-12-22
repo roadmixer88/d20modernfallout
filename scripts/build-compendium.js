@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import MarkdownIt from 'markdown-it'
+import { annotateGenderRules } from './manual-gender.js'
 import { topicSections, orderGuide } from './manual-topics.js'
 import { chapters, artSubjects } from './manual-inventory.js'
 import { manualArt, badgeArt } from './manual-art.js'
@@ -41,7 +42,7 @@ function sourceName(file) {
 
 // Pass one builds the full set of destinations before resolving cross-book references.
 function readPage(file, chapter, campaign) {
-  const tokens = md.parse(campaign?.markdown ?? readFileSync(resolve(sources, file), 'utf8'), {})
+  const tokens = md.parse(campaign?.markdown ?? annotateGenderRules(file, readFileSync(resolve(sources, file), 'utf8')), {})
   const headings = []
   const communities = []
   const ids = new Set(['main'])
@@ -386,10 +387,26 @@ function lookup(label) {
     </search>`
 }
 
+// Retain source anchors and titles while indexing the other edition's names.
+const searchTerms = new Map([
+  ['den-mother', 'Den Leader'], ['fallout.class.den-mother', 'Den Mother'],
+  ['alpha-male', 'Pack Alpha'], ['fallout.class.alpha-male', 'Alpha Male'],
+  ...['character-creation-at-a-glance', 'campaign.guide.character-creation-at-a-glance',
+    'charm-talent-tree', 'core.talent.charm'].map(id => [id, 'Gender · Agender · Genderfluid · All genders']),
+])
+
 function indexContent(book, approved) {
   const guides = book.flatMap(chapter => chapter.pages.filter(page => page.guide))
   const index = book.flatMap(chapter => chapter.pages.map(page => [
-    chapter.title, page.url, page.headings.map((h, i) => [i ? h.text : page.title, h.id, h.origin]).concat(page.communities),
+    chapter.title, page.url, page.headings.map((h, i) => {
+      const entry = [i ? h.text : page.title, h.id, h.origin]
+      const terms = searchTerms.get(h.id)
+      if (terms) {
+        entry.push(terms)
+        if (page.guide) h.token.attrSet('data-search', terms)
+      }
+      return entry
+    }).concat(page.communities),
   ]))
   return `<p class="eyebrow">${approved ? '2277 campaign reference' : 'All sources'}</p>
     <h1>Rules compendium</h1>

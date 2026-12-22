@@ -1,3 +1,5 @@
+import { objectReadingBenefit } from './gender.js'
+import { campaignClass } from './deathclaw-paths.js'
 import { talentText } from './talent-options.js'
 import { featCorrections } from './feat-options.js'
 import { traitCorrections } from './trait-options.js'
@@ -35,7 +37,7 @@ function entry(record, kind, eligibility, description, notes = [], rulings = [])
 
 function rows(kind, ...books) {
   return books.flatMap(({ sourcePdf, records }) => records.filter(record => record.kind === kind)
-    .map(record => ({ ...record, sourcePdf })))
+    .map(record => ({ ...(kind === 'class' ? campaignClass(record) : record), sourcePdf })))
 }
 
 function label(id) {
@@ -327,7 +329,7 @@ function mutation(record) {
 function power(record) {
   const ruling = { 'Sensitivity to Psychic Impressions': 'CORE-42', 'Power Resistance': 'CORE-43', 'Inflict Pain': 'CORE-44' }[record.name]
   const duration = ruling === 'CORE-44' ? 'instantaneous, once per manifestation' : record.duration
-  return entry(record, 'psionic-power', 'progression-gated', record.description, [
+  return entry(record, 'psionic-power', 'progression-gated', record.id === 'core.power.object-reading' ? objectReadingBenefit : record.description, [
     'Requires a feat or feature that unlocks this power.',
     Object.entries(record.classLevels).map(([key, level]) => label(key) + ' level ' + level).join(' · '),
     'Action · ' + record.action + ' · Range ' + record.range + ' · Power resistance ' + record.resistance,

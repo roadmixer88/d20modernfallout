@@ -1,3 +1,4 @@
+import { deathclawPath } from '../../../packages/compendium/deathclaw-paths.js'
 import { checkModifier } from '../../../packages/rules/dice.js'
 import { signedModifier } from '../../../packages/rules/skill-check.js'
 import { livingAnatomyRanks, restorePassives } from '../../../packages/rules/passives.js'
@@ -13,7 +14,7 @@ const sampleVersion = Symbol('sample')
 export const unsafeSave = 'Session only. Could not read saved characters safely. Check browser storage before reloading.'
 const conflict = 'Session only. The saved character changed in another tab. Check your edits before reloading.'
 const unavailable = 'Saved for this session. Browser storage is unavailable.'
-const editableFields = ['name', 'player', 'occupation', 'appearance', 'hp', 'actionPoints', 'notes']
+const editableFields = ['name', 'gender', 'player', 'occupation', 'appearance', 'hp', 'actionPoints', 'notes']
 const progressionFields = ['classBonuses', 'level', 'effectiveLevel', 'xp', 'abilities', 'classes', 'play', 'saves', 'combat',
   'rankCaps', 'skills', 'feats', 'talents', 'specialAbilities', 'advancementHistory', 'languages',
   'mutationHistoryIncomplete', 'mutationPoints', 'mutations', 'drawbacks']
@@ -98,6 +99,10 @@ function validRows(saved) {
     && rows('saves', ([label, value, breakdown]) => label !== 'Wealth' ||
       (value === null || checkModifier(value) !== null) &&
       (!breakdown || breakdown.every(([source, amount]) => typeof source === 'string' && checkModifier(amount) !== null)))
+    && (saved.advancementHistory == null || rows('advancementHistory', row => Number.isSafeInteger(row?.level) &&
+      typeof row.className === 'string' && row.className.trim() &&
+      ['classLevel','hpGain','actionPoints','skillPoints','xp'].every(key => row[key] == null || Number.isSafeInteger(row[key])) &&
+      (row.increase == null || typeof row.increase === 'string')))
     && rows('abilities', ability => typeof ability.key === 'string')
     && rows('conditions', condition => condition && typeof condition === 'object' &&
       (condition.kind !== 'custom' && condition.effects == null ||
@@ -294,6 +299,14 @@ function restoreWholeRanks(character) {
 }
 
 export function restoreCreatedCharacter(created) {
+  for (const row of created.classes ?? []) {
+    const path = deathclawPath(row)
+    if (path) row.name = path.name
+  }
+  for (const row of created.advancementHistory ?? []) {
+    const path = deathclawPath({ name: row.className })
+    if (path) row.className = path.name
+  }
   restoreWholeRanks(created)
   if (created.initiativePlan) created.initiativePlan = restoreInitiativePlan(created.initiativePlan)
   normalizeOrigin(created)

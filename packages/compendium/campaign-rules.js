@@ -1,4 +1,5 @@
 import { talentText } from './talent-options.js'
+import { genderGuidance } from './gender-guidance.js'
 import { campaignFeatText } from './feat-options.js'
 import { settingRules } from './setting-reference.js'
 import { advancedClassAwards, settingOptions } from './setting-options.js'
@@ -122,7 +123,10 @@ const catalog = [
   }),
 ]
 
-catalog.push(...settingRules, ...settingOptions(catalog).map(withSkillSummary))
+for (const record of [...settingRules, ...settingOptions(catalog).map(withSkillSummary)]) {
+  const guidance = genderGuidance[record.id]
+  catalog.push(guidance ? { ...record, notes: [...record.notes, ...guidance] } : record)
+}
 const byId = new Map(catalog.map(record => [record.id, record]))
 
 export function listCampaignRules() {

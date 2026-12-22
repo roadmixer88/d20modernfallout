@@ -1,3 +1,4 @@
+import { charmBenefit } from './gender.js'
 import { classTalents } from './talent-options.js'
 import corePilot from '../../rules/core-pilot.json' with { type: 'json' }
 import classFeatures from '../../rules/converted/core-basic-class-features.json' with { type: 'json' }
@@ -37,6 +38,8 @@ export const creationSkills = [
 
 const firstLevelSkillPoints = { Strong: 3, Fast: 5, Tough: 3, Smart: 9, Dedicated: 5, Charismatic: 7 }
 const talents = new Map(recordsOf('talent', corePilot, classFeatures, falloutPerks).map(record => [record.id, record]))
+const charm = talents.get('core.talent.charm')
+talents.set(charm.id, { ...charm, description: charmBenefit, selection: { repeatable: true } })
 export const startingFeats = recordsOf('feat', corePilot, coreFeats1, coreFeats2, falloutPerks)
   .sort((a, b) => a.name.localeCompare(b.name))
 

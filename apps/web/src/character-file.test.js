@@ -104,3 +104,18 @@ test('character codec · rejects malformed envelopes and broken nested records b
     { abilities: [hero.abilities[0]] }, { hp: 1.5 }, { play: [['Defense', {}]] }, { notebook: [{}] },
   ]) expect(() => parse(changes)).toThrow()
 })
+
+test('legacy files can omit advancement history or explicitly record no history', () => {
+  expect(parse({ advancementHistory: null }).character.advancementHistory).toBeNull()
+  expect(parse({ advancementHistory: undefined }).character.advancementHistory).toBeUndefined()
+})
+
+test('Charm specializations must be text when present and legacy blanks can be repaired', () => {
+  const charm = { id: 'core.talent.charm', name: 'Charm' }
+  for (const option of [null, 4, false, {}, []]) {
+    expect(() => parse({ talents: [{ ...charm, option }] })).toThrow(/Charm specialization must be text/)
+  }
+  for (const option of [undefined, '', '  ', 'Genderfluid']) {
+    expect(parse({ talents: [{ ...charm, option }] }).character.talents[0].name).toBe('Charm')
+  }
+})

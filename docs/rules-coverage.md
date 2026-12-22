@@ -11,10 +11,10 @@ See the [review backlog](rules-backlog.md), [campaign decisions](rules-adjudicat
 | Guide | Passages | partial | manual | GM | reference only | unimplemented | unverified | Scenarios |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | [campaign](/compendium/guide-campaign.html) · Campaign selection and permissions | 182 | 64 | 0 | 48 | 70 | 0 | 0 | 5 |
-| [characters](/compendium/guide-characters.html) · Create, save and reload | 568 | 414 | 46 | 46 | 62 | 0 | 0 | 10 |
-| [advancement](/compendium/guide-advancement.html) · Progression and level review | 152 | 152 | 0 | 0 | 0 | 0 | 0 | 12 |
-| [classes](/compendium/guide-classes.html) · Class entry, awards and activations | 2019 | 1220 | 64 | 22 | 713 | 0 | 0 | 22 |
-| [skills](/compendium/guide-skills.html) · Skill list, quick skills and checks | 776 | 557 | 50 | 159 | 10 | 0 | 0 | 14 |
+| [characters](/compendium/guide-characters.html) · Create, save and reload | 572 | 416 | 48 | 46 | 62 | 0 | 0 | 10 |
+| [advancement](/compendium/guide-advancement.html) · Progression and level review | 156 | 156 | 0 | 0 | 0 | 0 | 0 | 13 |
+| [classes](/compendium/guide-classes.html) · Class entry, awards and activations | 2027 | 1228 | 64 | 22 | 713 | 0 | 0 | 24 |
+| [skills](/compendium/guide-skills.html) · Skill list, quick skills and checks | 777 | 558 | 50 | 159 | 10 | 0 | 0 | 14 |
 | [feats](/compendium/guide-feats.html) · Creation, advancement and feat effects | 564 | 437 | 60 | 21 | 46 | 0 | 0 | 38 |
 | [combat](/compendium/guide-combat.html) · Combat, Overview and round tracking | 332 | 301 | 0 | 6 | 25 | 0 | 0 | 50 |
 | [weapons](/compendium/guide-weapons.html) · Gear, attacks and full attacks | 877 | 487 | 252 | 110 | 28 | 0 | 0 | 37 |
@@ -22,7 +22,7 @@ See the [review backlog](rules-backlog.md), [campaign decisions](rules-adjudicat
 | [armor](/compendium/guide-armor.html) · Gear, Defense, hazard saves and damage | 219 | 53 | 66 | 66 | 34 | 0 | 0 | 12 |
 | [trade](/compendium/guide-trade.html) · Barter, Wealth and negotiation | 228 | 152 | 43 | 30 | 3 | 0 | 0 | 13 |
 | [health](/compendium/guide-health.html) · Exposure, conditions, treatment and recovery | 385 | 304 | 23 | 54 | 4 | 0 | 0 | 39 |
-| [mutations](/compendium/guide-mutations.html) · Eligibility, purchases, exchanges and effects | 440 | 255 | 153 | 21 | 11 | 0 | 0 | 6 |
+| [mutations](/compendium/guide-mutations.html) · Eligibility, purchases, exchanges and effects | 441 | 255 | 154 | 21 | 11 | 0 | 0 | 6 |
 | [vehicles](/compendium/guide-vehicles.html) · Onboard actions and chases | 651 | 31 | 526 | 94 | 0 | 0 | 0 | 3 |
 | [machines](/compendium/guide-machines.html) · Implants, robots and mecha | 1223 | 2 | 703 | 344 | 174 | 0 | 0 | 0 |
 | [space](/compendium/guide-space.html) · Starships and encounters | 2231 | 6 | 1148 | 1077 | 0 | 0 | 0 | 0 |
@@ -1123,6 +1123,9 @@ The 490a cases address the audit of commit `490a0a5`. Each row identifies the pa
 
 | Case | Subject and path | Source | Implementation | Regression |
 |---|---|---|---|---|
+| charm-coverage | Charm specializations · Compare full and half bonuses across multiclass levels and prevent stacking | Core 31 | [core-activations.js](../packages/rules/core-activations.js) | [core-activations.test.js](../apps/web/src/core-activations.test.js) |
+| charm-restore | Legacy Charm choices · Restore an inactive choice with GM confirmation and reload the saved character | Core 31 | [gender.js](../packages/rules/gender.js) | [progression.test.jsx](../apps/web/src/views/progression.test.jsx) |
+| deathclaw-paths | Deathclaw paths · Check gender-independent eligibility and mutually exclusive advancement | Fallout 43–44 | [class-entry.js](../packages/rules/class-entry.js) | [class-entry.test.js](../apps/web/src/class-entry.test.js) |
 | xp-cap | XP award limit · Cap 5,000 plus 6,000 XP to 9,999 | Core 40 | [advancement.js](../packages/rules/advancement.js) | [advancement.test.js](../apps/web/src/advancement.test.js) |
 | xp-benefits | Level benefits · Check all 20 rows, Super Mutant and Deathclaw adjustments | Core 19, 40–42, Fallout 6, 9 | [advancement.js](../packages/rules/advancement.js) | [advancement.test.js](../apps/web/src/advancement.test.js) |
 | action-awards | Action point awards · Compare 52 multiclass awards at actual levels five and six | Core 20–32, 40–42 • Future 30–31 | [advancement.js](../packages/rules/advancement.js) | [review-classes.test.js](../apps/web/src/review-classes.test.js) |

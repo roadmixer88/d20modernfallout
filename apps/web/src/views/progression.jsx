@@ -1,3 +1,6 @@
+import { isCharm, missingCharmIndex, normalizeGender } from '../../../../packages/rules/gender.js'
+import { GenderOptions } from '../components/gender-options.jsx'
+import { campaignGenderRule, objectReadingBenefit } from '../../../../packages/compendium/gender.js'
 import { featBenefit, talentBenefit, traitBenefit, withBenefit } from '../choice-benefits.js'
 import React, { useMemo, useState } from 'react'
 import { Disclosure } from '../components/disclosure.jsx'
@@ -13,8 +16,11 @@ import './progression.css'
 
 function entries(rows = [], benefit) {
   return rows.length ? rows.map(({ name, option, details = [] }, index) => (
-    <Disclosure key={name + index} label={name} summary={option}>
-      <Breakdown rows={withBenefit(details, benefit?.(name))} />
+    <Disclosure key={name + index} label={name} summary={name === 'Charm' && !normalizeGender(option) ? 'Choice needed' : option}>
+      <Breakdown rows={withBenefit(name === 'Charm' || name === 'Object Reading'
+        ? details.filter(([label]) => label !== 'Benefit') : details,
+        name === 'Object Reading' ? objectReadingBenefit : benefit?.(name))} />
+      {name === 'Charm' && <p>{campaignGenderRule}</p>}
     </Disclosure>
   )) : <p>None recorded.</p>
 }
@@ -28,6 +34,36 @@ function fxGroup(fx) {
 }
 
 const number = n => n == null ? null : n.toLocaleString('en-US')
+
+function RestoreCharm({ character, index, save }) {
+  const [value, setValue] = useState('')
+  const [confirmed, setConfirmed] = useState(false)
+  const key = normalizeGender(value)
+  const duplicate = key && character.talents.some(t => isCharm(t) && normalizeGender(t.option) === key)
+  function restore(event) {
+    event.preventDefault()
+    if (!key || duplicate || !confirmed) return
+    const talents = character.talents.map((talent, i) => i === index ? { ...talent, option: value.trim() } : talent)
+    save({ ...character, talents }, 'Restored Charm (' + value.trim() + ').')
+  }
+  return <form className="level-change" onSubmit={restore}>
+    <h3>Restore a missing Charm choice</h3>
+    <p>This selection is inactive until you restore it. Choose a specific gender for the full bonus or All genders for half, rounded down (minimum +1). This costs no talent.</p>
+    <label>Gender affected by Charm
+      <input list="restore-genders" required value={value} onChange={event => {
+        setValue(event.target.value)
+        setConfirmed(false)
+      }} />
+    </label>
+    <GenderOptions id="restore-genders" benefit />
+    {duplicate && <p role="alert">You already have this Charm choice.</p>}
+    <label className="level-verify">
+      <input type="checkbox" checked={confirmed} onChange={event => setConfirmed(event.target.checked)} />
+      GM confirmed this choice
+    </label>
+    <button disabled={!key || !!duplicate || !confirmed}>Restore Charm</button>
+  </form>
+}
 
 function Experience({ character, catalog, save }) {
   const [editing, setEditing] = useState(false)
@@ -70,6 +106,7 @@ export function Progression({ character, rulesCatalog, loadRules = fetchRulesCat
   const rules = useSharedCatalog(rulesCatalog, loadRules, includeAdvanced)
   const catalog = useMemo(() => progressionCatalog(character, rules.items), [character, rules.items])
   const state = progressionState(character, catalog)
+  const missing = missingCharmIndex(character)
   const grant = sidekickGrant(character)
   const { effective, remaining, threshold, benefits } = state
   const fx = Object.groupBy(character.fx ?? [], fxGroup)
@@ -102,6 +139,8 @@ export function Progression({ character, rulesCatalog, loadRules = fetchRulesCat
         {onSaveProgression && <Experience key={character.level} character={character} catalog={catalog} save={save} />}
       </div>}
       {notice && <p role="status" className="level-change">{notice}</p>}
+      {missing >= 0 && onSaveProgression && <RestoreCharm key={character.id + ':' + missing}
+        character={character} index={missing} save={save} />}
       {grant && <Sidekick key={character.id} character={character} grant={grant} save={onSaveProgression && save} />}
       {character.mutationPoints != null && <p>Banked mutation points · {character.mutationPoints}</p>}
       <LevelPreview key={(character.id ?? 'sample') + character.level} character={character} catalog={catalog}

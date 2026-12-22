@@ -1,3 +1,4 @@
+import { disguiseBenefit } from './gender.js'
 // Reviewed Core skill chapters 1–3, PDF pp. 50–76. Keep campaign-specific
 // corrections and class information alongside these general skill procedures.
 const summaries = {
@@ -10,7 +11,7 @@ const summaries = {
   'Decipher Script': 'Simple text is DC 20, standard codes DC 25 and intricate or exotic messages DC 30 or higher. Success conveys the general meaning of about one page per minute.',
   Demolitions: 'The GM makes the relevant secret check. Taking 10 is allowed. Taking 20 is unavailable.',
   Diplomacy: 'Oppose another negotiator or use the starting attitude set by the GM to determine the new attitude. Allow at least one full round. Retrying is usually ineffective.',
-  Disguise: 'The GM rolls once in secret against each relevant Spot check. Observers familiar with the person being impersonated check automatically.',
+  Disguise: disguiseBenefit + ' The GM rolls once in secret against each relevant Spot check. Observers familiar with the person being impersonated check automatically.',
   Drive: 'Routine travel needs no check. A dramatic maneuver may require a move action and a check. Vehicle Expert grants +2.',
   'Escape Artist': 'Escaping a grapple or pin uses an attack action. Escaping a pin still leaves you grappled.',
   Forgery: 'The GM rolls secretly. Both creating and examining a document require literacy in its language.',

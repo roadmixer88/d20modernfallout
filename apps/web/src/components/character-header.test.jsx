@@ -18,3 +18,14 @@ test('renders identity as text, links to progression and selects the current occ
   expect(sheet.querySelector('#edit-occupation').value).toBe('Adventurer')
   expect(sheet.querySelector('#edit-appearance').tagName).toBe('TEXTAREA')
 })
+
+test('character details suggest genders and accept a custom identity', () => {
+  const onEdit = vi.fn((field, value) => ({ ok: true, value, message: 'Saved' }))
+  const sheet = render(<CharacterHeader character={{ ...sampleCharacter, gender: 'Agender' }} onEdit={onEdit} />)
+  const input = sheet.querySelector('#edit-gender')
+  expect(input.value).toBe('Agender')
+  expect(Array.from(input.list.options, option => option.value)).toContain('Genderfluid')
+  input.value = 'Genderqueer'
+  click(input.form.querySelector('button[type=submit]'))
+  expect(onEdit).toHaveBeenCalledWith('gender', 'Genderqueer')
+})

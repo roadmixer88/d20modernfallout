@@ -1,3 +1,5 @@
+import { charmBenefit } from '../../../../packages/compendium/gender.js'
+import { GenderOptions } from '../components/gender-options.jsx'
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { startingFeats } from '../../../../packages/compendium/character-creation.js'
 import { featBenefit } from '../choice-benefits.js'
@@ -167,11 +169,14 @@ export function StartingChoices({ draft, context, update, problems = {} }) {
     <div className="creation-grid">
       {context.talent?.choices?.[0]?.id === 'skill' && <SkillSpecialization draft={draft} context={context}
         update={update} field="talentOption" problem={problems.talentOption} />}
-      {context.talent?.choices?.[0]?.id === 'gender' && <label>Gender affected by Charm
-        <input id="creation-talentOption" required aria-invalid={!!problems.talentOption}
+      {context.talent?.choices?.[0]?.id === 'gender' && <>
+        <p>{charmBenefit}</p>
+        <label>Gender affected by Charm
+        <GenderOptions id="charm-genders" benefit />
+        <input id="creation-talentOption" list="charm-genders" required aria-invalid={!!problems.talentOption}
           aria-describedby={problems.talentOption ? 'creation-talentOption-error' : undefined}
           value={draft.talentOption} onChange={event => set('talentOption')(event.target.value)} />
-      </label>}
+      </label></>}
       {draft.talent === 'Hellfire and Brimstone 1' && <label>
         <input id="creation-membershipConfirmed" type="checkbox" checked={draft.membershipConfirmed}
           aria-describedby={problems.membershipConfirmed ? 'creation-membershipConfirmed-error' : undefined}

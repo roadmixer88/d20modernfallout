@@ -1,3 +1,4 @@
+import { deathclawPath } from '../compendium/deathclaw-paths.js'
 import { featCount } from './passives.js'
 import { generalFeats } from '../compendium/feat-options.js'
 import { characterSkills, levelSkillOptions } from '../compendium/skills.js'
@@ -13,7 +14,7 @@ const effect = (target, value, bonusType) => bonusType ? { target, value, bonusT
 const bonuses = (targets, amount, type) => targets.map(target => effect(target, amount, type))
 const combatLimit = { period: 'combat', uses: 1 }
 const source = page => 'Fallout d20 Rules.pdf · PDF ' + page
-const slug = name => name.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const slug = name => (deathclawPath({ name })?.original ?? name).toLowerCase().replaceAll(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 // FALLOUT-36, Fallout d20 Rules PDF p. 17. Count from acquisition, so a
 // harvest taken a day late still leaves six days to the next crop.
@@ -284,7 +285,7 @@ export function falloutActivations(character) {
   if (shaman >= 10) add('Shaman', '38–39', 'Miracle', 'Spend an action point to add 3d6 to a skill check.',
     'roll', [effect('$choice', 1)], { choice: 'skill', cost: 1, effectDice: '3d6', limit: { period: 'week', uses: 1 } })
 
-  for (const [owner, minimum, page] of [['Hunter/Warrior', 4, '40–42'], ['Alpha Male', 2, '44']]) {
+  for (const [owner, minimum, page] of [['Hunter/Warrior', 4, '40–42'], ['Pack Alpha', 2, '44']]) {
     const n = level(owner)
     if (n < minimum) continue
     const amount = owner === 'Hunter/Warrior' && n >= 7 ? 4 : 2
@@ -295,17 +296,17 @@ export function falloutActivations(character) {
       'round', bonuses(['save.all', 'damage.roll'], amount), { fullRound: true, rounds: Math.floor(n / 2), limit: combatLimit })
   }
 
-  const den = level('Den Mother')
+  const den = level('Den Leader')
   if (den) {
     const saliva = { recipient: 'either', targetSpecies: 'Deathclaw', group: 'fallout.den-mother.healing-saliva',
       limit: { period: 'day', uses: den } }
-    add('Den Mother', '43–44', 'Healing Saliva', 'Restore 1d8 HP to a Deathclaw. Poison cures share this daily allowance.',
+    add('Den Leader', '43–44', 'Healing Saliva', 'Restore 1d8 HP to a Deathclaw. Poison cures share this daily allowance.',
       'instant', [], { ...saliva, healDice: '1d8' })
-    add('Den Mother', '43–44', 'Healing Saliva · Cure Poison',
+    add('Den Leader', '43–44', 'Healing Saliva · Cure Poison',
       'Remove one active Poison or Poisoned condition on a Deathclaw. Healing shares this daily allowance.',
       'instant', [], { ...saliva, removeCondition: 'Poisoned' })
   }
-  if (den >= 5) add('Den Mother', '43–44', 'Protect the Brood', 'While a brood member is attacked, gain +2 to attacks and damage. End when the threat ends.',
+  if (den >= 5) add('Den Leader', '43–44', 'Protect the Brood', 'While a brood member is attacked, gain +2 to attacks and damage. End when the threat ends.',
     'manual', bonuses(['attack.roll', 'damage.roll'], 2))
   return result
 }

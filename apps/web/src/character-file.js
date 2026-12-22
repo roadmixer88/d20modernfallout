@@ -112,6 +112,10 @@ function validateSheet(sheet) {
   }
   for (const key of ['abilities','classes','skills','attacks','armor','feats','talents','specialAbilities','fx','languages']) {
     for (const row of sheet[key] ?? []) {
+      if (key === 'talents' && (row.id === 'core.talent.charm' || row.name === 'Charm') &&
+          row.option !== undefined && typeof row.option !== 'string') {
+        throw new Error('The Charm specialization must be text. Correct it or remove the option before importing.')
+      }
       if (!details(row.details) || (row.id != null && !text(row.id))) throw new Error(invalid)
       for (const prop of ['ability','abilityMod','mod','total','classContext','option','summary','description','damage']) {
         if (!scalar(row[prop])) throw new Error(invalid)
@@ -132,10 +136,6 @@ function validateSheet(sheet) {
     }
   }
   if (sheet.abilityUses != null && (!object(sheet.abilityUses) || !Object.values(sheet.abilityUses).every(integer))) throw new Error(invalid)
-  if (sheet.advancementHistory != null && (!Array.isArray(sheet.advancementHistory) ||
-      !sheet.advancementHistory.every(row => object(row) && integer(row.level) && text(row.className) &&
-        ['classLevel','hpGain','actionPoints','skillPoints','xp'].every(key => row[key] == null || integer(row[key])) &&
-        (row.increase == null || typeof row.increase === 'string')))) throw new Error(invalid)
   const conditions = sheet.conditions ?? []
   if (!unique(conditions.map(row => row.id)) || !conditions.every(row => named(row) && validConditionData(row) &&
       (row.crash == null || validConditionData(row.crash) && text(row.crash.description) &&

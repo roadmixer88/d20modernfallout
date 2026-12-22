@@ -77,7 +77,10 @@ export function campaignPage({ name, records }, chapter, first) {
     const feature = kind === 'rule' && record.eligibility === 'class-feature'
     const heading = (feature ? '### ' : '## ') + 'entry-' + index
     if (kind === 'class' || kind === 'species') {
-      const key = { 'past.class.explorer': 'Past Explorer', 'future.class.explorer': 'Explorer' }[id] ?? record.name
+      const key = {
+        'past.class.explorer': 'Past Explorer', 'future.class.explorer': 'Explorer',
+        'fallout.class.den-mother': 'Den Mother', 'fallout.class.alpha-male': 'Alpha Male',
+      }[id] ?? record.name
       const art = artSubjects.find(subject => subject.title === key)
       if (art) subjects.push({ ...art, heading: record.name, title: record.name })
     }

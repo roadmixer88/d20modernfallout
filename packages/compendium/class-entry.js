@@ -1,3 +1,4 @@
+import { deathclawPaths } from './deathclaw-paths.js'
 import { basicClasses } from './character-creation.js'
 
 // Keep the source catalog's structured prerequisites. Supply equivalent rules
@@ -7,7 +8,6 @@ const skill = (amount, ...names) => ({ kind: 'skill', amount, names })
 const feat = name => ({ kind: 'feats', name })
 const talent = name => ({ kind: 'talents', name })
 const species = name => ({ kind: 'species', name })
-const sex = name => ({ kind: 'sex', name })
 const firearms = feat('Personal Firearms Proficiency')
 const advancedFirearms = feat('Advanced Firearms Proficiency')
 const security = [attack(4), skill(3, 'Diplomacy'), skill(3, 'Gather Information'), skill(4, 'Investigate'), firearms]
@@ -53,8 +53,10 @@ const printed = {
   'fallout.class.hunter-warrior': [attack(4), skill(2, 'Hide'), skill(3, 'Move Silently'), skill(2, 'Navigate'),
     skill(2, 'Listen'), skill(2, 'Spot'), skill(3, 'Survival'), feat('Alertness'), feat('Weapon Focus')],
   'fallout.class.wanderer': [attack(3), { kind: 'totalRanks', amount: 12 }],
-  'fallout.class.den-mother': [species('Deathclaw'), sex('Female'), attack(4), skill(6, 'Diplomacy'), skill(6, 'Intimidate')],
-  'fallout.class.alpha-male': [species('Deathclaw'), sex('Male'), attack(4), skill(6, 'Move Silently'), skill(6, 'Spot')],
+  ...Object.fromEntries(deathclawPaths.map(path => [
+    path.id, [species('Deathclaw'), { kind: 'exclusivePath', other: deathclawPaths.find(item => item !== path) },
+      attack(4), ...path.skills.map(name => skill(6, name))],
+  ])),
   'fallout.class.enclave-enhanced-deathclaw': [species('Deathclaw'), attack(6)],
   'fallout.class.peacekeeper': security,
 

@@ -1,3 +1,4 @@
+import { falloutActivations } from '../../../packages/rules/fallout-activations.js'
 import { expect, test } from 'vitest'
 import { progressionCatalog } from '../../../packages/compendium/advancement.js'
 import { listCampaignRules } from '../../../packages/compendium/campaign-rules.js'
@@ -68,4 +69,21 @@ test.each(campaignSpecies)('$species reload keeps actual levels, ECL and an abil
   const preview = previewLevel(restored, rules, state, strong, 'CON')
   expect(preview.hp.retroactive).toBe(3)
   expect(preview.projected).toEqual(values([3, 2, 1, 2, 2, 1]))
+})
+
+test.each([
+  ['Den Mother', 'Den Leader', 'fallout.class.den-mother', 'fallout.den-mother.healing-saliva'],
+  ['Alpha Male', 'Pack Alpha', 'fallout.class.alpha-male', 'fallout.alpha-male.growl'],
+])('legacy %s levels retain their progression and ability IDs', (oldName, name, id, ability) => {
+  const data = new Map()
+  const storage = { getItem: key => data.get(key) ?? null, setItem: (key, value) => data.set(key, value) }
+  const sheet = progressionHero('Deathclaw', [{ id, name: oldName, levels: 2 }], {
+    advancementHistory: [{ level: 2, className: oldName, classLevel: 2 }],
+  })
+  saveCharacter(storage, sheet)
+  const loaded = loadCharacter(storage)
+  expect(loaded.classes).toEqual([{ id, name, levels: 2 }])
+  expect(loaded.advancementHistory[0].className).toBe(name)
+  expect(falloutActivations(loaded).map(item => item.id)).toContain(ability)
+  expect(progressionState(loaded, catalog('Deathclaw')).options.find(o => o.hero.id === id).continuing).toBe(true)
 })

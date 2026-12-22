@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from 'react'
 
-export function EditField({ field, label, value, type = 'text', required = false, options, onEdit }) {
+export function EditField({ field, label, value, type = 'text', required = false, list, options, onEdit }) {
   const [status, setStatus] = useState('')
   const control = useRef(null)
   const attributes = { id: `edit-${field}`, name: 'value', defaultValue: value ?? '', required, ref: control }
@@ -34,7 +34,7 @@ export function EditField({ field, label, value, type = 'text', required = false
         ) : type === 'textarea' ? (
           <textarea {...attributes} rows="4" />
         ) : (
-          <input {...attributes} type={type} step={type === 'number' ? 'any' : undefined} />
+          <input {...attributes} list={list} type={type} step={type === 'number' ? 'any' : undefined} />
         )}
         <button type="submit">Save</button>
         <button type="reset">Cancel</button>

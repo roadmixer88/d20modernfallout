@@ -1,3 +1,6 @@
+import { missingCharmIndex } from '../../../../packages/rules/gender.js'
+import { campaignGenderRule } from '../../../../packages/compendium/gender.js'
+import { GenderOptions } from './gender-options.jsx'
 import React from 'react'
 import { Disclosure } from './disclosure.jsx'
 import { EditField } from './edit-field.jsx'
@@ -18,11 +21,18 @@ export function CharacterHeader({ character, onNavigate, onEdit }) {
         <button type="button" className="text-button" onClick={() => onNavigate('progression')}>
           Level {level} / {classSummary}
         </button>
+        {missingCharmIndex(character) >= 0 &&
+          <button className="text-button" type="button" onClick={() => onNavigate('progression')}>
+            Restore missing Charm choice in Progression
+          </button>}
       </div>
       <div className="character-meta">
         <p>Player {player || 'Not recorded'}</p>
         <Disclosure label="Character details" summary={occupation}>
           <EditField field="name" label="Character name" value={name} required onEdit={onEdit} />
+          <EditField field="gender" label="Gender" value={character.gender} list="sheet-genders" onEdit={onEdit} />
+          <GenderOptions id="sheet-genders" />
+          <details><summary>Gender-based benefits</summary><p>{campaignGenderRule}</p></details>
           <EditField field="player" label="Player" value={player} onEdit={onEdit} />
           {character.created && !character.sampleOrigin
             ? <p>Starting occupation · {occupation || 'None'}{character.age ? ' · Age ' + character.age : ''}</p>

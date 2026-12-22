@@ -1,3 +1,5 @@
+import { normalizeGender } from './gender.js'
+
 // Core PDF pp. 21–32 and Fallout PDF pp. 21–22. Test each option
 // against the saved character, never against other options in this award.
 export function previewTalents(character, state, option) {
@@ -85,6 +87,12 @@ function talentOptions(character, held, hero, starting = false) {
     if (prior.length && !repeatable) return { ...result, status: 'owned', reason: 'Already on your sheet.' }
     if (missing.length) return { ...result, status: 'blocked', reason: 'Needs ' + missing.join(' and ') + '.' }
     if (review.length) return { ...result, status: 'review', reviewKind, reason: review.join(' ') }
+    if (id === 'core.talent.charm' && prior.length) {
+      const genders = prior.filter(t => normalizeGender(t.option)).map(t => t.option.trim())
+      if (genders.length < prior.length) return { ...result, status: 'review', reviewKind: 'character',
+        reason: 'Restore missing Charm choices in Progression before choosing another.' }
+      return { ...result, status: 'available', reason: 'Choose a different specialization. Already chosen · ' + genders.join(', ') + '.' }
+    }
     if (id === 'core.talent.savant') {
       const skills = prior.map(t => t.option).filter(Boolean)
       if (skills.length < prior.length) return { ...result, status: 'review', reviewKind: 'character',

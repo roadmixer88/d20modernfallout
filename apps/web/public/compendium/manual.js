@@ -106,14 +106,14 @@ function startManual() {
     const index = directory ? JSON.parse(directory.textContent) : [
       ['This guide', '', [...document.querySelectorAll('main :is(h1,h2,h3,h4,h5,h6)[id]')].map(node => {
         if (node.tagName === 'H2') origin = node.dataset.book
-        return [node.textContent, node.id, origin]
+        return [node.textContent, node.id, origin, node.dataset.search]
       })],
     ]
     const entries = index.flatMap(([chapter, url, headings]) =>
-      headings.map(([name, id, origin], i) => ({
-        name, key: normalize(name), href: i || !url ? url + '#' + id : url,
+      headings.map(([name, id, origin, terms], i) => ({
+        name, key: normalize(name), terms: normalize(terms || ''), href: i || !url ? url + '#' + id : url,
         guide: !origin && (!url || url.startsWith('guide-')),
-        context: [i ? headings[0][0] : chapter, origin].filter(Boolean).join(' · '),
+        context: [i ? headings[0][0] : chapter, origin, terms].filter(Boolean).join(' · '),
       })))
 
     function showResults() {
@@ -125,7 +125,7 @@ function startManual() {
       // Put a combined procedure before equally relevant source variants.
       const rank = ({ key, guide }) =>
         (key === query ? 0 : key.startsWith(query) ? 2 : 4) + (guide ? 0 : 1)
-      const found = entries.filter(entry => entry.key.includes(query))
+      const found = entries.filter(entry => entry.key.includes(query) || entry.terms.includes(query))
       found.sort((a, b) => rank(a) - rank(b))
       const limit = 30
       status.textContent = found.length > limit ? `First ${limit} of ${found.length} matches`

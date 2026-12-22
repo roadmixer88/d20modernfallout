@@ -78,7 +78,7 @@ test('Fallout PDF pp. 38–39 Herbal Master consumes one powder and enforces the
 })
 
 test('Fallout PDF pp. 40–44 restricts Healing Saliva and scales War Cry at level 7', () => {
-  const actor = hero('Den Mother', 5)
+  const actor = hero('Den Leader', 5)
   const patient = hero('Strong', 1, { id: 'patient', species: 'Human' })
   const saliva = ability(actor, 'Healing Saliva')
   expect(saliva.limit).toEqual({ period: 'day', uses: 5 })

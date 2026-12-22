@@ -138,7 +138,6 @@
   ],
   "apps/web/src/campaign-progression.test.js": [
     "Campaign fixtures enumerate every playable species, published class and class level",
-    "Class projection for Alpha Male across every level and species",
     "Class projection for Ambassador across every level and species",
     "Class projection for Bodyguard across every level and species",
     "Class projection for Charismatic across every level and species",
@@ -147,7 +146,7 @@
     "Class projection for Cult of Tech across every level and species",
     "Class projection for Daredevil across every level and species",
     "Class projection for Dedicated across every level and species",
-    "Class projection for Den Mother across every level and species",
+    "Class projection for Den Leader across every level and species",
     "Class projection for Dreadnought across every level and species",
     "Class projection for Enclave Enhanced Deathclaw across every level and species",
     "Class projection for Engineer across every level and species",
@@ -169,6 +168,7 @@
     "Class projection for Negotiator across every level and species",
     "Class projection for Old Ass Ghoul across every level and species",
     "Class projection for Overseer across every level and species",
+    "Class projection for Pack Alpha across every level and species",
     "Class projection for Paladin across every level and species",
     "Class projection for Peacekeeper across every level and species",
     "Class projection for Personality across every level and species",
@@ -193,20 +193,24 @@
     "Deathclaw reload keeps actual levels, ECL and an ability increase separate",
     "Ghoul reload keeps actual levels, ECL and an ability increase separate",
     "Human reload keeps actual levels, ECL and an ability increase separate",
-    "Super Mutant reload keeps actual levels, ECL and an ability increase separate"
+    "Super Mutant reload keeps actual levels, ECL and an ability increase separate",
+    "legacy Alpha Male levels retain their progression and ability IDs",
+    "legacy Den Mother levels retain their progression and ability IDs"
   ],
   "apps/web/src/carrier-load.test.jsx": [
     "Carrier load · partial ammunition weight and fractional boundaries",
     "Carrier load · transfer and retrieve a stack while checking one temporary manifest"
   ],
   "apps/web/src/character-file.test.js": [
+    "Charm specializations must be text when present and legacy blanks can be repaired",
     "character codec · bounds files before reading and accepts large applied notebooks",
     "character codec · download releases temporary resources even when the click fails",
     "character codec · filenames retain Unicode and remove unsafe characters without renaming the hero",
     "character codec · portable envelope excludes roster, drafts, rolls and turn choices",
     "character codec · preserves references and migrates ranks and totals on an independent copy",
     "character codec · rejects malformed envelopes and broken nested records before preview",
-    "character codec · warns about external initiative and catalog links without discarding possessions"
+    "character codec · warns about external initiative and catalog links without discarding possessions",
+    "legacy files can omit advancement history or explicitly record no history"
   ],
   "apps/web/src/character-storage.test.js": [
     "a failed read or quota error keeps the original roster intact",
@@ -217,6 +221,7 @@
     "created characters require usable rank caps and allow fractional cross-class caps",
     "duplicate IDs survives creation, switching, ally changes, catalog refresh and removal",
     "empty ID survives creation, switching, ally changes, catalog refresh and removal",
+    "invalid advancement history survives creation, switching, ally changes, catalog refresh and removal",
     "invalid feats survives creation, switching, ally changes, catalog refresh and removal",
     "invalid inventory survives creation, switching, ally changes, catalog refresh and removal",
     "legacy half ranks round up once on roster and sample sheets",
@@ -242,6 +247,8 @@
     "round-trips base sample progression {\"level\":3,\"xp\":4000}",
     "round-trips base sample progression {\"xp\":3200}",
     "skips a damaged abilities entry without losing other characters or overwriting the roster",
+    "skips a damaged advancementHistory entry without losing other characters or overwriting the roster",
+    "skips a damaged advancementHistory entry without losing other characters or overwriting the roster",
     "skips a damaged attacks entry without losing other characters or overwriting the roster",
     "skips a damaged classes entry without losing other characters or overwriting the roster",
     "skips a damaged conditions entry without losing other characters or overwriting the roster",
@@ -279,12 +286,13 @@
     "class effects use the strongest competence and damage reduction"
   ],
   "apps/web/src/class-entry.test.js": [
+    "Deathclaws can choose either path once regardless of gender or sex",
     "all 46 published classes have executable prerequisites and catalog references",
     "each Explorer and each specialty use the correct list without pooling ranks",
     "effective Salvager rank minimum, allegiance and mutation checks cannot bypass known facts",
     "projected attack, skill totals, and manual confirmation cannot replace entry requirements",
     "talent prerequisites count distinct qualifying talents",
-    "traits, Reaver background and Deathclaw sex are independent checks"
+    "traits and Reaver background are independent checks"
   ],
   "apps/web/src/class-options.test.js": [
     "a class switch reports affected purchases, occupation overlap and class-dependent feat eligibility",
@@ -328,6 +336,7 @@
     "Character files · preview, cancel, retry and confirm only one new character"
   ],
   "apps/web/src/components/character-header.test.jsx": [
+    "character details suggest genders and accept a custom identity",
     "renders identity as text, links to progression and selects the current occupation"
   ],
   "apps/web/src/components/disclosure.test.jsx": [
@@ -364,6 +373,10 @@
     "Contact hazards · splash and immersion damage per round and untrained rain warning"
   ],
   "apps/web/src/core-activations.test.js": [
+    "Charm uses Charismatic levels and one shared roll at level 1",
+    "Charm uses Charismatic levels and one shared roll at level 10",
+    "Charm uses Charismatic levels and one shared roll at level 3",
+    "Charm uses Charismatic levels and one shared roll at level 4",
     "Daredevil 8 chooses two scores and becomes fatigued after the rush (Core p. 174)",
     "Exploit Weakness starts only on a successful check and expires with combat (Core p. 28)",
     "Greater Inspiration includes the lower tier and excludes the speaker (Core p. 32)",
@@ -585,7 +598,9 @@
   "apps/web/src/field-manual.test.js": [
     "Fallout only isolates approved entries, search, navigation and conditional access",
     "all converted rule extracts have a single entry in the book",
+    "both manual indexes resolve campaign terminology and printed class names to stable anchors",
     "each subject has one distinct drawing placed on its assigned page",
+    "gender rulings appear at the point of use in both manual modes",
     "merged rules appear once, retain source differences and preserve guide bookmarks",
     "readers can find topics without navigating the original page layout",
     "section links and inter-book references resolve to unique targets",
@@ -745,6 +760,9 @@
     "Knockout Blow · removing an improvised weapon invalidates the prior hit even if restored"
   ],
   "apps/web/src/level-awards.test.js": [
+    "Charm (Agender) allows distinct repeats and qualifies for Favor and Captivate (Core pp. 31–32)",
+    "Charm (All genders) allows distinct repeats and qualifies for Favor and Captivate (Core pp. 31–32)",
+    "Charm (Women) allows distinct repeats and qualifies for Favor and Captivate (Core pp. 31–32)",
     "Savant needs a distinct eligible skill even with existing grants (Core pp. 27–28)",
     "skill purchases satisfy prerequisites and cannot be bypassed by confirmation (Apocalypse p. 59)",
     "specializations require a full set of distinct choices and manual checks require confirmation",
@@ -753,6 +771,7 @@
   "apps/web/src/level-up.test.js": [
     "Level application refuses HP and action point totals that cannot round-trip through storage",
     "Smarty Pants permits full ranks at creation and when advancing in another class",
+    "a Charismatic level preserves earlier Charm selections and stores a new one",
     "a Dexterity modifier increase updates both totals and detailed rows on legacy sheets",
     "a created character gains Robust once and receives later Tough levels plus Toughness",
     "a single award updates the entire sheet and caps XP before the following threshold",
@@ -911,9 +930,13 @@
     "canceling untouched creation leaves the sample character active without a save"
   ],
   "apps/web/src/pages/character-creation.test.jsx": [
+    "Charismatic keeps Charm selected and directs validation to its required choice",
     "Continue keeps Identity & origin open until the player enters an age",
+    "Dedicated keeps Skill Emphasis selected and directs validation to its required choice",
     "Human backgrounds require an explicit selection and support comparison and cancellation",
     "Smart Hero can select Linguist after buying a spoken language and update it without reselecting",
+    "Smart keeps Savant selected and directs validation to its required choice",
+    "Smart keeps Smarty Pants 1 selected and directs validation to its required choice",
     "a forward jump focuses all errors on the first blocking step and retries only when requested",
     "a switched species can replace a previous package without carrying over inactive inventory",
     "compares all six classes, searches their features and stages a class change",
@@ -1427,6 +1450,15 @@
     "the picker uses only the starting catalog and corrected campaign benefits"
   ],
   "apps/web/src/starting-feats.test.js": [
+    "Aircraft Operation requires a complete specialization before applying",
+    "Builder requires a complete specialization before applying",
+    "Creative requires a complete specialization before applying",
+    "Educated requires a complete specialization before applying",
+    "Exotic Firearms Proficiency requires a complete specialization before applying",
+    "Exotic Melee Weapon Proficiency requires a complete specialization before applying",
+    "Surface Vehicle Operation requires a complete specialization before applying",
+    "Weapon Finesse requires a complete specialization before applying",
+    "Weapon Focus requires a complete specialization before applying",
     "requires eligible weapon proficiency and supports repeatable feats",
     "resolves feat chains in either order without counting unqualified feats",
     "uses purchased and granted ranks and applies the campaign Fast Hero exception"
@@ -1668,7 +1700,12 @@
     "only eligible advanced classes open a draft and selected features survive review",
     "opens from the class summary, previews multiclass gains and resets without saving",
     "records capped XP, stages and applies a level once, then restores the sheet",
+    "restores legacy Charm option \"   \" from the sheet without spending a talent",
+    "restores legacy Charm option 123 from the sheet without spending a talent",
+    "restores legacy Charm option false from the sheet without spending a talent",
+    "restores legacy Charm option undefined from the sheet without spending a talent",
     "shows imported checks and the reason for review through the advanced class preview",
+    "shows missing benefits on older sheets and preserves recorded benefits",
     "shows multiclass levels, unrecorded XP, feats, talents and the selected FX option",
     "uses new Profession ranks even on a failed Wealth check"
   ],

@@ -17,6 +17,7 @@ export function PhysicalDetails({ species, age }) {
         Age does not set starting level. Core p. 36 · FUTURE-88</p>
       <details>
         <summary><span>Optional Human height and weight · Core p. 37</span></summary>
+        <p>Choose either build independently of your character’s gender.</p>
         <div className="creation-grid">
           <label>Table 1-11 row<select value={gender} onChange={e => setGender(e.target.value)}>
             {builds.map(row => <option key={row.gender}>{row.gender}</option>)}

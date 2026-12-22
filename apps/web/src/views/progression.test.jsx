@@ -6,7 +6,8 @@ import { listCampaignRules } from '../../../../packages/compendium/campaign-rule
 import { CharacterSheet } from '../pages/test-sheet.jsx'
 import { sampleCharacter } from '../sample.js'
 import { Progression } from './progression.jsx'
-import { loadCharacter } from '../character-storage.js'
+import { coreActivations } from '../../../../packages/rules/core-activations.js'
+import { loadCharacter, saveCharacter } from '../character-storage.js'
 import { professionGain } from '../../../../packages/rules/advancement.js'
 
 test('shows missing benefits on older sheets and preserves recorded benefits', () => {
@@ -357,4 +358,26 @@ test('compares projections, searches by feature and cancels staged changes witho
   expect(document.activeElement).toBe(trigger)
   expect(sheet.querySelector('.level-gains').textContent).toBe(before)
   expect(localStorage.length).toBe(0)
+})
+
+test.each([undefined, '   ', false, 123])('restores legacy Charm option %j from the sheet without spending a talent', option => {
+  const character = { ...sampleCharacter, id: 'legacy', created: true,
+    classes: [{ name: 'Charismatic', levels: 3 }], talents: [{ name: 'Charm', option }, { name: 'Charm', option: 'Women' }] }
+  expect(saveCharacter(localStorage, character)).toContain('Saved')
+  const sheet = render(<CharacterSheet loadCatalog={async () => []} />)
+  const button = text => [...sheet.querySelectorAll('button')].find(b => b.textContent === text)
+  click(button('Restore missing Charm choice in Progression'))
+  const input = sheet.querySelector('input[list="restore-genders"]')
+  const confirmed = input.form.querySelector('input[type=checkbox]')
+  changeValue(input, ' woman ')
+  click(confirmed)
+  expect(button('Restore Charm').disabled).toBe(true)
+  changeValue(input, 'All genders')
+  expect(confirmed.checked).toBe(false)
+  click(confirmed)
+  click(button('Restore Charm'))
+  expect(button('Restore Charm')).toBeUndefined()
+  const saved = loadCharacter(localStorage)
+  expect(saved.talents.map(t => t.option)).toEqual(['All genders', 'Women'])
+  expect(coreActivations(saved).find(a => a.id === 'core.charm-all').effects[0].value).toBe(1)
 })

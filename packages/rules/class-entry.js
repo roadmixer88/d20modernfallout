@@ -1,3 +1,4 @@
+import { deathclawPath } from '../compendium/deathclaw-paths.js'
 import { classRequirements } from '../compendium/class-entry.js'
 
 const slug = value => String(value ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -27,7 +28,7 @@ export function classEntry(character, state, option, facts = {}) {
   function match(key, label, value, required) {
     return external(key, label, value ? slug(value) === slug(required) : null)
   }
-  function check({ kind, names, name, amount }) {
+  function check({ kind, names, name, amount, other }) {
     switch (kind) {
       case 'attack':
         return threshold('Base attack bonus +' + amount, state.current?.attack, amount)
@@ -55,8 +56,9 @@ export function classEntry(character, state, option, facts = {}) {
       case 'background':
         if (character.species && character.species !== 'Human') return { label: name + ' background', met: false }
         return match('background', name + ' background', character.background, name)
-      case 'sex':
-        return match('sex', 'Sex · ' + name, character.sex ?? character.gender, name)
+      case 'exclusivePath':
+        return { label: 'No levels in ' + other.name,
+          met: !character.classes?.some(row => row.levels > 0 && deathclawPath(row)?.id === other.id) }
       case 'allegiance': {
         // Allegiances are free text. A faction's name alone cannot establish
         // that it is primary or that it qualifies in this campaign.

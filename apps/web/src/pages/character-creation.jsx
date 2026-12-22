@@ -1,4 +1,5 @@
 import { featBenefit, talentBenefit, traitBenefit } from '../choice-benefits.js'
+import { GenderOptions } from '../components/gender-options.jsx'
 import React, { useLayoutEffect, useRef, useState } from 'react'
 import { livingAnatomyGrant } from '../../../../packages/rules/passives.js'
 import { startingBackgrounds } from '../../../../packages/compendium/character-creation.js'
@@ -129,6 +130,8 @@ export function CharacterCreation({ onCancel, onCreate }) {
         <div className="creation-grid">
           {input('Character name', 'name', { required: true })}
           {input('Player name', 'player')}
+          {input('Gender', 'gender', { list: 'creation-genders', placeholder: 'Choose or type (optional)' })}
+          <GenderOptions id="creation-genders" />
           {input('Age in years', 'age', { type: 'number', min: 1, required: true })}
           {input('Origin or home settlement', 'origin')}
         </div>
@@ -216,7 +219,7 @@ export function CharacterCreation({ onCancel, onCreate }) {
         <div className="creation-review">
           {[
             ['Identity & origin', <>
-              <p>{[draft.name, draft.species, draft.species === 'Human' && draft.background, draft.origin].filter(Boolean).join(' · ')}</p>
+              <p>{[draft.name, draft.gender, draft.species, draft.species === 'Human' && draft.background, draft.origin].filter(Boolean).join(' · ')}</p>
               {draft.species === 'Human' && <p>Background benefit · {backgroundSummary(draft, context)}</p>}
               <p>Class level 1 · Species level adjustment +{species.effectiveCharacterLevelAdjustment}</p>
             </>],

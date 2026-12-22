@@ -34,7 +34,7 @@ export function classSkillEffects(character, skill) {
         if (level >= 4 && ability === 'INT') add('Useful Information', 2, 'circumstance')
         if (level >= 5 && name === 'Survival') add('Survivalist', 2)
         break
-      case 'Alpha Male':
+      case 'Pack Alpha':
         if (level >= 5 && name === 'Survival') add('Predator', 2)
     }
   }

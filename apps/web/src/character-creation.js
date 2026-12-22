@@ -18,7 +18,7 @@ import { carriedWeight, restoreInventory } from './character-inventory.js'
 export { abilityNames }
 export const steps = ['Identity & origin', 'Ability scores', 'First class', 'Occupation', 'Starting choices', 'Review']
 export const initialDraft = {
-  name: '', player: '', age: '', appearance: '', origin: '', species: 'Human', background: '',
+  name: '', gender: '', player: '', age: '', appearance: '', origin: '', species: 'Human', background: '',
   method: 'buy', buy: Object.fromEntries(ABILITY_KEYS.map(key => [key, 8])), rolled: {},
   mutantIntelligence: '', className: '', talent: '', talentOption: '', occupation: '', occupationSkills: [],
   occupationFeat: '', occupationLanguages: {}, traits: [], featOne: '', featTwo: '', featThree: '', ranks: {}, reaverSkill: '',
@@ -353,7 +353,7 @@ export function buildCharacter(draft, context) {
   ], [])
   const skillModifiers = creationSkillModifiers(draft, context)
   const character = {
-    passiveVersion: 1, created: true, id: globalThis.crypto.randomUUID(), name: draft.name.trim(), player: draft.player.trim(), appearance: draft.appearance.trim(),
+    passiveVersion: 1, created: true, id: globalThis.crypto.randomUUID(), name: draft.name.trim(), gender: draft.gender?.trim() ?? '', player: draft.player.trim(), appearance: draft.appearance.trim(),
     age: draft.age ? Number(draft.age) : null, origin: draft.origin.trim(), species: draft.species,
     background: draft.species === 'Human' ? draft.background : null, effectiveLevel: stats.effectiveLevel, level: 1, xp: 0,
     occupation: occupation?.name ?? '', occupationOptions: occupation ? [occupation.name] : [],

@@ -6,6 +6,7 @@ import { abilityModifier } from './character-creation.js'
 import { previewFeats } from './feat-preview.js'
 import { applyExchange, checkDependencies, mutate } from './mutate.js'
 import { previewTalents } from './talent-preview.js'
+import { normalizeGender } from './gender.js'
 import { featSpecialization, parseStartingFeat, recordedFeatParameter } from './starting-feats.js'
 
 function selectable(item) {
@@ -77,7 +78,9 @@ function awardSlot(key, title, options, character, option, draft) {
     : featParameter(selected, character, option))
   if (slot.error) return slot
   if (slot.specialization) {
+    const gender = slot.specialization === 'Gender'
     const previous = (talent ? character.talents : character.feats).flatMap(entry => {
+      if (gender) return entry.id === selected.id || entry.name === selected.name ? [normalizeGender(entry.option ?? '')] : []
       const parsed = talent ? {} : parseStartingFeat(entry.name)
       if (entry.name !== selected.name && parsed.feat?.id !== selected.id) return []
       return split(entry.option ?? parsed.option ?? '').map(name => name.toLowerCase())
@@ -87,6 +90,9 @@ function awardSlot(key, title, options, character, option, draft) {
       return { ...slot, error: 'No eligible specialization available for ' + selected.name + '.' }
     }
     const values = slot.count === 1 ? [pick.option?.trim() ?? ''] : split(pick.option ?? '')
+    if (gender && values[0] && previous.includes(normalizeGender(values[0]))) {
+      return { ...slot, error: 'Choose a different gender for ' + selected.name + '. You already have this specialization.' }
+    }
     if (new Set(values).size !== slot.count || values.length !== slot.count ||
       values.some(name => !name || previous.includes(name.toLowerCase()) || (slot.choices && !slot.choices.includes(name)))) {
       return { ...slot, error: 'Complete the ' + slot.specialization.toLowerCase() + ' selection for ' + selected.name + '.' }

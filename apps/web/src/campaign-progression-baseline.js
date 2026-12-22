@@ -186,11 +186,11 @@ export const classTables = [
     [0, 1, 1, 0, 0, 1], [1, 2, 2, 0, 1, 1], [1, 2, 2, 1, 1, 1], [2, 2, 2, 1, 1, 2], [2, 3, 3, 1, 2, 2],
   ] },
   // Fallout d20 Rules.pdf pp. 43, 44
-  { name: "Den Mother", id: "fallout.class.den-mother", hitDie: "1d10", rows: [
+  { name: "Den Leader", id: "fallout.class.den-mother", hitDie: "1d10", rows: [
     [0, 0, 1, 1, 0, 1], [1, 1, 2, 1, 1, 2], [2, 2, 3, 3, 2, 2], [3, 3, 4, 4, 3, 3], [4, 4, 5, 5, 4, 4],
   ] },
   // Fallout d20 Rules.pdf pp. 44
-  { name: "Alpha Male", id: "fallout.class.alpha-male", hitDie: "1d10", rows: [
+  { name: "Pack Alpha", id: "fallout.class.alpha-male", hitDie: "1d10", rows: [
     [1, 1, 1, 0, 1, 1], [2, 2, 2, 1, 2, 1], [3, 3, 3, 2, 3, 2], [4, 4, 4, 3, 4, 2], [5, 5, 5, 4, 5, 3],
   ] },
   // Fallout d20 Rules.pdf pp. 45

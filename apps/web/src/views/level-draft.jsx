@@ -1,3 +1,4 @@
+import { GenderOptions } from '../components/gender-options.jsx'
 import React, { useRef, useState } from 'react'
 import { levelUp } from '../../../../packages/rules/level-up.js'
 import { CharacterOptions } from '../components/character-options.jsx'
@@ -17,10 +18,11 @@ function Award({ slot, pick = {}, update }) {
   const followUp = (specialization || selected?.status === 'conditional') && <>
     {selected && specialization && <div className="level-fields">
       {Array.from({ length: count }, (_, i) => <label key={i}>{specialization}{count > 1 && ' ' + (i + 1)}
+        {specialization === 'Gender' && <GenderOptions id="award-genders" benefit />}
         {choices ? <select value={values[i] ?? ''} onChange={e => specialize(i, e.target.value)}>
           <option value="">Choose…</option>
           {choices.map(value => <option key={value}>{value}</option>)}
-        </select> : <input value={pick.option ?? ''} onChange={e => update({ id: pick.id, option: e.target.value })} />}
+        </select> : <input list={specialization === 'Gender' ? 'award-genders' : undefined} value={pick.option ?? ''} onChange={e => update({ id: pick.id, option: e.target.value })} />}
       </label>)}
     </div>}
     {selected?.status === 'conditional' && <label className="level-verify">

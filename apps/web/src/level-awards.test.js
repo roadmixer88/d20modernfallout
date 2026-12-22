@@ -18,6 +18,19 @@ const power = { id: 'core.feat.power-attack' }
 const cleave = { id: 'core.feat.cleave' }
 const toughness = { id: 'core.feat.toughness' }
 
+test.each(['Agender', 'All genders', 'Women'])('Charm (%s) allows distinct repeats and qualifies for Favor and Captivate (Core pp. 31–32)', option => {
+  const talents = [{ name: 'Charm', option }]
+  const awards = fixture({ Charismatic: 2 }, 'Charismatic', { talents })
+  const repeat = value => awards({ talent: { id: 'core.talent.charm', option: value }, general: toughness })
+  const duplicate = option === 'Women' ? 'Woman' : option.toUpperCase().replace(' ', '   ')
+  expect(repeat('  ' + duplicate + ' ').errors.join()).toContain('different gender')
+  expect(repeat('Genderfluid').talents.map(t => t.option)).toEqual([option, 'Genderfluid'])
+  const favor = awards({ talent: { id: 'core.talent.favor' }, general: toughness })
+  expect(favor.errors).toEqual([])
+  const next = fixture({ Charismatic: 4 }, 'Charismatic', { talents: favor.talents })
+  expect(next({ talent: { id: 'core.talent.captivate' } }).errors).toEqual([])
+})
+
 test('two awards need independent qualification in at least one order (Core pp. 19, 21–22, 77–78, 82)', () => {
   const awards = fixture({ Strong: 1, Smart: 1 }, 'Strong')
   expect(awards().errors).toHaveLength(2)

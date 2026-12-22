@@ -34,6 +34,7 @@ test.each([
   ['missing characters', '{}'],
   ['mixed roster', JSON.stringify({ characters: [hero, null, ally] })],
   ['blank name', JSON.stringify({ characters: [hero, { ...ally, name: ' ' }] })],
+  ['invalid advancement history', JSON.stringify({ characters: [hero, { ...ally, advancementHistory: {} }] })],
   ['invalid feats', JSON.stringify({ characters: [hero, { ...ally, feats: [null] }] })],
   ['invalid inventory', JSON.stringify({ characters: [hero, { ...ally, inventory: [null] }] })],
   ['duplicate IDs', JSON.stringify({ characters: [hero, ally, { ...ally, hp: 3 }] })],
@@ -79,6 +80,7 @@ test.each([{ xp: 3200 }, { level: 3, xp: 4000 }])('round-trips base sample progr
 })
 
 test.each([
+  ['advancementHistory', null], ['advancementHistory', {}],
   ['abilities', {}], ['classes', {}], ['feats', {}], ['attacks', {}], ['notebook', {}],
   ['conditions', { kind: 'custom', name: 'Custom', id: '1' }],
 ])('skips a damaged %s entry without losing other characters or overwriting the roster', (key, entry) => {

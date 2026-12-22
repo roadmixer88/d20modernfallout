@@ -641,6 +641,7 @@ test.each([
 ])('%s keeps %s selected and directs validation to its required choice', (className, talent) => {
   const { page, button, choose, field, pickSpecies, pickClass } = startWizard()
   choose('Character name', 'Ash')
+  expect(Array.from(field('Gender').list.options, option => option.value)).toContain('Genderfluid')
   choose('Age in years', 25)
   pickSpecies('Deathclaw')
   click(button('Continue'))
@@ -665,7 +666,8 @@ test.each([
   expect(accordion.open).toBe(true)
   if (talent === 'Charm') {
     expect(document.activeElement).toBe(field('Gender affected by Charm'))
-    choose('Gender affected by Charm', 'Women')
+    expect(Array.from(field('Gender affected by Charm').list.options, option => option.value)).toEqual(expect.arrayContaining(['Agender', 'Genderfluid', 'All genders']))
+    choose('Gender affected by Charm', 'All genders')
   } else {
     expect(document.activeElement).toBe(button('Choose talent skill'))
     click(button('Choose talent skill'))
@@ -978,6 +980,7 @@ test('creates and restores a first-level character from the sheet', () => {
 
   click(button('Create character'))
   choose('Character name', 'Ash')
+  choose('Gender', 'Genderfluid')
   choose('Age in years', 25)
   pickSpecies('Deathclaw')
   click(button('Continue'))
@@ -1028,7 +1031,7 @@ test('creates and restores a first-level character from the sheet', () => {
   click(button('Continue'))
   click(button('Create character'))
 
-  expect(loadCharacter(localStorage)).toMatchObject({ name: 'Ash', effectiveLevel: 4, hp: 15 })
+  expect(loadCharacter(localStorage)).toMatchObject({ name: 'Ash', gender: 'Genderfluid', effectiveLevel: 4, hp: 15 })
   expect(loadCharacter(localStorage).play).toContainEqual(['Speed', '35 ft'])
   expect(loadCharacter(localStorage).inventory.map(item => item.name)).toContain('Carrying sling')
   expect(savedCharacters(localStorage).map(character => character.name)).toEqual(['June Mercer', 'Ash'])
