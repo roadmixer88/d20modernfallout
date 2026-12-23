@@ -1,9 +1,10 @@
+import { DiceText } from './inline-roll.jsx'
 import React from 'react'
 
 export function Disclosure({ label, children, id, summary, actions }) {
   const details = (
     <details id={id}>
-      <summary><span>{label}</span>{summary != null && <strong>{summary}</strong>}</summary>
+      <summary><span><DiceText>{label}</DiceText></span>{summary != null && <strong><DiceText>{summary}</DiceText></strong>}</summary>
       <div className="disclosure-body">
         {children}
       </div>

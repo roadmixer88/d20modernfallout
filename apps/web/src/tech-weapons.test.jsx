@@ -18,7 +18,7 @@ async function open(model, feats = []) {
   const field = name => panel.querySelector('[name="' + name + '"]')
   const change = (name, value) => changeValue(field(name), value)
   const toggle = name => click(field(name))
-  const roll = () => panel.querySelector('fieldset button')
+  const roll = () => panel.querySelector('fieldset button:not(.inline-roll)')
   change('model', model)
   change('designation', 'Echo')
   toggle('approved')

@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { materials, nano, needles } from '../../../../packages/compendium/special-ammunition.js'
 import { needlePlan, nanoPlan } from '../../../../packages/rules/special-ammunition.js'
@@ -47,7 +48,7 @@ export function SpecialAmmunition({ character, recordRoll }) {
           {check('poison', 'Poison applied to coil')}
           {check('burst', 'Aimed burst with Burst Fire')}
           <p role="status">{!plan ? 'Enter a whole count within magazine capacity.' : plan.blocked ??
-            <>{plan.area} · {plan.damage} piercing before modifiers · spend {plan.cost} on firing · {plan.remaining} remaining.
+            <>{plan.area} · <DiceText>{plan.damage}</DiceText> piercing before modifiers · spend {plan.cost} on firing · {plan.remaining} remaining.
               {!draft.burst && ' Defense 10, Reflex DC 15 negates.'} Apply attack modifiers at the table.</>}</p>
         </> : <>
           <label>Base ammunition purchase DC<input name="purchase" type="number" min="0" value={draft.purchase ?? ''} onChange={update} /></label>
@@ -60,7 +61,7 @@ export function SpecialAmmunition({ character, recordRoll }) {
           </> : <small>Choose a weapon and material and enter a whole purchase DC.</small>}
         </>)}
       </fieldset>
-      {duration != null && <p role="status">{duration} following rounds · {plan.damage} per round. Confirm paired rolls with the GM.
+      {duration != null && <p role="status">{duration} following rounds · <DiceText>{plan.damage}</DiceText> per round. Confirm paired rolls with the GM.
         Record the result before leaving Gear.</p>}
       <button type="button" onClick={() => { setDuration(null); set({ model }) }}>Clear estimate</button>
     </div>

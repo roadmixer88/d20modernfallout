@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { grappleResult, grappleSize, grappleSizes } from '../../../../packages/rules/grapple.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
@@ -31,7 +32,7 @@ export function Grapple({ character, species }) {
       {!ropes && !escaping && sizes('Opponent size', target, setTarget)}
     </div>
     {mode === 'Grab and hold' && <p>Damage from the target’s opportunity attack stops the attempt. Make a melee touch attack, then oppose the hold for free. Joining skips that opportunity and automatically grabs. Confirm creature exceptions and available space with the GM.</p>}
-    {!ropes && <p>Grapple uses d20 + base attack + Strength + grapple size instead of attack size. Use final totals without adding size again.</p>}
+    {!ropes && <p>Grapple uses <DiceText>d20</DiceText> + base attack + Strength + grapple size instead of attack size. Use final totals without adding size again.</p>}
     {escaping && <p>Use Grapple or Escape Artist (once per round). Beat every opponent to escape. A pinned hero can only attempt escape.</p>}
     <div className="gear-fields">
       {!ropes && <label>Your final total<input type="number" value={check} onChange={event => setCheck(event.target.value)} /></label>}

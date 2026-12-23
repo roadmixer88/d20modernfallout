@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { burstEffect, burstProfiles } from '../../../../packages/rules/burst-effect.js'
 
@@ -38,7 +39,7 @@ export function BurstEffect({ character, activeArmor, recordRoll }) {
       {emp && target === 'Enhanced' && <div className="gear-fields">{field('attachments', 'Attachments')}{save('fortitude', 'Fortitude DC 15 against stun')}</div>}
       {result.immune && <p role="status">No direct damage.</p>}
       {result.count && <>
-        <p>{result.count}d6 {result.type} damage</p>
+        <p><DiceText>{result.count + 'd6'}</DiceText> {result.type} damage</p>
         <div className="gear-fields">{field('amount', 'Rolled damage')}{save('reflex', 'Reflex result')}</div>
         {recordRoll && <button type="button" onClick={() => {
           const amount = recordRoll({ label: profile + ' damage', dice: result.count + 'd6', modifier: 0 })
@@ -48,7 +49,7 @@ export function BurstEffect({ character, activeArmor, recordRoll }) {
           onChange={e => set({ ...draft, hero: e.target.checked })} /> Apply {character.name}’s area save features</label>}
         <p role="status">{result.direct ? result.direct.damage + ' ' + result.type + ' before reductions · ' + result.direct.source
           : 'Enter a valid damage roll and resolve Reflex.'}</p>
-        {result.stun && <p role="status">{result.stun}{result.attachmentDamage && ' · Each of ' + result.attachmentDamage + ' attachments takes 1d6 electricity.'}</p>}
+        {result.stun && <p role="status">{result.stun}{result.attachmentDamage && <DiceText>{' · Each of ' + result.attachmentDamage + ' attachments takes 1d6 electricity.'}</DiceText>}</p>}
       </>}
     </>}
     <button type="button" onClick={() => set({})}>Clear target and roll</button>

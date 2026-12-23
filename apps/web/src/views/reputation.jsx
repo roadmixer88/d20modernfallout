@@ -1,3 +1,4 @@
+import { InlineRoll } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { recognition, reputationBonus } from '../../../../packages/rules/reputation.js'
 
@@ -33,7 +34,8 @@ export function Reputation({ character }) {
             <option value="5">Shared professional or social circle (+5)</option>
             <option value="10">Known far and wide (+10)</option>
           </select></label>
-          <label>GM’s d20 result<input type="number" name="die" min="1" max="20" value={draft.die} onChange={update} /></label>
+          <div><InlineRoll expression="d20" purpose="recognition" onRoll={die => set({ ...draft, reaction: '', die })} />
+            <label>GM’s result<input type="number" name="die" min="1" max="20" value={draft.die} onChange={update} /></label></div>
           <p role="status">{result
             ? result.total + ' vs DC 25 · ' + (result.recognized ? 'Recognized' : 'Unrecognized')
             : 'Enter a whole modifier and a roll from 1 to 20.'}</p>

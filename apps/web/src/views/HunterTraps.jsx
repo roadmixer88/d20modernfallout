@@ -1,10 +1,11 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { hunterTraps, trapProfile, trapStep } from '../../../../packages/rules/hunter-traps.js'
 import { combatActionBlock } from '../../../../packages/rules/total-defense.js'
 
 function Stats({ profile: p }) {
   return <p>{p.rounds} rounds · Spot DC {p.dc} · Disarm DC {p.dc} · Break or Escape Artist {p.escape ? 'DC ' + p.escape : '—'}
-    <br />Up to {p.targets} {p.targets === 1 ? 'target' : 'targets'} · {p.dice ? p.dice + ' damage per creature' : 'Medium or Large creatures only'}</p>
+    <br />Up to {p.targets} {p.targets === 1 ? 'target' : 'targets'} · <DiceText>{p.dice ? p.dice + ' damage per creature' : 'Medium or Large creatures only'}</DiceText></p>
 }
 
 const title = p => (p.level === 8 ? '8 · Set Ambush' : '5 · Set Trap') + ' · ' + p.name

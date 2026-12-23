@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { eras, zones, exposureTypes, exposurePreset, radiationDegrees, radiationExposure } from '../../../../packages/rules/radiation.js'
 import { savingThrow, saveTargets } from '../../../../packages/rules/character-totals.js'
@@ -75,7 +76,7 @@ export function Radiation({ character, activeArmor, onRoll, recordRoll }) {
         </select>
       </label>
     </div>
-    {kind === 'beam' && <p>Resolve 5d6 direct damage separately.</p>}
+    {kind === 'beam' && <p>Resolve <DiceText>5d6</DiceText> direct damage separately.</p>}
     <p role="status">{result ? <>
       {result.duration && result.duration + ' · '}{result.base}
       {result.covered !== result.base && ' → ' + result.covered + ' after cover'}
@@ -88,7 +89,7 @@ export function Radiation({ character, activeArmor, onRoll, recordRoll }) {
       <RollButton onRoll={onRoll} label="Fortitude versus radiation" {...save}
         targets={saveTargets('Fortitude', 'radiation')}>Roll Fortitude</RollButton>
       {!result.worsens ? <p>This exposure cannot worsen existing sickness.</p> : <>
-        <p>On failure, wait {result.incubation}. Then {result.ignoreDamage ? 'ignore damage' : 'apply ' + result.damage + ' Constitution damage (minimum 0)'}.
+        <p>On failure, wait <DiceText>{result.incubation}</DiceText>. Then <DiceText>{result.ignoreDamage ? 'ignore damage' : 'apply ' + result.damage + ' Constitution damage (minimum 0)'}</DiceText>.
           Start daily saves one day later. Each failure resets recovery and repeats any applicable damage. Two consecutive daily successes end ordinary sickness.</p>
         {result.incubationSpec && <RollButton onRoll={recordRoll} label="Radiation incubation (hours)"
           {...result.incubationSpec}>Roll incubation</RollButton>}

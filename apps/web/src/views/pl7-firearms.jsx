@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { firearmProfile, supplies, pl7Firearms } from '../../../../packages/compendium/pl7-firearms.js'
 import { transferPl7 } from '../../../../packages/rules/pl7-firearms.js'
@@ -28,7 +29,7 @@ export function Pl7Firearms({ onAdd }) {
         {options.map(row => <option key={row.name}>{row.name}</option>)}
       </select></label>
       <p>Purchase DC {profile.purchaseDC} · {profile.restriction ?? 'Unrestricted'}</p>
-      {profile.kind ? <p>{profile.damage} {profile.damageType} · {profile.rateOfFire} · {profile.rangeIncrementFeet} ft
+      {profile.kind ? <p><DiceText>{profile.damage}</DiceText> {profile.damageType} · {profile.rateOfFire} · {profile.rangeIncrementFeet} ft
         · {profile.size} · {profile.weightLb} lb · {profile.ammunition} · {profile.magazine} · {profile.proficiency}</p>
         : <p>{profile.quantity} {model === 'Power pack' ? 'charges' : 'shards'} per reserve. Track ammunition weight separately.</p>}
       <label>Designation<input name="designation" required /></label>

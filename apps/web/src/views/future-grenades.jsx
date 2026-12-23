@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { grenadeProfile, grenadeProfiles } from '../../../../packages/compendium/future-grenades.js'
 
@@ -86,7 +87,7 @@ export function GrenadeUse({ item, onUse }) {
     </> : profile.damageType ? <>
       {cloud && <p>One minute. Even strong winds cannot disperse the cloud. Apply acid to organic materials and living creatures.
         Each affected creature saves at the start of each turn in the cloud. Advance once per round for everyone.</p>}
-      <p role="status">{cloud && <>Round {effect.round} of 10 · </>}{effect.damage} {profile.damageType.toLowerCase()} damage.
+      <p role="status">{cloud && <>Round {effect.round} of 10 · </>}<DiceText>{effect.damage}</DiceText> {profile.damageType.toLowerCase()} damage.
         Each creature that succeeds on Reflex DC 15 takes {effect.half}.</p>
       <small>For target defenses, enter the full damage in Combat and use Reflex for half with area damage.
         Apply the save only once.</small>

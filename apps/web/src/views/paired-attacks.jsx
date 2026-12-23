@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { startingSpecies } from '../../../../packages/compendium/character-creation.js'
 import { fullAttack, handUse, otherEnd } from '../../../../packages/rules/paired-attacks.js'
@@ -80,7 +81,7 @@ export function PairedAttacks({ character, profiles, activeArmor, onRoll, contex
           </select>
         </label>)}
     </div>
-    {secondDie && <p>Brain buster · Choose the same weapon in both hands for {primary.damage} primary and {secondDie} light off-hand damage. Apocalypse p. 25.</p>}
+    {secondDie && <p>Brain buster · Choose the same weapon in both hands for <DiceText>{primary.damage}</DiceText> primary and <DiceText>{secondDie}</DiceText> light off-hand damage. Apocalypse p. 25.</p>}
     {result.error ? <p role="status">{result.error}</p> : <>
       <p>Full round. Roll each attack separately, highest bonus first. Roll damage for each hit.</p>
       {result.notices.map(message => <p key={message}>{message}</p>)}

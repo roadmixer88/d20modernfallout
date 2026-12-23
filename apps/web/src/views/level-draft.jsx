@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import { GenderOptions } from '../components/gender-options.jsx'
 import React, { useRef, useState } from 'react'
 import { levelUp } from '../../../../packages/rules/level-up.js'
@@ -118,7 +119,7 @@ export function LevelDraft({ character, catalog, state, option, increase, facts,
       <legend>Mutate</legend>
       <FeatureChoices grants={{ features: [], choices: exchange.choices }} values={fields.exchange}
         set={values => update({ exchange: { ...values, confirmed: false, complication: false }, traitFeat: undefined })} />
-      {exchange.benefit && <p>{exchange.benefit}</p>}
+      {exchange.benefit && <p><DiceText>{exchange.benefit}</DiceText></p>}
       {slots.filter(slot => slot.key === 'traitFeat').map(award)}
       {exchange.complication && <label className="level-verify">
         <input type="checkbox" checked={!!fields.exchange?.complication}

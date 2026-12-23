@@ -13,7 +13,7 @@ const rules = listCampaignRules()
 const response = items => ({ ok: true, json: async () => ({ items }) })
 const saved = () => JSON.parse(localStorage.getItem('d20-modern-fallout-rowan-v1'))
 const button = (scope, text) => [...scope.querySelectorAll('button')].find(node => node.textContent.includes(text))
-const results = sheet => [...sheet.querySelectorAll('.catalog-results button')]
+const results = sheet => [...sheet.querySelectorAll('.catalog-results li > button')]
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -185,6 +185,10 @@ test('browses from Gear, adds separate rows and leaves equipment choices unchang
   changeValue(search, '7.62MM')
   expect(results(sheet)).toHaveLength(2)
   const rifle = button(sheet, 'Large Bolt-Action')
+  const damage = rifle.closest('li').querySelector('.inline-roll')
+  click(damage)
+  expect(sheet.querySelector('.roll-label').textContent).toBe(damage.textContent)
+  expect(sheet.querySelector('.catalog article')).toBeNull()
   click(rifle)
   expect(document.activeElement.textContent).toBe('Large Bolt-Action Hunting Rifle')
   expect(sheet.querySelector('article').textContent).toContain('Fallout d20 Rules.pdf · PDF p. 63')
@@ -262,7 +266,7 @@ test('follows a related class outside the current filter and restores the origin
   expect(article().textContent).toContain('CORE-04')
   const related = button(article(), 'Tough Hero')
   expect(related).toBeDefined()
-  expect(related.textContent).toContain('Class')
+  expect(related.closest('li').textContent).toContain('Class')
   click(related)
   expect(article().querySelector('h3').textContent).toBe('Tough Hero')
   expect(document.activeElement).toBe(article().querySelector('h3'))

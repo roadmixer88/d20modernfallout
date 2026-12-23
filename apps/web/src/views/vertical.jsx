@@ -1,3 +1,4 @@
+import { InlineRoll } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { balanceSurfaces, climbSurfaces, verticalCheck } from '../../../../packages/rules/vertical.js'
 import { movementPlan } from '../../../../packages/rules/movement.js'
@@ -41,8 +42,9 @@ export function Vertical({ skill, totals, character, activeArmor }) {
           {!draft.damage && toggle('fast', 'Accelerate (−5)')}
           {!draft.damage && climb && toggle('full', 'Full round instead of move action')}
         </>}
-        {modifier != null && <label>Unmodified d20<input name="die" type="number" min="1" max="20"
-          value={draft.die ?? ''} onChange={e => set({ ...draft, die: e.target.value })} /></label>}
+        {modifier != null && <div><InlineRoll expression="d20" purpose="unmodified check" onRoll={die => set({ ...draft, die })} />
+          <label>Unmodified roll<input name="die" type="number" min="1" max="20"
+          value={draft.die ?? ''} onChange={e => set({ ...draft, die: e.target.value })} /></label></div>}
       </>}
     </div>
     <p role="status">{blocked ?? <>DC {dc} · {modifier == null ? 'Confirm modifier' : 'Modifier ' + signedModifier(modifier)}

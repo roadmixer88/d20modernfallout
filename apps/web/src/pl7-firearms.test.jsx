@@ -29,7 +29,7 @@ async function acquire(gun, ammo) {
     changeValue(field('designation'), 'Echo ' + model)
     expect(field('approved').checked).toBe(false)
     click(field('approved'))
-    click(panel.querySelector('button'))
+    click([...panel.querySelectorAll('button')].find(button => button.textContent === 'Record item'))
   }
   expect(read()).toHaveLength(2)
   expect(read()[0].loaded).toBe(0)

@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react'
+import { NoteRolls } from '../components/inline-roll.jsx'
 import { categories, notesFor } from '../notebook.js'
 import './notebook.css'
 
@@ -156,6 +157,7 @@ export function Notebook({ character, drafts, onSave }) {
             <textarea id="edit-notes" rows="10" value={draft.body} placeholder="Write a note…"
             onChange={event => edit({ body: event.target.value })} />
           </label>
+          <NoteRolls text={draft.title + '\n' + draft.body} />
           {saved && <small>
             {saved.createdAt && <>Created {dateFormat.format(new Date(saved.createdAt))} · </>}
             {saved.updatedAt ? 'Updated ' + dateFormat.format(new Date(saved.updatedAt)) : 'Imported from campaign notes'}

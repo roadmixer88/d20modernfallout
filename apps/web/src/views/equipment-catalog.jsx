@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { CatalogBrowser, ReferenceText } from './catalog-browser.jsx'
 import { equipmentName } from '../../../../packages/compendium/custom-equipment.js'
@@ -59,12 +60,12 @@ function equipmentFields(item) {
 export function EquipmentDetails({ item }) {
   return (
     <>
-      {item.description && <p>{item.description}</p>}
+      {item.description && <p><DiceText>{item.description}</DiceText></p>}
       {item.conditionAction === 'tracking-only' && <p>Use removes one dose. Resolve its effects manually.</p>}
       {item.entries && <ReferenceText item={item} />}
       <dl className="breakdown">
         {equipmentFields(item).map(([label, value]) => (
-          <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+          <div key={label}><dt>{label}</dt><dd><DiceText>{value}</DiceText></dd></div>
         ))}
       </dl>
       {item.source && (

@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { deviceCheck, deviceTasks, qualities } from '../../../../packages/rules/device-check.js'
 import { signedModifier } from '../../../../packages/rules/skill-check.js'
@@ -50,7 +51,7 @@ export function DeviceCheck({ skill, totals }) {
     {result.modifier != null && <p>Take 10 · {10 + result.modifier}
       {result.take20 ? ' · Take 20 · ' + (20 + result.modifier) : ' · No Take 20'} under normal conditions. Time shown is for one attempt.</p>}
     {['trap', 'sabotage'].includes(task) && <p>Miss by 1–4 and retry only if aware. Miss by 5 or more and
-      {task === 'trap' ? ' the trap triggers.' : ' the device still works despite apparent success. Delayed failure usually takes 1d4 rounds or minutes.'}</p>}
+      <DiceText>{task === 'trap' ? ' the trap triggers.' : ' the device still works despite apparent success. Delayed failure usually takes 1d4 rounds or minutes.'}</DiceText></p>}
     <small>Give the modifier to the GM for a secret check. This preview does not change rolls above. Confirm tools and complexity. Core pp. 59–60, 117–119 · Future p. 11.</small>
   </details>
 }

@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { canTrackUrban, urbanTracking } from '../../../../packages/rules/urban-tracking.js'
 import { activationCheck } from '../ability-activation.js'
@@ -7,7 +8,7 @@ export function UrbanTracking({ character, activeArmor, onRoll }) {
   const [draft, set] = useState({ population: '', group: '1', hours: '0', hidden: false, fast: false })
   if (!canTrackUrban(character)) return <details className="urban-tracking">
     <summary><span>Urban Tracking</span></summary>
-    <p>Without Urban Tracking, use Gather Information to ask about an individual. Each check takes 1d4+1 hours
+    <p>Without Urban Tracking, use Gather Information to ask about an individual. Each check takes <DiceText>1d4+1</DiceText> hours
       and cannot reliably follow a trail. Future p. 16.</p>
   </details>
   function change({ target }) {
@@ -28,7 +29,7 @@ export function UrbanTracking({ character, activeArmor, onRoll }) {
       <label><input type="checkbox" name="hidden" checked={draft.hidden} onChange={change} /> Quarry lies low (+5 DC)</label>
       <label><input type="checkbox" name="fast" checked={draft.fast} onChange={change} /> Fast tracking (−5 on the check)</label>
       {plan ? <>
-        <p role="status">DC {plan.dc} (base {plan.base}) · {plan.minutes} minutes per check. GM secretly rolls {plan.dice} for checks required.</p>
+        <p role="status">DC {plan.dc} (base {plan.base}) · {plan.minutes} minutes per check. GM secretly rolls <DiceText>{plan.dice}</DiceText> for checks required.</p>
         {check ? <RollButton onRoll={onRoll} label={'Urban Tracking · Gather Information vs DC ' + plan.dc} {...check}>
           Roll Gather Information ({check.modifier >= 0 && '+'}{check.modifier})
         </RollButton> : <p>Record Gather Information first.</p>}

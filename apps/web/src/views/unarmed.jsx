@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { pendingAttack } from '../../../../packages/rules/injury-recovery.js'
 import { FollowUp } from './attack-options.jsx'
@@ -11,7 +12,7 @@ const options = [
   ['knockout', 'First attack against a flat-footed opponent'],
   ['alcohol', 'Drunken Master · under the influence of alcohol'],
   ['silent', 'Silent Death · successful Move Silently approach'],
-  ['street', 'Streetfighting · +1d4 on this hit'],
+  ['street', 'Streetfighting'],
 ]
 
 function formula({ dice, modifier, extraDice, multiplier }) {
@@ -60,7 +61,7 @@ export function Unarmed({ character, activeArmor, attack, damage, onRoll, street
     update({ last: null, cleave: last?.hit !== false ? last?.attack : null, choices: { ...choices, knockout: false, silent: false, confirmed: false, street: false } })
   }
   return <details className="unarmed-strike">
-    <summary><span>Unarmed strike · {signedModifier(profile.attack.modifier)} · {formula(result)} {profile.lethal ? 'lethal' : 'nonlethal'}</span></summary>
+    <summary><span>Unarmed strike · {signedModifier(profile.attack.modifier)} · <DiceText>{formula(result)}</DiceText> {profile.lethal ? 'lethal' : 'nonlethal'}</span></summary>
     <div className="disclosure-body">
       <p>{profile.trained && 'Counts as armed · '}Threat {threat < 20 ? threat + '–20' : '20'} · ×{criticalFactor}
         {automatic ? ' · Threats automatically confirm on a hit' : confirmations === 2 ? ' · Confirm twice' : ''}</p>
@@ -74,8 +75,7 @@ export function Unarmed({ character, activeArmor, attack, damage, onRoll, street
           <input type="checkbox" checked={key === 'lethal' ? profile.lethal : key === 'street' ? !!street : !!choices[key]}
             disabled={(key === 'lethal' && forceCritical) || (key === 'street' && streetSpent)}
             onChange={event => change(key, event.target.checked)} /> {label}
-          {key === 'street' && streetSpent && ' · Used this round'}
-        </label></div>)}
+        </label>{key === 'street' && (streetSpent ? ' · Used this round' : <DiceText> · +1d4 on this hit</DiceText>)}</div>)}
       {(forceCritical || last) && <div role="status">
         {last?.hit === false ? 'Miss'
           : forceCritical ? 'Knockout Punch · automatic nonlethal critical on a hit'

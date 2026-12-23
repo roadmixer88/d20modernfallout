@@ -48,7 +48,7 @@ test('Hunter traps · setup and resolution persist independently across reload (
   saveCharacter(localStorage, hero(8))
   let view = open('set')
   const find = selector => view.querySelector(selector)
-  const set = () => click(find('button'))
+  const set = () => click(find('button:not(.inline-roll)'))
   expect(view.textContent).toContain('Medium or Large')
   changeValue(find('[name=location]'), 'Bridge')
   click(find('[name=ready]'))
@@ -69,15 +69,15 @@ test('Hunter traps · setup and resolution persist independently across reload (
   click(find('fieldset:last-child form button[type=button]'))
   changeValue(find('[name=count]'), '1')
   const random = vi.spyOn(Math, 'random').mockReturnValue(.99)
-  try { click(find('fieldset button')) } finally { random.mockRestore() }
+  try { click(find('fieldset button:not(.inline-roll)')) } finally { random.mockRestore() }
   view = open('check')
   expect(view.textContent).toContain('Road · disabled')
   expect(view.textContent).toContain('Bridge · triggered')
   expect(view.textContent).toContain('Damage in target order · 18')
   expect(find('[name=count]')).toBeNull()
-  click(find('fieldset button'))
+  click(find('fieldset button:not(.inline-roll)'))
   expect(loadCharacter(localStorage).hunterTraps).toHaveLength(2)
-  click(find('fieldset button'))
+  click(find('fieldset button:not(.inline-roll)'))
   expect(loadCharacter(localStorage).hunterTraps.map(t => t.name)).toEqual(['Road'])
 })
 

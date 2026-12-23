@@ -52,7 +52,7 @@ test('Burst effects · concussion immunity and radius, Fireflush and cumulative 
   expect(panel.textContent).toContain('10 ft burst')
   const random = vi.spyOn(Math, 'random').mockReturnValue(0)
   try {
-    click(panel.querySelector('button'))
+    click(panel.querySelector('button:not(.inline-roll)'))
     set('reflex', 'pass')
     expect(panel.textContent).toContain('2 nonlethal')
   } finally { random.mockRestore() }

@@ -80,7 +80,7 @@ async function session(names = [], hp = 18, quantity = 1) {
   await go('gear')
   const chip = name => [...sheet.querySelectorAll('.condition-chip')].find(node =>
     node.querySelector('strong').textContent === name)
-  const end = name => click(chip(name).querySelector('button'))
+  const end = name => click(chip(name).querySelector(':scope > button'))
   return { sheet, go, stat, use, dismiss, action, skill, conditions, chip, end }
 }
 

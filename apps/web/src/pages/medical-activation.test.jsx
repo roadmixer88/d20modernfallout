@@ -19,11 +19,11 @@ test.each([[10, 11, 5, false], [22, 24, 10, true]])('Defensive Roll at %i HP rej
   const form = choose('defensive-roll')
   const input = form.querySelector('input[type=number]')
   changeValue(input, '9')
-  expect(form.querySelector('button').disabled).toBe(true)
+  expect(form.querySelector('button:not(.inline-roll)').disabled).toBe(true)
   changeValue(input, String(damage))
   const random = vi.spyOn(Math, 'random').mockReturnValue(.99)
   try {
-    click(form.querySelector('button'))
+    click(form.querySelector('button:not(.inline-roll)'))
     const saved = loadCharacter(localStorage)
     expect(saved).toMatchObject({ hp: after, actionPoints: 1 })
     expect(saved.conditions.some(row => row.kind === 'massive-damage')).toBe(massive)
@@ -42,9 +42,9 @@ test('a Field Medic operating from Overview saves healing and fatigue on the pat
   click(form.querySelector('input[type=radio]'))
   const random = vi.spyOn(Math, 'random').mockReturnValue(.99)
   try {
-    click(form.querySelector('button'))
+    click(form.querySelector('button:not(.inline-roll)'))
     expect(loadCharacter(localStorage).id).toBe('doc')
     expect(savedCharacters(localStorage)[0]).toMatchObject({ hp: 24, conditions: [{ kind: 'surgery' }, { kind: 'surgical-fatigue' }] })
-    expect(form.querySelector('button').disabled).toBe(true)
+    expect(form.querySelector('button:not(.inline-roll)').disabled).toBe(true)
   } finally { random.mockRestore() }
 })

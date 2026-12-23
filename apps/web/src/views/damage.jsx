@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { Nonlethal } from './nonlethal.jsx'
 import { applyDamage, damageReduction, delayDamage, delayRounds, massiveDamageThreshold, radiationDamage,
@@ -129,7 +130,7 @@ export function Damage({ character, activeArmor, onDamageChange, onDelayDamage, 
             </label>}
           </div>
           {mode !== 'none' && <p className="source">Enter the full damage before the save and DR. Use Defensive Roll separately.</p>}
-          {reflex && <p role="status">{check} · {reflex.source} · {reflex.damage} before DR</p>}
+          {reflex && <p role="status">{check} · {reflex.source} · <DiceText>{reflex.damage}</DiceText> before DR</p>}
           <button type="submit" disabled={Boolean(massive)}>{rollReflex && !reflex ? 'Roll Reflex' : 'Take damage'}</button>
           {onDelayDamage && rounds > 0 && !massive && (!rollReflex || reflex) &&
             <button type="submit" value="delay">Delay damage · {rounds} rounds (once daily)</button>}

@@ -1,3 +1,4 @@
+import { InlineRoll } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { builds, humanAge, humanBuild } from '../../../../packages/rules/physical-details.js'
 
@@ -22,8 +23,16 @@ export function PhysicalDetails({ species, age }) {
           <label>Table 1-11 row<select value={gender} onChange={e => setGender(e.target.value)}>
             {builds.map(row => <option key={row.gender}>{row.gender}</option>)}
           </select></label>
-          <label>Height roll (2d10)<input inputMode="numeric" value={height} onChange={e => setHeight(e.target.value)} /></label>
-          <label>Weight multiplier (2d4)<input inputMode="numeric" value={multiplier} onChange={e => setMultiplier(e.target.value)} /></label>
+          <div className="roll-field">
+            <label htmlFor="creation-height">Height roll</label>{' '}
+            <InlineRoll expression="2d10" purpose="height roll" onRoll={setHeight} />
+            <input id="creation-height" inputMode="numeric" value={height} onChange={e => setHeight(e.target.value)} />
+          </div>
+          <div className="roll-field">
+            <label htmlFor="creation-multiplier">Weight multiplier</label>{' '}
+            <InlineRoll expression="2d4" purpose="weight multiplier" onRoll={setMultiplier} />
+            <input id="creation-multiplier" inputMode="numeric" value={multiplier} onChange={e => setMultiplier(e.target.value)} />
+          </div>
         </div>
         <p role="status">{result ? Math.floor(result.inches / 12) + ' ft ' + result.inches % 12 + ' in · ' + result.pounds + ' lb'
           : 'Enter whole rolls of 2–20 and 2–8.'}</p>

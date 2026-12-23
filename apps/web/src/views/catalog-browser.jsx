@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import './catalog-browser.css'
 
@@ -12,10 +13,10 @@ export function ReferenceText({ item }) {
   return <>
     {item.entries?.length > 0 && <dl className="breakdown">
       {item.entries.map(([label, text], index) => (
-        <div key={index}><dt>{label}</dt><dd>{text}</dd></div>
+        <div key={index}><dt>{label}</dt><dd><DiceText>{text}</DiceText></dd></div>
       ))}
     </dl>}
-    {item.notes?.map((note, index) => <p key={index}>{note}</p>)}
+    {item.notes?.map((note, index) => <p key={index}><DiceText>{note}</DiceText></p>)}
     {item.source?.citations?.map(citation => <p className="source" key={citation}>{citation}</p>)}
   </>
 }
@@ -129,8 +130,8 @@ export function CatalogBrowser({ catalog, title, noun, filters, name, subtitle, 
                     setSelectedId(item.id)
                   }}>
                     <strong>{name(item)}</strong>
-                    <span>{subtitle(item)}</span>
                   </button>
+                  <span><DiceText>{subtitle(item)}</DiceText></span>
                 </li>
               ))}
             </ul>
@@ -161,8 +162,8 @@ export function CatalogBrowser({ catalog, title, noun, filters, name, subtitle, 
                       setSelectedId(item.id)
                     }}>
                       <strong>{name(item)}</strong>
-                      <span>{subtitle(item)}</span>
                     </button>
+                    <span><DiceText>{subtitle(item)}</DiceText></span>
                   </li>
                 ))}
               </ul>

@@ -167,6 +167,35 @@ test('restores saved HP, temporary scores and notes after remounting', () => {
   expect(sheet.querySelector('#edit-notes').value).toBe('  field notes\n')
 })
 
+test('note shortcuts roll without submitting or changing the draft', async () => {
+  const sheet = render(<CharacterSheet />)
+  await act(async () => tab(sheet, 'Campaign & notes').click())
+  const notes = sheet.querySelector('#edit-notes')
+  changeValue(notes, 'Heal 1d8+2 or take 2d6 damage')
+  click(sheet.querySelector('.note-editor [aria-label="Roll 1d8+2"]'))
+  expect(sheet.querySelector('.roll-label').textContent).toBe('1d8+2')
+  expect(notes.value).toBe('Heal 1d8+2 or take 2d6 damage')
+})
+
+test('linked damage rolls the printed formula once without opening the weapon', async () => {
+  const sheet = render(<CharacterSheet loadCatalog={async () => []} />)
+  await act(async () => tab(sheet, 'Combat').click())
+  const weapon = sheet.querySelector('#equipment-club')
+  const link = weapon.querySelector('summary .inline-roll')
+  expect(link.textContent).toBe('1d6+2')
+  const random = vi.spyOn(Math, 'random').mockReturnValue(0)
+  try {
+    click(link)
+    expect(weapon.open).toBe(false)
+    expect(sheet.querySelectorAll('.roll-entry')).toHaveLength(1)
+    expect(sheet.querySelector('.roll-result strong').textContent).toBe('3')
+    click(link)
+    expect(sheet.querySelectorAll('.roll-entry')).toHaveLength(2)
+  } finally {
+    random.mockRestore()
+  }
+})
+
 test('records ability, save, skill and weapon rolls with their modifier breakdowns', async () => {
   const sheet = render(<CharacterSheet loadCatalog={async () => []} />)
   const buttons = pattern => [...sheet.querySelectorAll('main button.roll-button')]

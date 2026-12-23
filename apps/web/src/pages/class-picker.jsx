@@ -1,3 +1,4 @@
+import { InlineRoll } from '../components/inline-roll.jsx'
 import React, { useMemo, useRef, useState } from 'react'
 import { signedModifier as signed } from '../../../../packages/rules/skill-check.js'
 import { classChange, classOptions } from '../class-options.js'
@@ -28,7 +29,7 @@ function classDetails(option) {
   const { stats, abilityName, keyAbility, skills, talents, trees, conditionalTalents } = option
   return <>
     <p><strong>Key ability</strong> · {abilityName} {stats.scores[keyAbility]} ({signed(stats.modifiers[keyAbility])})</p>
-    <p>Hit Die d{stats.hitDie} · Class Reputation {signed(option.classReputation)}</p>
+    <p>Hit Die <InlineRoll key={stats.hitDie} expression={'d' + stats.hitDie} purpose="class Hit Die" /> · Class Reputation {signed(option.classReputation)}</p>
     <Saves stats={stats} />
     <p><strong>Class skills</strong> · {skills.join(', ') || 'None available'}</p>
     <p><strong>Starting talents</strong> · {talents.map(name =>
@@ -99,7 +100,7 @@ export function ClassReview({ draft, stats }) {
     <p>{draft.className} Hero 1</p>
     {stats && <>
       <ClassTotals stats={stats} />
-      <p>Hit Die d{stats.hitDie} · Reputation {signed(stats.reputation)}</p>
+      <p>Hit Die <InlineRoll key={stats.hitDie} expression={'d' + stats.hitDie} purpose="class Hit Die" /> · Reputation {signed(stats.reputation)}</p>
       <Saves stats={stats} />
       <p>Effective level {stats.effectiveLevel} · {stats.actionPoints} action points</p>
     </>}

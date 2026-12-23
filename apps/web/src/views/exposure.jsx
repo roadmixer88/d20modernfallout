@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { featCount } from '../../../../packages/rules/passives.js'
 import { advanceExposure, exposureCheck, freshExposure } from '../../../../packages/rules/exposure.js'
@@ -25,7 +26,7 @@ export function Exposure({ character, activeArmor }) {
     {mode === 'smoke' && <p>Heavy smoke gives 20% concealment. A success resets choking but the DC keeps increasing until exit.</p>}
     {mode === 'vacuum' && <p>Each successful breath check costs 1 Constitution. Failure or releasing breath starts suffocation. Check radiation and sunburn separately.</p>}
     <div role="status">
-      {state.streak > 0 && <p>Choking rounds in a row · {state.streak}{state.streak % 2 === 0 && ' · Take 1d6 for this pair.'}</p>}
+      {state.streak > 0 && <p>Choking rounds in a row · {state.streak}{state.streak % 2 === 0 && <DiceText> · Take 1d6 for this pair.</DiceText>}</p>}
       {state.fatigued && <p>Fatigued until one hour in normal air.</p>}
       {pressure && stage !== 4 && <p>Separate pressure check this round · Constitution DC 20. Failure stuns until pressure returns to normal. Failure by 5 or more causes unconsciousness.</p>}
       {!!dc && (mode === 'breath' || mode === 'vacuum') && featCount(character, 'Endurance') > 0 &&

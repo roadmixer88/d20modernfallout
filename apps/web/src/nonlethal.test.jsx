@@ -16,7 +16,7 @@ test.each([true, false])('Nonlethal review · Constitution threshold, AP and no 
   changeValue(field, '12')
   const random = vi.spyOn(Math, 'random').mockReturnValue(.45)
   try {
-    click(panel.querySelector('button'))
+    click(panel.querySelector('button:not(.inline-roll)'))
     expect(panel.textContent).toContain('Failure')
     if (spend) click([...root.querySelectorAll('button')].find(b => b.textContent === 'Spend 1 AP'))
     else {
@@ -31,7 +31,7 @@ test.each([true, false])('Nonlethal review · Constitution threshold, AP and no 
       expect(panel.textContent).toContain('Failure')
       expect(panel.textContent).not.toContain('Apply any action point')
     }
-    click(panel.querySelector('button'))
+    click(panel.querySelector('button:not(.inline-roll)'))
     expect(panel.textContent).toContain(spend ? 'Dazed for 1 round' : 'Unconscious for 3 rounds')
     expect(loadCharacter(localStorage).hp).toBe(18)
   } finally {

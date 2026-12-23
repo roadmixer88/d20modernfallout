@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { gravityWeapons } from '../../../../packages/compendium/gravity-weapons.js'
 
@@ -24,7 +25,7 @@ export function GravityWeapons({ onAdd }) {
       </select></label>
       <p>{profile.proficiency} · {profile.size} · {profile.weightLb} lb · Purchase DC {profile.purchaseDC}
         {profile.restriction && ' · ' + profile.restriction}</p>
-      <p>{profile.damage ? profile.damage + ' ' + profile.damageType : 'Reflex DC 13 or immobilized and entangled for 1d6 rounds'}
+      <p><DiceText>{profile.damage ? profile.damage + ' ' + profile.damageType : 'Reflex DC 13 or immobilized and entangled for 1d6 rounds'}</DiceText>
         {profile.rangeIncrementFeet && ' · ' + profile.rangeIncrementFeet + ' ft range increment · Standard fire only · No magazine listed'}</p>
       <label>Prototype designation<input name="designation" required /></label>
       <label><input type="checkbox" name="approved" required /> GM approved this named prototype and acquisition is settled</label>

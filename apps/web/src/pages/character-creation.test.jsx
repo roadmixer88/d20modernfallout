@@ -381,6 +381,29 @@ function startWizard() {
   return { page, button, field, choose, stageSpecies, pickSpecies, pickClass, stageBackground, pickBackground, spendStartingChoices }
 }
 
+test('physical rolls fill independent editable fields and update the build', () => {
+  const { page, button } = startWizard()
+  click(page.querySelector('.physical-details summary'))
+  const random = vi.spyOn(Math, 'random').mockReturnValue(0.99)
+  try {
+    click(button('2d10'))
+    click(button('2d4'))
+    const height = page.querySelector('#creation-height')
+    const weight = page.querySelector('#creation-multiplier')
+    expect(height.value).toBe('20')
+    expect(weight.value).toBe('8')
+    expect(page.querySelector('.physical-details details').textContent).toContain(' lb')
+    random.mockReturnValue(0)
+    click(button('2d10'))
+    expect(height.value).toBe('2')
+    expect(weight.value).toBe('8')
+    changeValue(weight, '5')
+    expect(weight.value).toBe('5')
+  } finally {
+    random.mockRestore()
+  }
+})
+
 function jump(page, label) {
   const target = [...page.querySelectorAll('.creation-steps button')].find(item => item.textContent.endsWith(label))
   expect(target.type).toBe('button')
@@ -597,6 +620,8 @@ test.each([
   click([...page.querySelectorAll('[name="ability-method"]')][1])
   for (const name of ['Strength', 'Dexterity', 'Constitution', 'Intelligence', 'Wisdom', 'Charisma']) choose(name, 12)
   if (species === 'Super Mutant') {
+    click(button('d100'))
+    expect(button('d100').nextElementSibling.textContent).toMatch(/→ \d+/)
     expect(page.textContent).toContain('INT pending')
     click(button('Continue'))
     expect(page.querySelector('[role=alert]').textContent).toContain('Enter Intelligence')
@@ -769,7 +794,10 @@ test('creates and restores a first-level character from the sheet', () => {
   expect(error()).toContain('Cleave requires Power Attack')
   click(page.querySelector('[href="#creation-feats"]:is([role="alert"] *)'))
   expect(document.activeElement.id).toBe('creation-feats')
-  choose('Starting Wealth 2d4 roll (optional)', 4)
+  click(page.querySelector('[aria-label="Roll 2d4 for starting Wealth"]'))
+  const wealth = page.querySelector('#creation-wealthRoll')
+  expect(wealth.value).toMatch(/^[2-8]$/)
+  changeValue(wealth, '4')
   expect(error()).toContain('Cleave requires Power Attack')
   pick(1, 'Toughness')
   const ranks = name => page.querySelector(`[aria-label="${name} purchased ranks"]`)

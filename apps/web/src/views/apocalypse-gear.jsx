@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { ammunitionLots, wastelandWeapons } from '../../../../packages/compendium/apocalypse-gear.js'
 import { models } from '../../../../packages/rules/apocalypse-load.js'
@@ -69,7 +70,7 @@ export function ApocalypseLoad({ character, item, onReload }) {
   }
   return <div className="apocalypse-load">
     {shots > 0 && <p>CO₂ shots remaining · {charges}/{shots} including any loaded shot</p>}
-    {model === 'Tire shredder' && <small>+2 on attacks · Four bolts deal 3d6 together.</small>}
+    {model === 'Tire shredder' && <small>+2 on attacks · Four bolts deal <DiceText>3d6</DiceText> together.</small>}
     {payload && <p>Loaded · {payload}</p>}
     {payload === 'Irradiated debris' && <DebrisWarning character={character} />}
     {!item.loaded && plan && onReload && <form className="gear-form" onSubmit={load}>

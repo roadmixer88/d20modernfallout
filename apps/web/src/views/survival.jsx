@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { fireResult, resourceCheck } from '../../../../packages/rules/survival.js'
 
@@ -9,7 +10,7 @@ export function Survival({ character, activeArmor }) {
     <summary>Fire, starvation and thirst</summary>
     <p>Game previews only. Record HP, conditions and elapsed time separately. Leaving Campaign resets these previews.</p>
     <h4>Catching on fire</h4>
-    <p role="status">{fire.message} {fire.burning
+    <p role="status"><DiceText>{fire.message}</DiceText> {fire.burning
       ? 'Burning. Next round, Reflex DC 15 to extinguish. Rolling or smothering permits another save at +4.'
       : 'On exposure, Reflex DC 15 to avoid ignition.'}</p>
     <button type="button" onClick={() => resolve('pass')}>Reflex succeeded</button>
@@ -31,7 +32,7 @@ export function Survival({ character, activeArmor }) {
       </div>
     })}
     <p>Apply +4 for Barren Planetary Adaptation if granted. Confirm other exemptions with the GM.
-      Each failed check deals 1d6 HP damage. Recovery requires the missing food or water.</p>
+      Each failed check deals <DiceText>1d6</DiceText> HP damage. Recovery requires the missing food or water.</p>
     <small>Core pp. 83, 214 and Future pp. 9-16</small>
   </details>
 }

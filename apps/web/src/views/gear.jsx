@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useRef, useState } from 'react'
 import { HistoricalArmor } from './historical-armor.jsx'
 import { BrainBuster } from './brain-buster.jsx'
@@ -434,7 +435,7 @@ export function Gear({ character, recordRoll, onRoll, onSaveTrade, onNavigate, l
         {consumable?.addictionChancePercent > 0 && <p>Personal addiction chance · {addictionChance(character, consumable.addictionChancePercent)}%</p>}
         {psychoticApplies(character, consumable) && <p>Psychotic · +6 Strength and Dexterity, −6 Intelligence and DR 10. Withdrawal gives −1 Strength and Dexterity.</p>}
         {reducedChemHealing(character, consumable) && <p>Glowing One · Restore ¾ of {consumable.id === 'drugs.drug.ultra-stimpack' ? 'missing HP' : 'the healing roll'}, rounded down.</p>}
-        {consumable?.effect && !record && <p>{consumable.effect}</p>}
+        {consumable?.effect && !record && <p><DiceText>{consumable.effect}</DiceText></p>}
         {!record && !item.catalogId && !consumable?.effect && <p>{note || 'Not recorded'}</p>}
         {capacity != null && (
           <p>{item.loaded ?? '?'}/{capacity} {ammunition && `${ammunition} `}rounds loaded</p>
@@ -459,7 +460,7 @@ export function Gear({ character, recordRoll, onRoll, onSaveTrade, onNavigate, l
             onClick={() => setLinking(item)}>Link to catalog</button>}
         </div>}
         {consumable?.id === 'drugs.drug.healing-powder' && onUseConsumable && <>
-          <p>After a successful Treat Injury check by a Herbal Master, restore 1d8 HP without the penalty. Once per patient per 24 hours.</p>
+          <p>After a successful Treat Injury check by a Herbal Master, restore <DiceText>1d8</DiceText> HP without the penalty. Once per patient per 24 hours.</p>
           <button type="button" disabled={stored || dead || defending || !quantity || current.some(c => c.kind === 'herbal')}
             onClick={() => useItem(item, undefined, true)}>Use with Herbal Master</button>
         </>}

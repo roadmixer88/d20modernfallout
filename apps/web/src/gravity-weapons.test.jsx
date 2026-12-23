@@ -25,7 +25,7 @@ async function acquire(model) {
   const panel = root.querySelector('.gravity-weapons')
   click(panel.querySelector('summary'))
   const field = key => panel.querySelector('[name="' + key + '"]')
-  const add = () => click(panel.querySelector('button'))
+  const add = () => click(panel.querySelector('button:not(.inline-roll)'))
   changeValue(field('model'), model)
   click(field('approved'))
   add()

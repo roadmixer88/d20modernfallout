@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { factionTechnology } from '../../../../packages/compendium/faction-technology.js'
 import { RollButton } from '../components/rolls.jsx'
@@ -43,7 +44,7 @@ function License({ recordRoll }) {
         : 'Enter whole values. Keep at least one day of waiting.'}</p>
     </> : <>
       <p role="status">License DC {rule.license} · {days(rule.days)} after payment. Use Buy with Wealth for this fee before buying the item separately.</p>
-      <p>At creation pay only the fee. Otherwise a successful Knowledge (business) DC {rule.license} check shortens approval to 1d6 hours.</p>
+      <p>At creation pay only the fee. Otherwise a successful Knowledge (business) DC {rule.license} check shortens approval to <DiceText>1d6</DiceText> hours.</p>
       <RollButton onRoll={recordRoll} label="License approval (hours)" dice="1d6">Roll expedited approval</RollButton>
     </>}
   </div>

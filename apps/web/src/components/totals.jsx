@@ -1,3 +1,4 @@
+import { DiceText } from './inline-roll.jsx'
 import React from 'react'
 import { Disclosure } from './disclosure.jsx'
 
@@ -6,7 +7,7 @@ export function Breakdown({ rows, source }) {
     <>
       <dl className="breakdown">
         {rows.map(([label, value, id], index) => (
-          <div key={id ?? 'row-' + index}><dt>{label}</dt><dd>{value ?? 'Not recorded'}</dd></div>
+          <div key={id ?? 'row-' + index}><dt><DiceText>{label}</DiceText></dt><dd><DiceText>{value ?? 'Not recorded'}</DiceText></dd></div>
         ))}
       </dl>
       {source && <p className="source">Source · {source}</p>}
@@ -22,6 +23,6 @@ export function Total({ stat, actions }) {
       <Breakdown rows={rows} />
     </Disclosure>
   ) : (
-    <div className="total"><span>{label}</span><strong>{displayedValue}</strong>{actions}</div>
+    <div className="total"><span><DiceText>{label}</DiceText></span><strong><DiceText>{displayedValue}</DiceText></strong>{actions}</div>
   )
 }

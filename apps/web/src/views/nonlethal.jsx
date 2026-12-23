@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { getAbilityCheck } from '../../../../packages/rules/ability-check.js'
 import { nonlethalHit } from '../../../../packages/rules/nonlethal.js'
@@ -32,9 +33,9 @@ export function Nonlethal({ character, activeArmor, onRoll, history = [], latest
     <p>Check each hit separately against Constitution {hit.con}. HP stays unchanged. Finish before leaving Combat. Track the condition and rounds manually.</p>
     <label>One hit after reductions<input type="number" min="0" value={amount} disabled={!!result || !!current}
       onChange={e => setAmount(e.target.value)} /></label>
-    <p role="status">{result || hit.message || (current
+    <p role="status"><DiceText>{result || hit.message || (current
       ? 'Fortitude ' + current.result + ' vs DC 15 · ' + (hit.passed ? 'Success' : 'Failure') + (adjustable ? '. Apply any action point before finishing.' : '.')
-      : 'Fortitude DC 15. Success dazes for one round. Failure causes unconsciousness for 1d4 + 1 rounds.')}</p>
+      : 'Fortitude DC 15. Success dazes for one round. Failure causes unconsciousness for 1d4 + 1 rounds.')}</DiceText></p>
     {result ? <button type="button" onClick={() => { setAmount(''); setResult('') }}>Next hit</button>
       : hit.dc && (current ? <button type="button" onClick={finish}>{hit.passed ? 'Confirm daze' : 'Roll unconscious duration'}</button>
         : onRoll && save.modifier != null && <button type="button" onClick={roll}>Roll nonlethal save</button>)}

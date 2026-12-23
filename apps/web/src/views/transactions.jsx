@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { availableWealth, adjustWealth, localPrice, purchase, reward, sale, wealthBonus, wealthCheck, wealthReference } from '../../../../packages/rules/wealth.js'
 import { Requisitions } from './requisitions.jsx'
@@ -129,9 +130,9 @@ function Exchange({ character, selling, wealth, apply, recordRoll }) {
     </>}
     {!plan ? <p>Enter a nonnegative whole DC.</p> : plan.blocked ?
       <p>At Wealth 0, DC 10 or higher is unavailable.</p> : <>
-      <p>{selling ? 'Sale value ' + plan.value + ' · Wealth gain ' :
-        (plan.automatic ? 'Automatic success' : 'Need ' + plan.needed + ' on 1d20') + ' · Wealth loss on success '}
-        {plan.change.formula}</p>
+      <p><DiceText>{selling ? 'Sale value ' + plan.value + ' · Wealth gain ' :
+        (plan.automatic ? 'Automatic success' : 'Need ' + plan.needed + ' on 1d20') + ' · Wealth loss on success '}</DiceText>
+        <DiceText>{plan.change.formula}</DiceText></p>
       {!result && <>
         <label><input type="checkbox" checked={confirmed} onChange={e => setConfirmed(e.target.checked)} />
           {selling ? ' Working, undamaged item and ' + (illegal ? 'black market contact confirmed' : 'legal sale confirmed')

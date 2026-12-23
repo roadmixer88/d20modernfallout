@@ -16,7 +16,7 @@ function open() {
   const field = label => [...panel.querySelectorAll('label')].find(l =>
     l.textContent.trim().startsWith(label))?.querySelector('select,input')
   const set = (label, value) => changeValue(field(label), value)
-  const roll = () => click(panel.querySelector('button'))
+  const roll = () => click(panel.querySelector('button.roll-button'))
   const result = () => panel.querySelector('[role=status]')?.textContent
   return { sheet, panel, field, set, roll, result }
 }
@@ -33,7 +33,7 @@ test('Hazard follow-up · radiation treatment adds ranks for one save and keeps 
     const before = total()
     click(field('Treat Injury'))
     set('Caregiver ranks', '-1')
-    expect(panel.querySelector('button')).toBeNull()
+    expect(panel.querySelector('button.roll-button')).toBeNull()
     set('Caregiver ranks', '3')
     roll()
     expect(total()).toBe(before + 3)
@@ -51,7 +51,7 @@ test('Hazard follow-up · poison immunity, secondary save after success and sepa
   expect(panel.textContent).toContain('1d6 Str')
   expect(field('Treat Injury')).toBeUndefined()
   click(field('Immune'))
-  expect(panel.querySelector('button')).toBeNull()
+  expect(panel.querySelector('button.roll-button')).toBeNull()
   expect(result()).toContain('Skip')
   click(field('Immune'))
   set('Confirmed result', 'success')

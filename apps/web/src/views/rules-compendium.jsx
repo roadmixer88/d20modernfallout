@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React from 'react'
 import { useSharedCatalog } from '../catalog.js'
 import { Breakdown } from '../components/totals.jsx'
@@ -102,8 +103,8 @@ function RuleTable({ item }) {
         <thead><tr>{columns.map(column => <th scope="col" key={column}>{label(column)}</th>)}</tr></thead>
         <tbody>{rows.map((row, index) => (
           <tr key={index}>
-            <th scope="row">{cell(row[columns[0]], columns[0])}</th>
-            {columns.slice(1).map(column => <td key={column}>{cell(row[column], column)}</td>)}
+            <th scope="row"><DiceText>{cell(row[columns[0]], columns[0])}</DiceText></th>
+            {columns.slice(1).map(column => <td key={column}><DiceText>{cell(row[column], column)}</DiceText></td>)}
           </tr>
         ))}</tbody>
       </table>
@@ -119,9 +120,9 @@ export function RuleDetails({ item }) {
   return (
     <>
       <Breakdown rows={[['Type', type(item)], ['Applicability', applicability(item)]]} />
-      {item.trigger && <p><strong>Trigger</strong> · {item.trigger}</p>}
-      {requires && !overview.startsWith('Requires ') && <p><strong>Prerequisites</strong> · {requires}</p>}
-      <p>{overview}</p>
+      {item.trigger && <p><strong>Trigger</strong> · <DiceText>{item.trigger}</DiceText></p>}
+      {requires && !overview.startsWith('Requires ') && <p><strong>Prerequisites</strong> · <DiceText>{requires}</DiceText></p>}
+      <p><DiceText>{overview}</DiceText></p>
       {item.entries && <ReferenceText item={item} />}
       {!item.entries && item.source?.citations?.map(text => <p key={text} className="source">{text}</p>)}
       {item.source?.file && (
@@ -131,7 +132,7 @@ export function RuleDetails({ item }) {
       )}
       {!!item.rulings?.length && <p className="source">Campaign rulings · {item.rulings.join(', ')}</p>}
       {(item.kind === 'table' || item.progression) && <RuleTable item={item} />}
-      {!item.entries && [...(item.notes ?? []), ...(item.footnotes ?? [])].filter(note => note !== overview).map(note => <p key={note}>{note}</p>)}
+      {!item.entries && [...(item.notes ?? []), ...(item.footnotes ?? [])].filter(note => note !== overview).map(note => <p key={note}><DiceText>{note}</DiceText></p>)}
       {bonus && <p><strong>Bonus feats at levels {bonus.levels.join(', ')}</strong> · Meet the prerequisites and choose from {bonus.options.map(label).join(', ')}.</p>}
     </>
   )

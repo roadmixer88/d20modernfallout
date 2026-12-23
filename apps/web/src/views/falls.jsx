@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { fall, objects } from '../../../../packages/rules/falls.js'
 
@@ -31,8 +32,8 @@ export function Falls({ character }) {
           onChange={e => miss(e.target.value)} /></label>}
       </>}
     </div>
-    <p role="status">{!result ? 'Enter a positive fall distance.' : result.count === 0 || result.dice === '0'
-      ? 'No damage.' : result.dice + ' damage · Reflex DC ' + result.reflex + ' for half.'}
+    <p role="status"><DiceText>{!result ? 'Enter a positive fall distance.' : result.count === 0 || result.dice === '0'
+      ? 'No damage.' : result.dice + ' damage · Reflex DC ' + result.reflex + ' for half.'}</DiceText>
       {result?.pinned && ' Pinned, not helpless. Strength DC ' + result.strength + ' or Escape Artist DC 20 to escape.'}</p>
     <small>Preview only. Confirm size and escape DC with the GM. Apply damage and conditions separately. Core p. 215 · Future pp. 82–83.</small>
   </details>

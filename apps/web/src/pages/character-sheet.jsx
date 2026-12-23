@@ -1,3 +1,4 @@
+import { SheetRoll } from '../components/inline-roll.jsx'
 import React, { useLayoutEffect, useRef, useState } from 'react'
 import { updateOaths } from '../../../../packages/rules/allegiances.js'
 import { CharacterHeader } from '../components/character-header.jsx'
@@ -220,14 +221,16 @@ export function CharacterSheet({ storage = browserStorage(), loadCatalog = fetch
       {!fullHistory && gearNotice && <p role="status" className="status">{gearNotice}{' '}
         <button type="button" onClick={dismissGearNotice}>Dismiss</button>
       </p>}
-      <div className="sheet-content">
-        <RollHistory character={character} entries={history} roster={roster} onModify={modifyRoll}
-          onRoll={customRoll} view={historyView} onCycle={cycleHistory} />
-        <main hidden={fullHistory}>
-          {!View ? <PendingScreen key={location.section} name={location.section} setScreens={setScreens} /> :
-            <View key={character.id} {...viewProps()} />}
-        </main>
-      </div>
+      <SheetRoll.Provider value={recordRoll}>
+        <div className="sheet-content">
+          <RollHistory character={character} entries={history} roster={roster} onModify={modifyRoll}
+            onRoll={customRoll} view={historyView} onCycle={cycleHistory} />
+          <main hidden={fullHistory}>
+            {!View ? <PendingScreen key={location.section} name={location.section} setScreens={setScreens} /> :
+              <View key={character.id} {...viewProps()} />}
+          </main>
+        </div>
+      </SheetRoll.Provider>
     </div>
   )
 }

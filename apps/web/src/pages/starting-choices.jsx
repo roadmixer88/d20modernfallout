@@ -1,3 +1,4 @@
+import { InlineRoll } from '../components/inline-roll.jsx'
 import { charmBenefit } from '../../../../packages/compendium/gender.js'
 import { GenderOptions } from '../components/gender-options.jsx'
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -249,11 +250,13 @@ export function StartingChoices({ draft, context, update, problems = {} }) {
       <StartingGear draft={draft} update={update} />
       <div className="creation-grid">
         {notes('Additional GM-approved gear (one item per line)', 'gear')}
-        <label>Starting Wealth 2d4 roll (optional)
+        <div className="roll-field">
+          <label htmlFor="creation-wealthRoll">Starting Wealth roll (optional)</label>{' '}
+          <InlineRoll expression="2d4" purpose="starting Wealth" onRoll={set('wealthRoll')} />
           <input id="creation-wealthRoll" type="number" min={2} max={8} value={draft.wealthRoll}
             aria-describedby={problems.wealthRoll ? 'creation-wealthRoll-error' : undefined}
             onChange={event => set('wealthRoll')(event.target.value)} />
-        </label>
+        </div>
         <label>Allegiances (one per line)
           <textarea rows={3} id="creation-allegiance" value={draft.allegiance}
             aria-describedby={problems.allegiance ? 'creation-allegiance-error' : undefined}

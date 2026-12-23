@@ -16,7 +16,7 @@ function open(overrides = {}) {
   const view = root.querySelector('.knockout-blow')
   click(view.querySelector('summary'))
   const field = name => view.querySelector('[name="' + name + '"]')
-  const attack = view.querySelector('button')
+  const attack = [...view.querySelectorAll('button')].find(button => button.textContent.startsWith('Attack '))
   expect(attack.disabled).toBe(true)
   click(field('helpless'))
   expect(attack.disabled).toBe(true)

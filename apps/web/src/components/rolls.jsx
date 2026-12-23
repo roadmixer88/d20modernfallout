@@ -1,3 +1,4 @@
+import { DiceText } from './inline-roll.jsx'
 import React, { memo, useId, useState } from 'react'
 import { plasmaDamage } from '../../../../packages/rules/future-shot.js'
 import { Concussion } from '../views/concussion.jsx'
@@ -28,7 +29,7 @@ function RollActions({ entry, character, roster, onModify, message }) {
     {options.map(option => <div key={option.id}>
       <button type="button" disabled={!!option.disabled} title={option.source}
         onClick={() => onModify(option.id)}>{option.name}</button>
-      <small>{option.disabled || option.description}</small>
+      <small><DiceText>{option.disabled || option.description}</DiceText></small>
     </div>)}
     <div aria-live="polite">{message}</div>
   </div>
@@ -56,7 +57,7 @@ const RollEntry = memo(function RollEntry({ entry, drafts, children }) {
       <details>
         <summary aria-describedby={description}>
           <span className="roll-result">Result <strong>{entry.result}</strong></span>
-          <span className="roll-label">{rollLabel(entry)}</span>
+          <span className="roll-label"><DiceText>{rollLabel(entry)}</DiceText></span>
         </summary>
       </details>
       <div className="roll-breakdown" id={description}>
@@ -125,7 +126,7 @@ function GeneralRoller({ character, onRoll }) {
           onChange={event => { setExpression(event.target.value); setError('') }} />
         <button type="submit" className="roll-button">Roll</button>
       </div>
-      <p className="status" id={hint} role={error ? 'alert' : undefined}>{error || 'Example: 2d6+3'}</p>
+      <p className="status" id={hint} role={error ? 'alert' : undefined}>{error || <>Example: <DiceText>2d6+3</DiceText></>}</p>
     </form>
   )
 }
@@ -171,8 +172,8 @@ export function RollHistory({ character = {}, entries, onRoll, roster = [], onMo
           </RollPages>
         ) : <p className="roll-empty">No rolls yet.</p>)}
       </div>
-      {!expanded && latest && <p className="roll-latest" aria-hidden="true" title={rollLabel(latest)}>
-        <span>{rollLabel(latest)}</span> <strong>{latest.result}</strong>
+      {!expanded && latest && <p className="roll-latest" title={rollLabel(latest)}>
+        <span><DiceText>{rollLabel(latest)}</DiceText></span> <strong>{latest.result}</strong>
       </p>}
       <p className="sr-only" role="status">
         {latest && `Roll ${entries.length}, result ${latest.result}, ${rollLabel(latest)}.`}

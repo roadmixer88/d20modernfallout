@@ -38,7 +38,7 @@ async function session(model, changes = {}) {
     changeValue(panel.querySelector('[name=payload]'), payload)
     const confirm = panel.querySelector('[name=confirmed]')
     if (!confirm.checked) click(confirm)
-    click(panel.querySelector('button'))
+    click(panel.querySelector('button:not(.inline-roll)'))
   }
   await go('gear')
   add(model)

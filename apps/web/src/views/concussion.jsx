@@ -1,3 +1,4 @@
+import { InlineRoll } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { collision, concussion } from '../../../../packages/rules/concussion.js'
 
@@ -14,7 +15,8 @@ function Impact({ push, values: { feet, gravity, tumble, roll }, change }) {
       <label><input type="checkbox" name="tumble" checked={tumble} onChange={e => change({ tumble: e.target.checked })} />
         Trained Tumble DC 15 succeeded (−10 ft)</label>
       {!result.count ? <p>No falling damage.</p> : <>
-        <label>Collision roll ({result.dice})<input type="number" name="roll" min={result.count} max={result.max}
+        <InlineRoll expression={result.dice} purpose="collision" onRoll={roll => change({ roll })} />
+        <label>Collision roll<input type="number" name="roll" min={result.count} max={result.max}
           value={roll} onChange={e => change({ roll: e.target.value })} /></label>
         <p role="status">Reflex DC {result.reflex} for half{roll !== '' && (result.half == null
           ? ' · Enter a roll from ' + result.count + ' to ' + result.max

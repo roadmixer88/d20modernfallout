@@ -1,3 +1,4 @@
+import { InlineRoll } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { facilities } from '../../../../packages/compendium/resource-access.js'
 import { resourceCheck } from '../../../../packages/rules/resource-access.js'
@@ -21,10 +22,13 @@ export function ResourceAccess({ character }) {
         <option value="hero">{character.name} using equipment</option>
         <option value="staff">Facility personnel</option>
       </select></label>
-      <label>{personnel ? 'Personnel d20 roll (1–20)' : 'Hero check total before facility bonus'}
+      <div>
+        {personnel && <InlineRoll expression="d20" purpose="personnel" onRoll={enter} />}
+        <label>{personnel ? 'Personnel roll (1–20)' : 'Hero check total before facility bonus'}
         <input type="number" value={input} min={personnel ? 1 : undefined} max={personnel ? 20 : undefined}
           onChange={e => enter(e.target.value)} />
-      </label>
+        </label>
+      </div>
     </div>
     <p role="status">{personnel ? 'Personnel modifier' : 'Hero bonus'} +{modifier} · Time · {time}
       {total != null ? ' · Total ' + total : input && ' · Check the entered roll.'}</p>

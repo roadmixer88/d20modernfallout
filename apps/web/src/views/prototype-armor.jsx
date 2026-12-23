@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { prototypeProfile } from '../../../../packages/rules/prototype-armor.js'
 
@@ -48,7 +49,7 @@ export function PrototypeArmor({ character, entry, onAdd, onEdit }) {
       </select></label>}
       <label>Prototype name<input name="designation" value={designation} required readOnly={!!item && !!model}
         onChange={e => setDesignation(e.target.value)} /></label>
-      {model && <p>{models[model].description} {models[model].weightLb} lb · {models[model].category}</p>}
+      {model && <p><DiceText>{models[model].description}</DiceText> {models[model].weightLb} lb · {models[model].category}</p>}
       {!item && !standard && <label>GM-confirmed armor speed before gadgets (ft)
         <input name="speed" type="number" min="0" max={base || undefined} required /></label>}
       {!space && option('sealed', 'GM confirms an environmental seal')}

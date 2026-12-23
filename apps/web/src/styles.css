@@ -369,3 +369,9 @@ main :is(.stats, .abilities) > .with-roll-actions { margin: 0; }
   .embedded-options .option-picker { overflow: visible; }
   .creation-option-header { position: sticky; top: 0; background: var(--panel); }
 }
+
+.inline-roll {
+  min-height: 0; padding: 0; border: 0; background: transparent; color: var(--accent);
+  text-decoration: underline; text-underline-offset: .15em;
+}
+.inline-roll:hover { text-decoration-thickness: 2px; }

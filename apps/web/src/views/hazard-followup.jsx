@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { hazardProfiles } from '../../../../packages/compendium/hazard-profiles.js'
 import { hazardOutcome, hazardSave } from '../../../../packages/rules/hazard-followup.js'
@@ -27,7 +28,7 @@ function HazardPhase({ profile, ...props }) {
   return <>
     {profile.hazard === 'radiation' ? <p>Use Radiation exposure above for the initial save and for the DC and damage of your current sickness.
       RadAway removes radiation damage and preserves mutations. Track sickness and exposure separately.
-      Confirm access with the GM before using advanced care. PL 6 Neutrad cures radiation poisoning and its effects in 1d4 hours.</p> :
+      Confirm access with the GM before using advanced care. PL 6 Neutrad cures radiation poisoning and its effects in <DiceText>1d4</DiceText> hours.</p> :
       <div className="gear-fields">
         <label>Save timing
           <select value={followup ? 'later' : 'initial'} onChange={e => setFollowup(e.target.value === 'later')}>
@@ -37,8 +38,8 @@ function HazardPhase({ profile, ...props }) {
         </label>
       </div>}
     {poison && <p>Nonliving creatures and creatures without metabolism are immune, as is the creature that produced its own natural poison.</p>}
-    {profile.dc && <p>Fortitude DC {profile.dc} · {profile.incubation && 'Incubation ' + profile.incubation + ' · '}
-      Initial {profile.initial} · Secondary {profile.secondary}</p>}
+    {profile.dc && <p>Fortitude DC {profile.dc} · <DiceText>{profile.incubation && 'Incubation ' + profile.incubation + ' · '}</DiceText>
+      Initial <DiceText>{profile.initial}</DiceText> · Secondary <DiceText>{profile.secondary}</DiceText></p>}
     <HazardCheck key={String(followup)} profile={profile} followup={followup} {...props} />
   </>
 }
@@ -103,7 +104,7 @@ function HazardCheck({ character, activeArmor, onRoll, profile, followup }) {
           </select>
         </label>
       </div>
-      {outcome && <p role="status">{hazardOutcome(profile, followup, outcome === 'success', previous, convertsDrain)}</p>}
+      {outcome && <p role="status"><DiceText>{hazardOutcome(profile, followup, outcome === 'success', previous, convertsDrain)}</DiceText></p>}
     </>}
   </>
 }

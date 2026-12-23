@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useRef, useState } from 'react'
 import { previewLevel, attackSequence } from '../../../../packages/rules/advancement.js'
 import { signedModifier as signed } from '../../../../packages/rules/skill-check.js'
@@ -93,7 +94,7 @@ function Gains({ character, state, option, result, entry, confirm }) {
       ['Skill points', skillGain(result)],
       ['Rank caps', rankCaps + ' (class / cross-class)'],
     ]} />
-    {hp && <p className="source">HP · {hp.hitDie}{hp.dieMultiplier && ' × 2 (Brutish Hulk)'} {signed(hp.con)} CON, minimum 1 per level.
+    {hp && <p className="source">HP · <DiceText>{hp.hitDie}</DiceText>{hp.dieMultiplier && ' × 2 (Brutish Hulk)'} {signed(hp.con)} CON, minimum 1 per level.
       {hp.robust > 0 && ' Robust adds 1 HP.'}
       {hp.retroactive > 0 && ' Includes +' + hp.retroactive + ' HP for prior levels.'}</p>}
     {skillRates && <p className="source">Species is unrecorded, so both skill point rates are shown.</p>}
@@ -141,7 +142,7 @@ function ClassBrowser({ character, catalog, state, increase, initial, advanced, 
         selectedId={selected} onSelect={item => setSelected(item.id)}
         renderDetails={({ gains, entry }) => <>
           {entry && <EntryChecks entry={entry} />}
-          {gains.hp && <p>Hit Die · {gains.hp.hitDie}{gains.hp.dieMultiplier && ' × 2 (Brutish Hulk)'} {signed(gains.hp.con)} CON</p>}
+          {gains.hp && <p>Hit Die · <DiceText>{gains.hp.hitDie}</DiceText>{gains.hp.dieMultiplier && ' × 2 (Brutish Hulk)'} {signed(gains.hp.con)} CON</p>}
           <p>Skill points · {skillGain(gains)}<br />Action points · {gains.actionPoints == null ? 'Unknown' : signed(gains.actionPoints)}</p>
           <p><strong>Changes to combined class bonuses</strong></p>
           <p>{stats.map(([key, label]) => label + ' ' + signed(gains.projected[key] - state.current[key])).join(' · ')}</p>

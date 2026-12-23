@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { detectionPreview, sounds, searches } from '../../../../packages/rules/detection-check.js'
 
@@ -21,8 +22,8 @@ export function DetectionCheck({ skill, totals }) {
       </>}
     </div>
     <p role="status">{detectionPreview(listen, totals.check.total, draft)}</p>
-    <p>{listen ? 'Reaction for a new opportunity. Deliberate checks and retries use a move action. Take 20 takes one minute. The GM can roll secretly and share one d20 among listeners. Apply −1 per 10 ft.'
-      : 'One full round per 5-foot square or cube. Individual footprints can be found. Tracking direction or following a trail requires separate adjudication.'}</p>
+    <p><DiceText>{listen ? 'Reaction for a new opportunity. Deliberate checks and retries use a move action. Take 20 takes one minute. The GM can roll secretly and share one d20 among listeners. Apply −1 per 10 ft.'
+      : 'One full round per 5-foot square or cube. Individual footprints can be found. Tracking direction or following a trail requires separate adjudication.'}</DiceText></p>
     <small>Preview only. Confirm Take 10 or 20 with the GM. Rolls above use the original modifier. Core PDF pp. 68–69, 73.</small>
   </details>
 }

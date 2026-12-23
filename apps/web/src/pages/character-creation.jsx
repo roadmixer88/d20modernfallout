@@ -1,3 +1,4 @@
+import { InlineRoll } from '../components/inline-roll.jsx'
 import { featBenefit, talentBenefit, traitBenefit } from '../choice-benefits.js'
 import { GenderOptions } from '../components/gender-options.jsx'
 import React, { useLayoutEffect, useRef, useState } from 'react'
@@ -180,7 +181,7 @@ export function CharacterCreation({ onCancel, onCreate }) {
               })} /></label>)}
         </div>
         {draft.species === 'Super Mutant' && <>
-          <p>Roll d100 once for Intelligence. On 1–10 use 1d6, on 11–20 subtract 1d4, on 21–85 subtract 2, and on 86–100 add 1d4. Apply traits afterward.</p>
+          <p>Roll <InlineRoll expression="d100" purpose="Intelligence" /> once for Intelligence. On 1–10 use <InlineRoll expression="1d6" purpose="Intelligence" />, on 11–20 subtract <InlineRoll expression="1d4" purpose="Intelligence penalty" />, on 21–85 subtract 2, and on 86–100 add <InlineRoll expression="1d4" purpose="Intelligence bonus" />. Apply traits afterward.</p>
           {input('Intelligence after species roll', 'mutantIntelligence', { type: 'number', min: 1, max: 22 })}
           <p className="source">Fallout d20 Rules, PDF p. 14</p>
         </>}

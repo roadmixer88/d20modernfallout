@@ -46,7 +46,7 @@ test('Urban tracking · Tracer bonus feat enables the fast Gather Information ro
   changeValue(field('hours'), '48')
   click(field('hidden'))
   expect(panel.textContent).toContain('DC 21 (base 15) · 60 minutes')
-  const button = panel.querySelector('button')
+  const button = panel.querySelector('button.roll-button')
   const bonus = () => Number(button.textContent.match(/\(([+-]?\d+)\)/)[1])
   const normal = bonus()
   click(field('fast'))
@@ -61,5 +61,5 @@ test('Urban tracking · Tracer bonus feat enables the fast Gather Information ro
 test('Urban tracking · without the feat only ordinary questioning is available', async () => {
   const panel = (await skills([])).querySelector('.urban-tracking')
   expect(panel.textContent).toContain('1d4+1 hours')
-  expect(panel.querySelector('button')).toBeNull()
+  expect(panel.querySelector('button.roll-button')).toBeNull()
 })

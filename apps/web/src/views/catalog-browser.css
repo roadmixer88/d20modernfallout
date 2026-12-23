@@ -10,10 +10,17 @@
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   gap: .5rem; list-style: none; padding: 0; margin: 0;
 }
-.catalog-results button {
+.catalog-results li {
   display: grid; align-content: center; gap: .25rem; text-align: left;
-  width: 100%; height: 100%; padding: .8rem 1rem; overflow-wrap: anywhere;
+  position: relative; padding: .8rem 1rem; overflow-wrap: anywhere;
+  border: 1px solid var(--border); border-radius: .3rem; background: var(--paper);
 }
+.catalog-results li:hover { border-color: var(--pencil); }
+.catalog-results li > button {
+  padding: 0; min-height: 0; text-align: left; border: 0; background: transparent;
+}
+.catalog-results li > button::after { content: ''; position: absolute; inset: 0; }
+.catalog-results .inline-roll { position: relative; z-index: 1; }
 .catalog-results strong { color: var(--accent); }
 .catalog-results span { color: var(--muted); font-size: .9rem; }
 .catalog article { line-height: 1.5; }

@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { acids, shocks, canPredictRain, contactPreview } from '../../../../packages/rules/contact-hazards.js'
 
@@ -32,9 +33,9 @@ export function ContactHazards({ character }) {
         {toggle('later', 'Second or later round of exposure')}
       </>}
     </div>
-    <p role="status">{contactPreview(character, draft)}</p>
-    {hazard === 'Acid' && <p>Within 5 ft of a large body of most acids, check fumes separately. Fortitude DC 15 to avoid 1 CON damage. Repeat after one minute to avoid 1d4 CON damage.</p>}
-    {hazard === 'Acid rain' && <p>Rain lasts 3d6 minutes. Check exposure each round.</p>}
+    <p role="status"><DiceText>{contactPreview(character, draft)}</DiceText></p>
+    {hazard === 'Acid' && <p>Within 5 ft of a large body of most acids, check fumes separately. Fortitude DC 15 to avoid 1 CON damage. Repeat after one minute to avoid <DiceText>1d4</DiceText> CON damage.</p>}
+    {hazard === 'Acid rain' && <p>Rain lasts <DiceText>3d6</DiceText> minutes. Check exposure each round.</p>}
     <small>Preview only. Apply damage separately. Core p. 216 · Apocalypse pp. 39–55</small>
   </details>
 }

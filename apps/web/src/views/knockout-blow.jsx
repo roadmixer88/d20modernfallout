@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useEffect, useState } from 'react'
 import { attackCheck, damageCheck, weaponProfile } from './attack-profiles.jsx'
 import { unarmedDamage, unarmedProfile } from '../../../../packages/rules/unarmed.js'
@@ -92,15 +93,15 @@ export function KnockoutBlow({ character, species, activeArmor, profiles, onRoll
       <label><input type="checkbox" name="ready" checked={ready} onChange={e => spend(e.target.checked)} /> Spend a full round</label>
       {!id && !!featCount(character, 'Silent Death') && <label><input type="checkbox" name="silent" checked={silent}
         onChange={e => setSilent(e.target.checked)} /> Silent Death · successful Move Silently approach</label>}
-      {canStreet && <label><input type="checkbox" name="street" disabled={spent} checked={!spent && street}
-        onChange={e => setStreet(e.target.checked)} /> Streetfighting · {spent ? 'Used this round' : '+1d4 on hit'}</label>}
+      {canStreet && <div><label><input type="checkbox" name="street" disabled={spent} checked={!spent && street}
+        onChange={e => setStreet(e.target.checked)} /> Streetfighting</label> · {spent ? 'Used this round' : <DiceText>+1d4 on hit</DiceText>}</div>}
       <button type="button" onClick={roll} disabled={!ready || !onRoll || !!blocked || !eligible || !helpless || unavailable ||
         attack.modifier == null || damage?.modifier == null}>Attack {attack.modifier} vs Defense {defense}</button>
       <div role="status">{blocked || (current && (specialAttackHit(entry, defense)
         ? <button type="button" disabled={!onRoll || !eligible || !helpless || damage?.modifier == null} onClick={deal}>
           Roll automatic critical damage · {pending.damage.dice}{pending.damage.extraDice && ' + 1d4'}</button>
         : 'Miss'))}</div>
-      <small>No HP loss. If this hit meets or exceeds Constitution, Fortitude DC 15. Success dazes for one round. Failure knocks the target unconscious for 1d4 + 1 rounds. Core p. 142.</small>
+      <small>No HP loss. If this hit meets or exceeds Constitution, Fortitude DC 15. Success dazes for one round. Failure knocks the target unconscious for <DiceText>1d4 + 1</DiceText> rounds. Core p. 142.</small>
     </div>
   </details>
 }

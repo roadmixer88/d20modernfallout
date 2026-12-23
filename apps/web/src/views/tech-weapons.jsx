@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { hasProficiency } from '../../../../packages/rules/passives.js'
 import { techWeapons, techPlan, techDamage } from '../../../../packages/rules/tech-weapons.js'
@@ -44,9 +45,9 @@ export function TechWeapons({ character, recordRoll }) {
             {plan ? <p role="status">Capacity {plan.capacity} · Purchase DC {plan.purchase}</p>
               : <small>Confirm compatibility and enter whole numbers with a positive capacity.</small>}
           </> : check('hit', model === 'cestus' ? 'Confirmed unarmed hit with the gauntlet' : 'Confirmed hit')}
-          {model === 'cestus' && <p>Requires Brawl or Combat Martial Arts. Apply lethal unarmed damage plus 2d4.
+          {model === 'cestus' && <p>Requires Brawl or Combat Martial Arts. Apply lethal unarmed damage plus <DiceText>2d4</DiceText>.
             Track each gauntlet separately (3 lb, DC 14 each).</p>}
-          {model === 'render' && <p>Resolve 2d10 slashing separately. Reflex negates only the extra 1d4 Constitution damage.</p>}
+          {model === 'render' && <p>Resolve <DiceText>2d10</DiceText> slashing separately. Reflex negates only the extra <DiceText>1d4</DiceText> Constitution damage.</p>}
           {model === 'antitank' && <>
             <p>Exotic Firearms Proficiency (rocket launchers) · {hasProficiency(character, 'Exotic Firearms Proficiency (rocket launchers)') ||
               hasProficiency(character, 'Exotic Firearms Proficiency (rocket-launchers)') ? 'Recorded' : 'Check the −4 nonproficiency penalty (Core p. 83)'}.

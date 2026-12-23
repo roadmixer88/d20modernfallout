@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { CustomCondition, DeleteCondition } from './custom-condition.jsx'
 import { conditionTargets, otherStats } from './condition-targets.js'
@@ -130,7 +131,7 @@ function Conditions({ character, equipment, onSave, onDismiss, onEvent }) {
           }))
           return <li className="condition-chip saved-condition" key={id}>
             <div><strong>{name}</strong>{suffix}
-              {description && <p>{description}</p>}
+              {description && <p><DiceText>{description}</DiceText></p>}
               {effects.length > 0 && <ul className="condition-effects">
                 {effects.map(({ target, value, label }) => <li key={target}>
                   {labels.get(target) ?? (label ?? target) + ' (unavailable)'} <strong>{signedModifier(value)}</strong>
@@ -169,11 +170,11 @@ function Conditions({ character, equipment, onSave, onDismiss, onEvent }) {
         const showDuration = duration && !description?.toLowerCase().includes(duration.toLowerCase())
         return <li className="condition-chip" key={id}>
           <div><strong>{name}</strong>{suffix}{kind === 'withdrawal' && suppressed && <span> · Suppressed</span>}
-            {description && <p>{description}</p>}
-            {showDuration && <small>Duration {duration}</small>}
+            {description && <p><DiceText>{description}</DiceText></p>}
+            {showDuration && <small>Duration <DiceText>{duration}</DiceText></small>}
             {temporaryHp != null && <p>{temporaryHp} temporary HP remaining.{!pools.includes(condition) && ' Overlaps a stronger or equal dose.'}</p>}
             {['addiction', 'recovery'].includes(kind) && <Addiction condition={condition} onEvent={onEvent} />}
-            {crash && <p>When this ends, remove its remaining temporary HP and start the crash. {crash.description}</p>}
+            {crash && <p>When this ends, remove its remaining temporary HP and start the crash. <DiceText>{crash.description}</DiceText></p>}
           </div>
           {onDismiss && !ongoing && !['addiction', 'recovery', 'radiation', 'failed-miracle'].includes(kind) && <button type="button"
             onClick={() => setMessage(onDismiss(id)?.message || '')}

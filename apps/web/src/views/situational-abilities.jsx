@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { hasJinx } from '../../../../packages/rules/jinxed.js'
 import { actsAsDisabled, pendingAttack } from '../../../../packages/rules/injury-recovery.js'
@@ -54,7 +55,7 @@ function AbilityForm({ character, roster, equipment, ability, labels, act }) {
     blocked(character, ability, targets) || (ability.choice && !options.length && 'No eligible ' + ability.choice + ' available.')
   const dice = ability.effectDice ?? (ability.actionDice && 'Best of ' + ability.actionDice + 'd6')
   return <div className="ability-form">
-    <p>{ability.description}</p>
+    <p><DiceText>{ability.description}</DiceText></p>
     <strong>{[ability.plan ? 'Duration varies by check' : duration(ability),
       ability.cost ? ability.cost + ' AP' : null,
       ability.opportunity && (ability.opportunity - (character.abilityUses?.['round:opportunity'] ?? 0)) + ' opportunities left this round',
@@ -196,7 +197,7 @@ export function SituationalAbilities({ overview, combatView, hasTurn, character,
     {spentThisRound(character) > 0 && <p>{spentThisRound(character)} of {actionPointLimit(character)} AP spent this round</p>}
     {active.map(row => <div className="ability-active" key={row.id}>
       <div><strong>{row.name}{row.from && ' from ' + row.from}</strong> · {duration(row)}
-        <p>{effects(row, labels) || row.choice || row.description}</p>
+        <p><DiceText>{effects(row, labels) || row.choice || row.description}</DiceText></p>
         {row.fatigue && <small>Fatigue follows when this ends.</small>}
       </div>
       {!actionBlock && row.readyRounds && <button type="button" onClick={() => act({ type: 'start', id: row.id })}>

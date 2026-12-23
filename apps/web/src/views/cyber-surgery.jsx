@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import React, { useState } from 'react'
 import { activationCheck } from '../ability-activation.js'
 import { Disclosure } from '../components/disclosure.jsx'
@@ -65,7 +66,7 @@ export function CyberSurgery({ character, onSaveWork, onRoll, activeArmor }) {
           <input type="checkbox" checked={facility} onChange={e => setFacility(e.target.checked)} />
           Borrowed surgery kit or surgical facility</label>}
         {check ? <>
-          <strong>Treat Injury {signedModifier(check.modifier)} · DC 20 · 1d4 hours</strong>
+          <strong>Treat Injury {signedModifier(check.modifier)} · DC 20 · <DiceText>1d4</DiceText> hours</strong>
           <Breakdown rows={check.rows} />
           <button type="button" disabled={!!blocked || !onRoll} onClick={() => perform(false)}>Roll cybernetic surgery</button>
           <button type="button" disabled={!!blocked || !onRoll || !onSaveWork} onClick={() => perform(true)}>Take 10 when permitted · {10 + check.modifier}</button>
@@ -76,7 +77,7 @@ export function CyberSurgery({ character, onSaveWork, onRoll, activeArmor }) {
         <strong>{result.operation}{result.hours != null && ' · ' + result.hours + ' h · ' + result.total + ' vs DC 20 · ' +
           (result.success ? 'Success' : result.failed ? 'Failed by Jinx' : 'Failure')}</strong>
         {result.fatigue != null && <p>Patient fatigue · {result.fatigue} hours</p>}
-        {result.injury && <p>{result.damage ?? '1d4'} {result.injury}
+        {result.injury && <p><DiceText>{result.damage ?? '1d4'}</DiceText> {result.injury}
           {result.damage == null && <button type="button" disabled={!!blocked || !onRoll} onClick={() => rollInjury(result)}>Roll patient injury</button>}</p>}
       </div>}
       <small>Future pp. 13, 16, 33, 193–194 · Core pp. 75–76</small>

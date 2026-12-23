@@ -1,3 +1,4 @@
+import { DiceText } from '../components/inline-roll.jsx'
 import { defensiveDodge } from '../../../../packages/rules/total-defense.js'
 import { VehicleSpeed } from './vehicle-speed.jsx'
 import { remainingRounds } from '../../../../packages/rules/firearms.js'
@@ -237,7 +238,7 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
       cleave: last?.hit !== false && last?.attack ? { rollKey, attack: last.attack } : null })
   }
   return <>
-    {shot && <small>{shot.rounds} round{shot.rounds > 1 ? 's' : ''} · {loaded == null ? 'Track ammunition manually' : loaded + ' loaded'}{empty && ' · Reload in Gear'} {shot.effect}</small>}
+    {shot && <small>{shot.rounds} round{shot.rounds > 1 ? 's' : ''} · {loaded == null ? 'Track ammunition manually' : loaded + ' loaded'}{empty && ' · Reload in Gear'} <DiceText>{shot.effect}</DiceText></small>}
     {weapon.designation && <small>PL 7 · {weapon.designation}</small>}
     {weapon.apocalypse?.payload && <small>{weapon.apocalypse.payload} loaded</small>}
     {round && <small>{round} · {weapon.futureLoad.designation}</small>}
@@ -269,7 +270,7 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
         onChange={event => update({ boost: event.target.checked ? row.name : null })} />
       Mutation Damage Boost · {row.name} · {row.remaining}/{row.limit} left today. Spend on the next attack, even on a miss.
     </label>)}
-    {boosted && <small>Mutation Damage Boost · +1d6 on hit</small>}
+    {boosted && <small>Mutation Damage Boost · +<DiceText>1d6</DiceText> on hit</small>}
     {options.mutationBlock && <small>{options.mutationBlock}</small>}
     {options.injury && <small>{options.injury}</small>}
     {knockout && <small>Knockout Punch · automatic nonlethal critical on a hit</small>}
@@ -299,8 +300,8 @@ export function NamedActions({ renderAttack, profile, character, onRoll, showTot
         </select></label>}
         {shot?.burst && weapon.burstSize !== 3 && <label><input type="checkbox" checked={state.threeRound === id}
           onChange={e => update({ threeRound: e.target.checked ? id : null })} /> Weapon has a three-round burst setting</label>}
-        {street && <label><input type="checkbox" disabled={spent} checked={!!useStreet}
-          onChange={e => update({ street: e.target.checked ? id : null })} /> Streetfighting {spent ? '· Used this round' : '+1d4'}</label>}
+        {street && <div><label><input type="checkbox" disabled={spent} checked={!!useStreet}
+          onChange={e => update({ street: e.target.checked ? id : null })} /> Streetfighting</label> {spent ? '· Used this round' : <DiceText>+1d4</DiceText>}</div>}
         {!snare && !shot?.area && !suppress && <label><input type="checkbox" checked={!!confirmed} disabled={!!(threat && options.automatic)}
           onChange={e => update({ last: { ...last, id: rollKey, confirmed: e.target.checked } })} /> Confirmed critical</label>}
         {options.increased && <small>Increased Damage · +50% of base damage</small>}
